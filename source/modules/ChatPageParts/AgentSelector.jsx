@@ -13,9 +13,8 @@ import {
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { AgentSelect } from "../components/layout/AgentSelect.jsx";
-import { ScreenReaderOnly } from "../components/text/Text.jsx";
-import { Row2 } from "../components/layout/Row.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function AgentSelector({
   allAgents,
   selectedAgentID,
@@ -48,7 +47,12 @@ export function AgentSelector({
       onClose={() => setText("")}
       disabled={disabled || 0 === allAgents.length}
     >
-      <AgentSelect>
+      <Stack
+        data-element-id="agent-select"
+        layout="row"
+        fullWidth
+        position="relative"
+      >
         <div className="ps-0.5 absolute start-2 top-1/2 transform -translate-y-1/2 pointer-events-none">
           {found ? (
             <ResolvedImageAndCharacterAvatar character={found} size="size7" />
@@ -61,9 +65,9 @@ export function AgentSelector({
           disabled={disabled || 0 === allAgents.length}
           className="absolute end-2 top-1/2 transform -translate-y-1/2 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500"
         >
-          <ScreenReaderOnly>
+          <Text as="span" srOnly>
             <Trans id="xJVrVC" />
-          </ScreenReaderOnly>
+          </Text>
           <WidthHeightView className="w-5 h-5" />
         </ComboboxButton>
         <ComboboxInput
@@ -86,7 +90,7 @@ export function AgentSelector({
             "small" === size ? "text-base sm:text-sm py-3" : "text-base py-2.5",
           )}
         />
-      </AgentSelect>
+      </Stack>
       <ComboboxOptions
         data-element-id="agent-select-options"
         anchor={{
@@ -116,7 +120,7 @@ export function AgentSelector({
                       "group-hover:bg-slate-900/10 group-active:bg-slate-900/20 dark:group-hover:bg-white/20 dark:group-active:bg-white/25 rounded-xl -z-0 w-full absolute inset-y-0 end-0 flex items-center pe-2",
                     )}
                   />
-                  <Row2>
+                  <Stack layout="row" align="center" gap="2">
                     <ResolvedImageAndCharacterAvatar
                       character={item}
                       size="size7"
@@ -131,7 +135,7 @@ export function AgentSelector({
                     >
                       {item.title}
                     </span>
-                  </Row2>
+                  </Stack>
                   {selected ? (
                     <span className="text-blue-600 dark:text-blue-500 absolute inset-y-0 end-0 flex items-center pe-2">
                       <CheckIcon className="h-5 w-5" aria-hidden="true" />

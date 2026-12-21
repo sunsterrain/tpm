@@ -92,6 +92,14 @@ step("alpha-check", "pre-locals", "source/modules");
 fs.rmSync(path.join(cwd, "pre-locals"), { recursive: true, force: true });
 // Big modules lose their self-contained declarations to files of their own (see scripts/split.mjs).
 step("split", "source/modules");
+// What is still over a thousand lines is split by what its code is: class members, data tables,
+// handlers, hub re-exports (extract-big), then JSX sections and hook runs (extract).
+step("extract-big", "source/modules", "1000");
+step("extract", "source/modules", "1000");
+// Hubs still over 1500 lines read hook results as one object (scripts/objectify.mjs); the narrower
+// interfaces let a second extract pass move more out.
+step("objectify", "source/modules", "1500");
+step("extract", "source/modules", "1000");
 run(
   "node_modules/prettier/bin/prettier.cjs",
   "--write",

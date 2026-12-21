@@ -14,6 +14,7 @@ import { SiteLocaleHook } from "../i18n/SiteLocaleHook.jsx";
 import { useLingui } from "@lingui/react";
 import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
 import * as NextRouter from "next/router";
+import { Text } from "../components/ui/Text.jsx";
 export function MarketingLanguageSwitcherView({
   tone = "light",
   anchor = "bottom end",
@@ -96,7 +97,9 @@ export function MarketingLanguageSwitcherView({
                       <CheckCircleFilledIcon className="absolute -bottom-1 -end-1 h-3.5 w-3.5 rounded-full bg-white text-blue-600" />
                     ) : null}
                   </span>
-                  <span className="truncate">{item.nativeName}</span>
+                  <Text as="span" truncate>
+                    {item.nativeName}
+                  </Text>
                 </a>
               </li>
             );

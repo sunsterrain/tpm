@@ -17,10 +17,10 @@ import { CloudShare } from "./CloudShare.jsx";
 import { TextShareCopyButtonView } from "./TextShareCopyButtonView.jsx";
 import { ShareFineTuneCopyButtonView } from "./ShareFineTuneCopyButtonView.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { CenteredSubheading } from "../components/text/Headings.jsx";
-import { RowEnd } from "../components/layout/Row.jsx";
-import { PrimaryButton } from "../components/buttons/PrimaryButtons.jsx";
-import { ShareChatFineTuningDocsLink } from "../components/links/ShareChatFineTuningDocsLink.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { TextLink } from "../components/ui/TextLink.jsx";
 export function ShareChatLink({
   chatID,
   onPrint,
@@ -136,9 +136,9 @@ export function ShareChatLink({
       : null;
   return (
     <div>
-      <CenteredSubheading>
+      <Text as="h2" scale="xl" weight="semibold" layout="center">
         <Trans id="uD5_Z-" />
-      </CenteredSubheading>
+      </Text>
       {"typingmind" === text ? (
         <CloudShare
           chatData={chatData}
@@ -158,103 +158,146 @@ export function ShareChatLink({
               <FeatureUpgradeNotice />
             </div>
           ) : (
-            <div className="text-lg font-semibold text-center">
+            <Stack textAlign="center" weight="semibold" className="text-lg">
               <Trans id="D0hPsf" />
-            </div>
+            </Stack>
           )}
           <div className="my-4">
-            <div className="grid grid-cols-2 gap-4 items-center">
-              <RowEnd>
-                <PrimaryButton
+            <Stack layout="grid" align="center" gap="4" className="grid-cols-2">
+              <Stack layout="row" align="center" justify="end">
+                <Button
                   data-element-id="share-chat-secret-link-button"
                   disabled={isDisabled}
                   onClick={() => setText("typingmind")}
+                  variant="primary"
+                  rounded="md"
+                  weight="medium"
+                  layout="inlineRow"
+                  gap="space1"
+                  focusRing
+                  scale="sm"
+                  padding="md"
                 >
                   <CloudIcon className="h-5 w-5" />
                   <span>
                     <Trans id="WNypG5" />
                   </span>
-                </PrimaryButton>
-              </RowEnd>
+                </Button>
+              </Stack>
               <div>
                 <Trans id="qedMtm" />
               </div>
-              <RowEnd>
-                <PrimaryButton
+              <Stack layout="row" align="center" justify="end">
+                <Button
                   data-element-id="share-chat-markdown-button"
                   disabled={isDisabled}
                   onClick={() => setText("text")}
+                  variant="primary"
+                  rounded="md"
+                  weight="medium"
+                  layout="inlineRow"
+                  gap="space1"
+                  focusRing
+                  scale="sm"
+                  padding="md"
                 >
                   <DocumentTextIcon className="h-5 w-5" />
                   <span>
                     <Trans id="yJvxHg" />
                   </span>
-                </PrimaryButton>
-              </RowEnd>
+                </Button>
+              </Stack>
               <div>
                 <Trans id="TwWdwu" />
               </div>
-              <RowEnd>
-                <PrimaryButton
+              <Stack layout="row" align="center" justify="end">
+                <Button
                   data-element-id="share-chat-json-button"
                   disabled={isDisabled}
                   onClick={() => setText("json-fine-tune")}
+                  variant="primary"
+                  rounded="md"
+                  weight="medium"
+                  layout="inlineRow"
+                  gap="space1"
+                  focusRing
+                  scale="sm"
+                  padding="md"
                 >
                   <JsonFileIcon className="h-5 w-5" />
                   <span>
                     <Trans id="B2Zb_F" />
                   </span>
-                </PrimaryButton>
-              </RowEnd>
+                </Button>
+              </Stack>
               <div>
                 <Trans
                   id="XJyskP"
                   components={{
                     0: (
-                      <ShareChatFineTuningDocsLink
+                      <TextLink
+                        data-element-id="share-chat-fine-tuning-docs-link"
                         href="https://platform.openai.com/docs/guides/fine-tuning/fine-tuning-examples"
                         target="_blank"
                         rel="noopener noreferrer"
+                        variant="link"
+                        weight="semibold"
                       />
                     ),
                   }}
                 />
               </div>
-              <RowEnd>
-                <PrimaryButton
+              <Stack layout="row" align="center" justify="end">
+                <Button
                   data-element-id="share-chat-html-button"
                   disabled={isDisabled}
                   onClick={() => setText("html")}
+                  variant="primary"
+                  rounded="md"
+                  weight="medium"
+                  layout="inlineRow"
+                  gap="space1"
+                  focusRing
+                  scale="sm"
+                  padding="md"
                 >
                   <DocumentTextIcon className="h-5 w-5" />
                   <span>
                     <Trans id="94nlq2" />
                   </span>
-                </PrimaryButton>
-              </RowEnd>
+                </Button>
+              </Stack>
               <div>
                 <Trans id="5zYChD" />
               </div>
               {!IS_TYPINGMIND_MAC_APP && (
                 <ReactJsxRuntime.Fragment>
-                  <RowEnd>
-                    <PrimaryButton
+                  <Stack layout="row" align="center" justify="end">
+                    <Button
                       data-element-id="share-chat-print-button"
                       disabled={isDisabled}
                       onClick={onPrint}
+                      variant="primary"
+                      rounded="md"
+                      weight="medium"
+                      layout="inlineRow"
+                      gap="space1"
+                      focusRing
+                      scale="sm"
+                      padding="md"
                     >
                       <PdfFileIcon className="h-5 w-5" />
                       <span>
                         <Trans id="R3vQ4L" />
                       </span>
-                    </PrimaryButton>
-                  </RowEnd>
+                    </Button>
+                  </Stack>
                   <div>
                     <Trans id="8AUk5H" />
                   </div>
                 </ReactJsxRuntime.Fragment>
               )}
-            </div>
+            </Stack>
           </div>
         </div>
       )}

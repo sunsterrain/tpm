@@ -6,8 +6,7 @@ import * as React from "react";
 import { toast } from "react-hot-toast";
 import { createImageThumbnail } from "../ChatUtilities.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
-import { ImageUploadButton } from "../components/buttons/ImageUploadButton.jsx";
-import { HiddenInput } from "../components/forms/Inputs.jsx";
+import { Button } from "../components/ui/Button.jsx";
 function UploadIcon({
   className = "",
   width = "18px",
@@ -152,8 +151,19 @@ function ImageUploader({
     };
   return (
     <ReactJsxRuntime.Fragment>
-      <ImageUploadButton
+      <Button
+        data-element-id="image-upload-button"
         type="button"
+        mutedWhenDisabled
+        rounded="tenPx"
+        weight="normal"
+        layout="row"
+        gap="2"
+        transition="colors"
+        scale="base"
+        padding="chip"
+        noShrink
+        className="disabled:hover:bg-transparent data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 w-fit py-2.5 sm:text-sm active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 disabled:events-none"
         onClick={() => {
           inputRef.current?.click();
         }}
@@ -174,11 +184,12 @@ function ImageUploader({
             </span>
           </ReactJsxRuntime.Fragment>
         )}
-      </ImageUploadButton>
-      <HiddenInput
+      </Button>
+      <input
         data-element-id="image-upload-file-input"
         ref={inputRef}
         type="file"
+        className="hidden"
         disabled={isDisabled}
         onChange={handleChange}
         accept="image/jpeg,image/jpg,image/png,image/gif,image/webp"

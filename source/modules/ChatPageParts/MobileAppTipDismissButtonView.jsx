@@ -13,7 +13,7 @@ import { useServerHostConfig } from "../state/ServerHostConfigContext.jsx";
 import { Transition } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import { Stack2 } from "../components/layout/Stack.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function MobileAppTipDismissButtonView({ requestShowTip }) {
   let [show, setShow] = React.useState(false),
     [installMobileTipDismissed, setInstallMobileTipDismissed] =
@@ -47,7 +47,7 @@ export function MobileAppTipDismissButtonView({ requestShowTip }) {
         )}
       >
         <div className={""}>
-          <div className="flex items-center justify-between mb-2">
+          <Stack layout="row" align="center" justify="between" className="mb-2">
             <div className="font-semibold text-gray-800">
               <Trans id="eWFzVe" />
             </div>
@@ -63,8 +63,8 @@ export function MobileAppTipDismissButtonView({ requestShowTip }) {
             >
               <CloseIcon className="w-5 h-5 text-gray-500 hover:text-gray-700" />
             </button>
-          </div>
-          <div className="flex items-center justify-center gap-2 w-full">
+          </Stack>
+          <Stack layout="row" align="center" justify="center" gap="2" fullWidth>
             <img
               src="/assets/mobile-qr.webp"
               alt={i18n._({
@@ -72,7 +72,7 @@ export function MobileAppTipDismissButtonView({ requestShowTip }) {
               })}
               className="w-24 h-24 mx-auto shrink-0"
             />
-            <Stack2>
+            <Stack space="2">
               <div className="text-sm text-gray-800">
                 <Trans id="VIBRY9" />
               </div>
@@ -80,8 +80,8 @@ export function MobileAppTipDismissButtonView({ requestShowTip }) {
                 <span>typingmind.com/mobile</span>
                 <CopyContentButton content="https://www.typingmind.com/mobile" />
               </div>
-            </Stack2>
-          </div>
+            </Stack>
+          </Stack>
         </div>
       </div>
     </Transition>

@@ -17,7 +17,9 @@ import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { PromptLibraryComboboxPreviewButton } from "../components/buttons/PromptLibraryComboboxPreviewButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
   let callback = OrganizationUsageMetricsHook(),
     [items, callback2] = SyncResponseParser(null),
@@ -101,18 +103,24 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
         }
       }}
     >
-      <div className="antialiased flex flex-col gap-2">
+      <Stack layout="column" gap="2" className="antialiased">
         {matches ? (
           <p className="text-center text-red-600 dark:text-red-500 py-4">
             <Trans id="m1DS6L" />
           </p>
         ) : items2?.length < 1 ? (
-          <p className="text-sm text-center text-slate-600 dark:text-slate-400 p-4">
+          <Text as="p" tone="body" scale="sm" layout="center" className="p-4">
             <Trans id="10ZdnN" />
-          </p>
+          </Text>
         ) : (
           <ReactJsxRuntime.Fragment>
-            <div className="w-full inline-flex items-center relative h-[44px]">
+            <Stack
+              layout="inline"
+              align="center"
+              fullWidth
+              position="relative"
+              className="h-[44px]"
+            >
               <ComboboxInput
                 data-element-id="prompt-library-combobox-search-input"
                 className="ps-9 border-none w-full h-full focus:ring-2 focus:ring-blue-600 bg-slate-100 dark:bg-slate-950 rounded-xl p-2 text-slate-900 dark:text-white dark:placeholder:text-slate-400 placeholder:text-slate-600 text-base font-normal leading-normal"
@@ -138,7 +146,7 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
                 className="dark:text-slate-400 text-slate-600 absolute self-center start-2 h-5 w-5 shrink-0"
                 aria-hidden="true"
               />
-            </div>
+            </Stack>
             <div className="custom-scrollbar h-48 overflow-auto">
               <ComboboxOptions
                 data-element-id="prompt-library-combobox-list"
@@ -172,17 +180,31 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
                         value={item}
                         key={item.id}
                       >
-                        <div className="group flex items-center justify-between gap-2">
-                          <div className="p-2 truncate flex items-center justify-start text-start gap-2">
+                        <Stack
+                          layout="row"
+                          align="center"
+                          justify="between"
+                          gap="2"
+                          className="group"
+                        >
+                          <Stack
+                            layout="row"
+                            align="center"
+                            justify="start"
+                            gap="2"
+                            padding="2"
+                            className="truncate text-start"
+                          >
                             <div className="text-slate-900 dark:text-white text-base font-normal leading-normal flex-shrink-0 truncate w-fit">
                               {item.title}
                             </div>
                             <div className="text-xs text-slate-600 dark:text-slate-400 font-normal truncate w-full">
                               {item.description}
                             </div>
-                          </div>
+                          </Stack>
                           <div className="group-hover:opacity-100 opacity-100 sm:opacity-0 p-1">
-                            <PromptLibraryComboboxPreviewButton
+                            <Button
+                              data-element-id="prompt-library-combobox-preview-button"
                               data-element-key={item.id}
                               onClick={(event) => {
                                 event.stopPropagation();
@@ -191,12 +213,24 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
                               onPointerDown={(event) => {
                                 event.preventDefault();
                               }}
+                              variant="menu"
+                              mutedWhenDisabled
+                              slateOutline
+                              rounded="lg"
+                              layout="inlineCenter"
+                              gap="1.5"
+                              transition="colors"
+                              scale="xs"
+                              padding="iconMd"
+                              align="center"
+                              antialiased
+                              outlineOffset
                             >
                               <EyeIcon className="w-4 h-4 shrink-0" />
                               <Trans id="rdUucN" />
-                            </PromptLibraryComboboxPreviewButton>
+                            </Button>
                           </div>
-                        </div>
+                        </Stack>
                       </ComboboxOption>
                     ))}
                   </div>
@@ -205,7 +239,7 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
             </div>
           </ReactJsxRuntime.Fragment>
         )}
-      </div>
+      </Stack>
     </Combobox>
   );
 }

@@ -8,8 +8,8 @@ import {
 } from "../chat/WebSearchActionLabels.jsx";
 import { getProviderTools } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import { WebsearchCallsBlock } from "../components/layout/WebsearchCallsBlock.jsx";
-import { SemiboldText } from "../components/text/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function WebsearchCallsBlockView({ calls }) {
   let { i18n, _: _ } = useLingui(),
     items = Array.isArray(calls) ? calls.filter(Boolean) : [];
@@ -19,7 +19,7 @@ export function WebsearchCallsBlockView({ calls }) {
       (item) => "PROVIDER_WEB_SEARCH" === item.providerToolID,
     ) || null;
   return (
-    <WebsearchCallsBlock>
+    <div data-element-id="websearch-calls-block" className="mb-2">
       {items.map((item, index) => {
         let description2 =
             "string" == typeof item?.description ? item.description : "",
@@ -112,30 +112,45 @@ export function WebsearchCallsBlockView({ calls }) {
                 i18n,
               });
         return (
-          <div
-            className="flex items-center justify-start gap-2 w-full mb-2"
+          <Stack
+            layout="row"
+            align="center"
+            justify="start"
+            gap="2"
+            fullWidth
+            className="mb-2"
             key={item?.id || `${index}:${query2 || description2}`}
           >
             <div className="w-5 h-5 bg-gray-200 rounded-md flex-none flex items-center justify-center text-gray-500 transition-all group dark:bg-gray-700 overflow-hidden">
               <PluginIcon size="extra-small" plugin={found} />
             </div>
-            <div className="text-xs text-slate-600 dark:text-slate-400 truncate w-full flex items-center justify-start gap-2">
-              <SemiboldText>
+            <Stack
+              layout="row"
+              align="center"
+              justify="start"
+              gap="2"
+              fullWidth
+              textSize="xs"
+              className="text-slate-600 dark:text-slate-400 truncate"
+            >
+              <Text as="span" weight="semibold">
                 {found?.title || <Trans id="waaE9P" />}
-              </SemiboldText>
-              <span
+              </Text>
+              <Text
+                as="span"
                 style={{
                   fontFeatureSettings: "tnum",
                   fontVariantNumeric: "tabular-nums",
                 }}
-                className="italic truncate"
+                truncate
+                italic
               >
                 {value}
-              </span>
-            </div>
-          </div>
+              </Text>
+            </Stack>
+          </Stack>
         );
       })}
-    </WebsearchCallsBlock>
+    </div>
   );
 }

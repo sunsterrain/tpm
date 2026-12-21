@@ -21,9 +21,8 @@ import { DialogTitle } from "@headlessui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { FirstSyncProgressBar } from "../components/layout/FirstSyncProgressBar.jsx";
-import { FirstSyncSteps } from "../components/layout/FirstSyncSteps.jsx";
-import { FirstSyncReloadButton } from "../components/buttons/FirstSyncReloadButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function InitialSync({ active, failedHint, footer: footer2 }) {
   let { i18n } = useLingui(),
     serverHostConfig = useServerHostConfig(),
@@ -89,7 +88,7 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
   return (
     <ReactJsxRuntime.Fragment>
       {"error" === syncStatus ? (
-        <div className="flex flex-col items-center text-center">
+        <Stack layout="column" align="center" textAlign="center">
           <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400">
             <AlertCircleIcon width="24px" height="24px" />
           </div>
@@ -103,9 +102,9 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
             {syncError}
           </p>
           {failedHint ? (
-            <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">
+            <Text as="p" tone="grayMuted" scale="sm" className="mt-3">
               {failedHint}
-            </p>
+            </Text>
           ) : null}
           <ThemedButton
             data-element-id="first-sync-retry-button"
@@ -121,10 +120,10 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
               <Trans id="KDw4GX" />
             </span>
           </ThemedButton>
-        </div>
+        </Stack>
       ) : (
         <ReactJsxRuntime.Fragment>
-          <div className="flex flex-col items-center text-center">
+          <Stack layout="column" align="center" textAlign="center">
             <img
               src={serverHostConfig.logoURL || "/logo.png"}
               alt={serverHostConfig.name}
@@ -136,12 +135,18 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
             >
               <Trans id="5g8jp2" />
             </DialogTitle>
-            <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+            <Text as="p" tone="grayMuted" scale="sm" className="mt-2">
               <Trans id="f3iIx7" />
-            </p>
-          </div>
+            </Text>
+          </Stack>
           <div className="mt-8">
-            <div className="flex min-h-[30px] items-end justify-between gap-4">
+            <Stack
+              layout="row"
+              align="end"
+              justify="between"
+              gap="4"
+              className="min-h-[30px]"
+            >
               <span className="text-3xl font-semibold leading-none tabular-nums text-gray-900 dark:text-white">
                 {matches2
                   ? i18n.number(value2 / 100, {
@@ -149,7 +154,7 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
                     })
                   : null}
               </span>
-              <span className="text-end text-sm text-gray-500 dark:text-gray-400">
+              <Text as="span" tone="grayMuted" scale="sm" className="text-end">
                 {(() => {
                   if (matches) return <Trans id="e8n_SQ" />;
                   if (!matches2) return <Trans id="JD3In6" />;
@@ -176,9 +181,9 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
                     />
                   );
                 })()}
-              </span>
-            </div>
-            <FirstSyncProgressBar
+              </Text>
+            </Stack>
+            <div
               role="progressbar"
               aria-label={CoreI18n._({
                 id: "MJfnS3",
@@ -186,6 +191,8 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={matches2 ? value2 : void 0}
+              data-element-id="first-sync-progress-bar"
+              className="relative mt-3 h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-800"
             >
               {matches2 ? (
                 <div
@@ -197,9 +204,9 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
               ) : (
                 <div className="indeterminate-progress absolute inset-y-0 start-0 w-1/3 rounded-full bg-blue-600" />
               )}
-            </FirstSyncProgressBar>
+            </div>
           </div>
-          <FirstSyncSteps>
+          <ol data-element-id="first-sync-steps" className="mt-6 space-y-3">
             {visibleSyncPhases.map((visibleSyncPhase, index2) => {
               let value = (({ stepIndex, currentPhaseIndex }) =>
                 stepIndex < currentPhaseIndex
@@ -215,7 +222,12 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
                   className="flex items-center gap-3 text-sm"
                   key={visibleSyncPhase}
                 >
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center">
+                  <Text
+                    as="span"
+                    layout="row"
+                    noShrink
+                    className="h-5 w-5 justify-center"
+                  >
                     {"done" === value ? (
                       <CheckCircleFilledIcon
                         width="20px"
@@ -227,7 +239,7 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
                     ) : (
                       <span className="block h-[17px] w-[17px] rounded-full border-2 border-gray-200 dark:border-gray-700" />
                     )}
-                  </span>
+                  </Text>
                   <span
                     className={joinClassNames(
                       "flex-1",
@@ -246,7 +258,7 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
                     )}
                   </span>
                   {"active" === value ? (
-                    <span className="tabular-nums text-gray-500 dark:text-gray-400">
+                    <Text as="span" tone="grayMuted" className="tabular-nums">
                       {(() => {
                         let value3 = i18n.number(progress.completedChats);
                         if (progress.totalChats > 0) {
@@ -266,21 +278,23 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
                           ? value3
                           : null;
                       })()}
-                    </span>
+                    </Text>
                   ) : null}
                 </li>
               );
             })}
-          </FirstSyncSteps>
+          </ol>
           {isStalled && !matches ? (
             <div className="mt-6 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:bg-amber-500/10 dark:text-amber-200">
               <Trans id="6vhi7n" />{" "}
-              <FirstSyncReloadButton
+              <button
+                data-element-id="first-sync-reload-button"
                 type="button"
                 onClick={() => window.location.reload()}
+                className="font-semibold underline underline-offset-2"
               >
                 <Trans id="U_eBjN" />
-              </FirstSyncReloadButton>
+              </button>
             </div>
           ) : null}
         </ReactJsxRuntime.Fragment>

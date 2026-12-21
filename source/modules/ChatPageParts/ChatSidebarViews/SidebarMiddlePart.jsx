@@ -24,6 +24,8 @@ import {
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import * as React from "react";
 import { SetFolderOpenStateSetFolderListView } from "../SetFolderOpenStateSetFolderListView.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 export function renderSidebarMiddlePart({
   chatsLoaded,
   K: K10,
@@ -148,7 +150,13 @@ export function renderSidebarMiddlePart({
                 {tr2.filter((item) => !item.parentID).length}
               </span>
             </span>
-            <div className="jsx-7078ffb922cb3c38  flex items-center justify-center px-2 gap-2">
+            <Stack
+              layout="row"
+              align="center"
+              justify="center"
+              gap="2"
+              className="jsx-7078ffb922cb3c38 px-2"
+            >
               <SidebarThemedIconButton
                 onClick={(event) => {
                   let text;
@@ -291,23 +299,23 @@ export function renderSidebarMiddlePart({
                   </MenuItems>
                 </Transition>
               </Menu>
-            </div>
+            </Stack>
           </div>
         )}
         {0 === filteredChats.length && 0 === asArray(folderList4).length ? (
           K10 ? (
             <div className="jsx-7078ffb922cb3c38 space-y-1 text-gray-500 text-center my-2">
-              <p className="jsx-7078ffb922cb3c38 text-sm">
+              <Text as="p" scale="sm" className="jsx-7078ffb922cb3c38">
                 <Trans id="Ev2r9A" />
-              </p>
-              <p className="jsx-7078ffb922cb3c38 text-xs">
+              </Text>
+              <Text as="p" scale="xs" className="jsx-7078ffb922cb3c38">
                 <Trans
                   id="tSEkZI"
                   values={{
                     searchKeyword: K10,
                   }}
                 />
-              </p>
+              </Text>
             </div>
           ) : (
             <div
@@ -321,12 +329,12 @@ export function renderSidebarMiddlePart({
                 ) || "")
               }
             >
-              <p className="jsx-7078ffb922cb3c38 text-sm">
+              <Text as="p" scale="sm" className="jsx-7078ffb922cb3c38">
                 <Trans id="nfEdoc" />
-              </p>
-              <p className="jsx-7078ffb922cb3c38 text-xs">
+              </Text>
+              <Text as="p" scale="xs" className="jsx-7078ffb922cb3c38">
                 <Trans id="zOYG6Z" />
-              </p>
+              </Text>
             </div>
           )
         ) : null}

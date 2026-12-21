@@ -17,8 +17,8 @@ import { uuidv4 } from "../state/UuidUtilities.jsx";
 import { ModelSelector } from "../providers/ModelSelector.jsx";
 import { PluginIcon } from "../plugins/PluginIcon.jsx";
 import { DocumentUploadAndTextInput } from "../attachments/DocumentUploadAndTextInput.jsx";
-import { Stack1 } from "../components/layout/Stack.jsx";
-import { RowEnd } from "../components/layout/Row.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 function EmbeddedChat({
   plugins = [],
   pluginsUserSettings = {},
@@ -166,30 +166,41 @@ function EmbeddedChat({
         }}
       >
         {plugins.length || showModelPicker ? (
-          <div className="flex items-center justify-between gap-4 flex-wrap">
+          <Stack layout="wrap" align="center" justify="between" gap="4">
             {plugins.length ? (
-              <Stack1>
-                <div className="text-xs font-semibold">
+              <Stack space="1">
+                <Stack textSize="xs" weight="semibold">
                   <Trans id="SQGxEV" />
-                </div>
-                <div className="flex items-center justify-start gap-4 flex-wrap">
+                </Stack>
+                <Stack layout="wrap" align="center" justify="start" gap="4">
                   {plugins.map((plugin) => (
-                    <div
-                      className="text-sm text-slate-500 inline-flex items-center justify-start gap-2"
+                    <Stack
+                      layout="inline"
+                      align="center"
+                      justify="start"
+                      gap="2"
+                      textSize="sm"
+                      className="text-slate-500"
                       key={plugin.uuid}
                     >
                       <PluginIcon plugin={plugin} />
                       <span>{plugin.title}</span>
-                    </div>
+                    </Stack>
                   ))}
-                </div>
-              </Stack1>
+                </Stack>
+              </Stack>
             ) : (
               <div />
             )}
             {showModelPicker ? (
-              <RowEnd>
-                <div className="flex items-center justify-end gap-2 max-w-sm">
+              <Stack layout="row" align="center" justify="end">
+                <Stack
+                  layout="row"
+                  align="center"
+                  justify="end"
+                  gap="2"
+                  className="max-w-sm"
+                >
                   <ModelSelector
                     model={model}
                     setModel={(model2) => {
@@ -220,10 +231,10 @@ function EmbeddedChat({
                   >
                     <BroomIcon className="w-5 h-5" />
                   </ThemedButton>
-                </div>
-              </RowEnd>
+                </Stack>
+              </Stack>
             ) : null}
-          </div>
+          </Stack>
         ) : null}
         <div
           ref={divRef}
@@ -253,7 +264,9 @@ function EmbeddedChat({
           ))}
           {state2 ? (
             <div className="px-4 py-2 bg-red-100 text-red-800 rounded-lg mb-2">
-              <p className="text-sm">{state2}</p>
+              <Text as="p" scale="sm">
+                {state2}
+              </Text>
             </div>
           ) : null}
           {isDisabled ? (

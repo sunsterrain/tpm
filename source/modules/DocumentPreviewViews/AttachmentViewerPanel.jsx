@@ -18,9 +18,8 @@ import {
 } from "../ui/TabButtonStyles.jsx";
 import { FILE_FORMAT } from "../attachments/FileFormatAndMimeUtilities.jsx";
 import { AttachmentTypeIcon } from "../attachments/AttachmentTypeIcon.jsx";
-import { AttachmentViewerPanel } from "../components/layout/AttachmentViewerPanel.jsx";
-import { AttachmentViewerAudio } from "../components/media/AttachmentViewerAudio.jsx";
-import { AttachmentViewerVideo } from "../components/media/AttachmentViewerVideo.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function renderAttachmentViewerPanel({
   el,
   ea: ea2,
@@ -64,17 +63,33 @@ export function renderAttachmentViewerPanel({
   attachment,
 }) {
   return (
-    <AttachmentViewerPanel
+    <section
+      data-element-id="attachment-viewer-panel"
       aria-label={i18n._({
         id: "di2vMr",
       })}
+      className="flex h-full min-h-0 flex-col border-s border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white"
     >
       <div className="flex shrink-0 items-center gap-1 border-b border-slate-200 dark:border-slate-700 px-3 py-1 pt-safe-offset-1">
-        <div className="flex min-w-0 flex-1 items-baseline gap-2.5">
-          <h2 className="min-w-0 truncate text-sm font-semibold" title={el}>
+        <Stack layout="row" grow minZero className="items-baseline gap-2.5">
+          <Text
+            as="h2"
+            scale="sm"
+            weight="semibold"
+            truncate
+            className="min-w-0"
+            title={el}
+          >
             {el}
-          </h2>
-          <p className="max-w-[45%] shrink-0 truncate text-xs leading-5 text-slate-500 dark:text-slate-400">
+          </Text>
+          <Text
+            as="p"
+            tone="soft"
+            scale="xs"
+            truncate
+            noShrink
+            className="max-w-[45%] leading-5"
+          >
             {ea2 ||
               (et2
                 ? i18n._({
@@ -122,10 +137,10 @@ export function renderAttachmentViewerPanel({
                 {es2.height}
               </ReactJsxRuntime.Fragment>
             ) : null}
-          </p>
-        </div>
+          </Text>
+        </Stack>
         {V10 ? (
-          <div
+          <Stack
             role="group"
             aria-label={
               ee2
@@ -136,7 +151,10 @@ export function renderAttachmentViewerPanel({
                     id: "UqpbFs",
                   })
             }
-            className="flex shrink-0 items-center text-sm"
+            layout="row"
+            align="center"
+            noShrink
+            textSize="sm"
           >
             <button
               data-element-id="attachment-viewer-previous-page-button"
@@ -207,7 +225,7 @@ export function renderAttachmentViewerPanel({
             >
               <ChevronRightIcon className="h-4 w-4" />
             </button>
-          </div>
+          </Stack>
         ) : null}
         {eu2 && "error" !== I10 ? (
           <button
@@ -322,13 +340,19 @@ export function renderAttachmentViewerPanel({
         </div>
       ) : null}
       {loading ? (
-        <div
+        <Stack
           role="status"
-          className="flex min-h-0 flex-1 items-center justify-center gap-2 bg-slate-100 text-sm dark:bg-zinc-800"
+          layout="row"
+          align="center"
+          justify="center"
+          gap="2"
+          grow
+          textSize="sm"
+          className="min-h-0 bg-slate-100 dark:bg-zinc-800"
         >
           <LoadingSpinner />
           <Trans id="nSgEqx" />
-        </div>
+        </Stack>
       ) : en2 && "error" !== I10 && (et2 || ed2 ? value2 : ei2) ? (
         et2 ? (
           <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto bg-slate-100 p-4 dark:bg-zinc-800">
@@ -342,17 +366,21 @@ export function renderAttachmentViewerPanel({
         ) : ed2 ? (
           <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto bg-slate-100 p-4 dark:bg-zinc-800">
             {$10 === FILE_FORMAT.AUDIO ? (
-              <AttachmentViewerAudio
+              <audio
+                data-element-id="attachment-viewer-audio"
                 controls={true}
                 src={value2}
                 onError={ew2}
+                className="w-full max-w-md"
               />
             ) : (
-              <AttachmentViewerVideo
+              <video
+                data-element-id="attachment-viewer-video"
                 controls={true}
                 playsInline={true}
                 src={value2}
                 onError={ew2}
+                className="max-h-full max-w-full rounded-lg bg-black"
               />
             )}
           </div>
@@ -389,13 +417,19 @@ export function renderAttachmentViewerPanel({
               />
             ) : null}
             {"loading" === I10 ? (
-              <div
+              <Stack
                 role="status"
-                className="absolute inset-0 flex items-center justify-center gap-2 bg-slate-100 text-sm dark:bg-zinc-800"
+                layout="row"
+                align="center"
+                justify="center"
+                gap="2"
+                position="absolute"
+                textSize="sm"
+                className="inset-0 bg-slate-100 dark:bg-zinc-800"
               >
                 <LoadingSpinner />
                 <Trans id="nSgEqx" />
-              </div>
+              </Stack>
             ) : null}
           </div>
         )
@@ -405,8 +439,15 @@ export function renderAttachmentViewerPanel({
             <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-slate-400">
               <AttachmentTypeIcon attachment={attachment} className="h-8 w-8" />
             </div>
-            <h3 className="break-words text-base font-semibold">{el}</h3>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            <Text
+              as="h3"
+              scale="base"
+              weight="semibold"
+              className="break-words"
+            >
+              {el}
+            </Text>
+            <Text as="p" tone="soft" scale="sm" className="mt-1">
               {ea2 ||
                 i18n._({
                   id: "J2eKUI",
@@ -417,8 +458,8 @@ export function renderAttachmentViewerPanel({
                   {formatBytes(es2.size)}
                 </ReactJsxRuntime.Fragment>
               ) : null}
-            </p>
-            <p className="mt-5 text-sm leading-6 text-slate-500 dark:text-slate-400">
+            </Text>
+            <Text as="p" tone="soft" scale="sm" className="mt-5 leading-6">
               {en2 ? (
                 "error" === I10 ? (
                   <Trans id="PCZK5_" />
@@ -428,7 +469,7 @@ export function renderAttachmentViewerPanel({
               ) : (
                 <Trans id="qbtVHf" />
               )}
-            </p>
+            </Text>
             {en2 ? (
               <ThemedButton
                 data-element-id="attachment-viewer-fallback-download-button"
@@ -448,6 +489,6 @@ export function renderAttachmentViewerPanel({
           </div>
         </div>
       )}
-    </AttachmentViewerPanel>
+    </section>
   );
 }

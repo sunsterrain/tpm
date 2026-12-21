@@ -10,11 +10,8 @@ import { trackVercelEvent } from "../Account.jsx";
 import { i18n } from "@lingui/core";
 import { Transition } from "@headlessui/react";
 import { Trans } from "@lingui/react";
-import { RowTop3 } from "../components/layout/Row.jsx";
-import { ReferralPopupSnoozeButton } from "../components/buttons/ReferralPopupSnoozeButton.jsx";
-import { ReferralPopupLinkInput } from "../components/forms/ReferralPopupLinkInput.jsx";
-import { ReferralPopupCopyLinkButton } from "../components/buttons/ReferralPopupCopyLinkButton.jsx";
-import { ReferralPopupDismissButton } from "../components/buttons/ReferralPopupDismissButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
   let encodeURIComponentResult,
     encodeURIComponentResult2,
@@ -72,55 +69,66 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
         aria-labelledby="referral-tip-title"
       >
         <div className="p-4 sm:p-5">
-          <RowTop3>
+          <Stack layout="row" align="start" gap="3">
             <div className="w-10 h-10 flex-shrink-0 rounded-xl bg-blue-50 dark:bg-blue-500/10 flex items-center justify-center text-blue-600 dark:text-blue-400">
               <GiftIcon width="20px" height="20px" />
             </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-start justify-between gap-2">
-                <h3
+            <Stack grow minZero>
+              <Stack layout="row" align="start" justify="between" gap="2">
+                <Text
+                  as="h3"
                   id="referral-tip-title"
-                  className="text-base font-bold tracking-tight text-slate-900 dark:text-white leading-tight"
+                  tone="strong"
+                  scale="base"
+                  weight="bold"
+                  className="tracking-tight leading-tight"
                 >
                   <Trans id="LZs-zg" />
-                </h3>
-                <ReferralPopupSnoozeButton
+                </Text>
+                <button
+                  data-element-id="referral-popup-snooze-button"
                   type="button"
                   onClick={onSnooze}
                   data-tooltip-id="global"
                   data-tooltip-content={i18n._({
                     id: "Dd7YLj",
                   })}
+                  className="-me-1 -mt-1 p-1 rounded-md text-slate-400 hover:text-slate-700 dark:text-slate-500 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors focus-visible:outline-blue-600"
                   aria-label={i18n._({
                     id: "yz7wBu",
                   })}
                 >
                   <CloseIcon className="w-4 h-4" />
-                </ReferralPopupSnoozeButton>
-              </div>
+                </button>
+              </Stack>
               <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                 <Trans
                   id="coArP_"
                   components={{
-                    0: (
-                      <span className="font-semibold text-slate-900 dark:text-white" />
-                    ),
+                    0: <Text as="span" tone="strong" weight="semibold" />,
                   }}
                 />
               </p>
-            </div>
-          </RowTop3>
+            </Stack>
+          </Stack>
           <div className="mt-4 relative">
-            <ReferralPopupLinkInput
+            <input
+              data-element-id="referral-popup-link-input"
               ref={inputRef}
               type="text"
               readOnly={true}
               value={link2}
               onClick={(event) => event.target.select()}
+              className="bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white text-xs sm:text-sm ps-3 pe-20 focus:ring-blue-600 focus:ring-2 border-none rounded-lg h-10 w-full font-mono truncate"
             />
-            <ReferralPopupCopyLinkButton type="button" onClick={handleClick}>
+            <button
+              data-element-id="referral-popup-copy-link-button"
+              type="button"
+              onClick={handleClick}
+              className="absolute end-1 top-1 bottom-1 px-2.5 inline-flex items-center justify-center rounded-md text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/10 active:bg-slate-300 dark:active:bg-white/15 transition-colors focus-visible:outline-blue-600"
+            >
               <CopyIcon className="w-3.5 h-3.5" />
-              <span className="ms-1.5 text-xs font-semibold">
+              <Text as="span" scale="xs" weight="semibold" className="ms-1.5">
                 {flag
                   ? i18n._({
                       id: "PiH3UR",
@@ -128,8 +136,8 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
                   : i18n._({
                       id: "he3ygx",
                     })}
-              </span>
-            </ReferralPopupCopyLinkButton>
+              </Text>
+            </button>
           </div>
           <div className="mt-3 grid grid-cols-3 gap-2">
             <button
@@ -199,12 +207,14 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
                 }}
               />
             </div>
-            <ReferralPopupDismissButton
+            <button
+              data-element-id="referral-popup-dismiss-button"
               type="button"
               onClick={onDismissForever}
+              className="text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 font-medium focus-visible:outline-blue-600 transition-colors"
             >
               <Trans id="VbN7mk" />
-            </ReferralPopupDismissButton>
+            </button>
           </div>
         </div>
       </div>

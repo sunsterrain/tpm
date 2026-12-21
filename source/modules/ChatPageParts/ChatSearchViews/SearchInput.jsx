@@ -16,14 +16,12 @@ import {
 import { i18n as CoreI18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { Stack1, Stack4 } from "../../components/layout/Stack.jsx";
-import { StickyListHeader } from "../../components/surfaces/Lists.jsx";
-import { OrangeDot } from "../../components/surfaces/Dots.jsx";
-import { SearchActionPinButton } from "../../components/buttons/SearchActionPinButton.jsx";
-import { SearchToggleActionItem } from "../../components/layout/SearchToggleActionItem.jsx";
-import { ScreenReaderOnly } from "../../components/text/Text.jsx";
-import { SearchToggleActionPinButton } from "../../components/buttons/SearchToggleActionPinButton.jsx";
-import { KeyboardKey } from "../../components/surfaces/Cards.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Text } from "../../components/ui/Text.jsx";
+import { StickyListHeader } from "../../components/common/StickyListHeader.jsx";
+import { OrangeDot } from "../../components/common/OrangeDot.jsx";
+import { Button } from "../../components/ui/Button.jsx";
+import { KeyboardKey } from "../../components/common/KeyboardKey.jsx";
 export function renderSearchInput({
   G: G10,
   onSelected,
@@ -63,7 +61,7 @@ export function renderSearchInput({
       }}
     >
       {({ activeOption }) => (
-        <div className="flex flex-col gap-2 max-h-[calc(100vh-200px)]">
+        <Stack layout="column" gap="2" className="max-h-[calc(100vh-200px)]">
           {isChatFeatureEnabled("commandK", chatFeatures) ? (
             <div className="flex-shrink-0 antialiased rounded-xl relative h-11 flex items-center">
               <ComboboxInput
@@ -99,20 +97,20 @@ export function renderSearchInput({
               {N10.length >= 1 ? (
                 <div className="h-[300px] mt-2">
                   {N10.length < 2 ? (
-                    <p className="text-center text-slate-500 dark:text-slate-400">
+                    <Text as="p" tone="soft" layout="center">
                       <Trans id="4elSI1" />
-                    </p>
+                    </Text>
                   ) : value.filteredChats?.length ||
                     value2.prompts?.length ||
                     value2.characters?.length ||
                     R10.length ? (
-                    <Stack4>
+                    <Stack space="4">
                       {R10.length > 0 && (
                         <div>
                           <StickyListHeader>
                             <Trans id="__nm2_" />
                           </StickyListHeader>
-                          <Stack1>
+                          <Stack space="1">
                             {R10.map((item) => (
                               <div key={item.id}>
                                 <ComboboxOption
@@ -133,7 +131,7 @@ export function renderSearchInput({
                                 </ComboboxOption>
                               </div>
                             ))}
-                          </Stack1>
+                          </Stack>
                         </div>
                       )}
                       {value2.prompts?.length > 0 && (
@@ -141,7 +139,7 @@ export function renderSearchInput({
                           <StickyListHeader>
                             <Trans id="Qmr3jO" />
                           </StickyListHeader>
-                          <Stack1>
+                          <Stack space="1">
                             {value2.prompts.map((prompt) => (
                               <div key={prompt.id}>
                                 <ComboboxOption
@@ -168,7 +166,7 @@ export function renderSearchInput({
                                 </ComboboxOption>
                               </div>
                             ))}
-                          </Stack1>
+                          </Stack>
                         </div>
                       )}
                       {value2.characters?.length > 0 && (
@@ -176,7 +174,7 @@ export function renderSearchInput({
                           <StickyListHeader>
                             <Trans id="uHkL3b" />
                           </StickyListHeader>
-                          <Stack1>
+                          <Stack space="1">
                             {value2.characters.map((character) => (
                               <div key={character.id}>
                                 <ComboboxOption
@@ -203,7 +201,7 @@ export function renderSearchInput({
                                 </ComboboxOption>
                               </div>
                             ))}
-                          </Stack1>
+                          </Stack>
                         </div>
                       )}
                       {value.filteredChats?.length > 0 && (
@@ -211,7 +209,7 @@ export function renderSearchInput({
                           <StickyListHeader>
                             <Trans id="8Q-lLG" />
                           </StickyListHeader>
-                          <Stack1>
+                          <Stack space="1">
                             {value.filteredChats.map((filteredChat) => (
                               <div key={filteredChat.id}>
                                 <ComboboxOption
@@ -239,14 +237,14 @@ export function renderSearchInput({
                                 </ComboboxOption>
                               </div>
                             ))}
-                          </Stack1>
+                          </Stack>
                         </div>
                       )}
-                    </Stack4>
+                    </Stack>
                   ) : (
-                    <p className="text-center text-slate-500 dark:text-slate-400">
+                    <Text as="p" tone="soft" layout="center">
                       <Trans id="ow3fug" />
-                    </p>
+                    </Text>
                   )}
                 </div>
               ) : null}
@@ -273,13 +271,19 @@ export function renderSearchInput({
                               <OrangeDot />
                             ) : null}
                             {renderShortcut && item.shortcutID ? (
-                              <span className="font-normal text-slate-500 dark:text-slate-400 text-xs">
+                              <Text
+                                as="span"
+                                tone="soft"
+                                scale="xs"
+                                className="font-normal"
+                              >
                                 {renderShortcut(item.shortcutID)}
-                              </span>
+                              </Text>
                             ) : null}
                           </span>
                           <div className="px-1 py-1 w-fit">
-                            <SearchActionPinButton
+                            <Button
+                              data-element-id="search-action-pin-button"
                               aria-label={
                                 hiddenInputActions.includes(item.id)
                                   ? CoreI18n._({
@@ -309,13 +313,21 @@ export function renderSearchInput({
                               onClick={(event) => {
                                 event.stopPropagation();
                               }}
+                              variant="menu"
+                              mutedWhenDisabled
+                              slateOutline
+                              rounded="lg"
+                              layout="inlineCenter"
+                              transition="colors"
+                              padding="iconMd"
+                              outlineOffset
                             >
                               {hiddenInputActions.includes(item.id) ? (
                                 <PinOutlineIcon className="w-[18px] h-[18px] shrink-0" />
                               ) : (
                                 <PinFilledIcon className="w-[18px] h-[18px] shrink-0" />
                               )}
-                            </SearchActionPinButton>
+                            </Button>
                           </div>
                         </ComboboxOption>
                       ))}
@@ -330,8 +342,10 @@ export function renderSearchInput({
                   {H10?.length > 0 ? (
                     <div>
                       {H10.map((item) => (
-                        <SearchToggleActionItem
+                        <div
+                          data-element-id="search-toggle-action-item"
                           data-element-key={item.id}
+                          className="gap-1 flex items-center justify-between cursor-default text-slate-900 dark:text-white data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 rounded-[10px] sm:text-sm font-normal text-base active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 transition-colors"
                           key={item.id}
                         >
                           <Field className="flex-1 flex items-center flex-shrink-0 gap-x-2">
@@ -347,9 +361,14 @@ export function renderSearchInput({
                                 />
                               ) : null}
                               {renderShortcut && item.shortcutID ? (
-                                <span className="font-normal text-slate-500 dark:text-slate-400 text-xs">
+                                <Text
+                                  as="span"
+                                  tone="soft"
+                                  scale="xs"
+                                  className="font-normal"
+                                >
                                   {renderShortcut(item.shortcutID)}
-                                </span>
+                                </Text>
                               ) : null}
                             </Label>
                             <Switch
@@ -367,7 +386,7 @@ export function renderSearchInput({
                                   : "plugins-switch-disabled"
                               }
                             >
-                              <ScreenReaderOnly>
+                              <Text as="span" srOnly>
                                 {toggleActions[item.id].enabled
                                   ? CoreI18n._({
                                       id: "cO9-2L",
@@ -376,7 +395,7 @@ export function renderSearchInput({
                                       id: "PaQ3df",
                                     })}{" "}
                                 {i18n._(item.titleMsg)}
-                              </ScreenReaderOnly>
+                              </Text>
                               <span
                                 aria-hidden="true"
                                 style={{
@@ -394,7 +413,8 @@ export function renderSearchInput({
                             </Switch>
                           </Field>
                           <div className="px-1 py-1 w-fit">
-                            <SearchToggleActionPinButton
+                            <Button
+                              data-element-id="search-toggle-action-pin-button"
                               aria-label={
                                 hiddenInputActions.includes(item.id)
                                   ? CoreI18n._({
@@ -424,15 +444,24 @@ export function renderSearchInput({
                               onClick={(event) => {
                                 event.stopPropagation();
                               }}
+                              variant="menu"
+                              mutedWhenDisabled
+                              slateOutline
+                              rounded="lg"
+                              layout="inlineCenter"
+                              transition="colors"
+                              padding="iconMd"
+                              outlineOffset
+                              className="w-fit"
                             >
                               {hiddenInputActions.includes(item.id) ? (
                                 <PinOutlineIcon className="w-[18px] h-[18px] shrink-0" />
                               ) : (
                                 <PinFilledIcon className="w-[18px] h-[18px] shrink-0" />
                               )}
-                            </SearchToggleActionPinButton>
+                            </Button>
                           </div>
-                        </SearchToggleActionItem>
+                        </div>
                       ))}
                     </div>
                   ) : null}
@@ -482,7 +511,7 @@ export function renderSearchInput({
               </div>
             </div>
           )}
-        </div>
+        </Stack>
       )}
     </Combobox>
   );

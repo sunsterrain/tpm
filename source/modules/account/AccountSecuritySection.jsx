@@ -27,7 +27,7 @@ import {
   getPasskeyDomains,
   LOW_RECOVERY_CODES_THRESHOLD,
 } from "./MfaVerificationForm.jsx";
-import { AccountSettings } from "../components/layout/AccountSettings.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 let text =
   "ring-1 ring-inset inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium";
 function EnabledView({ enabled }) {
@@ -615,7 +615,12 @@ function AccountSecuritySection({
     return () => clearTimeout(setTimeoutResult);
   }, [showLoadingPlaceholder]);
   return (
-    <AccountSettings ref={divRef}>
+    <Stack
+      ref={divRef}
+      data-element-id="account-settings"
+      layout="column"
+      className="gap-6"
+    >
       <AccountProfileSection key={`profile-${id}`} />
       {showSecurity ? (
         <AccountSecurity
@@ -625,7 +630,7 @@ function AccountSecuritySection({
           key={`security-${id}`}
         />
       ) : null}
-    </AccountSettings>
+    </Stack>
   );
 }
 export {

@@ -14,7 +14,8 @@ import { getPluginFunctions } from "../ChatStorage.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { InputLanguageView } from "./InputLanguageView.jsx";
-import { FaintSlateText, ScreenReaderOnly } from "../components/text/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function ToolCallDetails({
   toolCall,
   lookupPluginByCallParam,
@@ -83,13 +84,13 @@ export function ToolCallDetails({
     text3 =
       "p-4 text-xs leading-relaxed font-mono whitespace-pre-wrap break-words max-h-64 overflow-auto bg-gray-50 dark:bg-gray-900/50";
   return (
-    <div className="space-y-5 min-w-0">
+    <Stack space="5" minZero>
       <header className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <div className="flex min-w-0 flex-1 items-center gap-3">
-          <span className="flex shrink-0 items-center text-slate-500 dark:text-slate-400">
+        <Stack layout="row" align="center" gap="3" grow minZero>
+          <Text as="span" tone="soft" layout="row" noShrink>
             <PluginIcon size="medium" plugin={plugin} />
-          </span>
-          <div className="min-w-0">
+          </Text>
+          <Stack minZero>
             <h3 className="break-words text-base leading-5 font-medium text-gray-900 dark:text-white">
               {plugin?.title ||
                 title ||
@@ -102,8 +103,8 @@ export function ToolCallDetails({
                 {toolCall.function.name}
               </code>
             ) : null}
-          </div>
-        </div>
+          </Stack>
+        </Stack>
         <span
           className={`ms-auto inline-flex h-6 shrink-0 items-center gap-1 text-xs ${matches ? "text-red-600 dark:text-red-400" : "text-slate-500 dark:text-slate-400"}`}
         >
@@ -121,20 +122,24 @@ export function ToolCallDetails({
           )}
           {matches2 ? (
             <ReactJsxRuntime.Fragment>
-              <FaintSlateText aria-hidden="true">·</FaintSlateText>
-              <span
-                className="tabular-nums text-slate-500 dark:text-slate-400"
+              <Text as="span" aria-hidden="true" tone="faint">
+                ·
+              </Text>
+              <Text
+                as="span"
+                tone="soft"
+                className="tabular-nums"
                 data-tooltip-id="global"
                 data-tooltip-content={_10({
                   id: "ZBRgS8",
                 })}
               >
-                <ScreenReaderOnly>
+                <Text as="span" srOnly>
                   <Trans id="ZBRgS8" />
                   {":"}{" "}
-                </ScreenReaderOnly>
+                </Text>
                 {value3}s
-              </span>
+              </Text>
             </ReactJsxRuntime.Fragment>
           ) : null}
         </span>
@@ -146,9 +151,9 @@ export function ToolCallDetails({
         })}
       >
         <div className={text2}>
-          <h4 className="text-sm font-medium">
+          <Text as="h4" scale="sm" weight="medium">
             <Trans id="XU5AOg" />
-          </h4>
+          </Text>
           <CopyContentButton
             data-element-id="tool-call-input-copy-button"
             content={content}
@@ -168,9 +173,9 @@ export function ToolCallDetails({
           })}
         >
           <div className={text2}>
-            <h4 className="text-sm font-medium">
+            <Text as="h4" scale="sm" weight="medium">
               <Trans id="gh06VD" />
-            </h4>
+            </Text>
             {_ ? (
               <CopyContentButton
                 data-element-id="tool-call-output-copy-button"
@@ -182,9 +187,9 @@ export function ToolCallDetails({
             ? (value = <Trans id="bj7dDK" />)
             : toolResultMessage || (value = <Trans id="Du-Agp" />),
           value) ? (
-            <p className="px-4 py-4 text-xs text-gray-500 dark:text-gray-400">
+            <Text as="p" tone="grayMuted" scale="xs" className="px-4 py-4">
               {value}
-            </p>
+            </Text>
           ) : matches3 ? (
             <div className="p-4 space-y-3 max-h-80 overflow-auto">
               {items.map((item) => (
@@ -200,9 +205,9 @@ export function ToolCallDetails({
           ) : messageText ? (
             <pre className={text3}>{callback(messageText)}</pre>
           ) : (
-            <p className="p-4 text-xs text-gray-500">
+            <Text as="p" tone="captionGray" scale="xs" className="p-4">
               <Trans id="3wtgHN" />
-            </p>
+            </Text>
           )}
         </section>
       ) : null}
@@ -214,10 +219,17 @@ export function ToolCallDetails({
           })}
         >
           <div className="flex items-center justify-between gap-3 px-4 py-2 border-b border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/30">
-            <h4 className="flex items-center gap-2 text-sm font-medium text-red-600 dark:text-red-400">
+            <Text
+              as="h4"
+              tone="danger"
+              scale="sm"
+              weight="medium"
+              layout="row"
+              gap="2"
+            >
               <AlertCircleIcon className="w-4 h-4" />
               <Trans id="SlfejT" />
-            </h4>
+            </Text>
             <CopyContentButton
               data-element-id="tool-call-error-copy-button"
               content={content2}
@@ -228,6 +240,6 @@ export function ToolCallDetails({
           </pre>
         </section>
       ) : null}
-    </div>
+    </Stack>
   );
 }

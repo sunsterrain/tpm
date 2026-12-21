@@ -4,8 +4,8 @@ import { SpriteImage } from "../i18n/SiteLocaleHook.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { useLingui } from "@lingui/react";
 import * as React from "react";
-import { TestimonialsItem } from "../components/layout/TestimonialsItem.jsx";
-import { TestimonialsSourceLink } from "../components/links/TestimonialsSourceLink.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function TestimonialsCarousel() {
   let { _: _ } = useLingui(),
     [count, setCount] = React.useState(0),
@@ -23,7 +23,13 @@ export function TestimonialsCarousel() {
   }, []);
   return (
     <div className="mx-auto space-y-4">
-      <div className="ms-auto text-slate-900 flex items-center justify-end gap-2">
+      <Stack
+        layout="row"
+        align="center"
+        justify="end"
+        gap="2"
+        className="ms-auto text-slate-900"
+      >
         <button
           data-element-id="testimonials-previous-button"
           onClick={() => {
@@ -60,15 +66,32 @@ export function TestimonialsCarousel() {
         >
           <ArrowRightIcon className="h-6 w-6" />
         </button>
-      </div>
+      </Stack>
       <div className="min-h-[404px] sm:min-h-0 columns-1 sm:columns-2 lg:columns-3 gap-4">
         {testimonials
           .slice(count * count2, (count + 1) * count2)
           .map((item, index) => (
-            <TestimonialsItem data-element-key={item.sourceLink} key={index}>
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center space-x-3">
-                  <div className="relative p-0.5 rounded-full border flex items-center justify-center aspect-square">
+            <div
+              data-element-id="testimonials-item"
+              data-element-key={item.sourceLink}
+              className="text-start border border-slate-200 bg-white p-6 rounded-3xl shadow-sm mb-4 sm:mb-6 break-inside-avoid"
+              key={index}
+            >
+              <Stack
+                layout="row"
+                align="center"
+                justify="between"
+                className="mb-4"
+              >
+                <Stack layout="row" align="center" className="space-x-3">
+                  <Stack
+                    layout="row"
+                    align="center"
+                    justify="center"
+                    position="relative"
+                    rounded="full"
+                    className="p-0.5 border aspect-square"
+                  >
                     {item.author.avatar ? (
                       <div className="h-12 w-12 rounded-full block shrink-0">
                         <HandleAltView
@@ -82,9 +105,11 @@ export function TestimonialsCarousel() {
                         {item.author.name.slice(0, 2)}
                       </div>
                     )}
-                    <TestimonialsSourceLink
+                    <a
+                      data-element-id="testimonials-source-link"
                       href={item.sourceLink}
                       target="_blank"
+                      className="absolute -end-1 -bottom-1 w-fit bg-white border border-white p-0.5 flex items-center justify-center aspect-square rounded-full"
                     >
                       <SpriteImage
                         className="block w-3 h-3 rounded-full"
@@ -104,20 +129,20 @@ export function TestimonialsCarousel() {
                                       : null
                         }
                       />
-                    </TestimonialsSourceLink>
-                  </div>
+                    </a>
+                  </Stack>
                   <div>
-                    <h3 className="font-medium text-base">
+                    <Text as="h3" scale="base" weight="medium">
                       {item.author.name}
-                    </h3>
-                    <p className="text-slate-600 text-xs">
+                    </Text>
+                    <Text as="p" scale="xs" className="text-slate-600">
                       {item.author.username}
-                    </p>
+                    </Text>
                   </div>
-                </div>
-              </div>
+                </Stack>
+              </Stack>
               <div className="text-slate-600">{item.quote}</div>
-            </TestimonialsItem>
+            </div>
           ))}
       </div>
     </div>

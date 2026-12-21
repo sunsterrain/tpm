@@ -17,15 +17,8 @@ import { i18n } from "@lingui/core";
 import { Tooltip } from "react-tooltip";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import * as LodashRange from "lodash/range";
-import { CloudFilesSelectAllCheckbox } from "../../components/forms/CloudFilesSelectAllCheckbox.jsx";
-import { CloudFilesSortSizeLink } from "../../components/links/CloudFilesSortSizeLink.jsx";
-import { CloudFilesSortDateLink } from "../../components/links/CloudFilesSortDateLink.jsx";
-import { CloudFilesList } from "../../components/tables/CloudFilesList.jsx";
-import { CloudFilesSelectCheckbox } from "../../components/forms/CloudFilesSelectCheckbox.jsx";
-import { CloudFilesOpenButton } from "../../components/buttons/CloudFilesOpenButton.jsx";
-import { RowCentered, RowStart2 } from "../../components/layout/Row.jsx";
-import { MediumText } from "../../components/text/Text.jsx";
-import { TextButton } from "../../components/buttons/TextButtons.jsx";
+import { Text } from "../../components/ui/Text.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
 export function renderCloudFilesSelectAllCheckbox({
   h: value,
   eL: eL2,
@@ -58,9 +51,11 @@ export function renderCloudFilesSelectAllCheckbox({
           <thead>
             <tr>
               <th scope="col" className="relative px-7">
-                <CloudFilesSelectAllCheckbox
+                <input
+                  data-element-id="cloud-files-select-all-checkbox"
                   disabled={value}
                   type="checkbox"
+                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-slate-100 rounded-lg border border-slate-400 appearance-none focus:outline-none focus:ring-0 focus:ring-offset-0 focus-visible:outline-none focus-visible:ring-0 disabled:opacity-50"
                   checked={eL2 === H10.length}
                   onChange={(event) => {
                     eg2(event.target.checked);
@@ -81,7 +76,12 @@ export function renderCloudFilesSelectAllCheckbox({
                 scope="col"
                 className="whitespace-nowrap font-semibold px-3 py-3.5 text-start text-sm text-slate-900 dark:text-white"
               >
-                <CloudFilesSortSizeLink href="#" onClick={() => ev2("size")}>
+                <a
+                  data-element-id="cloud-files-sort-size-link"
+                  href="#"
+                  className="items-center gap-2 inline-flex"
+                  onClick={() => ev2("size")}
+                >
                   <Trans id="Cj2Gtd" />
                   <span
                     className={joinClassNames(
@@ -97,14 +97,16 @@ export function renderCloudFilesSelectAllCheckbox({
                       aria-hidden="true"
                     />
                   </span>
-                </CloudFilesSortSizeLink>
+                </a>
               </th>
               <th
                 scope="col"
                 className="whitespace-nowrap font-semibold px-3 py-3.5 text-start text-sm text-slate-900 dark:text-white"
               >
-                <CloudFilesSortDateLink
+                <a
+                  data-element-id="cloud-files-sort-date-link"
                   href="#"
+                  className="inline-flex items-center gap-2"
                   onClick={() => (eb2 ? ev2("deletedAt") : ev2("syncedAt"))}
                 >
                   {dataType === resourceTypes.BLOB ? (
@@ -130,12 +132,15 @@ export function renderCloudFilesSelectAllCheckbox({
                       aria-hidden="true"
                     />
                   </span>
-                </CloudFilesSortDateLink>
+                </a>
               </th>
               <th scope="col" className="relative py-3.5 ps-3 pe-0" />
             </tr>
           </thead>
-          <CloudFilesList>
+          <tbody
+            data-element-id="cloud-files-list"
+            className="divide-y divide-slate-100 dark:divide-white/5"
+          >
             {H10.map((item) => (
               <tr
                 data-element-id="cloud-files-item"
@@ -150,9 +155,11 @@ export function renderCloudFilesSelectAllCheckbox({
                 key={item.id}
               >
                 <td className="relative px-7">
-                  <CloudFilesSelectCheckbox
+                  <input
+                    data-element-id="cloud-files-select-checkbox"
                     disabled={value}
                     type="checkbox"
+                    className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-slate-100 rounded-lg border border-slate-400 appearance-none focus:outline-none focus:ring-0 focus:ring-offset-0 focus-visible:outline-none focus-visible:ring-0 disabled:opacity-50"
                     checked={C10[item.id]}
                     onChange={(event) => {
                       event.stopPropagation();
@@ -162,12 +169,12 @@ export function renderCloudFilesSelectAllCheckbox({
                 </td>
                 <td className="p-3 text-sm">
                   {dataType !== resourceTypes.BLOB ? (
-                    <p className="text-sm text-slate-900 dark:text-white">
+                    <Text as="p" tone="strong" scale="sm">
                       {item.chatTitle ||
                         item.data?.title ||
                         item.data?.name ||
                         "-"}
-                    </p>
+                    </Text>
                   ) : (
                     <AttachmentBlobUrlHook
                       attachment={{
@@ -181,16 +188,22 @@ export function renderCloudFilesSelectAllCheckbox({
                       {({ blobURL }) => {
                         let value5;
                         return (
-                          <div className="flex items-center gap-x-3">
-                            <CloudFilesOpenButton
+                          <Stack
+                            layout="row"
+                            align="center"
+                            className="gap-x-3"
+                          >
+                            <button
+                              data-element-id="cloud-files-open-button"
                               onClick={(event) => {
                                 event.stopPropagation();
                                 blobURL && window.open(blobURL);
                               }}
                               disabled={!blobURL}
+                              className="rounded-full hover:bg-slate-900/10 dark:hover:bg-white/10 p-1 disabled:opacity-50"
                             >
                               <DownloadIcon className="w-4 h-4 shrink-0 text-slate-600 dark:text-slate-400" />
-                            </CloudFilesOpenButton>
+                            </button>
                             {item.contentType?.startsWith("image") ? (
                               blobURL ? (
                                 <div>
@@ -218,13 +231,22 @@ export function renderCloudFilesSelectAllCheckbox({
                             {item.expiredAt ? (
                               <ReactJsxRuntime.Fragment>
                                 <Tooltip id={"expired-file" + item.id}>
-                                  <div className="text-xs space-y-2 mb-2">
-                                    <RowStart2>
+                                  <Stack
+                                    space="2"
+                                    textSize="xs"
+                                    className="mb-2"
+                                  >
+                                    <Stack
+                                      layout="row"
+                                      align="center"
+                                      justify="start"
+                                      gap="2"
+                                    >
                                       <WarningTriangleIcon className="w-5 h-5" />
                                       <div className="font-medium">
                                         <Trans id="lyLs7B" />
                                       </div>
-                                    </RowStart2>
+                                    </Stack>
                                     <div>
                                       <Trans id="13rt0y" />
                                     </div>
@@ -234,7 +256,7 @@ export function renderCloudFilesSelectAllCheckbox({
                                     <div>
                                       <Trans id="tBUJZI" />
                                     </div>
-                                  </div>
+                                  </Stack>
                                 </Tooltip>
                                 <WarningTriangleIcon
                                   data-tooltip-id={"expired-file" + item.id}
@@ -244,7 +266,7 @@ export function renderCloudFilesSelectAllCheckbox({
                                 />
                               </ReactJsxRuntime.Fragment>
                             ) : null}
-                          </div>
+                          </Stack>
                         );
                       }}
                     </AttachmentBlobUrlHook>
@@ -260,12 +282,12 @@ export function renderCloudFilesSelectAllCheckbox({
                 </td>
                 {eb2 ? (
                   <td className="whitespace-nowrap p-3 text-sm text-slate-500 dark:text-slate-400 min-w-[160px]">
-                    <div className="flex justify-end items-center gap-3">
-                      <div className="relative">
+                    <Stack layout="row" align="center" justify="end" gap="3">
+                      <Stack position="relative">
                         {value2 === item.id ? (
-                          <RowCentered>
+                          <Stack layout="row" align="center" justify="center">
                             <LoadingSpinner />
-                          </RowCentered>
+                          </Stack>
                         ) : (
                           <ConfirmationButton
                             data-element-id="cloud-files-permanent-delete-button"
@@ -279,26 +301,29 @@ export function renderCloudFilesSelectAllCheckbox({
                               callback(null);
                             }}
                             confirmText={() => (
-                              <span
+                              <Text
+                                as="span"
                                 data-tooltip-id="global"
                                 data-tooltip-content={i18n._({
                                   id: "HiwCVF",
                                 })}
-                                className="text-red-600 dark:text-red-400 font-semibold hover:underline"
+                                tone="danger"
+                                weight="semibold"
+                                className="hover:underline"
                               >
                                 <Trans id="Aqw8Kb" />
-                              </span>
+                              </Text>
                             )}
                           >
                             <Trans id="cnGeoo" />
                           </ConfirmationButton>
                         )}
-                      </div>
-                      <div className="relative">
+                      </Stack>
+                      <Stack position="relative">
                         {value3 === item.id ? (
-                          <RowCentered>
+                          <Stack layout="row" align="center" justify="center">
                             <LoadingSpinner />
-                          </RowCentered>
+                          </Stack>
                         ) : (
                           <button
                             data-element-id="cloud-files-restore-button"
@@ -316,13 +341,13 @@ export function renderCloudFilesSelectAllCheckbox({
                             <Trans id="yKu_3Y" />
                           </button>
                         )}
-                      </div>
-                    </div>
+                      </Stack>
+                    </Stack>
                   </td>
                 ) : (
                   <td className="whitespace-nowrap p-3 text-sm text-slate-500 dark:text-slate-400 min-w-[80px]">
-                    <div className="flex justify-end items-center">
-                      <div className="relative">
+                    <Stack layout="row" align="center" justify="end">
+                      <Stack position="relative">
                         {value4 === item.id && (
                           <div
                             className={joinClassNames(
@@ -347,13 +372,13 @@ export function renderCloudFilesSelectAllCheckbox({
                         >
                           <Trans id="cnGeoo" />
                         </ConfirmationButton>
-                      </div>
-                    </div>
+                      </Stack>
+                    </Stack>
                   </td>
                 )}
               </tr>
             ))}
-          </CloudFilesList>
+          </tbody>
         </table>
       </div>
       <div className="flex flex-wrap gap-2 items-center justify-between p-3 border-t border-slate-900/10 dark:border-white/10">
@@ -366,27 +391,29 @@ export function renderCloudFilesSelectAllCheckbox({
               totalResult: E10,
             }}
             components={{
-              0: <MediumText />,
-              1: <MediumText />,
-              2: <MediumText />,
+              0: <Text as="span" weight="medium" />,
+              1: <Text as="span" weight="medium" />,
+              2: <Text as="span" weight="medium" />,
             }}
           />
         </p>
         <div className="ms-auto flex gap-x-5 text-slate-600 dark:text-slate-300">
-          <TextButton
+          <button
             data-element-id="cloud-files-first-page-button"
+            className="hover:underline font-semibold text-sm disabled:pointer-events-none disabled:text-gray-400"
             onClick={() => ey2(0)}
             disabled={L10 < 1}
           >
             <DoubleChevronLeftIcon className="h-3.5 w-3.5 shrink-0" />
-          </TextButton>
-          <TextButton
+          </button>
+          <button
             data-element-id="cloud-files-previous-page-button"
+            className="hover:underline font-semibold text-sm disabled:pointer-events-none disabled:text-gray-400"
             onClick={() => ey2(L10 - 1)}
             disabled={L10 < 1}
           >
             <ChevronLeftIcon className="h-3 w-3 shrink-0" />
-          </TextButton>
+          </button>
           {(0, LodashRange.default)(
             Math.max(0, Math.min(eE2 - 4, L10 - 2)),
             Math.min(eE2, Math.max(4, L10 + 2)) + 1,
@@ -404,20 +431,22 @@ export function renderCloudFilesSelectAllCheckbox({
               {item + 1}
             </button>
           ))}
-          <TextButton
+          <button
             data-element-id="cloud-files-next-page-button"
+            className="hover:underline font-semibold text-sm disabled:pointer-events-none disabled:text-gray-400"
             onClick={() => ey2(L10 + 1)}
             disabled={L10 > eE2 - 1}
           >
             <ChevronRightIcon className="h-3 w-3 shrink-0" />
-          </TextButton>
-          <TextButton
+          </button>
+          <button
             data-element-id="cloud-files-last-page-button"
+            className="hover:underline font-semibold text-sm disabled:pointer-events-none disabled:text-gray-400"
             onClick={() => ey2(eE2)}
             disabled={L10 > eE2 - 1}
           >
             <DoubleChevronRightIcon className="h-3.5 w-3.5 shrink-0" />
-          </TextButton>
+          </button>
         </div>
       </div>
     </div>

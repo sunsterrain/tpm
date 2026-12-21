@@ -205,8 +205,8 @@ let messageM_zVUp = {
   id: "m-zVUp",
 };
 import { ProvidersProviderSettingsView } from "./ProviderSettingsParts/ProvidersProviderSettingsView.jsx";
-import { BlueLink } from "./components/links/Links.jsx";
-import { ApiKeysOpenrouterGuideLink } from "./components/links/ApiKeysOpenrouterGuideLink.jsx";
+import { Stack } from "./components/ui/Stack.jsx";
+import { TextLink } from "./components/ui/TextLink.jsx";
 let useProviderSettings2 = LocalState("useProviderSettings");
 let messageMLMCnb = {
   id: "MLMCnb",
@@ -326,8 +326,14 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
       </div>
       {value2 ? null : (
         <ReactJsxRuntime.Fragment>
-          <div className="my-2 text-center space-x-2 flex items-center justify-center" />
-          <div className="my-4 text-center font-semibold">
+          <Stack
+            layout="row"
+            align="center"
+            justify="center"
+            textAlign="center"
+            className="my-2 space-x-2"
+          />
+          <Stack textAlign="center" weight="semibold" className="my-4">
             <details>
               <summary className="my-4 cursor-pointer hover:underline">
                 <Trans id="1xrXA1" />
@@ -338,8 +344,9 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
                     id="OpIDIK"
                     components={{
                       0: (
-                        <BlueLink
+                        <TextLink
                           data-element-id="api-keys-openai-billing-link"
+                          variant="link"
                           target="_blank"
                           rel="noopener noreferrer"
                           href="https://platform.openai.com/account/billing/overview"
@@ -353,17 +360,20 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
                 </li>
               </ul>
             </details>
-          </div>
-          <div className=" text-center">
-            <ApiKeysOpenrouterGuideLink
+          </Stack>
+          <Stack textAlign="center">
+            <TextLink
+              data-element-id="api-keys-openrouter-guide-link"
+              variant="link"
+              weight="semibold"
               target="_blank"
               rel="noreferrer"
               href="https://docs.typingmind.com/other-resources/how-tos/how-to-use-open-router-models-on-typing-mind"
             >
               {"→ "}
               <Trans id="OoaSi5" />
-            </ApiKeysOpenrouterGuideLink>
-          </div>
+            </TextLink>
+          </Stack>
         </ReactJsxRuntime.Fragment>
       )}
     </div>

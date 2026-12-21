@@ -5,7 +5,8 @@ import "../ChatPage.jsx";
 import { PluginIcon } from "../plugins/PluginIcon.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { i18n } from "@lingui/core";
-import { PluginPresetEditButton } from "../components/buttons/PluginPresetEditButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function PluginPresetMenuItemView({
   preset,
   members,
@@ -43,11 +44,13 @@ export function PluginPresetMenuItemView({
         }
       }}
     >
-      <div className="flex items-center gap-2 min-w-0">
+      <Stack layout="row" align="center" gap="2" minZero>
         <ConnectedSquaresIcon className="w-6 h-6 p-0.5 flex-none text-slate-600 dark:text-slate-400" />
-        <span className="truncate">{preset.title}</span>
-      </div>
-      <div className="flex items-center gap-1 flex-none">
+        <Text as="span" truncate>
+          {preset.title}
+        </Text>
+      </Stack>
+      <Stack layout="row" align="center" gap="1" className="flex-none">
         <div className="isolate flex -space-x-3">
           {members.slice(0, 3).map((item) => (
             <div
@@ -59,14 +62,15 @@ export function PluginPresetMenuItemView({
           ))}
         </div>
         {members.length > 3 ? (
-          <span className="leading-none text-sm text-slate-900 dark:text-white">
+          <Text as="span" tone="strong" scale="sm" className="leading-none">
             +{members.length - 3}
-          </span>
+          </Text>
         ) : null}
         <span className="w-5 h-5 flex items-center justify-center text-blue-600 dark:text-blue-500">
           {active ? <CheckIcon className="h-5 w-5" aria-hidden="true" /> : null}
         </span>
-        <PluginPresetEditButton
+        <button
+          data-element-id="plugin-preset-edit-button"
           type="button"
           aria-label={i18n._({
             id: "N6j2JH",
@@ -78,14 +82,15 @@ export function PluginPresetMenuItemView({
           data-tooltip-content={i18n._({
             id: "Wj4zia",
           })}
+          className="w-8 h-8 flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/10 dark:hover:bg-white/20 sm:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100 transition-opacity"
           onClick={(event) => {
             event.stopPropagation();
             onEdit(preset);
           }}
         >
           <EditPencilIcon className="w-4 h-4" />
-        </PluginPresetEditButton>
-      </div>
+        </button>
+      </Stack>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { ArrowUpRightIcon } from "../ChatPage.jsx";
-import { PageFooterLink } from "../components/links/PageFooterLink.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export const PageFooterLinkView = ({
   name,
   data,
@@ -30,13 +30,22 @@ export const PageFooterLinkView = ({
   });
   return (
     <div className="text-start space-y-2">
-      <p className="font-medium text-xs uppercase text-gray-400">{name}</p>
+      <Text
+        as="p"
+        scale="xs"
+        weight="medium"
+        className="uppercase text-gray-400"
+      >
+        {name}
+      </Text>
       <ul>
         {mapped.map((item2, index) => (
           <li key={index}>
-            <PageFooterLink
+            <a
+              data-element-id="page-footer-link"
               data-element-key={item2.link}
               target={item2.newTab ? "_blank" : ""}
+              className="text-sm relative group py-1 block h-full w-full text-white hover:text-blue-500 transition-all"
               href={
                 item2.newTab
                   ? localizeHref(item2.link) + "/?ref=typingmind"
@@ -58,7 +67,7 @@ export const PageFooterLinkView = ({
               {item2.newTab ? (
                 <ArrowUpRightIcon className="absolute inset-y-0 mt-2 end-2.5 opacity-0 group-hover:opacity-100 h-4 w-4" />
               ) : null}
-            </PageFooterLink>
+            </a>
           </li>
         ))}
       </ul>

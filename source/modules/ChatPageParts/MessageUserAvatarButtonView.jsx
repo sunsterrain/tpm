@@ -8,8 +8,7 @@ import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAnd
 import { useLingui } from "@lingui/react";
 import * as Classnames from "classnames";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { MessagePluginAvatarButton } from "../components/buttons/MessagePluginAvatarButton.jsx";
-import { MessageAssistantAvatarButton } from "../components/buttons/MessageAssistantAvatarButton.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function MessageUserAvatarButtonView({
   message,
   fallbackCharacter,
@@ -93,12 +92,19 @@ export function MessageUserAvatarButtonView({
       );
     if (!plugin?.hideUsageInUserConversation)
       return (
-        <MessagePluginAvatarButton
+        <Button
+          data-element-id="message-plugin-avatar-button"
           type="button"
           onClick={() => onPluginClick?.(plugin)}
+          rounded="full"
+          layout="rowCenter"
+          transition="all"
+          box="8"
+          overflowHidden
+          className="bg-gray-200 flex-none text-gray-500 group active:bg-gray-200 dark:bg-gray-600"
         >
           <PluginIcon size="extra-small" plugin={plugin} />
-        </MessagePluginAvatarButton>
+        </Button>
       );
   }
   let value2 = value || fallbackCharacter,
@@ -107,7 +113,8 @@ export function MessageUserAvatarButtonView({
     src = fallbackAvatarURL;
   value2 ? (src = value2.avatarURL) : modelInfo && (src = modelInfo.iconUrl);
   return (
-    <MessageAssistantAvatarButton
+    <Button
+      data-element-id="message-assistant-avatar-button"
       type="button"
       aria-label={_({
         id: "aOB_1b",
@@ -117,6 +124,9 @@ export function MessageUserAvatarButtonView({
           ? onCharacterAvatarClick?.(message.inlineCharacterInfo)
           : onBotAvatarClick?.(model)
       }
+      box="8"
+      position="relative"
+      className="flex"
     >
       {message.inlineCharacterInfo ? (
         <ResolvedImageAndCharacterAvatar
@@ -137,6 +147,6 @@ export function MessageUserAvatarButtonView({
           defaultURL={DEFAULT_FAVICON_URL}
         />
       )}
-    </MessageAssistantAvatarButton>
+    </Button>
   );
 }

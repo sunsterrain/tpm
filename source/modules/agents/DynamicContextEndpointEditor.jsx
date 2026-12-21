@@ -41,7 +41,7 @@ let endpointMethodOptions = [
   },
 ];
 import { EndpointList } from "./DynamicContextEndpointEditorParts/EndpointList.jsx";
-import { Stack4 } from "../components/layout/Stack.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 function DynamicContextEndpointEditor({
   dynamicContextEndpoints,
   setDynamicContextEndpoints,
@@ -88,7 +88,7 @@ function DynamicContextEndpointEditor({
           </a>
         </div>
       )}
-      <Stack4>
+      <Stack space="4">
         {dynamicContextEndpoints.map((dynamicContextEndpoint) => (
           <EndpointList
             endpoint={dynamicContextEndpoint}
@@ -162,7 +162,7 @@ function DynamicContextEndpointEditor({
             </div>
           )}
         </div>
-      </Stack4>
+      </Stack>
     </div>
   );
 }

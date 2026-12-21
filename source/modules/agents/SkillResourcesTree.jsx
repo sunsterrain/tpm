@@ -8,7 +8,8 @@ import { PluginSkillInstructions } from "../plugins/PluginDetailsAndSettings.jsx
 import { PluginSkillOverview } from "../plugins/PluginDetailsAndSettings.jsx";
 import * as React from "react";
 import { joinClassNames, formatBytes } from "../ChatUtilities.jsx";
-import { SkillResourcesDirToggleButton } from "../components/buttons/SkillResourcesDirToggleButton.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 let callback = (value) => {
   let length = value.files.length;
   for (let item of value.dirs.values()) length += callback(item);
@@ -18,9 +19,11 @@ function SkillResourcesDirItemView({ name, node, depth, expanded, onToggle }) {
   let callbackResult = callback(node);
   return (
     <li data-element-id="skill-resources-dir-item" data-element-key={node.path}>
-      <SkillResourcesDirToggleButton
+      <button
+        data-element-id="skill-resources-dir-toggle-button"
         type="button"
         onClick={onToggle}
+        className="w-full flex items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 py-1.5 px-1 hover:bg-slate-100 dark:hover:bg-white/5 rounded"
         style={{
           paddingInlineStart: `${20 * depth + 4}px`,
         }}
@@ -32,11 +35,19 @@ function SkillResourcesDirItemView({ name, node, depth, expanded, onToggle }) {
           )}
         />
         <FolderIcon className="w-5 h-5 shrink-0 text-slate-500 dark:text-slate-400" />
-        <span className="truncate flex-1 text-start">{name}</span>
-        <span className="shrink-0 text-xs text-slate-400 dark:text-slate-500 tabular-nums">
+        <Text as="span" layout="start" truncate className="flex-1">
+          {name}
+        </Text>
+        <Text
+          as="span"
+          tone="faint"
+          scale="xs"
+          noShrink
+          className="tabular-nums"
+        >
           {callbackResult}
-        </span>
-      </SkillResourcesDirToggleButton>
+        </Text>
+      </button>
     </li>
   );
 }
@@ -50,9 +61,15 @@ function FileDepthView({ file, depth }) {
         }}
       >
         <DocumentIcon className="w-4 h-4 shrink-0 text-slate-400 dark:text-slate-500" />
-        <span className="truncate flex-1 text-start" title={file.path}>
+        <Text
+          as="span"
+          layout="start"
+          truncate
+          className="flex-1"
+          title={file.path}
+        >
           {file.name}
-        </span>
+        </Text>
         {"number" == typeof file.size ? (
           <span className="shrink-0 text-xs text-slate-500 dark:text-slate-500 tabular-nums">
             {formatBytes(file.size)}
@@ -157,9 +174,9 @@ function PluginView({ plugin }) {
       />
     </ul>
   ) : (
-    <p className="text-sm italic text-slate-500 dark:text-slate-400 p-4 text-center">
+    <Text as="p" tone="soft" scale="sm" layout="center" italic className="p-4">
       <Trans id="bYVlQk" />
-    </p>
+    </Text>
   );
 }
 function SkillResourcesTree({ plugin }) {
@@ -196,14 +213,14 @@ function SkillResourcesTree({ plugin }) {
     found = tabList.find((item) => item.id === text) || tabList[0];
   return (
     <div className="flex flex-col h-full min-h-0">
-      <div className="shrink-0">
+      <Stack noShrink>
         <TabBar
           data-element-id="skills-detail-tab"
           tabList={tabList}
           selectedTab={found}
           setSelectedTab={(value) => setText(value.id)}
         />
-      </div>
+      </Stack>
       <div className="mt-4 flex-1 min-h-0 overflow-y-auto custom-scrollbar">
         {"Overview" === found.id ? (
           <PluginSkillOverview plugin={plugin} />

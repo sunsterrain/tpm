@@ -1,0 +1,112 @@
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Trans } from "@lingui/react";
+import { ExternalLinkIcon } from "../../icons/ExternalLinkIcon.jsx";
+import { customModelEditorHandler5 } from "../CustomModelEditorHandlers/customModelEditorHandler5.jsx";
+export function CustomModelDocsLink({
+  _,
+  callback2,
+  callback3,
+  enabled22,
+  flag2,
+  isDisabled,
+  isMissing,
+  items,
+  locked,
+  setEnabled,
+  setEnabled2,
+  setModels,
+  setRecord,
+  setRecord2,
+  setSelectedOrModels,
+  setSrc,
+  setState12,
+  setState18,
+  setState19,
+  setState2,
+  setState20,
+  setState3,
+  setState4,
+  setState5,
+  setState6,
+  setState7,
+  setState8,
+  setText,
+  setText2,
+  setValue2,
+  setValue3,
+  setValue4,
+  setValue5,
+  setValue6,
+  state19,
+}) {
+  return (
+    <div className="mb-3 pb-3 flex flex-col gap-3 md:flex-row md:items-center md:justify-between border-b border-slate-200 dark:border-white/20">
+      <Stack layout="row" align="center" gap="2">
+        <h1 className="text-xl font-bold tracking-tight">
+          {isMissing ? <Trans id="9GiKKG" /> : <Trans id="d2W4ef" />}
+        </h1>
+        <a
+          data-element-id="custom-model-docs-link"
+          href="https://docs.typingmind.com/manage-and-connect-ai-models#custom-models"
+          target="_blank"
+          rel="noopener"
+          className="shrink-0 text-slate-400 transition-colors hover:text-blue-500 dark:text-slate-500 dark:hover:text-blue-400"
+          data-tooltip-id="global"
+          data-tooltip-content={_({
+            id: "gxcccc",
+          })}
+          aria-label={_({
+            id: "gxcccc",
+          })}
+        >
+          <ExternalLinkIcon width={18} height={18} />
+        </a>
+      </Stack>
+      {isMissing ? null : (
+        <div className="flex gap-1 antialiased flex-shrink-0 justify-start max-w-full overflow-x-auto">
+          <div className="inline-flex p-1 bg-gray-100 dark:bg-gray-800 rounded-lg">
+            {items.map((item) =>
+              customModelEditorHandler5(
+                {
+                  callback2,
+                  callback3,
+                  enabled22,
+                  flag2,
+                  isDisabled,
+                  locked,
+                  setEnabled,
+                  setEnabled2,
+                  setModels,
+                  setRecord,
+                  setRecord2,
+                  setSelectedOrModels,
+                  setSrc,
+                  setState12,
+                  setState18,
+                  setState19,
+                  setState2,
+                  setState20,
+                  setState3,
+                  setState4,
+                  setState5,
+                  setState6,
+                  setState7,
+                  setState8,
+                  setText,
+                  setText2,
+                  setValue2,
+                  setValue3,
+                  setValue4,
+                  setValue5,
+                  setValue6,
+                  state19,
+                },
+                item,
+              ),
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

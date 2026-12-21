@@ -19,9 +19,7 @@ import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { RefreshIcon } from "../ChatStorage.jsx";
 import * as React from "react";
-import { ResponseTimestampButton } from "../components/buttons/ResponseTimestampButton.jsx";
-import { RegenerateMessageButton } from "../components/buttons/RegenerateMessageButton.jsx";
-import { EditMessageButton } from "../components/buttons/EditMessageButton.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function renderResponseTimestampButton({
   J: J10,
   showTimestamp,
@@ -90,8 +88,10 @@ export function renderResponseTimestampButton({
                   )}
                 </div>
               </Tooltip>
-              <ResponseTimestampButton
+              <button
+                data-element-id="response-timestamp-button"
                 id={`message-timestamp-${message.uuid}`}
+                className="h-full flex items-center"
                 onClick={pinMessageToUrl}
               >
                 {message.updatedAt ? (
@@ -102,17 +102,18 @@ export function renderResponseTimestampButton({
                 ) : (
                   formatLocalizedDate(new Date(message.createdAt), "HH:mm")
                 )}
-              </ResponseTimestampButton>
+              </button>
             </div>
           )}
           {isChatFeatureEnabled("actionButtons.regenerate", chatFeatures) &&
           showRegenerate &&
           onlyShowActions.includes("regenerate") ? (
-            <RegenerateMessageButton
+            <Button
               type="button"
               aria-label={J10({
                 id: "MGQhyW",
               })}
+              data-element-id="regenerate-message-button"
               data-tooltip-id="global"
               data-tooltip-content={J10({
                 id: "6exX-8",
@@ -121,17 +122,25 @@ export function renderResponseTimestampButton({
               onClick={() => {
                 onRegenerateMessage?.(message);
               }}
+              rounded="lg"
+              layout="rowCenter"
+              transition="all"
+              box="9"
+              position="relative"
+              overflowHidden
+              className="group/canvas-btn text-slate-900 dark:text-white enabled:hover:bg-slate-900/20 enabled:active:bg-slate-900/25 dark:enabled:hover:bg-white/20 dark:enabled:active:bg-white/25 disabled:opacity-30"
             >
               <RefreshIcon className="w-5 h-5 shrink-0" />
-            </RegenerateMessageButton>
+            </Button>
           ) : null}
           {isChatFeatureEnabled("messageActions.edit", chatFeatures) &&
           showEdit &&
           onlyShowActions.includes("edit") ? (
-            <EditMessageButton
+            <Button
               aria-label={J10({
                 id: "QjH-ZX",
               })}
+              data-element-id="edit-message-button"
               data-tooltip-id="global"
               data-tooltip-content={
                 editDisabled
@@ -145,9 +154,15 @@ export function renderResponseTimestampButton({
               data-tooltip-place="top"
               onClick={() => onEditMessage(index)}
               disabled={editDisabled}
+              rounded="lg"
+              layout="rowCenter"
+              transition="all"
+              box="9"
+              overflowHidden
+              className="text-slate-900 dark:text-white enabled:hover:bg-slate-900/20 enabled:active:bg-slate-900/25 dark:enabled:hover:bg-white/20 dark:enabled:active:bg-white/25 disabled:opacity-30"
             >
               <EditPencilIcon className="w-5 h-5 shrink-0" />
-            </EditMessageButton>
+            </Button>
           ) : null}
           {isChatFeatureEnabled("messageActions.copy", chatFeatures) &&
           showCopy &&

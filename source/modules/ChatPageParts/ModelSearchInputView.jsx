@@ -3,8 +3,8 @@ import { ModelAndProviderIcons } from "../providers/ModelAndProviderIcons.jsx";
 import { filterByTitleSearch } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import { Stack2 } from "../components/layout/Stack.jsx";
-import { ModelPickerModelItem } from "../components/buttons/ModelPickerModelItem.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function ModelSearchInputView({
   onSelected,
   allModels,
@@ -18,8 +18,8 @@ export function ModelSearchInputView({
       [text, allModels],
     );
   return (
-    <Stack2>
-      <div className="flex relative w-full">
+    <Stack space="2">
+      <Stack layout="row" fullWidth position="relative">
         <input
           data-element-id="model-search-input"
           disabled={disabled || 0 === allModels.length}
@@ -32,11 +32,13 @@ export function ModelSearchInputView({
             "small" === size ? "text-base sm:text-sm py-3" : "text-base py-2.5",
           )}
         />
-      </div>
+      </Stack>
       <div className="overflow-auto custom-scrollbar max-h-[300px]">
         {items.map((item) => (
-          <ModelPickerModelItem
+          <button
+            data-element-id="model-picker-model-item"
             data-element-key={item.id}
+            className="text-slate-900 dark:text-white relative select-none p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-600 block w-full cursor-pointer"
             onClick={() => {
               onSelected(item);
               setText("");
@@ -48,7 +50,7 @@ export function ModelSearchInputView({
                 "group-hover:bg-slate-900/10 group-active:bg-slate-900/20 dark:group-hover:bg-white/20 dark:group-active:bg-white/25 rounded-xl -z-0 w-full absolute inset-y-0 end-0 flex items-center pe-2",
               )}
             />
-            <span className="flex items-center gap-2">
+            <Text as="span" layout="row" gap="2">
               <ModelAndProviderIcons
                 model={item.id}
                 defaultURL={item.iconUrl}
@@ -62,8 +64,8 @@ export function ModelSearchInputView({
               >
                 {item.title}
               </span>
-            </span>
-          </ModelPickerModelItem>
+            </Text>
+          </button>
         ))}
         {0 === items.length && "" !== text && (
           <div className="text-center antialiased cursor-default p-2 text-slate-600 dark:text-slate-400">
@@ -73,6 +75,6 @@ export function ModelSearchInputView({
           </div>
         )}
       </div>
-    </Stack2>
+    </Stack>
   );
 }

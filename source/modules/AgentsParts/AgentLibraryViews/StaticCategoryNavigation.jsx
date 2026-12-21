@@ -23,10 +23,8 @@ import { i18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { AgentsEmptyCreateButtonView } from "../AgentsEmptyCreateButtonView.jsx";
-import { StaticCategoryNavigation } from "../../components/layout/StaticCategoryNavigation.jsx";
-import { SortCharacters } from "../../components/forms/SortCharacters.jsx";
-import { Row } from "../../components/layout/Row.jsx";
-import { ChatWithAgentButton } from "../../components/buttons/ChatWithAgentButton.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 export function renderStaticCategoryNavigation({
   em: em2,
   F: F10,
@@ -58,12 +56,15 @@ export function renderStaticCategoryNavigation({
   setShowAddCharacter,
 }) {
   return (
-    <div className="relative flex w-full pt-2 pb-8">
+    <Stack layout="row" fullWidth position="relative" className="pt-2 pb-8">
       {em2 || !F10 || 0 === ej2.length ? null : (
         <nav className="h-5/6 fixed ms-6 w-48 lg:block hidden">
           <Root className="h-full w-full -ms-3 ps-1" type="hover">
             <Viewport className="h-full w-full">
-              <StaticCategoryNavigation>
+              <div
+                className="flex flex-col gap-0.5 min-h-[600px] pb-6"
+                data-element-id="static-category-navigation"
+              >
                 {ej2.map((item) => (
                   <button
                     data-element-id="agents-category-nav-item"
@@ -86,7 +87,7 @@ export function renderStaticCategoryNavigation({
                     />
                   </button>
                 ))}
-              </StaticCategoryNavigation>
+              </div>
             </Viewport>
             <ScrollAreaScrollbar
               className="flex select-none p-0.5 transition-colors ease-out dark:hover:bg-gray-800 hover:bg-gray-50 data-[orientation=vertical]:w-2 data-[orientation=horizontal]:flex-col data-[orientation=horizontal]:h-2"
@@ -102,7 +103,12 @@ export function renderStaticCategoryNavigation({
           <div className="@container px-6">
             {ej2?.length > 0 ? (
               <ReactJsxRuntime.Fragment>
-                <div className="flex items-center justify-end space-x-4 mb-2">
+                <Stack
+                  layout="row"
+                  align="center"
+                  justify="end"
+                  className="space-x-4 mb-2"
+                >
                   <div className="text-gray-500 opacity-0 pointer-events-none @[640px]:pointer-events-auto @[640px]:opacity-100 hover:bg-gray-100 group flex sm:justify-center rounded transition-colors w-fit dark:hover:bg-zinc-700">
                     {[
                       {
@@ -130,7 +136,9 @@ export function renderStaticCategoryNavigation({
                       </button>
                     ))}
                   </div>
-                  <SortCharacters
+                  <select
+                    data-element-id="sort-characters"
+                    className="block w-fit rounded-md py-1.5 ps-2 pe-8 text-gray-700 dark:text-white border border-gray-200 dark:border-zinc-600 dark:bg-zinc-800 text-sm focus:ring-0 focus:border-gray-200 dark:focus:border-zinc-600"
                     value={characterListSortBy}
                     onChange={(event) =>
                       setCharacterListSortBy(event.target.value)
@@ -146,8 +154,8 @@ export function renderStaticCategoryNavigation({
                     <option value="createdAt">
                       <Trans id="JwWiPD" />
                     </option>
-                  </SortCharacters>
-                </div>
+                  </select>
+                </Stack>
                 <div className=" space-y-10 md:space-y-12">
                   {ej2.map((item, index) => (
                     <div
@@ -198,15 +206,33 @@ export function renderStaticCategoryNavigation({
                                   )}
                                   key={item2.id}
                                 >
-                                  <div className="flex items-start justify-start gap-4 w-full">
+                                  <Stack
+                                    layout="row"
+                                    align="start"
+                                    justify="start"
+                                    gap="4"
+                                    fullWidth
+                                  >
                                     <div className="flex-shrink-0">
                                       <ResolvedImageAndCharacterAvatar
                                         character={item2}
                                         size="medium"
                                       />
                                     </div>
-                                    <div className="flex items-start justify-start gap-1 flex-col">
-                                      <div className="leading-5 text-lg font-semibold flex w-full items-center justify-between gap-x-2">
+                                    <Stack
+                                      layout="column"
+                                      align="start"
+                                      justify="start"
+                                      gap="1"
+                                    >
+                                      <Stack
+                                        layout="row"
+                                        align="center"
+                                        justify="between"
+                                        fullWidth
+                                        weight="semibold"
+                                        className="leading-5 text-lg gap-x-2"
+                                      >
                                         <div className="line-clamp-1 [unicode-bidi:plaintext]">
                                           {item2.title}
                                         </div>
@@ -221,17 +247,19 @@ export function renderStaticCategoryNavigation({
                                             <LockFilledIcon className="h-4 w-4 shrink-0" />
                                           </span>
                                         ) : null}
-                                      </div>
+                                      </Stack>
                                       <div className="text-xs text-gray-500 mb-auto whitespace-pre-line line-clamp-2">
                                         {item2.description}
                                       </div>
-                                    </div>
-                                  </div>
+                                    </Stack>
+                                  </Stack>
                                   <div className="flex items-center justify-between gap-5 mt-5 pt-3.5 w-full border-t border-gray-100 dark:border-zinc-800">
                                     {showButtons && showButtons.length ? (
-                                      <Row
+                                      <Stack
                                         data-element-id="agents-card-actions-panel"
                                         data-element-key={item2.id}
+                                        layout="row"
+                                        align="center"
                                         onClick={(event) => {
                                           event.stopPropagation();
                                         }}
@@ -326,7 +354,8 @@ export function renderStaticCategoryNavigation({
                                             }}
                                             className="text-red-500 p-1.5 focus-visible:outline-red-500"
                                             confirmText={() => (
-                                              <span
+                                              <Text
+                                                as="span"
                                                 aria-label={i18n._({
                                                   id: "BTpdhg",
                                                 })}
@@ -334,10 +363,13 @@ export function renderStaticCategoryNavigation({
                                                   id: "BTpdhg",
                                                 })}
                                                 data-tooltip-id="global"
-                                                className="p-1.5 -m-1.5 text-sm font-medium block leading-4"
+                                                scale="sm"
+                                                weight="medium"
+                                                block
+                                                className="p-1.5 -m-1.5 leading-4"
                                               >
                                                 <Trans id="Aqw8Kb" />
-                                              </span>
+                                              </Text>
                                             )}
                                           >
                                             <span
@@ -452,9 +484,10 @@ export function renderStaticCategoryNavigation({
                                             )}
                                           </button>
                                         )}
-                                      </Row>
+                                      </Stack>
                                     ) : null}
-                                    <ChatWithAgentButton
+                                    <button
+                                      data-element-id="chat-with-agent-button"
                                       onClick={() => {
                                         setTimeout(() => {
                                           S10((items2) =>
@@ -474,9 +507,10 @@ export function renderStaticCategoryNavigation({
                                         boxShadow:
                                           "rgba(0, 0, 0, 0.10) 0px 1px 1px 0px",
                                       }}
+                                      className="whitespace-nowrap ms-auto text-xs font-medium text-gray-600 hover:text-black px-2.5 py-1 bg-gray-100 hover:bg-gray-200 transition-all dark:text-gray-200 dark:hover:text-white dark:hover:bg-gray-600 dark:bg-gray-700 rounded-full focus-visible:outline-blue-500 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:text-gray-200 disabled:select-none"
                                     >
                                       <Trans id="Qy8_Ab" />
-                                    </ChatWithAgentButton>
+                                    </button>
                                   </div>
                                 </div>
                               );
@@ -509,15 +543,20 @@ export function renderStaticCategoryNavigation({
               />
             </ReactJsxRuntime.Fragment>
           ) : (
-            <div className="min-h-[70vh] py-8 flex items-center justify-center">
+            <Stack
+              layout="row"
+              align="center"
+              justify="center"
+              className="min-h-[70vh] py-8"
+            >
               <AgentsEmptyCreateButtonView
                 canAddNew={eh2}
                 onCreateClick={() => setShowAddCharacter(true)}
               />
-            </div>
+            </Stack>
           )}
         </div>
       ) : null}
-    </div>
+    </Stack>
   );
 }

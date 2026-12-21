@@ -1,7 +1,8 @@
 import { reviewRatings, MirroredView, RatingView } from "../ChatPage.jsx";
 import { SpriteImage } from "../i18n/SiteLocaleHook.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import { RowCentered } from "../components/layout/Row.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function ReviewRatings() {
   let { i18n, _: _ } = useLingui();
   return (
@@ -9,28 +10,25 @@ export function ReviewRatings() {
       {reviewRatings.map((reviewRating) => {
         let { stars } = reviewRating;
         return (
-          <div
-            className="flex flex-col items-center gap-2"
-            key={reviewRating.name}
-          >
-            <RowCentered>
+          <Stack layout="column" align="center" gap="2" key={reviewRating.name}>
+            <Stack layout="row" align="center" justify="center">
               <MirroredView />
               <div className="w-[106px] text-center text-slate-900 dark:text-white">
-                <p className="whitespace-nowrap text-[11px] font-semibold">
+                <Text as="p" weight="semibold" nowrap className="text-[11px]">
                   {i18n._(reviewRating.title)}
-                </p>
-                <p className="text-sm font-semibold">
+                </Text>
+                <Text as="p" scale="sm" weight="semibold">
                   <Trans
                     id="mWJ-EL"
                     values={{
                       0: reviewRating.stars,
                     }}
                   />
-                </p>
+                </Text>
               </div>
               <MirroredView mirrored={!0} />
-            </RowCentered>
-            <div className="flex items-center gap-1.5">
+            </Stack>
+            <Stack layout="row" align="center" className="gap-1.5">
               <SpriteImage
                 src={reviewRating.logo}
                 alt={reviewRating.name}
@@ -53,8 +51,8 @@ export function ReviewRatings() {
                   className={reviewRating.starColor}
                 />
               )}
-            </div>
-          </div>
+            </Stack>
+          </Stack>
         );
       })}
     </div>

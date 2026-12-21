@@ -4,7 +4,7 @@ import { AppDialog } from "../Dialog.jsx";
 import { useSession } from "../Session.jsx";
 import { Trans } from "@lingui/react";
 import { InitialSync } from "./InitialSync.jsx";
-import { FirstSyncPopup } from "../components/layout/FirstSyncPopup.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function FirstSyncDialogView({ open, onClose, onPutToBackground }) {
   let { syncStatus } = useSession();
   return (
@@ -16,7 +16,10 @@ export function FirstSyncDialogView({ open, onClose, onPutToBackground }) {
       showCloseButton={false}
       padding={false}
     >
-      <FirstSyncPopup>
+      <div
+        data-element-id="first-sync-popup"
+        className="px-6 py-8 sm:px-8 sm:py-10"
+      >
         <InitialSync
           active={open}
           footer={
@@ -42,14 +45,14 @@ export function FirstSyncDialogView({ open, onClose, onPutToBackground }) {
                     <Trans id="4bZkAM" />
                   </span>
                 </ThemedButton>
-                <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                <Text as="p" tone="grayMuted" scale="xs" className="mt-2">
                   <Trans id="OafbM3" />
-                </p>
+                </Text>
               </div>
             )
           }
         />
-      </FirstSyncPopup>
+      </div>
     </AppDialog>
   );
 }

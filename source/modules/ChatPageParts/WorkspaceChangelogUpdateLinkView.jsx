@@ -1,7 +1,8 @@
 import { changelogLabelMessages, changelogLabelClasses } from "../ChatPage.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { useLingui } from "@lingui/react";
-import { WorkspaceChangelogUpdateLink } from "../components/links/WorkspaceChangelogUpdateLink.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function WorkspaceChangelogUpdateLinkView({ update }) {
   let { i18n } = useLingui(),
     [value] = update.tags,
@@ -17,12 +18,14 @@ export function WorkspaceChangelogUpdateLinkView({ update }) {
       year: matches ? void 0 : "numeric",
     });
   return (
-    <WorkspaceChangelogUpdateLink
+    <a
+      data-element-id="workspace-changelog-update-link"
       href={update.url}
       target="_blank"
       rel="noopener noreferrer"
+      className="group block rounded-xl px-2.5 py-2 transition-colors hover:bg-slate-900/5 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-500 dark:hover:bg-white/10"
     >
-      <div className="flex items-start justify-between gap-3">
+      <Stack layout="row" align="start" justify="between" gap="3">
         <h3 className="line-clamp-2 text-sm font-semibold leading-5 text-slate-900 transition-colors group-hover:text-blue-600 dark:text-white dark:group-hover:text-blue-400">
           {update.title}
         </h3>
@@ -34,9 +37,15 @@ export function WorkspaceChangelogUpdateLinkView({ update }) {
             {value4}
           </time>
         ) : null}
-      </div>
+      </Stack>
       {value || update.summary ? (
-        <p className="mt-0.5 flex items-center gap-1.5 text-xs leading-[18px] text-slate-500 dark:text-slate-400">
+        <Text
+          as="p"
+          tone="soft"
+          scale="xs"
+          layout="row"
+          className="mt-0.5 gap-1.5 leading-[18px]"
+        >
           {value ? (
             <span
               className={joinClassNames(
@@ -48,9 +57,11 @@ export function WorkspaceChangelogUpdateLinkView({ update }) {
               {value3}
             </span>
           ) : null}
-          <span className="truncate">{update.summary}</span>
-        </p>
+          <Text as="span" truncate>
+            {update.summary}
+          </Text>
+        </Text>
       ) : null}
-    </WorkspaceChangelogUpdateLink>
+    </a>
   );
 }

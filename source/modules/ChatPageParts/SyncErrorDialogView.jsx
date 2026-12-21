@@ -4,8 +4,9 @@ import { AppDialog } from "../Dialog.jsx";
 import { useSession } from "../Session.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import { SyncErrorOpenSyncButton } from "../components/buttons/SyncErrorOpenSyncButton.jsx";
-import { SyncErrorDismissButton } from "../components/buttons/SyncErrorDismissButton.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function SyncErrorDialogView({ onOpenSync }) {
   let { i18n, _: _ } = useLingui(),
     [isOpen, setIsOpen] = React.useState(false),
@@ -39,12 +40,12 @@ export function SyncErrorDialogView({ onOpenSync }) {
       setOpen={setIsOpen}
       showCloseButton={false}
     >
-      <h2 className="text-center text-xl font-semibold">
+      <Text as="h2" scale="xl" weight="semibold" layout="center">
         <span className="me-1">⚠️</span>
         <span>
           <Trans id="O7hKeS" />
         </span>
-      </h2>
+      </Text>
       <div className="mt-4">
         <Trans
           id="CWC32N"
@@ -61,25 +62,45 @@ export function SyncErrorDialogView({ onOpenSync }) {
           }}
         />
       </div>
-      <div className="flex items-center justify-center gap-2 mt-4">
-        <SyncErrorOpenSyncButton
+      <Stack
+        layout="row"
+        align="center"
+        justify="center"
+        gap="2"
+        className="mt-4"
+      >
+        <Button
+          data-element-id="sync-error-open-sync-button"
           onClick={() => {
             handleClick();
             setTimeout(() => {
               onOpenSync();
             }, 300);
           }}
+          variant="primary"
+          rounded="md"
+          weight="medium"
+          layout="inlineRow"
+          gap="2"
+          focusRing
+          scale="sm"
+          padding="cozy"
         >
           <span>
             <Trans id="0Zv01M" />
           </span>
-        </SyncErrorOpenSyncButton>
-        <SyncErrorDismissButton onClick={handleClick}>
+        </Button>
+        <Button
+          data-element-id="sync-error-dismiss-button"
+          onClick={handleClick}
+          variant="link"
+          padding="cozy"
+        >
           <span>
             <Trans id="y_AqEB" />
           </span>
-        </SyncErrorDismissButton>
-      </div>
+        </Button>
+      </Stack>
     </AppDialog>
   );
 }

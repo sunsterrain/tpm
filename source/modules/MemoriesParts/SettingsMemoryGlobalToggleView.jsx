@@ -5,7 +5,7 @@ import { useMemorySettings } from "../Memories.jsx";
 import { FolderFilledIcon } from "../agents/MemoryDetailDialog.jsx";
 import { DEFAULT_MEMORY_SETTINGS } from "../agents/MemoryCommandRuntime.jsx";
 import { i18n } from "@lingui/core";
-import { Stack4 } from "../components/layout/Stack.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function SettingsMemoryGlobalToggleView() {
   let [memorySettings, setMemorySettings] = useMemorySettings({
       ...DEFAULT_MEMORY_SETTINGS,
@@ -22,7 +22,7 @@ export function SettingsMemoryGlobalToggleView() {
       }));
     };
   return (
-    <Stack4>
+    <Stack space="4">
       <div className="rounded-2xl border border-slate-200 p-4 dark:border-slate-700 sm:p-5">
         <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-x-4 sm:grid-cols-[minmax(0,1fr),20rem]">
           <div className="min-w-0 self-start">
@@ -158,6 +158,6 @@ export function SettingsMemoryGlobalToggleView() {
           </div>
         </div>
       </div>
-    </Stack4>
+    </Stack>
   );
 }

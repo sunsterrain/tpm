@@ -10,6 +10,8 @@ import {
   classifyPreviewFormat,
   FILE_FORMAT,
 } from "../attachments/FileFormatAndMimeUtilities.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 let handleWidthHeight = ({ width, height }) => ({
   ...(width
     ? {
@@ -48,9 +50,9 @@ function BlockAllowPreviewView({ block, allowPreview = true }) {
     />
   );
   return (
-    <div className="w-full">
+    <Stack fullWidth>
       {"image_url" === block.type ? (
-        <div className="w-full">
+        <Stack fullWidth>
           {callback({
             src: block.image_url?.url,
             alt:
@@ -62,10 +64,10 @@ function BlockAllowPreviewView({ block, allowPreview = true }) {
             width: block.metadata?.width,
             height: block.metadata?.height,
           })}
-        </div>
+        </Stack>
       ) : "tm_image_file" === block.type ? (
-        <div
-          className="w-full"
+        <Stack
+          fullWidth
           style={
             block.metadata?.width && block.metadata?.height
               ? handleWidthHeight({
@@ -90,7 +92,7 @@ function BlockAllowPreviewView({ block, allowPreview = true }) {
               })
             }
           </AttachmentBlobUrlHook>
-        </div>
+        </Stack>
       ) : (
         <AttachmentAndImageViewer
           showPasteAsText={false}
@@ -98,7 +100,7 @@ function BlockAllowPreviewView({ block, allowPreview = true }) {
           allowPreview={allowPreview}
         />
       )}
-    </div>
+    </Stack>
   );
 }
 function ImageContentBlock({
@@ -124,7 +126,7 @@ function ImageContentBlock({
             })
         : void 0,
       children: [
-        <span aria-hidden="true" className="flex shrink-0 items-center">
+        <Text as="span" aria-hidden="true" layout="row" noShrink>
           {attachment ? (
             <AttachmentTypeIcon
               attachment={attachment}
@@ -133,8 +135,10 @@ function ImageContentBlock({
           ) : (
             <PaperclipIcon className="h-3.5 w-3.5" />
           )}
-        </span>,
-        <span className="min-w-0 truncate">{name}</span>,
+        </Text>,
+        <Text as="span" truncate className="min-w-0">
+          {name}
+        </Text>,
       ],
     });
   }
@@ -170,10 +174,15 @@ function ImageContentBlock({
       />
     )
   ) : (
-    <span className="inline-flex items-center gap-1 text-gray-500 dark:text-gray-400">
+    <Text
+      as="span"
+      tone="grayMuted"
+      gap="1"
+      className="inline-flex items-center"
+    >
       <PaperclipIcon className="w-3 h-3 flex-shrink-0" />
       <span>{children || alt || attachmentID}</span>
-    </span>
+    </Text>
   );
 }
 export { BlockAllowPreviewView };

@@ -1,4 +1,5 @@
 import { useDraggable, useDroppable } from "@dnd-kit/core";
+import { Stack } from "../components/ui/Stack.jsx";
 export function FolderRenderHeaderView({ folder, renderHeader, children }) {
   let { attributes, listeners, setNodeRef, isDragging } = useDraggable({
       id: folder.id,
@@ -49,7 +50,7 @@ export function FolderRenderHeaderView({ folder, renderHeader, children }) {
         opacity: isDragging ? 0.3 : void 0,
       }}
     >
-      <div ref={setNodeRef} className="relative">
+      <Stack ref={setNodeRef} position="relative">
         {renderHeader(folder, {
           listeners,
           attributes,
@@ -64,7 +65,7 @@ export function FolderRenderHeaderView({ folder, renderHeader, children }) {
           className="absolute inset-x-0 bottom-0 h-1/4 pointer-events-none"
           aria-hidden="true"
         />
-      </div>
+      </Stack>
       {children}
       <div
         ref={droppable4.setNodeRef}

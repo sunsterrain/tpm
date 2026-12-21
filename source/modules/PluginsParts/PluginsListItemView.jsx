@@ -2,6 +2,7 @@ import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
 import "../Plugins.jsx";
 import { hasRequiredPluginSettings } from "../ChatUtilities.jsx";
 import { PluginIcon } from "../plugins/PluginIcon.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function PluginsListItemView({
   plugin,
   isEditMode,
@@ -47,14 +48,25 @@ export function PluginsListItemView({
           />
         </span>
       ) : null}
-      <span className="flex flex-row items-center justify-start gap-2 min-w-0 flex-1">
+      <Text
+        as="span"
+        layout="rowStart"
+        gap="2"
+        className="flex-row min-w-0 flex-1"
+      >
         <span className="flex items-center justify-center w-4 h-4 text-base flex-shrink-0">
           <PluginIcon plugin={plugin} />
         </span>
-        <span className="text-sm text-slate-900 dark:text-white transition-colors truncate">
+        <Text
+          as="span"
+          tone="strong"
+          scale="sm"
+          truncate
+          className="transition-colors"
+        >
           {plugin.title}
-        </span>
-      </span>
+        </Text>
+      </Text>
       {isBulkActionMode ? null : enabledPluginsMap[plugin.id]?.enabled ? (
         plugin.mcpHttpPlugin ? (
           getMCPConnectionByPluginID(plugin.id)?.status === "MCP_CONNECTED" ||

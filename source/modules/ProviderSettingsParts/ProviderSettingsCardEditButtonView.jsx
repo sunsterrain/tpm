@@ -15,8 +15,9 @@ import { ProviderSettingsSecretEditButtonView } from "./ProviderSettingsSecretEd
 import { handleI18nText } from "./handleI18nText.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { ProviderSettingsFieldToggleView } from "./ProviderSettingsFieldToggleView.jsx";
-import { RedText } from "../components/text/Text.jsx";
-import { ProviderSettingsCardGuideLink } from "../components/links/ProviderSettingsCardGuideLink.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function ProviderSettingsCardEditButtonView({
   provider,
   settings,
@@ -62,14 +63,14 @@ export function ProviderSettingsCardEditButtonView({
       ) : null,
     value2 =
       loading && !editing ? (
-        <div className="flex h-9 w-9 items-center justify-center">
+        <Stack layout="row" align="center" justify="center" className="h-9 w-9">
           <LoadingSpinner width={20} height={20} />
-        </div>
+        </Stack>
       ) : (
         value
       ),
     value3 = (
-      <div className="min-w-0 flex-1 space-y-2">
+      <Stack space="2" grow minZero>
         {requiredSettings.map((requiredSetting, index) => (
           <ProviderSettingsSecretEditButtonView
             provider={provider}
@@ -85,11 +86,11 @@ export function ProviderSettingsCardEditButtonView({
             key={requiredSetting.name}
           />
         ))}
-      </div>
+      </Stack>
     ),
     value4 =
       matches || value ? (
-        <div className="flex shrink-0 items-center gap-1">
+        <Stack layout="row" align="center" gap="1" noShrink>
           {matches ? (
             <button
               data-element-id="provider-settings-card-edit-button"
@@ -109,7 +110,7 @@ export function ProviderSettingsCardEditButtonView({
             </button>
           ) : null}
           {value2 ? <div className="hidden md:flex">{value2}</div> : null}
-        </div>
+        </Stack>
       ) : null;
   return (
     <form
@@ -138,35 +139,45 @@ export function ProviderSettingsCardEditButtonView({
           )}
         >
           {"popup" === variant ? (
-            <label
+            <FieldLabel
               htmlFor={htmlFor}
-              className="min-w-0 truncate text-sm font-semibold"
+              scale="sm"
+              weight="semibold"
+              truncate
+              className="min-w-0"
             >
               {handleI18nText({
                 i18n,
                 text: requiredSettings[0]?.label,
               })}{" "}
-              <RedText aria-hidden="true">*</RedText>
-            </label>
+              <Text as="span" tone="error" aria-hidden="true">
+                *
+              </Text>
+            </FieldLabel>
           ) : (
             <ReactJsxRuntime.Fragment>
               <ModelAndProviderIcons
                 size="rounded-medium"
                 defaultURL={provider.iconURL}
               />
-              <label
+              <FieldLabel
                 htmlFor={htmlFor}
-                className="min-w-0 truncate text-sm font-semibold"
+                scale="sm"
+                weight="semibold"
+                truncate
+                className="min-w-0"
               >
                 {provider.title}
-              </label>
+              </FieldLabel>
             </ReactJsxRuntime.Fragment>
           )}
           {provider.guideURL ? (
-            <ProviderSettingsCardGuideLink
+            <a
+              data-element-id="provider-settings-card-guide-link"
               href={provider.guideURL}
               target="_blank"
               rel="noopener noreferrer"
+              className="shrink-0 text-slate-400 transition-colors hover:text-blue-600 dark:text-slate-500 dark:hover:text-blue-400"
               data-tooltip-id="global"
               data-tooltip-content={_10({
                 id: "R70oN4",
@@ -176,16 +187,16 @@ export function ProviderSettingsCardEditButtonView({
               })}
             >
               <ExternalLinkIcon className="w-4 h-4" />
-            </ProviderSettingsCardGuideLink>
+            </a>
           ) : null}
           {value2 ? (
             <div className="ms-auto shrink-0 md:hidden">{value2}</div>
           ) : null}
         </div>
-        <div className="flex min-w-0 flex-1 items-center gap-2">
+        <Stack layout="row" align="center" gap="2" grow minZero>
           {value3}
           {value4}
-        </div>
+        </Stack>
       </div>
       {optionalSettings.length > 0 ? (
         <div className={"popup" === variant ? "" : "md:ps-[198px]"}>

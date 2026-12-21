@@ -72,6 +72,7 @@ var ChatStorageSection8 = ChatStorageSection8Import;
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
 var LoadingSpinnerApi = LoadingSpinnerApiImport;
 import { createUploadDocumentButtonView } from "./DocumentUploadAndTextInputParts/UploadDocumentButtonView.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 let UploadDocumentButtonView = createUploadDocumentButtonView();
 let DocumentUploadAndTextInput = React.forwardRef(function (
   {
@@ -227,14 +228,19 @@ let DocumentUploadAndTextInput = React.forwardRef(function (
           ))}
         </div>
       ) : null}
-      <div className="flex items-end justify-center gap-2">
-        <div className=" flex items-center justify-center h-[36px]">
+      <Stack layout="row" align="end" justify="center" gap="2">
+        <Stack
+          layout="row"
+          align="center"
+          justify="center"
+          className="h-[36px]"
+        >
           <UploadDocumentButtonView
             onAttachmentsParsed={(event) => {
               setItems((previousItems) => [...previousItems, ...event]);
             }}
           />
-        </div>
+        </Stack>
         <ReactTextareaAutosizeReactTextareaAutosize
           data-element-id="simple-chat-message-input"
           className="bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 text-base dark:placeholder:text-slate-400 px-4 focus:ring-blue-600 focus:ring-2 grow border-none rounded-xl w-full resize-none max-h-[200px] sm:text-sm"
@@ -282,7 +288,7 @@ let DocumentUploadAndTextInput = React.forwardRef(function (
             <RepeatIcon className="w-5 h-5" />
           </ThemedButton>
         ) : null}
-      </div>
+      </Stack>
     </div>
   );
 });

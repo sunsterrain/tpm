@@ -12,7 +12,8 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { AccountDialogView } from "./AccountDialogView.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { MfaRequiredBannerDismissButton } from "../components/buttons/MfaRequiredBannerDismissButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function MfaRequiredBannerView({
   requirement,
   orgID,
@@ -77,7 +78,13 @@ export function MfaRequiredBannerView({
           )}
         >
           <ShieldIcon aria-hidden="true" className="mt-2 h-4 w-4 shrink-0" />
-          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1">
+          <Stack
+            layout="wrap"
+            align="center"
+            grow
+            minZero
+            className="gap-x-3 gap-y-1"
+          >
             <p className="min-w-0 break-words py-1.5">
               {workspaceName && formatMfaRequirementDateResult ? (
                 <Trans
@@ -108,12 +115,18 @@ export function MfaRequiredBannerView({
             >
               <Trans id="TqD3H5" />
             </ThemedButton>
-          </div>
-          <MfaRequiredBannerDismissButton
+          </Stack>
+          <Button
             type="button"
+            data-element-id="mfa-required-banner-dismiss-button"
             aria-label={_({
               id: "1QfxQT",
             })}
+            rounded="lg"
+            layout="inlineCenter"
+            box="9"
+            noShrink
+            className="-me-1 hover:bg-blue-100 focus-visible:outline-blue-600 dark:hover:bg-blue-500/20"
             onClick={() => {
               try {
                 window.localStorage.setItem(mfaBannerDismissedKey, "1");
@@ -124,7 +137,7 @@ export function MfaRequiredBannerView({
             }}
           >
             <CloseIcon aria-hidden="true" className="h-4 w-4" />
-          </MfaRequiredBannerDismissButton>
+          </Button>
         </div>
       </div>
       {value2}

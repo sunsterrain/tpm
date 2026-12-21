@@ -1,7 +1,6 @@
 import * as NextRouter from "next/router";
 import { AppDialog } from "../../Dialog.jsx";
 import { ShareChatLink } from "../ShareChatLink.jsx";
-import { ShareChatCloseButton } from "../../components/buttons/ShareChatCloseButton.jsx";
 import { Trans } from "@lingui/react";
 export function ShareChatDialogView({
   chatID,
@@ -31,9 +30,13 @@ export function ShareChatDialogView({
         showManageSharedLinks={!!onOpenManageSharedLinks}
       />
       <div className="my-2 text-center">
-        <ShareChatCloseButton onClick={() => setOpen(false)}>
+        <button
+          data-element-id="share-chat-close-button"
+          onClick={() => setOpen(false)}
+          className="text-blue-500 hover:underline disabled:text-gray-500"
+        >
           <Trans id="yz7wBu" />
-        </ShareChatCloseButton>
+        </button>
       </div>
     </AppDialog>
   );

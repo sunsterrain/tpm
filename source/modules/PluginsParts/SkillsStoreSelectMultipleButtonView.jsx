@@ -16,10 +16,10 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { SkillsStoreItemView } from "./SkillsStoreItemView.jsx";
-import { SkillsStoreSelectMultipleButton } from "../components/buttons/SkillsStoreSelectMultipleButton.jsx";
-import { SubtleTextButton } from "../components/buttons/TextButtons.jsx";
-import { RowStart2 } from "../components/layout/Row.jsx";
-import { ResponsiveCardGrid } from "../components/layout/Grid.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { ResponsiveCardGrid } from "../components/common/ResponsiveCardGrid.jsx";
 export function SkillsStoreSelectMultipleButtonView({
   onSelected,
   installedUUIDs,
@@ -91,9 +91,17 @@ export function SkillsStoreSelectMultipleButtonView({
       );
     }, [value, multiSelectMode, filtered]),
     value3 = (
-      <SkillsStoreSelectMultipleButton
+      <Button
+        data-element-id="skills-store-select-multiple-button"
         type="button"
         onClick={() => setMultiSelectMode(true)}
+        variant="menu"
+        rounded="xl"
+        layout="rowCenter"
+        transition="colors"
+        box="square"
+        noShrink
+        className="h-10"
         data-tooltip-id="global"
         data-tooltip-content={_10({
           id: "xwI_lX",
@@ -103,7 +111,7 @@ export function SkillsStoreSelectMultipleButtonView({
         })}
       >
         <ChecklistIcon className="w-5 h-5" />
-      </SkillsStoreSelectMultipleButton>
+      </Button>
     ),
     value4 = onAddSkill ? (
       <ThemedButton
@@ -150,31 +158,34 @@ export function SkillsStoreSelectMultipleButtonView({
         )}
       </LeadingHiddenView>
       {plugin ? (
-        <div className="flex-1 min-h-0 flex flex-col">
+        <Stack layout="column" grow className="min-h-0">
           <div
             className={JoinClassNames(
               "shrink-0 pb-4 flex items-center justify-between gap-2 flex-wrap",
               headerLeading ? "pt-4" : "",
             )}
           >
-            <div className="flex items-center gap-2 text-base">
-              <SubtleTextButton
+            <Stack layout="row" align="center" gap="2" className="text-base">
+              <Button
                 data-element-id="skills-store-detail-breadcrumb-button"
                 onClick={() => {
                   setPlugin(null);
                   onDetailChange?.(false);
                 }}
+                variant="linkMuted"
               >
                 <Trans id="PCSkw2" />
-              </SubtleTextButton>
-              <span className="text-slate-600 dark:text-slate-400">/</span>
-              <RowStart2>
+              </Button>
+              <Text as="span" tone="body">
+                /
+              </Text>
+              <Stack layout="row" align="center" justify="start" gap="2">
                 <PluginIcon plugin={plugin} size="small" />
-                <p className="text-slate-900 font-semibold dark:text-white">
+                <Text as="p" tone="strong" weight="semibold">
                   {plugin.title}
-                </p>
-              </RowStart2>
-            </div>
+                </Text>
+              </Stack>
+            </Stack>
             <ThemedButton
               data-element-id="skills-store-detail-install-button"
               onClick={async () => {
@@ -195,11 +206,11 @@ export function SkillsStoreSelectMultipleButtonView({
             </ThemedButton>
           </div>
           <SkillResourcesTree plugin={plugin} />
-        </div>
+        </Stack>
       ) : (
         <div className="flex-1 overflow-y-auto min-h-0 custom-scrollbar flex flex-col gap-4">
           {multiSelectMode ? (
-            <div className="flex items-center gap-8">
+            <Stack layout="row" align="center" className="gap-8">
               <LabeledCheckbox
                 data-element-id="skills-store-select-all-checkbox"
                 checked={_.length === items2.length}
@@ -213,7 +224,13 @@ export function SkillsStoreSelectMultipleButtonView({
                 })}
                 disabled={isDisabled}
               />
-              <div className="flex items-center justify-center gap-2 whitespace-nowrap">
+              <Stack
+                layout="row"
+                align="center"
+                justify="center"
+                gap="2"
+                className="whitespace-nowrap"
+              >
                 <ThemedButton
                   data-element-id="skills-store-install-selected-button"
                   onClick={async () => {
@@ -253,8 +270,8 @@ export function SkillsStoreSelectMultipleButtonView({
                     <Trans id="dEgA5A" />
                   </span>
                 </ThemedButton>
-              </div>
-            </div>
+              </Stack>
+            </Stack>
           ) : null}
           <div className="overflow-auto @container">
             {value && 0 === items2.length ? (

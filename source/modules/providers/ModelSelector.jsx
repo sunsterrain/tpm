@@ -11,9 +11,8 @@ import { useLingui, Trans } from "@lingui/react";
 import { ModelAndProviderIcons } from "./ModelAndProviderIcons.jsx";
 import * as React from "react";
 import { filterByTitleSearch } from "../ChatUtilities.jsx";
-import { ModelSelect } from "../components/layout/ModelSelect.jsx";
-import { ScreenReaderOnly } from "../components/text/Text.jsx";
-import { Row2 } from "../components/layout/Row.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 function WidthHeightView({
   className = "",
   width = "18px",
@@ -80,7 +79,12 @@ function ModelSelector({
       onClose={() => setText("")}
       disabled={disabled || 0 === allModels.length}
     >
-      <ModelSelect>
+      <Stack
+        data-element-id="model-select"
+        layout="row"
+        fullWidth
+        position="relative"
+      >
         <div className="ps-0.5 absolute start-2 top-1/2 transform -translate-y-1/2 pointer-events-none">
           {found ? (
             <ModelAndProviderIcons
@@ -97,9 +101,9 @@ function ModelSelector({
           disabled={disabled || 0 === allModels.length}
           className="absolute end-2 top-1/2 transform -translate-y-1/2 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500"
         >
-          <ScreenReaderOnly>
+          <Text as="span" srOnly>
             <Trans id="9cUjxN" />
-          </ScreenReaderOnly>
+          </Text>
           <WidthHeightView className="w-5 h-5" />
         </ComboboxButton>
         <ComboboxInput
@@ -122,7 +126,7 @@ function ModelSelector({
             inputClassName,
           )}
         />
-      </ModelSelect>
+      </Stack>
       <ComboboxOptions
         data-element-id="model-select-options"
         anchor={{
@@ -152,7 +156,7 @@ function ModelSelector({
                       "group-hover:bg-slate-900/10 group-active:bg-slate-900/20 dark:group-hover:bg-white/20 dark:group-active:bg-white/25 rounded-xl -z-0 w-full absolute inset-y-0 end-0 flex items-center pe-2",
                     )}
                   />
-                  <Row2>
+                  <Stack layout="row" align="center" gap="2">
                     <ModelAndProviderIcons
                       model={item.id}
                       defaultURL={item.iconUrl}
@@ -167,7 +171,7 @@ function ModelSelector({
                     >
                       {item.title}
                     </span>
-                  </Row2>
+                  </Stack>
                   {selected ? (
                     <span className="text-blue-600 dark:text-blue-500 absolute inset-y-0 end-0 flex items-center pe-2">
                       <CheckIcon className="h-5 w-5" aria-hidden="true" />

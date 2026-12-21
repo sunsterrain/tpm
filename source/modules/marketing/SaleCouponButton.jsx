@@ -1,7 +1,6 @@
 import "react/jsx-runtime";
 import { Trans, useLingui } from "@lingui/react";
 import * as React from "react";
-import { PricingSaleCopyCodeButton } from "../components/buttons/PricingSaleCopyCodeButton.jsx";
 function SaleCouponButton({ campaign }) {
   return campaign.isCyberMonday ? <Trans id="hj7X66" /> : <Trans id="wTzlQn" />;
 }
@@ -22,8 +21,9 @@ function CouponCodeCopyButton({ code }) {
     }
   };
   return (
-    <PricingSaleCopyCodeButton
+    <button
       type="button"
+      data-element-id="pricing-sale-copy-code-button"
       onClick={handleClick}
       aria-label={_({
         id: "jbB6y5",
@@ -41,6 +41,7 @@ function CouponCodeCopyButton({ code }) {
               id: "oRH1PC",
             },
       )}
+      className="inline-grid rounded-md border border-dashed border-white/70 bg-white/15 px-1.5 py-0.5 font-mono text-xs font-semibold text-white transition-colors hover:bg-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
     >
       <span
         className={
@@ -54,7 +55,7 @@ function CouponCodeCopyButton({ code }) {
           <Trans id="6V3Ea3" />
         </span>
       ) : null}
-    </PricingSaleCopyCodeButton>
+    </button>
   );
 }
 export { SaleCouponButton };

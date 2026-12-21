@@ -1,6 +1,7 @@
 import { joinClassNames } from "../../ChatUtilities.jsx";
 import { ERROR_NOTICE_CLASS } from "../../ui/AccountFormStyles.jsx";
 import { Trans } from "@lingui/react";
+import { Stack } from "../../components/ui/Stack.jsx";
 export function ExclamationIcon({
   className = "",
   width = "18px",
@@ -47,10 +48,16 @@ function ForAdminView({ forAdmin = false }) {
 }
 export function SuspendedOrganization() {
   return (
-    <div className="flex items-center justify-center p-4 min-h-screen">
+    <Stack
+      layout="row"
+      align="center"
+      justify="center"
+      padding="4"
+      className="min-h-screen"
+    >
       <div className="w-full max-w-md">
         <ForAdminView />
       </div>
-    </div>
+    </Stack>
   );
 }

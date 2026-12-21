@@ -6,6 +6,7 @@ import { useServerHostConfig } from "../state/ServerHostConfigContext.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { OrganizationLogin } from "./OrganizationLogin.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function AdminSessionExpiredDialogView({ open, setOpen, email }) {
   let serverHostConfig = useServerHostConfig(),
     { logout } = useHostedUser();
@@ -17,9 +18,15 @@ export function AdminSessionExpiredDialogView({ open, setOpen, email }) {
       showCloseButton={false}
       wide={true}
     >
-      <h2 className="text-center text-xl font-semibold mb-4">
+      <Text
+        as="h2"
+        scale="xl"
+        weight="semibold"
+        layout="center"
+        className="mb-4"
+      >
         <Trans id="pFx4po" />
-      </h2>
+      </Text>
       <div className="max-w-xl mx-auto text-center text-sm">
         <div className="my-4 text-gray-500 space-y-2">
           <div>

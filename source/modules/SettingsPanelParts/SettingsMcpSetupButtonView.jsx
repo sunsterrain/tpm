@@ -7,23 +7,36 @@ import { useMcpConnector } from "../plugins/McpConnectorProvider.jsx";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import { McpServersSetupConnectorButtonView } from "./McpServersSetupConnectorButtonView.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function SettingsMcpSetupButtonView({ onPluginShortcutClick }) {
   let { savedMCPConnectorDetails } = useMcpConnector(),
     [isOpen, setIsOpen] = React.useState(false);
   return (
-    <div className="h-full flex items-start justify-start flex-col gap-4">
+    <Stack
+      layout="column"
+      align="start"
+      justify="start"
+      gap="4"
+      className="h-full"
+    >
       <div className="text-gray-500 text-sm">
         <Trans id="cBimSo" />
       </div>
       {savedMCPConnectorDetails ? (
-        <div className="w-full">
+        <Stack fullWidth>
           <McpServersSetupConnectorButtonView
             onSetupConnector={() => setIsOpen(true)}
             onPluginShortcutClick={onPluginShortcutClick}
           />
-        </div>
+        </Stack>
       ) : (
-        <div className="grow flex items-center justify-start w-full py-10">
+        <Stack
+          layout="row"
+          align="center"
+          justify="start"
+          fullWidth
+          className="grow py-10"
+        >
           <ThemedButton
             data-element-id="settings-mcp-setup-button"
             onClick={() => {
@@ -35,7 +48,7 @@ export function SettingsMcpSetupButtonView({ onPluginShortcutClick }) {
               <Trans id="8jseD1" />
             </span>
           </ThemedButton>
-        </div>
+        </Stack>
       )}
       <AppDialog
         data-element-id="settings-mcp-setup-dialog"
@@ -50,6 +63,6 @@ export function SettingsMcpSetupButtonView({ onPluginShortcutClick }) {
           }}
         />
       </AppDialog>
-    </div>
+    </Stack>
   );
 }

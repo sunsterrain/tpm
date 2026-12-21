@@ -3,6 +3,7 @@ import { AssistantTypingIcon, AnimatedEllipsis } from "../ChatPage.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { Transition } from "@headlessui/react";
 import * as React from "react";
+import { Stack } from "../components/ui/Stack.jsx";
 export function LoadingIsAssistantTypingView({
   loading,
   isAssistantTyping,
@@ -33,7 +34,12 @@ export function LoadingIsAssistantTypingView({
     >
       <div>
         <div className="rounded-lg mb-2 p-4">
-          <div className="text-sm text-gray-500 flex items-center space-x-2">
+          <Stack
+            layout="row"
+            align="center"
+            textSize="sm"
+            className="text-gray-500 space-x-2"
+          >
             {isAssistantTyping ? <AssistantTypingIcon /> : <LoadingSpinner />}
             <div>
               {isAssistantTyping ? (
@@ -53,7 +59,7 @@ export function LoadingIsAssistantTypingView({
               )}
               <AnimatedEllipsis />
             </div>
-          </div>
+          </Stack>
         </div>
       </div>
     </Transition>

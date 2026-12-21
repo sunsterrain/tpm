@@ -3,6 +3,8 @@ import "../ChatPage.jsx";
 import { localizeExamplesFolderTitle } from "../chat/ExamplesFolderLocalization.jsx";
 import { AppDialog } from "../Dialog.jsx";
 import { Trans } from "@lingui/react";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function FolderDeleteDialogView({
   open,
   setOpen,
@@ -53,8 +55,8 @@ export function FolderDeleteDialogView({
       open={open}
       setOpen={setOpen}
     >
-      <div className="flex flex-col space-y-2">
-        <span className="text-center text-base">
+      <Stack layout="column" space="2">
+        <Text as="span" scale="base" layout="center">
           <Trans
             id="iByrXX"
             values={{
@@ -65,7 +67,7 @@ export function FolderDeleteDialogView({
               1: <b />,
             }}
           />
-        </span>
+        </Text>
         <div className="text-center text-sm text-gray-600 dark:text-gray-400 mb-4">
           {value}
         </div>
@@ -88,7 +90,7 @@ export function FolderDeleteDialogView({
         >
           <Trans id="dEgA5A" />
         </ThemedButton>
-      </div>
+      </Stack>
     </AppDialog>
   );
 }

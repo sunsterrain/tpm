@@ -5,6 +5,7 @@ import { AppDialog } from "../Dialog.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { i18n } from "@lingui/core";
 import { OrganizationLogin } from "./OrganizationLogin.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function LoginButtonView({ hostConfig, onLoggedIn, small }) {
   let [isOpen, setIsOpen] = React.useState(false);
   return (
@@ -32,12 +33,18 @@ export function LoginButtonView({ hostConfig, onLoggedIn, small }) {
         setOpen={() => setIsOpen(false)}
         showCloseButton={false}
       >
-        <h2 className="text-lg text-center mb-4 font-semibold">
+        <Text
+          as="h2"
+          scale="lg"
+          weight="semibold"
+          layout="center"
+          className="mb-4"
+        >
           {i18n._({
             id: "pzMtjG",
           })}{" "}
           {hostConfig.name}
-        </h2>
+        </Text>
         <OrganizationLogin hostConfig={hostConfig} onLoggedIn={onLoggedIn} />
       </AppDialog>
     </ReactJsxRuntime.Fragment>

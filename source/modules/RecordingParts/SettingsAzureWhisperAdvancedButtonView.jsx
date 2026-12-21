@@ -10,14 +10,12 @@ import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { Stack2, Stack3 } from "../components/layout/Stack.jsx";
-import { FieldLabel } from "../components/forms/Labels.jsx";
-import { RowCentered2 } from "../components/layout/Row.jsx";
-import { DarkTextInput } from "../components/forms/Inputs.jsx";
-import { SettingsAzureWhisperKeyGuideLink } from "../components/links/SettingsAzureWhisperKeyGuideLink.jsx";
-import { SettingsAzureWhisperCheckKeyButton } from "../components/buttons/SettingsAzureWhisperCheckKeyButton.jsx";
-import { SettingsAzureWhisperAdvancedButton } from "../components/buttons/SettingsAzureWhisperAdvancedButton.jsx";
-import { BlueLink } from "../components/links/Links.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+import { Field } from "../components/ui/Field.jsx";
+import { TextLink } from "../components/ui/TextLink.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function SettingsAzureWhisperAdvancedButtonView() {
   let { i18n } = useLingui(),
     chatRuntimeContext = useChatRuntimeContext(),
@@ -100,115 +98,148 @@ export function SettingsAzureWhisperAdvancedButtonView() {
       )}
       {!chatRuntimeContext.serverHostConfig?.hasAzureWhisperAPIKey && (
         <ReactJsxRuntime.Fragment>
-          <Stack3>
-            <Stack2>
-              <FieldLabel>
+          <Stack space="3">
+            <Stack space="2">
+              <FieldLabel weight="semibold" fixed>
                 <span className={""}>
                   <Trans id="DPli6Z" />
                 </span>
                 :
               </FieldLabel>
-              <RowCentered2>
-                <DarkTextInput
+              <Stack layout="row" align="center" justify="center" gap="2">
+                <Field
+                  as="input"
                   data-element-id="settings-azure-whisper-endpoint-input"
                   type="text"
                   disabled={isDisabled}
                   placeholder="https://..."
+                  variant="raised"
+                  scale="field"
+                  rounded="md"
+                  layout="none"
                   autoComplete="off"
                   value={azureWhisperEndpoint2}
                   onChange={(event) =>
                     setAzureWhisperEndpoint2(event.target.value)
                   }
                 />
-              </RowCentered2>
-            </Stack2>
-            <Stack2>
-              <FieldLabel>
+              </Stack>
+            </Stack>
+            <Stack space="2">
+              <FieldLabel weight="semibold" fixed>
                 <span className={""}>
                   <Trans id="J58HQL" />
                 </span>
                 :
               </FieldLabel>
-              <RowCentered2>
-                <DarkTextInput
+              <Stack layout="row" align="center" justify="center" gap="2">
+                <Field
+                  as="input"
                   data-element-id="settings-azure-whisper-api-key-input"
                   type="password"
                   disabled={isDisabled}
                   placeholder="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                  variant="raised"
+                  scale="field"
+                  rounded="md"
+                  layout="none"
                   autoComplete="off"
                   value={azureWhisperAPIKey2}
                   onChange={(event) =>
                     setAzureWhisperAPIKey2(event.target.value)
                   }
                 />
-              </RowCentered2>
-            </Stack2>
-            <div className="flex justify-between items-start">
-              <SettingsAzureWhisperKeyGuideLink
+              </Stack>
+            </Stack>
+            <Stack layout="row" align="start" justify="between">
+              <TextLink
+                data-element-id="settings-azure-whisper-key-guide-link"
                 target="_blank"
                 rel="noopener noreferrer"
                 href={
                   links?.getAzureWhisperKeyAndEndpointGuide ||
                   "https://docs.typingmind.com/voice-input-(speech-to-text)#0af46adca59748d5928a9f0de6729a82"
                 }
+                variant="link"
+                weight="medium"
               >
                 <Trans id="PI4HzG" />
-              </SettingsAzureWhisperKeyGuideLink>
-              <SettingsAzureWhisperCheckKeyButton
+              </TextLink>
+              <Button
+                data-element-id="settings-azure-whisper-check-key-button"
                 onClick={() => callback()}
                 type="submit"
                 disabled={isDisabled}
+                variant="primary"
+                rounded="md"
+                weight="medium"
+                layout="inlineRow"
+                gap="2"
+                focusRing
+                scale="sm"
+                padding="md"
+                className="flex-shrink-0"
               >
                 <span>
                   <Trans id="hlKjs_" />
                 </span>
-              </SettingsAzureWhisperCheckKeyButton>
-            </div>
+              </Button>
+            </Stack>
             {state ? <div className="text-red-500 text-sm">{state}</div> : null}
             {state2 ? (
               <div className="text-green-500 text-sm">
                 <Trans id="gMX609" />
               </div>
             ) : null}
-          </Stack3>
+          </Stack>
           <div className="text-xs text-gray-500 my-4">
             <Trans id="743mE0" />
           </div>
         </ReactJsxRuntime.Fragment>
       )}
-      <SettingsAzureWhisperAdvancedButton onClick={() => setFlag(!flag)}>
+      <button
+        data-element-id="settings-azure-whisper-advanced-button"
+        className="text-blue-500 ms-auto block"
+        onClick={() => setFlag(!flag)}
+      >
         {flag ? <Trans id="9aHqty" /> : <Trans id="PUO6ed" />}
-      </SettingsAzureWhisperAdvancedButton>
+      </button>
       {flag && (
         <ReactJsxRuntime.Fragment>
           <div className="space-y-2 pb-2">
-            <FieldLabel>
+            <FieldLabel weight="semibold" fixed>
               <Trans id="FP3F7G" />
             </FieldLabel>
-            <DarkTextInput
+            <Field
+              as="input"
               data-element-id="settings-azure-whisper-prompt-input"
               type="text"
               placeholder={CoreI18n._({
                 id: "ZMHXQC",
               })}
+              variant="raised"
+              scale="field"
+              rounded="md"
+              layout="none"
               autoComplete="off"
               value={azureWhisperPrompt2}
               onChange={(event) => setAzureWhisperPrompt2(event.target.value)}
             />
-            <p className="text-xs text-gray-500">
+            <Text as="p" tone="captionGray" scale="xs">
               <Trans
                 id="PyaHIt"
                 components={{
                   0: (
-                    <BlueLink
+                    <TextLink
                       data-element-id="settings-azure-whisper-prompt-guide-link"
                       href="https://platform.openai.com/docs/guides/speech-to-text/prompting"
+                      variant="link"
                       target="_blank"
                     />
                   ),
                 }}
               />
-            </p>
+            </Text>
           </div>
         </ReactJsxRuntime.Fragment>
       )}

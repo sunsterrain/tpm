@@ -10,10 +10,9 @@ import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { Column2 } from "../../components/layout/Column.jsx";
-import { CloudFilesClearSelectionButton } from "../../components/buttons/CloudFilesClearSelectionButton.jsx";
-import { CloudFilesBulkRestoreButton } from "../../components/buttons/CloudFilesBulkRestoreButton.jsx";
-import { CloudFilesDeleteAllMenuItem } from "../../components/buttons/CloudFilesDeleteAllMenuItem.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Text } from "../../components/ui/Text.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 export function renderCloudFilesClearSelectionButton({
   eb: eb2,
   eL: eL2,
@@ -36,17 +35,29 @@ export function renderCloudFilesClearSelectionButton({
   eo: eo2,
 }) {
   return (
-    <div className="flex flex-col @[600px]:flex-row gap-4 @[600px]:items-center justify-between p-4 bg-slate-50 dark:bg-white/5 rounded-xl">
+    <Stack
+      layout="column"
+      justify="between"
+      gap="4"
+      padding="4"
+      rounded="xl"
+      className="@[600px]:flex-row @[600px]:items-center bg-slate-50 dark:bg-white/5"
+    >
       {eb2 && eL2 > 0 ? null : eb2 ? (
         <p className="text-sm text-slate-600 dark:text-slate-300">
           <Trans id="QQv0M7" />
         </p>
       ) : (
-        <Column2>
-          <p className="leading-none text-base font-medium">
+        <Stack layout="column" gap="2">
+          <Text as="p" scale="base" weight="medium" className="leading-none">
             <Trans id="7FaY4u" />
-          </p>
-          <div className="flex items-center gap-1 text-slate-600 dark:text-slate-300">
+          </Text>
+          <Stack
+            layout="row"
+            align="center"
+            gap="1"
+            className="text-slate-600 dark:text-slate-300"
+          >
             <span>{LocalizedFileSizeFormatter(T10)}</span>•
             {syncStats?.totalUsageBytes ? (
               <span>
@@ -65,15 +76,19 @@ export function renderCloudFilesClearSelectionButton({
                     id: "hgr8eo",
                   })}
             </span>
-          </div>
-        </Column2>
+          </Stack>
+        </Stack>
       )}
       {eL2 > 0 ? (
         <div className="flex @[600px]:flex-row flex-row-reverse @[600px]:me-0 me-auto items-center gap-3">
           <div className="whitespace-nowrap flex items-center gap-2 text-slate-600 dark:text-slate-300">
-            <CloudFilesClearSelectionButton onClick={() => eg2(false)}>
+            <button
+              data-element-id="cloud-files-clear-selection-button"
+              onClick={() => eg2(false)}
+              className="bg-slate-900/10 hover:bg-slate-900/20 transition-all dark:bg-white/10 dark:hover:bg-white/20 active:bg-slate-900/25 dark:active:bg-white/25 rounded-full p-1"
+            >
               <CloseIcon className="w-4 h-4 shrink-0" />
-            </CloudFilesClearSelectionButton>
+            </button>
             <span>
               {eL2} <Trans id="-6YAwo" />
             </span>
@@ -110,12 +125,26 @@ export function renderCloudFilesClearSelectionButton({
                   <Trans id="AHveU-" />
                 </span>
               </ConfirmationButton>
-              <CloudFilesBulkRestoreButton
+              <Button
+                data-element-id="cloud-files-bulk-restore-button"
                 onClick={async () => {
                   let filtered = H10.filter((item) => C10[item.id]);
                   await eN2(filtered);
                 }}
                 disabled={0 === eL2 || value2 || value4}
+                rounded="lg"
+                weight="medium"
+                layout="inlineCenter"
+                gap="1.5"
+                transition="colors"
+                scale="sm"
+                padding="cozy"
+                align="center"
+                wrap="nowrap"
+                position="relative"
+                overflowHidden
+                outlineOffset
+                className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-green-600/80 active:bg-green-600/75 bg-green-600 text-white focus-visible:outline-green-600"
               >
                 {value2 && !value4 && eL2 > 0 ? (
                   <div className="me-0.5 text-slate-600 dark:text-slate-400">
@@ -127,10 +156,10 @@ export function renderCloudFilesClearSelectionButton({
                 <span>
                   <Trans id="yKu_3Y" />
                 </span>
-              </CloudFilesBulkRestoreButton>
+              </Button>
             </ReactJsxRuntime.Fragment>
           ) : (
-            <div className="inline-flex rounded-md items-stretch">
+            <Stack layout="inline" align="stretch" className="rounded-md">
               <ConfirmationButton
                 data-element-id="cloud-files-bulk-delete-button"
                 onConfirmed={() => {
@@ -179,7 +208,22 @@ export function renderCloudFilesClearSelectionButton({
                     className="mt-1 p-2 ring-1 ring-slate-200 dark:ring-white/[15%] [--anchor-gap:4px] dark:bg-[--main-dark-popup-color] absolute top-full z-50 w-[200px] rounded-[16px] bg-white shadow-lg focus:outline-none"
                   >
                     <MenuItem>
-                      <CloudFilesDeleteAllMenuItem onClick={() => eo2(true)}>
+                      <Button
+                        data-element-id="cloud-files-delete-all-menu-item"
+                        onClick={() => eo2(true)}
+                        variant="menuDanger"
+                        menuFocus
+                        rounded="tenPx"
+                        layout="row"
+                        gap="2"
+                        fullWidth
+                        scale="sm"
+                        padding="slim"
+                        cursor="pointer"
+                        truncate
+                        antialiased
+                        className="flex-none"
+                      >
                         <TrashIcon className="w-4 h-4" />
                         <Trans
                           id="YfacLa"
@@ -187,15 +231,15 @@ export function renderCloudFilesClearSelectionButton({
                             totalResult: E10,
                           }}
                         />
-                      </CloudFilesDeleteAllMenuItem>
+                      </Button>
                     </MenuItem>
                   </MenuItems>
                 </Menu>
               ) : null}
-            </div>
+            </Stack>
           )}
         </div>
       ) : null}
-    </div>
+    </Stack>
   );
 }

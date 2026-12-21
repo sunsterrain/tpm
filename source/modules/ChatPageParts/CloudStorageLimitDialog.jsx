@@ -10,15 +10,9 @@ import { useSession } from "../Session.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as React from "react";
-import { Column2, Column4 } from "../components/layout/Column.jsx";
-import { CloudStorageLimitBackButton } from "../components/buttons/CloudStorageLimitBackButton.jsx";
-import { Row3 } from "../components/layout/Row.jsx";
-import {
-  MutedCaptionParagraph,
-  MutedSmallParagraph,
-} from "../components/text/Muted.jsx";
-import { CloudStorageLimitReviewUsageButton } from "../components/buttons/CloudStorageLimitReviewUsageButton.jsx";
-import { CloudStorageLimitDontShowAgainCheckbox } from "../components/forms/CloudStorageLimitDontShowAgainCheckbox.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function CloudStorageLimitDialog({
   data,
   setData,
@@ -50,24 +44,28 @@ export function CloudStorageLimitDialog({
       showCloseButton={false}
     >
       {wide3 ? (
-        <Column4>
-          <CloudStorageLimitBackButton onClick={() => setWide3(false)}>
+        <Stack layout="column" gap="4">
+          <button
+            data-element-id="cloud-storage-limit-back-button"
+            onClick={() => setWide3(false)}
+            className="flex items-center gap-1 text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white w-fit"
+          >
             <ChevronLeftIcon className="w-4 h-4" />
             <Trans id="iH8pgl" />
-          </CloudStorageLimitBackButton>
+          </button>
           <CloudStorageTitleButtonView showExpandControl={false} />
-        </Column4>
+        </Stack>
       ) : (
-        <Column4>
-          <Row3>
+        <Stack layout="column" gap="4">
+          <Stack layout="row" align="center" gap="3">
             <div className="w-10 h-10 rounded-full bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center shrink-0">
               <WarningTriangleIcon className="w-5 h-5 text-orange-600 dark:text-orange-400" />
             </div>
             <div>
-              <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+              <Text as="h2" tone="strong" scale="base" weight="semibold">
                 <Trans id="V85c42" />
-              </h2>
-              <MutedSmallParagraph>
+              </Text>
+              <Text as="p" tone="soft" scale="sm">
                 <Trans
                   id="y-ZPDQ"
                   values={{
@@ -75,13 +73,18 @@ export function CloudStorageLimitDialog({
                     0: formatBytes(size),
                   }}
                 />
-              </MutedSmallParagraph>
+              </Text>
             </div>
-          </Row3>
+          </Stack>
           {syncStats ? (
             <div className="p-3 bg-slate-50 dark:bg-white/5 rounded-xl">
-              <Column2>
-                <div className="flex items-center justify-between text-sm">
+              <Stack layout="column" gap="2">
+                <Stack
+                  layout="row"
+                  align="center"
+                  justify="between"
+                  textSize="sm"
+                >
                   <span className="text-slate-600 dark:text-slate-300">
                     {formatBytes(syncStats.totalUsageBytes)}
                     {" /"}{" "}
@@ -91,15 +94,17 @@ export function CloudStorageLimitDialog({
                         })
                       : formatBytes(syncStats.limitUsageBytes)}
                   </span>
-                  <CloudStorageLimitReviewUsageButton
+                  <Button
+                    data-element-id="cloud-storage-limit-review-usage-button"
                     onClick={() => {
                       setOpen();
                       onReviewStorage?.();
                     }}
+                    variant="linkSoft"
                   >
                     <Trans id="Mpk0a0" />
-                  </CloudStorageLimitReviewUsageButton>
-                </div>
+                  </Button>
+                </Stack>
                 {syncStats.storageBreakdown ? (
                   <StorageBreakdownLimitUsageBytesView
                     storageBreakdown={syncStats.storageBreakdown}
@@ -107,13 +112,13 @@ export function CloudStorageLimitDialog({
                     syncLoading={syncLoading}
                   />
                 ) : null}
-              </Column2>
+              </Stack>
             </div>
           ) : null}
-          <MutedCaptionParagraph>
+          <Text as="p" tone="soft" scale="xs">
             <Trans id="nUMYma" />
-          </MutedCaptionParagraph>
-          <Column2>
+          </Text>
+          <Stack layout="column" gap="2">
             <ThemedButton
               data-element-id="cloud-storage-limit-upgrade-button"
               theme="blue"
@@ -133,18 +138,20 @@ export function CloudStorageLimitDialog({
             >
               <Trans id="6wtQ9G" />
             </ThemedButton>
-          </Column2>
+          </Stack>
           <label className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 cursor-pointer w-fit">
-            <CloudStorageLimitDontShowAgainCheckbox
+            <input
+              data-element-id="cloud-storage-limit-dont-show-again-checkbox"
               type="checkbox"
               checked={dontShowStorageLimitPopup}
               onChange={(event) =>
                 setDontShowStorageLimitPopup(event.target.checked)
               }
+              className="rounded border-slate-300 dark:border-slate-600 text-blue-600 focus:ring-blue-500"
             />
             <Trans id="ymq9qt" />
           </label>
-        </Column4>
+        </Stack>
       )}
     </AppDialog>
   );

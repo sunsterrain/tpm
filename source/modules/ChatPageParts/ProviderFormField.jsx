@@ -10,11 +10,10 @@ import { splitProviderSettings, maskSecret } from "../ProviderCatalog.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
-import { ProviderSettingsFormFieldItem } from "../components/layout/ProviderSettingsFormFieldItem.jsx";
-import { PlainColumn } from "../components/layout/Column.jsx";
-import { ProviderSettingsFormGuideLink } from "../components/links/ProviderSettingsFormGuideLink.jsx";
-import { ProviderSettingsFormFieldInput } from "../components/forms/ProviderSettingsFormFieldInput.jsx";
-import { Stack2, Stack3 } from "../components/layout/Stack.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Field } from "../components/ui/Field.jsx";
 export function ProviderFormField({
   provider,
   settings,
@@ -61,30 +60,48 @@ export function ProviderFormField({
           ? !!draftSetting
           : !!("boolean" == typeof flag2 ? flag2 : setting.defaultValue);
       return (
-        <ProviderSettingsFormFieldItem
+        <Stack
+          data-element-id="provider-settings-form-field-item"
           data-element-key={setting.name}
+          layout="row"
+          align="center"
+          gap="3"
+          className="py-2"
           key={setting.name}
         >
-          <div className="flex flex-col flex-1">
-            <label
+          <Stack layout="column" grow>
+            <FieldLabel
               htmlFor={provider.id + setting.name}
-              className="antialiased text-sm font-semibold text-slate-900 leading-5 dark:text-white"
+              tone="strong"
+              scale="sm"
+              weight="semibold"
+              leading="5"
+              className="antialiased"
             >
               {handleI18nText({
                 i18n,
                 text: setting.label,
               })}
-              {required ? <span className="text-red-500 ms-1">*</span> : null}
-            </label>
+              {required ? (
+                <Text as="span" tone="error" className="ms-1">
+                  *
+                </Text>
+              ) : null}
+            </FieldLabel>
             {setting.description ? (
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-5 text-balance">
+              <Text
+                as="p"
+                tone="body"
+                scale="xs"
+                className="leading-5 text-balance"
+              >
                 {handleI18nText({
                   i18n,
                   text: setting.description,
                 })}
-              </p>
+              </Text>
             ) : null}
-          </div>
+          </Stack>
           <ConfigurableToggleSwitch
             data-element-id="provider-settings-form-field-toggle"
             ariaLabel={setting.label}
@@ -97,31 +114,43 @@ export function ProviderFormField({
               })
             }
           />
-        </ProviderSettingsFormFieldItem>
+        </Stack>
       );
     }
     return (
-      <PlainColumn
+      <Stack
         data-element-id="provider-settings-form-field-item"
         data-element-key={setting.name}
+        layout="column"
         key={setting.name}
       >
-        <label
+        <FieldLabel
           htmlFor={provider.id + setting.name}
-          className="flex items-center gap-2 antialiased text-sm font-semibold text-slate-900 leading-5 dark:text-white"
+          tone="strong"
+          scale="sm"
+          weight="semibold"
+          gap="2"
+          leading="5"
+          className="flex items-center antialiased"
         >
           <span>
             {handleI18nText({
               i18n,
               text: setting.label,
             })}
-            {required ? <span className="text-red-500 ms-1">*</span> : null}
+            {required ? (
+              <Text as="span" tone="error" className="ms-1">
+                *
+              </Text>
+            ) : null}
           </span>
           {provider.guideURL && showGuideURL ? (
-            <ProviderSettingsFormGuideLink
+            <a
+              data-element-id="provider-settings-form-guide-link"
               href={provider.guideURL}
               target="_blank"
               rel="noopener noreferrer"
+              className="shrink-0 text-slate-400 transition-colors hover:text-blue-500 dark:text-slate-500 dark:hover:text-blue-400"
               data-tooltip-id="global"
               data-tooltip-content={CoreI18n._({
                 id: "R70oN4",
@@ -131,22 +160,22 @@ export function ProviderFormField({
               })}
             >
               <ExternalLinkIcon width={14} height={14} />
-            </ProviderSettingsFormGuideLink>
+            </a>
           ) : null}
-        </label>
+        </FieldLabel>
         {setting.description ? (
-          <p className="text-xs text-slate-600 dark:text-slate-400 leading-5">
+          <Text as="p" tone="body" scale="xs" className="leading-5">
             {handleI18nText({
               i18n,
               text: setting.description,
             })}
-          </p>
+          </Text>
         ) : null}
         {isMissing ? (
           <div className="mt-2 rounded-xl h-11 w-full overflow-hidden text-start cursor-text bg-slate-200/60 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 text-base dark:placeholder:text-slate-400 px-3 focus:ring-blue-600 focus:ring-2 grow border-none focus:ring-inset py-2 border border-gray-300  sm:text-sm dark:border-gray-500 dark:bg-zinc-700  flex items-center gap-2 min-w-0">
-            <span dir="ltr" className="truncate">
+            <Text as="span" dir="ltr" truncate>
               {maskSecretResult}
-            </span>
+            </Text>
             {isMissing2 ? (
               <button
                 data-element-id="provider-settings-form-change-button"
@@ -173,11 +202,20 @@ export function ProviderFormField({
             ) : null}
           </div>
         ) : (
-          <div className="mt-2 flex gap-2">
-            <ProviderSettingsFormFieldInput
+          <Stack layout="row" gap="2" className="mt-2">
+            <Field
+              as="input"
               dir="ltr"
+              data-element-id="provider-settings-form-field-input"
               id={provider.id + setting.name}
               ref={autoFocus2 ? ref : null}
+              variant="inset"
+              rounded="xl"
+              layout="plain"
+              padding="x4"
+              fullWidth
+              text="sm"
+              className="h-11 placeholder:opacity-50"
               value={value2}
               onChange={(event) =>
                 callback({
@@ -209,14 +247,14 @@ export function ProviderFormField({
                 <Trans id="dEgA5A" />
               </ThemedButton>
             ) : null}
-          </div>
+          </Stack>
         )}
-      </PlainColumn>
+      </Stack>
     );
   };
   return (
-    <Stack3>
-      <Stack3>
+    <Stack space="3">
+      <Stack space="3">
         {requiredSettings.map((requiredSetting, index) =>
           callback2({
             setting: requiredSetting,
@@ -225,9 +263,9 @@ export function ProviderFormField({
             showGuideURL: 0 === index,
           }),
         )}
-      </Stack3>
+      </Stack>
       {optionalSettings.length > 0 ? (
-        <Stack2>
+        <Stack space="2">
           <button
             data-element-id="provider-settings-form-optional-fields-button"
             type="button"
@@ -266,8 +304,8 @@ export function ProviderFormField({
               )}
             </div>
           ) : null}
-        </Stack2>
+        </Stack>
       ) : null}
-    </Stack3>
+    </Stack>
   );
 }

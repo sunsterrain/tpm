@@ -9,13 +9,9 @@ import { useHostedUser } from "../../account/HostedUserProvider.jsx";
 import JsCookieJsCookie from "js-cookie";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { MutedSmallParagraph } from "../../components/text/Muted.jsx";
-import { Stack2 } from "../../components/layout/Stack.jsx";
-import { ChatSnapshotsList } from "../../components/layout/ChatSnapshotsList.jsx";
-import { ChatSnapshotsItem } from "../../components/layout/ChatSnapshotsItem.jsx";
-import { FaintSlateText } from "../../components/text/Text.jsx";
-import { ChatSnapshotsViewButton } from "../../components/buttons/ChatSnapshotsViewButton.jsx";
-import { ChatSnapshotsCloudLoginButton } from "../../components/buttons/ChatSnapshotsCloudLoginButton.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Text } from "../../components/ui/Text.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 export function ChatSnapshotsListView({
   chatID,
   onRequestCloudLogin,
@@ -74,24 +70,40 @@ export function ChatSnapshotsListView({
   }, [chatID, isMissing]),
   isMissing) ? (
     flag ? (
-      <div className="flex items-center justify-center py-8">
+      <Stack layout="row" align="center" justify="center" className="py-8">
         <LoadingSpinner className="w-6 h-6 text-slate-500" />
-      </div>
+      </Stack>
     ) : state ? (
-      <div className="flex flex-col items-center justify-center gap-2 py-8 text-center">
-        <p className="text-sm text-red-500">{state}</p>
-      </div>
+      <Stack
+        layout="column"
+        align="center"
+        justify="center"
+        gap="2"
+        textAlign="center"
+        className="py-8"
+      >
+        <Text as="p" tone="error" scale="sm">
+          {state}
+        </Text>
+      </Stack>
     ) : 0 === items.length ? (
-      <div className="flex flex-col items-center justify-center gap-2 py-8 text-center">
-        <MutedSmallParagraph>
+      <Stack
+        layout="column"
+        align="center"
+        justify="center"
+        gap="2"
+        textAlign="center"
+        className="py-8"
+      >
+        <Text as="p" tone="soft" scale="sm">
           <Trans id="GPB6W-" />
-        </MutedSmallParagraph>
-        <p className="text-xs text-slate-400 dark:text-slate-500">
+        </Text>
+        <Text as="p" tone="faint" scale="xs">
           <Trans id="S1f7ll" />
-        </p>
-      </div>
+        </Text>
+      </Stack>
     ) : (
-      <Stack2>
+      <Stack space="2">
         <div className="text-sm text-slate-500 dark:text-slate-400 px-2">
           <Trans
             id="GsuenF"
@@ -100,59 +112,99 @@ export function ChatSnapshotsListView({
             }}
           />
         </div>
-        <ChatSnapshotsList>
+        <div
+          data-element-id="chat-snapshots-list"
+          className="flex flex-col divide-y divide-slate-900/5 dark:divide-white/5 max-h-[300px] overflow-y-auto"
+        >
           {items.map((item) => (
-            <ChatSnapshotsItem data-element-key={item.id} key={item.id}>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0 flex-1 text-sm">
-                <span className="text-slate-900 dark:text-white shrink-0">
+            <div
+              data-element-id="chat-snapshots-item"
+              data-element-key={item.id}
+              className="py-2 px-2 flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-white/5 rounded-lg transition-colors"
+              key={item.id}
+            >
+              <Stack
+                layout="wrap"
+                align="center"
+                grow
+                minZero
+                textSize="sm"
+                className="gap-x-3 gap-y-1"
+              >
+                <Text as="span" tone="strong" noShrink>
                   {new Date(item.createdAt).toLocaleString()}
-                </span>
-                <FaintSlateText>•</FaintSlateText>
-                <span className="text-slate-500 dark:text-slate-400">
+                </Text>
+                <Text as="span" tone="faint">
+                  •
+                </Text>
+                <Text as="span" tone="soft">
                   <Trans
                     id="7dDfMK"
                     values={{
                       0: item.messagesCount || 0,
                     }}
                   />
-                </span>
-                <FaintSlateText>•</FaintSlateText>
-                <span className="text-slate-500 dark:text-slate-400">
+                </Text>
+                <Text as="span" tone="faint">
+                  •
+                </Text>
+                <Text as="span" tone="soft">
                   {formatBytes(item.size || 0)}
-                </span>
-              </div>
-              <ChatSnapshotsViewButton
+                </Text>
+              </Stack>
+              <Button
+                data-element-id="chat-snapshots-view-button"
                 type="button"
                 onClick={() => onViewSnapshot?.(item.id)}
+                variant="linkHover"
+                weight="medium"
+                transition="colors"
+                scale="sm"
+                noShrink
+                className="dark:hover:text-blue-300"
               >
                 <Trans id="jpctdh" />
-              </ChatSnapshotsViewButton>
-            </ChatSnapshotsItem>
+              </Button>
+            </div>
           ))}
-        </ChatSnapshotsList>
-      </Stack2>
+        </div>
+      </Stack>
     )
   ) : (
-    <div className="flex flex-col items-center justify-center gap-4 py-8 text-center">
+    <Stack
+      layout="column"
+      align="center"
+      justify="center"
+      gap="4"
+      textAlign="center"
+      className="py-8"
+    >
       <div className="p-4 rounded-full bg-slate-100 dark:bg-white/10">
         <CloudFilledIcon className="w-8 h-8 text-slate-400 dark:text-slate-500" />
       </div>
-      <Stack2>
-        <p className="font-medium text-slate-900 dark:text-white">
+      <Stack space="2">
+        <Text as="p" tone="strong" weight="medium">
           <Trans id="j1yyns" />
-        </p>
-        <p className="text-sm text-slate-500 dark:text-slate-400 max-w-xs">
+        </Text>
+        <Text as="p" tone="soft" scale="sm" className="max-w-xs">
           <Trans id="-sVqkY" />
-        </p>
-      </Stack2>
+        </Text>
+      </Stack>
       {onRequestCloudLogin ? (
-        <ChatSnapshotsCloudLoginButton
+        <Button
+          data-element-id="chat-snapshots-cloud-login-button"
           type="button"
           onClick={onRequestCloudLogin}
+          variant="primaryFlat"
+          rounded="lg"
+          weight="medium"
+          transition="colors"
+          scale="sm"
+          padding="md"
         >
           <Trans id="c8Vv2J" />
-        </ChatSnapshotsCloudLoginButton>
+        </Button>
       ) : null}
-    </div>
+    </Stack>
   );
 }

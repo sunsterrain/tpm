@@ -219,11 +219,22 @@ var DateFns = DateFnsImport;
 function SettingsArchivedChatsViewButtonView({ onViewArchivedChats }) {
   return (
     <div className="my-4">
-      <SectionHeading>
+      <Text as="h3" scale="xl" weight="bold">
         <LinguiReact.O id="-Lpf4M" />
-      </SectionHeading>
-      <SettingsArchivedChatsViewButton
+      </Text>
+      <Button
+        data-element-id="settings-archived-chats-view-button"
         type="button"
+        variant="primary"
+        rounded="md"
+        weight="medium"
+        layout="inlineRow"
+        focusRing
+        transition="colors"
+        scale="sm"
+        padding="mini"
+        disabledCursor
+        className="mt-3"
         onClick={onViewArchivedChats}
       >
         <ArchiveIcon
@@ -233,7 +244,7 @@ function SettingsArchivedChatsViewButtonView({ onViewArchivedChats }) {
         <span>
           <LinguiReact.O id="f9_4E5" />
         </span>
-      </SettingsArchivedChatsViewButton>
+      </Button>
     </div>
   );
 }
@@ -652,8 +663,8 @@ import "./SettingsPanelParts/EntityRuleView.jsx";
 import "./SettingsPanelParts/AdminLimitsProgressListView.jsx";
 import "./SettingsPanelParts/UserIDView.jsx";
 import { UserDataStoreRefOnStartChangeApparanceSettingsView } from "./SettingsPanelParts/UserDataStoreRefOnStartChangeApparanceSettingsView.jsx";
-import { SectionHeading } from "./components/text/Headings.jsx";
-import { SettingsArchivedChatsViewButton } from "./components/buttons/SettingsArchivedChatsViewButton.jsx";
+import { Text } from "./components/ui/Text.jsx";
+import { Button } from "./components/ui/Button.jsx";
 function SettingsPanel({
   hostConfig,
   onStartChangeApparanceSettings,

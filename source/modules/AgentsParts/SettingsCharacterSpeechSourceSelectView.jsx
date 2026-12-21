@@ -11,10 +11,9 @@ import {
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import { SettingsCharacterSpeechSourceSelect } from "../components/forms/SettingsCharacterSpeechSourceSelect.jsx";
-import { Stack2 } from "../components/layout/Stack.jsx";
-import { FieldLabel } from "../components/forms/Labels.jsx";
-import { SettingsCharacterSpeechTestInput } from "../components/forms/SettingsCharacterSpeechTestInput.jsx";
+import { Field } from "../components/ui/Field.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 export function SettingsCharacterSpeechSourceSelectView({
   isOrgAdmin,
   speechSettings,
@@ -35,8 +34,14 @@ export function SettingsCharacterSpeechSourceSelectView({
       <div className="font-semibold mb-2">
         <Trans id="GPIMoy" />
       </div>
-      <SettingsCharacterSpeechSourceSelect
+      <Field
+        as="select"
+        data-element-id="settings-character-speech-source-select"
         id="model"
+        variant="ringGrayDim"
+        scale="selectCompact"
+        rounded="md"
+        layout="borderless"
         value={speechSource}
         onChange={(event) => {
           setSpeechSettings({
@@ -81,7 +86,7 @@ export function SettingsCharacterSpeechSourceSelectView({
             <Trans id="E_QGRL" />
           </option>
         ) : null}
-      </SettingsCharacterSpeechSourceSelect>
+      </Field>
       <div className="ps-4 mt-4 border-s-2 space-y-4 dark:border-zinc-600">
         {"elevenlabs" === speechSource ? (
           <ElevenLabsSpeechSettings
@@ -121,15 +126,22 @@ export function SettingsCharacterSpeechSourceSelectView({
         ) : null}
         {"disabled" === speechSource ||
         ("browser" === speechSource && isOrgAdmin) ? null : (
-          <Stack2>
-            <FieldLabel>
+          <Stack space="2">
+            <FieldLabel weight="semibold" fixed>
               <Trans id="oRX7OJ" />
             </FieldLabel>
-            <SettingsCharacterSpeechTestInput
+            <Field
+              as="input"
+              data-element-id="settings-character-speech-test-input"
               type="text"
               placeholder={_({
                 id: "y8MW1k",
               })}
+              variant="raisedLight"
+              scale="field"
+              rounded="md"
+              layout="none"
+              className="dark:border-gray-600"
               autoComplete="off"
               value={content}
               onChange={(event) => setContent(event.target.value)}
@@ -139,7 +151,7 @@ export function SettingsCharacterSpeechSourceSelectView({
               speechSettings={speechSettings}
               isOrgAdmin={isOrgAdmin}
             />
-          </Stack2>
+          </Stack>
         )}
         {"disabled" !== speechSource && (
           <LabeledToggleSwitch

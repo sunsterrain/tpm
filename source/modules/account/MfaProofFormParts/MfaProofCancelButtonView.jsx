@@ -16,7 +16,7 @@ import {
   getMfaErrorMessage,
 } from "../MfaVerificationForm.jsx";
 import { Trans } from "@lingui/react";
-import { Column2, Column3 } from "../../components/layout/Column.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
 export function MfaProofCancelButtonView({
   submitLabel,
   submitTheme = "blue",
@@ -64,7 +64,7 @@ export function MfaProofCancelButtonView({
     };
   if (!canUsePasskey && !value2)
     return (
-      <Column3 data-element-id={value}>
+      <Stack data-element-id={value} layout="column" gap="3">
         <div
           role="alert"
           className={joinClassNames(
@@ -73,10 +73,12 @@ export function MfaProofCancelButtonView({
           )}
         >
           <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
-          <div className="min-w-0 flex-1">{unavailableMessage}</div>
+          <Stack grow minZero>
+            {unavailableMessage}
+          </Stack>
         </div>
         {onCancel ? (
-          <div className="flex justify-end">
+          <Stack layout="row" justify="end">
             <ThemedButton
               data-element-id="mfa-proof-cancel-button"
               theme="light-slate"
@@ -84,9 +86,9 @@ export function MfaProofCancelButtonView({
             >
               <Trans id="dEgA5A" />
             </ThemedButton>
-          </div>
+          </Stack>
         ) : null}
-      </Column3>
+      </Stack>
     );
   if ("code" === _ || !canUsePasskey)
     return (
@@ -123,14 +125,14 @@ export function MfaProofCancelButtonView({
   let isDisabled = loading || flag,
     value4 = state || error2;
   return (
-    <Column2 data-element-id={value}>
+    <Stack data-element-id={value} layout="column" gap="2">
       {showHelp ? (
         <p className={MUTED_TEXT_CLASS}>
           <Trans id="5gGH3B" />
         </p>
       ) : null}
       {value2 ? (
-        <div className="flex flex-col items-start">
+        <Stack layout="column" align="start">
           <button
             type="button"
             data-element-id="mfa-use-code-button"
@@ -140,7 +142,7 @@ export function MfaProofCancelButtonView({
           >
             {hasAuthenticator ? <Trans id="ThpfvJ" /> : <Trans id="8wYUzl" />}
           </button>
-        </div>
+        </Stack>
       ) : null}
       {value4 ? (
         <div
@@ -151,12 +153,12 @@ export function MfaProofCancelButtonView({
           )}
         >
           <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
-          <div className="min-w-0 flex-1">
+          <Stack grow minZero>
             <div>{value4}</div>
             {errorAction && !state ? (
               <div className="mt-2">{errorAction}</div>
             ) : null}
-          </div>
+          </Stack>
         </div>
       ) : null}
       <div
@@ -199,6 +201,6 @@ export function MfaProofCancelButtonView({
           </ThemedButton>
         ) : null}
       </div>
-    </Column2>
+    </Stack>
   );
 }

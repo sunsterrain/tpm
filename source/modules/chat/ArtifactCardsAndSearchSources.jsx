@@ -29,7 +29,12 @@ function ArtifactCardsAndSearchSources({ plugin, version, onClick }) {
       }),
     { versionNumber, versionCount } = version || {};
   return (
-    <ArtifactCardButton type="button" onClick={onClick}>
+    <button
+      data-element-id="artifact-card-button"
+      type="button"
+      onClick={onClick}
+      className="flex w-72 max-w-full items-center gap-3 rounded-xl border border-slate-200 bg-white p-2 text-start text-slate-900 transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-white/25 dark:hover:bg-white/10"
+    >
       <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-slate-400">
         {isMissing ? (
           <PluginIcon plugin={plugin} size="regular" />
@@ -38,13 +43,25 @@ function ArtifactCardsAndSearchSources({ plugin, version, onClick }) {
         )}
       </span>
       <span className="min-w-0 flex-1">
-        <span
-          className="block truncate text-sm font-medium leading-5"
+        <Text
+          as="span"
+          scale="sm"
+          weight="medium"
+          truncate
+          block
+          className="leading-5"
           title={title}
         >
           {title}
-        </span>
-        <span className="mt-0.5 block truncate text-xs leading-5 text-slate-500 dark:text-slate-400">
+        </Text>
+        <Text
+          as="span"
+          tone="soft"
+          scale="xs"
+          truncate
+          block
+          className="mt-0.5 leading-5"
+        >
           {versionCount > 1 ? (
             <Trans
               id="_cGBKt"
@@ -55,10 +72,10 @@ function ArtifactCardsAndSearchSources({ plugin, version, onClick }) {
           ) : (
             <Trans id="xKObok" />
           )}
-        </span>
+        </Text>
       </span>
       <ChevronRightIcon className="h-4 w-4 shrink-0 text-slate-400 dark:text-slate-500" />
-    </ArtifactCardButton>
+    </button>
   );
 }
 function ResponseTruncatedNotice({ message, reason = "answer" }) {
@@ -178,10 +195,9 @@ function getHostname(text) {
   }
 }
 import { WebSearchSourcesListView } from "./ArtifactCardsAndSearchSourcesParts/WebSearchSourcesListView.jsx";
-import { ArtifactCardButton } from "../components/buttons/ArtifactCardButton.jsx";
-import { ProviderToolCallBlock } from "../components/layout/ProviderToolCallBlock.jsx";
-import { ProviderToolCallToggleButton } from "../components/buttons/ProviderToolCallToggleButton.jsx";
-import { ProviderToolCallCopyButton } from "../components/buttons/ProviderToolCallCopyButton.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 function SearchSourcesPopover({
   containerRef,
   webSearchSources,
@@ -502,10 +518,23 @@ function ToolCodeBlock({ block, content }) {
         (item) => "PROVIDER_CODE_EXECUTION" === item.providerToolID,
       ) || null;
   return (
-    <ProviderToolCallBlock key={block?.id}>
-      <ProviderToolCallToggleButton
+    <div
+      data-element-id="provider-tool-call-block"
+      className="w-full mb-2"
+      key={block?.id}
+    >
+      <Button
+        data-element-id="provider-tool-call-toggle-button"
         type="button"
         onClick={() => setFlag(!flag)}
+        rounded="md"
+        layout="rowStart"
+        gap="2"
+        fullWidth
+        transition="colors"
+        padding="icon"
+        align="start"
+        className="hover:bg-gray-100 dark:hover:bg-gray-800 -ms-1"
       >
         <ChevronRightIcon
           className={`w-3 h-3 text-gray-400 transition-transform ${flag ? "rotate-90 rtl:-rotate-90" : ""}`}
@@ -513,11 +542,19 @@ function ToolCodeBlock({ block, content }) {
         <div className="w-5 h-5 bg-gray-200 rounded-md flex-none flex items-center justify-center text-gray-500 transition-all group dark:bg-gray-700 overflow-hidden">
           <PluginIcon size="extra-small" plugin={found2} />
         </div>
-        <div className="text-xs text-slate-600 dark:text-slate-400 truncate w-full flex items-center justify-start gap-2">
-          <span className="font-semibold flex items-center gap-1">
+        <Stack
+          layout="row"
+          align="center"
+          justify="start"
+          gap="2"
+          fullWidth
+          textSize="xs"
+          className="text-slate-600 dark:text-slate-400 truncate"
+        >
+          <Text as="span" weight="semibold" layout="row" gap="1">
             {found2?.title || <Trans id="tyxkc0" />}
             <Component status={status} />
-          </span>
+          </Text>
           {flag ? null : (
             <code
               style={{
@@ -529,11 +566,12 @@ function ToolCodeBlock({ block, content }) {
               {text}
             </code>
           )}
-        </div>
-      </ProviderToolCallToggleButton>
+        </Stack>
+      </Button>
       {flag ? (
         <div className="mt-2 ms-5 relative">
-          <ProviderToolCallCopyButton
+          <button
+            data-element-id="provider-tool-call-copy-button"
             type="button"
             onClick={(event) => {
               event.stopPropagation();
@@ -544,13 +582,14 @@ function ToolCodeBlock({ block, content }) {
                 }),
               );
             }}
+            className="absolute top-2 end-2 p-1.5 rounded-md bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 transition-colors"
             data-tooltip-id="global"
             data-tooltip-content={_({
               id: "NmPNJJ",
             })}
           >
             <ClipboardIcon className="w-4 h-4 text-gray-600 dark:text-gray-300" />
-          </ProviderToolCallCopyButton>
+          </button>
           <pre className="text-xs bg-gray-100 dark:bg-gray-800 p-3 pe-10 rounded-md overflow-x-auto whitespace-pre-wrap break-words">
             <code>{code2}</code>
           </pre>
@@ -576,7 +615,7 @@ function ToolCodeBlock({ block, content }) {
           ) : null}
         </div>
       ) : null}
-    </ProviderToolCallBlock>
+    </div>
   );
 }
 export { u, getHostname };

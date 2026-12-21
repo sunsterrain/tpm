@@ -6,6 +6,8 @@ import {
   LIMIT_TIME_UNIT,
 } from "../providers/UsageLimitUtilities.jsx";
 import { useLingui } from "@lingui/react";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function EntityRuleView({ entity, rule, isFirstOfMetric }) {
   let { i18n, _: _ } = useLingui(),
     value = (({ rule: rule2, entity: entity2, i18n: i18n2 }) =>
@@ -42,16 +44,21 @@ export function EntityRuleView({ entity, rule, isFirstOfMetric }) {
       </td>
       <td className="p-3 text-sm text-slate-600 dark:text-slate-300">
         <div className="mx-auto w-full max-w-2xl">
-          <div className="flex items-baseline justify-between gap-3">
+          <Stack
+            layout="row"
+            justify="between"
+            gap="3"
+            className="items-baseline"
+          >
             <div className="flex min-w-0 items-baseline gap-x-2">
-              <span className="min-w-0 truncate">
-                <span className="font-medium text-slate-900 dark:text-white">
+              <Text as="span" truncate className="min-w-0">
+                <Text as="span" tone="strong" weight="medium">
                   {rule.used.toLocaleString()}
-                </span>{" "}
+                </Text>{" "}
                 {"/ "}
                 {rule.quantity.toLocaleString()}
-              </span>
-              <span className="shrink-0 whitespace-nowrap text-slate-500 dark:text-slate-400">
+              </Text>
+              <Text as="span" tone="soft" noShrink nowrap>
                 {(({ rule: rule2, i18n: i18n2 }) => {
                   let NumberResult = Number(rule2.timeValue);
                   return rule2.timeUnit === LIMIT_TIME_UNIT.HOUR
@@ -78,7 +85,7 @@ export function EntityRuleView({ entity, rule, isFirstOfMetric }) {
                   rule,
                   i18n,
                 })}
-              </span>
+              </Text>
             </div>
             <span
               className={joinClassNames(
@@ -90,7 +97,7 @@ export function EntityRuleView({ entity, rule, isFirstOfMetric }) {
             >
               {number > 0 ? `${Math.max(1, Math.floor(number))}%` : "0%"}
             </span>
-          </div>
+          </Stack>
           <div
             className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/20"
             role="progressbar"

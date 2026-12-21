@@ -3,8 +3,8 @@ import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { JoinClassNames } from "../ui/JoinClassNames.jsx";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import { Trans } from "@lingui/react";
-import { ScreenReaderOnly } from "../components/text/Text.jsx";
-import { SplitButtonMenuItem } from "../components/buttons/SplitButtonMenuItem.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function SplitButtonMenuButtonView({
   children,
   onClick,
@@ -29,9 +29,9 @@ export function SplitButtonMenuButtonView({
           disabled={disabled}
           className="h-10 px-2 rounded-xl rounded-s-none border-s border-black/40 inline-flex justify-center items-center text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 disabled:cursor-default disabled:opacity-50 focus-visible:outline-blue-600 focus-visible:outline-offset-2 transition-colors"
         >
-          <ScreenReaderOnly>
+          <Text as="span" srOnly>
             <Trans id="aR3Jrq" />
-          </ScreenReaderOnly>
+          </Text>
           <ChevronDownIcon className="w-5 h-5" aria-hidden="true" />
         </MenuButton>
         <MenuItems
@@ -41,15 +41,24 @@ export function SplitButtonMenuButtonView({
           {items.map(
             ({ id: id, label: label2, Icon: _Viewa, onClick: onClick2 }) => (
               <MenuItem disabled={disabled} key={id}>
-                <SplitButtonMenuItem
+                <Button
                   type="button"
+                  data-element-id="split-button-menu-item"
                   data-element-key={id}
+                  variant="menu"
+                  rounded="lg"
+                  layout="rowStart"
+                  gap="2"
+                  fullWidth
+                  scale="base"
+                  padding="slim"
+                  wrap="nowrap"
                   onClick={onClick2}
                   disabled={disabled}
                 >
                   <_Viewa className="w-[18px] h-[18px] shrink-0" />
                   {label2}
-                </SplitButtonMenuItem>
+                </Button>
               </MenuItem>
             ),
           )}

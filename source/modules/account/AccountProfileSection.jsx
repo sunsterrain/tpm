@@ -14,7 +14,9 @@ import {
   ERROR_NOTICE_CLASS,
   FIELD_LABEL_CLASS,
 } from "../ui/AccountFormStyles.jsx";
-import { AccountProfileForm } from "../components/forms/AccountProfileForm.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+import { Text } from "../components/ui/Text.jsx";
 let messageE4hqYD = {
   id: "E4hqYD",
 };
@@ -122,7 +124,7 @@ function AccountProfileSection() {
           )}
         >
           <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
-          <div className="min-w-0 flex-1">
+          <Stack grow minZero>
             <div>
               <Trans id="Soan3g" />
             </div>
@@ -137,21 +139,22 @@ function AccountProfileSection() {
               {isDisabled ? <LoadingSpinner /> : null}
               <Trans id="KDw4GX" />
             </ThemedButton>
-          </div>
+          </Stack>
         </div>
       ) : null}
-      <AccountProfileForm onSubmit={handleSubmit}>
+      <form
+        data-element-id="account-profile-form"
+        className="mt-3 flex flex-col gap-5"
+        onSubmit={handleSubmit}
+      >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <label className="flex flex-col gap-2">
+          <FieldLabel layout="column" gap="2">
             <span className={FIELD_LABEL_CLASS}>
               <Trans id="V1EGGU" />
-              <span
-                aria-hidden="true"
-                className="text-red-600 dark:text-red-400"
-              >
+              <Text as="span" aria-hidden="true" tone="danger">
                 {" "}
                 {"*"}
-              </span>
+              </Text>
             </span>
             <StyledTextInput
               data-element-id="account-profile-first-name-input"
@@ -169,25 +172,24 @@ function AccountProfileSection() {
               disabled={isDisabled2}
             />
             {flag2 && !state.firstName.trim() ? (
-              <span
+              <Text
+                as="span"
                 id="account-profile-first-name-error"
                 role="alert"
-                className="text-sm text-red-600 dark:text-red-400"
+                tone="danger"
+                scale="sm"
               >
                 <Trans id="z6E_9b" />
-              </span>
+              </Text>
             ) : null}
-          </label>
-          <label className="flex flex-col gap-2">
+          </FieldLabel>
+          <FieldLabel layout="column" gap="2">
             <span className={FIELD_LABEL_CLASS}>
               <Trans id="1ZaQUH" />
-              <span
-                aria-hidden="true"
-                className="text-red-600 dark:text-red-400"
-              >
+              <Text as="span" aria-hidden="true" tone="danger">
                 {" "}
                 {"*"}
-              </span>
+              </Text>
             </span>
             <StyledTextInput
               data-element-id="account-profile-last-name-input"
@@ -205,17 +207,19 @@ function AccountProfileSection() {
               disabled={isDisabled2}
             />
             {flag2 && !state.lastName.trim() ? (
-              <span
+              <Text
+                as="span"
                 id="account-profile-last-name-error"
                 role="alert"
-                className="text-sm text-red-600 dark:text-red-400"
+                tone="danger"
+                scale="sm"
               >
                 <Trans id="CTmwwP" />
-              </span>
+              </Text>
             ) : null}
-          </label>
+          </FieldLabel>
         </div>
-        <label className="flex flex-col gap-2">
+        <FieldLabel layout="column" gap="2">
           <span className={FIELD_LABEL_CLASS}>
             <Trans id="IJbwnu" />
           </span>
@@ -231,13 +235,13 @@ function AccountProfileSection() {
             onChange={handleChange}
             disabled={isDisabled2}
           />
-        </label>
+        </FieldLabel>
         {state2 ? (
           <div role="alert" className={ERROR_NOTICE_CLASS}>
             {state2}
           </div>
         ) : null}
-        <div className="flex flex-wrap justify-end gap-2">
+        <Stack layout="wrap" justify="end" gap="2">
           {_ ? (
             <ThemedButton
               data-element-id="account-profile-discard-button"
@@ -260,8 +264,8 @@ function AccountProfileSection() {
             {flag ? <LoadingSpinner /> : null}
             <Trans id="j2PX0f" />
           </ThemedButton>
-        </div>
-      </AccountProfileForm>
+        </Stack>
+      </form>
     </section>
   );
 }

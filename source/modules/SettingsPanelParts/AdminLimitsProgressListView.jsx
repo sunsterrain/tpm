@@ -5,12 +5,15 @@ import { joinClassNames } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { EntityView } from "./EntityView.jsx";
 import { EntityRuleView } from "./EntityRuleView.jsx";
-import { AdminLimitsProgressList } from "../components/tables/AdminLimitsProgressList.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function AdminLimitsProgressListView({ entities, loading, onRefresh }) {
   let { _: _ } = useLingui();
   return (
     <div className="overflow-x-auto">
-      <AdminLimitsProgressList>
+      <table
+        data-element-id="admin-limits-progress-list"
+        className="w-full min-w-[540px] divide-y divide-slate-900/10 dark:divide-white/10"
+      >
         <thead>
           <tr>
             <th
@@ -26,7 +29,13 @@ export function AdminLimitsProgressListView({ entities, loading, onRefresh }) {
               scope="col"
               className={joinClassNames(adminTableHeaderClasses, "text-start")}
             >
-              <div className="mx-auto flex w-full max-w-2xl items-center gap-1">
+              <Stack
+                layout="row"
+                align="center"
+                gap="1"
+                fullWidth
+                className="mx-auto max-w-2xl"
+              >
                 <Trans id="7FaY4u" />
                 <SidebarThemedIconButton
                   data-element-id="admin-limits-progress-refresh-button"
@@ -44,7 +53,7 @@ export function AdminLimitsProgressListView({ entities, loading, onRefresh }) {
                   size="small"
                   followSidebarTheme={false}
                 />
-              </div>
+              </Stack>
             </th>
             <th
               scope="col"
@@ -79,7 +88,7 @@ export function AdminLimitsProgressListView({ entities, loading, onRefresh }) {
             </tbody>
           );
         })}
-      </AdminLimitsProgressList>
+      </table>
     </div>
   );
 }

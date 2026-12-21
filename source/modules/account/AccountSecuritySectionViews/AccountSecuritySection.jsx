@@ -21,12 +21,7 @@ import { MfaProofForm } from "../MfaProofForm.jsx";
 import { UserSecurityPasskeyNameFormView } from "../MfaProofForm.jsx";
 import { MfaProofCancelButtonView } from "../MfaProofForm.jsx";
 import { MfaRecoveryCodesPanel } from "../MfaRecoveryCodesPanel.jsx";
-import { AccountSecuritySection } from "../../components/layout/AccountSecuritySection.jsx";
-import { UserSecurityAuthenticatorRow } from "../../components/layout/UserSecurityAuthenticatorRow.jsx";
-import { UserSecurityBackupNote } from "../../components/text/UserSecurityBackupNote.jsx";
-import { UserSecurityLowCodesWarning } from "../../components/text/UserSecurityLowCodesWarning.jsx";
-import { AccountSecurityLoading } from "../../components/layout/AccountSecurityLoading.jsx";
-import { Column3 } from "../../components/layout/Column.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
 export function renderAccountSecuritySection({
   sectionRef,
   divRef,
@@ -87,10 +82,12 @@ export function renderAccountSecuritySection({
   divRef2,
 }) {
   return (
-    <AccountSecuritySection
+    <section
       ref={sectionRef}
       id="account-security"
+      data-element-id="account-security-section"
       aria-labelledby="account-security-title"
+      className="scroll-mt-4"
     >
       <h3
         id="account-security-title"
@@ -128,7 +125,7 @@ export function renderAccountSecuritySection({
                 )}
               >
                 <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
-                <div className="min-w-0 flex-1">
+                <Stack grow minZero>
                   <div>{ep2}</div>
                   <ThemedButton
                     data-element-id="user-security-retry-button"
@@ -139,7 +136,7 @@ export function renderAccountSecuritySection({
                   >
                     <Trans id="KDw4GX" />
                   </ThemedButton>
-                </div>
+                </Stack>
               </div>
             ) : eh2 && !value2 ? (
               <p
@@ -150,7 +147,7 @@ export function renderAccountSecuritySection({
               </p>
             ) : eh2 ? (
               <div>
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                <Stack layout="wrap" align="center" className="gap-x-3 gap-y-2">
                   <h4
                     data-step-heading={true}
                     tabIndex={-1}
@@ -162,11 +159,14 @@ export function renderAccountSecuritySection({
                     <Trans id="EIU345" />
                   </h4>
                   <EnabledView enabled={eF2} />
-                </div>
+                </Stack>
                 {eF2 ? (
                   <dl className="mt-4 divide-y divide-slate-200 dark:divide-white/10 text-sm">
-                    <UserSecurityAuthenticatorRow>
-                      <div className="min-w-0 flex-1">
+                    <div
+                      data-element-id="user-security-authenticator-row"
+                      className="flex flex-col gap-1 pb-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+                    >
+                      <Stack grow minZero>
                         <dt className="font-medium text-slate-900 dark:text-white">
                           <Trans id="H7qgYQ" />
                         </dt>
@@ -180,12 +180,15 @@ export function renderAccountSecuritySection({
                             />
                           ) : null}
                           {eQ2 ? (
-                            <UserSecurityBackupNote>
+                            <p
+                              data-element-id="user-security-backup-note"
+                              className="break-words"
+                            >
                               <Trans id="riZcoL" />
-                            </UserSecurityBackupNote>
+                            </p>
                           ) : null}
                         </dd>
-                      </div>
+                      </Stack>
                       {eK2 && eV2 ? (
                         <button
                           type="button"
@@ -218,7 +221,7 @@ export function renderAccountSecuritySection({
                           <Trans id="ULm7Fz" />
                         </button>
                       )}
-                    </UserSecurityAuthenticatorRow>
+                    </div>
                     {eh2.passkeys ? (
                       <PasskeyManagement
                         passkeys={eh2.passkeys}
@@ -253,7 +256,10 @@ export function renderAccountSecuritySection({
                             <Trans id="pHea0a" />
                           ) : null}
                           {value5 && value7 ? (
-                            <UserSecurityLowCodesWarning>
+                            <span
+                              data-element-id="user-security-low-codes-warning"
+                              className="text-amber-700 dark:text-amber-400"
+                            >
                               <Trans
                                 id="nX4FfC"
                                 values={{
@@ -261,7 +267,7 @@ export function renderAccountSecuritySection({
                                   total: value8,
                                 }}
                               />
-                            </UserSecurityLowCodesWarning>
+                            </span>
                           ) : null}
                           {value5 && value6 > LOW_RECOVERY_CODES_THRESHOLD ? (
                             <Trans
@@ -332,14 +338,19 @@ export function renderAccountSecuritySection({
                 </div>
               </div>
             ) : (
-              <AccountSecurityLoading
+              <Stack
+                data-element-id="account-security-loading"
                 role="status"
                 aria-label={I10({
                   id: "GMRbKz",
                 })}
+                layout="row"
+                align="center"
+                justify="center"
+                className="min-h-[7.5rem]"
               >
                 <LoadingSpinner />
-              </AccountSecurityLoading>
+              </Stack>
             )}
           </div>
         ) : null}
@@ -486,7 +497,7 @@ export function renderAccountSecuritySection({
                 key={String(e$2)}
               />
             ) : (
-              <Column3>
+              <Stack layout="column" gap="3">
                 {error ? (
                   <div
                     role="alert"
@@ -496,7 +507,9 @@ export function renderAccountSecuritySection({
                     )}
                   >
                     <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
-                    <div className="min-w-0 flex-1">{error}</div>
+                    <Stack grow minZero>
+                      {error}
+                    </Stack>
                   </div>
                 ) : null}
                 <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
@@ -518,7 +531,7 @@ export function renderAccountSecuritySection({
                     <Trans id="IGepJ3" />
                   </ThemedButton>
                 </div>
-              </Column3>
+              </Stack>
             )}
           </div>
         ) : null}
@@ -548,7 +561,7 @@ export function renderAccountSecuritySection({
                 key={String(e$2)}
               />
             ) : (
-              <Column3>
+              <Stack layout="column" gap="3">
                 {error ? (
                   <div
                     role="alert"
@@ -558,7 +571,9 @@ export function renderAccountSecuritySection({
                     )}
                   >
                     <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
-                    <div className="min-w-0 flex-1">{error}</div>
+                    <Stack grow minZero>
+                      {error}
+                    </Stack>
                   </div>
                 ) : null}
                 <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
@@ -580,7 +595,7 @@ export function renderAccountSecuritySection({
                     <Trans id="OH33zi" />
                   </ThemedButton>
                 </div>
-              </Column3>
+              </Stack>
             )}
           </div>
         ) : null}
@@ -611,7 +626,7 @@ export function renderAccountSecuritySection({
               </p>
             </div>
             {"newCodes" === value && eh2?.canGetNewCodesWithoutCode ? (
-              <div className="flex flex-wrap justify-end gap-3">
+              <Stack layout="wrap" justify="end" gap="3">
                 {error ? (
                   <div
                     role="alert"
@@ -640,7 +655,7 @@ export function renderAccountSecuritySection({
                   {loading ? <LoadingSpinner /> : null}
                   <Trans id="xMp41t" />
                 </ThemedButton>
-              </div>
+              </Stack>
             ) : (
               <MfaProofCancelButtonView
                 data-element-id="user-security-verify-form"
@@ -684,6 +699,6 @@ export function renderAccountSecuritySection({
         ) : null}
       </div>
       <div ref={divRef2} aria-hidden="true" />
-    </AccountSecuritySection>
+    </section>
   );
 }

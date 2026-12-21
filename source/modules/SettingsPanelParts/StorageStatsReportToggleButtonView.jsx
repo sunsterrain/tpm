@@ -5,10 +5,9 @@ import { LocalizedFileSizeFormatter } from "../attachments/LocalizedFileSizeForm
 import { StorageDebug } from "../StorageDebug.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { Trans } from "@lingui/react";
-import { SectionHeading } from "../components/text/Headings.jsx";
-import { UnderlineButton } from "../components/buttons/TextButtons.jsx";
-import { BlueLink } from "../components/links/Links.jsx";
-import { StorageStatsDebugPagesButton } from "../components/buttons/StorageStatsDebugPagesButton.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { TextLink } from "../components/ui/TextLink.jsx";
 export function StorageStatsReportToggleButtonView() {
   let [state, setState] = React.useState(null),
     [state2, setState2] = React.useState(null),
@@ -38,25 +37,26 @@ export function StorageStatsReportToggleButtonView() {
   }, []);
   return (
     <div>
-      <SectionHeading>
+      <Text as="h3" scale="xl" weight="bold">
         <Trans id="RlyAC4" />
-      </SectionHeading>
+      </Text>
       <div className="text-xs my-2">
         <Trans id="9jrTB-" />
       </div>
       {state ? (
         <div className="my-4 text-xs">
-          <div className="font-semibold text-sm">
+          <Stack textSize="sm" weight="semibold">
             <Trans id="0ivkbP" />{" "}
-            <UnderlineButton
+            <button
               data-element-id="storage-stats-report-toggle-button"
+              className="text-blue-500 hover:underline"
               onClick={() => {
                 setState3((previousState3) => !previousState3);
               }}
             >
               <Trans id="in4V91" />
-            </UnderlineButton>
-          </div>
+            </button>
+          </Stack>
           {state3 ? <StorageDebug /> : null}
           <div>
             <div className="my-2 h-4 w-full bg-green-500 rounded-lg overflow-hidden relative">
@@ -67,7 +67,7 @@ export function StorageStatsReportToggleButtonView() {
                 className="h-4 w-full bg-red-500 absolute top-0 start-0 bottom-0"
               />
             </div>
-            <div className="flex items-center justify-between ">
+            <Stack layout="row" align="center" justify="between">
               <div>
                 <Trans id="2iTmdZ" />{" "}
                 <b>{(state.usedSpace / 1024 / 1024).toFixed(2) + " MB"}</b>
@@ -80,15 +80,15 @@ export function StorageStatsReportToggleButtonView() {
                   {(state.totalSpace / 1024 / 1024).toFixed(2) + " MB"}
                 </b>{" "}
               </div>
-            </div>
+            </Stack>
           </div>
         </div>
       ) : null}
       {state2 ? (
         <div className="my-4 text-xs">
-          <div className="font-semibold text-sm">
+          <Stack textSize="sm" weight="semibold">
             <Trans id="2tuzFd" />
-          </div>
+          </Stack>
           <div>
             <div className="my-2 h-4 w-full bg-green-500 rounded-lg overflow-hidden relative">
               <div
@@ -98,7 +98,7 @@ export function StorageStatsReportToggleButtonView() {
                 className="h-4 w-full bg-red-500 absolute top-0 start-0 bottom-0"
               />
             </div>
-            <div className="flex items-center justify-between ">
+            <Stack layout="row" align="center" justify="between">
               <div>
                 <Trans id="bV4ePT" />{" "}
                 <b>
@@ -111,7 +111,7 @@ export function StorageStatsReportToggleButtonView() {
                 <Trans id="ml4bvW" />{" "}
                 <b>{LocalizedFileSizeFormatter(state2.quota || 0)}</b>{" "}
               </div>
-            </div>
+            </Stack>
           </div>
         </div>
       ) : null}
@@ -121,9 +121,10 @@ export function StorageStatsReportToggleButtonView() {
             id="vbl882"
             components={{
               0: (
-                <BlueLink
+                <TextLink
                   data-element-id="storage-stats-data-loss-help-link"
                   target="_blank"
+                  variant="link"
                   href="https://docs.typingmind.com/troubleshooting/your-chat-data-is-lost-causes-and-solutions"
                 />
               ),
@@ -132,8 +133,10 @@ export function StorageStatsReportToggleButtonView() {
         </div>
       )}
       <div className="mt-6 border-t border-gray-200 dark:border-zinc-700 pt-4">
-        <StorageStatsDebugPagesButton
+        <button
+          data-element-id="storage-stats-debug-pages-button"
           type="button"
+          className="flex items-center text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
           onClick={() => setFlag((previousFlag) => !previousFlag)}
         >
           <ChevronRightIcon
@@ -142,16 +145,17 @@ export function StorageStatsReportToggleButtonView() {
             className={`me-1 transition-transform ${flag ? "rotate-90 rtl:-rotate-90" : ""}`}
           />
           <Trans id="7lIehl" />
-        </StorageStatsDebugPagesButton>
+        </button>
         {flag ? (
           <div className="mt-2 ms-5 text-sm">
-            <BlueLink
+            <TextLink
               data-element-id="storage-stats-debug-storage-link"
               href="/debug/storage"
               target="_blank"
+              variant="link"
             >
               <Trans id="AAcIPu" />
-            </BlueLink>
+            </TextLink>
           </div>
         ) : null}
       </div>

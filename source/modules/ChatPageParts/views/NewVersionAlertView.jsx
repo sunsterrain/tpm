@@ -1,22 +1,26 @@
 import * as React from "react";
-import { NewVersionAlert } from "../../components/layout/NewVersionAlert.jsx";
 import { RefreshIcon } from "../../ChatStorage.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 import { Trans } from "@lingui/react";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 export function NewVersionAlertView({ children }) {
   let [isDisabled, setIsDisabled] = React.useState(false);
   return (
-    <NewVersionAlert>
+    <div
+      data-element-id="new-version-alert"
+      className="flex items-center gap-3 rounded-xl bg-blue-50 p-2.5 ring-1 ring-inset ring-blue-100 dark:bg-blue-500/10 dark:ring-blue-400/20"
+    >
       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white">
         <RefreshIcon className="h-4 w-4" aria-hidden="true" />
       </span>
-      <div className="min-w-0 flex-1">
-        <p className="text-sm font-semibold text-slate-900 dark:text-white">
+      <Stack grow minZero>
+        <Text as="p" tone="strong" scale="sm" weight="semibold">
           <Trans id="XXMPw3" />
-        </p>
+        </Text>
         {children}
-      </div>
+      </Stack>
       <ThemedButton
         data-element-id="new-version-reload-button"
         disabled={isDisabled}
@@ -31,6 +35,6 @@ export function NewVersionAlertView({ children }) {
         {isDisabled ? <LoadingSpinner className="h-3.5 w-3.5" /> : null}
         <Trans id="9OQ7v2" />
       </ThemedButton>
-    </NewVersionAlert>
+    </div>
   );
 }

@@ -21,6 +21,7 @@ import { isInIframe, joinClassNames } from "../ChatUtilities.jsx";
 SimplewebauthnBrowserImport;
 let value = null;
 import { handlePathBody } from "./MfaVerificationFormParts/handlePathBody.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 function callback(text) {
   return text.replace(/\D/g, "").slice(0, 6);
 }
@@ -317,7 +318,7 @@ function MfaCodeForm({
         }
       />
       {value5 || extraMethodAction ? (
-        <div className="flex flex-col items-start">
+        <Stack layout="column" align="start">
           {extraMethodAction}
           {value5 ? (
             <button
@@ -338,7 +339,7 @@ function MfaCodeForm({
               {matches ? <Trans id="ThpfvJ" /> : <Trans id="8wYUzl" />}
             </button>
           ) : null}
-        </div>
+        </Stack>
       ) : null}
       <div>
         {error ? (
@@ -351,10 +352,10 @@ function MfaCodeForm({
             )}
           >
             <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
-            <div className="min-w-0 flex-1">
+            <Stack grow minZero>
               <div>{error}</div>
               {errorAction ? <div className="mt-2">{errorAction}</div> : null}
-            </div>
+            </Stack>
           </div>
         ) : null}
       </div>

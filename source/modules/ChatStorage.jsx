@@ -8,6 +8,9 @@ import {
 import * as Lodash from "lodash";
 import { uuidv4 } from "./state/UuidUtilities.jsx";
 import { fetchUrl } from "./state/PublicNetworkAddressValidation.jsx";
+import { searchChats } from "./ChatStorageMembers/searchChats.jsx";
+import { scanAllLocalBlobs } from "./ChatStorageMembers/scanAllLocalBlobs.jsx";
+import { MagicWandIconSection } from "./ChatStorageSections/MagicWandIconSection.jsx";
 let ChatStorageSection8;
 let ChatStorageSection5;
 let ChatStorageSection4;
@@ -232,53 +235,7 @@ function MagicWandIcon({
       xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
-      <g fill="currentColor">
-        <rect
-          x="1.168"
-          y="7.414"
-          width="15.653"
-          height="3.182"
-          rx={1}
-          ry={1}
-          transform="translate(-3.733 8.998) rotate(-45)"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
-        <line
-          x1="10.387"
-          y1="5.363"
-          x2="12.637"
-          y2="7.613"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
-        <path
-          d="M7.243,3.492l-.946-.315-.316-.947c-.102-.306-.609-.306-.711,0l-.316,.947-.946,.315c-.153,.051-.257,.194-.257,.356s.104,.305,.257,.356l.946,.315,.316,.947c.051,.153,.194,.256,.355,.256s.305-.104,.355-.256l.316-.947,.946-.315c.153-.051,.257-.194,.257-.356s-.104-.305-.257-.356Z"
-          fill="currentColor"
-          data-stroke="none"
-          stroke="none"
-        />
-        <path
-          d="M16.658,11.99l-1.263-.421-.421-1.263c-.137-.408-.812-.408-.949,0l-.421,1.263-1.263,.421c-.204,.068-.342,.259-.342,.474s.138,.406,.342,.474l1.263,.421,.421,1.263c.068,.204,.26,.342,.475,.342s.406-.138,.475-.342l.421-1.263,1.263-.421c.204-.068,.342-.259,.342-.474s-.138-.406-.342-.474Z"
-          fill="currentColor"
-          data-stroke="none"
-          stroke="none"
-        />
-        <circle
-          cx="9.25"
-          cy="1.75"
-          r=".75"
-          fill="currentColor"
-          data-stroke="none"
-          stroke="none"
-        />
-      </g>
+      <MagicWandIconSection />
     </svg>
   );
 }
@@ -858,30 +815,7 @@ let chatStorage = new (class {
     (await getAppStorage().keys())
       .filter((item) => item.startsWith("CHAT_"))
       .map((item) => item.replace("CHAT_", ""));
-  searchChats = async (text, { limit = 50, onFilter } = {}) => {
-    if (!text.trim())
-      return {
-        filteredChats: [],
-        highlighted: {},
-      };
-    let searchRegex = createSearchRegex(text),
-      filtered = (await this.getAllChatData()).filter(onFilter || (() => true));
-    filtered.sort((left, right) => right.updatedAt - left.updatedAt);
-    let options = {},
-      items = [];
-    for (let item of filtered) {
-      if (items.length >= limit) break;
-      let callback6Result = callback6(item, searchRegex);
-      if (callback6Result) {
-        options[item.id || item.chatID] = callback6Result;
-        items.push(item);
-      }
-    }
-    return {
-      filteredChats: normalizeChats(items),
-      highlighted: options,
-    };
-  };
+  searchChats = (...args) => searchChats.call(this, ...args);
   getAllChatData = async () => {
     let items = await this.getAllChatIDs();
     return (
@@ -1031,61 +965,7 @@ let chatStorage = new (class {
   scanAllInstalledPlugins = async (callback7) => {
     for (let item of await this.getAllInstalledPlugins()) await callback7(item);
   };
-  scanAllLocalBlobs = async (callback7) => {
-    await this.scanAllChats(async (value) => {
-      for (let item of collectLocalBlobAttachments(value))
-        await callback7({
-          ...item,
-          chat: {
-            id: value.id,
-            chatID: value.chatID,
-          },
-          source: "blob_source_chat",
-          blobLocationDescription: `Chat ${value.id || value.chatID}`,
-        });
-    });
-    await this.scanAllAgents(async (value) => {
-      for (let item of value.trainingFiles || [])
-        item.metadata?.localBlobID &&
-          (await callback7({
-            source: "blob_source_agent",
-            agent: value,
-            localBlobID: item.metadata.localBlobID,
-            metadata: item.metadata,
-            blobLocationDescription: `Agent ${value.title}`,
-          }));
-    });
-    await this.scanAllProjects(async (value) => {
-      for (let item of value.settings?.files || [])
-        item.metadata?.localBlobID &&
-          (await callback7({
-            source: "blob_source_project",
-            project: value,
-            localBlobID: item.metadata.localBlobID,
-            metadata: item.metadata,
-            blobLocationDescription: `Project Folder ${value.title}`,
-          }));
-    });
-    await this.scanDraftLocalBlobs(callback7);
-    await this.scanAllInstalledPlugins(async (value) => {
-      let localBlobID = value?.skill?.localBlobID;
-      if (!localBlobID) return;
-      let name = value.skill?.name || value.title || "unnamed";
-      await callback7({
-        source: "blob_source_skill",
-        plugin: {
-          uuid: value.uuid,
-          title: value.title,
-          skill: value.skill,
-        },
-        localBlobID: localBlobID,
-        metadata: {
-          name: `skills-resources-${name}.zip`,
-        },
-        blobLocationDescription: `Skill ${value.title || value.skill?.name || value.uuid}`,
-      });
-    });
-  };
+  scanAllLocalBlobs = (callback7) => scanAllLocalBlobs.call(this, callback7);
   cleanupZombieBlobs = async () => {
     let allBlobIDs = await getAllBlobIDs(),
       set = new Set();
@@ -1223,3 +1103,4 @@ export {
 export { resolveElevenModelID };
 export { fetchPublicUrl };
 export { getPluginFunctions };
+export { callback6 };

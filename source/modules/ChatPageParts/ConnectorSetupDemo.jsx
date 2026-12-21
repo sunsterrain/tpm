@@ -3,8 +3,17 @@ import "../ChatPage.jsx";
 import { SpriteImage } from "../i18n/SiteLocaleHook.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export const ConnectorSetupDemo = () => (
-  <div className="relative cursor-default p-6 text-sm flex items-center justify-center h-full">
+  <Stack
+    layout="row"
+    align="center"
+    justify="center"
+    position="relative"
+    textSize="sm"
+    className="cursor-default p-6 h-full"
+  >
     {[
       {
         name: "Figma MCP",
@@ -68,17 +77,30 @@ export const ConnectorSetupDemo = () => (
         }}
         key={item.name}
       >
-        <span className="w-8 h-8 rounded-md overflow-hidden shrink-0 block">
+        <Text
+          as="span"
+          noShrink
+          block
+          rounded="md"
+          className="w-8 h-8 overflow-hidden"
+        >
           <SpriteImage
             src={item.logo}
             alt={item.name}
             className="block w-full h-full object-cover"
           />
-        </span>
+        </Text>
         <span className="flex items-start flex-col gap-0.5">
-          <span className="text-start whitespace-nowrap text-xs font-medium text-slate-500 leading-tight">
+          <Text
+            as="span"
+            scale="xs"
+            weight="medium"
+            layout="start"
+            nowrap
+            className="text-slate-500 leading-tight"
+          >
             {item.name}
-          </span>
+          </Text>
         </span>
       </div>
     ))}
@@ -96,5 +118,5 @@ export const ConnectorSetupDemo = () => (
       }}
       className="absolute inset-0 w-[400px] aspect-square shrink-0 rounded-full left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2"
     />
-  </div>
+  </Stack>
 );

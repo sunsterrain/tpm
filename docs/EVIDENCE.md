@@ -20,7 +20,11 @@ The digest hashes `modules`, `pages`, `public`, `styles`, `next.config.mjs` and 
 | Regeneration `h` (adds unbag, native-imports and named-exports) | `c8a5c69ae57613358aab9df27ac97915ddb3b51bdaefa880155ba0f1c94203a1` |
 | Regeneration `l` (478 hand names and 80 icon names; superseded by `q`; `m` repeated it) | `0bc84a7f371da7b770ca680bf7c1c5233c990b243d47527a56b2e69c4f1b42ed` |
 | Regeneration `q` (822 hand names; superseded by `s`; `r` repeated it) | `40053f06108cbeeb5ab2a871bf50d36e7e01cd53a307da847dfb746172889a54` |
-| Regeneration `s` (828 hand names and 84 icon names, statements, jsx-natural; **active**; `t` repeated it, trees identical) | `dddc5b91ccb17da973395acc29f8c91cdc729951d89e0870722f8f67527c9d41` |
+| Regeneration `s` (828 hand names and 84 icon names, statements, jsx-natural; superseded; `t` repeated it, trees identical) | `dddc5b91ccb17da973395acc29f8c91cdc729951d89e0870722f8f67527c9d41` |
+| Regeneration `x` (components rework; `y` repeated it) | `4236b12f3872db36e7e295f9a370b02ec9291769df1b8d9f0eb41cbcd18584f6` |
+| Regeneration `z` (extract-big and extract passes; superseded; `z2` repeated it, trees identical) | `a172161a1dab40862be0b086e886913eb9b3b71fa04e95cb3cd0bc86eeb2fabd` |
+| Regeneration `aa` (adds objectify; produced a chain of wrapper hook files; discarded; `ab` repeated it) | `aaf674f03e804d8f89100491124594aba310731067bb6eccd5be8ba9d85c2374` |
+| Regeneration `ac` (objectify and the nested-hook guard; **active**; `ad` repeated it, same digest) | `303e6abb61db5b19ee2c95210dc4d36124d2225698b021585bb6363214ee6387` |
 
 ## Matched
 
@@ -101,3 +105,55 @@ These are documented in HANDOFF section 9 for a follow-up that can inspect each 
 
 **Unverified.**
 - Chat sending, storage migrations, settings panels, plugins and live services are not exercised in a browser, so these passes are covered there by static checks, alpha-check and the build only.
+
+## Addendum: components rework (regenerations `x` and `y`, supersedes the component numbers above)
+
+**Matched.**
+- `x` and `y` ran the whole pipeline from `../src`, exited 0 and gave the same digest `4236b12f3872db36e7e295f9a370b02ec9291769df1b8d9f0eb41cbcd18584f6`. `diff -r` of `source/modules` and `cmp` of `recovery.json` between them: identical.
+- check-tree: 1238 files, 0 issues. orphans strict: 0. alpha-check: 895 files, 0 differ. `next build` compiled. Browser parity matched (49 landing buttons, 33 trial buttons, 296 characters of trial text, multiline draft). Unit tests 105 of 105 (11 component tests: rendered markup before and after with sorted class tokens and attributes, spreads and name clashes skipped, shared only when used 2 or more times).
+- The tree was promoted to `source/modules`; the previous tree is kept at `/home/user/modules.pre-x` (this machine only).
+
+**Not matched or changed on purpose.**
+- Class token ORDER inside `class` can differ for elements rewritten to a primitive; the SET is identical (tested on synthetic cases, and on the real tree only through the build and the exercised pages). Not compared on every screen.
+- Parity covers the landing page, trial screen and composer, not the logged-in app or live services.
+- Hand-chosen option names in `scripts/ui-spec.json` are mine, not the author's. 2806 elements handled, 6 skipped. About 760 one-off wrappers are gone, so most feature folders do not exist; `components/` has `ui/`, `common/` and 5 small feature folders.
+
+## Addendum: splitting the eight largest files (regenerations `z` and `z2`)
+
+**Matched.**
+- `z` ran the whole pipeline from `../src`, exited 0 and gave digest `a172161a1dab40862be0b086e886913eb9b3b71fa04e95cb3cd0bc86eeb2fabd`. `z2`, a second run from the same input, gave the same digest and an identical tree. 1385 module files.
+- check-tree 0 issues. orphans strict 0. `next build source` compiled. Browser parity matched (49 landing buttons, 33 trial buttons, 296 characters of trial text, multiline draft, reload restore, mobile viewport, 404). `npm run test-start` passed against `npm start`.
+- Unit tests 121 of 121. The 16 new tests (`tests/extract.test.mjs`) bundle a fixture with esbuild and render it, or evaluate the module, before and after each pass, and compare.
+- Formatted line counts (prettier), before to after: `ChatPage` 1971 to 1364, `ChatWorkspace` 2658 to 1376, `ModelResponseGenerator` 3192 to 702, `Session` 2101 to 193, `PageMetadata` 1828 to 442, `CustomModelEditor` 1701 to 406, `builtInModels` 4290 to 26, `ChatComposer` 5106 to 1836.
+- The promoted tree replaced `source/modules` and `source/recovery.json`. Rollback copies are on this machine only (`/home/user/modules.pre-z`, `/home/user/recovery.pre-z.json`).
+
+**Not matched or changed on purpose.**
+- (Historical, superseded by the `ac` addendum below.) `ChatComposer` was still 1836 lines, above the 1500 target. It is one component with about 300 interdependent locals and forward references inside hook runs. Moving more would only trade file length for very wide props lists. Left unresolved on purpose.
+- Evaluation of moved markup now happens in the child's render, not the parent's. Hook call order is unchanged (hooks are moved whole, in order).
+- Moving module-level bindings into parts files adds parent/child imports. The largest import cycle grew from 191 to 230 files.
+- Names of hooks, sections, handlers and parts are inferred by the generator, not the author's. Interfaces between a god component and its parts are wide (many props or one object parameter).
+- Class members that moved are called through `impl.call(this, ...)`, so `.length` of those members changes.
+- Pure-data declarations moved out of hub files evaluate when their own module evaluates.
+- Private scratch `let` temporaries are redeclared inside the moved section.
+
+**Unverified.**
+- Chat sending, storage migrations, settings panels, plugins and live services are not exercised in a browser. For the moved code they are covered by the unit fixtures, the static checks and the build only.
+- Cycle behaviour for module evaluation order in the larger cycle is checked only through the exercised pages.
+
+## Addendum: ChatComposer under 1500 (regenerations `aa` to `ad`)
+
+**Matched.**
+- `ac` ran the whole pipeline from `../src`, exited 0 and gave digest `303e6abb61db5b19ee2c95210dc4d36124d2225698b021585bb6363214ee6387`. `ad`, a second run from the same input, gave the same digest. 1384 module files (1390 files in the audit).
+- check-tree 0 issues. orphans strict 0. `next build source` compiled. Browser parity matched with the same figures as before (49 landing buttons, 33 trial buttons, 296 characters of trial text, multiline draft, reload restore, mobile viewport, 404). `npm run test-start` passed against `npm start`.
+- Unit tests 129 of 129. New: 7 in `tests/objectify.test.mjs` (render before and after; member rewrite, residual destructure, `(0, x.f)()`, spreads only for closed receivers, no spread on a name collision) and 1 for the nested-hook guard.
+- Formatted line counts (prettier): `ChatComposer` 1836 to 1359, `ChatWorkspace` 1376 to 1036. All eight files are under 1500. The other files moved by at most one line (measurement noise from new imports).
+
+**Not matched or changed on purpose.**
+- `objectify` changes how hook results are read (`x.name` at the use site). A spread passes every returned key to its receiver. The generator refuses this when the receiver has a rest parameter, reads `arguments`, has a colliding key, or would read a returned key it did not get before.
+- Moved markup is evaluated in the child's render (as in `z`). The import cycle is now 234 files (230 in `z`).
+- Names of the new hooks are inferred (for example `useChatComposerSelectArtifact`, `useChatComposerIsDragActive`).
+- The interfaces between `ChatComposer` and its hooks are still wide.
+- Regeneration `aa` showed a flaw (a chain of four wrapper hook files, each holding the next); it was fixed in `extractHooks` and `aa` was not promoted.
+
+**Unverified.**
+- Same as the `z` addendum: the logged-in app, sending a chat, storage migrations and live services are not exercised in a browser. `ChatComposer` behaviour beyond the landing and trial composer is covered by unit fixtures, static checks and the build only.

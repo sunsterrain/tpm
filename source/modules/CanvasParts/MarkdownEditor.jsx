@@ -37,8 +37,8 @@ import { i18n } from "@lingui/core";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { EditorToolbar } from "./EditorToolbar.jsx";
 import { DraftSync } from "./DraftSync.jsx";
-import { Stack4 } from "../components/layout/Stack.jsx";
-import { MarkdownEditorRawTextarea } from "../components/forms/MarkdownEditorRawTextarea.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export const MarkdownEditor = ({
   defaultValue,
   value,
@@ -151,14 +151,14 @@ export const MarkdownEditor = ({
             setOpen={helper}
             showCloseButton={false}
           >
-            <Stack4>
-              <h2 className="text-lg font-semibold">
+            <Stack space="4">
+              <Text as="h2" scale="lg" weight="semibold">
                 <Trans id="tr6oTt" />
-              </h2>
-              <p className="text-sm">
+              </Text>
+              <Text as="p" scale="sm">
                 <Trans id="kq_m9u" />
-              </p>
-              <div className="flex flex-wrap justify-end gap-2">
+              </Text>
+              <Stack layout="wrap" justify="end" gap="2">
                 <ThemedButton
                   data-element-id="markdown-editor-keep-original-button"
                   theme="transparent"
@@ -175,11 +175,12 @@ export const MarkdownEditor = ({
                 >
                   <Trans id="H6igrZ" />
                 </ThemedButton>
-              </div>
-            </Stack4>
+              </Stack>
+            </Stack>
           </AppDialog>,
           isRaw ? (
-            <MarkdownEditorRawTextarea
+            <textarea
+              data-element-id="markdown-editor-raw-textarea"
               ref={textareaRef}
               aria-label={i18n._({
                 id: "-VGsS5",
@@ -207,6 +208,7 @@ export const MarkdownEditor = ({
                 };
                 handleChange(event.target.value);
               }}
+              className="mt-4 min-h-[240px] w-full grow resize-none border-0 bg-transparent p-2 font-mono text-sm text-inherit outline-none focus:ring-0"
             />
           ) : null,
           (0, ReactJsxRuntime.jsx)(RichTextPlugin, {

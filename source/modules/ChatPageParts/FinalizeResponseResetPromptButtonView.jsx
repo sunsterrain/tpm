@@ -6,11 +6,9 @@ import { FINALIZE_RESPONSES_PROMPT } from "../state/ApplicationConstants.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { ModelSearchInputView } from "./ModelSearchInputView.jsx";
-import { Stack2, Stack3 } from "../components/layout/Stack.jsx";
-import { FinalizeResponseResetPromptButton } from "../components/buttons/FinalizeResponseResetPromptButton.jsx";
-import { FinalizePromptInput } from "../components/forms/FinalizePromptInput.jsx";
-import { EditFinalizePromptButton } from "../components/buttons/EditFinalizePromptButton.jsx";
-import { MutedCaptionBlock } from "../components/text/Muted.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { MutedCaptionBlock } from "../components/common/MutedCaptionBlock.jsx";
 export function FinalizeResponseResetPromptButtonView({
   availableModels,
   onSelected,
@@ -27,36 +25,49 @@ export function FinalizeResponseResetPromptButtonView({
     [value, setValue] = React.useState(trimmed),
     [flag, setFlag] = React.useState(false);
   return (
-    <Stack3>
+    <Stack space="3">
       {flag ? (
-        <Stack2>
+        <Stack space="2">
           <div className="text-sm font-medium text-slate-900 dark:text-white space-x-1">
             <span>
               <Trans id="Ha21G-" />
             </span>
             {value !== trimmed ? (
-              <FinalizeResponseResetPromptButton
+              <Button
+                data-element-id="finalize-response-reset-prompt-button"
                 onClick={() => setValue(trimmed)}
+                variant="link"
+                weight="normal"
+                scale="xs"
               >
                 (<Trans id="L-rMC9" />)
-              </FinalizeResponseResetPromptButton>
+              </Button>
             ) : null}
           </div>
-          <FinalizePromptInput
+          <textarea
             autoFocus={true}
+            data-element-id="finalize-prompt-input"
             rows={3}
             value={value}
             onChange={(event) => setValue(event.target.value)}
             placeholder={_({
               id: "RswDuF",
             })}
+            className="w-full border-none focus:ring-2 focus:ring-blue-600 bg-slate-100 dark:bg-white/15 rounded-xl p-3 text-base sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-slate-400 font-normal leading-normal"
           />
-        </Stack2>
+        </Stack>
       ) : (
-        <EditFinalizePromptButton onClick={() => setFlag(true)}>
+        <Button
+          data-element-id="edit-finalize-prompt-button"
+          onClick={() => setFlag(true)}
+          variant="link"
+          layout="rowStart"
+          gap="1.5"
+          scale="sm"
+        >
           <EditPencilIcon className="w-4 h-4" />
           <Trans id="o7tDCG" />
-        </EditFinalizePromptButton>
+        </Button>
       )}
       <div
         className={joinClassNames(
@@ -78,6 +89,6 @@ export function FinalizeResponseResetPromptButtonView({
           allModels={availableModels}
         />
       </div>
-    </Stack3>
+    </Stack>
   );
 }

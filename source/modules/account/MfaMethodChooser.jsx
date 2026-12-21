@@ -6,7 +6,7 @@ import { Trans } from "@lingui/react";
 import * as React from "react";
 import { MUTED_TEXT_CLASS } from "../ui/AccountFormStyles.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
-import { PlainColumn } from "../components/layout/Column.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 function MfaMethodChooser({
   passkeyDomain,
   onChoose,
@@ -35,7 +35,7 @@ function MfaMethodChooser({
       },
     ];
   return (
-    <PlainColumn data-element-id="mfa-method-chooser">
+    <Stack data-element-id="mfa-method-chooser" layout="column">
       <div className="space-y-0.5 mb-4">
         <DialogSectionHeading inDialog={inDialog}>
           <Trans id="T65b7l" />
@@ -117,7 +117,7 @@ function MfaMethodChooser({
           <Trans id="xGVfLh" />
         </ThemedButton>
       </div>
-    </PlainColumn>
+    </Stack>
   );
 }
 export { MfaMethodChooser };

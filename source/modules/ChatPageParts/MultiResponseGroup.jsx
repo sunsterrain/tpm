@@ -19,9 +19,8 @@ import { ModelSearchInputView } from "./ModelSearchInputView.jsx";
 import { FinalizeResponseResetPromptButtonView } from "./FinalizeResponseResetPromptButtonView.jsx";
 import { ResponseItem } from "./ResponseItem.jsx";
 import { ResponseDeltaMessageView } from "./ResponseDeltaMessageView.jsx";
-import { MultiResponseSelectModeButton } from "../components/buttons/MultiResponseSelectModeButton.jsx";
-import { MultiResponsePreviousButton } from "../components/buttons/MultiResponsePreviousButton.jsx";
-import { MultiResponseNextButton } from "../components/buttons/MultiResponseNextButton.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function MultiResponseGroup({
   getModelInfo,
   lookupPluginByCallParam,
@@ -291,7 +290,8 @@ export function MultiResponseGroup({
           maxWidth: contentWidth,
         }}
       >
-        <MultiResponseSelectModeButton
+        <Button
+          data-element-id="multi-response-select-mode-button"
           type="button"
           aria-expanded={S}
           onClick={() => {
@@ -311,13 +311,18 @@ export function MultiResponseGroup({
                     responseID: items[0].id,
                   }));
           }}
+          weight="medium"
+          layout="inlineCenter"
+          gap="2"
+          scale="sm"
+          className="text-gray-500 hover:text-gray-700 dark:text-white/80 dark:hover:text-white/100 ps-2"
         >
           {S ? (
             <span>
               <Trans id="4naYOx" />
             </span>
           ) : (
-            <span className="flex items-center justify-start ms-2">
+            <Text as="span" layout="rowStart" className="ms-2">
               {items.map((item) => (
                 <span
                   className={joinClassNames(
@@ -341,14 +346,14 @@ export function MultiResponseGroup({
                   )}
                 </span>
               ))}
-            </span>
+            </Text>
           )}
           {S ? (
             <ChevronDownIcon className="w-4 h-4" />
           ) : (
             <ChevronRightIcon className="w-4 h-4" />
           )}
-        </MultiResponseSelectModeButton>
+        </Button>
       </div>
       {S ? (
         <ReactJsxRuntime.Fragment>
@@ -538,7 +543,8 @@ export function MultiResponseGroup({
           {items.length > 1 ? (
             <div className="hidden sm:flex items-center justify-between -mt-6 mx-auto max-w-full sticky top-1/2 z-[5] pointer-events-none">
               {matches ? (
-                <MultiResponsePreviousButton
+                <button
+                  data-element-id="multi-response-previous-button"
                   onClick={() => {
                     if (matches) {
                       let item = items[value - 1];
@@ -547,18 +553,20 @@ export function MultiResponseGroup({
                       callback3(item.id);
                     }
                   }}
+                  className="z-10 w-10 h-10 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-full shadow-lg hover:shadow-xl flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-700 transition-all pointer-events-auto"
                   data-tooltip-id="global"
                   data-tooltip-content={_10({
                     id: "mll8XW",
                   })}
                 >
                   <ChevronLeftIcon className="w-5 h-5 text-gray-600 dark:text-gray-300" />
-                </MultiResponsePreviousButton>
+                </button>
               ) : (
                 <div />
               )}
               {matches2 ? (
-                <MultiResponseNextButton
+                <button
+                  data-element-id="multi-response-next-button"
                   onClick={() => {
                     if (matches2) {
                       let item = items[value + 1];
@@ -567,13 +575,14 @@ export function MultiResponseGroup({
                       callback3(item.id);
                     }
                   }}
+                  className="z-10 w-10 h-10 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-full shadow-lg hover:shadow-xl flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-700 transition-all pointer-events-auto"
                   data-tooltip-id="global"
                   data-tooltip-content={_10({
                     id: "13MqoW",
                   })}
                 >
                   <ChevronRightIcon className="w-5 h-5 text-gray-600 dark:text-gray-300" />
-                </MultiResponseNextButton>
+                </button>
               ) : (
                 <div />
               )}

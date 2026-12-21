@@ -3,15 +3,9 @@ import { Trans } from "@lingui/react";
 import * as LodashCapitalize from "lodash/capitalize";
 import { LocalState } from "../LocalState.jsx";
 import { OPENAI_SPEECH_VOICES } from "../ChatUtilities.jsx";
-import { Stack2, Stack4 } from "../components/layout/Stack.jsx";
-import { FieldLabel } from "../components/forms/Labels.jsx";
-import { SettingsOpenaiSpeechVoiceSelect } from "../components/forms/SettingsOpenaiSpeechVoiceSelect.jsx";
-import {
-  LinkIconButton,
-  UnderlineButton,
-} from "../components/buttons/TextButtons.jsx";
-import { SettingsOpenaiSpeechModelSelect } from "../components/forms/SettingsOpenaiSpeechModelSelect.jsx";
-import { RangeInput } from "../components/forms/Inputs.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+import { Field } from "../components/ui/Field.jsx";
 let useOpenAISpeechVoice = LocalState("useOpenAISpeechVoice"),
   useOpenAISpeechModel = LocalState("useOpenAISpeechModel"),
   useOpenAISpeechSpeed = LocalState("useOpenAISpeechSpeed");
@@ -25,13 +19,19 @@ function OpenAISpeechSettings({
     [openAISpeechModel, setOpenAISpeechModel] = useOpenAISpeechModel(),
     [openAISpeechSpeed, setOpenAISpeechSpeed] = useOpenAISpeechSpeed(1);
   return (
-    <Stack4>
-      <div className=" flex items-center justify-center gap-2">
-        <FieldLabel>
+    <Stack space="4">
+      <Stack layout="row" align="center" justify="center" gap="2">
+        <FieldLabel weight="semibold" fixed>
           <Trans id="cKuv8v" />
         </FieldLabel>
-        <SettingsOpenaiSpeechVoiceSelect
+        <Field
+          as="select"
+          data-element-id="settings-openai-speech-voice-select"
           id="model"
+          variant="ringGrayPlain"
+          scale="selectCompact"
+          rounded="md"
+          layout="borderless"
           value={speechSettings?.openAISpeechVoice ?? openAISpeechVoice}
           onChange={(event) =>
             handleChangeSpeechSetting
@@ -46,31 +46,39 @@ function OpenAISpeechSettings({
               {(0, LodashCapitalize.default)(item)}
             </option>
           ))}
-        </SettingsOpenaiSpeechVoiceSelect>
+        </Field>
         {showAdvanced ? (
-          <LinkIconButton
+          <button
             data-element-id="settings-openai-speech-hide-advanced-button"
+            className="text-blue-500 flex-shrink-0"
             onClick={() => setShowAdvanced(false)}
           >
             <Trans id="A-GCyx" />
-          </LinkIconButton>
+          </button>
         ) : (
-          <LinkIconButton
+          <button
             data-element-id="settings-openai-speech-show-advanced-button"
+            className="text-blue-500 flex-shrink-0"
             onClick={() => setShowAdvanced(true)}
           >
             <Trans id="NFIOKv" />
-          </LinkIconButton>
+          </button>
         )}
-      </div>
+      </Stack>
       {showAdvanced ? (
         <ReactJsxRuntime.Fragment>
-          <Stack2>
-            <FieldLabel>
+          <Stack space="2">
+            <FieldLabel weight="semibold" fixed>
               <Trans id="hDkkvu" />
             </FieldLabel>
-            <SettingsOpenaiSpeechModelSelect
+            <Field
+              as="select"
+              data-element-id="settings-openai-speech-model-select"
               id="model"
+              variant="ringGrayPlain"
+              scale="selectCompact"
+              rounded="md"
+              layout="borderless"
               value={speechSettings?.openAISpeechModel ?? openAISpeechModel}
               onChange={(event) =>
                 handleChangeSpeechSetting
@@ -82,10 +90,10 @@ function OpenAISpeechSettings({
             >
               <option value="tts-1">TTS</option>
               <option value="tts-1-hd">{"TTS HD "}</option>
-            </SettingsOpenaiSpeechModelSelect>
-          </Stack2>
-          <Stack2>
-            <label className="font-semibold shrink-0 flex items-center justify-between gap-2">
+            </Field>
+          </Stack>
+          <Stack space="2">
+            <FieldLabel weight="semibold" layout="rowBetween" gap="2" fixed>
               <div>
                 <Trans
                   id="UHgcpG"
@@ -94,7 +102,7 @@ function OpenAISpeechSettings({
                   }}
                 />
               </div>
-              <UnderlineButton
+              <button
                 data-element-id="settings-openai-speech-speed-reset-button"
                 onClick={() =>
                   handleChangeSpeechSetting
@@ -103,14 +111,20 @@ function OpenAISpeechSettings({
                       })
                     : setOpenAISpeechSpeed(1)
                 }
+                className="text-blue-500 hover:underline"
               >
                 <Trans id="qRsPIT" />
-              </UnderlineButton>
-            </label>
-            <div className="w-full">
-              <RangeInput
+              </button>
+            </FieldLabel>
+            <Stack fullWidth>
+              <Field
+                as="input"
                 data-element-id="settings-openai-speech-speed-input"
                 type="range"
+                variant="filled"
+                scale="slider"
+                rounded="lg"
+                className="transparent cursor-pointer appearance-none"
                 min={0.25}
                 max={4}
                 step={0.05}
@@ -123,19 +137,25 @@ function OpenAISpeechSettings({
                     : setOpenAISpeechSpeed(event.target.value)
                 }
               />
-              <div className="text-gray-500 text-xs flex items-center justify-between">
+              <Stack
+                layout="row"
+                align="center"
+                justify="between"
+                textSize="xs"
+                className="text-gray-500"
+              >
                 <div>
                   <Trans id="w625t8" />
                 </div>
                 <div>
                   <Trans id="qmIOJX" />
                 </div>
-              </div>
-            </div>
-          </Stack2>
+              </Stack>
+            </Stack>
+          </Stack>
         </ReactJsxRuntime.Fragment>
       ) : null}
-    </Stack4>
+    </Stack>
   );
 }
 export { OpenAISpeechSettings };

@@ -14,6 +14,7 @@ const HighlightImport = {
 };
 import { RawContentPreview } from "./icons/ReactIconsSingleGlyph.jsx";
 import { MarkdownMathDetector } from "./chat/MarkdownMathDetector.jsx";
+import { Stack } from "./components/ui/Stack.jsx";
 let value;
 HighlightImport;
 const MathRenderer = (props) => {
@@ -121,7 +122,14 @@ const MathRenderer = (props) => {
     );
   return showNavbar ? (
     <div className="mt-4">
-      <div className="text-center flex items-end justify-end gap-2 flex-col sm:flex-row mb-2">
+      <Stack
+        layout="column"
+        align="end"
+        justify="end"
+        gap="2"
+        textAlign="center"
+        className="sm:flex-row mb-2"
+      >
         {navbarItem}
         <div className="ms-auto isolate inline-flex rounded-md shadow-sm p-0.5 bg-gray-200 dark:bg-gray-800 gap-1">
           <button
@@ -220,7 +228,7 @@ const MathRenderer = (props) => {
           ) : null}
           {navbarTrailingActions}
         </div>
-      </div>
+      </Stack>
       <div>
         {flag3 ? value6 : <div className={markdownClassName}>{value5}</div>}
       </div>

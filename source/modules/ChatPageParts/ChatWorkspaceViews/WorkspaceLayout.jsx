@@ -48,7 +48,9 @@ import { AdminAuthDialog } from "../AdminAuthDialog.jsx";
 import { UnsupportedBrowserDialogView } from "../UnsupportedBrowserDialogView.jsx";
 import { ProfileSettings } from "../ProfileSettings.jsx";
 import { SidebarColorDialogView } from "../SidebarColorDialogView.jsx";
-import { BlueLink } from "../../components/links/Links.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Text } from "../../components/ui/Text.jsx";
+import { TextLink } from "../../components/ui/TextLink.jsx";
 export function renderWorkspaceLayout({
   hostConfig,
   showNotification,
@@ -656,16 +658,27 @@ export function renderWorkspaceLayout({
                 className="absolute inset-0 m-auto aspect-square h-28 w-auto object-contain"
               />
             </div>
-            <div className="p-4">
+            <Stack padding="4">
               <div className="space-y-0.5 text-center">
-                <h4 className="text-lg font-semibold text-slate-900">
+                <Text
+                  as="h4"
+                  scale="lg"
+                  weight="semibold"
+                  className="text-slate-900"
+                >
                   <Trans id="-6l2KU" />
-                </h4>
-                <p className="text-sm text-slate-600">
+                </Text>
+                <Text as="p" scale="sm" className="text-slate-600">
                   <Trans id="KwEfQq" />
-                </p>
+                </Text>
               </div>
-              <div className="mt-5 grid grid-cols-1 items-center justify-center gap-2">
+              <Stack
+                layout="grid"
+                align="center"
+                justify="center"
+                gap="2"
+                className="mt-5 grid-cols-1"
+              >
                 <ThemedButton
                   data-element-id="first-message-continue-setup-button"
                   as="a"
@@ -683,8 +696,8 @@ export function renderWorkspaceLayout({
                 >
                   <Trans id="DxPu_A" />
                 </ThemedButton>
-              </div>
-            </div>
+              </Stack>
+            </Stack>
           </div>
         </DelayEnterView>
       ) : null}
@@ -735,9 +748,9 @@ export function renderWorkspaceLayout({
         showCloseButton={false}
         customZ="z-[110]"
       >
-        <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
+        <Text as="h2" tone="strong" scale="xl" weight="semibold">
           <Trans id="x2eJEV" />
-        </h2>
+        </Text>
         {B10 ? (
           <LinkedDeviceManagement
             licenseError={licenseError}
@@ -864,14 +877,15 @@ export function renderWorkspaceLayout({
           </div>
         </div>
         <div className="text-end mb-2">
-          <BlueLink
+          <TextLink
             data-element-id="changelog-full-page-link"
             target="_blank"
             rel="noreferrer"
             href="https://www.typingmind.com/changelog"
+            variant="link"
           >
             <Trans id="wc9o2P" />
-          </BlueLink>
+          </TextLink>
         </div>
         {eT2 ? (
           <iframe

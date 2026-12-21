@@ -1,34 +1,39 @@
 import { feedbackSupportItems } from "../ChatPage.jsx";
 import { useLingui } from "@lingui/react";
-import { FeedbackSupportItem } from "../components/links/FeedbackSupportItem.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function FeedbackSupportItemView({ showContact = !0 }) {
   let { i18n } = useLingui();
   return (
     <div>
-      <div className="grid grid-cols-1 gap-4">
+      <Stack layout="grid" gap="4" className="grid-cols-1">
         {feedbackSupportItems.map((feedbackSupportItem, index) =>
           showContact || "Contact us" !== feedbackSupportItem.title ? (
-            <FeedbackSupportItem
+            <a
+              data-element-id="feedback-support-item"
               data-element-key={feedbackSupportItem.link}
               href={feedbackSupportItem.link}
+              className="block p-4 bg-white dark:bg-gray-900 rounded-lg shadow-md hover:bg-gray-100 transition"
               target="_blank"
               key={index}
             >
-              <div className="flex items-center space-x-2">
-                <span className="text-2xl">{feedbackSupportItem.emoji}</span>
+              <Stack layout="row" align="center" className="space-x-2">
+                <Text as="span" scale="xl2">
+                  {feedbackSupportItem.emoji}
+                </Text>
                 <div>
-                  <h2 className="text-lg font-semibold">
+                  <Text as="h2" scale="lg" weight="semibold">
                     {i18n._(feedbackSupportItem.title)}
-                  </h2>
-                  <p className="text-sm text-gray-500">
+                  </Text>
+                  <Text as="p" tone="captionGray" scale="sm">
                     {i18n._(feedbackSupportItem.subtitle)}
-                  </p>
+                  </Text>
                 </div>
-              </div>
-            </FeedbackSupportItem>
+              </Stack>
+            </a>
           ) : null,
         )}
-      </div>
+      </Stack>
     </div>
   );
 }

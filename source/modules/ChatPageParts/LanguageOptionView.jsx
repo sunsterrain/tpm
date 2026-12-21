@@ -2,6 +2,7 @@ import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { CheckCircleFilledIcon } from "../icons/CheckCircleFilledIcon.jsx";
 import { LocaleView } from "../ChatPage.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function LanguageOptionView({
   language,
   selected,
@@ -34,16 +35,21 @@ export function LanguageOptionView({
         ) : null}
       </span>
       <span className="min-w-0 flex-1">
-        <span
+        <Text
+          as="span"
           lang={isMissing ? locale : void 0}
-          className="block truncate text-sm font-medium text-slate-900 dark:text-white"
+          tone="strong"
+          scale="sm"
+          weight="medium"
+          truncate
+          block
         >
           {isMissing ? nativeName : name}
-        </span>
+        </Text>
         {isMissing ? (
-          <span className="block truncate text-xs text-slate-500 dark:text-slate-400">
+          <Text as="span" tone="soft" scale="xs" truncate block>
             {name}
-          </span>
+          </Text>
         ) : null}
       </span>
       {switching ? (

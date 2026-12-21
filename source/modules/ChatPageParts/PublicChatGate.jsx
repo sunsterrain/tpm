@@ -4,9 +4,7 @@ import * as React from "react";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { PublicChatSessionGate } from "../components/layout/PublicChatSessionGate.jsx";
-import { PublicChatSessionMemberLoginButton } from "../components/buttons/PublicChatSessionMemberLoginButton.jsx";
-import { PublicChatVerifyFrame } from "../components/media/PublicChatVerifyFrame.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
   let [flag, setFlag] = React.useState(false),
     [flag2, setFlag2] = React.useState(false),
@@ -80,7 +78,10 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
   flag || flag2) ? (
     children
   ) : (
-    <PublicChatSessionGate>
+    <main
+      data-element-id="public-chat-session-gate"
+      className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-white px-6 text-center"
+    >
       {text ? (
         <ReactJsxRuntime.Fragment>
           <p role="alert" className="max-w-sm text-sm text-red-600">
@@ -98,31 +99,39 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
           </ThemedButton>
         </ReactJsxRuntime.Fragment>
       ) : (
-        <div
+        <Stack
           role="status"
-          className="flex items-center gap-2 text-sm text-slate-600"
+          layout="row"
+          align="center"
+          gap="2"
+          textSize="sm"
+          className="text-slate-600"
         >
           <LoadingSpinner className="h-4 w-4" />
           <Trans id="N4vnGT" />
-        </div>
+        </Stack>
       )}
       {allowMemberLogin ? (
-        <PublicChatSessionMemberLoginButton
+        <button
           type="button"
+          data-element-id="public-chat-session-member-login-button"
           onClick={() => setFlag2(true)}
+          className="text-sm text-slate-600 underline hover:text-slate-900"
         >
           <Trans id="oiVyaD" />
-        </PublicChatSessionMemberLoginButton>
+        </button>
       ) : null}
       {verifyURL && !text ? (
-        <PublicChatVerifyFrame
+        <iframe
+          data-element-id="public-chat-verify-frame"
           title={i18n._({
             id: "yHrk88",
           })}
           src={verifyURL}
+          className="h-20 w-[320px] border-0"
           key={count}
         />
       ) : null}
-    </PublicChatSessionGate>
+    </main>
   );
 }

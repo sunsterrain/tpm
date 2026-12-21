@@ -11,12 +11,13 @@ import { ChevronRightIcon } from "../icons/ReactIconsSevenGlyphPack.jsx";
 import { MODEL_CATALOG } from "../ProviderCatalog.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { PaddedColumn5 } from "../components/layout/Column.jsx";
-import { SectionLabel } from "../components/forms/Labels.jsx";
-import { ItalicGrayBlock, ItalicGrayText } from "../components/text/Text.jsx";
-import { Stack4 } from "../components/layout/Stack.jsx";
-import { BorderedCard } from "../components/surfaces/Cards.jsx";
-import { RowBetween2 } from "../components/layout/Row.jsx";
+import { PaddedColumn5 } from "../components/common/PaddedColumn5.jsx";
+import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { ItalicGrayBlock } from "../components/common/ItalicGrayBlock.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { OneTrainingExampleBlock } from "../components/common/OneTrainingExampleBlock.jsx";
+import { BorderedCard } from "../components/common/BorderedCard.jsx";
 export const TrainingExamples = ({
   character,
   showKnowledgeBaseSection,
@@ -96,57 +97,57 @@ export const TrainingExamples = ({
         content: (
           <PaddedColumn5>
             <div>
-              <SectionLabel>
+              <FieldLabel scale="base" weight="semibold">
                 <Trans id="M8er_5" />
-              </SectionLabel>
+              </FieldLabel>
               <div className="whitespace-pre-line">
                 {character?.title || (
-                  <ItalicGrayText>
+                  <Text as="span" tone="captionGray" italic>
                     <Trans id="EdQY6l" />
-                  </ItalicGrayText>
+                  </Text>
                 )}
               </div>
             </div>
             <div>
-              <SectionLabel>
+              <FieldLabel scale="base" weight="semibold">
                 <Trans id="Dvc8Qg" />
-              </SectionLabel>
+              </FieldLabel>
               <div className="whitespace-pre-line">
                 {character?.description || (
-                  <ItalicGrayText>
+                  <Text as="span" tone="captionGray" italic>
                     <Trans id="EdQY6l" />
-                  </ItalicGrayText>
+                  </Text>
                 )}
               </div>
             </div>
             <div>
-              <SectionLabel>
+              <FieldLabel scale="base" weight="semibold">
                 <Trans id="U3s1Np" />
-              </SectionLabel>
+              </FieldLabel>
               <div className="whitespace-pre-line">
                 {character?.categories?.join(", ") || (
-                  <ItalicGrayText>
+                  <Text as="span" tone="captionGray" italic>
                     <Trans id="EdQY6l" />
-                  </ItalicGrayText>
+                  </Text>
                 )}
               </div>
             </div>
             <div>
-              <SectionLabel>
+              <FieldLabel scale="base" weight="semibold">
                 <Trans id="xvRniw" />
-              </SectionLabel>
+              </FieldLabel>
               <div className="whitespace-pre-line">
                 {character?.avatarURL || (
-                  <ItalicGrayText>
+                  <Text as="span" tone="captionGray" italic>
                     <Trans id="EdQY6l" />
-                  </ItalicGrayText>
+                  </Text>
                 )}
               </div>
             </div>
             <div>
-              <SectionLabel>
+              <FieldLabel scale="base" weight="semibold">
                 <Trans id="VKWKHR" />
-              </SectionLabel>
+              </FieldLabel>
               <div className="whitespace-pre-line">
                 {character?.pinned ? (
                   <Trans id="l75CjT" />
@@ -165,21 +166,21 @@ export const TrainingExamples = ({
         content: (
           <PaddedColumn5>
             <div>
-              <SectionLabel>
+              <FieldLabel scale="base" weight="semibold">
                 <Trans id="7RHUPf" />
-              </SectionLabel>
+              </FieldLabel>
               <div className="whitespace-pre-line">
                 {character?.instruction || (
-                  <ItalicGrayText>
+                  <Text as="span" tone="captionGray" italic>
                     <Trans id="EdQY6l" />
-                  </ItalicGrayText>
+                  </Text>
                 )}
               </div>
             </div>
             <div>
-              <SectionLabel>
+              <FieldLabel scale="base" weight="semibold">
                 <Trans id="6lc3sN" />
-              </SectionLabel>
+              </FieldLabel>
               <div className="whitespace-pre-line">
                 {character?.overrideSystemInstruction ? (
                   <Trans id="l75CjT" />
@@ -198,9 +199,9 @@ export const TrainingExamples = ({
         content: (
           <PaddedColumn5>
             <div>
-              <SectionLabel>
+              <FieldLabel scale="base" weight="semibold">
                 <Trans id="hDkkvu" />
-              </SectionLabel>
+              </FieldLabel>
               <div className="whitespace-pre-line">
                 {character.isEnforceDefaultModel && character?.defaultModel ? (
                   allModels.find(
@@ -210,16 +211,16 @@ export const TrainingExamples = ({
                     id: "hedKHR",
                   })
                 ) : (
-                  <ItalicGrayText>
+                  <Text as="span" tone="captionGray" italic>
                     <Trans id="EdQY6l" />
-                  </ItalicGrayText>
+                  </Text>
                 )}
               </div>
             </div>
             <div>
-              <SectionLabel>
+              <FieldLabel scale="base" weight="semibold">
                 <Trans id="n90Qyc" />
-              </SectionLabel>
+              </FieldLabel>
               {character.isEnforceDefaultModel &&
               character.isEnforceModelParameters ? (
                 <div className="p-4 border-s-2 dark:border-zinc-600">
@@ -275,9 +276,9 @@ export const TrainingExamples = ({
         content: (
           <PaddedColumn5>
             <div>
-              <SectionLabel>
+              <FieldLabel scale="base" weight="semibold">
                 <Trans id="GPIMoy" />
-              </SectionLabel>
+              </FieldLabel>
               {character?.isEnforceSpeechSettings ? (
                 character.speechSettings?.speechSource ===
                 "openai-text-to-speech" ? (
@@ -311,7 +312,7 @@ export const TrainingExamples = ({
           id: "cy9hKy",
         }),
         content: (
-          <div className="pb-5 flex flex-wrap gap-2">
+          <Stack layout="wrap" gap="2" className="pb-5">
             {character?.trainingFiles?.length ? (
               character?.trainingFiles.map((value) => (
                 <AttachmentAndImageViewer
@@ -324,7 +325,7 @@ export const TrainingExamples = ({
                 <Trans id="EdQY6l" />
               </ItalicGrayBlock>
             )}
-          </div>
+          </Stack>
         ),
       })}
       {showKnowledgeBaseSection
@@ -335,9 +336,9 @@ export const TrainingExamples = ({
             content: (
               <PaddedColumn5>
                 <div>
-                  <SectionLabel>
+                  <FieldLabel scale="base" weight="semibold">
                     <Trans id="i192JR" />
-                  </SectionLabel>
+                  </FieldLabel>
                   <div className="whitespace-pre-line">
                     {character.trainingDataAcessibility ===
                     TRAINING_DATA_ACCESSIBILITY.NONE ? (
@@ -353,14 +354,14 @@ export const TrainingExamples = ({
                 {character.trainingDataAcessibility ===
                 TRAINING_DATA_ACCESSIBILITY.WITH_TAGS ? (
                   <div>
-                    <SectionLabel>
+                    <FieldLabel scale="base" weight="semibold">
                       <Trans id="CXbH0B" />
-                    </SectionLabel>
+                    </FieldLabel>
                     <div className="whitespace-pre-line">
                       {character?.trainingDataTags?.join(", ") || (
-                        <ItalicGrayText>
+                        <Text as="span" tone="captionGray" italic>
                           <Trans id="EdQY6l" />
-                        </ItalicGrayText>
+                        </Text>
                       )}
                     </div>
                   </div>
@@ -399,30 +400,34 @@ export const TrainingExamples = ({
         content: (
           <PaddedColumn5>
             {character.trainingExamples?.length ? (
-              <Stack4>
+              <Stack space="4">
                 {character.trainingExamples.map((trainingExample, index) => (
-                  <BorderedCard
-                    data-element-id="one-training-example-block"
+                  <OneTrainingExampleBlock
                     data-element-key={trainingExample.id}
                     key={trainingExample.id}
                   >
                     <div>
-                      <RowBetween2>
+                      <Stack
+                        layout="row"
+                        align="center"
+                        justify="between"
+                        gap="2"
+                      >
                         <div className="font-semibold mb-1">
                           <Trans id="y9LVx0" />:
                         </div>
-                      </RowBetween2>
+                      </Stack>
                       <p className="mt-1">{trainingExample.userText}</p>
                     </div>
                     <div className="mt-4">
-                      <div className="font-semibold">
+                      <Stack weight="semibold">
                         <Trans id="fyOcj3" />
-                      </div>
+                      </Stack>
                       <p className="mt-1">{trainingExample.assistantText}</p>
                     </div>
-                  </BorderedCard>
+                  </OneTrainingExampleBlock>
                 ))}
-              </Stack4>
+              </Stack>
             ) : (
               <ItalicGrayBlock>
                 <Trans id="EdQY6l" />
@@ -438,11 +443,11 @@ export const TrainingExamples = ({
         content: (
           <PaddedColumn5>
             {character.welcomeMessage ? (
-              <Stack4>
+              <Stack space="4">
                 <BorderedCard>
                   <p className="mt-1">{character.welcomeMessage}</p>
                 </BorderedCard>
-              </Stack4>
+              </Stack>
             ) : (
               <ItalicGrayBlock>
                 <Trans id="EdQY6l" />
@@ -458,7 +463,7 @@ export const TrainingExamples = ({
         content: (
           <PaddedColumn5>
             {character.conversationStarters?.length ? (
-              <Stack4>
+              <Stack space="4">
                 {character.conversationStarters.map(
                   (conversationStarter, index) => (
                     <BorderedCard key={conversationStarter.id}>
@@ -468,7 +473,7 @@ export const TrainingExamples = ({
                     </BorderedCard>
                   ),
                 )}
-              </Stack4>
+              </Stack>
             ) : (
               <ItalicGrayBlock>
                 <Trans id="EdQY6l" />
@@ -485,15 +490,19 @@ export const TrainingExamples = ({
             content: (
               <PaddedColumn5>
                 {mapped?.length ? (
-                  <Stack4>
+                  <Stack space="4">
                     {mapped.map((item, index) => (
-                      <BorderedCard
-                        data-element-id="one-training-example-block"
+                      <OneTrainingExampleBlock
                         data-element-key={item.id}
                         key={item.id}
                       >
                         <div>
-                          <RowBetween2>
+                          <Stack
+                            layout="row"
+                            align="center"
+                            justify="between"
+                            gap="2"
+                          >
                             <div className="font-semibold mb-1">
                               <Trans
                                 id="p1R7Bt"
@@ -503,26 +512,26 @@ export const TrainingExamples = ({
                               />
                               :
                             </div>
-                          </RowBetween2>
+                          </Stack>
                           <p className="mt-1">{item.limitGroup}</p>
                         </div>
                         <div className="mt-4">
-                          <div className="font-semibold">
+                          <Stack weight="semibold">
                             <Trans id="LAoKgo" />
-                          </div>
+                          </Stack>
                           <p className="mt-1">{item.applyForUsers}</p>
                         </div>
                         {"all" != item.appliedRule ? (
                           <div className="mt-4">
-                            <div className="font-semibold">
+                            <Stack weight="semibold">
                               <Trans id="or5TTa" />
-                            </div>
+                            </Stack>
                             <p className="mt-1">{item.userGroups}</p>
                           </div>
                         ) : null}
-                      </BorderedCard>
+                      </OneTrainingExampleBlock>
                     ))}
-                  </Stack4>
+                  </Stack>
                 ) : (
                   <ItalicGrayBlock>
                     <Trans id="EdQY6l" />

@@ -14,9 +14,8 @@ import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import * as React from "react";
 import { SkillsZipFileInputView } from "./SkillsZipFileInputView.jsx";
-import { SkillsAddSourceForm } from "../../components/forms/SkillsAddSourceForm.jsx";
-import { SkillsAddFormatDocsLink } from "../../components/links/SkillsAddFormatDocsLink.jsx";
-import { SkillsAddSignInNotice } from "../../components/layout/SkillsAddSignInNotice.jsx";
+import { Text } from "../../components/ui/Text.jsx";
+import { TextLink } from "../../components/ui/TextLink.jsx";
 export function SkillsAddDialogView({
   open,
   setOpen,
@@ -256,26 +255,30 @@ export function SkillsAddDialogView({
       })}
       showCloseButton={false}
     >
-      <SkillsAddSourceForm
+      <form
+        data-element-id="skills-add-source-form"
         onSubmit={handleSubmit}
+        className="flex flex-col gap-5 mt-2"
         aria-label={_({
           id: "7sJZG3",
         })}
       >
-        <p className="text-sm text-slate-600 dark:text-slate-400">
+        <Text as="p" tone="body" scale="sm">
           <Trans
             id="F_LM96"
             components={{
               0: (
-                <SkillsAddFormatDocsLink
+                <TextLink
+                  data-element-id="skills-add-format-docs-link"
                   href="https://agentskills.io"
                   target="_blank"
                   rel="noopener noreferrer"
+                  variant="linkSoft"
                 />
               ),
             }}
           />
-        </p>
+        </Text>
         <TabBar
           data-element-id="skills-add-source-tab"
           tabList={tabList}
@@ -306,12 +309,15 @@ export function SkillsAddDialogView({
           />
         )}
         {flag ? (
-          <SkillsAddSignInNotice>
+          <div
+            data-element-id="skills-add-sign-in-notice"
+            className="flex items-start gap-2 rounded-lg bg-blue-50 dark:bg-blue-500/10 px-3 py-2 text-sm text-blue-700 dark:text-blue-400"
+          >
             <InfoCircleIcon className="mt-0.5 h-4 w-4 shrink-0" />
             <p>
               <Trans id="EMlHLP" />
             </p>
-          </SkillsAddSignInNotice>
+          </div>
         ) : null}
         {message ? <InlineErrorMessage message={message} /> : null}
         {hasPreviews ? (
@@ -341,7 +347,7 @@ export function SkillsAddDialogView({
           onInstall={handleInstall}
           onSignIn={flag ? onSignIn : null}
         />
-      </SkillsAddSourceForm>
+      </form>
     </AppDialog>
   );
 }

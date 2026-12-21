@@ -12,6 +12,7 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { PluginsGithubImportFormView } from "./PluginsGithubImportFormView.jsx";
 import { PluginsActionVariablesDocsLinkView } from "./PluginsActionVariablesDocsLinkView.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function PluginsJsonDocsLinkView({
   value,
   setValue,
@@ -52,7 +53,7 @@ export function PluginsJsonDocsLinkView({
   }, [value, value2, isChecked]);
   let [flag, setFlag] = React.useState(false);
   return (
-    <div className="w-full">
+    <Stack fullWidth>
       <div>
         <div className={MUTED_TEXT_CLASS}>
           <Trans
@@ -142,6 +143,6 @@ export function PluginsJsonDocsLinkView({
           />
         </div>
       ) : null}
-    </div>
+    </Stack>
   );
 }

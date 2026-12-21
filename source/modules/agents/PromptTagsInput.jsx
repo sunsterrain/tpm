@@ -2,9 +2,7 @@ import "react/jsx-runtime";
 import { useLingui } from "@lingui/react";
 import * as React from "react";
 import { uuidv4 } from "../state/UuidUtilities.jsx";
-import { TagInputTagItem } from "../components/layout/TagInputTagItem.jsx";
-import { TagInputTagDeleteButton } from "../components/buttons/TagInputTagDeleteButton.jsx";
-import { TagInputSuggestionList } from "../components/layout/TagInputSuggestionList.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 function callback(...args) {
   return args.filter(Boolean).join(" ");
 }
@@ -115,12 +113,14 @@ const PromptTagsInput = ({
   }, [state]);
   return (
     <div data-element-id="add-new-prompt-tags-input" className={className}>
-      <div className="w-full">
+      <Stack fullWidth>
         {tags.length ? (
-          <div className="flex flex-wrap gap-2 w-full mb-2">
+          <Stack layout="wrap" gap="2" fullWidth className="mb-2">
             {tags.map((tag, index) => (
-              <TagInputTagItem
+              <div
+                data-element-id="tag-input-tag-item"
                 data-element-key={tag.id}
+                className="border border-gray-300 dark:border-gray-500 rounded-md px-2 py-0.5 flex items-center gap-2 hover:border-blue-500 dark:hover:border-blue-500 group cursor-pointer"
                 onClick={() => {
                   setValue5(tag.name);
                   callback3(index);
@@ -132,12 +132,14 @@ const PromptTagsInput = ({
                 key={tag.id}
               >
                 <span>{tag.name}</span>
-                <TagInputTagDeleteButton
+                <button
+                  data-element-id="tag-input-tag-delete-button"
                   type="button"
                   onClick={(event) => {
                     event.stopPropagation();
                     callback3(index);
                   }}
+                  className="text-gray-500 hover:text-red-500 focus:text-red-500 focus:outline-none"
                   aria-label={_({
                     id: "w61W3L",
                     values: {
@@ -146,12 +148,12 @@ const PromptTagsInput = ({
                   })}
                 >
                   ✕
-                </TagInputTagDeleteButton>
-              </TagInputTagItem>
+                </button>
+              </div>
             ))}
-          </div>
+          </Stack>
         ) : null}
-        <div className="relative w-full">
+        <Stack fullWidth position="relative">
           <input
             data-element-id={value2}
             ref={inputRef}
@@ -214,9 +216,11 @@ const PromptTagsInput = ({
             aria-controls="tag-suggestions"
           />
           {flag && (items.length > 0 || value6) && (
-            <TagInputSuggestionList
+            <ul
+              data-element-id="tag-input-suggestion-list"
               ref={ulRef}
               id="tag-suggestions"
+              className="z-10 mt-1 absolute top-full start-0 w-full bg-white dark:bg-zinc-900 border border-gray-200 dark:border-gray-600 shadow-lg rounded-lg overflow-hidden text-black dark:text-white font-medium max-h-60 overflow-y-auto"
               role="listbox"
             >
               {items.map((item, index) => (
@@ -261,10 +265,10 @@ const PromptTagsInput = ({
                   <span className="opacity-70">{value4}</span> {value5}
                 </li>
               )}
-            </TagInputSuggestionList>
+            </ul>
           )}
-        </div>
-      </div>
+        </Stack>
+      </Stack>
     </div>
   );
 };

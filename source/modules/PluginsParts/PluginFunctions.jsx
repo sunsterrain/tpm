@@ -37,11 +37,9 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { PluginsMcpConfigExampleButtonView } from "./PluginsMcpConfigExampleButtonView.jsx";
 import { ParserOverridingErrorMessageView } from "./ParserOverridingErrorMessageView.jsx";
 import { PluginsActionVariablesDocsLinkView } from "./PluginsActionVariablesDocsLinkView.jsx";
-import { PluginsFunctionExpandButton } from "../components/buttons/PluginsFunctionExpandButton.jsx";
-import { MutedCaptionText } from "../components/text/Muted.jsx";
-import { PluginsFunctionItem } from "../components/layout/PluginsFunctionItem.jsx";
-import { WrappingRow2 } from "../components/layout/Row.jsx";
-import { Stack2, Stack4 } from "../components/layout/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function PluginFunctions({
   pluginFunction,
   onChange,
@@ -165,36 +163,49 @@ export function PluginFunctions({
       (0, FastJsonStableStringify.default)(value5) !==
       (0, FastJsonStableStringify.default)(el);
   return _ ? (
-    <PluginsFunctionExpandButton
+    <Button
+      data-element-id="plugins-function-expand-button"
       data-element-key={pluginFunction.id}
       type="button"
       onClick={() => callback(false)}
+      rounded="xl"
+      layout="row"
+      fullWidth
+      transition="colors"
+      padding="wide"
+      align="start"
+      border
+      className="border-slate-200 dark:border-white/10 py-3 gap-3 hover:bg-slate-900/5 dark:hover:bg-white/10"
     >
       <McpConnectorSettings type={pluginFunction.implementationType} />
       <span className="min-w-0 flex-1 flex flex-col">
-        <span className="text-sm font-semibold text-slate-900 dark:text-white truncate">
+        <Text as="span" tone="strong" scale="sm" weight="semibold" truncate>
           {pluginFunction.name}
-        </span>
-        <MutedCaptionText>
+        </Text>
+        <Text as="span" tone="soft" scale="xs">
           {
             mapped.find(
               (item) => item.value === pluginFunction.implementationType,
             )?.label
           }
-        </MutedCaptionText>
+        </Text>
       </span>
       <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400" />
-    </PluginsFunctionExpandButton>
+    </Button>
   ) : (
-    <PluginsFunctionItem data-element-key={pluginFunction.id}>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3 min-w-0">
+    <div
+      data-element-id="plugins-function-item"
+      data-element-key={pluginFunction.id}
+      className="rounded-xl border border-slate-200 dark:border-white/10 p-4 space-y-4"
+    >
+      <Stack layout="wrap" align="center" justify="between" gap="3">
+        <Stack layout="row" align="center" gap="3" minZero>
           <McpConnectorSettings type={type} />
-          <span className="text-sm font-semibold text-slate-900 dark:text-white truncate">
+          <Text as="span" tone="strong" scale="sm" weight="semibold" truncate>
             {value || pluginFunction.name}
-          </span>
-        </div>
-        <WrappingRow2>
+          </Text>
+        </Stack>
+        <Stack layout="wrap" align="center" gap="2">
           {matches ? (
             <ReactJsxRuntime.Fragment>
               <ConfirmationButton
@@ -312,10 +323,10 @@ export function PluginFunctions({
               )}
             </ReactJsxRuntime.Fragment>
           )}
-        </WrappingRow2>
-      </div>
-      <Stack4>
-        <Stack2>
+        </Stack>
+      </Stack>
+      <Stack space="4">
+        <Stack space="2">
           <div>
             <label className={FIELD_LABEL_CLASS}>
               <Trans id="AHOl4W" />
@@ -335,8 +346,8 @@ export function PluginFunctions({
             value={value}
             onChange={(event) => setValue(event.target.value)}
           />
-        </Stack2>
-        <Stack2>
+        </Stack>
+        <Stack space="2">
           <div>
             <label className={FIELD_LABEL_CLASS}>
               <Trans id="N4OVNn" />
@@ -362,7 +373,7 @@ export function PluginFunctions({
             disabled={disabled}
             options={mapped}
           />
-        </Stack2>
+        </Stack>
         {"mcp" === type ? (
           <div>
             <PluginsMcpConfigExampleButtonView
@@ -378,7 +389,7 @@ export function PluginFunctions({
           </div>
         ) : null}
         {"javascript" === type || "http" === type ? (
-          <Stack2>
+          <Stack space="2">
             <div>
               <label className={FIELD_LABEL_CLASS}>
                 <Trans id="7HIUd6" />
@@ -444,10 +455,10 @@ export function PluginFunctions({
                 })}
               />
             </div>
-          </Stack2>
+          </Stack>
         ) : null}
         {"javascript" === type ? (
-          <Stack2>
+          <Stack space="2">
             <div>
               <label className={FIELD_LABEL_CLASS}>
                 <Trans id="uIjGvG" />
@@ -491,7 +502,7 @@ export function PluginFunctions({
               label={<Trans id="F-nyPd" />}
               description={<Trans id="_2Dnct" />}
             />
-          </Stack2>
+          </Stack>
         ) : "http" === type ? (
           <div>
             {httpAction ? (
@@ -511,7 +522,7 @@ export function PluginFunctions({
           </div>
         ) : null}
         {"mcp" === type ? null : (
-          <Stack2>
+          <Stack space="2">
             <div>
               <label className={FIELD_LABEL_CLASS}>
                 <Trans id="2o7xcf" />
@@ -561,14 +572,14 @@ export function PluginFunctions({
                 </p>
               </div>
             ) : null}
-          </Stack2>
+          </Stack>
         )}
-      </Stack4>
+      </Stack>
       {matches ? (
         <div className={WARNING_NOTICE_CLASS}>
           <Trans id="L6Mhe6" />
         </div>
       ) : null}
-    </PluginsFunctionItem>
+    </div>
   );
 }

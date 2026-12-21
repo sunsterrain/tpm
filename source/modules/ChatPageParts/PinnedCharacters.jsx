@@ -21,12 +21,8 @@ import {
 import * as React from "react";
 import * as LodashSortBy from "lodash/sortBy";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { PinnedCharactersContainer } from "../components/layout/PinnedCharactersContainer.jsx";
-import { AgentsPinnedCancelButton } from "../components/buttons/AgentsPinnedCancelButton.jsx";
-import { AgentsPinnedSaveButton } from "../components/buttons/AgentsPinnedSaveButton.jsx";
-import { AgentsPinnedEditButton } from "../components/buttons/AgentsPinnedEditButton.jsx";
-import { AgentsPinnedViewAllButton } from "../components/buttons/AgentsPinnedViewAllButton.jsx";
-import { AgentsPinnedUnpinButton } from "../components/buttons/AgentsPinnedUnpinButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function PinnedCharacters({
   systemCharacters = [],
   onCharacterSelected,
@@ -80,12 +76,19 @@ export function PinnedCharacters({
     onCharacterSelected(value4);
   };
   return items2.length ? (
-    <PinnedCharactersContainer
+    <div
+      data-element-id="pinned-characters-container"
+      className="@container mx-auto antialiased mb-4"
       style={{
         maxWidth: DEFAULT_CONTENT_WIDTH,
       }}
     >
-      <div className="pt-8 flex items-center justify-center flex-col gap-y-4">
+      <Stack
+        layout="column"
+        align="center"
+        justify="center"
+        className="pt-8 gap-y-4"
+      >
         <div
           data-element-id="pinned-characters-header"
           className={joinClassNames(
@@ -120,16 +123,25 @@ export function PinnedCharacters({
           {allowOpen ? (
             flag ? (
               <div className="flex gap-x-2">
-                <AgentsPinnedCancelButton
+                <Button
+                  data-element-id="agents-pinned-cancel-button"
                   onClick={() => {
                     setItems(pinnedCharacterOrder);
                     setRecord({});
                     setFlag(false);
                   }}
+                  variant="menu"
+                  rounded="lg"
+                  weight="semibold"
+                  layout="row"
+                  scale="sm"
+                  outlineOffset
+                  className="h-9 leading-5 px-3.5 focus-visible:outline-slate-600 dark:outline-slate-400"
                 >
                   <Trans id="dEgA5A" />
-                </AgentsPinnedCancelButton>
-                <AgentsPinnedSaveButton
+                </Button>
+                <button
+                  data-element-id="agents-pinned-save-button"
                   onClick={() => {
                     let characterSettings2;
                     setPinnedCharacterOrder(items);
@@ -162,31 +174,54 @@ export function PinnedCharacters({
                       setFlag(false);
                     }, 100);
                   }}
+                  className="h-9 leading-5 text-sm font-semibold flex items-center px-3.5 rounded-lg bg-blue-600 text-white hover:bg-blue-600/80 active:bg-blue-600/75 focus-visible:outline-blue-600 focus-visible:outline-offset-2"
                 >
                   <Trans id="tfDRzk" />
-                </AgentsPinnedSaveButton>
+                </button>
               </div>
             ) : (
-              <div className="h-6 justify-start items-center gap-4 flex">
-                <AgentsPinnedEditButton
+              <Stack
+                layout="row"
+                align="center"
+                justify="start"
+                gap="4"
+                className="h-6"
+              >
+                <Button
+                  data-element-id="agents-pinned-edit-button"
                   onClick={() => {
                     setItems(pinnedCharacterOrder);
                     setRecord({});
                     setFlag(true);
                   }}
+                  variant="linkHover"
+                  weight="semibold"
+                  transition="colors"
+                  scale="sm"
+                  align="center"
+                  className="md:text-base leading-normal font-inter"
                 >
                   <Trans id="ePK91l" />
-                </AgentsPinnedEditButton>
+                </Button>
                 <div className="h-6 w-[1px] bg-slate-200 dark:bg-slate-700" />
-                <AgentsPinnedViewAllButton onClick={onOpen}>
+                <Button
+                  data-element-id="agents-pinned-view-all-button"
+                  onClick={onOpen}
+                  variant="linkHover"
+                  weight="semibold"
+                  transition="colors"
+                  scale="sm"
+                  align="center"
+                  className="md:text-base leading-normal font-inter"
+                >
                   <Trans
                     id="nDMP_Q"
                     values={{
                       count: amount,
                     }}
                   />
-                </AgentsPinnedViewAllButton>
-              </div>
+                </Button>
+              </Stack>
             )
           ) : null}
         </div>
@@ -262,7 +297,8 @@ export function PinnedCharacters({
                         >
                           <Dragging.f className="w-[18px] h-[18px] shrink-0" />
                         </div>
-                        <AgentsPinnedUnpinButton
+                        <button
+                          data-element-id="agents-pinned-unpin-button"
                           data-element-key={item.id}
                           onClick={(event) => {
                             event.preventDefault();
@@ -277,9 +313,10 @@ export function PinnedCharacters({
                               ),
                             );
                           }}
+                          className="top-1 end-1 absolute p-0.5 rounded-full hover:bg-slate-900/10 active:bg-slate-900/25 text-slate-900 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 items-center justify-center flex"
                         >
                           <CloseIcon className="w-[18px] h-[18px]" />
-                        </AgentsPinnedUnpinButton>
+                        </button>
                       </ReactJsxRuntime.Fragment>
                     ) : null}
                     <div
@@ -341,7 +378,7 @@ export function PinnedCharacters({
             </div>
           </SortableContext>
         </Dragging2.f>
-      </div>
-    </PinnedCharactersContainer>
+      </Stack>
+    </div>
   ) : null;
 }

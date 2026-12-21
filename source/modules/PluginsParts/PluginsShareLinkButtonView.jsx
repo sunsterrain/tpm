@@ -9,9 +9,9 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import JsCookieJsCookie from "js-cookie";
 import { PluginsShareJsonCopyButtonView } from "./PluginsShareJsonCopyButtonView.jsx";
-import { CenteredSubheading } from "../components/text/Headings.jsx";
-import { RowEnd } from "../components/layout/Row.jsx";
-import { PrimaryButton } from "../components/buttons/PrimaryButtons.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function PluginsShareLinkButtonView({
   plugin,
   onOpenManageSharedLinks,
@@ -73,14 +73,14 @@ export function PluginsShareLinkButtonView({
     };
   return (
     <div>
-      <CenteredSubheading>
+      <Text as="h2" scale="xl" weight="semibold" layout="center">
         <Trans
           id="_9EVpH"
           values={{
             0: plugin?.title,
           }}
         />
-      </CenteredSubheading>
+      </Text>
       {link ? (
         <PublicShareLinkPanel
           onOpenManageSharedLinks={onOpenManageSharedLinks}
@@ -97,50 +97,71 @@ export function PluginsShareLinkButtonView({
               <FeatureUpgradeNotice />
             </div>
           ) : (
-            <div className="text-lg font-semibold text-center">
+            <Stack textAlign="center" weight="semibold" className="text-lg">
               <Trans id="2_52pb" />
-            </div>
+            </Stack>
           )}
           <div className="my-4">
-            <div className="grid grid-cols-2 items-center gap-4">
-              <RowEnd>
-                <PrimaryButton
+            <Stack layout="grid" align="center" gap="4" className="grid-cols-2">
+              <Stack layout="row" align="center" justify="end">
+                <Button
                   data-element-id="plugins-share-link-button"
                   disabled={flag || isMissing}
                   onClick={handleClick}
+                  variant="primary"
+                  rounded="md"
+                  weight="medium"
+                  layout="inlineRow"
+                  gap="space1"
+                  focusRing
+                  scale="sm"
+                  padding="md"
                 >
                   <CloudIcon className="h-5 w-5" />
                   <span>
                     <Trans id="WNypG5" />
                   </span>
-                </PrimaryButton>
-              </RowEnd>
+                </Button>
+              </Stack>
               <div>
                 <Trans id="xGQeda" />
               </div>
-              <RowEnd>
-                <PrimaryButton
+              <Stack layout="row" align="center" justify="end">
+                <Button
                   data-element-id="plugins-share-json-button"
                   disabled={flag || isMissing}
                   onClick={() => setFlag2(true)}
+                  variant="primary"
+                  rounded="md"
+                  weight="medium"
+                  layout="inlineRow"
+                  gap="space1"
+                  focusRing
+                  scale="sm"
+                  padding="md"
                 >
                   <JsonFileIcon className="h-5 w-5" />
                   <span>
                     <Trans id="B2Zb_F" />
                   </span>
-                </PrimaryButton>
-              </RowEnd>
+                </Button>
+              </Stack>
               <div>
                 <Trans id="nntTLt" />
               </div>
-            </div>
+            </Stack>
           </div>
         </div>
       )}
       {text ? (
-        <div className="text-sm font-semibold text-red-500 text-center">
+        <Stack
+          textSize="sm"
+          textAlign="center"
+          weight="semibold"
+          className="text-red-500"
+        >
           {text}
-        </div>
+        </Stack>
       ) : null}
     </div>
   );

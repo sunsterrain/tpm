@@ -14,6 +14,7 @@ import {
 } from "../ChatUtilities.jsx";
 import { useLingui } from "@lingui/react";
 import { useKeyboardShortcut } from "./useKeyboardShortcut.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function createConversationActions() {
   return React.memo(function ({
     messages,
@@ -108,9 +109,14 @@ export function createConversationActions() {
         );
     return !isChatFeatureEnabled("actionButtons", chatFeatures) ||
       messages.length <= 1 ? null : (
-      <div
+      <Stack
         id="elements-in-action-buttons"
-        className="text-center w-full flex items-center justify-end gap-1"
+        layout="row"
+        align="center"
+        justify="end"
+        gap="1"
+        fullWidth
+        textAlign="center"
       >
         {sorted.map((item) => (
           <button
@@ -145,7 +151,7 @@ export function createConversationActions() {
             </span>
           </button>
         ))}
-      </div>
+      </Stack>
     );
   });
 }

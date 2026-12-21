@@ -9,7 +9,8 @@ import { AppDialog } from "../Dialog.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { CenteredHeading } from "../components/text/Headings.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function ChatLimitsDialog({
   open,
   setOpen,
@@ -58,20 +59,22 @@ export function ChatLimitsDialog({
       setOpen={setOpen}
       showCloseButton={true}
     >
-      <CenteredHeading>
+      <Text as="h2" scale="xl" weight="bold" layout="center">
         <Trans id="6BDqha" />
-      </CenteredHeading>
+      </Text>
       <div className="space-y-8 mt-4">
         {flag ? (
-          <div className="flex justify-center">
+          <Stack layout="row" justify="center">
             <LoadingSpinner />
-          </div>
+          </Stack>
         ) : flag2 ? (
-          <p className="text-center text-red-500">{flag2}</p>
+          <Text as="p" tone="error" layout="center">
+            {flag2}
+          </Text>
         ) : 0 === items.length ? (
-          <p className="text-center">
+          <Text as="p" layout="center">
             <Trans id="_8bJTq" />
-          </p>
+          </Text>
         ) : (
           <div>
             <ul className="list-disc space-y-2 px-4 mt-4">

@@ -1,5 +1,6 @@
 import { JoinClassNames } from "./JoinClassNames.jsx";
 import "react/jsx-runtime";
+import { Text } from "../components/ui/Text.jsx";
 export function TabBar({
   tabList,
   selectedTab,
@@ -55,9 +56,9 @@ export function TabBar({
             onClick={() => setSelectedTab(item)}
             disabled={disabled}
           >
-            <span className="text-sm font-semibold whitespace-nowrap">
+            <Text as="span" scale="sm" weight="semibold" nowrap>
               {item.label}
-            </span>
+            </Text>
             {item.hasIndicator ? (
               "error" === item.indicatorStatus ? (
                 <span

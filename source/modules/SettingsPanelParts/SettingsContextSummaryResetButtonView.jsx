@@ -2,8 +2,9 @@ import "../SettingsPanel.jsx";
 import { CONTEXT_LIMIT_SUMMARY_PROMPT } from "../state/ApplicationConstants.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import { UnderlineButtonXs } from "../components/buttons/TextButtons.jsx";
-import { SettingsContextSummaryPromptTextarea } from "../components/forms/SettingsContextSummaryPromptTextarea.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Field } from "../components/ui/Field.jsx";
 export function SettingsContextSummaryResetButtonView({
   initialValues,
   onUpdate,
@@ -17,25 +18,35 @@ export function SettingsContextSummaryResetButtonView({
       <summary className="cursor-pointer text-sm text-blue-500 hover:underline">
         <Trans id="JiIKww" />
       </summary>
-      <div className="mt-2 w-full space-y-1">
+      <Stack space="1" fullWidth className="mt-2">
         <div className="text-sm space-x-1">
           <span>
             <Trans id="p7xApR" />
           </span>
           {value !== CONTEXT_LIMIT_SUMMARY_PROMPT ? (
-            <UnderlineButtonXs
+            <Button
               data-element-id="settings-context-summary-reset-button"
               onClick={() => {
                 setValue(CONTEXT_LIMIT_SUMMARY_PROMPT);
                 onUpdate("prompt", CONTEXT_LIMIT_SUMMARY_PROMPT);
               }}
+              variant="link"
+              scale="xs"
             >
               (<Trans id="L-rMC9" />)
-            </UnderlineButtonXs>
+            </Button>
           ) : null}
         </div>
-        <SettingsContextSummaryPromptTextarea
+        <Field
+          as="textarea"
+          data-element-id="settings-context-summary-prompt-textarea"
           type="text"
+          variant="insetSelect"
+          rounded="xl"
+          layout="plain"
+          fullWidth
+          text="base"
+          className="p-3 h-full"
           value={value}
           onChange={(event) => {
             setValue(event.target.value);
@@ -45,7 +56,7 @@ export function SettingsContextSummaryResetButtonView({
             id: "iHZkIX",
           })}
         />
-      </div>
+      </Stack>
     </details>
   );
 }

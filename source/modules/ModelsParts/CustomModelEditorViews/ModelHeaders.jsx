@@ -15,13 +15,9 @@ import {
 import { joinClassNames } from "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { Stack6 } from "../../components/layout/Stack.jsx";
-import { Row2 } from "../../components/layout/Row.jsx";
-import { CustomModelHeaderItem } from "../../components/layout/CustomModelHeaderItem.jsx";
-import { CustomModelHeaderAddButton } from "../../components/buttons/CustomModelHeaderAddButton.jsx";
-import { CustomModelBodyParamItem } from "../../components/layout/CustomModelBodyParamItem.jsx";
-import { CustomModelBodyParamAddButton } from "../../components/buttons/CustomModelBodyParamAddButton.jsx";
-import { MutedCaptionParagraph } from "../../components/text/Muted.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Button } from "../../components/ui/Button.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 export function renderModelHeaders({
   ek: ek2,
   Z: Z10,
@@ -36,17 +32,22 @@ export function renderModelHeaders({
   eX: eX2,
 }) {
   return (
-    <Stack6>
+    <Stack space="6">
       <section>
-        <Row2>
+        <Stack layout="row" align="center" gap="2">
           <h4 className={modelSectionHeadingClasses}>
             <Trans id="GnfGTT" />
           </h4>
-        </Row2>
+        </Stack>
         <div className="mt-3 space-y-2">
           {ek2.map((item, index) => (
-            <CustomModelHeaderItem
+            <Stack
+              data-element-id="custom-model-header-item"
               data-element-key={item.id}
+              layout="grid"
+              align="center"
+              gap="2"
+              className="grid-cols-[1fr_1fr_auto]"
               key={item.id || index}
             >
               <input
@@ -97,9 +98,10 @@ export function renderModelHeaders({
               >
                 <CloseBoldIcon className="h-3.5 w-3.5" />
               </ConfirmationButton>
-            </CustomModelHeaderItem>
+            </Stack>
           ))}
-          <CustomModelHeaderAddButton
+          <Button
+            data-element-id="custom-model-header-add-button"
             type="button"
             onClick={() =>
               eN2((items) => [
@@ -111,10 +113,18 @@ export function renderModelHeaders({
                 },
               ])
             }
+            variant="linkHover"
+            rounded="md"
+            weight="medium"
+            layout="inlineRow"
+            gap="1.5"
+            transition="colors"
+            scale="sm"
+            className="px-2.5 py-1.5 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/20"
           >
             <PlusIcon className="h-3 w-3" />
             <Trans id="IFU7Nm" />
-          </CustomModelHeaderAddButton>
+          </Button>
         </div>
       </section>
       <section>
@@ -123,7 +133,15 @@ export function renderModelHeaders({
         </h4>
         <div className="mt-3 space-y-2">
           {eS2.map((item, index) => (
-            <CustomModelBodyParamItem data-element-key={item.id} key={item.id}>
+            <Stack
+              data-element-id="custom-model-body-param-item"
+              data-element-key={item.id}
+              layout="grid"
+              align="center"
+              gap="2"
+              className="grid-cols-[1fr_1fr_auto]"
+              key={item.id}
+            >
               <div className="grid grid-cols-[120px_1fr] col-span-2 sm:col-span-1 gap-2">
                 <select
                   data-element-id="custom-model-body-param-type-select"
@@ -193,9 +211,10 @@ export function renderModelHeaders({
               >
                 <CloseBoldIcon className="h-3.5 w-3.5" />
               </ConfirmationButton>
-            </CustomModelBodyParamItem>
+            </Stack>
           ))}
-          <CustomModelBodyParamAddButton
+          <Button
+            data-element-id="custom-model-body-param-add-button"
             type="button"
             onClick={() =>
               eA2((items) => [
@@ -208,10 +227,18 @@ export function renderModelHeaders({
                 },
               ])
             }
+            variant="linkHover"
+            rounded="md"
+            weight="medium"
+            layout="inlineRow"
+            gap="1.5"
+            transition="colors"
+            scale="sm"
+            className="px-2.5 py-1.5 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/20"
           >
             <PlusIcon className="h-3 w-3" />
             <Trans id="2tuwGz" />
-          </CustomModelBodyParamAddButton>
+          </Button>
         </div>
       </section>
       {showProxyOptions ? (
@@ -219,9 +246,9 @@ export function renderModelHeaders({
           <h4 className={modelSectionHeadingClasses}>
             <Trans id="JXMFn1" />
           </h4>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+          <Text as="p" tone="soft" scale="xs" className="mt-0.5">
             <Trans id="4iAz2V" />
-          </p>
+          </Text>
           <div className="mt-3 space-y-3">
             <LabeledToggleSwitch
               data-element-id="custom-model-proxy-checkbox"
@@ -236,7 +263,7 @@ export function renderModelHeaders({
                 <label className={formLabelClasses}>
                   <Trans id="1x1o1C" />
                 </label>
-                <div className="flex items-center gap-2 flex-wrap">
+                <Stack layout="wrap" align="center" gap="2">
                   <select
                     data-element-id="custom-model-proxy-expiration-select"
                     className={joinClassNames(
@@ -279,20 +306,20 @@ export function renderModelHeaders({
                         }
                         disabled={locked}
                       />
-                      <span className="text-sm text-slate-600 dark:text-slate-400">
+                      <Text as="span" tone="body" scale="sm">
                         <Trans id="Wdy_AY" />
-                      </span>
+                      </Text>
                     </ReactJsxRuntime.Fragment>
                   ) : null}
-                </div>
-                <MutedCaptionParagraph>
+                </Stack>
+                <Text as="p" tone="soft" scale="xs">
                   {null !== eQ2 ? <Trans id="YRSh_F" /> : <Trans id="XwEYI2" />}
-                </MutedCaptionParagraph>
+                </Text>
               </div>
             ) : null}
           </div>
         </section>
       ) : null}
-    </Stack6>
+    </Stack>
   );
 }

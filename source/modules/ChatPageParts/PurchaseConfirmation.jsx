@@ -16,9 +16,10 @@ import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
-import { PaddleThankYouCopyLicenseKeyButton } from "../components/layout/PaddleThankYouCopyLicenseKeyButton.jsx";
-import { UnderlineButton } from "../components/buttons/TextButtons.jsx";
-import { PaddleThankYouContinueButton } from "../components/buttons/PaddleThankYouContinueButton.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { PaddleThankYouCopyLicenseKeyButton } from "../components/common/PaddleThankYouCopyLicenseKeyButton.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
   let { i18n } = useLingui(),
     [isOpen, setIsOpen] = React.useState(false),
@@ -124,9 +125,15 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
       setOpen={() => {}}
       showCloseButton={false}
     >
-      <h2 className="text-center text-xl font-bold relative">
+      <Text
+        as="h2"
+        scale="xl"
+        weight="bold"
+        layout="center"
+        className="relative"
+      >
         <Trans id="V5NyVB" />
-      </h2>
+      </Text>
       <div className="my-2">
         {flag2 ? null : (
           <div className="my-2 text-center">
@@ -139,37 +146,66 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
             />
           </div>
         )}
-        <div className="text-center flex items-center justify-center gap-2">
+        <Stack
+          layout="row"
+          align="center"
+          justify="center"
+          gap="2"
+          textAlign="center"
+        >
           {flag3 ? (
-            <div
+            <Stack
               role="status"
               aria-label={CoreI18n._({
                 id: "yQE2r9",
               })}
-              className="flex items-center justify-center h-16"
+              layout="row"
+              align="center"
+              justify="center"
+              className="h-16"
             >
               <LoadingSpinner />
-            </div>
+            </Stack>
           ) : state?.email ? (
-            <div className="p-2 flex items-center justify-center flex-col gap-2 bg-gray-200 w-full rounded-md dark:bg-gray-700">
+            <Stack
+              layout="column"
+              align="center"
+              justify="center"
+              gap="2"
+              fullWidth
+              padding="2"
+              className="bg-gray-200 rounded-md dark:bg-gray-700"
+            >
               <div className="font-medium text-lg">{state?.email}</div>
-            </div>
+            </Stack>
           ) : null}
-        </div>
+        </Stack>
       </div>
       {flag4 ? (
         <div>
           {isOpen && flag && (
-            <div className="flex items-center justify-center z-[9999] relative">
+            <Stack
+              layout="row"
+              align="center"
+              justify="center"
+              position="relative"
+              className="z-[9999]"
+            >
               <ConfettiExplosion zIndex={9999} />
-            </div>
+            </Stack>
           )}
-          <div className="flex items-center justify-center gap-2 my-4">
+          <Stack
+            layout="row"
+            align="center"
+            justify="center"
+            gap="2"
+            className="my-4"
+          >
             <CheckCircleIcon className="text-green-500 w-8 h-8" />
             <div className="text-lg font-semibold">
               <Trans id="PnL_Iu" />
             </div>
-          </div>
+          </Stack>
           {flag5 && state?.licenseKey ? (
             <div className="my-4">
               <div className="my-2">
@@ -187,28 +223,38 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
               </PaddleThankYouCopyLicenseKeyButton>
             </div>
           ) : (
-            <div className="text-center">
-              <UnderlineButton
+            <Stack textAlign="center">
+              <button
                 data-element-id="paddle-thank-you-view-license-key-button"
                 onClick={() => setFlag5(true)}
+                className="text-blue-500 hover:underline"
               >
                 <Trans id="P9hq9D" />
-              </UnderlineButton>
-            </div>
+              </button>
+            </Stack>
           )}
           <div className="mt-4 text-center">
-            <PaddleThankYouContinueButton
+            <Button
+              data-element-id="paddle-thank-you-continue-button"
               onClick={() => {
                 setIsOpen(false);
                 onActivated();
               }}
               type="submit"
+              variant="primary"
+              rounded="md"
+              weight="medium"
+              layout="inlineRow"
+              gap="2"
+              focusRing
+              scale="sm"
+              padding="md"
             >
               <span>→</span>
               <span>
                 <Trans id="c3b0B0" />
               </span>
-            </PaddleThankYouContinueButton>
+            </Button>
           </div>
         </div>
       ) : flag2 ? (
@@ -235,18 +281,27 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
             </PaddleThankYouCopyLicenseKeyButton>
           </div>
           <div className="mt-4 text-center">
-            <PaddleThankYouContinueButton
+            <Button
+              data-element-id="paddle-thank-you-continue-button"
               onClick={() => {
                 setIsOpen(false);
                 onActivated();
               }}
               type="submit"
+              variant="primary"
+              rounded="md"
+              weight="medium"
+              layout="inlineRow"
+              gap="2"
+              focusRing
+              scale="sm"
+              padding="md"
             >
               <span>→</span>
               <span>
                 <Trans id="xGVfLh" />
               </span>
-            </PaddleThankYouContinueButton>
+            </Button>
           </div>
         </div>
       )}

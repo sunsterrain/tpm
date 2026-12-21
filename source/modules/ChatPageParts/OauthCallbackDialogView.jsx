@@ -5,7 +5,8 @@ import { AppDialog } from "../Dialog.jsx";
 import { getOAuthStorageKey } from "../ModelResponse.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { PrimaryButtonSmall } from "../components/buttons/PrimaryButtons.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function OauthCallbackDialogView() {
   let value = (0, NextRouter.useRouter)(),
     [isOpen, setIsOpen] = React.useState(false),
@@ -38,8 +39,14 @@ export function OauthCallbackDialogView() {
       setOpen={() => {}}
       showCloseButton={false}
     >
-      <div className="p-4 flex items-center justify-center flex-col gap-2">
-        <div className="text-center">
+      <Stack
+        layout="column"
+        align="center"
+        justify="center"
+        gap="2"
+        padding="4"
+      >
+        <Stack textAlign="center">
           {state ? (
             <div className="text-xl font-semibold">
               <Trans id="htuqBH" />
@@ -52,19 +59,27 @@ export function OauthCallbackDialogView() {
           <div className="my-2">
             <Trans id="acFGPW" />
           </div>
-          <PrimaryButtonSmall
+          <Button
             data-element-id="oauth-callback-close-button"
             onClick={() => {
               window.close();
             }}
+            variant="primary"
+            rounded="md"
+            weight="medium"
+            layout="inlineRow"
+            gap="2"
+            focusRing
+            scale="sm"
+            padding="compact"
           >
             <span>
               <Trans id="aRI3Om" />
             </span>
-          </PrimaryButtonSmall>
-        </div>
+          </Button>
+        </Stack>
         {state ? <div className="text-red-500">{state}</div> : null}
-      </div>
+      </Stack>
     </AppDialog>
   );
 }

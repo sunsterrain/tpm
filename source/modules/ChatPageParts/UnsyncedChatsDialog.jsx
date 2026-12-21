@@ -9,8 +9,8 @@ import { useSession } from "../Session.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as React from "react";
-import { UnsyncedChatsList } from "../components/layout/UnsyncedChatsList.jsx";
-import { UnsyncedChatsChatItem } from "../components/buttons/UnsyncedChatsChatItem.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function UnsyncedChatsDialog({
   open,
   setOpen,
@@ -88,9 +88,9 @@ export function UnsyncedChatsDialog({
       setOpen={setOpen}
       showCloseButton={false}
     >
-      <h2 className="text-center text-xl font-semibold">
+      <Text as="h2" scale="xl" weight="semibold" layout="center">
         <Trans id="VhCKOJ" />
-      </h2>
+      </Text>
       <div className="mt-4">
         <Trans
           id="vu7M43"
@@ -99,18 +99,27 @@ export function UnsyncedChatsDialog({
           }}
         />
       </div>
-      {text ? <p className="mt-2 text-red-500">{text}</p> : null}
+      {text ? (
+        <Text as="p" tone="error" className="mt-2">
+          {text}
+        </Text>
+      ) : null}
       {list?.length ? (
         <div className="mt-2">
           {flag ? (
-            <div className="flex justify-center">
+            <Stack layout="row" justify="center">
               <LoadingSpinner />
-            </div>
+            </Stack>
           ) : (
-            <UnsyncedChatsList>
+            <div
+              data-element-id="unsynced-chats-list"
+              className="flex flex-col max-h-[50vh] overflow-y-auto overflow-x-hidden -mx-2"
+            >
               {items.map((item) => (
-                <UnsyncedChatsChatItem
+                <button
+                  data-element-id="unsynced-chats-chat-item"
                   data-element-key={item.chatID || item.id}
+                  className="flex space-x-2 text-start group hover:bg-gray-100 dark:hover:bg-gray-600 p-2 rounded-lg"
                   onClick={() => {
                     onChatSelected(item);
                     setOpen(false);
@@ -127,13 +136,18 @@ export function UnsyncedChatsDialog({
                     </div>
                   </span>
                   <span className="flex flex-col w-full min-w-0">
-                    <span className="font-semibold truncate max-w-full">
+                    <Text
+                      as="span"
+                      weight="semibold"
+                      truncate
+                      className="max-w-full"
+                    >
                       {item.chatTitle || (
                         <i>
                           <Trans id="q2-WzE" />
                         </i>
                       )}
-                    </span>
+                    </Text>
                     <span className="text-gray-500 break-words max-w-full">
                       {value.has(item.chatID || item.id) ? (
                         <Trans id="Rn8CeS" />
@@ -142,9 +156,9 @@ export function UnsyncedChatsDialog({
                       )}
                     </span>
                   </span>
-                </UnsyncedChatsChatItem>
+                </button>
               ))}
-            </UnsyncedChatsList>
+            </div>
           )}
         </div>
       ) : null}

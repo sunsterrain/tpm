@@ -1,5 +1,6 @@
 import { joinClassNames } from "../MessageContent.jsx";
 import { Trans } from "@lingui/react";
+import { Text } from "../components/ui/Text.jsx";
 export function WebsearchSourcesButtonView({ sources, onClick }) {
   let items = Array.isArray(sources) ? sources.filter(Boolean) : [],
     length = items.length,
@@ -18,7 +19,7 @@ export function WebsearchSourcesButtonView({ sources, onClick }) {
         onClick?.(event);
       }}
     >
-      <span className="flex items-center">
+      <Text as="span" layout="row">
         {sliced.map((item, index) => {
           var url;
           let faviconDomain,
@@ -53,14 +54,14 @@ export function WebsearchSourcesButtonView({ sources, onClick }) {
             </span>
           );
         })}
-      </span>
-      <span className="truncate">
+      </Text>
+      <Text as="span" truncate>
         <Trans id="sBJ5MF" />
-      </span>
+      </Text>
       {length > sliced.length ? (
-        <span className="text-xs font-bold text-gray-500 dark:text-gray-400">
+        <Text as="span" tone="grayMuted" scale="xs" weight="bold">
           +{length - sliced.length}
-        </span>
+        </Text>
       ) : null}
     </button>
   ) : null;

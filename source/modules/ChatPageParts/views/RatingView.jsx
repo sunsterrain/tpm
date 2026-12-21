@@ -1,5 +1,6 @@
 import { joinClassNames } from "../../ChatUtilities.jsx";
 import { StarFilledIcon } from "../../icons/StarFilledIcon.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
 function HalfStarIcon({
   className = "",
   width = "18px",
@@ -45,5 +46,9 @@ export let RatingView = ({ rating, size = "h-4 w-4", ...rest }) => {
           )}
         </span>,
       );
-  return <div className="flex items-center gap-x-0.5">{items}</div>;
+  return (
+    <Stack layout="row" align="center" className="gap-x-0.5">
+      {items}
+    </Stack>
+  );
 };

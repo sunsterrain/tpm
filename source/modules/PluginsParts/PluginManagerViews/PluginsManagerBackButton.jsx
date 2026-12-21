@@ -26,8 +26,9 @@ import { SkillsStoreSelectMultipleButtonView } from "../SkillsStoreSelectMultipl
 import { McpStore } from "../McpStore.jsx";
 import { PluginEditor } from "../PluginEditor.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { PluginsManagerShareButton } from "../../components/buttons/PluginsManagerShareButton.jsx";
-import { PluginsManagerEditButton } from "../../components/buttons/PluginsManagerEditButton.jsx";
+import { Text } from "../../components/ui/Text.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 export function renderPluginsManagerBackButton({
   selectedUUID,
   isEditMode,
@@ -77,9 +78,9 @@ export function renderPluginsManagerBackButton({
           <div className="w-20 aspect-square dark:opacity-80">
             <img src="/assets/modellist-icon.webp" />
           </div>
-          <p className="text-slate-500 text-xs antialiased dark:text-slate-400">
+          <Text as="p" tone="soft" scale="xs" className="antialiased">
             <Trans id="DDexfM" />
-          </p>
+          </Text>
         </div>
       )}
       {"STORE" === selectedUUID && showPluginsStore ? (
@@ -170,7 +171,13 @@ export function renderPluginsManagerBackButton({
             </div>
           ) : (
             <ReactJsxRuntime.Fragment>
-              <div className="flex items-center justify-between gap-4 flex-wrap shrink-0">
+              <Stack
+                layout="wrap"
+                align="center"
+                justify="between"
+                gap="4"
+                noShrink
+              >
                 <ConfigurableToggleSwitch
                   data-element-id="plugins-manager-enable-toggle"
                   allowShrink={true}
@@ -195,11 +202,25 @@ export function renderPluginsManagerBackButton({
                     }
                   }}
                   label={
-                    <h2 className="text-2xl font-semibold flex items-center justify-start gap-2 min-w-0">
-                      <span className="w-8 h-8 flex items-center justify-center shrink-0">
+                    <Text
+                      as="h2"
+                      scale="xl2"
+                      weight="semibold"
+                      layout="rowStart"
+                      gap="2"
+                      className="min-w-0"
+                    >
+                      <Text
+                        as="span"
+                        layout="row"
+                        noShrink
+                        className="w-8 h-8 justify-center"
+                      >
                         <PluginIcon size="medium" plugin={en2} />
-                      </span>
-                      <span className="truncate">{en2.title}</span>
+                      </Text>
+                      <Text as="span" truncate>
+                        {en2.title}
+                      </Text>
                       {getPluginFunctions(en2).find(
                         (item) => "mcp" === item.implementationType,
                       ) ? (
@@ -207,7 +228,7 @@ export function renderPluginsManagerBackButton({
                           MCP
                         </span>
                       ) : null}
-                    </h2>
+                    </Text>
                   }
                   labelOrder="last"
                   key={en2.id}
@@ -216,11 +237,18 @@ export function renderPluginsManagerBackButton({
                 en2.internalPlugin ||
                 en2.isOrgPlugin ||
                 !isChatFeatureEnabled("addNewPlugins", chatFeatures) ? null : (
-                  <div className="ms-auto flex items-center justify-end gap-2">
+                  <Stack
+                    layout="row"
+                    align="center"
+                    justify="end"
+                    gap="2"
+                    className="ms-auto"
+                  >
                     {en2.system ||
                     en2.mcpHttpPlugin ||
                     isSkillPlugin(en2) ? null : (
-                      <PluginsManagerShareButton
+                      <Button
+                        data-element-id="plugins-manager-share-button"
                         aria-label={i18n._({
                           id: "xy569a",
                           values: {
@@ -234,20 +262,35 @@ export function renderPluginsManagerBackButton({
                         data-tooltip-content={i18n._({
                           id: "CB-kHM",
                         })}
+                        rounded="xl"
+                        layout="rowCenter"
+                        gap="2"
+                        transition="colors"
+                        box="square"
+                        disabledCursor
+                        className="focus-visible:outline-slate-900 text-slate-900 dark:text-white disabled:bg-transparent disabled:text-neutral-400 hover:bg-slate-900/20 active:bg-slate-900/25 h-10"
                       >
                         <ShareIcon className="w-5 h-5" />
-                      </PluginsManagerShareButton>
+                      </Button>
                     )}
                     {en2.mcpHttpPlugin || isSkillPlugin(en2) ? null : (
-                      <PluginsManagerEditButton
+                      <Button
+                        data-element-id="plugins-manager-edit-button"
                         onClick={() => setIsEditMode(true)}
                         data-tooltip-id="global"
                         data-tooltip-content={i18n._({
                           id: "CL5Gfb",
                         })}
+                        rounded="xl"
+                        layout="rowCenter"
+                        gap="2"
+                        transition="colors"
+                        box="square"
+                        disabledCursor
+                        className="focus-visible:outline-slate-900 text-slate-900 dark:text-white disabled:bg-transparent disabled:text-neutral-400 hover:bg-slate-900/20 active:bg-slate-900/25 h-10"
                       >
                         <EditPencilIcon className="w-5 h-5" />
-                      </PluginsManagerEditButton>
+                      </Button>
                     )}
                     {"PLUGIN_TYPE_PROVIDER_TOOL" === en2.pluginType ||
                     W10 ? null : (
@@ -282,9 +325,9 @@ export function renderPluginsManagerBackButton({
                         </ThemedButton>
                       </ConfirmationButton>
                     )}
-                  </div>
+                  </Stack>
                 )}
-              </div>
+              </Stack>
               {value ? (
                 <div className="my-4 shrink-0">
                   <FeatureUpgradeNotice name={`"${en2.title}" plugin`} />

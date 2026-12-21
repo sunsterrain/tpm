@@ -3,9 +3,8 @@ import { useLastRemindedUnsyncedChats } from "../ChatPage.jsx";
 import { useSession } from "../Session.jsx";
 import { Trans } from "@lingui/react";
 import * as React from "react";
-import { WrappingRow2 } from "../components/layout/Row.jsx";
-import { RemindUnsyncedChatsReviewButton } from "../components/buttons/RemindUnsyncedChatsReviewButton.jsx";
-import { RemindUnsyncedChatsDismissButton } from "../components/buttons/RemindUnsyncedChatsDismissButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function RemindUnsyncedChatsReviewButtonView({
   cloudTokenPayload,
   onReview,
@@ -22,8 +21,8 @@ export function RemindUnsyncedChatsReviewButtonView({
   return cloudTokenPayload?.user &&
     syncDetails?.unsyncedChats?.length &&
     flag ? (
-    <div className="p-2 text-xs ">
-      <WrappingRow2>
+    <Stack padding="2" textSize="xs">
+      <Stack layout="wrap" align="center" gap="2">
         <span>⚠️</span>
         <p className="text-orange-500 min-w-0 flex-1">
           <Trans
@@ -33,19 +32,39 @@ export function RemindUnsyncedChatsReviewButtonView({
             }}
           />{" "}
         </p>
-        <RemindUnsyncedChatsReviewButton onClick={onReview}>
+        <Button
+          data-element-id="remind-unsynced-chats-review-button"
+          onClick={onReview}
+          variant="primary"
+          rounded="md"
+          weight="medium"
+          layout="inlineRow"
+          gap="2"
+          focusRing
+          transition="colors"
+          scale="xs"
+          padding="mini"
+          cursor="default"
+          className="ms-auto flex-shrink-0"
+        >
           <span>
             <Trans id="qIFm9t" />
           </span>
-        </RemindUnsyncedChatsReviewButton>
-        <RemindUnsyncedChatsDismissButton
+        </Button>
+        <Button
+          data-element-id="remind-unsynced-chats-dismiss-button"
           onClick={() => {
             setLastRemindedUnsyncedChats(Date.now());
           }}
+          layout="rowCenter"
+          transition="all"
+          cursor="default"
+          noShrink
+          className="text-white/50 hover:text-red-500"
         >
           <CloseIcon className="w-4 h-4" />
-        </RemindUnsyncedChatsDismissButton>
-      </WrappingRow2>
-    </div>
+        </Button>
+      </Stack>
+    </Stack>
   ) : null;
 }

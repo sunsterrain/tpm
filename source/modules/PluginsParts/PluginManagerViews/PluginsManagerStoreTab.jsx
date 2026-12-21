@@ -24,9 +24,9 @@ import {
 } from "@headlessui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { PluginsListItemView } from "../PluginsListItemView.jsx";
-import { Row1, RowEnd2 } from "../../components/layout/Row.jsx";
-import { PluginsManagerBulkModeMenuItem } from "../../components/buttons/PluginsManagerBulkModeMenuItem.jsx";
-import { MenuRowButton } from "../../components/buttons/MenuButtons.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Text } from "../../components/ui/Text.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 export function renderPluginsManagerStoreTab({
   selectedUUID,
   preSelectedPlugin,
@@ -97,12 +97,12 @@ export function renderPluginsManagerStoreTab({
           ))}
         </div>
       ) : null}
-      <div className="my-2 flex flex-col gap-2 sm:flex-shrink-0">
-        <p className="dark:text-slate-400 text-sm text-slate-500 font-medium">
+      <Stack layout="column" gap="2" className="my-2 sm:flex-shrink-0">
+        <Text as="p" tone="soft" scale="sm" weight="medium">
           <Trans id="eQkgKV" />
-        </p>
-        <Row1>
-          <div className="flex-1">
+        </Text>
+        <Stack layout="row" align="center" gap="1">
+          <Stack grow>
             <SearchInput
               data-element-id="plugins-manager-search-input"
               value={Y10}
@@ -112,7 +112,7 @@ export function renderPluginsManagerStoreTab({
               })}
               type="search"
             />
-          </div>
+          </Stack>
           <Menu as="div" className="relative">
             <MenuButton
               data-element-id="plugins-manager-options-menu-button"
@@ -125,18 +125,28 @@ export function renderPluginsManagerStoreTab({
               className="w-[160px] rounded-xl bg-white shadow-lg p-2 ring-1 ring-slate-200 focus:outline-none absolute end-0 z-20 mt-1 dark:ring-white/[15%] dark:bg-[--main-dark-popup-color]"
             >
               <MenuItem>
-                <PluginsManagerBulkModeMenuItem
+                <Button
+                  data-element-id="plugins-manager-bulk-mode-menu-item"
+                  variant="menu"
+                  mutedWhenDisabled
+                  rounded="lg"
+                  layout="rowStart"
+                  gap="2"
+                  fullWidth
+                  scale="base"
+                  padding="slim"
+                  className="disabled:hover:bg-transparent"
                   onClick={() => setIsBulkActionMode(true)}
                 >
                   <ListLayoutIcon className="w-4 h-4" />
                   <Trans id="knMzjB" />
-                </PluginsManagerBulkModeMenuItem>
+                </Button>
               </MenuItem>
             </MenuItems>
           </Menu>
-        </Row1>
+        </Stack>
         {isBulkActionMode ? (
-          <RowEnd2>
+          <Stack layout="row" align="center" justify="end" gap="2">
             <LabeledCheckbox
               data-element-id="plugins-manager-select-all-checkbox"
               checked={ef2.length > 0 && G10.size === ef2.length}
@@ -156,12 +166,12 @@ export function renderPluginsManagerStoreTab({
                 disabled={!G10.size}
                 className="group focus-visible:outline-blue-600 w-full truncate rounded-xl bg-slate-100 text-slate-900 whitespace-nowrap py-2.5 p-2 gap-2 inline-flex justify-between items-center disabled:cursor-default disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 dark:bg-white/20 dark:text-white"
               >
-                <span className="flex items-center gap-2 px-2">
+                <Text as="span" layout="row" gap="2" className="px-2">
                   <Trans id="knMzjB" />
                   <span className="flex items-center justify-center px-1.5 min-w-5 group-disabled:text-neutral-200 h-5 bg-slate-900/20 dark:bg-white/20 dark:group-disabled:text-neutral-400 rounded-full text-sm">
                     <span>{G10.size}</span>
                   </span>
-                </span>
+                </Text>
                 <span className="p-0.5">
                   <ChevronDownIcon className="w-5 h-5" />
                 </span>
@@ -171,8 +181,17 @@ export function renderPluginsManagerStoreTab({
                 className="dark:ring-white/[15%] dark:bg-[--main-dark-popup-color] overflow-hidden custom-scrollbar mt-1 rounded-xl bg-white shadow-lg p-2 ring-1 ring-slate-200 absolute z-20 w-[220px] max-h-72 flex flex-col gap-1 focus:outline-none"
               >
                 <MenuItem>
-                  <MenuRowButton
+                  <Button
                     data-element-id="plugins-manager-bulk-enable-menu-item"
+                    variant="menu"
+                    mutedWhenDisabled
+                    rounded="lg"
+                    layout="rowStart"
+                    gap="2"
+                    fullWidth
+                    scale="base"
+                    padding="md"
+                    className="disabled:hover:bg-transparent"
                     onClick={() => {
                       let filtered = allPlugins.filter((allPlugin) =>
                         G10.has(allPlugin.uuid),
@@ -194,11 +213,20 @@ export function renderPluginsManagerStoreTab({
                   >
                     <CheckIcon className="w-4 h-4" />
                     <Trans id="PaQ3df" />
-                  </MenuRowButton>
+                  </Button>
                 </MenuItem>
                 <MenuItem>
-                  <MenuRowButton
+                  <Button
                     data-element-id="plugins-manager-bulk-disable-menu-item"
+                    variant="menu"
+                    mutedWhenDisabled
+                    rounded="lg"
+                    layout="rowStart"
+                    gap="2"
+                    fullWidth
+                    scale="base"
+                    padding="md"
+                    className="disabled:hover:bg-transparent"
                     onClick={() => {
                       let filtered = allPlugins.filter((allPlugin) =>
                         G10.has(allPlugin.uuid),
@@ -220,7 +248,7 @@ export function renderPluginsManagerStoreTab({
                   >
                     <ProhibitedAndGridIcons className="w-4 h-4" />
                     <Trans id="cO9-2L" />
-                  </MenuRowButton>
+                  </Button>
                 </MenuItem>
                 {value ||
                 W10 ||
@@ -256,20 +284,30 @@ export function renderPluginsManagerStoreTab({
               icon={CloseIcon}
               followSidebarTheme={false}
             />
-          </RowEnd2>
+          </Stack>
         ) : null}
-      </div>
+      </Stack>
       <div className="sm:overflow-x-hidden custom-scrollbar sm:flex-1 sm:overflow-y-auto sm:min-h-0 flex flex-col gap-1">
         {0 === allPlugins.length ? (
-          <div className="text-sm text-slate-500 dark:text-slate-400 p-2 text-center">
+          <Stack
+            padding="2"
+            textSize="sm"
+            textAlign="center"
+            className="text-slate-500 dark:text-slate-400"
+          >
             <Trans id="u2eIHw" />
-          </div>
+          </Stack>
         ) : 0 === ee2.length && Y10 ? (
-          <div className="text-sm text-slate-500 dark:text-slate-400 p-2 text-center">
+          <Stack
+            padding="2"
+            textSize="sm"
+            textAlign="center"
+            className="text-slate-500 dark:text-slate-400"
+          >
             <Trans id="1bv7rW" />
             {' "'}
             {Y10}"
-          </div>
+          </Stack>
         ) : null}
         {el.length > 0 ? (
           <Disclosure defaultOpen={true}>

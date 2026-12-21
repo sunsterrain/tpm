@@ -27,13 +27,8 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { OnVerifyRefreshKeyView } from "./OnVerifyRefreshKeyView.jsx";
 import { PageFooterLinkView } from "./PageFooterLinkView.jsx";
 import { MarketingLanguageSwitcherView } from "./MarketingLanguageSwitcherView.jsx";
-import { PageFooterNewsletterForm } from "../components/forms/PageFooterNewsletterForm.jsx";
-import { PageFooterNewsletterEmailInput } from "../components/forms/PageFooterNewsletterEmailInput.jsx";
-import { PageFooterNewsletterSubmitButton } from "../components/buttons/PageFooterNewsletterSubmitButton.jsx";
-import { Column2 } from "../components/layout/Column.jsx";
-import { PageFooterSocialLink } from "../components/links/PageFooterSocialLink.jsx";
-import { ScreenReaderOnly } from "../components/text/Text.jsx";
-import { PageFooterStatusLink } from "../components/links/PageFooterStatusLink.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function MarketingFooter({
   handleBuyLicenseKey,
   handleTryForFree,
@@ -123,7 +118,13 @@ export function MarketingFooter({
                       }}
                     />
                   </h2>
-                  <div className="justify-center md:justify-start flex items-center gap-2">
+                  <Stack
+                    layout="row"
+                    align="center"
+                    justify="center"
+                    gap="2"
+                    className="md:justify-start"
+                  >
                     <ThemedButton
                       data-element-id="page-footer-buy-license-button"
                       onClick={() => {
@@ -144,14 +145,29 @@ export function MarketingFooter({
                         <Trans id="XjMylT" />
                       </ThemedButton>
                     ) : null}
-                  </div>
+                  </Stack>
                 </div>
-                <div className="md:col-span-2 flex flex-col gap-2 lg:gap-4">
-                  <p className="text-start text-sm text-slate-200">
+                <Stack
+                  layout="column"
+                  gap="2"
+                  className="md:col-span-2 lg:gap-4"
+                >
+                  <Text
+                    as="p"
+                    scale="sm"
+                    layout="start"
+                    className="text-slate-200"
+                  >
                     <Trans id="1eJWrj" />
-                  </p>
-                  <PageFooterNewsletterForm onSubmit={handleSubmit}>
-                    <PageFooterNewsletterEmailInput
+                  </Text>
+                  <form
+                    data-element-id="page-footer-newsletter-form"
+                    onSubmit={handleSubmit}
+                    className="flex flex-wrap gap-2 items-center w-full"
+                  >
+                    <input
+                      data-element-id="page-footer-newsletter-email-input"
+                      className="w-full sm:flex-1 sm:min-w-0 placeholder:text-sm block rounded-lg bg-neutral-800 text-white px-3.5 py-2 shadow-sm border border-slate-600 placeholder:text-slate-300 focus:outline-blue-600 focus:outline-offset-0 focus:border-transparent focus:ring-0 sm:leading-6"
                       placeholder={_({
                         id: "C3nD_1",
                       })}
@@ -163,7 +179,9 @@ export function MarketingFooter({
                       onFocus={() => setFlag2(true)}
                       required={true}
                     />
-                    <PageFooterNewsletterSubmitButton
+                    <button
+                      data-element-id="page-footer-newsletter-submit-button"
+                      className="whitespace-nowrap sm:w-fit w-full rounded-md bg-slate-50 text-slate-900 border border-transparent px-3.5 py-2.5 text-sm font-semibold hover:bg-slate-200 active:bg-slate-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                       type="submit"
                       disabled={flag || (flag2 && !text)}
                     >
@@ -174,15 +192,15 @@ export function MarketingFooter({
                         : _({
                             id: "qmm0gd",
                           })}
-                    </PageFooterNewsletterSubmitButton>
+                    </button>
                     {flag2 ? (
                       <OnVerifyRefreshKeyView
                         onVerify={setText}
                         refreshKey={refreshKey}
                       />
                     ) : null}
-                  </PageFooterNewsletterForm>
-                </div>
+                  </form>
+                </Stack>
               </div>
               <div className="absolute top-0 -end-10 md:-top-10">
                 <img
@@ -201,7 +219,7 @@ export function MarketingFooter({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
           <div className="grid grid-cols-1 md:grid-cols-4 xl:grid-cols-5 gap-8">
             <div className="col-span-1 gap-6 flex flex-col">
-              <Column2>
+              <Stack layout="column" gap="2">
                 <div className="cursor-default flex items-center gap-2 px-2 py-1.5 text-xl font-semibold rounded-xl">
                   <div className="w-10 h-10 shrink-0 rounded-xl overflow-hidden">
                     <img
@@ -216,21 +234,30 @@ export function MarketingFooter({
                     Typing<span className="text-blue-500">Mind</span>
                   </span>
                 </div>
-                <p className="text-start text-gray-300 text-sm">
+                <Text
+                  as="p"
+                  scale="sm"
+                  layout="start"
+                  className="text-gray-300"
+                >
                   <Trans id="Y5Q-jJ" />
-                </p>
-              </Column2>
+                </Text>
+              </Stack>
               <ul className="relative z-10 flex flex-row items-center">
                 {socialLinks.map((socialLink) => (
                   <li className="-ms-2" key={socialLink.name}>
-                    <PageFooterSocialLink
+                    <a
+                      data-element-id="page-footer-social-link"
                       data-element-key={socialLink.link}
                       href={socialLink.link}
                       target="_blank"
+                      className="text-gray-400 p-2 block hover:text-blue-500 transition-all"
                     >
                       <socialLink.icon className="h-5 w-5" />
-                    </PageFooterSocialLink>
-                    <ScreenReaderOnly>{socialLink.name}</ScreenReaderOnly>
+                    </a>
+                    <Text as="span" srOnly>
+                      {socialLink.name}
+                    </Text>
                   </li>
                 ))}
               </ul>
@@ -247,23 +274,23 @@ export function MarketingFooter({
               </ul>
               <ul className="flex flex-col gap-4">
                 <li>
-                  <span className="flex items-center justify-start text-yellow-400">
+                  <Text as="span" layout="rowStart" className="text-yellow-400">
                     {[...[, , , , ,].keys()].map((item) => (
                       <StarIcon className="h-4 w-4 shrink-0" key={item} />
                     ))}
-                  </span>
+                  </Text>
                 </li>
                 {REVIEW_SITE_BADGES.map(({ name, stars, smallLogo }) => (
                   <li
                     className="flex items-center gap-2 text-sm cursor-default"
                     key={name}
                   >
-                    <span className="block w-5 shrink-0">
+                    <Text as="span" noShrink block className="w-5">
                       <SpriteImage
                         src={smallLogo}
                         className="block w-full h-full"
                       />
-                    </span>
+                    </Text>
                     <p>
                       <Trans
                         id="uTy7Fp"
@@ -361,26 +388,28 @@ export function MarketingFooter({
           </div>
           <div className="border-t border-gray-700 pt-8 gap-2 flex flex-col md:flex-row justify-between items-center">
             <MarketingLanguageSwitcherView tone="dark" anchor="top start" />
-            <p className="text-gray-300 text-sm">
+            <Text as="p" scale="sm" className="text-gray-300">
               <Trans
                 id="M3uJX7"
                 values={{
                   currentYear: xl,
                 }}
               />
-            </p>
-            <PageFooterStatusLink
+            </Text>
+            <a
+              data-element-id="page-footer-status-link"
               target="_blank"
               href="https://status.typingmind.ai/"
+              className="flex items-center gap-2"
             >
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
               </span>
-              <span className="text-gray-300 text-sm">
+              <Text as="span" scale="sm" className="text-gray-300">
                 <Trans id="UQbwrz" />
-              </span>
-            </PageFooterStatusLink>
+              </Text>
+            </a>
           </div>
         </div>
       </footer>

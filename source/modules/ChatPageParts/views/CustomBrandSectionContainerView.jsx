@@ -1,9 +1,6 @@
 import { Theme } from "../../Theme.jsx";
 import { joinClassNames } from "../../ChatUtilities.jsx";
-import { BrandBanner } from "../../components/media/BrandBanner.jsx";
-import { BrandIcon } from "../../components/media/BrandIcon.jsx";
-import { BrandName } from "../../components/layout/BrandName.jsx";
-import { BrandTagline } from "../../components/layout/BrandTagline.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
 export function CustomBrandSectionContainerView({ hostConfig, align = "top" }) {
   let { isDarkMode } = Theme();
   return (
@@ -15,26 +12,43 @@ export function CustomBrandSectionContainerView({ hostConfig, align = "top" }) {
       )}
     >
       {hostConfig.bannerURL ? (
-        <BrandBanner
+        <img
           src={(isDarkMode && hostConfig.darkBannerURL) || hostConfig.bannerURL}
           alt={hostConfig.brand}
+          data-element-id="brand-banner"
+          className="max-w-[600px] w-full"
         />
       ) : (
         <div>
-          <div className="flex items-center justify-center space-x-2">
-            <BrandIcon
+          <Stack
+            layout="row"
+            align="center"
+            justify="center"
+            className="space-x-2"
+          >
+            <img
               src={
                 (isDarkMode && hostConfig.darkLogoURL) ||
                 hostConfig.logoURL ||
                 "/favicon-192x192.png"
               }
               alt={hostConfig.brand}
+              data-element-id="brand-icon"
+              className="rounded-lg w-12 h-12 object-cover"
             />
-            <BrandName>
+            <div
+              data-element-id="brand-name"
+              className="font-semibold text-4xl sm:text-5xl text-black dark:text-white flex items-center justify-center gap-2"
+            >
               <span>{hostConfig.brand}</span>
-            </BrandName>
+            </div>
+          </Stack>
+          <div
+            data-element-id="brand-tagline"
+            className="text-center my-4 font-light text-base sm:text-xl sm:my-6 text-black dark:text-white"
+          >
+            {hostConfig.tagline}
           </div>
-          <BrandTagline>{hostConfig.tagline}</BrandTagline>
         </div>
       )}
     </div>

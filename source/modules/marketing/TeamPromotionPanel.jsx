@@ -84,8 +84,7 @@ let trustedBrandLogos = [
   },
 ];
 import { TeamPromotionPanelView } from "./TeamPromotionPanelParts/TeamPromotionPanelView.jsx";
-import { TeamAdTabList } from "../components/layout/TeamAdTabList.jsx";
-import { TeamAdTab } from "../components/layout/TeamAdTab.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 let items = [
   {
     icon: UserGroupIcon,
@@ -205,19 +204,23 @@ function TeamPromotionPanel({ inApp = false }) {
         </ThemedButton>
       </div>
       <div className="w-full overflow-hidden">
-        <TeamAdTabList
+        <ul
+          data-element-id="team-ad-tab-list"
           style={{
             msOverflowStyle: "none",
             scrollbarWidth: "none",
             WebkitOverflowScrolling: "touch",
           }}
           role="tablist"
+          className="mb-8 sm:mb-12 flex overflow-x-auto gap-2 sm:gap-4 lg:gap-6 px-4 w-full max-w-full xl:justify-center"
         >
           {items.map((item) => {
             let matches = state.name === item.name;
             return (
-              <TeamAdTab
+              <li
+                data-element-id="team-ad-tab"
                 data-element-key={item.image}
+                className="relative flex flex-col items-center px-2 py-3 gap-[1.125rem] transition cursor-pointer min-w-[6rem] shrink-0"
                 onClick={() => setState(item)}
                 key={item.name}
               >
@@ -253,10 +256,10 @@ function TeamPromotionPanel({ inApp = false }) {
                     </div>
                   </div>
                 ) : null}
-              </TeamAdTab>
+              </li>
             );
           })}
-        </TeamAdTabList>
+        </ul>
         <div className="w-full px-4 sm:px-6 relative">
           <div
             className={joinClassNames(
@@ -266,12 +269,17 @@ function TeamPromotionPanel({ inApp = false }) {
           >
             <div className="p-1.5 md:p-2.5 rounded-xl md:rounded-3xl  bg-white/30 backdrop-blur border border-white shadow-xl">
               <div className="hidden md:flex items-center gap-2.5 px-3.5 py-1.5 bg-gray-50/80 backdrop-blur-xl rounded-t-2xl border-b border-gray-100">
-                <div className="flex items-center gap-1.5">
+                <Stack layout="row" align="center" className="gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
                   <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
                   <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
-                </div>
-                <div className="flex items-center gap-1 ms-0.5 text-gray-400/70">
+                </Stack>
+                <Stack
+                  layout="row"
+                  align="center"
+                  gap="1"
+                  className="ms-0.5 text-gray-400/70"
+                >
                   <svg
                     className="w-3.5 h-3.5"
                     fill="none"
@@ -295,7 +303,7 @@ function TeamPromotionPanel({ inApp = false }) {
                       clipRule="evenodd"
                     />
                   </svg>
-                </div>
+                </Stack>
                 <div className="flex items-center gap-2.5 ms-0.5 text-gray-300/70">
                   <svg
                     className="w-3.5 h-3.5"
@@ -324,7 +332,7 @@ function TeamPromotionPanel({ inApp = false }) {
                     />
                   </svg>
                 </div>
-                <div className="flex-1 flex justify-center">
+                <Stack layout="row" justify="center" grow>
                   <div className="flex items-center gap-1.5 bg-white/70 backdrop-blur rounded-md px-3 py-0.5 text-xs text-gray-500 min-w-[220px] justify-center border border-gray-200/60">
                     <svg
                       className="w-2.5 h-2.5 text-gray-400/80 shrink-0"
@@ -340,7 +348,7 @@ function TeamPromotionPanel({ inApp = false }) {
                       ai.company.com
                     </span>
                   </div>
-                </div>
+                </Stack>
               </div>
               <div
                 className="relative w-full rounded-b-lg overflow-hidden md:rounded-b-2xl md:rounded-t-none rounded-lg md:rounded-2xl"

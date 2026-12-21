@@ -6,8 +6,9 @@ import { toast } from "react-hot-toast";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { OnVerifyRefreshKeyView } from "./OnVerifyRefreshKeyView.jsx";
-import { ExitIntentEmailInput } from "../components/forms/ExitIntentEmailInput.jsx";
-import { ExitIntentSubscribeButton } from "../components/buttons/ExitIntentSubscribeButton.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function ExitIntentDialogView({ open, setOpen }) {
   let [value, setValue] = React.useState(""),
     [flag, setFlag] = React.useState(false),
@@ -81,7 +82,7 @@ export function ExitIntentDialogView({ open, setOpen }) {
       showCloseButton={false}
     >
       <div className="text-6xl text-center my-4 animate-wave">🎁</div>
-      <h2 className="text-xl font-bold text-center">
+      <Text as="h2" scale="xl" weight="bold" layout="center">
         <Trans
           id="iEXwEU"
           components={{
@@ -90,21 +91,23 @@ export function ExitIntentDialogView({ open, setOpen }) {
             ),
           }}
         />
-      </h2>
-      <div className="my-4 text-center text-sm">
+      </Text>
+      <Stack textSize="sm" textAlign="center" className="my-4">
         <Trans
           id="pODLm6"
           components={{
             0: <b />,
           }}
         />
-      </div>
+      </Stack>
       <form
         data-element-id="exit-intent-newsletter-form"
         onSubmit={handleSubmit}
       >
         <div>
-          <ExitIntentEmailInput
+          <input
+            data-element-id="exit-intent-email-input"
+            className="w-full px-4 py-2 mt-4 text-base font-semibold text-center border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 text-gray-900"
             placeholder={i18n._({
               id: "C3nD_1",
             })}
@@ -117,12 +120,22 @@ export function ExitIntentDialogView({ open, setOpen }) {
             required={true}
           />
         </div>
-        <ExitIntentSubscribeButton
+        <Button
+          data-element-id="exit-intent-subscribe-button"
+          variant="primaryFlat"
+          rounded="md"
+          weight="semibold"
+          fullWidth
+          focusRing
+          scale="base"
+          padding="md"
+          align="center"
+          className="mt-4 focus:ring-blue-500"
           type="submit"
           disabled={flag || (flag2 && !text)}
         >
           {flag ? <Trans id="GDNcGc" /> : <Trans id="qmm0gd" />}
-        </ExitIntentSubscribeButton>
+        </Button>
         {open && flag2 ? (
           <div className="mt-4">
             <OnVerifyRefreshKeyView

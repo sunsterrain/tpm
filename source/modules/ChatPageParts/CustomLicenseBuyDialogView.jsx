@@ -5,8 +5,8 @@ import { AppDialog } from "../Dialog.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { CustomLicenseBuyChangeKeyButton } from "../components/buttons/CustomLicenseBuyChangeKeyButton.jsx";
-import { CustomLicenseBuyAnotherButton } from "../components/buttons/CustomLicenseBuyAnotherButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function CustomLicenseBuyDialogView({
   open,
   licensePayload,
@@ -36,7 +36,7 @@ export function CustomLicenseBuyDialogView({
     >
       {licenseKey3 && handleClick && !flag ? (
         <div className="my-2 text-center">
-          <div className="text-sm text-center my-2">
+          <Stack textSize="sm" textAlign="center" className="my-2">
             <div className="text-green-500 font-bold">
               <Trans id="nAl9s9" />
             </div>
@@ -50,9 +50,13 @@ export function CustomLicenseBuyDialogView({
                   0: <code />,
                 }}
               />
-              <CustomLicenseBuyChangeKeyButton onClick={handleClick}>
+              <button
+                data-element-id="custom-license-buy-change-key-button"
+                onClick={handleClick}
+                className="text-blue-500 hover:underline inline-block"
+              >
                 (<Trans id="07FUrc" />)
-              </CustomLicenseBuyChangeKeyButton>
+              </button>
             </div>
             {licensePayload ? (
               <div>
@@ -69,14 +73,26 @@ export function CustomLicenseBuyDialogView({
                 </div>
               </div>
             ) : null}
-          </div>
+          </Stack>
           <div className="my-2 text-center">
-            <CustomLicenseBuyAnotherButton onClick={() => setFlag(true)}>
+            <Button
+              data-element-id="custom-license-buy-another-button"
+              onClick={() => setFlag(true)}
+              rounded="md"
+              weight="medium"
+              layout="inlineRow"
+              focusRing
+              transition="all"
+              scale="base"
+              padding="narrow"
+              border
+              className="py-3 border-transparent shadow-sm text-white bg-green-600 focus:ring-indigo-500 hover:bg-green-500 group"
+            >
               <span className="group-hover:scale-125 transition-all me-2">
                 →
               </span>{" "}
               <Trans id="lAkf2Q" />
-            </CustomLicenseBuyAnotherButton>
+            </Button>
           </div>
         </div>
       ) : (

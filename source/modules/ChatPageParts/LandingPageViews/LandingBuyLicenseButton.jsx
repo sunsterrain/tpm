@@ -8,8 +8,10 @@ import {
 import { SpriteImage } from "../../i18n/SiteLocaleHook.jsx";
 import { Trans } from "@lingui/react";
 import { ReverseDurationView } from "../ReverseDurationView.jsx";
-import { PillBadge } from "../../components/surfaces/Cards.jsx";
-import { GradientDot } from "../../components/surfaces/Dots.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { PillBadge } from "../../components/common/PillBadge.jsx";
+import { GradientDot } from "../../components/common/GradientDot.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 export function renderLandingBuyLicenseButton({
   p: value,
   ctaText,
@@ -17,22 +19,28 @@ export function renderLandingBuyLicenseButton({
 }) {
   return (
     <div className="px-4 sm:px-6 lg:px-8 mx-auto space-y-10 sm:space-y-16">
-      <div className="items-center mx-auto flex flex-col gap-4">
+      <Stack layout="column" align="center" gap="4" className="mx-auto">
         <PillBadge>
           <GradientDot />
           <Trans id="8ZThxJ" />
         </PillBadge>
-        <h2 className="text-3xl sm:text-5xl font-semibold text-center">
+        <Text
+          as="h2"
+          scale="xl3"
+          weight="semibold"
+          layout="center"
+          className="sm:text-5xl"
+        >
           <Trans
             id="AQ-gYl"
             components={{
               0: <span className="inline-block" />,
             }}
           />
-        </h2>
-        <p className="text-slate-700 text-base">
+        </Text>
+        <Text as="p" scale="base" className="text-slate-700">
           <Trans id="T3k0W8" />
-        </p>
+        </Text>
         <ThemedButton
           data-element-id="landing-buy-license-button"
           data-element-key="customer-count"
@@ -45,7 +53,7 @@ export function renderLandingBuyLicenseButton({
             })}
           <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
         </ThemedButton>
-      </div>
+      </Stack>
       <FeatureGrid>
         <ContentSectionClassNameTitleSectionClassNameView
           title={callback({
@@ -57,7 +65,13 @@ export function renderLandingBuyLicenseButton({
           contentSectionClassName="flex items-center justify-center mx-auto overflow-hidden w-full h-full"
           className="col-span-1 overflow-hidden"
         >
-          <div className="relative w-[400px] aspect-square flex items-center justify-center">
+          <Stack
+            layout="row"
+            align="center"
+            justify="center"
+            position="relative"
+            className="w-[400px] aspect-square"
+          >
             <img
               loading="lazy"
               decoding="async"
@@ -135,7 +149,7 @@ export function renderLandingBuyLicenseButton({
                 />
               </div>
             </ReverseDurationView>
-          </div>
+          </Stack>
         </ContentSectionClassNameTitleSectionClassNameView>
         <ContentSectionClassNameTitleSectionClassNameView
           title={callback({

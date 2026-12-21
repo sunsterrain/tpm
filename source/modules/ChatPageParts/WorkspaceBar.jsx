@@ -32,7 +32,7 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { ChatBubbleIcon } from "./ChatBubbleIcon.jsx";
 import { ChangelogButton } from "./ChangelogButton.jsx";
 import { WorkspaceProfileButtonView } from "./WorkspaceProfileButtonView.jsx";
-import { BrandIcon2 } from "../components/media/BrandIcon2.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function WorkspaceBar({
   onNewChatRequested,
   expandedMode = true,
@@ -175,13 +175,15 @@ export function WorkspaceBar({
               {"chat" === currentTab ? (
                 <span className="rounded-lg overflow-hidden w-7 h-7 flex-shrink-0 group-hover:hidden">
                   {hostConfig.logoURL ? (
-                    <BrandIcon2
+                    <img
                       src={
                         (isDarkMode && hostConfig.darkLogoURL) ||
                         hostConfig.logoURL ||
                         "/favicon-192x192.png"
                       }
                       alt={hostConfig.brand}
+                      data-element-id="brand-icon"
+                      className="w-full h-full object-cover"
                     />
                   ) : (
                     <img
@@ -340,7 +342,13 @@ export function WorkspaceBar({
           })}
         </div>
       </div>
-      <div className="flex shrink-0 items-center gap-1 md:flex-col">
+      <Stack
+        layout="row"
+        align="center"
+        gap="1"
+        noShrink
+        className="md:flex-col"
+      >
         <ChangelogButton
           showChangelog={showChangelog}
           currentVersion={hostConfig.vercelGitSHA}
@@ -358,7 +366,7 @@ export function WorkspaceBar({
           hasAPIKey={hasAPIKey}
           small={!expandedMode}
         />
-      </div>
+      </Stack>
     </div>
   );
 }

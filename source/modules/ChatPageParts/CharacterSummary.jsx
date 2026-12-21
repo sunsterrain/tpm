@@ -17,9 +17,8 @@ import { MessageUserAvatarButtonView } from "./MessageUserAvatarButtonView.jsx";
 import { ChatAvatarContainerView } from "./ChatAvatarContainerView.jsx";
 import { MultiResponseGroup } from "./MultiResponseGroup.jsx";
 import { ToolCallDetails } from "./ToolCallDetails.jsx";
-import { CurrentCharacter3 } from "../components/layout/CurrentCharacter3.jsx";
-import { CurrentCharacterDescription3 } from "../components/layout/CurrentCharacterDescription3.jsx";
-import { SimpleChatShowTrainingMessagesButton } from "../components/buttons/SimpleChatShowTrainingMessagesButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function CharacterSummary({
   chat,
   overrideUserAvatar,
@@ -134,39 +133,56 @@ export function CharacterSummary({
     <AttachmentViewerProvider attachmentRegistry={chat.attachmentRegistry}>
       <div>
         {character ? (
-          <CurrentCharacter3>
-            <div className="flex items-center justify-center gap-4 flex-col">
+          <div
+            data-element-id="current-character"
+            className="px-4 flex items-center justify-center mb-8 max-w-md mx-auto"
+          >
+            <Stack layout="column" align="center" justify="center" gap="4">
               <ResolvedImageAndCharacterAvatar
                 character={character}
                 size="default"
               />
-              <div className="text-center">
+              <Stack textAlign="center">
                 <div className="text-lg font-semibold text-balance">
                   {character.title}
                 </div>{" "}
                 {character.description ? (
-                  <CurrentCharacterDescription3>
+                  <div
+                    data-element-id="current-character-description"
+                    className="text-sm text-slate-600 dark:text-slate-400 whitespace-pre-line"
+                  >
                     {character.description}
-                  </CurrentCharacterDescription3>
+                  </div>
                 ) : null}
-              </div>
-            </div>
-          </CurrentCharacter3>
+              </Stack>
+            </Stack>
+          </div>
         ) : null}
         {value > 0 && hideTrainingMessages ? (
-          <div className="px-2 flex items-center justify-center mt-8 mb-2 text-gray-500 font-semibold text-sm gap-2">
+          <Stack
+            layout="row"
+            align="center"
+            justify="center"
+            gap="2"
+            textSize="sm"
+            weight="semibold"
+            className="px-2 mt-8 mb-2 text-gray-500"
+          >
             <Trans
               id="fmLRjM"
               values={{
                 trainingMessagesCount: value,
               }}
             />
-            <SimpleChatShowTrainingMessagesButton
+            <Button
+              data-element-id="simple-chat-show-training-messages-button"
+              variant="link"
+              weight="semibold"
               onClick={() => setHideTrainingMessages(false)}
             >
               <Trans id="fNqU0V" />
-            </SimpleChatShowTrainingMessagesButton>
-          </div>
+            </Button>
+          </Stack>
         ) : null}
         <div className="chat-messages-container mx-auto w-full pb-10">
           <ChatAvatarContainerView

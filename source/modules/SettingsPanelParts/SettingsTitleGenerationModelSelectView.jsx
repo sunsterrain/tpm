@@ -2,9 +2,9 @@ import "../SettingsPanel.jsx";
 import { chatTitlePrompt } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import { SettingsTitleGenerationModelSelect } from "../components/forms/SettingsTitleGenerationModelSelect.jsx";
-import { UnderlineButtonXs } from "../components/buttons/TextButtons.jsx";
-import { SettingsTitleGenerationPromptTextarea } from "../components/forms/SettingsTitleGenerationPromptTextarea.jsx";
+import { Field } from "../components/ui/Field.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function SettingsTitleGenerationModelSelectView({
   modelOptions,
   initialValues,
@@ -35,7 +35,14 @@ export function SettingsTitleGenerationModelSelectView({
           <div className="mt-1 text-slate-500 dark:text-slate-400 text-xs w-full">
             <Trans id="_WLkpC" />
           </div>
-          <SettingsTitleGenerationModelSelect
+          <Field
+            as="select"
+            data-element-id="settings-title-generation-model-select"
+            variant="insetSelect"
+            scale="selectTall"
+            rounded="lg"
+            layout="plain"
+            className="mt-1"
             value={value2[state] ? state : ""}
             onChange={(event) => {
               setState(event.target.value);
@@ -50,27 +57,37 @@ export function SettingsTitleGenerationModelSelectView({
                 {modelOption.title}
               </option>
             ))}
-          </SettingsTitleGenerationModelSelect>
+          </Field>
         </div>
-        <div className="mt-4 w-full space-y-1">
+        <Stack space="1" fullWidth className="mt-4">
           <div className="text-sm space-x-1">
             <span>
               <Trans id="p7xApR" />
             </span>
             {value !== chatTitlePrompt ? (
-              <UnderlineButtonXs
+              <Button
                 data-element-id="settings-title-generation-reset-button"
                 onClick={() => {
                   setValue(chatTitlePrompt);
                   onUpdate("prompt", chatTitlePrompt);
                 }}
+                variant="link"
+                scale="xs"
               >
                 (<Trans id="L-rMC9" />)
-              </UnderlineButtonXs>
+              </Button>
             ) : null}
           </div>
-          <SettingsTitleGenerationPromptTextarea
+          <Field
+            as="textarea"
+            data-element-id="settings-title-generation-prompt-textarea"
             type="text"
+            variant="insetSelect"
+            rounded="xl"
+            layout="plain"
+            fullWidth
+            text="base"
+            className="p-3 h-full"
             value={value}
             onChange={(event) => {
               setValue(event.target.value);
@@ -80,7 +97,7 @@ export function SettingsTitleGenerationModelSelectView({
               id: "RZceWA",
             })}
           />
-        </div>
+        </Stack>
       </div>
     </details>
   );

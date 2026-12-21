@@ -4,7 +4,8 @@ import { AppDialog } from "../Dialog.jsx";
 import { isIndexedDbAvailable } from "../Storage.jsx";
 import { useServerHostConfig } from "../state/ServerHostConfigContext.jsx";
 import { Trans } from "@lingui/react";
-import { UnsupportedBrowserSupportEmailLink } from "../components/links/UnsupportedBrowserSupportEmailLink.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { TextLink } from "../components/ui/TextLink.jsx";
 export function UnsupportedBrowserDialogView() {
   let [isOpen, setIsOpen] = React.useState(false),
     serverHostConfig = useServerHostConfig(),
@@ -27,11 +28,17 @@ export function UnsupportedBrowserDialogView() {
       wide={true}
       showCloseButton={true}
     >
-      <h2 className="text-center text-xl font-bold flex items-center justify-center space-x-2">
+      <Text
+        as="h2"
+        scale="xl"
+        weight="bold"
+        layout="row"
+        className="text-center justify-center space-x-2"
+      >
         <span>
           <Trans id="R5Gu8_" />
         </span>
-      </h2>
+      </Text>
       <div className="my-2 text-sm">
         <Trans id="XsE9yb" />
       </div>
@@ -56,7 +63,11 @@ export function UnsupportedBrowserDialogView() {
               id="jEEvA9"
               components={{
                 0: (
-                  <UnsupportedBrowserSupportEmailLink href="mailto:support@typingmind.com" />
+                  <TextLink
+                    data-element-id="unsupported-browser-support-email-link"
+                    href="mailto:support@typingmind.com"
+                    variant="linkPlain"
+                  />
                 ),
               }}
             />

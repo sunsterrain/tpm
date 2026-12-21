@@ -3,7 +3,9 @@ import { AppDialog } from "../Dialog.jsx";
 import { DEFAULT_SIDEBAR_COLOR_HUE, hueToColor } from "../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { HuePicker } from "react-color";
-import { SidebarColorResetButton } from "../components/buttons/SidebarColorResetButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function SidebarColorDialogView({ open, setOpen }) {
   let [sidebarColorHue2, setSidebarColorHue2] = useSidebarColorHue2(
     DEFAULT_SIDEBAR_COLOR_HUE,
@@ -15,13 +17,13 @@ export function SidebarColorDialogView({ open, setOpen }) {
       open={open}
       setOpen={setOpen}
     >
-      <div className="font-semibold text-center">
+      <Stack textAlign="center" weight="semibold">
         <Trans id="nH-Dly" />
-        <p className="text-xs text-slate-500 dark:text-slate-400 font-normal">
+        <Text as="p" tone="soft" scale="xs" className="font-normal">
           <Trans id="Rve2BH" />
-        </p>
-      </div>
-      <div className="my-4 flex items-center justify-center">
+        </Text>
+      </Stack>
+      <Stack layout="row" align="center" justify="center" className="my-4">
         <HuePicker
           color={hueToColor({
             hue: sidebarColorHue2,
@@ -32,16 +34,19 @@ export function SidebarColorDialogView({ open, setOpen }) {
             setSidebarColorHue2(event.hsl.h);
           }}
         />
-      </div>
-      <div className="font-semibold  text-center">
-        <SidebarColorResetButton
+      </Stack>
+      <Stack textAlign="center" weight="semibold">
+        <Button
+          data-element-id="sidebar-color-reset-button"
           onClick={() => {
             setSidebarColorHue2(DEFAULT_SIDEBAR_COLOR_HUE);
           }}
+          variant="link"
+          weight="semibold"
         >
           <Trans id="L-rMC9" />
-        </SidebarColorResetButton>
-      </div>
+        </Button>
+      </Stack>
     </AppDialog>
   );
 }

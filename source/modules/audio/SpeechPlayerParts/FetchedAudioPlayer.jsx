@@ -5,7 +5,7 @@ import { DownloadTrayIcon } from "../../icons/ReactIconsLargeSolidPack.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { AudioPlayerCancelButton } from "../../components/buttons/AudioPlayerCancelButton.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
 export function FetchedAudioPlayer({
   onCancelled,
   onRefused,
@@ -162,15 +162,28 @@ export function FetchedAudioPlayer({
         }
       });
   return flag ? (
-    <div className="text-xs font-semibold text-gray-500 flex items-center justify-center gap-2 p-2">
+    <Stack
+      layout="row"
+      align="center"
+      justify="center"
+      gap="2"
+      padding="2"
+      textSize="xs"
+      weight="semibold"
+      className="text-gray-500"
+    >
       <LoadingSpinner />
       <div>
         <Trans id="kWu0yk" />
       </div>
-      <AudioPlayerCancelButton onClick={onCancelled}>
+      <button
+        data-element-id="audio-player-cancel-button"
+        onClick={onCancelled}
+        className="text-red-500 hover:underline"
+      >
         <Trans id="dEgA5A" />
-      </AudioPlayerCancelButton>
-    </div>
+      </button>
+    </Stack>
   ) : (
     <ReactJsxRuntime.Fragment>
       <audio
@@ -192,7 +205,9 @@ export function FetchedAudioPlayer({
         )
       ) : null}
       {state ? (
-        <div className="text-xs font-semibold text-red-500">{state}</div>
+        <Stack textSize="xs" weight="semibold" className="text-red-500">
+          {state}
+        </Stack>
       ) : null}
     </ReactJsxRuntime.Fragment>
   );

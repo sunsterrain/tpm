@@ -16,12 +16,9 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { Transition } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import * as React from "react";
-import { Row, RowBetween } from "../components/layout/Row.jsx";
-import { ReviewWidgetSnoozeButton } from "../components/buttons/ReviewWidgetSnoozeButton.jsx";
-import { ReviewWidgetGoodExperienceButton } from "../components/buttons/ReviewWidgetGoodExperienceButton.jsx";
-import { SmallText } from "../components/text/Text.jsx";
-import { ReviewWidgetBadExperienceButton } from "../components/buttons/ReviewWidgetBadExperienceButton.jsx";
-import { ReviewWidgetIdeasLink } from "../components/links/ReviewWidgetIdeasLink.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export const ReviewWidget = ({ requestShowTip }) => {
   let chatRuntimeContext = useChatRuntimeContext(),
     [reviewMetrics, setReviewMetrics] = useReviewMetrics({}),
@@ -110,13 +107,13 @@ export const ReviewWidget = ({ requestShowTip }) => {
         )}
       >
         <div className="shadow-xl rounded-xl bg-[#4380FF] p-4 text-white relative">
-          <RowBetween>
+          <Stack layout="row" align="center" justify="between">
             {flag2 ? (
-              <h3 className="text-lg w-full text-center">
+              <Text as="h3" scale="lg" layout="center" className="w-full">
                 <Trans id="I5kQvS" />
-              </h3>
+              </Text>
             ) : (
-              <Row>
+              <Stack layout="row" align="center">
                 <img
                   src="/assets/testimonials/tonydinh.png"
                   width={40}
@@ -129,7 +126,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
                     <Trans id="7A7bWo" />
                   </div>
                 </div>
-              </Row>
+              </Stack>
             )}
             <button
               data-element-id="review-widget-close-button"
@@ -144,10 +141,10 @@ export const ReviewWidget = ({ requestShowTip }) => {
             >
               <CloseThinIcon size={20} />
             </button>
-          </RowBetween>
-          <div className="flex justify-center">
+          </Stack>
+          <Stack layout="row" justify="center">
             <div className="border-t border-gray-300 w-1/4 my-4 opacity-50" />
-          </div>
+          </Stack>
           <div
             className={joinClassNames(
               "overflow-hidden rounded-lg",
@@ -164,8 +161,9 @@ export const ReviewWidget = ({ requestShowTip }) => {
               }}
             />
             {flag2 && (
-              <div className="flex justify-center mt-2">
-                <ReviewWidgetSnoozeButton
+              <Stack layout="row" justify="center" className="mt-2">
+                <Button
+                  data-element-id="review-widget-snooze-button"
                   onClick={async () => {
                     setReviewMetrics((previousReviewMetrics) => ({
                       ...previousReviewMetrics,
@@ -175,71 +173,81 @@ export const ReviewWidget = ({ requestShowTip }) => {
                     trackVercelEvent("snooze-review-widget");
                   }}
                   type="button"
+                  layout="row"
+                  gap="1"
+                  padding="iconMd"
+                  className="text-white/80 hover:text-white"
                 >
                   <WidthHeightView33 />
                   <span>
                     <Trans id="y_AqEB" />
                   </span>
-                </ReviewWidgetSnoozeButton>
-              </div>
+                </Button>
+              </Stack>
             )}
           </div>
           {flag2 || flag3 ? null : (
-            <div className="text-center">
-              <p className="text-sm opacity-75">
+            <Stack textAlign="center">
+              <Text as="p" scale="sm" className="opacity-75">
                 <Trans id="kIKiOK" />
-              </p>
-              <h3 className="mt-1 text-lg font-medium">
+              </Text>
+              <Text as="h3" scale="lg" weight="medium" className="mt-1">
                 <Trans id="N3Bw7K" />
-              </h3>
-              <div className="flex justify-center gap-4 mt-4">
-                <div className="flex flex-col items-center gap-1">
-                  <ReviewWidgetGoodExperienceButton
+              </Text>
+              <Stack layout="row" justify="center" gap="4" className="mt-4">
+                <Stack layout="column" align="center" gap="1">
+                  <button
+                    data-element-id="review-widget-good-experience-button"
                     onClick={() => {
                       setFlag2(true);
                       trackVercelEvent("good-experience-feedback");
                     }}
+                    className="bg-white/25 hover:bg-white hover:text-black rounded-md flex items-center justify-center w-12 h-12 duration-300"
                   >
                     <SmileIcon size={32} />
-                  </ReviewWidgetGoodExperienceButton>
-                  <SmallText>
+                  </button>
+                  <Text as="span" scale="sm">
                     <Trans id="OEEQKT" />
-                  </SmallText>
-                </div>
-                <div className="flex flex-col items-center gap-1">
-                  <ReviewWidgetBadExperienceButton
+                  </Text>
+                </Stack>
+                <Stack layout="column" align="center" gap="1">
+                  <button
+                    data-element-id="review-widget-bad-experience-button"
                     onClick={() => {
                       setFlag3(true);
                       trackVercelEvent("bad-experience-feedback");
                     }}
+                    className="bg-white/25 hover:bg-white hover:text-black rounded-md flex items-center justify-center w-12 h-12 duration-300"
                   >
                     <FrownIcon size={32} />
-                  </ReviewWidgetBadExperienceButton>
-                  <SmallText>
+                  </button>
+                  <Text as="span" scale="sm">
                     <Trans id="-f5Tkb" />
-                  </SmallText>
-                </div>
-              </div>
-            </div>
+                  </Text>
+                </Stack>
+              </Stack>
+            </Stack>
           )}
           {flag3 ? (
-            <div className="text-center flex flex-col items-center">
-              <h3 className="text-lg font-medium">
+            <Stack layout="column" align="center" textAlign="center">
+              <Text as="h3" scale="lg" weight="medium">
                 <Trans id="n8BVEC" />
-              </h3>
+              </Text>
               <p className="mt-1 text-sm opacity-75">
                 <Trans id="J59eBU" />
               </p>
-              <ReviewWidgetIdeasLink
+              <a
+                data-element-id="review-widget-ideas-link"
                 onClick={() => {
                   setSrc(null);
                 }}
                 href="https://typingmind.com/ideas"
                 target="_blank"
+                className="mt-4 sm:justify-normal justify-center sm:w-fit w-full transition-colors flex items-center px-3 py-2 text-sm font-medium rounded-md text-white bg-black/80 hover:bg-black focus-visible:outline-offset-4 focus-visible:outline-blue-600 disabled:bg-gray-400 gap-2 truncate"
               >
                 <Trans id="LDzfVJ" />
-              </ReviewWidgetIdeasLink>
-            </div>
+              </a>
+            </Stack>
           ) : null}
         </div>
       </div>

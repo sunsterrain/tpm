@@ -15,10 +15,10 @@ import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { ProjectInfo } from "../ProjectInfo.jsx";
 import { ChatTitleMenuContainerView } from "../ChatTitleMenuContainerView.jsx";
-import { ChatEditTitleForm } from "../../components/forms/ChatEditTitleForm.jsx";
-import { Row2 } from "../../components/layout/Row.jsx";
-import { ChatEditTitleInput } from "../../components/forms/ChatEditTitleInput.jsx";
-import { ChatEditTitleRegenerateButton } from "../../components/buttons/ChatEditTitleRegenerateButton.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Field } from "../../components/ui/Field.jsx";
+import { Button } from "../../components/ui/Button.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 export function renderChatHeader({
   chatFeatures,
   onSidebarMenuClick,
@@ -155,23 +155,35 @@ export function renderChatHeader({
               })}
               showCloseButton={false}
             >
-              <ChatEditTitleForm
+              <form
+                data-element-id="chat-edit-title-form"
                 onSubmit={(event) => {
                   event.preventDefault();
                   eQ2(false);
                   onEditChatTitle?.(chatID, chatTitle);
                 }}
+                className="mt-4 flex flex-col gap-4"
               >
-                <Row2>
-                  <ChatEditTitleInput
+                <Stack layout="row" align="center" gap="2">
+                  <Field
+                    as="input"
+                    data-element-id="chat-edit-title-input"
                     dir="auto"
                     autoFocus={true}
                     type="text"
                     value={chatTitle}
                     onChange={(event) => setChatTitle(event.target.value)}
                     disabled={value4}
+                    variant="insetSelect"
+                    rounded="xl"
+                    layout="plain"
+                    padding="x3"
+                    fullWidth
+                    text="base"
+                    className="dark:disabled:bg-white/5 h-full py-3"
                   />
-                  <ChatEditTitleRegenerateButton
+                  <Button
+                    data-element-id="chat-edit-title-regenerate-button"
                     type="button"
                     aria-label={i18n._({
                       id: "X6WaFo",
@@ -198,11 +210,18 @@ export function renderChatHeader({
                     data-tooltip-content={i18n._({
                       id: "X6WaFo",
                     })}
+                    rounded="lg"
+                    layout="rowCenter"
+                    gap="1.5"
+                    transition="colors"
+                    padding="iconMd"
+                    box="square"
+                    className="disabled:bg-transparent disabled:animate-spin disabled:opacity-50 disabled:cursor-not-allowed hover:bg-slate-900/10 dark:hover:bg-white/10 active:bg-slate-900/15 dark:active:bg-white/15"
                   >
                     <RefreshIcon className="w-5 h-5" />
-                  </ChatEditTitleRegenerateButton>
-                </Row2>
-                <div className="gap-2 flex items-center justify-center">
+                  </Button>
+                </Stack>
+                <Stack layout="row" align="center" justify="center" gap="2">
                   <ThemedButton
                     data-element-id="chat-edit-title-save-button"
                     type="submit"
@@ -224,8 +243,8 @@ export function renderChatHeader({
                   >
                     <Trans id="dEgA5A" />
                   </ThemedButton>
-                </div>
-              </ChatEditTitleForm>
+                </Stack>
+              </form>
             </AppDialog>
           </ReactJsxRuntime.Fragment>
         ) : null}
@@ -262,9 +281,15 @@ export function renderChatHeader({
             </span>
             {eS2 ? (
               <span className="relative flex flex-col items-start justify-center text-start leading-none">
-                <span className="whitespace-nowrap text-xs sm:text-sm font-bold leading-3 sm:leading-4">
+                <Text
+                  as="span"
+                  scale="xs"
+                  weight="bold"
+                  nowrap
+                  className="sm:text-sm leading-3 sm:leading-4"
+                >
                   <SaleCouponButton campaign={eS2} />
-                </span>
+                </Text>
                 <span className="mt-0.5 hidden whitespace-nowrap text-[11px] font-semibold uppercase text-white/85 sm:block">
                   <Trans
                     id="rhBYAY"
@@ -288,9 +313,14 @@ export function renderChatHeader({
                 <span className="hidden sm:block text-sm font-bold leading-4">
                   <Trans id="kVsn23" />
                 </span>
-                <span className="text-xs font-bold leading-3 sm:hidden">
+                <Text
+                  as="span"
+                  scale="xs"
+                  weight="bold"
+                  className="leading-3 sm:hidden"
+                >
                   <Trans id="bKEbYm" />
-                </span>
+                </Text>
                 <span className="mt-0.5 hidden text-[11px] font-semibold uppercase text-white/85 sm:block">
                   <Trans id="PLtu8V" />
                 </span>

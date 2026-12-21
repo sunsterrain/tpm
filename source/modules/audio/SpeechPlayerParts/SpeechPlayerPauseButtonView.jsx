@@ -12,9 +12,8 @@ import {
 } from "../../icons/ReactIconsLargeSolidPack.jsx";
 import { Trans } from "@lingui/react";
 import * as React from "react";
-import { SpeechPlayerPauseButton } from "../../components/buttons/SpeechPlayerPauseButton.jsx";
-import { SpeechPlayerResumeButton } from "../../components/buttons/SpeechPlayerResumeButton.jsx";
-import { SpeechPlayerStopButton } from "../../components/buttons/SpeechPlayerStopButton.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 export function SpeechPlayerPauseButtonView({
   content,
   onStopped,
@@ -84,49 +83,76 @@ export function SpeechPlayerPauseButtonView({
       });
     };
   return (
-    <div className="flex items-center justify-center gap-2 flex-wrap">
+    <Stack layout="wrap" align="center" justify="center" gap="2">
       {record.speaking && !record.paused && (
-        <SpeechPlayerPauseButton
+        <Button
+          data-element-id="speech-player-pause-button"
           onClick={() => {
             window.speechSynthesis.pause();
             callback2();
           }}
           type="submit"
+          variant="card"
+          rounded="full"
+          weight="semibold"
+          layout="rowCenter"
+          gap="2"
+          transition="all"
+          scale="sm"
+          padding="md"
         >
           <PauseIcon className="w-4 h-4" />
           <span>
             <Trans id="IgrLD_" />
           </span>
-        </SpeechPlayerPauseButton>
+        </Button>
       )}
       {record.paused && (
-        <SpeechPlayerResumeButton
+        <Button
+          data-element-id="speech-player-resume-button"
           onClick={() => {
             window.speechSynthesis.resume();
             callback2();
           }}
           type="submit"
+          variant="card"
+          rounded="full"
+          weight="semibold"
+          layout="rowCenter"
+          gap="2"
+          transition="all"
+          scale="sm"
+          padding="md"
         >
           <PlayIcon className="w-4 h-4" />
           <span>
             <Trans id="v39wLo" />
           </span>
-        </SpeechPlayerResumeButton>
+        </Button>
       )}
       {record.speaking && (
-        <SpeechPlayerStopButton
+        <Button
+          data-element-id="speech-player-stop-button"
           onClick={() => {
             window.speechSynthesis.cancel();
             callback2();
           }}
           type="submit"
+          variant="card"
+          rounded="full"
+          weight="semibold"
+          layout="rowCenter"
+          gap="2"
+          transition="all"
+          scale="sm"
+          padding="md"
         >
           <SquareSolidIcon className="w-4 h-4" />
           <span>
             <Trans id="ygCKqB" />
           </span>
-        </SpeechPlayerStopButton>
+        </Button>
       )}
-    </div>
+    </Stack>
   );
 }

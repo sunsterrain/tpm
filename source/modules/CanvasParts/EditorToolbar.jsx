@@ -33,6 +33,8 @@ import { LoadingOnRewriteView } from "./LoadingOnRewriteView.jsx";
 import { ExtraFormattingRewriteActionsView } from "./ExtraFormattingRewriteActionsView.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { OnSubmitOnCancelView } from "./OnSubmitOnCancelView.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function EditorToolbar({
   onClose,
   onRewrite,
@@ -223,7 +225,7 @@ export function EditorToolbar({
               ) : null
             }
           >
-            <div className="flex shrink-0 items-center">
+            <Stack layout="row" align="center" noShrink>
               <LabelActiveView
                 label={i18n._({
                   id: "hgNOt7",
@@ -250,16 +252,20 @@ export function EditorToolbar({
               >
                 <ReplyIcon className="h-4 w-4 -scale-x-100" />
               </LabelActiveView>
-            </div>
+            </Stack>
             <div className="ms-auto h-9 shrink-0 flex border border-gray-300 dark:border-gray-500 rounded-md overflow-hidden">
-              <button
+              <Button
                 type="button"
                 onClick={onToggleEditor}
                 disabled={loading}
-                className="px-2 text-xs whitespace-nowrap enabled:hover:bg-gray-100 dark:enabled:hover:bg-zinc-700 font-semibold disabled:opacity-50"
+                weight="semibold"
+                scale="xs"
+                padding="chip"
+                wrap="nowrap"
+                className="enabled:hover:bg-gray-100 dark:enabled:hover:bg-zinc-700 disabled:opacity-50"
               >
                 {isRaw ? <Trans id="31U9gv" /> : <Trans id="-VGsS5" />}
-              </button>
+              </Button>
               <div className="w-[1px] self-stretch bg-gray-300 dark:bg-gray-500" />
               <Menu as="div" className="relative flex text-start ms-auto z-10">
                 <MenuButton
@@ -396,23 +402,31 @@ export function EditorToolbar({
               </Menu>
               <div className="w-[1px] self-stretch bg-gray-300 dark:bg-gray-500" />
               {loading ? (
-                <div className="px-2 flex items-center">
+                <Stack layout="row" align="center" className="px-2">
                   <LoadingSpinner />
-                </div>
+                </Stack>
               ) : (
-                <button
+                <Button
                   type="button"
                   onClick={onClose}
-                  className="px-3 text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700"
+                  variant="primaryFlat"
+                  weight="semibold"
+                  scale="xs"
+                  padding="narrow"
                 >
                   <Trans id="DPfwMq" />
-                </button>
+                </Button>
               )}
             </div>
           </ExtraFormattingRewriteActionsView>
         </div>
         {state ? (
-          <div className="absolute inset-0 flex items-center py-2">
+          <Stack
+            layout="row"
+            align="center"
+            position="absolute"
+            className="inset-0 py-2"
+          >
             <OnSubmitOnCancelView
               onSubmit={(event) => {
                 callback({
@@ -423,7 +437,7 @@ export function EditorToolbar({
               }}
               onCancel={() => setState(null)}
             />
-          </div>
+          </Stack>
         ) : null}
       </div>
     </fieldset>

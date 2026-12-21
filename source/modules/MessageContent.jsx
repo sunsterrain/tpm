@@ -337,12 +337,18 @@ function BlockView({ block }) {
   ) : block.type === ATTACHMENT_REF_TYPE ? (
     <ImageContentBlock attachmentID={block.id} />
   ) : block.type === SKILL_RESOURCE_TYPE ? (
-    <span className="inline-flex items-center gap-1 text-gray-500 dark:text-gray-400 text-xs">
+    <Text
+      as="span"
+      tone="grayMuted"
+      scale="xs"
+      gap="1"
+      className="inline-flex items-center"
+    >
       <PaperclipIcon className="w-3 h-3 flex-shrink-0" />
       <span className="break-all">
         {block.skill}/{block.path}
       </span>
-    </span>
+    </Text>
   ) : ATTACHMENT_BLOCK_TYPES.includes(block.type) ? (
     <BlockAllowPreviewView block={block} />
   ) : (
@@ -623,10 +629,10 @@ import "./MessageContentParts/ResponseCitationsToggleButtonView.jsx";
 function MessageContentView() {
   return (
     <div className="text-yellow-600 text-xs text-start">
-      <div className="font-semibold flex items-center mb-1">
+      <Stack layout="row" align="center" weight="semibold" className="mb-1">
         <WarningIcon className="inline-block me-1 w-4 h-4" />
         <Trans id="0OOM9Q" />
-      </div>
+      </Stack>
       <div>
         <Trans id="5s_HP0" />
       </div>
@@ -719,6 +725,8 @@ ${json}
     .join("");
 }
 import { createConversationMessages } from "./MessageContentParts/ConversationMessages.jsx";
+import { Text } from "./components/ui/Text.jsx";
+import { Stack } from "./components/ui/Stack.jsx";
 let ConversationMessages = createConversationMessages();
 export {
   ChatUtilitiesApi,

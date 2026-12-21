@@ -37,8 +37,8 @@ import { SettingsShortcutsKeySelectView } from "./SettingsShortcutsKeySelectView
 import { SettingsMcpSetupButtonView } from "./SettingsMcpSetupButtonView.jsx";
 import { SettingsPanelView } from "./SettingsPanelView.jsx";
 import { SettingsExtensionsLearnMoreLinkView } from "./SettingsExtensionsLearnMoreLinkView.jsx";
-import { SectionHeading } from "../components/text/Headings.jsx";
-import { SettingsDataManageSharedLinksButton } from "../components/buttons/SettingsDataManageSharedLinksButton.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function UserDataStoreRefOnStartChangeApparanceSettingsView({
   userDataStoreRef,
   onStartChangeApparanceSettings,
@@ -94,11 +94,22 @@ export function UserDataStoreRefOnStartChangeApparanceSettingsView({
                 />
                 {showManageSharedLinks ? (
                   <div className="my-4">
-                    <SectionHeading>
+                    <Text as="h3" scale="xl" weight="bold">
                       <Trans id="xMp08Q" />
-                    </SectionHeading>
-                    <SettingsDataManageSharedLinksButton
+                    </Text>
+                    <Button
+                      data-element-id="settings-data-manage-shared-links-button"
                       type="button"
+                      variant="primary"
+                      rounded="md"
+                      weight="medium"
+                      layout="inlineRow"
+                      focusRing
+                      transition="colors"
+                      scale="sm"
+                      padding="mini"
+                      disabledCursor
+                      className="mt-2"
                       onClick={onOpenManageSharedLinks}
                     >
                       <ShareOutlineIcon
@@ -108,7 +119,7 @@ export function UserDataStoreRefOnStartChangeApparanceSettingsView({
                       <span>
                         <Trans id="2Q43sq" />
                       </span>
-                    </SettingsDataManageSharedLinksButton>
+                    </Button>
                   </div>
                 ) : null}
                 <StorageStatsReportToggleButtonView />

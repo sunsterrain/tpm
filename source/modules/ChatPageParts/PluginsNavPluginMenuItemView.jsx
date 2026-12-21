@@ -7,6 +7,7 @@ import {
   hasRequiredPluginSettings,
 } from "../ChatUtilities.jsx";
 import { MenuItem } from "@headlessui/react";
+import { Stack } from "../components/ui/Stack.jsx";
 export function PluginsNavPluginMenuItemView({
   plugin,
   enabledPluginsMap,
@@ -35,8 +36,14 @@ export function PluginsNavPluginMenuItemView({
           disabled || onOpenPluginSettings(plugin);
         }}
       >
-        <div className="flex items-center justify-between gap-2 w-full">
-          <div className="flex items-center justify-center gap-2 truncate">
+        <Stack layout="row" align="center" justify="between" gap="2" fullWidth>
+          <Stack
+            layout="row"
+            align="center"
+            justify="center"
+            gap="2"
+            className="truncate"
+          >
             <PluginIcon plugin={plugin} size="size6" />
             <div className="truncate">{plugin.title}</div>
             {getPluginFunctions(plugin).find(
@@ -53,7 +60,7 @@ export function PluginsNavPluginMenuItemView({
             }) ? null : (
               <span className="w-2 h-2 bg-red-600 dark:bg-red-500 rounded-full" />
             )}
-          </div>
+          </Stack>
           <ConfigurableToggleSwitch
             data-element-id="plugins-nav-plugin-toggle"
             locked={!activatePlugins || disabled}
@@ -68,7 +75,7 @@ export function PluginsNavPluginMenuItemView({
                 }));
             }}
           />
-        </div>
+        </Stack>
       </div>
     </MenuItem>
   );

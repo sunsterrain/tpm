@@ -12,10 +12,9 @@ import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { SendButton } from "../../components/buttons/SendButton.jsx";
-import { CancelPendingSendButton } from "../../components/buttons/CancelPendingSendButton.jsx";
-import { ScreenReaderOnly } from "../../components/text/Text.jsx";
-import { ChatInputInsertSeparatorButton } from "../../components/buttons/ChatInputInsertSeparatorButton.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Button } from "../../components/ui/Button.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 export function renderSendControls({
   loading,
   edittingIndex,
@@ -38,7 +37,7 @@ export function renderSendControls({
   on: on2,
 }) {
   return (
-    <div className="flex items-center justify-end gap-1">
+    <Stack layout="row" align="center" justify="end" gap="1">
       {loading && -1 === edittingIndex && !dF2 ? (
         <ThemedButton
           theme="red"
@@ -52,15 +51,26 @@ export function renderSendControls({
         </ThemedButton>
       ) : null}
       {inert ? (
-        <div className="inline-flex rounded-md items-stretch">
-          <SendButton type="button" disabled={true}>
+        <Stack layout="inline" align="stretch" className="rounded-md">
+          <Button
+            type="button"
+            disabled={true}
+            data-element-id="send-button"
+            weight="medium"
+            layout="inlineCenter"
+            gap="1.5"
+            scale="sm"
+            padding="narrow"
+            antialiased
+            className="h-9 rounded-s-lg leading-5 text-slate-600 dark:text-slate-300 sm:px-3.5"
+          >
             <LoadingSpinner aria-hidden="true" className="h-4 w-4 shrink-0" />
             <span role="status">
               <Trans id="GxkJXS" />
               <span className="ms-1 tabular-nums">{aD2}%</span>
             </span>
-          </SendButton>
-          <CancelPendingSendButton
+          </Button>
+          <Button
             type="button"
             aria-label={i18n._({
               id: "dEgA5A",
@@ -69,14 +79,27 @@ export function renderSendControls({
             data-tooltip-content={i18n._({
               id: "dEgA5A",
             })}
+            data-element-id="cancel-pending-send-button"
             onClick={() => {
               aF2();
               requestAnimationFrame(() => rL2(true));
             }}
+            slateOutline
+            rounded="lg"
+            weight="semibold"
+            layout="inlineCenter"
+            gap="1.5"
+            transition="colors"
+            scale="sm"
+            box="9"
+            align="center"
+            antialiased
+            outlineOffset
+            className="leading-5 rounded-s-none !px-0 aspect-square border-s border-slate-300 text-slate-600 hover:bg-black/5 active:bg-black/10 dark:border-neutral-700 dark:text-slate-300 dark:hover:bg-white/10 dark:active:bg-white/15 dark:focus-visible:outline-slate-400"
           >
             <CloseIcon aria-hidden="true" className="h-4 w-4" />
-          </CancelPendingSendButton>
-        </div>
+          </Button>
+        </Stack>
       ) : loading ? (
         dF2 && -1 === edittingIndex && lF2 ? (
           <ThemedButton
@@ -92,7 +115,7 @@ export function renderSendControls({
         ) : null
       ) : edittingIndex > -1 || dF2 ? (
         <div>
-          <div className="inline-flex rounded-md items-stretch">
+          <Stack layout="inline" align="stretch" className="rounded-md">
             <ThemedButton
               size="compact"
               onClick={value}
@@ -132,9 +155,9 @@ export function renderSendControls({
                   disabled={!dF2 || inert}
                   className="data-[open]:bg-blue-800 rounded-s-none !px-0 w-9 aspect-square border-s border-black/40 disabled:border-black/5"
                 >
-                  <ScreenReaderOnly>
+                  <Text as="span" srOnly>
                     <Trans id="aR3Jrq" />
-                  </ScreenReaderOnly>
+                  </Text>
                   <ChevronUpIcon aria-hidden="true" className="h-5 w-5" />
                 </ThemedButton>
                 <MenuItems
@@ -156,7 +179,8 @@ export function renderSendControls({
                       />
                     </MenuItem>
                     <MenuItem>
-                      <ChatInputInsertSeparatorButton
+                      <Button
+                        data-element-id="chat-input-insert-separator-button"
                         onClick={() => {
                           rt2((value2) => {
                             let list = value2 + "\n----\n";
@@ -171,17 +195,26 @@ export function renderSendControls({
                             return list;
                           });
                         }}
+                        rounded="lg"
+                        weight="normal"
+                        layout="rowStart"
+                        gap="2"
+                        fullWidth
+                        scale="sm"
+                        padding="iconMd"
+                        antialiased
+                        className="text-slate-900 dark:text-white leading-5 data-[focus]:bg-slate-100 dark:data-[focus]:bg-white/20 dark:active:bg-white/25"
                       >
                         <span>
                           <Trans id="RQWuCs" />
                         </span>
-                      </ChatInputInsertSeparatorButton>
+                      </Button>
                     </MenuItem>
                   </div>
                 </MenuItems>
               </Menu>
             ) : null}
-          </div>
+          </Stack>
         </div>
       ) : null}
       {!inert && edittingIndex > -1 ? (
@@ -223,6 +256,6 @@ export function renderSendControls({
           </ThemedButton>
         </ReactJsxRuntime.Fragment>
       ) : null}
-    </div>
+    </Stack>
   );
 }

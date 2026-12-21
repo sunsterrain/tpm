@@ -4,11 +4,9 @@ import { PluginIcon } from "../../plugins/PluginIcon.jsx";
 import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { SettingsCharacterSpeechSourceSelectView } from "../SettingsCharacterSpeechSourceSelectView.jsx";
-import { Column1 } from "../../components/layout/Column.jsx";
-import { Stack2 } from "../../components/layout/Stack.jsx";
-import { RowBetween2 } from "../../components/layout/Row.jsx";
-import { AgentsEditorUnavailablePluginRemoveButton } from "../../components/buttons/AgentsEditorUnavailablePluginRemoveButton.jsx";
-import { AgentsEditorAddToolsLink } from "../../components/links/AgentsEditorAddToolsLink.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Text } from "../../components/ui/Text.jsx";
+import { TextLink } from "../../components/ui/TextLink.jsx";
 export function renderAgentsEditorAssignPluginsCheckbox({
   se: se2,
   D: D10,
@@ -28,10 +26,16 @@ export function renderAgentsEditorAssignPluginsCheckbox({
   setSpeechSettings,
 }) {
   return (
-    <Column1>
-      <p className="px-2 text-sm cursor-default text-gray-500 font-semibold">
+    <Stack layout="column" gap="1">
+      <Text
+        as="p"
+        tone="captionGray"
+        scale="sm"
+        weight="semibold"
+        className="px-2 cursor-default"
+      >
         <Trans id="T7n9gH" />
-      </p>
+      </Text>
       {se2({
         sectionCode: "assigned-tools",
         title: D10({
@@ -63,16 +67,22 @@ export function renderAgentsEditorAssignPluginsCheckbox({
             {enabled3 ? (
               <div className="space-y-5 ps-4">
                 {eC2.length > 0 ? (
-                  <Stack2>
+                  <Stack space="2">
                     <div className="text-xs font-semibold uppercase tracking-wide text-red-500">
                       <Trans id="jqzUyM" />
                       <span className="ms-1 font-medium normal-case tracking-normal">
                         ({eC2.length})
                       </span>
                     </div>
-                    <Stack2>
+                    <Stack space="2">
                       {eC2.map((item) => (
-                        <RowBetween2 key={item.id}>
+                        <Stack
+                          layout="row"
+                          align="center"
+                          justify="between"
+                          gap="2"
+                          key={item.id}
+                        >
                           <LabeledToggleSwitch
                             data-element-id="agents-editor-unavailable-plugin-checkbox"
                             data-element-key={item.id}
@@ -90,7 +100,8 @@ export function renderAgentsEditorAssignPluginsCheckbox({
                                 <span className="line-through">
                                   {item.title || item.id}
                                 </span>{" "}
-                                <AgentsEditorUnavailablePluginRemoveButton
+                                <button
+                                  data-element-id="agents-editor-unavailable-plugin-remove-button"
                                   data-element-key={item.id}
                                   type="button"
                                   onClick={() => {
@@ -102,23 +113,24 @@ export function renderAgentsEditorAssignPluginsCheckbox({
                                       return result;
                                     });
                                   }}
+                                  className="text-sm font-semibold text-red-600 hover:underline"
                                   data-tooltip-id="global"
                                   data-tooltip-content={D10({
                                     id: "jGH3eg",
                                   })}
                                 >
                                   <Trans id="t_YqKh" />
-                                </AgentsEditorUnavailablePluginRemoveButton>
+                                </button>
                               </span>
                             }
                             enabled={true}
                             setEnabled={() => {}}
                             locked={true}
                           />
-                        </RowBetween2>
+                        </Stack>
                       ))}
-                    </Stack2>
-                  </Stack2>
+                    </Stack>
+                  </Stack>
                 ) : null}
                 {allPlugins?.length > 0 ? (
                   <ReactJsxRuntime.Fragment>
@@ -150,12 +162,15 @@ export function renderAgentsEditorAssignPluginsCheckbox({
                 ) : 0 === eC2.length ? (
                   <div className="text-sm flex flex-wrap items-center justify-center gap-1.5 mx-auto text-center border border-dashed dark:border-zinc-700 p-3 rounded-md text-gray-500">
                     <Trans id="wWk1sO" />
-                    <AgentsEditorAddToolsLink
+                    <TextLink
+                      data-element-id="agents-editor-add-tools-link"
                       target="_blank"
                       href="/admin/plugins"
+                      variant="linkPlain"
+                      className="flex"
                     >
                       <Trans id="u6B27V" />
-                    </AgentsEditorAddToolsLink>
+                    </TextLink>
                   </div>
                 ) : null}
               </div>
@@ -208,6 +223,6 @@ export function renderAgentsEditorAssignPluginsCheckbox({
           </div>
         ),
       })}
-    </Column1>
+    </Stack>
   );
 }

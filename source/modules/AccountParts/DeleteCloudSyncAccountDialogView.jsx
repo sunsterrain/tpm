@@ -10,8 +10,9 @@ import { i18n as CoreI18n } from "@lingui/core";
 import { captureException } from "@sentry/browser";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { DeleteCloudSyncAccountConfirmInput } from "../components/forms/DeleteCloudSyncAccountConfirmInput.jsx";
-import { DeleteCloudSyncAccountCancelButton } from "../components/buttons/DeleteCloudSyncAccountCancelButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function DeleteCloudSyncAccountDialogView({ open, setOpen, cloudUser }) {
   let { i18n } = useLingui(),
     [isDisabled, setIsDisabled] = React.useState(false),
@@ -86,18 +87,18 @@ export function DeleteCloudSyncAccountDialogView({ open, setOpen, cloudUser }) {
       <h2 className="mt-3 mb-6 text-lg font-bold leading-6 text-red-600 text-center">
         <Trans id="jNPtQ7" />
       </h2>
-      <div className="space-y-3 text-base text-center">
+      <Stack space="3" textAlign="center" className="text-base">
         <p>
           <Trans id="ac6fgS" />
         </p>
-        <p className="font-bold">
+        <Text as="p" weight="bold">
           <Trans id="_3UNhI" />
-        </p>
+        </Text>
         <p>
           <Trans id="2xOCJW" />
         </p>
-      </div>
-      <div className="mt-6 space-y-2 text-center">
+      </Stack>
+      <Stack space="2" textAlign="center" className="mt-6">
         <p>
           <Trans
             id="uFBYYg"
@@ -106,19 +107,31 @@ export function DeleteCloudSyncAccountDialogView({ open, setOpen, cloudUser }) {
             }}
           />
         </p>
-        <DeleteCloudSyncAccountConfirmInput
+        <input
+          data-element-id="delete-cloud-sync-account-confirm-input"
           disabled={isDisabled}
           type="text"
+          className="max-w-[400px] mx-auto relative block w-full rounded-md border-0 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-blue-600 sm:py-1.5 sm:text-sm sm:leading-6 min-h-[36px] max-h-[500px] resize-none dark:bg-zinc-600 dark:text-white dark:ring-gray-500 dark:focus:ring-blue-500"
           value={value}
           onChange={(event) => {
             setValue(event.target.value);
           }}
         />
-      </div>
+      </Stack>
       {state ? (
-        <p className="my-6 text-sm text-red-500 text-center"> {state}</p>
+        <Text as="p" tone="error" scale="sm" layout="center" className="my-6">
+          {" "}
+          {state}
+        </Text>
       ) : null}
-      <div className="mt-8 text-center gap-2 flex items-center justify-center flex-col">
+      <Stack
+        layout="column"
+        align="center"
+        justify="center"
+        gap="2"
+        textAlign="center"
+        className="mt-8"
+      >
         <button
           data-element-id="delete-cloud-sync-account-confirm-button"
           onClick={handleClick}
@@ -141,13 +154,26 @@ export function DeleteCloudSyncAccountDialogView({ open, setOpen, cloudUser }) {
             </span>
           )}
         </button>
-        <DeleteCloudSyncAccountCancelButton
+        <Button
+          data-element-id="delete-cloud-sync-account-cancel-button"
           onClick={() => setOpen(false)}
           disabled={isDisabled}
+          rounded="md"
+          weight="medium"
+          layout="inlineRow"
+          gap="space1"
+          focusRing
+          transition="colors"
+          scale="sm"
+          padding="md"
+          wrap="nowrap"
+          border
+          disabledCursor
+          className="border-transparent text-gray-800 focus:ring-blue-500 disabled:bg-gray-400 dark:text-gray-200 disabled:text-white"
         >
           <Trans id="dEgA5A" />
-        </DeleteCloudSyncAccountCancelButton>
-      </div>
+        </Button>
+      </Stack>
     </AppDialog>
   );
 }

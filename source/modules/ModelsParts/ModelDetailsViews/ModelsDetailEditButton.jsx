@@ -18,11 +18,9 @@ import { Trans } from "@lingui/react";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { Row1, Row2, RowStart2 } from "../../components/layout/Row.jsx";
-import { ScreenReaderOnly } from "../../components/text/Text.jsx";
-import { Column4 } from "../../components/layout/Column.jsx";
-import { ModelsDetailJsonToggleButton } from "../../components/buttons/ModelsDetailJsonToggleButton.jsx";
-import { ModelsDetailCopyJsonButton } from "../../components/buttons/ModelsDetailCopyJsonButton.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Text } from "../../components/ui/Text.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 export function renderModelsDetailEditButton({
   modelInfo,
   isDefault,
@@ -59,29 +57,34 @@ export function renderModelsDetailEditButton({
             "flex justify-between gap-4 flex-wrap items-center",
           )}
         >
-          <RowStart2>
+          <Stack layout="row" align="center" justify="start" gap="2">
             <ModelAndProviderIcons
               model={modelInfo.id}
               defaultURL={modelInfo.iconUrl}
               size="rounded-small"
             />
-            <Row2>
-              <span className="text-sm sm:text-base font-semibold">
+            <Stack layout="row" align="center" gap="2">
+              <Text
+                as="span"
+                scale="sm"
+                weight="semibold"
+                className="sm:text-base"
+              >
                 {modelInfo.title}
-              </span>
+              </Text>
               {isDefault ? (
                 <div className="cursor-default flex items-center gap-1 ps-1.5 pe-2 py-1 bg-green-100 text-green-700 rounded-full dark:bg-green-500/20 dark:text-green-200">
                   <CheckIcon className="w-4 h-4" />
-                  <span className="text-xs font-semibold">
+                  <Text as="span" scale="xs" weight="semibold">
                     <Trans id="ovBPCi" />
-                  </span>
+                  </Text>
                 </div>
               ) : null}
-            </Row2>
-          </RowStart2>
-          <Row1>
+            </Stack>
+          </Stack>
+          <Stack layout="row" align="center" gap="1">
             {modelInfo.source || modelInfo.system ? null : (
-              <Row1>
+              <Stack layout="row" align="center" gap="1">
                 <button
                   data-element-id="models-detail-edit-button"
                   onClick={onEdit}
@@ -120,9 +123,9 @@ export function renderModelsDetailEditButton({
                 >
                   <TrashIcon className="w-5 h-5" />
                 </ConfirmationButton>
-              </Row1>
+              </Stack>
             )}
-            <div className="flex">
+            <Stack layout="row">
               {U10 ? (
                 <ThemedButton
                   data-element-id="models-detail-set-default-button"
@@ -166,9 +169,9 @@ export function renderModelsDetailEditButton({
                       size="size10"
                       className="w-fit whitespace-nowrap rounded-s-none !px-3"
                     >
-                      <ScreenReaderOnly>
+                      <Text as="span" srOnly>
                         <Trans id="2Tlx3a" />
-                      </ScreenReaderOnly>
+                      </Text>
                       <ChevronDownIcon className="w-5 h-5" />
                     </ThemedButton>
                   </MenuButton>
@@ -206,8 +209,8 @@ export function renderModelsDetailEditButton({
                   </MenuItems>
                 </Menu>
               ) : null}
-            </div>
-          </Row1>
+            </Stack>
+          </Stack>
         </div>
         <TabBar
           data-element-id="models-detail-tab-list"
@@ -219,14 +222,14 @@ export function renderModelsDetailEditButton({
       </div>
       <div className="px-4 pb-6 flex-1 overflow-y-auto custom-scrollbar">
         {selectedTab?.id === "overview" ? (
-          <Column4>
+          <Stack layout="column" gap="4">
             {modelInfo.details ? (
               <div className="text-sm text-slate-600 dark:text-slate-400">
                 {modelInfo.details}
               </div>
             ) : null}
-            <div className="text-sm">
-              <Column4>
+            <Stack textSize="sm">
+              <Stack layout="column" gap="4">
                 {[
                   {
                     label: callback({
@@ -289,23 +292,36 @@ export function renderModelsDetailEditButton({
                       ]
                     : []),
                 ].map((item) => (
-                  <div
-                    className="w-full max-w-md grid grid-cols-3 gap-4"
+                  <Stack
+                    layout="grid"
+                    gap="4"
+                    fullWidth
+                    className="max-w-md grid-cols-3"
                     key={item.label}
                   >
-                    <p className="text-slate-600 dark:text-slate-400 col-span-1">
+                    <Text as="p" tone="body" className="col-span-1">
                       {item.label}
-                    </p>
+                    </Text>
                     <div className="col-span-2">
-                      <p className="font-medium text-slate-900 dark:text-white break-words sm:break-normal">
+                      <Text
+                        as="p"
+                        tone="strong"
+                        weight="medium"
+                        className="break-words sm:break-normal"
+                      >
                         {item.value}
-                      </p>
+                      </Text>
                     </div>
-                  </div>
+                  </Stack>
                 ))}
                 {showModelPricing ? (
-                  <div className="w-full max-w-md grid grid-cols-3 gap-4">
-                    <p className="text-slate-600 dark:text-slate-400 col-span-1">
+                  <Stack
+                    layout="grid"
+                    gap="4"
+                    fullWidth
+                    className="max-w-md grid-cols-3"
+                  >
+                    <Text as="p" tone="body" className="col-span-1">
                       <Trans id="aHCEmh" />
                       <span className="text-[11px]">
                         {" "}
@@ -313,11 +329,11 @@ export function renderModelsDetailEditButton({
                           <Trans id="QRzxq5" />
                         </span>
                       </span>
-                    </p>
+                    </Text>
                     <div className="font-medium text-slate-900 dark:text-white">
                       {modelInfo?.source ? (
                         D10?.prompt || D10?.completion ? (
-                          <div className="flex items-center gap-4">
+                          <Stack layout="row" align="center" gap="4">
                             {D10?.prompt
                               ? P10({
                                   price: (1e3 * D10.prompt).toLocaleString(),
@@ -364,7 +380,7 @@ export function renderModelsDetailEditButton({
                                   id: "cache_read_price",
                                 })
                               : null}
-                          </div>
+                          </Stack>
                         ) : (
                           <Trans id="OJx3wK" />
                         )
@@ -375,7 +391,7 @@ export function renderModelsDetailEditButton({
                             <Trans id="2POOFK" />
                           ) : modelInfo?.pricePerMillionTokens?.prompt ||
                             modelInfo?.pricePerMillionTokens?.completion ? (
-                            <div className="flex items-center gap-4">
+                            <Stack layout="row" align="center" gap="4">
                               {modelInfo?.pricePerMillionTokens?.prompt
                                 ? P10({
                                     price:
@@ -396,25 +412,28 @@ export function renderModelsDetailEditButton({
                                     id: "output_price",
                                   })
                                 : null}
-                            </div>
+                            </Stack>
                           ) : (
                             <Trans id="OJx3wK" />
                           )}
                         </ReactJsxRuntime.Fragment>
                       )}
                     </div>
-                  </div>
+                  </Stack>
                 ) : null}
-                <div className="flex gap-4">
-                  <p className="text-slate-600 dark:text-slate-400 w-[139px]">
+                <Stack layout="row" gap="4">
+                  <Text as="p" tone="body" className="w-[139px]">
                     <Trans id="PpZkda" />
-                  </p>
+                  </Text>
                   <div className="grid grid-cols-2 @[550px]:grid-cols-3 gap-2">
                     {E10.map((item) => {
                       let _Views = item.icon;
                       return (
-                        <div
-                          className="flex items-center gap-2 cursor-default"
+                        <Stack
+                          layout="row"
+                          align="center"
+                          gap="2"
+                          className="cursor-default"
                           key={item.label}
                         >
                           <span
@@ -450,20 +469,23 @@ export function renderModelsDetailEditButton({
                           >
                             {item.label}
                           </span>
-                        </div>
+                        </Stack>
                       );
                     })}
                   </div>
-                </div>
+                </Stack>
                 {L10.length > 0 ? (
-                  <div className="flex gap-4">
-                    <p className="text-slate-600 dark:text-slate-400 w-[139px]">
+                  <Stack layout="row" gap="4">
+                    <Text as="p" tone="body" className="w-[139px]">
                       <Trans id="7rAV9D" />
-                    </p>
-                    <div className="flex flex-wrap gap-2">
+                    </Text>
+                    <Stack layout="wrap" gap="2">
                       {L10.map((item) => (
-                        <div
-                          className="flex items-center gap-2 cursor-default"
+                        <Stack
+                          layout="row"
+                          align="center"
+                          gap="2"
+                          className="cursor-default"
                           key={item.id}
                         >
                           <span className="p-1 rounded-md bg-green-100 dark:bg-green-800">
@@ -473,30 +495,41 @@ export function renderModelsDetailEditButton({
                               className="w-3.5 h-3.5 dark:invert"
                             />
                           </span>
-                          <span className="text-sm text-slate-900 dark:text-white">
+                          <Text as="span" tone="strong" scale="sm">
                             {item.name}
-                          </span>
-                        </div>
+                          </Text>
+                        </Stack>
                       ))}
-                    </div>
-                  </div>
+                    </Stack>
+                  </Stack>
                 ) : null}
                 {modelInfo.source || modelInfo.system ? null : (
-                  <div className="max-w-md w-full grid grid-cols-3 gap-4">
-                    <p className="text-slate-600 dark:text-slate-400 col-span-1">
+                  <Stack
+                    layout="grid"
+                    gap="4"
+                    fullWidth
+                    className="max-w-md grid-cols-3"
+                  >
+                    <Text as="p" tone="body" className="col-span-1">
                       <Trans id="XDMosx" />
-                    </p>
+                    </Text>
                     <div className="col-span-2">
-                      <ModelsDetailJsonToggleButton onClick={() => M10(!A10)}>
+                      <Button
+                        data-element-id="models-detail-json-toggle-button"
+                        onClick={() => M10(!A10)}
+                        variant="linkAuto"
+                        weight="semibold"
+                      >
                         {A10 ? <Trans id="OSyEAt" /> : <Trans id="Y6SK9K" />}
-                      </ModelsDetailJsonToggleButton>
+                      </Button>
                     </div>
-                  </div>
+                  </Stack>
                 )}
-              </Column4>
+              </Stack>
               {A10 ? (
                 <div className="mt-2 relative">
-                  <ModelsDetailCopyJsonButton
+                  <button
+                    data-element-id="models-detail-copy-json-button"
                     onClick={() => {
                       var value2;
                       value2 = JSON.stringify(modelInfo, null, 2);
@@ -506,6 +539,7 @@ export function renderModelsDetailEditButton({
                         S10(false);
                       }, 2e3));
                     }}
+                    className="absolute top-2 end-2"
                     aria-label={callback({
                       id: "kjMqSj",
                     })}
@@ -515,14 +549,14 @@ export function renderModelsDetailEditButton({
                     ) : (
                       <ClipboardIcon className="w-5 h-5" />
                     )}
-                  </ModelsDetailCopyJsonButton>
+                  </button>
                   <pre className="text-xs p-3 bg-slate-900/10 dark:bg-white/10 rounded-xl whitespace-pre-wrap w-full overflow-auto">
                     {JSON.stringify(modelInfo, null, 2)}
                   </pre>
                 </div>
               ) : null}
-            </div>
-          </Column4>
+            </Stack>
+          </Stack>
         ) : null}
         {extraTabs.map((extraTab) =>
           selectedTab?.id === extraTab.id ? (

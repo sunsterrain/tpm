@@ -9,9 +9,9 @@ import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { RowStart2 } from "../components/layout/Row.jsx";
-import { DynamicContextResultDetailsButton } from "../components/buttons/DynamicContextResultDetailsButton.jsx";
-import { MediumText } from "../components/text/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function DynamicContextResultsExpandButtonView({ results }) {
   let { i18n } = useLingui(),
     [flag, setFlag] = React.useState(false),
@@ -63,13 +63,19 @@ export function DynamicContextResultsExpandButtonView({ results }) {
           )}
         </button>
         {flag ? (
-          <div className="ms-1 p-2 text-xs space-y-1">
+          <Stack space="1" padding="2" textSize="xs" className="ms-1">
             {results.map((result2) => {
               let value3 = (
                 result2.details?.result?.length || 0
               ).toLocaleString();
               return (
-                <RowStart2 key={result2.source.id}>
+                <Stack
+                  layout="row"
+                  align="center"
+                  justify="start"
+                  gap="2"
+                  key={result2.source.id}
+                >
                   {"pending" === result2.status ? (
                     <LoadingSpinner />
                   ) : "done" === result2.status ? (
@@ -82,16 +88,22 @@ export function DynamicContextResultsExpandButtonView({ results }) {
                       ? i18n._(dynamicContextSourceLabels[result2.source.type])
                       : result2.source.type}
                   </span>
-                  <DynamicContextResultDetailsButton
+                  <Button
+                    data-element-id="dynamic-context-result-details-button"
                     data-element-key={result2.source.id}
                     onClick={() => setResult(result2)}
+                    rounded="lg"
+                    layout="rowCenter"
+                    gap="2"
+                    padding="icon"
+                    className="focus-visible:outline-slate-600 dark:focus-visible:outline-slate-400 -ms-1 hover:underline"
                   >
-                    <MediumText>
+                    <Text as="span" weight="medium">
                       {result2.source.name ||
                         CoreI18n._({
                           id: "pBfwxq",
                         })}
-                    </MediumText>
+                    </Text>
                     {result2.details?.result?.length ? (
                       <span className="text-slate-500 dark:text-white/70 text-xs">
                         <Trans
@@ -102,11 +114,11 @@ export function DynamicContextResultsExpandButtonView({ results }) {
                         />
                       </span>
                     ) : null}
-                  </DynamicContextResultDetailsButton>
-                </RowStart2>
+                  </Button>
+                </Stack>
               );
             })}
-          </div>
+          </Stack>
         ) : null}
       </div>
       <AppDialog

@@ -48,12 +48,11 @@ import "./DeepResearchDemo.jsx";
 import { WebSearchDemo } from "./WebSearchDemo.jsx";
 import { TestimonialsCarousel } from "./TestimonialsCarousel.jsx";
 import { MarketingFooter } from "./MarketingFooter.jsx";
-import { LandingTeamSolutionLink } from "../components/links/LandingTeamSolutionLink.jsx";
-import { LandingTryFreeButton } from "../components/buttons/LandingTryFreeButton.jsx";
-import { PillBadge } from "../components/surfaces/Cards.jsx";
-import { GradientDot } from "../components/surfaces/Dots.jsx";
-import { Stack2 } from "../components/layout/Stack.jsx";
-import { LandingCloseButton } from "../components/buttons/LandingCloseButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { PillBadge } from "../components/common/PillBadge.jsx";
+import { GradientDot } from "../components/common/GradientDot.jsx";
 export function LandingPage({
   open,
   setOpen,
@@ -135,7 +134,12 @@ export function LandingPage({
                           : "opacity-0 pointer-events-none",
                       )}
                     >
-                      <div className="relative w-full h-full p-2">
+                      <Stack
+                        fullWidth
+                        position="relative"
+                        padding="2"
+                        className="h-full"
+                      >
                         <div className="bg-white/20 inset-0 w-full h-full absolute -z-0 aspect-[1420/1080]" />
                         <div className="overflow-hidden shrink-0 z-10 relative aspect-[1420/1080] w-full p-2">
                           <img
@@ -146,7 +150,7 @@ export function LandingPage({
                             className="w-full aspect-[1420/1080]"
                           />
                         </div>
-                      </div>
+                      </Stack>
                     </div>
                   </div>
                 </details>
@@ -174,9 +178,19 @@ export function LandingPage({
                 )}
                 key={index}
               >
-                <div className="relative w-full h-full p-2">
+                <Stack
+                  fullWidth
+                  position="relative"
+                  padding="2"
+                  className="h-full"
+                >
                   <div className="bg-white/20 inset-0 w-full h-full absolute -z-0 aspect-[1420/1080]" />
-                  <div className="z-10 relative aspect-[1420/1080] w-full p-2">
+                  <Stack
+                    fullWidth
+                    position="relative"
+                    padding="2"
+                    className="z-10 aspect-[1420/1080]"
+                  >
                     <img
                       loading="lazy"
                       decoding="async"
@@ -184,13 +198,19 @@ export function LandingPage({
                       alt={item.text}
                       className="w-full aspect-[1420/1080]"
                     />
-                  </div>
-                </div>
+                  </Stack>
+                </Stack>
               </div>
             ))}
           </div>
         </div>
-        <div className="flex items-center justify-center mx-auto w-full">
+        <Stack
+          layout="row"
+          align="center"
+          justify="center"
+          fullWidth
+          className="mx-auto"
+        >
           <ThemedButton
             data-element-id="landing-buy-license-button"
             data-element-key="feature-showcase"
@@ -203,7 +223,7 @@ export function LandingPage({
               })}
             <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
           </ThemedButton>
-        </div>
+        </Stack>
       </div>
     );
   }
@@ -211,9 +231,14 @@ export function LandingPage({
     let { i18n, _: _10 } = useLingui();
     return (
       <section className="relative bg-neutral-900 px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-10 sm:space-y-16 text-white overflow-hidden">
-        <h2 className="text-center text-4xl sm:text-5xl font-semibold">
+        <Text
+          as="h2"
+          weight="semibold"
+          layout="center"
+          className="text-4xl sm:text-5xl"
+        >
           <Trans id="hN9FU1" />
-        </h2>
+        </Text>
         <div
           style={{
             scrollbarWidth: "thin",
@@ -270,7 +295,12 @@ export function LandingPage({
             )}
           />
           <div className="px-4 z-[60] mt-12 sm:mt-24">
-            <div className="justify-start items-center gap-x-2 md:gap-x-2 inline-flex">
+            <Stack
+              layout="inline"
+              align="center"
+              justify="start"
+              className="gap-x-2 md:gap-x-2"
+            >
               <img
                 decoding="async"
                 src="/logo.png"
@@ -288,7 +318,8 @@ export function LandingPage({
               {showFloatingTeamAd ? (
                 <ReactJsxRuntime.Fragment>
                   <div className="h-6 w-[2px] bg-gray-300" />
-                  <LandingTeamSolutionLink
+                  <a
+                    data-element-id="landing-team-solution-link"
                     target="_blank"
                     data-tooltip-id="global"
                     data-tooltip-content={_({
@@ -297,12 +328,13 @@ export function LandingPage({
                     href={localizeHref(
                       "https://custom.typingmind.com/?ref=typingmind",
                     )}
+                    className="block text-sm md:text-lg text-gray-400 font-semibold hover:text-gray-600 transition hover:border-b-blue-500 border-gray-400 hover:border-solid border-transparent border-b -mb-[2px] group"
                   >
                     <Trans id="2OR4ny" />
-                  </LandingTeamSolutionLink>
+                  </a>
                 </ReactJsxRuntime.Fragment>
               ) : null}
-            </div>
+            </Stack>
           </div>
           <div className="relative sm:mx-auto rounded-t-2xl sm:rounded-t-[45px]">
             <div className="px-4 sm:px-6 lg:px-8 pt-4 mx-auto flex flex-col gap-y-6 sm:gap-y-10">
@@ -343,7 +375,8 @@ export function LandingPage({
                   <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
                 </ThemedButton>
                 {showTryFreeButton ? (
-                  <LandingTryFreeButton
+                  <Button
+                    data-element-id="landing-try-free-button"
                     style={{
                       color: "#000",
                     }}
@@ -352,12 +385,29 @@ export function LandingPage({
                       onTryNow();
                     }}
                     theme="transparent"
+                    rounded="xl"
+                    weight="semibold"
+                    layout="inlineCenter"
+                    gap="1.5"
+                    transition="colors"
+                    scale="sm"
+                    padding="wide"
+                    align="center"
+                    antialiased
+                    outlineOffset
+                    className="text-black/80 hover:text-black hover:bg-slate-200 focus-visible:outline-slate-900 sm:text-base leading-normal disabled:text-neutral-400 disabled:bg-gray-200 h-10"
                   >
                     <Trans id="XjMylT" />
-                  </LandingTryFreeButton>
+                  </Button>
                 ) : null}
               </div>
-              <div className="flex items-center justify-center mx-auto gap-2 flex-col sm:flex-row">
+              <Stack
+                layout="column"
+                align="center"
+                justify="center"
+                gap="2"
+                className="mx-auto sm:flex-row"
+              >
                 <div className="w-[200px] aspect-[628/143]">
                   <img
                     decoding="async"
@@ -368,15 +418,20 @@ export function LandingPage({
                     })}
                   />
                 </div>
-                <p className="text-sm text-slate-600 text-start">
+                <Text
+                  as="p"
+                  scale="sm"
+                  layout="start"
+                  className="text-slate-600"
+                >
                   <Trans
                     id="POlfVr"
                     components={{
                       0: <b className="text-slate-900" />,
                     }}
                   />
-                </p>
-              </div>
+                </Text>
+              </Stack>
               <IncludeDarkModeView />
               <GradientBackdrop />
             </div>
@@ -391,18 +446,27 @@ export function LandingPage({
       })}
       <LandingSectionSpacer />
       <section className="bg-neutral-900 px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-10 sm:space-y-16 text-white">
-        <div className="space-y-3 mx-auto max-w-2xl flex flex-col gap-1">
-          <h3 className="text-2xl sm:text-3xl font-semibold text-center">
+        <Stack layout="column" gap="1" space="3" className="mx-auto max-w-2xl">
+          <Text
+            as="h3"
+            scale="xl2"
+            weight="semibold"
+            layout="center"
+            className="sm:text-3xl"
+          >
             <Trans id="EWYcuO" />
-          </h3>
-          <p className="text-sm text-slate-100">
+          </Text>
+          <Text as="p" scale="sm" className="text-slate-100">
             <Trans id="qjExl5" />
-          </p>
-        </div>
+          </Text>
+        </Stack>
         <div className="grid grid-cols-2 @[540px]:grid-cols-5 items-center justify-center mx-auto">
           {landingCustomerLogos.map((landingCustomerLogo, index) => (
-            <div
-              className="flex items-center justify-center -m-2 md:-m-4"
+            <Stack
+              layout="row"
+              align="center"
+              justify="center"
+              className="-m-2 md:-m-4"
               key={index}
             >
               <div className="w-24 sm:w-28 grayscale aspect-square">
@@ -412,7 +476,7 @@ export function LandingPage({
                   className="block w-24 sm:w-28 aspect-square"
                 />
               </div>
-            </div>
+            </Stack>
           ))}
         </div>
         <ThemedButton
@@ -429,7 +493,7 @@ export function LandingPage({
         </ThemedButton>
       </section>
       <div className="py-32 bg-slate-50 px-4 sm:px-6 lg:px-8 mx-auto space-y-10 sm:space-y-16">
-        <div className="gap-4 flex flex-col items-center justify-center">
+        <Stack layout="column" align="center" justify="center" gap="4">
           <PillBadge>
             <GradientDot />
             <Trans id="I-dkiT" />
@@ -452,10 +516,10 @@ export function LandingPage({
               }}
             />
           </h2>
-          <p className="text-slate-700 text-base">
+          <Text as="p" scale="base" className="text-slate-700">
             <Trans id="CtE3I_" />
-          </p>
-        </div>
+          </Text>
+        </Stack>
         <FeatureGrid className="@[1000px]:auto-rows-[7.2rem] !gap-6">
           <ContentSectionClassNameTitleSectionClassNameView
             title={_({
@@ -818,7 +882,9 @@ export function LandingPage({
               >
                 <item.icon className="text-blue-600 w-4 h-4 shrink-0 md:w-5 md:h-5" />
                 <span className="sm:block hidden">{item.text}</span>
-                <span className="block sm:hidden">{item.shorterText}</span>
+                <Text as="span" block className="sm:hidden">
+                  {item.shorterText}
+                </Text>
               </li>
             ))}
           </ul>
@@ -840,19 +906,24 @@ export function LandingPage({
       <LandingSectionSpacer />
       <div className="px-4 sm:px-6 lg:px-8 mx-auto space-y-10 max-w-6xl">
         <div className="grid grid-cols-1 @[860px]:grid-cols-2 gap-10 sm:gap-16">
-          <div className="gap-4 flex flex-col">
+          <Stack layout="column" gap="4">
             <PillBadge>
               <GradientDot />
               <Trans id="nKiOIS" />
             </PillBadge>
-            <h2 className="text-start text-5xl sm:text-6xl font-semibold">
+            <Text
+              as="h2"
+              weight="semibold"
+              layout="start"
+              className="text-5xl sm:text-6xl"
+            >
               <Trans
                 id="WydMIq"
                 components={{
                   0: <span className="inline-block" />,
                 }}
               />
-            </h2>
+            </Text>
             <div className="ms-8 @[860px]:block hidden w-[300px] aspect-square">
               <img
                 loading="lazy"
@@ -860,7 +931,7 @@ export function LandingPage({
                 src="/assets/landing-page/McnjaoL.webp"
               />
             </div>
-          </div>
+          </Stack>
           <div className="flex flex-col gap-8 @[860px]:mt-16">
             {[
               {
@@ -891,13 +962,13 @@ export function LandingPage({
                 }),
               },
             ].map((item, index) => (
-              <div className="text-start flex flex-col gap-1" key={index}>
+              <Stack layout="column" gap="1" className="text-start" key={index}>
                 <item.icon className="text-slate-500 w-5 h-5 shrink-0" />
                 <h5 className="text-2xl sm:text-3xl font-medium">
                   {item.title}
                 </h5>
                 <p className="text-slate-600">{item.description}</p>
-              </div>
+              </Stack>
             ))}
           </div>
         </div>
@@ -919,23 +990,23 @@ export function LandingPage({
         id="home-customers-reviews"
         className="px-4 sm:px-6 lg:px-8 mx-auto space-y-10 max-w-6xl"
       >
-        <div className="text-start gap-4 flex flex-col">
+        <Stack layout="column" gap="4" className="text-start">
           <PillBadge>
             <GradientDot />
             <Trans id="VUZDlr" />
           </PillBadge>
           <div className="grid grid-cols-1 md:grid-cols-2 items-center justify-between gap-5 md:gap-10">
-            <Stack2>
+            <Stack space="2">
               <h2 className="text-5xl sm:text-6xl font-semibold">
                 <Trans id="43OfE5" />
               </h2>
-              <p className="text-slate-700 text-base">
+              <Text as="p" scale="base" className="text-slate-700">
                 <Trans id="xigP7E" />
-              </p>
-            </Stack2>
+              </Text>
+            </Stack>
             <IncludeDarkModeView size="small" />
           </div>
-        </div>
+        </Stack>
         <TestimonialsCarousel />
         <ThemedButton
           data-element-id="landing-buy-license-button"
@@ -999,9 +1070,13 @@ export function LandingPage({
                     >
                       {callback()}
                     </DialogPanel>
-                    <LandingCloseButton onClick={() => setOpen(false)}>
+                    <button
+                      data-element-id="landing-close-button"
+                      className="fixed end-0 lg:end-8 xl:end-20 top-6 p-1 sm:p-0.5 sm:top-8 text-slate-50 z-10 text-sm bg-gray-900 rounded-s-lg sm:rounded-lg"
+                      onClick={() => setOpen(false)}
+                    >
                       <SmallCloseIcon className="w-6 h-6 shrink-0" />
-                    </LandingCloseButton>
+                    </button>
                   </Viewport>
                   <ScrollAreaScrollbar
                     className="flex touch-none p-0.5 rounded-full bg-gray-100 transition-colors duration-150 ease-out hover:bg-gray-200 data-[orientation=vertical]:w-2.5 data-[orientation=horizontal]:flex-col data-[orientation=horizontal]:h-2.5 dark:bg-transparent"

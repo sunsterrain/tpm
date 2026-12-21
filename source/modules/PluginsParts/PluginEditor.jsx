@@ -32,7 +32,7 @@ import "./PluginsOauthDocsLinkView.jsx";
 import "./PluginFunctions.jsx";
 import "./PluginsJsonDocsLinkView.jsx";
 import { PluginsPreviewSettingsButtonView } from "./PluginsPreviewSettingsButtonView.jsx";
-import { WrappingRow2 } from "../components/layout/Row.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function PluginEditor({
   plugin,
   onCanceled,
@@ -327,7 +327,7 @@ export function PluginEditor({
     };
   return (
     <div className="space-y-6 px-0.5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <Stack layout="wrap" align="center" justify="between" gap="3">
         <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-slate-600 dark:text-slate-400">
           <OpenBookIcon className="w-4 h-4 shrink-0" />
           <span>
@@ -344,9 +344,9 @@ export function PluginEditor({
           </a>
         </div>
         {isAdmin ? (
-          <WrappingRow2>
+          <Stack layout="wrap" align="center" gap="2">
             {error ? <div className={ERROR_NOTICE_CLASS}>{error}</div> : null}
-            <WrappingRow2>
+            <Stack layout="wrap" align="center" gap="2">
               {plugin.system ? (
                 <span className={WARNING_NOTICE_CLASS}>
                   <Trans id="XmhWD2" />
@@ -386,11 +386,11 @@ export function PluginEditor({
                   </ThemedButton>
                 </ReactJsxRuntime.Fragment>
               )}
-            </WrappingRow2>
-          </WrappingRow2>
+            </Stack>
+          </Stack>
         ) : (
           <ReactJsxRuntime.Fragment>
-            <WrappingRow2>
+            <Stack layout="wrap" align="center" gap="2">
               {isSystemPlugin && !plugin.internalPlugin ? (
                 <ConfirmationButton
                   data-element-id="plugins-editor-duplicate-button"
@@ -441,7 +441,7 @@ export function PluginEditor({
                   </span>
                 </ThemedButton>
               )}
-            </WrappingRow2>
+            </Stack>
             {error ? (
               <div className={joinClassNames(ERROR_NOTICE_CLASS, "w-full")}>
                 {error}
@@ -449,7 +449,7 @@ export function PluginEditor({
             ) : null}
           </ReactJsxRuntime.Fragment>
         )}
-      </div>
+      </Stack>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
         {renderPluginsEditorModeTab({
           isSystemPlugin,
@@ -497,14 +497,27 @@ export function PluginEditor({
           extraHTTPActionVariables,
         })}
         <div className="w-full min-h-[calc(100vh-50px)] pb-2">
-          <div className="flex flex-col h-full gap-4">
+          <Stack layout="column" gap="4" className="h-full">
             <div className="text-base font-semibold text-slate-900 dark:text-white">
               <Trans id="A7RLct" />
             </div>
             {plugin2 ? (
-              <div className="relative flex-1 min-h-[calc(100vh-50px)]">
+              <Stack
+                grow
+                position="relative"
+                className="min-h-[calc(100vh-50px)]"
+              >
                 {value8 ? (
-                  <div className="absolute inset-0 z-10 flex flex-wrap items-center justify-center gap-3 rounded-xl bg-white/60 dark:bg-black/60 backdrop-blur-sm text-sm">
+                  <Stack
+                    layout="wrap"
+                    align="center"
+                    justify="center"
+                    gap="3"
+                    position="absolute"
+                    rounded="xl"
+                    textSize="sm"
+                    className="inset-0 z-10 bg-white/60 dark:bg-black/60 backdrop-blur-sm"
+                  >
                     <span className="font-semibold text-amber-600 dark:text-amber-400">
                       <Trans id="ZSVW8C" />
                     </span>
@@ -518,15 +531,23 @@ export function PluginEditor({
                         <Trans id="HpK_8d" />
                       </span>
                     </ThemedButton>
-                  </div>
+                  </Stack>
                 ) : null}
                 <PluginsPreviewSettingsButtonView
                   plugin={plugin2}
                   key={state}
                 />
-              </div>
+              </Stack>
             ) : (
-              <div className="flex-1 min-h-[calc(100vh-50px)] flex flex-col items-center justify-center gap-3 rounded-xl bg-slate-100 dark:bg-white/10 p-6">
+              <Stack
+                layout="column"
+                align="center"
+                justify="center"
+                gap="3"
+                grow
+                rounded="xl"
+                className="min-h-[calc(100vh-50px)] bg-slate-100 dark:bg-white/10 p-6"
+              >
                 <ThemedButton
                   data-element-id="plugins-editor-show-preview-button"
                   theme="slate"
@@ -534,9 +555,9 @@ export function PluginEditor({
                 >
                   <Trans id="Ytze2W" />
                 </ThemedButton>
-              </div>
+              </Stack>
             )}
-          </div>
+          </Stack>
         </div>
       </div>
     </div>

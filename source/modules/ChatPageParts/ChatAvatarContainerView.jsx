@@ -6,7 +6,6 @@ import {
 } from "../MessageContent.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { GroupExpandedView } from "./GroupExpandedView.jsx";
-import { ChatAvatarContainer } from "../components/layout/ChatAvatarContainer.jsx";
 export function ChatAvatarContainerView({
   messages,
   loading,
@@ -98,9 +97,12 @@ export function ChatAvatarContainerView({
                 }}
               >
                 {showAvatar && !callback2Result && renderAvatar ? (
-                  <ChatAvatarContainer>
+                  <div
+                    data-element-id="chat-avatar-container"
+                    className="absolute top-2 start-2"
+                  >
                     {renderAvatar(isMissing ? void 0 : value2.message)}
-                  </ChatAvatarContainer>
+                  </div>
                 ) : null}
                 <GroupExpandedView
                   group={item}

@@ -3,11 +3,10 @@ import * as React from "react";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { Column1Y } from "../components/layout/Column.jsx";
-import { RowStart2 } from "../components/layout/Row.jsx";
-import { OutputCustomInstructionsSettingTitle } from "../components/forms/OutputCustomInstructionsSettingTitle.jsx";
-import { OrangeDot } from "../components/surfaces/Dots.jsx";
-import { OutputCustomInstructionsResetButton } from "../components/buttons/OutputCustomInstructionsResetButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+import { OrangeDot } from "../components/common/OrangeDot.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function OutputCustomInstructionsSettingContainerView({
   outputCustomInstructions,
   setOutputCustomInstructions,
@@ -16,25 +15,46 @@ export function OutputCustomInstructionsSettingContainerView({
   let value = React.useId(),
     matches = "" !== outputCustomInstructions.trim();
   return (
-    <Column1Y data-element-id="output-custom-instructions-setting-container">
-      <RowStart2 data-element-id="output-custom-instructions-setting-header">
-        <OutputCustomInstructionsSettingTitle htmlFor={value}>
+    <Stack
+      data-element-id="output-custom-instructions-setting-container"
+      layout="column"
+      className="gap-y-1"
+    >
+      <Stack
+        data-element-id="output-custom-instructions-setting-header"
+        layout="row"
+        align="center"
+        justify="start"
+        gap="2"
+      >
+        <FieldLabel
+          data-element-id="output-custom-instructions-setting-title"
+          htmlFor={value}
+          tone="strong"
+          scale="base"
+          weight="semibold"
+          leading="normal"
+        >
           <Trans id="FRVFFv" />
-        </OutputCustomInstructionsSettingTitle>
+        </FieldLabel>
         {matches ? (
           <ReactJsxRuntime.Fragment>
             <OrangeDot />
-            <OutputCustomInstructionsResetButton
+            <Button
               type="button"
+              data-element-id="output-custom-instructions-reset-button"
               onClick={() => {
                 setOutputCustomInstructions("");
               }}
+              variant="linkSoft"
+              weight="semibold"
+              scale="sm"
             >
               <Trans id="OfhWJH" />
-            </OutputCustomInstructionsResetButton>
+            </Button>
           </ReactJsxRuntime.Fragment>
         ) : null}
-      </RowStart2>
+      </Stack>
       <StyledTextarea
         id={value}
         data-element-id="output-custom-instructions-setting-input"
@@ -49,6 +69,6 @@ export function OutputCustomInstructionsSettingContainerView({
         })}
         className="py-2"
       />
-    </Column1Y>
+    </Stack>
   );
 }

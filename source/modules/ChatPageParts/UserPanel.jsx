@@ -30,20 +30,10 @@ import { LicenseUserUpgradeButtonView } from "./LicenseUserUpgradeButtonView.jsx
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { LanguageButtonView } from "./LanguageButtonView.jsx";
 import { OrganizationLogin } from "./OrganizationLogin.jsx";
-import { UserPanelAvatarButton } from "../components/buttons/UserPanelAvatarButton.jsx";
-import { ScreenReaderOnly } from "../components/text/Text.jsx";
-import { UserPanelAccountButton } from "../components/buttons/UserPanelAccountButton.jsx";
-import { UserPanelOrgLoginButton } from "../components/buttons/UserPanelOrgLoginButton.jsx";
-import { UserPanelBackupSyncButton } from "../components/buttons/UserPanelBackupSyncButton.jsx";
-import { UserPanelCloudLoginButton } from "../components/buttons/UserPanelCloudLoginButton.jsx";
-import { Row2, RowBetween2, RowCentered2 } from "../components/layout/Row.jsx";
-import { SidebarMenuButton } from "../components/buttons/MenuButtons.jsx";
-import { UserPanelAppsLink } from "../components/links/UserPanelAppsLink.jsx";
-import { UserPanelTeamsLink } from "../components/links/UserPanelTeamsLink.jsx";
-import { UserPanelContactLink } from "../components/links/UserPanelContactLink.jsx";
-import { UnderlineLink } from "../components/links/Links.jsx";
-import { UserPanelClearDataConfirmButton } from "../components/buttons/UserPanelClearDataConfirmButton.jsx";
-import { PrimaryButtonSmall } from "../components/buttons/PrimaryButtons.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { TextLink } from "../components/ui/TextLink.jsx";
 export function UserPanel({
   hostConfig,
   setOpenBackupSync,
@@ -89,15 +79,24 @@ export function UserPanel({
     name = hostConfig?.name;
   return hostConfig ? (
     <div>
-      <div className="p-4">
-        <div className="flex items-center justify-between gap-4 ">
-          <div className="flex items-center justify-start gap-4">
-            <UserPanelAvatarButton>
+      <Stack padding="4">
+        <Stack layout="row" align="center" justify="between" gap="4">
+          <Stack layout="row" align="center" justify="start" gap="4">
+            <Button
+              data-element-id="user-panel-avatar-button"
+              rounded="xl"
+              layout="inlineCenter"
+              gap="1.5"
+              padding="icon"
+              box="square"
+              cursor="default"
+              className="h-11 md:h-14 px-0.5 md:py-2 flex-col bg-white/20 focus:outline-0"
+            >
               <UserProfileImageView />
-              <ScreenReaderOnly>
+              <Text as="span" srOnly>
                 <Trans id="7PzzBU" />
-              </ScreenReaderOnly>
-            </UserPanelAvatarButton>
+              </Text>
+            </Button>
             {managed ? (
               <UserView user={user2} />
             ) : (
@@ -107,7 +106,7 @@ export function UserPanel({
                 onUpgradeClick={() => setOpenBuy(true)}
               />
             )}
-          </div>
+          </Stack>
           {value ? (
             flag ? (
               <span className="text-white/50">
@@ -131,23 +130,45 @@ export function UserPanel({
               </ConfirmationButton>
             )
           ) : null}
-        </div>
+        </Stack>
         <div className="space-y-2 mt-4">
           {managed ? (
             user2 ? (
-              <UserPanelAccountButton
+              <Button
+                data-element-id="user-panel-account-button"
                 onClick={() => setOpenAccountPopup("profile")}
+                variant="glass"
+                rounded="md"
+                layout="rowBetween"
+                gap="2"
+                fullWidth
+                transition="colors"
+                padding="md"
+                align="start"
+                cursor="default"
               >
-                <span className="flex items-center justify-start gap-2">
+                <Text as="span" layout="rowStart" gap="2">
                   <UserOutlineIcon className="h-4 w-4 text-gray-300" />
                   <span>
                     <Trans id="AeXO77" />
                   </span>
-                </span>
-              </UserPanelAccountButton>
+                </Text>
+              </Button>
             ) : _ ? (
-              <UserPanelOrgLoginButton onClick={() => setIsOpen2(true)}>
-                <span className="flex items-center justify-start gap-2">
+              <Button
+                data-element-id="user-panel-org-login-button"
+                onClick={() => setIsOpen2(true)}
+                variant="glass"
+                rounded="md"
+                layout="rowBetween"
+                gap="2"
+                fullWidth
+                transition="colors"
+                padding="md"
+                align="start"
+                cursor="default"
+              >
+                <Text as="span" layout="rowStart" gap="2">
                   <span>→</span>
                   <span>
                     <Trans
@@ -157,71 +178,123 @@ export function UserPanel({
                       }}
                     />
                   </span>
-                </span>
-              </UserPanelOrgLoginButton>
+                </Text>
+              </Button>
             ) : null
           ) : null}
           {isMissing ? (
             cloudTokenPayload?.user ? (
               <div className="w-full text-white/80 rounded-md bg-white/10 flex items-center justify-between gap-0">
-                <UserPanelBackupSyncButton
+                <Button
+                  data-element-id="user-panel-backup-sync-button"
                   onClick={() => setOpenBackupSync(true)}
+                  rounded="md"
+                  layout="rowStart"
+                  gap="2"
+                  transition="colors"
+                  padding="md"
+                  align="start"
+                  cursor="default"
+                  grow
+                  className="hover:bg-white/20"
                 >
                   <CloudFilledIcon className="h-4 w-4 text-blue-500" />
                   <span>
                     <Trans id="l51yT8" />
                   </span>
-                </UserPanelBackupSyncButton>
-                <span className="flex items-center gap-1 w-10 h-8 justify-center">
+                </Button>
+                <Text
+                  as="span"
+                  layout="row"
+                  gap="1"
+                  className="w-10 h-8 justify-center"
+                >
                   <WorkspaceQuickSyncButtonView />
                   <SyncStatusIndicator />
-                </span>
+                </Text>
               </div>
             ) : (
-              <UserPanelCloudLoginButton
+              <Button
+                data-element-id="user-panel-cloud-login-button"
                 onClick={() => setOpenCloudLoginPopup(true)}
+                variant="glass"
+                rounded="md"
+                layout="rowBetween"
+                gap="2"
+                fullWidth
+                transition="colors"
+                padding="md"
+                align="start"
+                cursor="default"
               >
-                <span className="flex items-center justify-start gap-2">
+                <Text as="span" layout="rowStart" gap="2">
                   <CloudFilledIcon className="h-4 w-4 text-blue-500" />
                   <span>
                     <Trans id="5z2_lU" />
                   </span>
-                </span>
+                </Text>
                 <SyncStatusIndicator />
-              </UserPanelCloudLoginButton>
+              </Button>
             )
           ) : null}
           {showLicenseKeyButton || showAPIKeysButton ? (
-            <RowCentered2>
+            <Stack layout="row" align="center" justify="center" gap="2">
               {showLicenseKeyButton ? (
-                <SidebarMenuButton
+                <Button
                   data-element-id="user-panel-license-key-button"
                   onClick={() => setOpenBuy(true)}
+                  variant="glass"
+                  rounded="md"
+                  layout="rowStart"
+                  gap="2"
+                  fullWidth
+                  transition="colors"
+                  padding="md"
+                  align="start"
+                  cursor="default"
                 >
                   <UnlockIcon className="h-4 w-4 text-orange-500" />
                   <span>
                     <Trans id="4o_F78" />
                   </span>
-                </SidebarMenuButton>
+                </Button>
               ) : null}
               {showAPIKeysButton ? (
-                <SidebarMenuButton
+                <Button
                   data-element-id="user-panel-api-keys-button"
                   onClick={() => setOpenAPIKeysPopup(true)}
+                  variant="glass"
+                  rounded="md"
+                  layout="rowStart"
+                  gap="2"
+                  fullWidth
+                  transition="colors"
+                  padding="md"
+                  align="start"
+                  cursor="default"
                 >
                   <KeyIcon className="h-4 w-4 text-yellow-500" />
                   <span>
                     <Trans id="FfSJ1Y" />
                   </span>
-                </SidebarMenuButton>
+                </Button>
               ) : null}
-            </RowCentered2>
+            </Stack>
           ) : null}
           {hostConfig.hosted || hostConfig.managed ? null : (
-            <Row2>
-              <SidebarMenuButton
+            <Stack layout="row" align="center" gap="2">
+              <Button
                 data-element-id="user-panel-support-button"
                 onClick={() => setOpenSupportPopup(true)}
+                variant="glass"
+                rounded="md"
+                layout="rowStart"
+                gap="2"
+                fullWidth
+                transition="colors"
+                padding="md"
+                align="start"
+                cursor="default"
               >
                 <InfoCircleIcon className="h-4 w-4 text-gray-300 shrink-0" />
                 <span>
@@ -231,27 +304,34 @@ export function UserPanel({
                     <Trans id="kYLxGT" />
                   )}
                 </span>
-              </SidebarMenuButton>
+              </Button>
               {licensePayload?.payload?.plan && (
-                <UserPanelAppsLink href="/apps" target="_blank">
+                <a
+                  data-element-id="user-panel-apps-link"
+                  href="/apps"
+                  target="_blank"
+                  className="cursor-default px-4 py-2 w-full text-white/80 rounded-md text-start hover:bg-white/20 transition-colors bg-white/10 flex items-center justify-start gap-2"
+                >
                   <InstallDesktopIcon className="h-4 w-4 text-gray-300 shrink-0" />
                   <Trans id="n4vt3Q" />
-                </UserPanelAppsLink>
+                </a>
               )}
-            </Row2>
+            </Stack>
           )}
           {hostConfig.hosted || hostConfig.managed ? null : (
-            <Row2>
-              <UserPanelTeamsLink
+            <Stack layout="row" align="center" gap="2">
+              <a
+                data-element-id="user-panel-teams-link"
                 href="https://custom.typingmind.com?utm_source=tm_for_team"
                 target="_blank"
+                className="cursor-default px-4 py-2 w-full text-white/80 rounded-md text-start hover:bg-white/20 transition-colors bg-white/10 flex items-center justify-start gap-2"
               >
                 <img src="/logo.png" className="h-4 w-4 rounded-sm" />
                 <span>
                   <Trans id="qKkQ0P" />
                 </span>
-              </UserPanelTeamsLink>
-            </Row2>
+              </a>
+            </Stack>
           )}
           {hostConfig.hosted ? (
             hostConfig?.links?.supportIframeURL ? (
@@ -263,10 +343,10 @@ export function UserPanel({
             ) : null
           ) : null}
         </div>
-      </div>
+      </Stack>
       <hr className="border-white/20" />
-      <div className="p-4">
-        <RowBetween2>
+      <Stack padding="4">
+        <Stack layout="row" align="center" justify="between" gap="2">
           <div className="text-[11px] leading-4">
             <div className="text-white/50 font-normal text-start">
               {hostConfig.hosted ? (
@@ -284,129 +364,146 @@ export function UserPanel({
               {hostConfig.hosted ? null : (
                 <ReactJsxRuntime.Fragment>
                   {" | "}
-                  <UserPanelContactLink href="/contact" target="_blank">
+                  <TextLink
+                    data-element-id="user-panel-contact-link"
+                    variant="hoverUnderline"
+                    className="font-normal"
+                    href="/contact"
+                    target="_blank"
+                  >
                     <Trans id="jfC_xh" />
-                  </UserPanelContactLink>
+                  </TextLink>
                 </ReactJsxRuntime.Fragment>
               )}
             </div>
             {hostConfig.hosted ? (
               <div className="text-white/50">
-                <UnderlineLink
+                <TextLink
                   data-element-id="user-panel-privacy-link"
+                  variant="hoverUnderline"
                   href={hostConfig?.links?.privacy || "#"}
                   target="_blank"
                 >
                   <Trans id="rjGI_Q" />
-                </UnderlineLink>
+                </TextLink>
                 {" | "}
-                <UnderlineLink
+                <TextLink
                   data-element-id="user-panel-terms-link"
+                  variant="hoverUnderline"
                   href={hostConfig?.links?.terms || "#"}
                   target="_blank"
                 >
                   <Trans id="4Y5H-g" />
-                </UnderlineLink>
+                </TextLink>
                 {hostConfig?.links?.faqs ? (
                   <ReactJsxRuntime.Fragment>
                     {" | "}
-                    <UnderlineLink
+                    <TextLink
                       data-element-id="user-panel-faqs-link"
+                      variant="hoverUnderline"
                       href={hostConfig?.links?.faqs || "#"}
                       target="_blank"
                     >
                       <Trans id="aJ4pMe" />
-                    </UnderlineLink>
+                    </TextLink>
                   </ReactJsxRuntime.Fragment>
                 ) : null}
                 {hostConfig?.links?.docs ? (
                   <ReactJsxRuntime.Fragment>
                     {" | "}
-                    <UnderlineLink
+                    <TextLink
                       data-element-id="user-panel-docs-link"
+                      variant="hoverUnderline"
                       href={hostConfig?.links?.docs || "#"}
                       target="_blank"
                     >
                       <Trans id="TbjyhA" />
-                    </UnderlineLink>
+                    </TextLink>
                   </ReactJsxRuntime.Fragment>
                 ) : null}
                 {hostConfig?.links?.contact ? (
                   <ReactJsxRuntime.Fragment>
                     {" | "}
-                    <UnderlineLink
+                    <TextLink
                       data-element-id="user-panel-contact-link"
+                      variant="hoverUnderline"
                       href={hostConfig?.links?.contact || "#"}
                       target="_blank"
                     >
                       <Trans id="jfC_xh" />
-                    </UnderlineLink>
+                    </TextLink>
                   </ReactJsxRuntime.Fragment>
                 ) : null}
                 {hostConfig?.links?.about ? (
                   <ReactJsxRuntime.Fragment>
                     {" | "}
-                    <UnderlineLink
+                    <TextLink
                       data-element-id="user-panel-about-link"
+                      variant="hoverUnderline"
                       href={hostConfig?.links?.about || "#"}
                       target="_blank"
                     >
                       <Trans id="uyJsf6" />
-                    </UnderlineLink>
+                    </TextLink>
                   </ReactJsxRuntime.Fragment>
                 ) : null}
                 {hostConfig.managed ? (
                   hostConfig?.links?.admin === false ? null : (
                     <ReactJsxRuntime.Fragment>
                       {" | "}
-                      <UnderlineLink
+                      <TextLink
                         data-element-id="user-panel-admin-link"
+                        variant="hoverUnderline"
                         href="/admin"
                         target="_blank"
                       >
                         <Trans id="U3pytU" />
-                      </UnderlineLink>
+                      </TextLink>
                     </ReactJsxRuntime.Fragment>
                   )
                 ) : null}
               </div>
             ) : (
               <div className="text-white/50 text-start font-normal">
-                <UnderlineLink
+                <TextLink
                   data-element-id="user-panel-privacy-link"
+                  variant="hoverUnderline"
                   href="/privacy"
                   target="_blank"
                 >
                   <Trans id="rjGI_Q" />
-                </UnderlineLink>
+                </TextLink>
                 {" | "}
-                <UnderlineLink
+                <TextLink
                   data-element-id="user-panel-terms-link"
+                  variant="hoverUnderline"
                   href="/terms"
                   target="_blank"
                 >
                   <Trans id="4Y5H-g" />
-                </UnderlineLink>
+                </TextLink>
                 {" | "}
-                <UnderlineLink
+                <TextLink
                   data-element-id="user-panel-faqs-link"
+                  variant="hoverUnderline"
                   href="/faqs"
                   target="_blank"
                 >
                   <Trans id="aJ4pMe" />
-                </UnderlineLink>
+                </TextLink>
                 {" | "}
-                <UnderlineLink
+                <TextLink
                   data-element-id="user-panel-docs-link"
+                  variant="hoverUnderline"
                   href="https://docs.typingmind.com"
                   target="_blank"
                 >
                   <Trans id="TbjyhA" />
-                </UnderlineLink>
+                </TextLink>
               </div>
             )}
           </div>
-          <RowCentered2>
+          <Stack layout="row" align="center" justify="center" gap="2">
             {isChatFeatureEnabled(
               "changeUILanguage",
               hostConfig.chatFeatures,
@@ -414,9 +511,9 @@ export function UserPanel({
               <LanguageButtonView />
             ) : null}
             <DarkModeButtonView />
-          </RowCentered2>
-        </RowBetween2>
-      </div>
+          </Stack>
+        </Stack>
+      </Stack>
       <AppDialog
         data-element-id="user-panel-clear-data-dialog"
         open={isOpen}
@@ -429,30 +526,47 @@ export function UserPanel({
         <div className="my-4">
           <Trans id="LjgHYd" />
         </div>
-        <div className="flex items-center justify-center gap-2 flex-wrap">
-          <UserPanelClearDataConfirmButton
+        <Stack layout="wrap" align="center" justify="center" gap="2">
+          <Button
+            data-element-id="user-panel-clear-data-confirm-button"
             onClick={async () => {
               await clearAllLocalData();
               window.location.reload();
             }}
             type="submit"
+            variant="danger"
+            rounded="md"
+            weight="medium"
+            layout="inlineRow"
+            gap="2"
+            focusRing
+            scale="sm"
+            padding="compact"
           >
             <span>
               <Trans id="DmiLNr" />
             </span>
-          </UserPanelClearDataConfirmButton>
-          <PrimaryButtonSmall
+          </Button>
+          <Button
             data-element-id="user-panel-clear-data-cancel-button"
             onClick={() => {
               setIsOpen(false);
             }}
             type="submit"
+            variant="primary"
+            rounded="md"
+            weight="medium"
+            layout="inlineRow"
+            gap="2"
+            focusRing
+            scale="sm"
+            padding="compact"
           >
             <span>
               <Trans id="15ZLRx" />
             </span>
-          </PrimaryButtonSmall>
-        </div>
+          </Button>
+        </Stack>
       </AppDialog>
       <AppDialog
         data-element-id="user-panel-org-login-dialog"
@@ -460,14 +574,20 @@ export function UserPanel({
         setOpen={setIsOpen2}
         showCloseButton={false}
       >
-        <h2 className="text-lg text-center mb-4 font-semibold">
+        <Text
+          as="h2"
+          scale="lg"
+          weight="semibold"
+          layout="center"
+          className="mb-4"
+        >
           <Trans
             id="BmQS0i"
             values={{
               workspaceName: name,
             }}
           />
-        </h2>
+        </Text>
         <OrganizationLogin
           hostConfig={hostConfig}
           onLoggedIn={() => {

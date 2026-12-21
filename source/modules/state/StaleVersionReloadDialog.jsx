@@ -12,7 +12,8 @@ import {
   hasActiveGenerations,
   ChatGenerationEvents__,
 } from "../chat/ChatGenerationEvents.jsx";
-import { PlainColumn } from "../components/layout/Column.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 let StaleVersionReloadDialogApi;
 let callback = (text) =>
   "string" == typeof text && "" !== text && "DEV" !== text;
@@ -265,15 +266,15 @@ function StaleVersionReloadDialog() {
           <Trans id="zBrSTo" />
         </DialogTitle>
         <Description className="space-y-2 text-sm font-normal text-slate-600 dark:text-slate-400">
-          <span className="block">
+          <Text as="span" block>
             <Trans id="dFIPb8" />
-          </span>
-          <span className="block" aria-live="polite">
+          </Text>
+          <Text as="span" block aria-live="polite">
             {flag ? <Trans id="zdoxn9" /> : <Trans id="vBdqsN" />}
-          </span>
+          </Text>
         </Description>
       </div>
-      <PlainColumn>
+      <Stack layout="column">
         <ThemedButton
           ref={ref3}
           data-element-id="stale-version-reload-button"
@@ -289,7 +290,7 @@ function StaleVersionReloadDialog() {
           ) : null}
           {flag2 ? <Trans id="zfx4nP" /> : <Trans id="tF5Smn" />}
         </ThemedButton>
-      </PlainColumn>
+      </Stack>
     </AppDialog>
   );
 }

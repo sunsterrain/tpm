@@ -3,8 +3,8 @@ import { AlertTriangleIcon } from "../icons/ReactIconsThreeGlyphPack.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { RowStart2 } from "../components/layout/Row.jsx";
-import { LicenseUserUpgradeButton } from "../components/buttons/LicenseUserUpgradeButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function LicenseUserUpgradeButtonView({
   licensePayload,
   cloudTokenPayload,
@@ -12,8 +12,15 @@ export function LicenseUserUpgradeButtonView({
 }) {
   return (
     <div>
-      <div className="text-white/80 font-semibold inline-flex items-center justify-start gap-2 flex-wrap">
-        <RowStart2>
+      <Stack
+        layout="inline"
+        align="center"
+        justify="start"
+        gap="2"
+        weight="semibold"
+        className="text-white/80 flex-wrap"
+      >
+        <Stack layout="row" align="center" justify="start" gap="2">
           {licensePayload?.payload?.plan ? (
             <div className="truncate">
               <span className="capitalize">
@@ -29,18 +36,30 @@ export function LicenseUserUpgradeButtonView({
           {licensePayload?.payload?.plan ? (
             <ReactJsxRuntime.Fragment>
               {licensePayload?.payload?.plan !== "premium" ? (
-                <LicenseUserUpgradeButton onClick={onUpgradeClick}>
+                <Button
+                  data-element-id="license-user-upgrade-button"
+                  onClick={onUpgradeClick}
+                  rounded="md"
+                  weight="semibold"
+                  layout="rowCenter"
+                  gap="1"
+                  transition="colors"
+                  scale="xs"
+                  padding="chip"
+                  cursor="default"
+                  className="bg-green-700 py-0.5 hover:bg-green-600"
+                >
                   <GemIcon className="w-3.5 h-3.5 inline -ms-1" />
                   <span>
                     <Trans id="kwkhPe" />
                   </span>
-                </LicenseUserUpgradeButton>
+                </Button>
               ) : (
                 <GemIcon className="w-3.5 h-3.5 inline text-green-500 -ms-1" />
               )}
             </ReactJsxRuntime.Fragment>
           ) : null}
-        </RowStart2>
+        </Stack>
         {cloudTokenPayload?.user ? null : (
           <div
             data-tooltip-id="global"
@@ -55,7 +74,7 @@ export function LicenseUserUpgradeButtonView({
             </span>
           </div>
         )}
-      </div>
+      </Stack>
       {cloudTokenPayload?.user ? (
         <div className="text-white/50 text-xs break-all">
           {cloudTokenPayload?.user?.email}

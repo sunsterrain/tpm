@@ -25,6 +25,7 @@ import { ChatAvatarContainerView } from "./ChatAvatarContainerView.jsx";
 import { MultiResponseGroup } from "./MultiResponseGroup.jsx";
 import { LoadingIsAssistantTypingView } from "./LoadingIsAssistantTypingView.jsx";
 import { ForceRenderView } from "./ForceRenderView.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function createMessageHistory() {
   return React.forwardRef(function (
     {
@@ -243,8 +244,11 @@ export function createMessageHistory() {
           </div>
         ) : null}
         {visibleRange.start > 0 ? (
-          <div
-            className="flex justify-center items-center mx-auto"
+          <Stack
+            layout="row"
+            align="center"
+            justify="center"
+            className="mx-auto"
             style={{
               maxWidth: contentWidth2,
             }}
@@ -268,7 +272,7 @@ export function createMessageHistory() {
                 />
               </span>
             </button>
-          </div>
+          </Stack>
         ) : null}
         <ChatAvatarContainerView
           showThinkingBlock={showThinkingBlock}
@@ -511,8 +515,11 @@ export function createMessageHistory() {
           }}
         />
         {visibleRange.end < messages.length - 1 ? (
-          <div
-            className="flex justify-center items-center mx-auto"
+          <Stack
+            layout="row"
+            align="center"
+            justify="center"
+            className="mx-auto"
             style={{
               maxWidth: contentWidth2,
             }}
@@ -536,7 +543,7 @@ export function createMessageHistory() {
                 />
               </span>
             </button>
-          </div>
+          </Stack>
         ) : null}
       </ReactJsxRuntime.Fragment>
     );

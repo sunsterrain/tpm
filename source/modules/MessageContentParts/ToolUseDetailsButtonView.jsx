@@ -13,9 +13,8 @@ import {
   EXPLANATION_ARG_KEY,
 } from "../state/ApplicationConstants.jsx";
 import { useLingui } from "@lingui/react";
-import { SemiboldText } from "../components/text/Text.jsx";
-import { ToolUseDetailsButton } from "../components/buttons/ToolUseDetailsButton.jsx";
-import { ToolUseErrorButton } from "../components/buttons/ToolUseErrorButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function ToolUseDetailsButtonView({
   toolCall,
   onToolCallClick,
@@ -136,23 +135,43 @@ export function ToolUseDetailsButtonView({
     task_description.trim() &&
     (detail = task_description.trim());
   return (
-    <div
-      className="flex items-center justify-start gap-2 w-full"
+    <Stack
+      layout="row"
+      align="center"
+      justify="start"
+      gap="2"
+      fullWidth
       key={toolCall.id}
     >
       <div className="w-5 h-5 bg-gray-200 rounded-md flex-none flex items-center justify-center text-gray-500 transition-all group dark:bg-gray-700 overflow-hidden">
         <PluginIcon size="extra-small" plugin={plugin} />
       </div>
-      <div className="text-xs text-slate-600 dark:text-slate-400 truncate w-full flex items-center justify-start gap-2">
+      <Stack
+        layout="row"
+        align="center"
+        justify="start"
+        gap="2"
+        fullWidth
+        textSize="xs"
+        className="text-slate-600 dark:text-slate-400 truncate"
+      >
         {value3 ? (
-          <span className="font-semibold flex-none">{value3.label}</span>
+          <Text as="span" weight="semibold" className="flex-none">
+            {value3.label}
+          </Text>
         ) : matches ? (
-          <SemiboldText>{plugin.title}</SemiboldText>
+          <Text as="span" weight="semibold">
+            {plugin.title}
+          </Text>
         ) : (
-          <ToolUseDetailsButton onClick={onToolCallClick}>
-            <SemiboldText>
+          <button
+            data-element-id="tool-use-details-button"
+            onClick={onToolCallClick}
+            className="hover:underline cursor-pointer"
+          >
+            <Text as="span" weight="semibold">
               {plugin?.title || toolCall.function?.name}
-            </SemiboldText>
+            </Text>
             {items?.length > 1 && found ? (
               <span className="ms-1">{found.name}</span>
             ) : found2 ? (
@@ -160,10 +179,11 @@ export function ToolUseDetailsButtonView({
                 {toolCall.annotations?.title || toolCall.function.name}
               </span>
             ) : null}
-          </ToolUseDetailsButton>
+          </button>
         )}
         {hasError ? (
-          <ToolUseErrorButton
+          <button
+            data-element-id="tool-use-error-button"
             type="button"
             onClick={onToolCallClick}
             aria-label={_({
@@ -173,22 +193,25 @@ export function ToolUseDetailsButtonView({
             data-tooltip-content={_({
               id: "oegfSO",
             })}
+            className="shrink-0 text-red-500 hover:text-red-600 dark:text-red-400"
           >
             <AlertCircleIcon className="w-4 h-4" />
-          </ToolUseErrorButton>
+          </button>
         ) : null}
         {detail ? (
-          <span
+          <Text
+            as="span"
             style={{
               fontFeatureSettings: "tnum",
               fontVariantNumeric: "tabular-nums",
             }}
-            className="italic truncate"
+            truncate
+            italic
           >
             {detail}
-          </span>
+          </Text>
         ) : null}
-      </div>
-    </div>
+      </Stack>
+    </Stack>
   );
 }

@@ -134,7 +134,7 @@ let promptEditorExamples = [
         <LinguiReact.O
           id="PP85h2"
           components={{
-            0: <GreenText />,
+            0: <Text as="span" tone="success" />,
           }}
         />
       </span>,
@@ -162,7 +162,7 @@ let promptEditorExamples = [
         <LinguiReact.O
           id="xZQmAy"
           components={{
-            0: <GreenText />,
+            0: <Text as="span" tone="success" />,
           }}
         />
       </ReactJsxRuntime.Fragment>,
@@ -196,18 +196,18 @@ let promptEditorExamples = [
         <span>
           <LinguiReact.O id="KNAO8j" />
         </span>
-        <span className="ps-3 block">
+        <Text as="span" block className="ps-3">
           <LinguiReact.O
             id="vA-O22"
             values={{
               CUSTOM_VARIABLE_SAMPLE: "{{variable name}}",
             }}
             components={{
-              0: <GreenText />,
+              0: <Text as="span" tone="success" />,
             }}
           />
-        </span>
-        <span className="ps-3 block">
+        </Text>
+        <Text as="span" block className="ps-3">
           <LinguiReact.O id="frYjym" />
           <span className="mt-2 border-s-2 ps-3 flex flex-col italic">
             <LinguiReact.O
@@ -216,28 +216,28 @@ let promptEditorExamples = [
                 CUSTOM_VARIABLE_EXAMPLE: "{{your content}}",
               }}
               components={{
-                0: <GreenText />,
+                0: <Text as="span" tone="success" />,
               }}
             />
           </span>
-        </span>
+        </Text>
       </ReactJsxRuntime.Fragment>,
       <ReactJsxRuntime.Fragment>
         <span>
           <LinguiReact.O id="LUtQ1M" />
         </span>
-        <span className="ps-3 block">
+        <Text as="span" block className="ps-3">
           <LinguiReact.O
             id="Zi1WCC"
             values={{
               LOCAL_DATE_VARIABLE: text2,
             }}
             components={{
-              0: <GreenText />,
+              0: <Text as="span" tone="success" />,
             }}
           />
-        </span>
-        <span className="ps-3 block">
+        </Text>
+        <Text as="span" block className="ps-3">
           <LinguiReact.O id="frYjym" />
           <span className="mt-2 border-s-2 ps-3 flex flex-col italic">
             <LinguiReact.O
@@ -246,11 +246,11 @@ let promptEditorExamples = [
                 LOCAL_DATE_VARIABLE: text2,
               }}
               components={{
-                0: <GreenText />,
+                0: <Text as="span" tone="success" />,
               }}
             />
           </span>
-        </span>
+        </Text>
       </ReactJsxRuntime.Fragment>,
     ],
   },
@@ -397,9 +397,8 @@ let promptLibraryEmptyActions = [
   },
 ];
 import "./SettingsParts/PromptLibraryEmptyCreateButtonView.jsx";
-import { GreenText } from "./components/text/Text.jsx";
-import { PromptLibraryUseButton } from "./components/buttons/PromptLibraryUseButton.jsx";
-import { PromptLibrarySearchInput } from "./components/forms/PromptLibrarySearchInput.jsx";
+import { Text } from "./components/ui/Text.jsx";
+import { Stack } from "./components/ui/Stack.jsx";
 let useDeletedPromptIDs = LocalState("useDeletedPromptIDs");
 let usePromptSettings = LocalState("usePromptSettings");
 let usePromptLibrarySortBy = LocalState("usePromptLibrarySortBy");
@@ -536,7 +535,8 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
       </button>
     ),
     Component = ({ prompt }) => (
-      <PromptLibraryUseButton
+      <button
+        data-element-id="prompt-library-use-button"
         onClick={() => {
           prompt.isOrgPrompt
             ? setPromptSettings({
@@ -562,9 +562,10 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
         style={{
           boxShadow: "rgba(0, 0, 0, 0.10) 0px 1px 1px 0px",
         }}
+        className="whitespace-nowrap ms-auto text-xs font-medium text-gray-600 hover:text-black px-2.5 py-1 bg-gray-100 hover:bg-gray-200 transition-all dark:text-gray-200 dark:hover:text-white dark:hover:bg-gray-600 dark:bg-gray-700 rounded-full focus-visible:outline-blue-500 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:text-gray-200 disabled:select-none"
       >
         <LinguiReact.O id="v5uSXR" />
-      </PromptLibraryUseButton>
+      </button>
     ),
     helper3 = ({ prompt }) =>
       callback3({
@@ -623,7 +624,8 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
         }}
         className="text-red-500 p-1.5 focus-visible:outline-red-500"
         confirmText={() => (
-          <span
+          <Text
+            as="span"
             aria-label={LinguiCore.f._({
               id: "BTpdhg",
             })}
@@ -631,10 +633,13 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
               id: "BTpdhg",
             })}
             data-tooltip-id="global"
-            className="p-1.5 -m-1.5 text-sm font-medium block leading-4"
+            scale="sm"
+            weight="medium"
+            block
+            className="p-1.5 -m-1.5 leading-4"
           >
             <LinguiReact.O id="Aqw8Kb" />
-          </span>
+          </Text>
         )}
       >
         <span
@@ -649,12 +654,14 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
       </ConfirmationButton>
     ),
     Component3 = () => (
-      <div className="relative w-full">
-        <PromptLibrarySearchInput
+      <Stack fullWidth position="relative">
+        <input
+          data-element-id="prompt-library-search-input"
           type="text"
           placeholder={LinguiCore.f._({
             id: "9Bfco2",
           })}
+          className="sm:text-sm text-base w-full border border-gray-300 dark:border-gray-700 rounded-lg ps-9 pe-3 py-2 dark:bg-zinc-800"
           value={value}
           onChange={(event) => setValue(event.target.value)}
           onKeyDown={(event) => {
@@ -667,7 +674,7 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
         <span className="flex items-center justify-center absolute self-center start-0 inset-y-0 text-gray-500 ps-3">
           <SearchIcon className="w-4 h-4 shrink-0" />
         </span>
-      </div>
+      </Stack>
     );
   return renderAddPromptButton({
     promptItem,

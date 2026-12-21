@@ -21,7 +21,7 @@ import { PluginsNavPluginMenuItemView } from "./PluginsNavPluginMenuItemView.jsx
 import "react/jsx-runtime";
 import "./PluginPresetDialog.jsx";
 import "./PluginPresetMenuItemView.jsx";
-import { EnabledPluginsCount } from "../components/text/EnabledPluginsCount.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function EnabledPlugins({
   onOpenPluginSettings,
   allowModifyPlugins,
@@ -289,7 +289,15 @@ export function EnabledPlugins({
             })}
           </div>
           {props.length > 3 && (
-            <EnabledPluginsCount>+{props.length - 3}</EnabledPluginsCount>
+            <Text
+              as="span"
+              data-element-id="enabled-plugins-count"
+              tone="strong"
+              scale="sm"
+              className="leading-none"
+            >
+              +{props.length - 3}
+            </Text>
           )}
         </div>
       );

@@ -1,6 +1,7 @@
 import "react/jsx-runtime";
 import * as ReactImport from "react";
 import { Switch } from "@headlessui/react";
+import { Stack } from "../components/ui/Stack.jsx";
 let LabeledToggleSwitchApi;
 ReactImport;
 function callback(...args) {
@@ -17,10 +18,12 @@ export function LabeledToggleSwitch({
   "data-element-key": value2,
 }) {
   return (
-    <div
+    <Stack
       data-element-id={value}
       data-element-key={value2}
-      className="flex items-center justify-start"
+      layout="row"
+      align="center"
+      justify="start"
     >
       <label className="inline-flex items-center justify-start flex-shrink-0 w-full">
         <Switch
@@ -54,15 +57,15 @@ export function LabeledToggleSwitch({
           />
         </Switch>
         {label2 ? (
-          <div className="w-full">
+          <Stack fullWidth>
             <div className="ms-2">{label2}</div>
             <div className="ms-2 text-gray-500 text-xs w-full">
               {description}
             </div>
-          </div>
+          </Stack>
         ) : null}
       </label>
-    </div>
+    </Stack>
   );
 }
 LabeledToggleSwitchApi = {

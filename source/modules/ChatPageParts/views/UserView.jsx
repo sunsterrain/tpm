@@ -1,5 +1,5 @@
 import { Trans } from "@lingui/react";
-import { SmallText } from "../../components/text/Text.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 export function UserView({ user }) {
   return user ? (
     <div className="text-sm text-start pt-1 pb-1">
@@ -14,7 +14,7 @@ export function UserView({ user }) {
       </div>
       <div className="break-all text-xs text-white/50">
         {user?.externalUserData?.provider ? (
-          <SmallText>
+          <Text as="span" scale="sm">
             <Trans
               id="twilsj"
               values={{
@@ -24,7 +24,7 @@ export function UserView({ user }) {
                 0: <span className="capitalize" />,
               }}
             />
-          </SmallText>
+          </Text>
         ) : (
           user.email || user.externalUserID
         )}

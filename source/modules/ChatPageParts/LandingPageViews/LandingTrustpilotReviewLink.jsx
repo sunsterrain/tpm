@@ -12,7 +12,8 @@ import { ModelComparisonDemo } from "../ModelComparisonDemo.jsx";
 import { ConnectorSetupDemo } from "../ConnectorSetupDemo.jsx";
 import { AlternatingArrows } from "../AlternatingArrows.jsx";
 import { DeepResearchDemo } from "../DeepResearchDemo.jsx";
-import { Column4 } from "../../components/layout/Column.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 export function renderLandingTrustpilotReviewLink({
   m: callback,
   p: value,
@@ -28,8 +29,13 @@ export function renderLandingTrustpilotReviewLink({
         className="p-4 sm:p-8 rounded-[30px] space-y-10"
       >
         <div className="grid grid-cols-1 @[700px]:grid-cols-2 justify-between gap-10 max-w-6xl mx-auto">
-          <Column4>
-            <h2 className="text-start text-5xl sm:text-6xl font-semibold">
+          <Stack layout="column" gap="4">
+            <Text
+              as="h2"
+              weight="semibold"
+              layout="start"
+              className="text-5xl sm:text-6xl"
+            >
               <Trans
                 id="4IY4DM"
                 components={{
@@ -46,39 +52,39 @@ export function renderLandingTrustpilotReviewLink({
                   ),
                 }}
               />
-            </h2>
-          </Column4>
-          <div className="cursor-default text-start flex flex-col gap-2">
-            <span className="w-24 block shrink-0">
+            </Text>
+          </Stack>
+          <Stack layout="column" gap="2" className="cursor-default text-start">
+            <Text as="span" noShrink block className="w-24">
               <img
                 loading="lazy"
                 decoding="async"
                 src="/assets/landing-page/five-stars-trustpilot.svg"
               />
-            </span>
+            </Text>
             <blockquote className="text-slate-800 leading-6 text-base tracking-tight">
               {
                 "My experience with TypingMind has been nothing but excellent... It is easy to use for the novice user and"
               }{" "}
               <b>has powerful features for advanced users.</b>
             </blockquote>
-            <span className="flex items-center gap-2 text-sm">
+            <Text as="span" scale="sm" layout="row" gap="2">
               <cite className="text-slate-600 not-italic">— Brad Nickel</cite>
               <a
                 data-element-id="landing-trustpilot-review-link"
                 href="https://www.trustpilot.com/reviews/65da3b4692c1f432e0f9f207"
                 target="_blank"
               >
-                <span className="w-20 block">
+                <Text as="span" block className="w-20">
                   <img
                     loading="lazy"
                     decoding="async"
                     src="/assets/landing-page/trustpilot-logo.webp"
                   />
-                </span>
+                </Text>
               </a>
-            </span>
-          </div>
+            </Text>
+          </Stack>
         </div>
         <FeatureGrid className="grid-cols-1 @[600px]:grid-cols-2 @[1000px]:grid-cols-6 auto-rows-[23rem]">
           <ContentSectionClassNameTitleSectionClassNameView
@@ -167,7 +173,13 @@ export function renderLandingTrustpilotReviewLink({
           </ContentSectionClassNameTitleSectionClassNameView>
         </FeatureGrid>
       </div>
-      <div className="flex items-center justify-center mx-auto w-full">
+      <Stack
+        layout="row"
+        align="center"
+        justify="center"
+        fullWidth
+        className="mx-auto"
+      >
         <ThemedButton
           data-element-id="landing-buy-license-button"
           data-element-key="deep-research"
@@ -180,7 +192,7 @@ export function renderLandingTrustpilotReviewLink({
             })}
           <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
         </ThemedButton>
-      </div>
+      </Stack>
     </section>
   );
 }

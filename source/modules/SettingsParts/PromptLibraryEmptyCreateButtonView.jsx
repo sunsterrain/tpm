@@ -1,6 +1,7 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { promptLibraryEmptyActions } from "../Settings.jsx";
 import { Trans } from "@lingui/react";
+import { Text } from "../components/ui/Text.jsx";
 export function PromptLibraryEmptyCreateButtonView({
   canAddNew,
   onAddClick,
@@ -13,9 +14,9 @@ export function PromptLibraryEmptyCreateButtonView({
         <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-2">
           <Trans id="Mr4Pln" />
         </h3>
-        <p className="text-gray-500 dark:text-gray-400 text-sm">
+        <Text as="p" tone="grayMuted" scale="sm">
           <Trans id="WiOE_C" />
-        </p>
+        </Text>
       </div>
       {canAddNew || canBrowse ? (
         <div className="hidden sm:flex justify-center gap-2 mb-6">
@@ -49,9 +50,14 @@ export function PromptLibraryEmptyCreateButtonView({
             >
               <promptLibraryEmptyAction.icon className="w-3.5 h-3.5 text-white" />
             </div>
-            <span className="font-medium text-gray-700 dark:text-gray-200 text-sm">
+            <Text
+              as="span"
+              scale="sm"
+              weight="medium"
+              className="text-gray-700 dark:text-gray-200"
+            >
               {promptLibraryEmptyAction.label}
-            </span>
+            </Text>
           </div>
         ))}
       </div>

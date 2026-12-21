@@ -10,9 +10,9 @@ import {
 } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import { Column2 } from "../components/layout/Column.jsx";
-import { ModelSettingsSystemInstructionResetButton } from "../components/buttons/ModelSettingsSystemInstructionResetButton.jsx";
-import { NewSystemInstruction } from "../components/forms/NewSystemInstruction.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { NewSystemInstruction } from "../components/common/NewSystemInstruction.jsx";
 export function ModelSettingsOverrideGlobalToggleView({
   modelInfo,
   modelSettings,
@@ -49,7 +49,7 @@ export function ModelSettingsOverrideGlobalToggleView({
     };
   }, [modelParameters, enabled]),
   modelInfo) ? (
-    <div className="text-sm">
+    <Stack textSize="sm">
       <div>
         <ConfigurableToggleSwitch
           data-element-id="model-settings-override-global-toggle"
@@ -65,21 +65,24 @@ export function ModelSettingsOverrideGlobalToggleView({
           !enabled && "opacity-30 pointer-events-none",
         )}
       >
-        <Column2>
-          <div className="flex items-center justify-between flex-wrap">
+        <Stack layout="column" gap="2">
+          <Stack layout="wrap" align="center" justify="between">
             <div className="flex items-center antialiased text-sm font-semibold gap-2 text-slate-900 leading-5 dark:text-white">
               <Trans id="WUMeSt" />{" "}
-              <ModelSettingsSystemInstructionResetButton
+              <Button
+                data-element-id="model-settings-system-instruction-reset-button"
                 onClick={() =>
                   setModelParameters({
                     systemMessage: defaultSystemPrompt,
                   })
                 }
+                variant="linkAuto"
+                scale="xs"
               >
                 (<Trans id="L-rMC9" />)
-              </ModelSettingsSystemInstructionResetButton>
+              </Button>
             </div>
-          </div>
+          </Stack>
           <NewSystemInstruction
             placeholder={_({
               id: "rHUldn",
@@ -92,7 +95,7 @@ export function ModelSettingsOverrideGlobalToggleView({
             }
             rows={3}
           />
-        </Column2>
+        </Stack>
         <ConfigurableToggleSwitch
           data-element-id="model-settings-streaming-toggle"
           labelOrder="last"
@@ -118,6 +121,6 @@ export function ModelSettingsOverrideGlobalToggleView({
           allowCustomParams={true}
         />
       </div>
-    </div>
+    </Stack>
   ) : null;
 }

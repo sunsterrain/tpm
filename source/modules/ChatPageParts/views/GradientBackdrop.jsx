@@ -1,4 +1,6 @@
 import { joinClassNames } from "../../ChatUtilities.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 let alt2 = "Mirel Vasile";
 export function GradientBackdrop({ className }) {
   return (
@@ -17,7 +19,7 @@ export function GradientBackdrop({ className }) {
         <b>I tested so many!</b>
         {" So much better than the OpenAI user interface.❞"}
       </blockquote>
-      <div className="items-center justify-center flex gap-3">
+      <Stack layout="row" align="center" justify="center" gap="3">
         <div className="w-9 sm:w-12 rounded-full overflow-hidden flex-shrink-0 aspect-square">
           <img
             decoding="async"
@@ -27,11 +29,11 @@ export function GradientBackdrop({ className }) {
         </div>
         <div className="text-sm sm:text-base flex flex-col text-start text-slate-900">
           <b>{alt2}</b>
-          <span className="text-xs sm:text-base">
+          <Text as="span" scale="xs" className="sm:text-base">
             Co-founder Nextasee and Anticipal
-          </span>
+          </Text>
         </div>
-      </div>
+      </Stack>
     </div>
   );
 }

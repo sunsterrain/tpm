@@ -40,6 +40,7 @@ import {
 var LoadingSpinnerApi = LoadingSpinnerApiImport;
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
 import { ConnectorDialog } from "./McpConnectorDialogParts/ConnectorDialog.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 function McpConnectorDialog({ connectionID }) {
   let [authURL, setAuthURL] = React.useState(null),
     [isOpen, setIsOpen] = React.useState(false),
@@ -281,12 +282,19 @@ function McpConnectorDialog({ connectionID }) {
       {found ? (
         <div className="mt-4">
           {flag ? (
-            <div className="flex items-center justify-end gap-2 text-sm text-slate-500 dark:text-slate-400 mb-2">
+            <Stack
+              layout="row"
+              align="center"
+              justify="end"
+              gap="2"
+              textSize="sm"
+              className="text-slate-500 dark:text-slate-400 mb-2"
+            >
               <LoadingSpinner />
               <span>
                 <Trans id="7AVlR_" />
               </span>
-            </div>
+            </Stack>
           ) : null}
           <McpConnectionAuthentication
             connection={found}

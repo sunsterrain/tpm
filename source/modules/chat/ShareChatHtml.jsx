@@ -6,7 +6,8 @@ import { getMessageText } from "../ChatUtilities.jsx";
 import ReactMarkdownReactMarkdown from "react-markdown";
 import RemarkGfmRemarkGfm from "remark-gfm";
 import * as ReactDomServer from "react-dom/server";
-import { PillButton } from "../components/buttons/PrimaryButtons.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 let ShareChatHtmlApi;
 function ShareChatHtml({ chatData }) {
   let [flag, setFlag] = React.useState(false),
@@ -20,11 +21,11 @@ function ShareChatHtml({ chatData }) {
         .join("<br/>");
   return (
     <div>
-      <div className="text-center font-semibold my-5">
+      <Stack textAlign="center" weight="semibold" className="my-5">
         <Trans id="RFEi9f" />:
-      </div>
+      </Stack>
       <div className="text-center space-x-2">
-        <PillButton
+        <Button
           data-element-id="share-html-copy-button"
           onClick={() => {
             navigator.clipboard.writeText(callback());
@@ -33,6 +34,11 @@ function ShareChatHtml({ chatData }) {
               setFlag(false);
             }, 2e3);
           }}
+          variant="outline"
+          rounded="full"
+          weight="semibold"
+          scale="sm"
+          padding="tight"
         >
           {flag
             ? i18n._({
@@ -41,8 +47,8 @@ function ShareChatHtml({ chatData }) {
             : i18n._({
                 id: "EXTouI",
               })}
-        </PillButton>
-        <PillButton
+        </Button>
+        <Button
           data-element-id="share-html-download-button"
           onClick={() => {
             let element = window.document.createElement("a");
@@ -53,9 +59,14 @@ function ShareChatHtml({ chatData }) {
             element.setAttribute("download", `chat-${chatData.chatID}.html`);
             element.click();
           }}
+          variant="outline"
+          rounded="full"
+          weight="semibold"
+          scale="sm"
+          padding="tight"
         >
           <Trans id="7NkkFS" />
-        </PillButton>
+        </Button>
       </div>
       <pre className="bg-gray-200 border border-gray-200 rounded-lg overflow-auto p-4 whitespace-pre-line my-4 dark:bg-zinc-800 dark:border-gray-700 max-h-[200px]">
         {callback()}

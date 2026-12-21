@@ -1,0 +1,501 @@
+{
+  "features": {
+    "Admin": "Admin",
+    "Agents": "Agents",
+    "Agent": "Agents",
+    "Ai": "AiCharacters",
+    "Api": "ApiKeys",
+    "Attachment": "Attachments",
+    "Chat": "Chat",
+    "CloudFiles": "CloudFiles",
+    "CloudStorage": "CloudStorage",
+    "CloudSync": "CloudSync",
+    "Cloud": "CloudSync",
+    "CurrentCharacter": "AiCharacters",
+    "Custom": "CustomModels",
+    "FirstSync": "CloudSync",
+    "Import": "ImportData",
+    "Login": "Login",
+    "Mfa": "Login",
+    "Org": "Login",
+    "ManageShared": "Sharing",
+    "Share": "Sharing",
+    "Shared": "Sharing",
+    "Marketing": "Marketing",
+    "Pricing": "Marketing",
+    "Upgrade": "Marketing",
+    "Referral": "Marketing",
+    "Mcp": "Mcp",
+    "Mcps": "Mcp",
+    "Model": "Models",
+    "Models": "Models",
+    "Multi": "Responses",
+    "Response": "Responses",
+    "Output": "Responses",
+    "Plugin": "Plugins",
+    "Plugins": "Plugins",
+    "Profile": "Profile",
+    "Account": "Profile",
+    "User": "Profile",
+    "Prompt": "Prompts",
+    "Provider": "Models",
+    "Remind": "Backup",
+    "Review": "Reviews",
+    "Settings": "Settings",
+    "Skills": "Skills",
+    "Sidebar": "Sidebar",
+    "Storage": "CloudStorage",
+    "Tag": "Tags",
+    "Workspace": "Workspace",
+    "Voice": "Voice",
+    "Whisper": "Voice",
+    "Speech": "Voice",
+    "Page": "Page",
+    "Onboarding": "Onboarding",
+    "Project": "Workspace"
+  },
+  "primitives": [
+    {
+      "name": "Button",
+      "tags": [
+        "button"
+      ],
+      "minCovered": 3,
+      "axes": {
+        "variant": {
+          "primary": "bg-blue-600 border border-transparent disabled:bg-gray-400 focus:ring-blue-500 hover:bg-blue-700 shadow-sm text-white",
+          "danger": "bg-red-600 border border-transparent disabled:bg-gray-400 focus:ring-red-500 hover:bg-red-700 shadow-sm text-white",
+          "success": "bg-green-600 border border-transparent disabled:bg-gray-400 focus:ring-green-500 hover:bg-green-700 shadow-sm text-white",
+          "primaryFlat": "bg-blue-600 hover:bg-blue-700 text-white",
+          "outline": "bg-white hover:bg-gray-50 ring-1 ring-gray-300 ring-inset shadow-sm text-gray-900",
+          "link": "hover:underline text-blue-500",
+          "linkAuto": "dark:text-blue-500 hover:underline text-blue-600",
+          "linkSoft": "dark:text-blue-400 hover:underline text-blue-600",
+          "linkHover": "dark:text-blue-400 hover:text-blue-700 text-blue-600",
+          "linkDanger": "dark:text-red-400 hover:underline text-red-600",
+          "linkMuted": "dark:hover:text-white dark:text-slate-400 hover:text-slate-900 hover:underline text-slate-600",
+          "glass": "bg-white/10 hover:bg-white/20 text-white/80",
+          "solid": "active:bg-blue-600/75 bg-blue-600 dark:disabled:text-neutral-500 disabled:bg-gray-200 disabled:text-neutral-400 focus-visible:outline-blue-600 hover:bg-blue-600/80 text-white",
+          "menu": "active:bg-slate-900/25 dark:active:bg-white/25 dark:hover:bg-white/20 dark:text-white hover:bg-slate-900/20 text-slate-900",
+          "menuDanger": "active:bg-slate-900/25 dark:active:bg-white/25 dark:hover:bg-white/20 dark:text-red-400 hover:bg-slate-900/20 text-red-600",
+          "ghost": "active:bg-slate-900/20 dark:active:bg-white/20 dark:hover:bg-white/10 hover:bg-slate-900/10",
+          "card": "bg-white border border-gray-200 dark:bg-zinc-800 dark:border-zinc-600 dark:hover:text-white hover:shadow-md hover:text-black shadow-sm text-gray-500",
+          "field": "dark:disabled:text-zinc-600 dark:text-zinc-100 disabled:text-gray-400 focus:ring-blue-500 text-gray-800"
+        },
+        "mutedWhenDisabled": {
+          "true": "dark:disabled:text-neutral-500 disabled:text-neutral-400"
+        },
+        "slateOutline": {
+          "true": "focus-visible:outline-slate-500"
+        },
+        "menuFocus": {
+          "true": "data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20"
+        },
+        "rounded": {
+          "sm": "rounded",
+          "md": "rounded-md",
+          "lg": "rounded-lg",
+          "xl": "rounded-xl",
+          "full": "rounded-full",
+          "tenPx": "rounded-[10px]"
+        },
+        "weight": {
+          "normal": "font-normal",
+          "medium": "font-medium",
+          "semibold": "font-semibold"
+        },
+        "layout": {
+          "rowBetween": "flex items-center justify-between",
+          "rowStart": "flex items-center justify-start",
+          "rowCenter": "flex items-center justify-center",
+          "inlineCenter": "inline-flex items-center justify-center",
+          "row": "flex items-center",
+          "inlineRow": "inline-flex items-center"
+        },
+        "gap": {
+          "1": "gap-1",
+          "1.5": "gap-1.5",
+          "2": "gap-2",
+          "space1": "space-x-1"
+        },
+        "fullWidth": {
+          "true": "w-full"
+        },
+        "focusRing": {
+          "true": "focus:outline-none focus:ring-2 focus:ring-offset-2"
+        },
+        "transition": {
+          "colors": "transition-colors",
+          "all": "transition-all"
+        },
+        "scale": {
+          "xs": "text-xs",
+          "sm": "text-sm",
+          "base": "text-base"
+        },
+        "padding": {
+          "md": "px-4 py-2",
+          "cozy": "px-3 py-2",
+          "compact": "px-3 py-1.5",
+          "tight": "px-2.5 py-1",
+          "mini": "px-2 py-1",
+          "slim": "px-2 py-2",
+          "icon": "p-1",
+          "iconMd": "p-2",
+          "iconLg": "p-1.5",
+          "chip": "px-2",
+          "wide": "px-4",
+          "narrow": "px-3"
+        },
+        "box": {
+          "8": "h-8 w-8",
+          "9": "h-9 w-9",
+          "10": "h-10 w-10",
+          "square": "aspect-square"
+        },
+        "align": {
+          "start": "text-start",
+          "center": "text-center"
+        },
+        "cursor": {
+          "pointer": "cursor-pointer",
+          "default": "cursor-default"
+        },
+        "wrap": {
+          "nowrap": "whitespace-nowrap"
+        },
+        "truncate": {
+          "true": "truncate"
+        },
+        "noShrink": {
+          "true": "shrink-0"
+        },
+        "position": {
+          "relative": "relative",
+          "absolute": "absolute"
+        },
+        "antialiased": {
+          "true": "antialiased"
+        },
+        "border": {
+          "true": "border"
+        },
+        "overflowHidden": {
+          "true": "overflow-hidden"
+        },
+        "outlineOffset": {
+          "true": "focus-visible:outline-offset-2"
+        },
+        "disabledCursor": {
+          "true": "disabled:cursor-default"
+        },
+        "grow": {
+          "true": "flex-1"
+        },
+        "ring": {
+          "true": "focus-visible:outline"
+        }
+      },
+      "minRatio": 0.5
+    },
+    {
+      "name": "TextLink",
+      "tags": [
+        "a"
+      ],
+      "minCovered": 1,
+      "axes": {
+        "variant": {
+          "link": "hover:underline text-blue-500",
+          "linkAuto": "dark:text-blue-500 hover:underline text-blue-600",
+          "linkSoft": "dark:text-blue-400 hover:underline text-blue-600",
+          "linkPlain": "hover:underline text-blue-600",
+          "danger": "dark:text-red-400 hover:underline text-red-600",
+          "hoverUnderline": "hover:underline",
+          "underline": "underline"
+        },
+        "rounded": {
+          "md": "rounded-md"
+        },
+        "weight": {
+          "medium": "font-medium",
+          "semibold": "font-semibold"
+        },
+        "gap": {
+          "2": "gap-2"
+        }
+      },
+      "minRatio": 0.5
+    },
+    {
+      "name": "Field",
+      "tags": [
+        "input",
+        "select",
+        "textarea"
+      ],
+      "minCovered": 2,
+      "axes": {
+        "variant": {
+          "outlined": "border border-gray-300 dark:bg-zinc-800 dark:border-gray-700 dark:focus:border-blue-500 focus:border-blue-500",
+          "filled": "bg-neutral-200 border-transparent",
+          "soft": "bg-slate-100 border border-slate-400",
+          "raised": "border border-gray-300 dark:bg-zinc-700 dark:border-gray-500 dark:focus:border-blue-600 focus:border-blue-500 focus:ring-blue-500 shadow-sm",
+          "raisedLight": "border border-gray-300 dark:bg-zinc-700 focus:border-blue-500 focus:ring-blue-500 shadow-sm",
+          "inset": "bg-slate-100 dark:bg-white/10 dark:placeholder:text-slate-400 dark:text-white disabled:bg-gray-200 disabled:text-neutral-400 focus:ring-blue-600 focus:ring-inset placeholder:text-slate-600 text-slate-900",
+          "insetSelect": "bg-slate-100 dark:bg-white/10 dark:placeholder:text-slate-400 dark:text-white disabled:bg-gray-200 disabled:text-neutral-400 focus:ring-blue-600 placeholder:text-slate-600 text-slate-900",
+          "dark": "bg-slate-100 dark:bg-slate-950 dark:text-white focus:outline-blue-600 text-slate-900",
+          "ringSlate": "dark:bg-zinc-800 dark:focus:ring-blue-500 dark:ring-white/20 dark:text-white focus:ring-blue-600 ring-1 ring-inset ring-slate-200 text-slate-900",
+          "ringGray": "dark:bg-zinc-700 dark:focus:ring-blue-600 dark:ring-gray-500 dark:text-white focus:ring-blue-600 ring-1 ring-gray-300 ring-inset text-gray-900",
+          "ringGrayDim": "dark:bg-zinc-700 dark:focus:ring-blue-600 dark:ring-gray-600 dark:text-white focus:ring-blue-600 ring-1 ring-gray-300 ring-inset text-gray-900",
+          "ringGrayPlain": "dark:bg-zinc-700 dark:text-white focus:ring-blue-600 ring-1 ring-gray-300 ring-inset text-gray-900"
+        },
+        "scale": {
+          "field": "px-3 py-2 sm:text-sm w-full",
+          "wide": "md:text-sm px-2 py-2 text-base w-full",
+          "roomy": "leading-6 px-3 py-2 text-base w-full",
+          "tall": "px-3 py-2.5 sm:text-sm text-base w-full",
+          "slider": "h-1.5 w-full",
+          "box": "h-6 w-6",
+          "selectCompact": "pe-10 ps-3 py-1.5 sm:leading-6 sm:text-sm w-full",
+          "selectRoomy": "pe-10 ps-3 py-2 sm:leading-6 sm:text-sm w-full",
+          "selectTall": "h-10 px-3 sm:text-sm text-base w-full",
+          "selectLoose": "leading-6 pe-10 ps-3 py-2 text-base w-full"
+        },
+        "rounded": {
+          "sm": "rounded",
+          "md": "rounded-md",
+          "lg": "rounded-lg",
+          "xl": "rounded-xl"
+        },
+        "layout": {
+          "borderless": "block border-0 focus:ring-2",
+          "plain": "border-none disabled:cursor-default focus:ring-2 grow",
+          "animated": "duration-150 ease-in-out focus:outline-none transition",
+          "flat": "border-0 focus:outline-offset-0 font-normal",
+          "none": "focus:outline-none"
+        },
+        "padding": {
+          "y2": "py-2",
+          "x3": "px-3",
+          "x4": "px-4"
+        },
+        "fullWidth": {
+          "true": "w-full"
+        },
+        "text": {
+          "sm": "text-sm",
+          "base": "text-base"
+        },
+        "font": {
+          "normal": "font-normal"
+        },
+        "hidden": {
+          "true": "hidden"
+        }
+      },
+      "minRatio": 0.5
+    },
+    {
+      "name": "FieldLabel",
+      "tags": [
+        "label"
+      ],
+      "minCovered": 1,
+      "axes": {
+        "tone": {
+          "strong": "dark:text-white text-slate-900"
+        },
+        "scale": {
+          "sm": "text-sm",
+          "base": "text-base"
+        },
+        "weight": {
+          "medium": "font-medium",
+          "semibold": "font-semibold"
+        },
+        "layout": {
+          "rowBetween": "flex items-center justify-between",
+          "rowStart": "flex items-center justify-start",
+          "column": "flex flex-col",
+          "block": "block"
+        },
+        "gap": {
+          "1": "gap-1",
+          "2": "gap-2"
+        },
+        "fixed": {
+          "true": "shrink-0"
+        },
+        "spaceY": {
+          "2": "space-y-2"
+        },
+        "leading": {
+          "normal": "leading-normal",
+          "6": "leading-6",
+          "5": "leading-5"
+        },
+        "noShrink": {
+          "true": "shrink-0"
+        },
+        "truncate": {
+          "true": "truncate"
+        }
+      },
+      "minRatio": 0.5
+    },
+    {
+      "name": "Stack",
+      "tags": [
+        "div"
+      ],
+      "minCovered": 1,
+      "axes": {
+        "surface": {
+          "panel": "bg-slate-50 dark:bg-white/10 p-4 rounded-xl"
+        },
+        "layout": {
+          "column": "flex flex-col",
+          "wrap": "flex flex-wrap",
+          "row": "flex",
+          "inline": "inline-flex",
+          "grid": "grid"
+        },
+        "align": {
+          "center": "items-center",
+          "start": "items-start",
+          "end": "items-end",
+          "stretch": "items-stretch"
+        },
+        "justify": {
+          "center": "justify-center",
+          "between": "justify-between",
+          "start": "justify-start",
+          "end": "justify-end"
+        },
+        "gap": {
+          "1": "gap-1",
+          "2": "gap-2",
+          "3": "gap-3",
+          "4": "gap-4"
+        },
+        "space": {
+          "1": "space-y-1",
+          "2": "space-y-2",
+          "3": "space-y-3",
+          "4": "space-y-4",
+          "5": "space-y-5",
+          "6": "space-y-6"
+        },
+        "fullWidth": {
+          "true": "w-full"
+        },
+        "grow": {
+          "true": "flex-1"
+        },
+        "noShrink": {
+          "true": "shrink-0"
+        },
+        "minZero": {
+          "true": "min-w-0"
+        },
+        "position": {
+          "relative": "relative",
+          "absolute": "absolute"
+        },
+        "padding": {
+          "2": "p-2",
+          "4": "p-4"
+        },
+        "rounded": {
+          "xl": "rounded-xl",
+          "full": "rounded-full"
+        },
+        "textSize": {
+          "xs": "text-xs",
+          "sm": "text-sm"
+        },
+        "textAlign": {
+          "center": "text-center"
+        },
+        "weight": {
+          "semibold": "font-semibold"
+        }
+      },
+      "minRatio": 0.6
+    },
+    {
+      "name": "Text",
+      "tags": [
+        "span",
+        "p",
+        "h2",
+        "h3",
+        "h4"
+      ],
+      "minCovered": 1,
+      "axes": {
+        "tone": {
+          "highlight": "bg-yellow-100",
+          "faint": "text-slate-400 dark:text-slate-500",
+          "body": "text-slate-600 dark:text-slate-400",
+          "soft": "text-slate-500 dark:text-slate-400",
+          "grayMuted": "text-gray-500 dark:text-gray-400",
+          "strong": "text-slate-900 dark:text-white",
+          "error": "text-red-500",
+          "danger": "text-red-600 dark:text-red-400",
+          "success": "text-green-600",
+          "faintGray": "text-gray-400 dark:text-gray-500",
+          "captionGray": "text-gray-500"
+        },
+        "scale": {
+          "xs": "text-xs",
+          "sm": "text-sm",
+          "base": "text-base",
+          "lg": "text-lg",
+          "xl": "text-xl",
+          "xl2": "text-2xl",
+          "xl3": "text-3xl"
+        },
+        "weight": {
+          "medium": "font-medium",
+          "semibold": "font-semibold",
+          "bold": "font-bold"
+        },
+        "layout": {
+          "row": "flex items-center",
+          "rowStart": "flex items-center justify-start",
+          "center": "text-center",
+          "start": "text-start"
+        },
+        "gap": {
+          "1": "gap-1",
+          "2": "gap-2"
+        },
+        "truncate": {
+          "true": "truncate"
+        },
+        "srOnly": {
+          "true": "sr-only"
+        },
+        "noShrink": {
+          "true": "shrink-0"
+        },
+        "block": {
+          "true": "block"
+        },
+        "nowrap": {
+          "true": "whitespace-nowrap"
+        },
+        "rounded": {
+          "full": "rounded-full",
+          "md": "rounded-md"
+        },
+        "italic": {
+          "true": "italic"
+        }
+      },
+      "minRatio": 0.5
+    }
+  ]
+}

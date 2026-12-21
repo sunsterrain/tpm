@@ -16,13 +16,10 @@ import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import JsCookieJsCookie from "js-cookie";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { Stack3, Stack4 } from "../components/layout/Stack.jsx";
-import { ShareArtifactNameInput } from "../components/forms/ShareArtifactNameInput.jsx";
-import { ShareArtifactDescriptionTextarea } from "../components/forms/ShareArtifactDescriptionTextarea.jsx";
-import { ShareArtifactLinkInput } from "../components/forms/ShareArtifactLinkInput.jsx";
-import { ShareArtifactManageSharedLinksButton } from "../components/buttons/ShareArtifactManageSharedLinksButton.jsx";
-import { ShareArtifactError } from "../components/layout/ShareArtifactError.jsx";
-import { ShareArtifactErrorManageSharedLinksButton } from "../components/buttons/ShareArtifactErrorManageSharedLinksButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function ShareArtifact({
   source,
   inputParams,
@@ -195,9 +192,9 @@ export function ShareArtifact({
       }
     };
   return (
-    <Stack4>
+    <Stack space="4">
       <div>
-        <h2 className="flex items-center gap-2 text-lg font-semibold">
+        <Text as="h2" scale="lg" weight="semibold" layout="row" gap="2">
           <Trans id="P11XmC" />
           {text2 ? (
             <WarningTriangleIcon
@@ -209,31 +206,44 @@ export function ShareArtifact({
               className="w-4 h-4 shrink-0 cursor-help text-amber-700 dark:text-amber-400"
             />
           ) : null}
-        </h2>
-        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+        </Text>
+        <Text as="p" tone="grayMuted" scale="sm" className="mt-1">
           {value ? <Trans id="zSQM3H" /> : <Trans id="aoLbaE" />}
-        </p>
+        </Text>
       </div>
       {isMissing ? <FeatureUpgradeNotice /> : null}
       {value ? null : (
-        <Stack3>
+        <Stack space="3">
           <div>
-            <label className="mb-1.5 block text-sm font-medium">
+            <FieldLabel
+              scale="sm"
+              weight="medium"
+              layout="block"
+              className="mb-1.5"
+            >
               <Trans id="6YtxFj" />
-            </label>
-            <ShareArtifactNameInput
+            </FieldLabel>
+            <input
+              data-element-id="share-artifact-name-input"
               type="text"
               value={value2}
               onChange={(event) => setValue2(event.target.value)}
               maxLength={120}
               disabled={flag || isMissing}
+              className="w-full px-3 py-2 border border-gray-300 dark:border-zinc-600 rounded-xl shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-sm dark:bg-zinc-800"
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-sm font-medium">
+            <FieldLabel
+              scale="sm"
+              weight="medium"
+              layout="block"
+              className="mb-1.5"
+            >
               <Trans id="Nu4oKW" />
-            </label>
-            <ShareArtifactDescriptionTextarea
+            </FieldLabel>
+            <textarea
+              data-element-id="share-artifact-description-textarea"
               value={value3}
               onChange={(event) => setValue3(event.target.value)}
               maxLength={500}
@@ -242,26 +252,39 @@ export function ShareArtifact({
               placeholder={CoreI18n._({
                 id: "IsDQOH",
               })}
+              className="w-full px-3 py-2 border border-gray-300 dark:border-zinc-600 rounded-xl shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-sm dark:bg-zinc-800 resize-y"
             />
           </div>
-        </Stack3>
+        </Stack>
       )}
       {value ? (
-        <Stack4>
+        <Stack space="4">
           <div>
-            <div className="flex items-center justify-between mb-1.5">
-              <label className="text-sm font-medium">
+            <Stack
+              layout="row"
+              align="center"
+              justify="between"
+              className="mb-1.5"
+            >
+              <FieldLabel scale="sm" weight="medium">
                 <Trans id="UmPgGd" />
-              </label>
+              </FieldLabel>
               {flag3 ? (
-                <span className="text-xs text-green-600 dark:text-green-400">
+                <Text
+                  as="span"
+                  tone="success"
+                  scale="xs"
+                  className="dark:text-green-400"
+                >
                   <Trans id="6V3Ea3" />
-                </span>
+                </Text>
               ) : null}
-            </div>
-            <div className="flex gap-2">
-              <ShareArtifactLinkInput
+            </Stack>
+            <Stack layout="row" gap="2">
+              <input
+                data-element-id="share-artifact-link-input"
                 onClick={handleClick2}
+                className="min-w-0 flex-1 px-3 py-2 border border-gray-300 dark:border-zinc-600 rounded-xl shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-sm dark:bg-zinc-800 cursor-pointer"
                 value={value}
                 readOnly={true}
               />
@@ -275,24 +298,27 @@ export function ShareArtifact({
                   <Trans id="he3ygx" />
                 </span>
               </ThemedButton>
-            </div>
+            </Stack>
           </div>
           {showManageSharedLinks ? (
-            <p className="text-sm text-gray-500 dark:text-gray-400">
+            <Text as="p" tone="grayMuted" scale="sm">
               <Trans
                 id="n6LZjg"
                 components={{
                   0: (
-                    <ShareArtifactManageSharedLinksButton
+                    <Button
+                      data-element-id="share-artifact-manage-shared-links-button"
                       type="button"
                       onClick={handleClick}
+                      variant="link"
+                      weight="semibold"
                     />
                   ),
                 }}
               />
-            </p>
+            </Text>
           ) : null}
-        </Stack4>
+        </Stack>
       ) : (
         <ThemedButton
           data-element-id="share-artifact-create-link-button"
@@ -317,21 +343,28 @@ export function ShareArtifact({
         </ThemedButton>
       )}
       {text ? (
-        <ShareArtifactError role="alert">
+        <div
+          role="alert"
+          data-element-id="share-artifact-error"
+          className="text-sm font-medium text-red-600 dark:text-red-400"
+        >
           {text}
           {flag2 && showManageSharedLinks ? (
             <ReactJsxRuntime.Fragment>
               {" "}
-              <ShareArtifactErrorManageSharedLinksButton
+              <Button
                 type="button"
+                data-element-id="share-artifact-error-manage-shared-links-button"
                 onClick={handleClick}
+                variant="linkSoft"
+                weight="semibold"
               >
                 <Trans id="2Q43sq" />
-              </ShareArtifactErrorManageSharedLinksButton>
+              </Button>
             </ReactJsxRuntime.Fragment>
           ) : null}
-        </ShareArtifactError>
+        </div>
       ) : null}
-    </Stack4>
+    </Stack>
   );
 }

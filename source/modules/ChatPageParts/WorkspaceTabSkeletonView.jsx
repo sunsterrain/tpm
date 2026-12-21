@@ -3,8 +3,7 @@ import {
   skeletonBlockClasses,
 } from "../ChatPage.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { WorkspaceTabSkeleton } from "../components/layout/WorkspaceTabSkeleton.jsx";
-import { Row3 } from "../components/layout/Row.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function WorkspaceTabSkeletonView({ tab, error, pastDelay }) {
   if (error)
     return (
@@ -15,7 +14,11 @@ export function WorkspaceTabSkeletonView({ tab, error, pastDelay }) {
     value2 = ["settings", "test"].includes(tab),
     matches = "teams" === tab;
   return (
-    <WorkspaceTabSkeleton aria-busy="true">
+    <div
+      aria-busy="true"
+      data-element-id="workspace-tab-skeleton"
+      className="h-full w-full overflow-hidden p-6"
+    >
       <div
         aria-hidden="true"
         className={`space-y-6 motion-safe:animate-pulse ${value2 ? "max-w-4xl" : ""}`}
@@ -51,20 +54,20 @@ export function WorkspaceTabSkeletonView({ tab, error, pastDelay }) {
           </div>
         ) : (
           <ReactJsxRuntime.Fragment>
-            <div className="flex gap-3">
+            <Stack layout="row" gap="3">
               <div className={`${skeletonBlockClasses} h-9 w-full max-w-sm`} />
               <div className={`${skeletonBlockClasses} h-9 w-20 shrink-0`} />
-            </div>
+            </Stack>
             <div className="flex gap-6">
               {"models" === tab ? (
                 <div className="hidden w-60 shrink-0 space-y-5 lg:block">
                   {[0, 1, 2, 3, 4, 5].map((item) => (
-                    <Row3 key={item}>
+                    <Stack layout="row" align="center" gap="3" key={item}>
                       <div
                         className={`${skeletonBlockClasses} h-8 w-8 shrink-0 rounded-full`}
                       />
                       <div className={`${skeletonBlockClasses} h-3 w-28`} />
-                    </Row3>
+                    </Stack>
                   ))}
                 </div>
               ) : null}
@@ -72,8 +75,13 @@ export function WorkspaceTabSkeletonView({ tab, error, pastDelay }) {
                 className={`min-w-0 flex-1 ${value ? "grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3" : "space-y-3"}`}
               >
                 {[0, 1, 2, 3, 4, 5].map((item) => (
-                  <div
-                    className="flex items-start gap-4 rounded-xl border border-slate-200 p-4 dark:border-white/10"
+                  <Stack
+                    layout="row"
+                    align="start"
+                    gap="4"
+                    padding="4"
+                    rounded="xl"
+                    className="border border-slate-200 dark:border-white/10"
                     key={item}
                   >
                     {value2 ? null : (
@@ -81,7 +89,7 @@ export function WorkspaceTabSkeletonView({ tab, error, pastDelay }) {
                         className={`${skeletonBlockClasses} h-10 w-10 shrink-0 rounded-lg`}
                       />
                     )}
-                    <div className="min-w-0 flex-1 space-y-3 py-1">
+                    <Stack space="3" grow minZero className="py-1">
                       <div
                         className={`${skeletonBlockClasses} h-3 w-2/3 max-w-48`}
                       />
@@ -93,19 +101,19 @@ export function WorkspaceTabSkeletonView({ tab, error, pastDelay }) {
                           className={`${skeletonBlockClasses} h-2.5 w-3/4`}
                         />
                       ) : null}
-                    </div>
+                    </Stack>
                     {value2 ? (
                       <div
                         className={`${skeletonBlockClasses} h-6 w-10 shrink-0 rounded-full`}
                       />
                     ) : null}
-                  </div>
+                  </Stack>
                 ))}
               </div>
             </div>
           </ReactJsxRuntime.Fragment>
         )}
       </div>
-    </WorkspaceTabSkeleton>
+    </div>
   );
 }

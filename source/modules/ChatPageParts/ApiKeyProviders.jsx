@@ -15,10 +15,10 @@ import { Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { ProviderFormField } from "./ProviderFormField.jsx";
-import { ApiKeysProviderOpenButton } from "../components/buttons/ApiKeysProviderOpenButton.jsx";
-import { ApiKeysProviderGetKeyLink } from "../components/links/ApiKeysProviderGetKeyLink.jsx";
-import { PrimaryButton } from "../components/buttons/PrimaryButtons.jsx";
-import { ApiKeysProviderCancelButton } from "../components/buttons/ApiKeysProviderCancelButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { TextLink } from "../components/ui/TextLink.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export const ApiKeyProviders = ({ providerID, onCompleted }) => {
   let { getProviderInfoByID, getProviderSettingsByID } = ProviderSettingsHook(),
     [autoFocus, setAutoFocus] = React.useState(false),
@@ -116,14 +116,19 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
   return providerInfoByID ? (
     <ReactJsxRuntime.Fragment>
       {flag ? (
-        <div className="flex items-center justify-center ">
+        <Stack layout="row" align="center" justify="center">
           <div className="text-green-500 text-sm font-semibold my-2">
             <Trans id="f0rbKh" />
           </div>
           <ConfettiExplosion />
-        </div>
+        </Stack>
       ) : null}
-      <ApiKeysProviderOpenButton id="enter-api-key-btn" onClick={handleClick} />
+      <button
+        data-element-id="api-keys-provider-open-button"
+        id="enter-api-key-btn"
+        className="hidden"
+        onClick={handleClick}
+      />
       <AppDialog
         data-element-id="api-keys-provider-dialog"
         open={autoFocus}
@@ -131,7 +136,14 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
         showCloseButton={false}
       >
         <form data-element-id="api-keys-provider-form" onSubmit={handleSubmit}>
-          <h2 className="text-center text-xl font-bold flex items-center justify-center gap-2">
+          <Text
+            as="h2"
+            scale="xl"
+            weight="bold"
+            layout="row"
+            gap="2"
+            className="text-center justify-center"
+          >
             <ModelAndProviderIcons defaultURL={providerInfoByID.iconURL} />{" "}
             <span>
               <Trans
@@ -142,7 +154,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
               />
               :
             </span>
-          </h2>
+          </Text>
           <div className="mt-8">
             <Trans
               id="7Ejg2r"
@@ -156,14 +168,17 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
           </div>
           {providerInfoByID.guideURL ? (
             <div className="mt-4">
-              <ApiKeysProviderGetKeyLink
+              <TextLink
+                data-element-id="api-keys-provider-get-key-link"
+                variant="link"
+                className="text-sm"
                 target="_blank"
                 rel="noopener noreferrer"
                 href={providerInfoByID.guideURL}
               >
                 {"→ "}
                 <Trans id="MTb8vU" />
-              </ApiKeysProviderGetKeyLink>
+              </TextLink>
             </div>
           ) : null}
           <div className="mt-8 space-y-2">
@@ -193,10 +208,24 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
           {text ? (
             <div className="mt-4 text-sm text-red-500 break-all">{text}</div>
           ) : null}
-          <div className="mt-4 text-center space-x-2 flex items-center justify-center">
-            <PrimaryButton
+          <Stack
+            layout="row"
+            align="center"
+            justify="center"
+            textAlign="center"
+            className="mt-4 space-x-2"
+          >
+            <Button
               data-element-id="api-keys-provider-save-button"
               disabled={isDisabled}
+              variant="primary"
+              rounded="md"
+              weight="medium"
+              layout="inlineRow"
+              gap="space1"
+              focusRing
+              scale="sm"
+              padding="md"
             >
               {isDisabled ? (
                 <LoadingSpinner />
@@ -206,18 +235,27 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
               <span>
                 <Trans id="S7g7Xb" />
               </span>
-            </PrimaryButton>
-            <ApiKeysProviderCancelButton
+            </Button>
+            <Button
+              data-element-id="api-keys-provider-cancel-button"
               type="button"
               disabled={isDisabled}
               onClick={helper}
+              rounded="md"
+              weight="medium"
+              layout="inlineRow"
+              gap="space1"
+              focusRing
+              scale="sm"
+              padding="md"
+              className="text-gray-500 focus:ring-blue-500"
             >
               <span>
                 <Trans id="dEgA5A" />
               </span>
-            </ApiKeysProviderCancelButton>
-          </div>
-          <div className="mt-4 text-xs text-center">
+            </Button>
+          </Stack>
+          <Stack textSize="xs" textAlign="center" className="mt-4">
             <Trans
               id="KpxJap"
               values={{
@@ -227,7 +265,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
                 0: <br />,
               }}
             />
-          </div>
+          </Stack>
         </form>
       </AppDialog>
     </ReactJsxRuntime.Fragment>

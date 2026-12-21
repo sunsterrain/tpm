@@ -11,7 +11,8 @@ import {
 import { PlusIcon } from "../../ChatStorage.jsx";
 import { Trans } from "@lingui/react";
 import { joinClassNames } from "../../ChatUtilities.jsx";
-import { ScreenReaderOnly } from "../../components/text/Text.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 export function renderImageViewerDialog({
   show,
   onClose,
@@ -65,12 +66,16 @@ export function renderImageViewerDialog({
             >
               {Y10}
             </DialogTitle>
-            <div
+            <Stack
               role="group"
               aria-label={callback({
                 id: "ACjxWW",
               })}
-              className="flex shrink-0 items-center rounded-full bg-white/10 p-0.5"
+              layout="row"
+              align="center"
+              noShrink
+              rounded="full"
+              className="bg-white/10 p-0.5"
             >
               <button
                 data-element-id="image-viewer-zoom-out-button"
@@ -108,8 +113,8 @@ export function renderImageViewerDialog({
               >
                 <WidthHeightView className={C10} />
               </button>
-            </div>
-            <div className="flex shrink-0 items-center gap-1">
+            </Stack>
+            <Stack layout="row" align="center" gap="1" noShrink>
               <button
                 data-element-id="image-viewer-download-button"
                 type="button"
@@ -145,7 +150,7 @@ export function renderImageViewerDialog({
               >
                 <CloseIcon className={C10} />
               </button>
-            </div>
+            </Stack>
           </div>
           <div
             ref={divRef}
@@ -251,15 +256,19 @@ export function renderImageViewerDialog({
               />
             )}
             {"loading" !== V10 || B10 ? null : (
-              <div
+              <Stack
                 role="status"
-                className="absolute inset-0 flex items-center justify-center"
+                layout="row"
+                align="center"
+                justify="center"
+                position="absolute"
+                className="inset-0"
               >
                 <LoadingSpinner className="h-6 w-6" />
-                <ScreenReaderOnly>
+                <Text as="span" srOnly>
                   <Trans id="YXowJ8" />
-                </ScreenReaderOnly>
-              </div>
+                </Text>
+              </Stack>
             )}
           </div>
         </DialogPanel>

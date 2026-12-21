@@ -1,6 +1,7 @@
 import { JoinClassNames } from "./JoinClassNames.jsx";
 import "react/jsx-runtime";
 import { Field, Label, Switch } from "@headlessui/react";
+import { Text } from "../components/ui/Text.jsx";
 export function ConfigurableToggleSwitch({
   locked,
   label,
@@ -39,9 +40,9 @@ export function ConfigurableToggleSwitch({
           {"string" == typeof label ? <span>{label}</span> : label}
           {description ? (
             "string" == typeof description ? (
-              <span className="text-slate-600 text-sm font-normal dark:text-slate-400">
+              <Text as="span" tone="body" scale="sm" className="font-normal">
                 {description}
-              </span>
+              </Text>
             ) : (
               <div className="text-slate-600 text-sm font-normal dark:text-slate-400">
                 {description}

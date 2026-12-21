@@ -14,8 +14,7 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { ParserOverridingErrorMessageView } from "./ParserOverridingErrorMessageView.jsx";
 import * as FastJsonStableStringify from "fast-json-stable-stringify";
-import { Stack2 } from "../components/layout/Stack.jsx";
-import { WrappingRow2 } from "../components/layout/Row.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function PluginsMcpConfigExampleButtonView({
   details: details2 = {},
   setDetails,
@@ -62,7 +61,7 @@ export function PluginsMcpConfigExampleButtonView({
     }, [value, parser]);
   return (
     <div className="space-y-4 p-4 rounded-xl border border-slate-200 dark:border-white/10">
-      <Stack2>
+      <Stack space="2">
         <div>
           <label className={FIELD_LABEL_CLASS}>
             <Trans id="o1czPW" />
@@ -117,10 +116,10 @@ export function PluginsMcpConfigExampleButtonView({
           />
           <ParserOverridingErrorMessageView value={value} parser={parser} />
         </div>
-      </Stack2>
+      </Stack>
       {(0, FastJsonStableStringify.default)(tryParseJsonResult) !==
       (0, FastJsonStableStringify.default)(details2?.serverConfig || "") ? (
-        <WrappingRow2>
+        <Stack layout="wrap" align="center" gap="2">
           <ThemedButton
             data-element-id="plugins-mcp-config-save-button"
             onClick={() => {
@@ -164,7 +163,7 @@ export function PluginsMcpConfigExampleButtonView({
               <Trans id="3EbjfR" />
             </span>
           </ThemedButton>
-        </WrappingRow2>
+        </Stack>
       ) : null}
     </div>
   );

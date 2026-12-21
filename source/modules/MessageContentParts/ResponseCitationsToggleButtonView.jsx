@@ -2,9 +2,7 @@ import * as React from "react";
 import "../MessageContent.jsx";
 import { IsHttpUrl } from "../state/IsHttpUrl.jsx";
 import { Trans } from "@lingui/react";
-import { ResponseCitationsToggleButton } from "../components/layout/ResponseCitationsToggleButton.jsx";
-import { ResponseCitationsList } from "../components/layout/ResponseCitationsList.jsx";
-import { ResponseCitationsLink } from "../components/links/ResponseCitationsLink.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function ResponseCitationsToggleButtonView({ citations }) {
   let [isOpen, setIsOpen] = React.useState(false);
   return (
@@ -12,11 +10,13 @@ export function ResponseCitationsToggleButtonView({ citations }) {
       open={isOpen}
       className="text-slate-900 dark:text-white mb-1 text-sm"
     >
-      <ResponseCitationsToggleButton
+      <summary
+        data-element-id="response-citations-toggle-button"
         onClick={(event) => {
           event.preventDefault();
           setIsOpen((previousIsOpen) => !previousIsOpen);
         }}
+        className="dark:hover:bg-white/20 dark:active:bg-white/25 hover:bg-slate-900/20 active:bg-slate-900/25 cursor-pointer inline-flex px-2 py-1 rounded-md border border-slate-400 dark:border-slate-600 transition-colors gap-2 items-center justify-center"
       >
         <span>
           <Trans id="u7yVRn" />
@@ -26,22 +26,27 @@ export function ResponseCitationsToggleButtonView({ citations }) {
         >
           ▼
         </span>
-      </ResponseCitationsToggleButton>
-      <ResponseCitationsList>
+      </summary>
+      <div
+        data-element-id="response-citations-list"
+        className="mt-1 border-s-2 ps-4 pt-2 space-y-1"
+      >
         {citations.map((citation, index) => (
-          <div className="flex items-center space-x-2" key={index}>
+          <Stack layout="row" align="center" className="space-x-2" key={index}>
             <div className="text-gray-700 dark:text-gray-300">{index + 1}:</div>
-            <ResponseCitationsLink
+            <a
+              data-element-id="response-citations-link"
               data-element-key={citation.url}
               href={IsHttpUrl(citation.url) ? citation.url : void 0}
               target="_blank"
               rel="noopener noreferrer"
+              className="text-slate-600 dark:text-slate-400 text-sm hover:underline hover:!text-blue-500"
             >
               {citation.title}
-            </ResponseCitationsLink>
-          </div>
+            </a>
+          </Stack>
         ))}
-      </ResponseCitationsList>
+      </div>
     </details>
   );
 }

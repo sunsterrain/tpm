@@ -24,8 +24,8 @@ import {
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { WrappingRow2 } from "../../components/layout/Row.jsx";
-import { Stack2, Stack4 } from "../../components/layout/Stack.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 export function EndpointList({
   onDelete,
   onFieldChange,
@@ -92,8 +92,8 @@ export function EndpointList({
       data-element-key={endpoint.id}
       className={JoinClassNames(CARD_BORDER_CLASS, "p-4 space-y-4")}
     >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3 min-w-0">
+      <Stack layout="wrap" align="center" justify="between" gap="3">
+        <Stack layout="row" align="center" gap="3" minZero>
           <ThemedBadge
             theme="default-light"
             className="dark:bg-white/10 dark:text-white"
@@ -104,11 +104,11 @@ export function EndpointList({
                 })
               : endpoint.method}
           </ThemedBadge>
-          <span className="text-sm font-semibold text-slate-900 dark:text-white truncate">
+          <Text as="span" tone="strong" scale="sm" weight="semibold" truncate>
             {endpoint.name}
-          </span>
-        </div>
-        <WrappingRow2>
+          </Text>
+        </Stack>
+        <Stack layout="wrap" align="center" gap="2">
           <button
             data-element-id="dynamic-context-endpoint-collapse-button"
             type="button"
@@ -144,9 +144,9 @@ export function EndpointList({
               </span>
             </ConfirmationButton>
           )}
-        </WrappingRow2>
-      </div>
-      <Stack2>
+        </Stack>
+      </Stack>
+      <Stack space="2">
         <div className={FIELD_LABEL_CLASS}>
           <Trans id="tbb3wK" />
         </div>
@@ -161,8 +161,8 @@ export function EndpointList({
           }}
           disabled={flag2 || disabled}
         />
-      </Stack2>
-      <Stack2>
+      </Stack>
+      <Stack space="2">
         <div className={FIELD_LABEL_CLASS}>
           <Trans id="rLpb3A" />
         </div>
@@ -188,9 +188,9 @@ export function EndpointList({
             },
           ]}
         />
-      </Stack2>
+      </Stack>
       {"static" === endpoint.source ? (
-        <Stack2>
+        <Stack space="2">
           {callback2()}
           <StyledTextarea
             data-element-id="dynamic-context-endpoint-static-content-textarea"
@@ -204,11 +204,16 @@ export function EndpointList({
             }}
             disabled={flag2 || disabled}
           />
-        </Stack2>
+        </Stack>
       ) : (
-        <Stack4>
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
-            <div className="shrink-0 w-full sm:w-40 space-y-2">
+        <Stack space="4">
+          <Stack
+            layout="column"
+            align="stretch"
+            gap="3"
+            className="sm:flex-row sm:items-end"
+          >
+            <Stack space="2" fullWidth noShrink className="sm:w-40">
               <div className={FIELD_LABEL_CLASS}>
                 <Trans id="bHXYoC" />
               </div>
@@ -221,8 +226,8 @@ export function EndpointList({
                 }}
                 options={endpointMethodOptions}
               />
-            </div>
-            <div className="w-full min-w-0 space-y-2">
+            </Stack>
+            <Stack space="2" fullWidth minZero>
               <div className={FIELD_LABEL_CLASS}>
                 <Trans id="T3juzf" />
               </div>
@@ -235,10 +240,10 @@ export function EndpointList({
                 }}
                 disabled={flag2 || disabled}
               />
-            </div>
-          </div>
-          <Stack4>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            </Stack>
+          </Stack>
+          <Stack space="4">
+            <Stack layout="wrap" align="center" className="gap-x-6 gap-y-2">
               <LabeledCheckbox
                 data-element-id="dynamic-context-endpoint-cache-checkbox"
                 checked={!!endpoint.enableCache}
@@ -271,9 +276,9 @@ export function EndpointList({
                   label={<Trans id="KVJGUP" />}
                 />
               ) : null}
-            </div>
+            </Stack>
             {"POST" === endpoint.method && endpoint.hasBody ? (
-              <Stack2>
+              <Stack space="2">
                 <div className={FIELD_LABEL_CLASS}>
                   <Trans id="yWOswz" />
                 </div>
@@ -290,10 +295,10 @@ export function EndpointList({
                   }}
                   disabled={flag2 || disabled}
                 />
-              </Stack2>
+              </Stack>
             ) : null}
             {endpoint.hasHeaders ? (
-              <Stack2>
+              <Stack space="2">
                 <div className={FIELD_LABEL_CLASS}>
                   <Trans id="ArNNAV" />
                 </div>
@@ -310,12 +315,17 @@ export function EndpointList({
                   }}
                   disabled={flag2 || disabled}
                 />
-              </Stack2>
+              </Stack>
             ) : null}
-          </Stack4>
+          </Stack>
           {endpoint.enableCache ? (
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
-              <div className="w-full min-w-0 space-y-2">
+            <Stack
+              layout="column"
+              align="stretch"
+              gap="3"
+              className="sm:flex-row sm:items-end"
+            >
+              <Stack space="2" fullWidth minZero>
                 <div className={FIELD_LABEL_CLASS}>
                   <Trans id="uL2j1y" />
                 </div>
@@ -347,8 +357,8 @@ export function EndpointList({
                     },
                   ]}
                 />
-              </div>
-              <div className="shrink-0 w-full sm:w-40 space-y-2">
+              </Stack>
+              <Stack space="2" fullWidth noShrink className="sm:w-40">
                 <div className={FIELD_LABEL_CLASS}>
                   <Trans id="KiUAH8" />
                 </div>
@@ -374,8 +384,8 @@ export function EndpointList({
                     }),
                   }))}
                 />
-              </div>
-            </div>
+              </Stack>
+            </Stack>
           ) : null}
           <div>
             <ThemedButton
@@ -398,7 +408,7 @@ export function EndpointList({
             </ThemedButton>
           </div>
           {state ? (
-            <Stack2>
+            <Stack space="2">
               {state.error ? (
                 <div className="text-sm font-semibold text-red-600 dark:text-red-400">
                   <Trans id="sCG3Yu" />
@@ -436,9 +446,9 @@ export function EndpointList({
                   readOnly={true}
                 />
               )}
-            </Stack2>
+            </Stack>
           ) : null}
-        </Stack4>
+        </Stack>
       )}
     </div>
   ) : (
@@ -460,12 +470,12 @@ export function EndpointList({
             <Trans id="xeiujy" />
           </ThemedBadge>
           <span className="min-w-0 flex-1 flex flex-col">
-            <span className="text-sm font-semibold text-slate-900 dark:text-white truncate">
+            <Text as="span" tone="strong" scale="sm" weight="semibold" truncate>
               {endpoint.name}
-            </span>
-            <span className="text-xs text-slate-500 dark:text-slate-400 truncate">
+            </Text>
+            <Text as="span" tone="soft" scale="xs" truncate>
               {(endpoint.staticContent || "").substring(0, 100)}
-            </span>
+            </Text>
           </span>
         </ReactJsxRuntime.Fragment>
       ) : (
@@ -477,12 +487,12 @@ export function EndpointList({
             {endpoint.method}
           </ThemedBadge>
           <span className="min-w-0 flex-1 flex flex-col">
-            <span className="text-sm font-semibold text-slate-900 dark:text-white truncate">
+            <Text as="span" tone="strong" scale="sm" weight="semibold" truncate>
               {endpoint.name}
-            </span>
-            <span className="text-xs text-slate-500 dark:text-slate-400 truncate">
+            </Text>
+            <Text as="span" tone="soft" scale="xs" truncate>
               {endpoint.url}
-            </span>
+            </Text>
           </span>
         </ReactJsxRuntime.Fragment>
       )}

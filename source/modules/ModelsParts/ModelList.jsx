@@ -32,11 +32,9 @@ import {
 } from "@dnd-kit/sortable";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { Column4 } from "../components/layout/Column.jsx";
-import { ScreenReaderOnly } from "../components/text/Text.jsx";
-import { MenuRowButton } from "../components/buttons/MenuButtons.jsx";
-import { Row2, RowEnd2 } from "../components/layout/Row.jsx";
-import { ModelsListModelSelectButton } from "../components/layout/ModelsListModelSelectButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function ModelList({
   allModels,
   onToggleModelInstalled,
@@ -119,9 +117,9 @@ export function ModelList({
       [defaultModel],
     );
   return (
-    <div className="w-full flex flex-col h-full max-h-full gap-4">
+    <Stack layout="column" gap="4" fullWidth className="h-full max-h-full">
       {flag ? (
-        <div className=" flex items-stretch justify-end gap-2">
+        <Stack layout="row" align="stretch" justify="end" gap="2">
           <ThemedButton
             data-element-id="models-list-sort-by-name-button"
             onClick={() => {
@@ -145,9 +143,9 @@ export function ModelList({
             className="me-auto"
           >
             <SortDescendingIcon className="w-5 h-5 shrink-0" />
-            <span className="whitespace-nowrap">
+            <Text as="span" nowrap>
               <Trans id="1_ytlt" />
-            </span>
+            </Text>
           </ThemedButton>
           <ConfirmationButton
             data-element-id="models-list-sort-reset-button"
@@ -181,10 +179,10 @@ export function ModelList({
           >
             <Trans id="DPfwMq" />
           </ThemedButton>
-        </div>
+        </Stack>
       ) : (
-        <Column4>
-          <div className="flex items-center justify-center gap-1">
+        <Stack layout="column" gap="4">
+          <Stack layout="row" align="center" justify="center" gap="1">
             <SearchInput
               data-element-id="models-list-search-input"
               type="search"
@@ -213,9 +211,9 @@ export function ModelList({
                       )}
                       disabled={updateModelSettingLoading}
                     >
-                      <ScreenReaderOnly>
+                      <Text as="span" srOnly>
                         <Trans id="aR3Jrq" />
-                      </ScreenReaderOnly>
+                      </Text>
                       <MoreVerticalIcon className="w-5 h-5 shrink-0" />
                     </MenuButton>
                     <MenuItems
@@ -224,42 +222,60 @@ export function ModelList({
                       className="rounded-xl bg-white shadow-lg p-2 ring-1 ring-slate-200 focus:outline-none absolute end-0 z-20 mt-1 dark:ring-white/[15%] dark:bg-[--main-dark-popup-color]"
                     >
                       <MenuItem>
-                        <MenuRowButton
+                        <Button
                           data-element-id="models-list-reorder-menu-item"
                           onClick={() => {
                             setFlag(true);
                             setValue("");
                           }}
+                          variant="menu"
+                          mutedWhenDisabled
+                          rounded="lg"
+                          layout="rowStart"
+                          gap="2"
+                          fullWidth
+                          scale="base"
+                          padding="md"
+                          className="disabled:hover:bg-transparent"
                         >
                           <SortDescendingIcon className="w-5 h-5" />
-                          <span className="whitespace-nowrap">
+                          <Text as="span" nowrap>
                             <Trans id="toJdZA" />
-                          </span>
-                        </MenuRowButton>
+                          </Text>
+                        </Button>
                       </MenuItem>
                       <MenuItem>
-                        <MenuRowButton
+                        <Button
                           data-element-id="models-list-bulk-select-menu-item"
                           onClick={() => {
                             setFlag2(true);
                             setState(new Set());
                           }}
+                          variant="menu"
+                          mutedWhenDisabled
+                          rounded="lg"
+                          layout="rowStart"
+                          gap="2"
+                          fullWidth
+                          scale="base"
+                          padding="md"
+                          className="disabled:hover:bg-transparent"
                           disabled={!filtered.length}
                         >
                           <ListLayoutIcon className="w-5 h-5" />
-                          <span className="whitespace-nowrap">
+                          <Text as="span" nowrap>
                             <Trans id="knMzjB" />
-                          </span>
-                        </MenuRowButton>
+                          </Text>
+                        </Button>
                       </MenuItem>
                     </MenuItems>
                   </ReactJsxRuntime.Fragment>
                 )}
               </Menu>
             )}
-          </div>
+          </Stack>
           {flag2 ? (
-            <RowEnd2>
+            <Stack layout="row" align="center" justify="end" gap="2">
               <LabeledCheckbox
                 data-element-id="models-list-select-all-checkbox"
                 checked={size === items.length}
@@ -281,14 +297,14 @@ export function ModelList({
                   disabled={!size || _}
                   className="group focus-visible:outline-blue-600 w-full truncate rounded-xl bg-slate-100 text-slate-900 whitespace-nowrap py-2.5 p-2 gap-2 inline-flex justify-between items-center disabled:cursor-default disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 dark:bg-white/20 dark:text-white"
                 >
-                  <span className="flex items-center gap-2 px-2 min-w-0">
-                    <span className="truncate">
+                  <Text as="span" layout="row" gap="2" className="px-2 min-w-0">
+                    <Text as="span" truncate>
                       <Trans id="knMzjB" />
-                    </span>
+                    </Text>
                     <span className="flex items-center justify-center px-1.5 min-w-5 shrink-0 group-disabled:text-neutral-200 h-5 bg-slate-900/20 dark:bg-white/20 dark:group-disabled:text-neutral-400 rounded-full text-sm">
                       <span>{size}</span>
                     </span>
-                  </span>
+                  </Text>
                   <span className="p-0.5">
                     <ChevronDownIcon className="w-5 h-5" />
                   </span>
@@ -340,9 +356,9 @@ export function ModelList({
                 followSidebarTheme={false}
                 disabled={_}
               />
-            </RowEnd2>
+            </Stack>
           ) : null}
-        </Column4>
+        </Stack>
       )}
       {value && 0 === items.length ? (
         <div className="text-sm my-4 antialiased text-center text-slate-600 dark:text-slate-400">
@@ -352,10 +368,10 @@ export function ModelList({
         </div>
       ) : null}
       {items.length > 0 ? (
-        <p className="text-slate-600 dark:text-slate-400 text-xs antialiased -mb-1">
+        <Text as="p" tone="body" scale="xs" className="antialiased -mb-1">
           <Trans id="g7jwTg" /> {items.length} <Trans id="BwJKBw" />{" "}
           {allModels.length} <Trans id="1SZ1vp" />
-        </p>
+        </Text>
       ) : null}
       <Dragging2.f
         onDragEnd={({ active, over }) => {
@@ -439,13 +455,15 @@ export function ModelList({
                                 }}
                               />
                             ) : null}
-                            <ModelsListModelSelectButton
+                            <div
+                              data-element-id="models-list-model-select-button"
                               role="button"
                               onClick={() => {
                                 isMissing && !flag2 && onModelSelected(item);
                               }}
+                              className="antialiased py-2 -my-1 relative z-10 min-w-0 w-full"
                             >
-                              <Row2>
+                              <Stack layout="row" align="center" gap="2">
                                 <ModelAndProviderIcons
                                   model={item.id}
                                   defaultURL={item.iconUrl}
@@ -456,17 +474,27 @@ export function ModelList({
                                     "flex-1 min-w-0 gap-1 flex flex-col",
                                   )}
                                 >
-                                  <div className="flex items-start gap-1">
-                                    <span
+                                  <Stack layout="row" align="start" gap="1">
+                                    <Text
+                                      as="span"
                                       title={item.title}
-                                      className="min-w-0 line-clamp-2 break-words text-sm font-semibold text-slate-900 dark:text-white transition-colors"
+                                      tone="strong"
+                                      scale="sm"
+                                      weight="semibold"
+                                      className="min-w-0 line-clamp-2 break-words transition-colors"
                                     >
                                       {item.title}
-                                    </span>
+                                    </Text>
                                     {matches ? (
-                                      <span className="shrink-0 leading-5 text-xs font-semibold text-green-500">
+                                      <Text
+                                        as="span"
+                                        scale="xs"
+                                        weight="semibold"
+                                        noShrink
+                                        className="leading-5 text-green-500"
+                                      >
                                         <Trans id="p6NueD" />
-                                      </span>
+                                      </Text>
                                     ) : null}
                                     {value3.includes(item.id) ? (
                                       <span
@@ -479,8 +507,8 @@ export function ModelList({
                                         <CheckIcon className="w-2.5 h-2.5" />
                                       </span>
                                     ) : null}
-                                  </div>
-                                  <Row2>
+                                  </Stack>
+                                  <Stack layout="row" align="center" gap="2">
                                     <ModelCapabilityIndicators
                                       modelInfo={item}
                                     />
@@ -494,10 +522,10 @@ export function ModelList({
                                         }
                                       />
                                     ) : null}
-                                  </Row2>
+                                  </Stack>
                                 </div>
-                              </Row2>
-                            </ModelsListModelSelectButton>
+                              </Stack>
+                            </div>
                             <div
                               className={joinClassNames(
                                 "ms-auto flex items-center space-x-2 relative",
@@ -549,6 +577,6 @@ export function ModelList({
           </div>
         </SortableContext>
       </Dragging2.f>
-    </div>
+    </Stack>
   );
 }

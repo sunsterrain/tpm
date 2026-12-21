@@ -7,8 +7,8 @@ import {
 import { HelpCircleOutlineIcon } from "../../icons/ReactIconsLargeSolidPack.jsx";
 import { uuidv4 } from "../../state/UuidUtilities.jsx";
 import { Trans } from "@lingui/react";
-import { Stack4, Stack5 } from "../../components/layout/Stack.jsx";
-import { RedText } from "../../components/text/Text.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 export function renderModelApiOptions({
   eg: eg2,
   eM: eM2,
@@ -26,10 +26,13 @@ export function renderModelApiOptions({
   eO: eO2,
 }) {
   return (
-    <Stack5>
+    <Stack space="5">
       <div>
         <label className={formLabelClasses}>
-          <Trans id="KHn76P" /> <RedText>*</RedText>
+          <Trans id="KHn76P" />{" "}
+          <Text as="span" tone="error">
+            *
+          </Text>
         </label>
         <select
           data-element-id="custom-model-api-type-select"
@@ -85,7 +88,10 @@ export function renderModelApiOptions({
       {"bedrock-claude" !== eg2 ? (
         <div>
           <label className={formLabelClasses}>
-            <Trans id="T3juzf" /> <RedText>*</RedText>
+            <Trans id="T3juzf" />{" "}
+            <Text as="span" tone="error">
+              *
+            </Text>
           </label>
           <input
             data-element-id="custom-model-endpoint-input"
@@ -234,7 +240,7 @@ export function renderModelApiOptions({
         </div>
       ) : null}
       {"aws-credentials" === eC2 ? (
-        <Stack4>
+        <Stack space="4">
           <div>
             <label className={formLabelClasses}>
               <Trans id="J-3vI0" />
@@ -309,8 +315,8 @@ export function renderModelApiOptions({
               disabled={locked}
             />
           </div>
-        </Stack4>
+        </Stack>
       ) : null}
-    </Stack5>
+    </Stack>
   );
 }

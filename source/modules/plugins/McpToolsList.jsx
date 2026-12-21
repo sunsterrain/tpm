@@ -3,10 +3,7 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import { joinClassNames } from "../ChatUtilities.jsx";
-import { Stack2 } from "../components/layout/Stack.jsx";
-import { McpToolsItem } from "../components/layout/McpToolsItem.jsx";
-import { McpToolsItemShowMoreButton } from "../components/buttons/McpToolsItemShowMoreButton.jsx";
-import { McpToolsItemShowLessButton } from "../components/buttons/McpToolsItemShowLessButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 function McpToolsList({
   tools,
   disabledToolNames = [],
@@ -26,15 +23,26 @@ function McpToolsList({
           }}
         />
       </h5>
-      <Stack2>
+      <Stack space="2">
         {tools.map((tool, index) => {
           let text = `${tool.name || index}`,
             value = state.has(text),
             enabled = !disabledToolNames.includes(tool.name);
           return (
-            <McpToolsItem data-element-key={tool.name} key={tool.name || index}>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 flex-wrap mb-2">
+            <Stack
+              data-element-id="mcp-tools-item"
+              data-element-key={tool.name}
+              layout="row"
+              align="start"
+              gap="2"
+              grow
+              minZero
+              rounded="xl"
+              className="bg-slate-50 dark:bg-white/5 p-3 overflow-hidden"
+              key={tool.name || index}
+            >
+              <Stack grow minZero>
+                <Stack layout="wrap" align="center" gap="2" className="mb-2">
                   <ConfigurableToggleSwitch
                     data-element-id="mcp-tools-item-toggle"
                     enabled={enabled}
@@ -50,7 +58,7 @@ function McpToolsList({
                     }}
                     locked={disabled}
                     label={
-                      <div className="flex items-center gap-2 flex-wrap">
+                      <Stack layout="wrap" align="center" gap="2">
                         <span>{tool.annotations?.title || tool.name}</span>
                         {tool.annotations?.readOnlyHint && (
                           <span className="text-xs px-2 py-0.5 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded-md">
@@ -62,16 +70,16 @@ function McpToolsList({
                             <Trans id="MmvxuN" />
                           </span>
                         )}
-                      </div>
+                      </Stack>
                     }
                     labelOrder="last"
                     size="small"
                   />
-                </div>
+                </Stack>
                 {tool.description && (
                   <div className="mt-1">
                     {tool.description.length > 100 && !value ? (
-                      <div className="relative">
+                      <Stack position="relative">
                         <p
                           className={joinClassNames(
                             "text-xs text-slate-600 dark:text-slate-400 line-clamp-2 break-words whitespace-normal",
@@ -79,7 +87,8 @@ function McpToolsList({
                         >
                           {tool.description}
                         </p>
-                        <McpToolsItemShowMoreButton
+                        <button
+                          data-element-id="mcp-tools-item-show-more-button"
                           onClick={() => {
                             setState((previousState) => {
                               let set = new Set(previousState);
@@ -87,10 +96,11 @@ function McpToolsList({
                               return set;
                             });
                           }}
+                          className="absolute end-0 bottom-0 text-xs text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:underline bg-gray-50 dark:bg-gray-800 ps-1 focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-blue-500 [box-shadow:-4px_0_4px_4px_rgba(249,250,251,1)] dark:[box-shadow:-4px_0_4px_4px_rgba(31,41,55,1)]"
                         >
                           <Trans id="fMPkxb" />
-                        </McpToolsItemShowMoreButton>
-                      </div>
+                        </button>
+                      </Stack>
                     ) : (
                       <ReactJsxRuntime.Fragment>
                         <p
@@ -102,7 +112,8 @@ function McpToolsList({
                           {tool.description}
                         </p>
                         {tool.description.length > 100 && value && (
-                          <McpToolsItemShowLessButton
+                          <button
+                            data-element-id="mcp-tools-item-show-less-button"
                             onClick={() => {
                               setState((previousState) => {
                                 let set = new Set(previousState);
@@ -110,19 +121,20 @@ function McpToolsList({
                                 return set;
                               });
                             }}
+                            className="text-xs text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:underline mt-1 focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-blue-500"
                           >
                             <Trans id="6lGV3K" />
-                          </McpToolsItemShowLessButton>
+                          </button>
                         )}
                       </ReactJsxRuntime.Fragment>
                     )}
                   </div>
                 )}
-              </div>
-            </McpToolsItem>
+              </Stack>
+            </Stack>
           );
         })}
-      </Stack2>
+      </Stack>
     </div>
   );
 }

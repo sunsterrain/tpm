@@ -8,17 +8,12 @@ import { LabeledToggleSwitchApi as LabeledToggleSwitchApiImport } from "../ui/La
 import { getToolNames } from "./OpenAIChatCompletionsAdapter.jsx";
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
 import { JsonEditorTextareaView } from "./ModelParametersEditorParts/JsonEditorTextareaView.jsx";
-import { ModelSettingsContextLimitResetButton } from "../components/buttons/ModelSettingsContextLimitResetButton.jsx";
-import { RingSelect } from "../components/forms/Selects.jsx";
-import { LinkButton } from "../components/buttons/TextButtons.jsx";
-import { HintBlock } from "../components/text/Muted.jsx";
-import { RangeInput } from "../components/forms/Inputs.jsx";
-import { ModelSettingsTopKInput } from "../components/forms/ModelSettingsTopKInput.jsx";
-import { ModelSettingsMaxTokensInput } from "../components/forms/ModelSettingsMaxTokensInput.jsx";
-import { ModelSettingsSafetyEnableButton } from "../components/buttons/ModelSettingsSafetyEnableButton.jsx";
-import { ModelSettingsSafetyResetButton } from "../components/buttons/ModelSettingsSafetyResetButton.jsx";
-import { Row } from "../components/layout/Row.jsx";
-import { Column2 } from "../components/layout/Column.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Field } from "../components/ui/Field.jsx";
+import { HintBlock } from "../components/common/HintBlock.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+import { Text } from "../components/ui/Text.jsx";
 LabeledToggleSwitchApiImport;
 let items = [
   {
@@ -199,22 +194,32 @@ function ModelParametersEditor({
                 : contextLimit}
             </span>
             {readOnly ? null : (
-              <ModelSettingsContextLimitResetButton
+              <Button
+                data-element-id="model-settings-context-limit-reset-button"
                 onClick={() =>
                   onPatchModelParameters({
                     contextLimit: defaultModelParameters.contextLimit,
                   })
                 }
+                variant="linkAuto"
+                weight="semibold"
+                scale="xs"
+                antialiased
               >
                 (<Trans id="L-rMC9" />)
-              </ModelSettingsContextLimitResetButton>
+              </Button>
             )}
           </div>
           <div className="text-xs text-slate-600 dark:text-slate-400 mt-1 mb-2">
             <Trans id="k2UV77" />
           </div>
-          <RingSelect
+          <Field
+            as="select"
             data-element-id="context-limit-select"
+            variant="ringSlate"
+            scale="selectRoomy"
+            rounded="lg"
+            layout="borderless"
             value={contextLimit}
             onChange={(event) =>
               onPatchModelParameters({
@@ -236,7 +241,7 @@ function ModelParametersEditor({
                 )}
               </option>
             ))}
-          </RingSelect>
+          </Field>
         </div>
       )}
       {value.has("temperature") && (
@@ -256,27 +261,33 @@ function ModelParametersEditor({
               />
             </span>
             {readOnly ? null : null === temperature ? (
-              <LinkButton
+              <Button
                 data-element-id="model-settings-temperature-enable-button"
                 onClick={() =>
                   onPatchModelParameters({
                     temperature: 1,
                   })
                 }
+                variant="linkAuto"
+                weight="semibold"
+                scale="xs"
               >
                 (<Trans id="o-XJ9D" />)
-              </LinkButton>
+              </Button>
             ) : (
-              <LinkButton
+              <Button
                 data-element-id="model-settings-temperature-reset-button"
                 onClick={() =>
                   onPatchModelParameters({
                     temperature: defaultModelParameters.temperature,
                   })
                 }
+                variant="linkAuto"
+                weight="semibold"
+                scale="xs"
               >
                 (<Trans id="L-rMC9" />)
-              </LinkButton>
+              </Button>
             )}
           </div>
           <HintBlock>
@@ -284,9 +295,14 @@ function ModelParametersEditor({
           </HintBlock>
           {null !== temperature && (
             <ReactJsxRuntime.Fragment>
-              <RangeInput
+              <Field
+                as="input"
                 data-element-id="model-settings-temperature-input"
                 type="range"
+                variant="filled"
+                scale="slider"
+                rounded="lg"
+                className="transparent cursor-pointer appearance-none"
                 value={temperature}
                 min={value2.temperature?.min ?? 0}
                 max={value2.temperature?.max ?? 2}
@@ -297,7 +313,13 @@ function ModelParametersEditor({
                   })
                 }
               />
-              <div className="flex items-center justify-between font-semibold text-slate-600 dark:text-slate-400">
+              <Stack
+                layout="row"
+                align="center"
+                justify="between"
+                weight="semibold"
+                className="text-slate-600 dark:text-slate-400"
+              >
                 <div>
                   <Trans id="6LWacs" />
                 </div>
@@ -307,7 +329,7 @@ function ModelParametersEditor({
                 <div>
                   <Trans id="0xD_Jm" />
                 </div>
-              </div>
+              </Stack>
             </ReactJsxRuntime.Fragment>
           )}
         </div>
@@ -329,27 +351,33 @@ function ModelParametersEditor({
               />
             </span>
             {readOnly ? null : null === presencePenalty ? (
-              <LinkButton
+              <Button
                 data-element-id="model-settings-presence-penalty-enable-button"
                 onClick={() =>
                   onPatchModelParameters({
                     presencePenalty: 0,
                   })
                 }
+                variant="linkAuto"
+                weight="semibold"
+                scale="xs"
               >
                 (<Trans id="o-XJ9D" />)
-              </LinkButton>
+              </Button>
             ) : (
-              <LinkButton
+              <Button
                 data-element-id="model-settings-presence-penalty-reset-button"
                 onClick={() =>
                   onPatchModelParameters({
                     presencePenalty: defaultModelParameters.presencePenalty,
                   })
                 }
+                variant="linkAuto"
+                weight="semibold"
+                scale="xs"
               >
                 (<Trans id="L-rMC9" />)
-              </LinkButton>
+              </Button>
             )}
           </div>
           <HintBlock>
@@ -357,9 +385,14 @@ function ModelParametersEditor({
           </HintBlock>
           {null !== presencePenalty && (
             <ReactJsxRuntime.Fragment>
-              <RangeInput
+              <Field
+                as="input"
                 data-element-id="model-settings-presence-penalty-input"
                 type="range"
+                variant="filled"
+                scale="slider"
+                rounded="lg"
+                className="transparent cursor-pointer appearance-none"
                 value={presencePenalty}
                 min={value2.presencePenalty?.min ?? 0}
                 max={value2.presencePenalty?.max ?? 2}
@@ -370,14 +403,20 @@ function ModelParametersEditor({
                   })
                 }
               />
-              <div className="flex items-center justify-between font-semibold text-slate-600 dark:text-slate-400">
+              <Stack
+                layout="row"
+                align="center"
+                justify="between"
+                weight="semibold"
+                className="text-slate-600 dark:text-slate-400"
+              >
                 <div>
                   <Trans id="kJygHz" />
                 </div>
                 <div>
                   <Trans id="9ElpTL" />
                 </div>
-              </div>
+              </Stack>
             </ReactJsxRuntime.Fragment>
           )}
         </div>
@@ -399,27 +438,33 @@ function ModelParametersEditor({
               />
             </span>
             {readOnly ? null : null === frequencyPenalty ? (
-              <LinkButton
+              <Button
                 data-element-id="model-settings-frequency-penalty-enable-button"
                 onClick={() =>
                   onPatchModelParameters({
                     frequencyPenalty: 0,
                   })
                 }
+                variant="linkAuto"
+                weight="semibold"
+                scale="xs"
               >
                 (<Trans id="o-XJ9D" />)
-              </LinkButton>
+              </Button>
             ) : (
-              <LinkButton
+              <Button
                 data-element-id="model-settings-frequency-penalty-reset-button"
                 onClick={() =>
                   onPatchModelParameters({
                     frequencyPenalty: defaultModelParameters.frequencyPenalty,
                   })
                 }
+                variant="linkAuto"
+                weight="semibold"
+                scale="xs"
               >
                 (<Trans id="L-rMC9" />)
-              </LinkButton>
+              </Button>
             )}
           </div>
           <HintBlock>
@@ -427,9 +472,14 @@ function ModelParametersEditor({
           </HintBlock>
           {null !== frequencyPenalty && (
             <ReactJsxRuntime.Fragment>
-              <RangeInput
+              <Field
+                as="input"
                 data-element-id="model-settings-frequency-penalty-input"
                 type="range"
+                variant="filled"
+                scale="slider"
+                rounded="lg"
+                className="transparent cursor-pointer appearance-none"
                 value={frequencyPenalty}
                 min={value2.frequencyPenalty?.min ?? 0}
                 max={value2.frequencyPenalty?.max ?? 2}
@@ -440,14 +490,20 @@ function ModelParametersEditor({
                   })
                 }
               />
-              <div className="flex items-center justify-between font-semibold text-slate-600 dark:text-slate-400">
+              <Stack
+                layout="row"
+                align="center"
+                justify="between"
+                weight="semibold"
+                className="text-slate-600 dark:text-slate-400"
+              >
                 <div>
                   <Trans id="kJygHz" />
                 </div>
                 <div>
                   <Trans id="ypjVz9" />
                 </div>
-              </div>
+              </Stack>
             </ReactJsxRuntime.Fragment>
           )}
         </div>
@@ -469,27 +525,33 @@ function ModelParametersEditor({
               />
             </span>
             {readOnly ? null : null === topP ? (
-              <LinkButton
+              <Button
                 data-element-id="model-settings-top-p-enable-button"
                 onClick={() =>
                   onPatchModelParameters({
                     topP: 1,
                   })
                 }
+                variant="linkAuto"
+                weight="semibold"
+                scale="xs"
               >
                 (<Trans id="o-XJ9D" />)
-              </LinkButton>
+              </Button>
             ) : (
-              <LinkButton
+              <Button
                 data-element-id="model-settings-top-p-reset-button"
                 onClick={() =>
                   onPatchModelParameters({
                     topP: defaultModelParameters.topP,
                   })
                 }
+                variant="linkAuto"
+                weight="semibold"
+                scale="xs"
               >
                 (<Trans id="L-rMC9" />)
-              </LinkButton>
+              </Button>
             )}
           </div>
           <HintBlock>
@@ -497,9 +559,14 @@ function ModelParametersEditor({
           </HintBlock>
           {null !== topP && (
             <ReactJsxRuntime.Fragment>
-              <RangeInput
+              <Field
+                as="input"
                 data-element-id="model-settings-top-p-input"
                 type="range"
+                variant="filled"
+                scale="slider"
+                rounded="lg"
+                className="transparent cursor-pointer appearance-none"
                 value={topP}
                 min={value2.topP?.min ?? 0}
                 max={value2.topP?.max ?? 1}
@@ -510,14 +577,20 @@ function ModelParametersEditor({
                   })
                 }
               />
-              <div className="flex items-center justify-between font-semibold text-slate-600 dark:text-slate-400">
+              <Stack
+                layout="row"
+                align="center"
+                justify="between"
+                weight="semibold"
+                className="text-slate-600 dark:text-slate-400"
+              >
                 <div>
                   <Trans id="6LWacs" />
                 </div>
                 <div>
                   <Trans id="0xD_Jm" />
                 </div>
-              </div>
+              </Stack>
             </ReactJsxRuntime.Fragment>
           )}
         </div>
@@ -539,35 +612,43 @@ function ModelParametersEditor({
               />
             </span>
             {readOnly ? null : null === topK ? (
-              <LinkButton
+              <Button
                 data-element-id="model-settings-top-k-enable-button"
                 onClick={() =>
                   onPatchModelParameters({
                     topK: "5",
                   })
                 }
+                variant="linkAuto"
+                weight="semibold"
+                scale="xs"
               >
                 (<Trans id="o-XJ9D" />)
-              </LinkButton>
+              </Button>
             ) : (
-              <LinkButton
+              <Button
                 data-element-id="model-settings-top-k-reset-button"
                 onClick={() =>
                   onPatchModelParameters({
                     topK: defaultModelParameters.topK,
                   })
                 }
+                variant="linkAuto"
+                weight="semibold"
+                scale="xs"
               >
                 (<Trans id="L-rMC9" />)
-              </LinkButton>
+              </Button>
             )}
           </div>
           <HintBlock>
             <Trans id="FjIVLO" />
           </HintBlock>
           {null !== topK && (
-            <ModelSettingsTopKInput
+            <input
+              data-element-id="model-settings-top-k-input"
               type="number"
+              className="mt-2 block w-full rounded-lg border-0 py-2 px-3 text-gray-900 ring-1 ring-inset ring-slate-200 dark:ring-white/20 focus:ring-2 focus:ring-blue-600 sm:text-sm sm:leading-6 dark:bg-zinc-700 dark:text-white disabled:text-slate-600 dark:text-slate-400"
               value={topK}
               min={value2.topK?.min ?? 0}
               max={value2.topK?.max}
@@ -599,35 +680,43 @@ function ModelParametersEditor({
               />
             </span>
             {readOnly ? null : null === maxTokens ? (
-              <LinkButton
+              <Button
                 data-element-id="model-settings-max-tokens-enable-button"
                 onClick={() =>
                   onPatchModelParameters({
                     maxTokens: "1000",
                   })
                 }
+                variant="linkAuto"
+                weight="semibold"
+                scale="xs"
               >
                 (<Trans id="o-XJ9D" />)
-              </LinkButton>
+              </Button>
             ) : (
-              <LinkButton
+              <Button
                 data-element-id="model-settings-max-tokens-reset-button"
                 onClick={() =>
                   onPatchModelParameters({
                     maxTokens: defaultModelParameters.maxTokens,
                   })
                 }
+                variant="linkAuto"
+                weight="semibold"
+                scale="xs"
               >
                 (<Trans id="L-rMC9" />)
-              </LinkButton>
+              </Button>
             )}
           </div>
           <HintBlock>
             <Trans id="LSy-DK" />
           </HintBlock>
           {null !== maxTokens && (
-            <ModelSettingsMaxTokensInput
+            <input
+              data-element-id="model-settings-max-tokens-input"
               type="number"
+              className="mt-2 block w-full rounded-lg border-0 py-2 px-3 text-gray-900 ring-1 ring-inset ring-slate-200 dark:ring-white/20 focus:ring-2 focus:ring-blue-600 sm:text-sm sm:leading-6 dark:bg-zinc-700 dark:text-white disabled:text-slate-600 dark:text-slate-400"
               value={maxTokens}
               min={value2.maxTokens?.min ?? 0}
               max={value2.maxTokens?.max}
@@ -657,7 +746,8 @@ function ModelParametersEditor({
               )}
             </span>
             {readOnly ? null : null === safetySettings ? (
-              <ModelSettingsSafetyEnableButton
+              <Button
+                data-element-id="model-settings-safety-enable-button"
                 onClick={() =>
                   onPatchModelParameters({
                     safetySettings: items2.reduce(
@@ -669,19 +759,28 @@ function ModelParametersEditor({
                     ),
                   })
                 }
+                variant="linkAuto"
+                weight="semibold"
+                scale="xs"
+                className="align-middle"
               >
                 (<Trans id="o-XJ9D" />)
-              </ModelSettingsSafetyEnableButton>
+              </Button>
             ) : (
-              <ModelSettingsSafetyResetButton
+              <Button
+                data-element-id="model-settings-safety-reset-button"
                 onClick={() =>
                   onPatchModelParameters({
                     safetySettings: defaultModelParameters.safetySettings,
                   })
                 }
+                variant="linkAuto"
+                weight="semibold"
+                scale="xs"
+                className="align-middle"
               >
                 (<Trans id="L-rMC9" />)
-              </ModelSettingsSafetyResetButton>
+              </Button>
             )}
           </div>
           <HintBlock>
@@ -690,17 +789,24 @@ function ModelParametersEditor({
           {null !== safetySettings && (
             <div className="border-s border-slate-200 dark:border-slate-700 ps-4 mt-4 flex flex-col gap-y-4">
               {items2.map((item) => (
-                <label className="block" key={item.name}>
-                  <Row
+                <FieldLabel layout="block" key={item.name}>
+                  <Stack
                     data-element-id="model-settings-safety-category-item"
                     data-element-key={item.name}
+                    layout="row"
+                    align="center"
                   >
-                    <p className="min-w-[120px] text-slate-900 dark:text-white">
+                    <Text as="p" tone="strong" className="min-w-[120px]">
                       {i18n._(item.label)}
-                    </p>
-                    <RangeInput
+                    </Text>
+                    <Field
+                      as="input"
                       data-element-id="model-settings-safety-category-input"
                       type="range"
+                      variant="filled"
+                      scale="slider"
+                      rounded="lg"
+                      className="transparent cursor-pointer appearance-none"
                       min={0}
                       max={3}
                       step={1}
@@ -714,8 +820,8 @@ function ModelParametersEditor({
                         });
                       }}
                     />
-                  </Row>
-                  <Row>
+                  </Stack>
+                  <Stack layout="row" align="center">
                     <p className="min-w-[120px]" />
                     <div className="w-full grid grid-cols-6 font-semibold text-slate-600 dark:text-slate-400 text-xs">
                       {items.map((item2, index) => (
@@ -732,8 +838,8 @@ function ModelParametersEditor({
                         </div>
                       ))}
                     </div>
-                  </Row>
-                </label>
+                  </Stack>
+                </FieldLabel>
               ))}
             </div>
           )}
@@ -760,12 +866,17 @@ function ModelParametersEditor({
             <Trans id="eVwtTb" />
           </HintBlock>
           {promptCachingEnabled ? (
-            <Column2>
+            <Stack layout="column" gap="2">
               <div className="text-xs text-slate-600 dark:text-slate-400">
                 <Trans id="4D6PdY" />
               </div>
-              <RingSelect
+              <Field
+                as="select"
                 data-element-id="promt-caching-select"
+                variant="ringSlate"
+                scale="selectRoomy"
+                rounded="lg"
+                layout="borderless"
                 value={
                   "extended" === promptCachingEnabled ? "extended" : "standard"
                 }
@@ -781,8 +892,8 @@ function ModelParametersEditor({
                 <option value="extended">
                   <Trans id="HtEG00" />
                 </option>
-              </RingSelect>
-            </Column2>
+              </Field>
+            </Stack>
           ) : null}
         </div>
       )}
@@ -805,35 +916,46 @@ function ModelParametersEditor({
               />
             </span>
             {readOnly ? null : null === reasoningEffort ? (
-              <LinkButton
+              <Button
                 data-element-id="model-settings-reasoning-effort-enable-button"
                 onClick={() =>
                   onPatchModelParameters({
                     reasoningEffort: "medium",
                   })
                 }
+                variant="linkAuto"
+                weight="semibold"
+                scale="xs"
               >
                 (<Trans id="o-XJ9D" />)
-              </LinkButton>
+              </Button>
             ) : (
-              <LinkButton
+              <Button
                 data-element-id="model-settings-reasoning-effort-reset-button"
                 onClick={() =>
                   onPatchModelParameters({
                     reasoningEffort: defaultModelParameters.reasoningEffort,
                   })
                 }
+                variant="linkAuto"
+                weight="semibold"
+                scale="xs"
               >
                 (<Trans id="L-rMC9" />)
-              </LinkButton>
+              </Button>
             )}
           </div>
           <HintBlock>
             <Trans id="ZRNIoK" />
           </HintBlock>
           {null !== reasoningEffort && (
-            <RingSelect
+            <Field
+              as="select"
               data-element-id="model-settings-reasoning-effort-select"
+              variant="ringSlate"
+              scale="selectRoomy"
+              rounded="lg"
+              layout="borderless"
               value={reasoningEffort}
               onChange={(event) =>
                 onPatchModelParameters({
@@ -851,7 +973,7 @@ function ModelParametersEditor({
                   {i18n._(item.label)}
                 </option>
               ))}
-            </RingSelect>
+            </Field>
           )}
         </div>
       ) : null}
@@ -872,35 +994,46 @@ function ModelParametersEditor({
               />
             </span>
             {readOnly ? null : null === imageSize ? (
-              <LinkButton
+              <Button
                 data-element-id="model-settings-image-size-enable-button"
                 onClick={() =>
                   onPatchModelParameters({
                     imageSize: "1K",
                   })
                 }
+                variant="linkAuto"
+                weight="semibold"
+                scale="xs"
               >
                 (<Trans id="o-XJ9D" />)
-              </LinkButton>
+              </Button>
             ) : (
-              <LinkButton
+              <Button
                 data-element-id="model-settings-image-size-reset-button"
                 onClick={() =>
                   onPatchModelParameters({
                     imageSize: defaultModelParameters.imageSize,
                   })
                 }
+                variant="linkAuto"
+                weight="semibold"
+                scale="xs"
               >
                 (<Trans id="L-rMC9" />)
-              </LinkButton>
+              </Button>
             )}
           </div>
           <HintBlock>
             <Trans id="nT5uCQ" />
           </HintBlock>
           {null !== imageSize && (
-            <RingSelect
+            <Field
+              as="select"
               data-element-id="model-settings-image-size-select"
+              variant="ringSlate"
+              scale="selectRoomy"
+              rounded="lg"
+              layout="borderless"
               value={imageSize}
               onChange={(event) =>
                 onPatchModelParameters({
@@ -913,7 +1046,7 @@ function ModelParametersEditor({
                   {item}
                 </option>
               ))}
-            </RingSelect>
+            </Field>
           )}
         </div>
       )}

@@ -15,7 +15,8 @@ import {
 } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import * as React from "react";
-import { OptionMenuButton } from "../components/buttons/MenuButtons.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function ChatTitleMenuContainerView({
   chatTitle,
   onEditChatTitle,
@@ -35,13 +36,19 @@ export function ChatTitleMenuContainerView({
         data-element-id="chat-title-menu-button"
         className="dark:hover:bg-white/20 dark:active:bg-white/25 hover:bg-slate-900/10 active:bg-slate-900/15 dark:disabled:text-neutral-500 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 gap-x-1.5 cursor-default inline-flex items-center justify-center p-2 rounded-lg transition-colors"
       >
-        <span className="dark:text-white text-slate-900 text-sm truncate max-w-[200px] [unicode-bidi:plaintext]">
+        <Text
+          as="span"
+          tone="strong"
+          scale="sm"
+          truncate
+          className="max-w-[200px] [unicode-bidi:plaintext]"
+        >
           {chatTitle || (
             <i className="text-gray-500">
               <Trans id="hIQkLb" />
             </i>
           )}
-        </span>
+        </Text>
         <ChevronDownIcon
           className="dark:text-slate-400 text-slate-500 h-4 w-4 flex-shrink-0"
           aria-hidden="true"
@@ -62,45 +69,96 @@ export function ChatTitleMenuContainerView({
           className="flex flex-col justify-center w-52 mt-1 z-50 mx-0 p-2 ring-1 ring-slate-200 dark:ring-white/[15%] [--anchor-gap:1px] dark:bg-[--main-dark-popup-color] absolute top-full rounded-xl bg-white shadow-lg focus:outline-none"
         >
           <MenuItem>
-            <OptionMenuButton
+            <Button
               data-element-id="chat-title-edit-menu-item"
               onClick={() => {
                 onEditChatTitle?.();
               }}
+              variant="menu"
+              mutedWhenDisabled
+              slateOutline
+              menuFocus
+              rounded="lg"
+              weight="normal"
+              layout="row"
+              fullWidth
+              scale="sm"
+              padding="slim"
+              align="start"
+              cursor="pointer"
+              truncate
+              antialiased
+              outlineOffset
+              grow
+              className="gap-x-2"
             >
               <EditPencilIcon className="w-[18px] h-[18px]" />
               <span>
                 <Trans id="ZBdbv9" />
               </span>
-            </OptionMenuButton>
+            </Button>
           </MenuItem>
           {isChatFeatureEnabled("actionButtons.share", chatFeatures) ? (
             <MenuItem>
-              <OptionMenuButton
+              <Button
                 data-element-id="chat-title-share-menu-item"
                 onClick={() => {
                   onShareChat?.();
                 }}
+                variant="menu"
+                mutedWhenDisabled
+                slateOutline
+                menuFocus
+                rounded="lg"
+                weight="normal"
+                layout="row"
+                fullWidth
+                scale="sm"
+                padding="slim"
+                align="start"
+                cursor="pointer"
+                truncate
+                antialiased
+                outlineOffset
+                grow
+                className="gap-x-2"
               >
                 <ShareIcon className="w-[18px] h-[18px]" />
                 <span>
                   <Trans id="Z8lGw6" />
                 </span>
-              </OptionMenuButton>
+              </Button>
             </MenuItem>
           ) : null}
           <MenuItem>
-            <OptionMenuButton
+            <Button
               data-element-id="chat-title-export-menu-item"
               onClick={() => {
                 onExportChat?.();
               }}
+              variant="menu"
+              mutedWhenDisabled
+              slateOutline
+              menuFocus
+              rounded="lg"
+              weight="normal"
+              layout="row"
+              fullWidth
+              scale="sm"
+              padding="slim"
+              align="start"
+              cursor="pointer"
+              truncate
+              antialiased
+              outlineOffset
+              grow
+              className="gap-x-2"
             >
               <DocumentExportIcon className="w-[18px] h-[18px]" />
               <span>
                 <Trans id="GS-Mus" />
               </span>
-            </OptionMenuButton>
+            </Button>
           </MenuItem>
           <div className="my-2 border-t border-slate-200 dark:border-slate-700" />
           <MenuItem as="div">

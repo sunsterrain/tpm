@@ -1,14 +1,14 @@
-import { DisconnectedPlugIcon } from "./icons/DisconnectedPlugIcon.jsx";
-import { DocumentIcon } from "./icons/DocumentIcon.jsx";
-import { ScrollIcon } from "./icons/ScrollIcon.jsx";
+import "./icons/DisconnectedPlugIcon.jsx";
+import "./icons/DocumentIcon.jsx";
+import "./icons/ScrollIcon.jsx";
 import "./ui/SidebarIconButton.jsx";
-import { UserOutlineIcon } from "./icons/UserOutlineIcon.jsx";
+import "./icons/UserOutlineIcon.jsx";
 import "./icons/ShieldIcon.jsx";
 import "./ui/SearchInput.jsx";
 import "./ui/MountEffectHook.jsx";
 import "./icons/ChevronUpIcon.jsx";
-import { GridIcon } from "./icons/GridIcon.jsx";
-import { ListLayoutIcon } from "./icons/ListLayoutIcon.jsx";
+import "./icons/GridIcon.jsx";
+import "./icons/ListLayoutIcon.jsx";
 import "./ui/ThemedButton.jsx";
 import "./icons/ReplyIcon.jsx";
 import "./icons/ChevronDownIcon.jsx";
@@ -18,8 +18,8 @@ import "./icons/LoadingSpinner.jsx";
 import "react/jsx-runtime";
 import "./LocaleCookie.jsx";
 import { LocalizationApi as LocalizationApiImport } from "./Localization.jsx";
-import { i18n } from "@lingui/core";
-import { Trans } from "@lingui/react";
+import "@lingui/core";
+import "@lingui/react";
 import * as PaddlePaddleJsImport from "@paddle/paddle-js";
 import "@sentry/browser";
 import * as React from "react";
@@ -31,11 +31,7 @@ import "./icons/ChevronLeftIcon.jsx";
 import { LocalState } from "./LocalState.jsx";
 import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "./ChatUtilities.jsx";
 import {
-  joinClassNames,
-  keyboardShortcuts as ChatUtilities_keyboardShortcuts,
-  isMacOS,
   messageActions,
-  estimatePromptCostUSD,
   migrateDefaultModel,
   migrateUserCharacters,
   migrateUserPromptsToIndexedDB,
@@ -97,17 +93,17 @@ import "./icons/SlidersIcon.jsx";
 import "./icons/TagIcon.jsx";
 import "./icons/ShareIcon.jsx";
 import "./icons/UserGroupIcon.jsx";
-import { MagicWandIcon } from "./ChatStorage.jsx";
+import "./ChatStorage.jsx";
 import "./icons/SidebarLayoutIcon.jsx";
 import "./Account.jsx";
 import { ChatRuntimeContextApi as ChatRuntimeContextApiImport } from "./chat/ChatRuntimeContext.jsx";
 import "./chat/ChatRuntimeContext.jsx";
 import "./agents/UserCharactersHook.jsx";
-import { useDebouncedValue } from "./ui/InteractionHooks.jsx";
+import "./ui/InteractionHooks.jsx";
 import { MemoryCommandRuntimeApi as MemoryCommandRuntimeApiImport } from "./agents/MemoryCommandRuntime.jsx";
 import "./plugins/PluginIcon.jsx";
 import "./icons/HistoryRefreshIcon.jsx";
-import { ChipIcon } from "./providers/ModelAndProviderIcons.jsx";
+import "./providers/ModelAndProviderIcons.jsx";
 import "./icons/PuzzlePieceIcon.jsx";
 import "./icons/WarningTriangleIcon.jsx";
 import "./i18n/RightToLeftLayoutUtilities.jsx";
@@ -146,10 +142,7 @@ import * as SimplewebauthnBrowserImport from "@simplewebauthn/browser";
 import "./ui/LabeledCheckbox.jsx";
 import "./account/HostedUserProvider.jsx";
 import { MailIcon as Account_WidthHeightView8 } from "./Account.jsx";
-import {
-  LinkedInIcon,
-  FacebookIcon,
-} from "./icons/ReactIconsLargeSolidPack.jsx";
+import "./icons/ReactIconsLargeSolidPack.jsx";
 import "./Dialog.jsx";
 import "./icons/PinFilledIcon.jsx";
 import "./chat/ContextUsageCalculator.jsx";
@@ -208,7 +201,7 @@ import "next/router";
 import "prop-types";
 import "./attachments/FileAcceptMatcher.jsx";
 import "./icons/ReactIconsSevenGlyphPack.jsx";
-import { YouTubeIcon } from "./icons/ReactIconsFiveGlyphPack.jsx";
+import "./icons/ReactIconsFiveGlyphPack.jsx";
 import "react-textarea-autosize";
 import "./icons/ChatbotIcon.jsx";
 import "./ui/ConfigurableToggleSwitch.jsx";
@@ -218,7 +211,7 @@ import { PresignedResourceFetchApi as PresignedResourceFetchApiImport } from "./
 import "./state/ClientCache.jsx";
 import { UsageLimitUtilitiesSection1 as UsageLimitUtilitiesSection1Import } from "./providers/UsageLimitUtilities.jsx";
 import "./attachments/SyncBlobPresigning.jsx";
-import { estimateTokenCountMemoized } from "./attachments/TextRangeExtractor.jsx";
+import "./attachments/TextRangeExtractor.jsx";
 import "./MessageRendering.jsx";
 import "./providers/OpenAIChatCompletionsAdapter.jsx";
 import { ProviderCatalogApi as ProviderCatalogApiImport } from "./ProviderCatalog.jsx";
@@ -267,13 +260,13 @@ import "./plugins/PluginDetailsAndSettings.jsx";
 import "./plugins/PluginOAuthCredentialsForm.jsx";
 import "./agents/SkillResourcesTree.jsx";
 import "./providers/ModelSelector.jsx";
-import { XSocialIcon } from "./Account.jsx";
+import "./Account.jsx";
 import "./chat/PublicShareLinkPanel.jsx";
 import "./agents/DynamicContextEndpointEditor.jsx";
 import "lodash/snakeCase";
 import "next/head";
 import { SiteLocaleAndPathUtilitiesApi as SiteLocaleAndPathUtilitiesApiImport } from "./i18n/SiteLocaleAndPathUtilities.jsx";
-import SiteLocaleAndPathUtilities from "./i18n/SiteLocaleAndPathUtilities.jsx";
+import "./i18n/SiteLocaleAndPathUtilities.jsx";
 import "react-color";
 import "./audio/SpeechVolumeSettings.jsx";
 import "./attachments/ImageUploader.jsx";
@@ -321,23 +314,6 @@ let useLicenseKey = LocalState("useLicenseKey");
 import "./ChatPageParts/UpgradeLicenseButtonView.jsx";
 import { createReviewAvatarPositions } from "./ChatPageParts/reviewAvatarPositions.jsx";
 let reviewAvatarPositions = createReviewAvatarPositions();
-function HandleAltView({ handle, alt, className }) {
-  let [value, value2] =
-    reviewAvatarPositions[handle] || reviewAvatarPositions.default;
-  return (
-    <span
-      role="img"
-      aria-label={alt}
-      className={className}
-      style={{
-        backgroundImage: "url(/assets/sprites/testimonial-avatars.webp)",
-        backgroundSize: "900% 900%",
-        backgroundPosition: `${(100 * value) / 8}% ${(100 * value2) / 8}%`,
-        backgroundRepeat: "no-repeat",
-      }}
-    />
-  );
-}
 import "./ChatPageParts/TestimonialShowSourceView.jsx";
 import { createCustomerReviews } from "./ChatPageParts/customerReviews.jsx";
 let customerReviews = createCustomerReviews();
@@ -406,30 +382,8 @@ import "./ChatPageParts/OrganizationLogin.jsx";
 import "./ChatPageParts/LoginButtonView.jsx";
 import "./ChatPageParts/AdminAccountMenuButtonView.jsx";
 import "./ChatPageParts/HostConfigSmallView.jsx";
-import { useKeyboardShortcut } from "./ChatPageParts/useKeyboardShortcut.jsx";
+import "./ChatPageParts/useKeyboardShortcut.jsx";
 let useKeyboardShortcuts = LocalState("useKeyboardShortcuts");
-function useShortcutRenderer() {
-  let [keyboardShortcuts] = useKeyboardShortcuts(
-      ChatUtilities_keyboardShortcuts,
-    ),
-    options2 = {
-      ...ChatUtilities_keyboardShortcuts,
-      ...keyboardShortcuts,
-    };
-  return {
-    renderShortcut: (value) => {
-      let text = "mod";
-      ["search", "sidebar"].includes(value) || (text += "+alt");
-      return (text += `+${options2[value]}`)
-        .replace("mod", isMacOS() ? "⌘" : "Ctrl")
-        .replace("alt", isMacOS() ? "⌥" : "Alt")
-        .replace("shift", isMacOS() ? "⇧" : "Shift")
-        .replace("cmd", isMacOS() ? "⌘" : "Ctrl")
-        .replace("option", isMacOS() ? "⌥" : "Alt")
-        .replaceAll("+", "");
-    },
-  };
-}
 import "./ChatPageParts/ChatMinimap.jsx";
 let useShowEstimatedCost = LocalState("useShowEstimatedCost");
 let useShowContextLengthIndicator = LocalState("useShowContextLengthIndicator");
@@ -449,52 +403,6 @@ import "./ChatPageParts/DynamicContextResultsExpandButtonView.jsx";
 import "./ChatPageParts/ToggleKbButtonView.jsx";
 var Dragging = DraggingImport;
 var Dragging2 = DraggingImport2;
-let items3 = [
-  {
-    id: "list",
-    icon: ListLayoutIcon,
-  },
-  {
-    id: "grid",
-    icon: GridIcon,
-  },
-];
-function LayoutSwitcherOptionButtonView({
-  onLayoutChange,
-  defaultLayout = "list",
-  className,
-}) {
-  let [state, setState] = React.useState(defaultLayout);
-  return (
-    <div
-      className={joinClassNames(
-        className,
-        "flex sm:justify-center gap-1 transition-colors w-fit",
-      )}
-    >
-      {items3.map((item) => (
-        <button
-          data-element-id="layout-switcher-option-button"
-          data-element-key={item.id}
-          onClick={() => {
-            var id;
-            setState((id = item.id));
-            onLayoutChange?.(id);
-          }}
-          className={joinClassNames(
-            state === item.id
-              ? "bg-slate-900/25 dark:bg-white/25 text-slate-900 dark:text-white"
-              : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white",
-            "p-1 rounded-md aspect-square transition-colors",
-          )}
-          key={item.id}
-        >
-          <item.icon className="h-4 w-4 shrink-0" />
-        </button>
-      ))}
-    </div>
-  );
-}
 let useCharacterSettings = LocalState("useCharacterSettings");
 let usePinnedCharacterLayout = LocalState("usePinnedCharacterLayout");
 let usePinnedCharacterOrder = LocalState("usePinnedCharacterOrder");
@@ -510,38 +418,6 @@ import "./ChatPageParts/OutputWritingSettingContainerView.jsx";
 import "./ChatPageParts/OutputSettingsDialogView.jsx";
 import "./ChatPageParts/ProjectInfo.jsx";
 let useKeyboardShortcuts3 = LocalState("useKeyboardShortcuts");
-function SearchShortcutButtonView({ children, className, setOpen }) {
-  let [keyboardShortcuts3] = useKeyboardShortcuts3(
-    ChatUtilities_keyboardShortcuts,
-  );
-  useKeyboardShortcut(
-    `mod+${keyboardShortcuts3.search}`,
-    () => {
-      setOpen(true);
-    },
-    {
-      enabled: !!keyboardShortcuts3.search,
-      enableOnFormTags: true,
-      preventDefault: true,
-    },
-  );
-  return (
-    <button
-      data-element-id="search-shortcut-button"
-      aria-label={i18n._({
-        id: "BLJI-6",
-      })}
-      className={className}
-      onClick={() => setOpen(true)}
-      data-tooltip-id="global"
-      data-tooltip-content={i18n._({
-        id: "AMCFfq",
-      })}
-    >
-      {children}
-    </button>
-  );
-}
 let useCustomModels = LocalState("useCustomModels");
 import "./ChatPageParts/filterAndHighlightResults.jsx";
 import "./ChatPageParts/ChatSearch.jsx";
@@ -592,42 +468,6 @@ let ConversationActions = createConversationActions();
 let useShowNextMessageContentTokens = LocalState(
   "useShowNextMessageContentTokens",
 );
-let ContentModelView = ({
-  content,
-  className,
-  model,
-  showEstimatedCost,
-  modelInfo,
-}) => {
-  let [showNextMessageContentTokens, setShowNextMessageContentTokens] =
-      useShowNextMessageContentTokens(false),
-    debouncedValue = useDebouncedValue(content, 300),
-    value = React.useMemo(
-      () =>
-        showNextMessageContentTokens
-          ? estimateTokenCountMemoized(debouncedValue)
-          : 0,
-      [debouncedValue, showNextMessageContentTokens],
-    ),
-    value2 = React.useMemo(
-      () =>
-        value && model && showEstimatedCost
-          ? estimatePromptCostUSD(value, model, modelInfo)
-          : 0,
-      [value, model, showEstimatedCost, modelInfo],
-    );
-  return showNextMessageContentTokens ? (
-    <p className={joinClassNames("text-xs text-gray-500", className)}>
-      <Trans
-        id="lo2Y4Y"
-        values={{
-          estimatedTokens: value,
-        }}
-      />{" "}
-      {value2 ? <span>(${value2})</span> : null}
-    </p>
-  ) : null;
-};
 import "./ChatPageParts/ModelSettingsPresetNameInputView.jsx";
 let useDismissedNewModelIDs = LocalState("useDismissedNewModelIDs");
 let useModelPresets = LocalState("useModelPresets");
@@ -820,32 +660,6 @@ import "./ChatPageParts/ApiKeysUnlockButtonView.jsx";
 import "./ChatPageParts/handleEnabled.jsx";
 import "./ChatPageParts/IconIconPositionView.jsx";
 let useChatUniqeTags = LocalState("useChatUniqeTags");
-let chatSortOptions = [
-  {
-    id: SORT_RECENT_FIRST,
-    name: {
-      id: "XjIdIw",
-    },
-  },
-  {
-    id: text3,
-    name: {
-      id: "RDPWcT",
-    },
-  },
-  {
-    id: text4,
-    name: {
-      id: "mZ8cE_",
-    },
-  },
-  {
-    id: text5,
-    name: {
-      id: "MUnptd",
-    },
-  },
-];
 import "./ChatPageParts/ChatFilterSort.jsx";
 import "./ChatPageParts/FolderDeleteDialogView.jsx";
 import "./ChatPageParts/FolderSelectDialogView.jsx";
@@ -895,46 +709,6 @@ import "./ChatPageParts/VisibleView.jsx";
 import "./ChatPageParts/WorkspaceUpdates.jsx";
 let text6 = `${CHANGELOG_URL}feed.json`;
 let map2 = new Map();
-let callback7 = ({ feedURL, fetchFeed }) => {
-  if (!map2.has(feedURL)) {
-    let value = fetchFeed(feedURL).catch((error) => {
-      map2.get(feedURL) === value && map2.delete(feedURL);
-      throw error;
-    });
-    map2.set(feedURL, value);
-  }
-  return map2.get(feedURL);
-};
-let callback8 = async () => ({
-  ...(await callback7({
-    feedURL: text6,
-    fetchFeed: callback6,
-  })),
-  isFallback: false,
-});
-let fetchChangelogFeed = async ({ locale } = {}) => {
-  let options3Entry,
-    value =
-      ((options3Entry = options3[locale] || locale),
-      SiteLocaleAndPathUtilities.PREFIXED_SITE_LOCALES.includes(options3Entry)
-        ? options3Entry
-        : null);
-  if (!value) return callback8();
-  try {
-    return {
-      ...(await callback7({
-        feedURL: `${CHANGELOG_URL}feed.${value}.json`,
-        fetchFeed: helper,
-      })),
-      isFallback: false,
-    };
-  } catch {
-    return {
-      ...(await callback8()),
-      isFallback: true,
-    };
-  }
-};
 import "./ChatPageParts/ChangelogButton.jsx";
 import "./ChatPageParts/LicenseUserUpgradeButtonView.jsx";
 import "./ChatPageParts/SystemThemeIcon.jsx";
@@ -942,21 +716,6 @@ import { createLocaleFlags } from "./ChatPageParts/localeFlags.jsx";
 let localeFlags = createLocaleFlags();
 function getLocaleFlag(value) {
   return localeFlags[value] || null;
-}
-function LocaleView({ locale, size = "medium", className }) {
-  let _Viewa4 = getLocaleFlag(locale);
-  return _Viewa4 ? (
-    <_Viewa4
-      aria-hidden="true"
-      focusable="false"
-      preserveAspectRatio="xMidYMid slice"
-      className={joinClassNames(
-        "block aspect-[3/2] h-auto shrink-0 rounded-sm outline outline-1 -outline-offset-1 outline-black/15",
-        options4[size],
-        className,
-      )}
-    />
-  ) : null;
 }
 import "./ChatPageParts/LanguageOptionView.jsx";
 let localeNativeNames = Object.fromEntries(
@@ -1058,24 +817,6 @@ var getOwnPropertyDescriptors = Object.getOwnPropertyDescriptors;
 var getOwnPropertySymbols = Object.getOwnPropertySymbols;
 var hasOwnProperty = Object.prototype.hasOwnProperty;
 var propertyIsEnumerable = Object.prototype.propertyIsEnumerable;
-var callback12 = (value, value2, value3) =>
-  value2 in value
-    ? defineProperty(value, value2, {
-        enumerable: true,
-        configurable: true,
-        writable: true,
-        value: value3,
-      })
-    : (value[value2] = value3);
-var spreadValues = (value, value2) => {
-  for (var key in value2 || (value2 = {}))
-    hasOwnProperty.call(value2, key) && callback12(value, key, value2[key]);
-  if (getOwnPropertySymbols)
-    for (var key of getOwnPropertySymbols(value2))
-      propertyIsEnumerable.call(value2, key) &&
-        callback12(value, key, value2[key]);
-  return value;
-};
 var EventEmitterAdapterApi = EventEmitterAdapterApiImport;
 import { createChatController } from "./ChatPageParts/ChatController.jsx";
 const ChatController = createChatController();
@@ -1127,131 +868,13 @@ let useLastRemindedUnsyncedChats2 = LocalState("useLastRemindedUnsyncedChats");
 import "./ChatPageParts/UnsyncedChatsDialog.jsx";
 import "./ChatPageParts/ModelComparisonDemo.jsx";
 import "./ChatPageParts/MarketingLanguageSwitcherView.jsx";
-let iconEntries = [
-  {
-    icon: function ({
-      className = "",
-      width = "18px",
-      height = "18px",
-      ...rest
-    }) {
-      return (
-        <svg
-          className={className}
-          width={width}
-          height={height}
-          viewBox="0 0 18 18"
-          xmlns="http://www.w3.org/2000/svg"
-          {...rest}
-        >
-          <g
-            fill="none"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="1.5"
-            stroke="currentColor"
-          >
-            <path d="M3.145,6.2l5.25-3.99c.358-.272,.853-.272,1.21,0l5.25,3.99c.249,.189,.395,.484,.395,.796v7.254c0,1.105-.895,2-2,2H4.75c-1.105,0-2-.895-2-2V6.996c0-.313,.146-.607,.395-.796Z" />
-            <line x1="5.75" y1="13.25" x2="12.25" y2="13.25" />
-          </g>
-        </svg>
-      );
-    },
-    name: "TypingMind for Teams",
-    nameMsg: {
-      id: "qKkQ0P",
-    },
-    link: "https://custom.typingmind.com",
-  },
-  {
-    icon: UserOutlineIcon,
-    name: "TypingMind for Individuals",
-    nameMsg: {
-      id: "4N0C0J",
-    },
-    link: "/",
-  },
-];
 import { createTeamExamples } from "./ChatPageParts/teamExamples.jsx";
 let teamExamples = createTeamExamples();
 import { createIndustryExamples } from "./ChatPageParts/industryExamples.jsx";
 let industryExamples = createIndustryExamples();
 Account_WidthHeightView8;
-let footerBlogLinks = [
-  {
-    name: "Blog",
-    nameMsg: {
-      id: "astDB-",
-    },
-    link: "/blog",
-    icon: NewspaperIcon,
-  },
-  {
-    name: "Changelog",
-    nameMsg: {
-      id: "CWe7wB",
-    },
-    link: "https://typingmind.com/changelog",
-    newTab: true,
-    icon: ScrollIcon,
-  },
-  {
-    name: "Documents",
-    nameMsg: {
-      id: "E_muDO",
-    },
-    link: "https://docs.typingmind.com/",
-    icon: DocumentIcon,
-  },
-  {
-    name: "MCP Directory",
-    nameMsg: {
-      id: "9ipU48",
-    },
-    link: "/mcp",
-    icon: DisconnectedPlugIcon,
-  },
-  {
-    name: "Skills Directory",
-    nameMsg: {
-      id: "8RFK9d",
-    },
-    link: "/skills",
-    icon: MagicWandIcon,
-  },
-  {
-    name: "Self-Hosted AI Models",
-    nameMsg: {
-      id: "WGghZo",
-    },
-    link: "/self-hosted-ai",
-    icon: ChipIcon,
-  },
-];
 import { createGuideLinks } from "./ChatPageParts/guideLinks.jsx";
 let guideLinks = createGuideLinks();
-let socialLinks = [
-  {
-    name: "Twitter",
-    link: "https://twitter.com/TypingMindApp",
-    icon: XSocialIcon,
-  },
-  {
-    name: "LinkedIn",
-    link: "https://www.linkedin.com/company/typingmind",
-    icon: LinkedInIcon,
-  },
-  {
-    name: "YouTube",
-    link: "https://www.youtube.com/@TypingMind",
-    icon: YouTubeIcon,
-  },
-  {
-    name: "Facebook",
-    link: "https://www.facebook.com/typingmind",
-    icon: FacebookIcon,
-  },
-];
 let currentYear = new Date().getFullYear();
 import "./ChatPageParts/PageFooterLinkView.jsx";
 import "./ChatPageParts/MarketingFooter.jsx";
@@ -1403,280 +1026,38 @@ let useResetOpenAIProxyAt = LocalState("useResetOpenAIProxyAt");
 let useCurrentCompletionEndpoint = LocalState("useCurrentCompletionEndpoint");
 import { ChatWorkspace } from "./ChatPageParts/ChatWorkspace.jsx";
 import { PublicChatGate } from "./ChatPageParts/PublicChatGate.jsx";
-import "./components/layout/Row.jsx";
-import "./components/buttons/MultiResponseReplyButton.jsx";
-import "./components/buttons/DynamicImportReloadButton.jsx";
-import "./components/buttons/ClearOutputSettingsButton.jsx";
-import "./components/media/BrandBanner.jsx";
-import "./components/media/BrandIcon.jsx";
-import "./components/layout/BrandName.jsx";
-import "./components/layout/BrandTagline.jsx";
-import "./components/layout/NavSecuritySection.jsx";
-import "./components/text/Headings.jsx";
-import "./components/buttons/PrimaryButtons.jsx";
-import "./components/layout/NewVersionAlert.jsx";
-import "./components/text/Text.jsx";
-import "./components/buttons/DarkModeButton.jsx";
-import "./components/buttons/MenuButtons.jsx";
-import "./components/links/FeedbackLink.jsx";
-import "./components/buttons/WorkspaceQuickSyncButton.jsx";
-import "./components/buttons/ShareChatCloseButton.jsx";
+import "./components/ui/Stack.jsx";
+import "./components/ui/Text.jsx";
+import "./components/ui/Button.jsx";
+import "./components/ui/TextLink.jsx";
 import { items2 } from "./ChatPageParts/data/items2.jsx";
 import { CommentAlertIcon } from "./ChatPageParts/icons/CommentAlertIcon.jsx";
 import { DynamicImportReloadButtonView } from "./ChatPageParts/views/DynamicImportReloadButtonView.jsx";
-import {
-  SORT_RECENT_FIRST,
-  text3,
-  text4,
-  text5,
-} from "./ChatPageParts/helpers/sortChatsBySelectedOption.jsx";
-import {
-  CHANGELOG_URL,
-  callback6,
-  helper,
-} from "./ChatPageParts/helpers/helper.jsx";
-import { options3 } from "./ChatPageParts/data/options3.jsx";
-import { options4 } from "./ChatPageParts/data/options4.jsx";
+import "./ChatPageParts/helpers/sortChatsBySelectedOption.jsx";
+import { CHANGELOG_URL } from "./ChatPageParts/helpers/helper.jsx";
+import "./ChatPageParts/data/options3.jsx";
+import "./ChatPageParts/data/options4.jsx";
 import { callback9 } from "./ChatPageParts/helpers/callback9.jsx";
-import { NewspaperIcon } from "./ChatPageParts/icons/NewspaperIcon.jsx";
+import "./ChatPageParts/icons/NewspaperIcon.jsx";
 import { text8 } from "./ChatPageParts/data/text8.jsx";
 import { items5 } from "./ChatPageParts/data/items5.jsx";
-export { ReloadAfterDelay } from "./ChatPageParts/views/ReloadAfterDelay.jsx";
-export { TipSlot } from "./ChatPageParts/views/TipSlot.jsx";
-export { BackupSyncDialogView } from "./ChatPageParts/views/BackupSyncDialogView.jsx";
-export { pricingLocaleMap } from "./ChatPageParts/data/pricingLocaleMap.jsx";
-export { RatingView } from "./ChatPageParts/views/RatingView.jsx";
-export { reviewRatings } from "./ChatPageParts/data/reviewRatings.jsx";
-export { MirroredView } from "./ChatPageParts/views/MirroredView.jsx";
-export { PercentView } from "./ChatPageParts/views/PercentView.jsx";
-export { NameAltView } from "./ChatPageParts/views/NameAltView.jsx";
-export { messageFWsBTs } from "./ChatPageParts/data/messageFWsBTs.jsx";
-export { testimonialSourceLogos } from "./ChatPageParts/data/testimonialSourceLogos.jsx";
-export { testimonialBadgeSources } from "./ChatPageParts/data/testimonialBadgeSources.jsx";
-export { testimonialSourceColorClasses } from "./ChatPageParts/data/testimonialSourceColorClasses.jsx";
-export { WidthHeightView2 } from "./ChatPageParts/icons/WidthHeightView2.jsx";
-export { WidthHeightView3 } from "./ChatPageParts/icons/WidthHeightView3.jsx";
-export { KeyIcon } from "./ChatPageParts/icons/KeyIcon.jsx";
-export { FillSecondaryfillView } from "./ChatPageParts/icons/FillSecondaryfillView.jsx";
-export { AB_LANDING_CTA_KEY } from "./ChatPageParts/data/AB_LANDING_CTA_KEY.jsx";
-export { AB_PRICING_TIERS_KEY } from "./ChatPageParts/data/AB_PRICING_TIERS_KEY.jsx";
-export { readStoredAbVariant } from "./ChatPageParts/helpers/readStoredAbVariant.jsx";
-export { getOrAssignAbVariant } from "./ChatPageParts/helpers/getOrAssignAbVariant.jsx";
-export {
-  PRICING_TOOLTIP_ID,
-  PricingTooltip,
-  renderFeatureDescription,
-} from "./ChatPageParts/views/PricingTooltip.jsx";
-export { licensePrice } from "./ChatPageParts/data/licensePrice.jsx";
-export { discountPercentage } from "./ChatPageParts/helpers/discountPercentage.jsx";
-export { licenseComparisonRows } from "./ChatPageParts/data/licenseComparisonRows.jsx";
-export { paidLicensePlans } from "./ChatPageParts/data/paidLicensePlans.jsx";
-export { messageAskSmK } from "./ChatPageParts/data/messageAskSmK.jsx";
-export { LicenseGuarantees } from "./ChatPageParts/views/LicenseGuarantees.jsx";
-export {
-  BuyLicenseDialogView,
-  DescriptionIntroView,
-} from "./ChatPageParts/views/DescriptionIntroView.jsx";
-export { tW } from "./ChatPageParts/helpers/tW.jsx";
-export { BraveSearchIcon } from "./ChatPageParts/icons/BraveSearchIcon.jsx";
-export { WidthHeightView5 } from "./ChatPageParts/icons/WidthHeightView5.jsx";
-export { FillSecondaryfillView2 } from "./ChatPageParts/icons/FillSecondaryfillView2.jsx";
-export { SpeakerWavesIcon } from "./ChatPageParts/icons/SpeakerWavesIcon.jsx";
-export { smallLabelClasses } from "./ChatPageParts/data/smallLabelClasses.jsx";
-export { iconButtonClasses } from "./ChatPageParts/data/iconButtonClasses.jsx";
-export { ImageIcon } from "./ChatPageParts/icons/ImageIcon.jsx";
-export { joinClassNames2 } from "./ChatPageParts/helpers/joinClassNames2.jsx";
-export { InputQueueView } from "./ChatPageParts/views/InputQueueView.jsx";
-export { AnimatedEllipsis } from "./ChatPageParts/views/AnimatedEllipsis.jsx";
-export { AssistantTypingIcon } from "./ChatPageParts/icons/AssistantTypingIcon.jsx";
-export { FillSecondaryfillView3 } from "./ChatPageParts/icons/FillSecondaryfillView3.jsx";
-export { NarrowResponseIcon } from "./ChatPageParts/icons/NarrowResponseIcon.jsx";
-export { WidenResponseIcon } from "./ChatPageParts/icons/WidenResponseIcon.jsx";
-export { PromptView } from "./ChatPageParts/views/PromptView.jsx";
-export { MultiResponseReplyButtonView } from "./ChatPageParts/views/MultiResponseReplyButtonView.jsx";
-export { messageFWsBTs2 } from "./ChatPageParts/data/messageFWsBTs2.jsx";
-export { LoginOauthButtonView } from "./ChatPageParts/views/LoginOauthButtonView.jsx";
-export { TRUST_CONNECTION_EXPIRED_ERRORS } from "./ChatPageParts/data/TRUST_CONNECTION_EXPIRED_ERRORS.jsx";
-export { handlePathBody } from "./ChatPageParts/helpers/handlePathBody.jsx";
-export { MFA_EXPIRED_ERRORS } from "./ChatPageParts/data/MFA_EXPIRED_ERRORS.jsx";
-export { loginFailedMessage } from "./ChatPageParts/data/loginFailedMessage.jsx";
-export { GOOGLE_LOGIN_ERROR_PARAM } from "./ChatPageParts/data/GOOGLE_LOGIN_ERROR_PARAM.jsx";
-export { genericErrorMessage } from "./ChatPageParts/data/genericErrorMessage.jsx";
-export { getLoginErrorMessage } from "./ChatPageParts/helpers/getLoginErrorMessage.jsx";
-export { isUserCancelledError } from "./ChatPageParts/helpers/isUserCancelledError.jsx";
-export {
-  ExclamationIcon,
-  SuspendedOrganization,
-} from "./ChatPageParts/views/SuspendedOrganization.jsx";
-export { organizationLoginFailedMessage } from "./ChatPageParts/data/organizationLoginFailedMessage.jsx";
-export { CONNECTION_TRUST_DESTINATION_KEY } from "./ChatPageParts/data/CONNECTION_TRUST_DESTINATION_KEY.jsx";
-export { keyCodeToKey } from "./ChatPageParts/data/keyCodeToKey.jsx";
-export { InfoIcon } from "./ChatPageParts/icons/InfoIcon.jsx";
-export { CommentAlertIcon } from "./ChatPageParts/icons/CommentAlertIcon.jsx";
-export { ChatVerifiedIcon } from "./ChatPageParts/icons/ChatVerifiedIcon.jsx";
-export { PinIcon } from "./ChatPageParts/icons/PinIcon.jsx";
-export { messageActionLabels } from "./ChatPageParts/data/messageActionLabels.jsx";
-export { PlatformShortcut } from "./ChatPageParts/views/PlatformShortcut.jsx";
-export { EMPTY_PINNED_MESSAGES } from "./ChatPageParts/data/EMPTY_PINNED_MESSAGES.jsx";
-export { emptyEstimatedCost } from "./ChatPageParts/data/emptyEstimatedCost.jsx";
-export { DuckDuckGoSearchIcon } from "./ChatPageParts/icons/DuckDuckGoSearchIcon.jsx";
-export { AlignView } from "./ChatPageParts/views/AlignView.jsx";
-export { ResultView } from "./ChatPageParts/views/ResultView.jsx";
-export { dynamicContextSourceLabels } from "./ChatPageParts/data/dynamicContextSourceLabels.jsx";
-export { DynamicImportReloadButtonView } from "./ChatPageParts/views/DynamicImportReloadButtonView.jsx";
-export { joinClassNames3 } from "./ChatPageParts/helpers/joinClassNames3.jsx";
-export { GoogleSearchIcon } from "./ChatPageParts/icons/GoogleSearchIcon.jsx";
-export { formatTokenCount } from "./ChatPageParts/helpers/formatTokenCount.jsx";
-export { ClearOutputSettingsButtonView } from "./ChatPageParts/views/ClearOutputSettingsButtonView.jsx";
-export { FolderOpenIcon } from "./ChatPageParts/icons/FolderOpenIcon.jsx";
-export { DescriptionActiveView } from "./ChatPageParts/views/DescriptionActiveView.jsx";
-export { messageFWsBTs3 } from "./ChatPageParts/data/messageFWsBTs3.jsx";
-export { FillSecondaryfillView4 } from "./ChatPageParts/icons/FillSecondaryfillView4.jsx";
-export { closestKatexElement } from "./ChatPageParts/helpers/closestKatexElement.jsx";
-export {
-  FillSecondaryfillView5,
-  CountIconView,
-} from "./ChatPageParts/views/CountIconView.jsx";
-export { thinkingEffortOptions } from "./ChatPageParts/data/thinkingEffortOptions.jsx";
-export { WebSearchSourcesDialogView } from "./ChatPageParts/views/WebSearchSourcesDialogView.jsx";
-export { hasRoomForSidePanel } from "./ChatPageParts/helpers/hasRoomForSidePanel.jsx";
-export { MirrorInRtlWidthView } from "./ChatPageParts/icons/MirrorInRtlWidthView.jsx";
-export { FillSecondaryfillView6 } from "./ChatPageParts/icons/FillSecondaryfillView6.jsx";
-export { PencilFilledIcon } from "./ChatPageParts/icons/PencilFilledIcon.jsx";
-export { handleMessagesMessageUUID } from "./ChatPageParts/helpers/handleMessagesMessageUUID.jsx";
-export { replaceFirstTextPart } from "./ChatPageParts/helpers/replaceFirstTextPart.jsx";
-export { DocumentExportIcon } from "./ChatPageParts/icons/DocumentExportIcon.jsx";
-export { ModelPickerSearchInputView } from "./ChatPageParts/views/ModelPickerSearchInputView.jsx";
-export { EMPTY_MODEL_IDS } from "./ChatPageParts/data/EMPTY_MODEL_IDS.jsx";
-export { getPresetPlugins } from "./ChatPageParts/helpers/getPresetPlugins.jsx";
-export { getEnabledPlugins } from "./ChatPageParts/helpers/getEnabledPlugins.jsx";
-export { handleEnabledPluginsMapPluginIDs } from "./ChatPageParts/helpers/handleEnabledPluginsMapPluginIDs.jsx";
-export { WidthHeightView16 } from "./ChatPageParts/icons/WidthHeightView16.jsx";
-export { joinClassNames4 } from "./ChatPageParts/helpers/joinClassNames4.jsx";
-export { messageX2knav } from "./ChatPageParts/data/messageX2knav.jsx";
-export {
-  getTextOrContent,
-  getAttachmentFiles,
-  mergeIntoMessageField,
-} from "./ChatPageParts/helpers/mergeIntoMessageField.jsx";
-export { composerActionButtonClasses } from "./ChatPageParts/data/composerActionButtonClasses.jsx";
-export { skeletonBlockClasses } from "./ChatPageParts/data/skeletonBlockClasses.jsx";
-export { feedbackSupportItems } from "./ChatPageParts/data/feedbackSupportItems.jsx";
-export { CustomBrandSectionContainerView } from "./ChatPageParts/views/CustomBrandSectionContainerView.jsx";
-export { messageM9_tAq } from "./ChatPageParts/data/messageM9_tAq.jsx";
-export { ChatSearchIcon } from "./ChatPageParts/icons/ChatSearchIcon.jsx";
-export { messageFWsBTs4 } from "./ChatPageParts/data/messageFWsBTs4.jsx";
-export { isEmptyImportData } from "./ChatPageParts/helpers/isEmptyImportData.jsx";
-export { IMPORT_STEP_PREPARING } from "./ChatPageParts/data/IMPORT_STEP_PREPARING.jsx";
-export { IMPORT_STEP_CONFIRM } from "./ChatPageParts/data/IMPORT_STEP_CONFIRM.jsx";
-export { IMPORT_STEP_COMPLETED } from "./ChatPageParts/data/IMPORT_STEP_COMPLETED.jsx";
-export { IMPORT_STEP_ERROR } from "./ChatPageParts/data/IMPORT_STEP_ERROR.jsx";
-export { INSTALL_SKILL_PARAM } from "./ChatPageParts/data/INSTALL_SKILL_PARAM.jsx";
-export { parseGithubSkillUrl } from "./ChatPageParts/helpers/parseGithubSkillUrl.jsx";
-export {
-  PENDING_INSTALL_SKILL_URL_KEY,
-  setPendingInstallSkillUrl,
-} from "./ChatPageParts/helpers/setPendingInstallSkillUrl.jsx";
-export { KbWelcomeDialogView } from "./ChatPageParts/views/KbWelcomeDialogView.jsx";
-export { joinClassNamesAlias } from "./ChatPageParts/helpers/joinClassNamesAlias.jsx";
-export { folderCollisionDetection } from "./ChatPageParts/helpers/folderCollisionDetection.jsx";
-export { normalizeFolderOrder } from "./ChatPageParts/helpers/normalizeFolderOrder.jsx";
-export { FolderPlusIcon } from "./ChatPageParts/icons/FolderPlusIcon.jsx";
-export { FolderMoveIcon } from "./ChatPageParts/icons/FolderMoveIcon.jsx";
-export { DepthView } from "./ChatPageParts/views/DepthView.jsx";
-export { DataView } from "./ChatPageParts/views/DataView.jsx";
-export { GemIcon } from "./ChatPageParts/icons/GemIcon.jsx";
-export { joinClassNames5 } from "./ChatPageParts/helpers/joinClassNames5.jsx";
-export { NavSecuritySectionView } from "./ChatPageParts/views/NavSecuritySectionView.jsx";
-export { FillSecondaryfillView7 } from "./ChatPageParts/icons/FillSecondaryfillView7.jsx";
-export { FillSecondaryfillView8 } from "./ChatPageParts/icons/FillSecondaryfillView8.jsx";
-export { WidthHeightView21 } from "./ChatPageParts/icons/WidthHeightView21.jsx";
-export {
-  SORT_RECENT_FIRST,
-  sortChatsBySelectedOption,
-} from "./ChatPageParts/helpers/sortChatsBySelectedOption.jsx";
-export { chatFilterRowClasses } from "./ChatPageParts/data/chatFilterRowClasses.jsx";
-export { chatFilterSectionHeaderClasses } from "./ChatPageParts/data/chatFilterSectionHeaderClasses.jsx";
-export { chatFilterButtonClasses } from "./ChatPageParts/data/chatFilterButtonClasses.jsx";
-export { FolderOptionIcon } from "./ChatPageParts/views/FolderOptionIcon.jsx";
-export { SidebarThemeContainer } from "./ChatPageParts/views/SidebarThemeContainer.jsx";
-export { getChatModelIds } from "./ChatPageParts/helpers/getChatModelIds.jsx";
-export { joinClassNames6 } from "./ChatPageParts/helpers/joinClassNames6.jsx";
-export { revokeBlobUrls } from "./ChatPageParts/helpers/revokeBlobUrls.jsx";
-export { messageFWsBTs5 } from "./ChatPageParts/data/messageFWsBTs5.jsx";
-export { guidePagePatterns } from "./ChatPageParts/data/guidePagePatterns.jsx";
-export { DYNAMIC_ROUTE_SEGMENT_PATTERN } from "./ChatPageParts/data/DYNAMIC_ROUTE_SEGMENT_PATTERN.jsx";
-export { splitRouteSegments } from "./ChatPageParts/helpers/splitRouteSegments.jsx";
-export { SpeechSettingsDialogView } from "./ChatPageParts/views/SpeechSettingsDialogView.jsx";
-export { ProfileLeafIcon } from "./ChatPageParts/icons/ProfileLeafIcon.jsx";
-export { messageMLMCnb } from "./ChatPageParts/data/messageMLMCnb.jsx";
-export { NewVersionAlertView } from "./ChatPageParts/views/NewVersionAlertView.jsx";
-export { changelogLabelClasses } from "./ChatPageParts/data/changelogLabelClasses.jsx";
-export { changelogLabelMessages } from "./ChatPageParts/data/changelogLabelMessages.jsx";
-export { changelogSkeletonRows } from "./ChatPageParts/data/changelogSkeletonRows.jsx";
-export { ArrowUpRightIcon } from "./ChatPageParts/icons/ArrowUpRightIcon.jsx";
-export { NewspaperIcon } from "./ChatPageParts/icons/NewspaperIcon.jsx";
-export { CHANGELOG_URL } from "./ChatPageParts/helpers/helper.jsx";
-export { LAST_VERSION_DATE_KEY } from "./ChatPageParts/data/LAST_VERSION_DATE_KEY.jsx";
-export { SyncStatusIndicator } from "./ChatPageParts/views/SyncStatusIndicator.jsx";
-export { UserView } from "./ChatPageParts/views/UserView.jsx";
-export { DarkModeButtonView } from "./ChatPageParts/views/DarkModeButtonView.jsx";
-export { SendFeedbackButtonView } from "./ChatPageParts/views/SendFeedbackButtonView.jsx";
-export { AdminSupportButtonView } from "./ChatPageParts/views/AdminSupportButtonView.jsx";
-export { WorkspaceQuickSyncButtonView } from "./ChatPageParts/views/WorkspaceQuickSyncButtonView.jsx";
-export { BlocksIcon } from "./ChatPageParts/icons/BlocksIcon.jsx";
-export { MirrorInRtlWidthView2 } from "./ChatPageParts/icons/MirrorInRtlWidthView2.jsx";
-export { ProcessorChipIcon } from "./ChatPageParts/icons/ProcessorChipIcon.jsx";
-export { FillSecondaryfillView9 } from "./ChatPageParts/icons/FillSecondaryfillView9.jsx";
-export { UserGroupIcon } from "./ChatPageParts/icons/UserGroupIcon.jsx";
-export { workspaceTabTextOverrides } from "./ChatPageParts/data/workspaceTabTextOverrides.jsx";
-export {
-  isMobileDevice,
-  isDesktopDevice,
-  runContextualHandler,
-} from "./ChatPageParts/helpers/runContextualHandler.jsx";
-export {
-  addActivityListeners,
-  removeActivityListeners,
-} from "./ChatPageParts/helpers/addActivityListeners.jsx";
-export { createDebouncedTrigger } from "./ChatPageParts/helpers/createDebouncedTrigger.jsx";
-export { exitIntentSettings } from "./ChatPageParts/data/exitIntentSettings.jsx";
-export { toPositiveNumber } from "./ChatPageParts/helpers/toPositiveNumber.jsx";
-export { languageSwitcherToneClasses } from "./ChatPageParts/data/languageSwitcherToneClasses.jsx";
-export { dropdownAnchorClasses } from "./ChatPageParts/data/dropdownAnchorClasses.jsx";
-export { footerToolLinks } from "./ChatPageParts/data/footerToolLinks.jsx";
-export { footerCaseStudyLinks } from "./ChatPageParts/data/footerCaseStudyLinks.jsx";
-export { footerCompanyLinks } from "./ChatPageParts/data/footerCompanyLinks.jsx";
-export { footerLegalLinks } from "./ChatPageParts/data/footerLegalLinks.jsx";
-export { LandingSpacer } from "./ChatPageParts/views/LandingSpacer.jsx";
-export { DatabaseKeyIcon } from "./ChatPageParts/icons/DatabaseKeyIcon.jsx";
-export { SparkleQuillIcon } from "./ChatPageParts/icons/SparkleQuillIcon.jsx";
-export { DocumentBlockedIcon } from "./ChatPageParts/icons/DocumentBlockedIcon.jsx";
-export { PasswordFieldIcon } from "./ChatPageParts/icons/PasswordFieldIcon.jsx";
-export { DelayView } from "./ChatPageParts/views/DelayView.jsx";
-export { GradientBackdrop } from "./ChatPageParts/views/GradientBackdrop.jsx";
-export { ChatPageView } from "./ChatPageParts/views/ChatPageView.jsx";
-export { ChatPageView2 } from "./ChatPageParts/views/ChatPageView2.jsx";
-export { ChatPageView3 } from "./ChatPageParts/views/ChatPageView3.jsx";
-export { landingCustomerLogos } from "./ChatPageParts/data/landingCustomerLogos.jsx";
-export { LandingSectionSpacer } from "./ChatPageParts/views/LandingSectionSpacer.jsx";
-export { FeatureGrid } from "./ChatPageParts/views/FeatureGrid.jsx";
-export { ContentSectionClassNameTitleSectionClassNameView } from "./ChatPageParts/views/ContentSectionClassNameTitleSectionClassNameView.jsx";
-export { XYView } from "./ChatPageParts/views/XYView.jsx";
-export { DATA_URL_PATTERN } from "./ChatPageParts/data/DATA_URL_PATTERN.jsx";
-export { TEXT_MIME_PATTERN } from "./ChatPageParts/data/TEXT_MIME_PATTERN.jsx";
-export { PERCENT_ENCODED_BYTE_PATTERN } from "./ChatPageParts/data/PERCENT_ENCODED_BYTE_PATTERN.jsx";
-export { PERCENT_ENCODED_SPLIT_PATTERN } from "./ChatPageParts/data/PERCENT_ENCODED_SPLIT_PATTERN.jsx";
-export { messageFWsBTs6 } from "./ChatPageParts/data/messageFWsBTs6.jsx";
-export { WidthHeightView33 } from "./ChatPageParts/icons/WidthHeightView33.jsx";
-export { hiddenToolCallStates } from "./ChatPageParts/data/hiddenToolCallStates.jsx";
-export { messageFWsBTs7 } from "./ChatPageParts/data/messageFWsBTs7.jsx";
-export { ShareChatDialogView } from "./ChatPageParts/views/ShareChatDialogView.jsx";
-export { landingHeroGradient } from "./ChatPageParts/data/landingHeroGradient.jsx";
-export { landingBenefitMessages } from "./ChatPageParts/data/landingBenefitMessages.jsx";
-export { ThankYouLicenseLinkNotFoundView } from "./ChatPageParts/views/ThankYouLicenseLinkNotFoundView.jsx";
-export { messageUuSE9q } from "./ChatPageParts/data/messageUuSE9q.jsx";
-export { sleep } from "./ChatPageParts/helpers/sleep.jsx";
+import { HandleAltView } from "./ChatPageParts/views/HandleAltView.jsx";
+import { useShortcutRenderer } from "./ChatPageParts/hooks/useShortcutRenderer.jsx";
+import "./ChatPageParts/data/items3.jsx";
+import { LayoutSwitcherOptionButtonView } from "./ChatPageParts/views/LayoutSwitcherOptionButtonView.jsx";
+import { SearchShortcutButtonView } from "./ChatPageParts/views/SearchShortcutButtonView.jsx";
+import { ContentModelView } from "./ChatPageParts/views/ContentModelView.jsx";
+import { chatSortOptions } from "./ChatPageParts/data/chatSortOptions.jsx";
+import "./ChatPageParts/helpers/callback7.jsx";
+import "./ChatPageParts/helpers/callback8.jsx";
+import { fetchChangelogFeed } from "./ChatPageParts/helpers/fetchChangelogFeed.jsx";
+import { LocaleView } from "./ChatPageParts/views/LocaleView.jsx";
+import "./ChatPageParts/helpers/callback12.jsx";
+import { spreadValues } from "./ChatPageParts/helpers/spreadValues.jsx";
+import { iconEntries } from "./ChatPageParts/data/iconEntries.jsx";
+import { footerBlogLinks } from "./ChatPageParts/data/footerBlogLinks.jsx";
+import { socialLinks } from "./ChatPageParts/data/socialLinks.jsx";
+export * from "./ChatPageParts/ChatPageReExports.jsx";
 if (typeof window !== "undefined") {
   (() => {
     try {
@@ -1968,4 +1349,16 @@ export {
   LazyTestPanel,
   LazySettingsPanel,
   LazySettings,
+};
+export {
+  defineProperty,
+  getOwnPropertySymbols,
+  hasOwnProperty,
+  map2,
+  propertyIsEnumerable,
+  reviewAvatarPositions,
+  text6,
+  useKeyboardShortcuts,
+  useKeyboardShortcuts3,
+  useShowNextMessageContentTokens,
 };

@@ -16,11 +16,10 @@ import { toast } from "react-hot-toast";
 import * as React from "react";
 import { McpConnectionForm } from "./McpConnectionForm.jsx";
 import "react/jsx-runtime";
-import { McpsStoreSelectMultipleButton } from "../components/buttons/McpsStoreSelectMultipleButton.jsx";
-import { SubtleTextButton } from "../components/buttons/TextButtons.jsx";
-import { ResponsiveCardGrid } from "../components/layout/Grid.jsx";
-import { McpsStoreItem } from "../components/layout/McpsStoreItem.jsx";
-import { McpsStoreItemInstallButton } from "../components/buttons/McpsStoreItemInstallButton.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { ResponsiveCardGrid } from "../components/common/ResponsiveCardGrid.jsx";
 export function McpStore({
   onAddConnections,
   oauthCallbackURL,
@@ -92,9 +91,17 @@ export function McpStore({
     isChecked =
       mapped.length > 0 && mapped.every((item) => items.includes(item)),
     value3 = (
-      <McpsStoreSelectMultipleButton
+      <Button
+        data-element-id="mcps-store-select-multiple-button"
         type="button"
         onClick={() => setFlag2(true)}
+        variant="menu"
+        rounded="xl"
+        layout="rowCenter"
+        transition="colors"
+        box="square"
+        noShrink
+        className="h-10"
         data-tooltip-id="global"
         data-tooltip-content={_10({
           id: "xwI_lX",
@@ -104,7 +111,7 @@ export function McpStore({
         })}
       >
         <ChecklistIcon className="w-5 h-5" />
-      </McpsStoreSelectMultipleButton>
+      </Button>
     ),
     value4 = hideAddButton ? null : (
       <ThemedButton
@@ -122,20 +129,29 @@ export function McpStore({
     return (
       <div className="flex flex-col h-full min-h-0">
         <LeadingHiddenView leading={headerLeading} />
-        <div className="flex items-center gap-2 text-base shrink-0 pb-4">
-          <SubtleTextButton
+        <Stack
+          layout="row"
+          align="center"
+          gap="2"
+          noShrink
+          className="text-base pb-4"
+        >
+          <Button
             data-element-id="mcps-store-new-breadcrumb-button"
             onClick={() => {
               setFlag3(false);
             }}
+            variant="linkMuted"
           >
             <Trans id="-45XiS" />
-          </SubtleTextButton>
-          <span className="text-slate-600 dark:text-slate-400">/</span>
-          <p className="text-slate-900 font-semibold dark:text-white">
+          </Button>
+          <Text as="span" tone="body">
+            /
+          </Text>
+          <Text as="p" tone="strong" weight="semibold">
             <Trans id="dn-x7E" />
-          </p>
-        </div>
+          </Text>
+        </Stack>
         <div className="flex-1 overflow-y-auto overflow-x-hidden min-h-0 custom-scrollbar">
           <McpConnectionForm
             callbackURL={oauthCallbackURL}
@@ -201,7 +217,7 @@ export function McpStore({
       </LeadingHiddenView>
       <div className="flex-1 overflow-y-auto min-h-0 custom-scrollbar flex flex-col gap-4">
         {flag2 ? (
-          <div className="flex items-center gap-8">
+          <Stack layout="row" align="center" className="gap-8">
             <LabeledCheckbox
               data-element-id="mcps-store-select-all-checkbox"
               checked={isChecked}
@@ -217,7 +233,13 @@ export function McpStore({
                 id: "wgNoIs",
               })}
             />
-            <div className="flex items-center justify-center gap-2 whitespace-nowrap">
+            <Stack
+              layout="row"
+              align="center"
+              justify="center"
+              gap="2"
+              className="whitespace-nowrap"
+            >
               <ThemedButton
                 data-element-id="mcps-store-install-selected-button"
                 onClick={() => {
@@ -253,8 +275,8 @@ export function McpStore({
                   <Trans id="dEgA5A" />
                 </span>
               </ThemedButton>
-            </div>
-          </div>
+            </Stack>
+          </Stack>
         ) : null}
         <div className="overflow-auto @container">
           {value && 0 === items2.length ? (
@@ -269,16 +291,30 @@ export function McpStore({
           ) : null}
           <ResponsiveCardGrid>
             {items2.map((item) => (
-              <McpsStoreItem
+              <div
+                data-element-id="mcps-store-item"
                 data-element-key={item.url}
+                className="w-full justify-between p-4 gap-2 flex items-center rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-900/10 dark:hover:bg-white/20 group cursor-pointer"
                 onClick={() => {
                   setState(item);
                   onDetailChange?.(true);
                 }}
                 key={item.url}
               >
-                <div className="flex items-center justify-between overflow-hidden gap-4">
-                  <div className="flex items-center justify-start gap-4 w-full">
+                <Stack
+                  layout="row"
+                  align="center"
+                  justify="between"
+                  gap="4"
+                  className="overflow-hidden"
+                >
+                  <Stack
+                    layout="row"
+                    align="center"
+                    justify="start"
+                    gap="4"
+                    fullWidth
+                  >
                     <div className="flex-shrink-0">
                       {getPluginIconUrl(item) ? (
                         <img
@@ -291,16 +327,26 @@ export function McpStore({
                         />
                       ) : null}
                     </div>
-                    <div className="w-full space-y-1">
-                      <h3 className="font-semibold text-sm line-clamp-2">
+                    <Stack space="1" fullWidth>
+                      <Text
+                        as="h3"
+                        scale="sm"
+                        weight="semibold"
+                        className="line-clamp-2"
+                      >
                         {item.name}
-                      </h3>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
+                      </Text>
+                      <Text
+                        as="p"
+                        tone="soft"
+                        scale="xs"
+                        className="line-clamp-2"
+                      >
                         {item.oneLiner}
-                      </p>
-                    </div>
-                  </div>
-                </div>
+                      </Text>
+                    </Stack>
+                  </Stack>
+                </Stack>
                 {flag2 ? (
                   <div
                     data-element-id="mcps-store-item-select-panel"
@@ -324,18 +370,29 @@ export function McpStore({
                   </div>
                 ) : (
                   <div>
-                    <McpsStoreItemInstallButton
+                    <Button
+                      data-element-id="mcps-store-item-install-button"
                       onClick={(event) => {
                         event.stopPropagation();
                         callback3(item);
                       }}
                       disabled={isDisabled}
+                      mutedWhenDisabled
+                      rounded="lg"
+                      weight="semibold"
+                      layout="rowCenter"
+                      gap="2"
+                      scale="sm"
+                      padding="narrow"
+                      wrap="nowrap"
+                      border
+                      className="hover:bg-slate-900/20 active:bg-slate-900/25 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 border-slate-400 dark:border-slate-600 h-9"
                     >
                       <Trans id="TKQ7K-" />
-                    </McpsStoreItemInstallButton>
+                    </Button>
                   </div>
                 )}
-              </McpsStoreItem>
+              </div>
             ))}
             {onAddNew && !flag2 ? (
               <PluginsView

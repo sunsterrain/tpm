@@ -15,8 +15,9 @@ import { resolveApiOrigin } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import JsCookieJsCookie from "js-cookie";
 import * as React from "react";
-import { CloudSyncStripeSubscriptionItem } from "../components/layout/CloudSyncStripeSubscriptionItem.jsx";
-import { CloudSyncStripeSubscriptionManageBillingButton } from "../components/buttons/CloudSyncStripeSubscriptionManageBillingButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function CloudSyncStripeSubscriptionItemView({ subscription }) {
   let { i18n } = useLingui(),
     i18nLocale = resolveI18nLocale(i18n),
@@ -111,9 +112,25 @@ export function CloudSyncStripeSubscriptionItemView({ subscription }) {
       setIsDisabled(false);
     };
   return (
-    <CloudSyncStripeSubscriptionItem data-element-key={subscription.id}>
-      <div className="flex flex-row items-start justify-between gap-3">
-        <div className="text-sm font-medium inline-flex items-center flex-wrap gap-2">
+    <div
+      data-element-id="cloud-sync-stripe-subscription-item"
+      data-element-key={subscription.id}
+      className="rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-4 flex flex-col gap-1"
+    >
+      <Stack
+        layout="row"
+        align="start"
+        justify="between"
+        gap="3"
+        className="flex-row"
+      >
+        <Stack
+          layout="inline"
+          align="center"
+          gap="2"
+          textSize="sm"
+          className="font-medium flex-wrap"
+        >
           <span>{matches ? <Trans id="Ie5XDH" /> : cloudStoragePlanName}</span>
           {!matches && quantity > 1 ? ` x ${quantity}` : null}
           {matches2 ? (
@@ -132,18 +149,27 @@ export function CloudSyncStripeSubscriptionItemView({ subscription }) {
               })}
             </div>
           )}
-        </div>
-        <CloudSyncStripeSubscriptionManageBillingButton
+        </Stack>
+        <Button
+          data-element-id="cloud-sync-stripe-subscription-manage-billing-button"
           type="button"
           onClick={handleClick}
           disabled={isDisabled}
+          variant="linkSoft"
+          weight="medium"
+          layout="inlineRow"
+          gap="1.5"
+          transition="colors"
+          scale="xs"
+          noShrink
+          className="focus-visible:underline disabled:text-slate-400 dark:disabled:text-slate-500 disabled:no-underline"
         >
           {isDisabled ? <LoadingSpinner /> : null}
           <span>
             <Trans id="2Eoi_a" />
           </span>
-        </CloudSyncStripeSubscriptionManageBillingButton>
-      </div>
+        </Button>
+      </Stack>
       {!matches && dataEntry ? (
         <div className="text-xs text-slate-600 dark:text-slate-300">
           <Trans id="a7u1N9" />
@@ -157,26 +183,35 @@ export function CloudSyncStripeSubscriptionItemView({ subscription }) {
         </div>
       ) : null}
       {matches ? (
-        <div className="text-xs text-slate-600 dark:text-slate-300 flex flex-col gap-1">
+        <Stack
+          layout="column"
+          gap="1"
+          textSize="xs"
+          className="text-slate-600 dark:text-slate-300"
+        >
           <p className="font-medium text-slate-800 dark:text-slate-100">
             <Trans id="GuBBqJ" />
           </p>
           {data.map((item, index) => (
-            <div
-              className="flex items-start justify-between gap-2 ps-2"
+            <Stack
+              layout="row"
+              align="start"
+              justify="between"
+              gap="2"
+              className="ps-2"
               key={item.id || index}
             >
               <span className="min-w-0 break-words">
                 {getCloudStoragePlanName(getSubscriptionItemProduct(item))}
                 {item.quantity > 1 ? ` x ${item.quantity}` : null}
               </span>
-              <span className="shrink-0 tabular-nums">
+              <Text as="span" noShrink className="tabular-nums">
                 {formatStripeAmount(
                   getSubscriptionItemAmount(item) * (item.quantity || 1),
                   getSubscriptionItemCurrency(item) || subscriptionItemCurrency,
                 )}
-              </span>
-            </div>
+              </Text>
+            </Stack>
           ))}
           <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-200 dark:border-white/10 font-medium text-slate-800 dark:text-slate-100">
             <span>
@@ -187,7 +222,7 @@ export function CloudSyncStripeSubscriptionItemView({ subscription }) {
               {handleI18nIntervalResult}
             </span>
           </div>
-        </div>
+        </Stack>
       ) : null}
       {matches2 && NumberResult ? (
         <div className="text-xs text-slate-600 dark:text-slate-300">
@@ -202,8 +237,10 @@ export function CloudSyncStripeSubscriptionItemView({ subscription }) {
         </div>
       ) : null}
       {text ? (
-        <div className="text-sm text-red-500 text-center">{text}</div>
+        <Stack textSize="sm" textAlign="center" className="text-red-500">
+          {text}
+        </Stack>
       ) : null}
-    </CloudSyncStripeSubscriptionItem>
+    </div>
   );
 }

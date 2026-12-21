@@ -3,8 +3,9 @@ import "../ChatPage.jsx";
 import { SpriteImage } from "../i18n/SiteLocaleHook.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
-import { IconBadge } from "../components/surfaces/Cards.jsx";
-import { MediumText } from "../components/text/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { IconBadge } from "../components/common/IconBadge.jsx";
 export const DeepResearchDemo = () => {
   let [state, setState] = React.useState(new Set()),
     [count, setCount] = React.useState(0);
@@ -33,7 +34,13 @@ export const DeepResearchDemo = () => {
         : "invisible max-h-0 translate-y-2 overflow-hidden",
     );
   return (
-    <div className="cursor-default w-full h-full p-6 flex flex-col gap-3 justify-center">
+    <Stack
+      layout="column"
+      justify="center"
+      gap="3"
+      fullWidth
+      className="cursor-default h-full p-6"
+    >
       <span
         className={callback(
           1,
@@ -58,11 +65,17 @@ export const DeepResearchDemo = () => {
             src="https://raw.githubusercontent.com/TypingMind/plugin-deep-research/refs/heads/main/icon.png"
           />
         </span>
-        <span className="text-xs font-medium text-slate-600">
+        <Text as="span" scale="xs" weight="medium" className="text-slate-600">
           <Trans id="KwCGoz" />
-        </span>
+        </Text>
       </span>
-      <span className="text-start text-xs flex flex-col gap-2 text-slate-600">
+      <Text
+        as="span"
+        scale="xs"
+        layout="start"
+        gap="2"
+        className="flex flex-col text-slate-600"
+      >
         <span className={callback(3, "flex items-center gap-2")}>
           <span className="w-6 h-6 block">
             <img
@@ -71,7 +84,7 @@ export const DeepResearchDemo = () => {
               src="https://custom.typingmind.com/assets/models/openrouterai.png"
             />
           </span>
-          <span className="flex items-center gap-1">
+          <Text as="span" layout="row" gap="1">
             <IconBadge>
               <img
                 loading="lazy"
@@ -79,7 +92,7 @@ export const DeepResearchDemo = () => {
                 src="https://raw.githubusercontent.com/TypingMind/plugin-deep-research/refs/heads/main/icon.png"
               />
             </IconBadge>
-            <MediumText>
+            <Text as="span" weight="medium">
               <Trans
                 id="K3cvT9"
                 components={{
@@ -88,8 +101,8 @@ export const DeepResearchDemo = () => {
                   ),
                 }}
               />
-            </MediumText>
-          </span>
+            </Text>
+          </Text>
         </span>
         <span className={callback(4, "ms-8")}>
           <Trans id="lPYh4j" />
@@ -103,7 +116,7 @@ export const DeepResearchDemo = () => {
               src="https://raw.githubusercontent.com/TypingMind/plugin-deep-research/refs/heads/main/icon.png"
             />
           </IconBadge>
-          <MediumText>
+          <Text as="span" weight="medium">
             <Trans
               id="gCotps"
               components={{
@@ -112,7 +125,7 @@ export const DeepResearchDemo = () => {
                 ),
               }}
             />
-          </MediumText>
+          </Text>
         </span>
         <span className={callback(7, "ms-8 flex items-center gap-1")}>
           <IconBadge>
@@ -122,7 +135,7 @@ export const DeepResearchDemo = () => {
               src="https://raw.githubusercontent.com/TypingMind/plugin-deep-research/refs/heads/main/icon.png"
             />
           </IconBadge>
-          <MediumText>
+          <Text as="span" weight="medium">
             <Trans
               id="6oy2tQ"
               components={{
@@ -131,7 +144,7 @@ export const DeepResearchDemo = () => {
                 ),
               }}
             />
-          </MediumText>
+          </Text>
         </span>
         <span className={callback(8, "ms-8 flex items-center gap-1")}>
           <IconBadge>
@@ -141,7 +154,7 @@ export const DeepResearchDemo = () => {
               src="https://raw.githubusercontent.com/TypingMind/plugin-deep-research/refs/heads/main/icon.png"
             />
           </IconBadge>
-          <MediumText>
+          <Text as="span" weight="medium">
             <Trans
               id="K3cvT9"
               components={{
@@ -150,9 +163,9 @@ export const DeepResearchDemo = () => {
                 ),
               }}
             />
-          </MediumText>
+          </Text>
         </span>
-      </span>
-    </div>
+      </Text>
+    </Stack>
   );
 };

@@ -3,7 +3,7 @@ import { UnlockIcon } from "../icons/ReactIconsLargeSolidPack.jsx";
 import { ProviderSettingsHook } from "../providers/ProviderSettingsHook.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { Trans } from "@lingui/react";
-import { ApiKeysUnlockButton } from "../components/buttons/ApiKeysUnlockButton.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function ApiKeysUnlockButtonView({ setOpenDecrypt }) {
   let decryptPassword = useChatRuntimeContext().decryptPassword,
     { providers, getProviderSettingsByID } = ProviderSettingsHook();
@@ -29,16 +29,28 @@ export function ApiKeysUnlockButtonView({ setOpenDecrypt }) {
       <div className="text-start">
         <Trans id="HXdJo7" />
       </div>
-      <ApiKeysUnlockButton
+      <Button
+        data-element-id="api-keys-unlock-button"
         onClick={() => {
           setOpenDecrypt(true);
         }}
+        variant="primary"
+        rounded="md"
+        weight="medium"
+        layout="inlineRow"
+        gap="2"
+        focusRing
+        transition="colors"
+        scale="xs"
+        padding="mini"
+        cursor="default"
+        className="flex-shrink-0"
       >
         <UnlockIcon className="w-4 h-4" />
         <span>
           <Trans id="tUYydg" />
         </span>
-      </ApiKeysUnlockButton>
+      </Button>
     </div>
   ) : null;
 }

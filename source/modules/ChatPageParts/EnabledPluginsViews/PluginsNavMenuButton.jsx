@@ -26,9 +26,8 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { PluginPresetDialog } from "../PluginPresetDialog.jsx";
 import * as React from "react";
 import { PluginPresetMenuItemView } from "../PluginPresetMenuItemView.jsx";
-import { DisableAllPluginsButton } from "../../components/buttons/DisableAllPluginsButton.jsx";
-import { NewPluginPresetButton } from "../../components/buttons/NewPluginPresetButton.jsx";
-import { ManagePluginsRow } from "../../components/layout/ManagePluginsRow.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 export function renderPluginsNavMenuButton({
   hidePluginsOnMobile,
   preset,
@@ -141,8 +140,13 @@ export function renderPluginsNavMenuButton({
               <div className="text-slate-900 dark:text-white h-full flex flex-col gap-2">
                 {activatePlugins && allowModifyPlugins ? (
                   <div className="pb-2 border-b border-slate-200 dark:border-slate-700 flex flex-col flex-1 min-h-0">
-                    <div className="flex-none mb-2 flex items-center gap-1">
-                      <div className="flex-1 min-w-0">
+                    <Stack
+                      layout="row"
+                      align="center"
+                      gap="1"
+                      className="flex-none mb-2"
+                    >
+                      <Stack grow minZero>
                         <SearchInput
                           data-element-id="plugins-nav-search-input"
                           ref={ref}
@@ -159,9 +163,10 @@ export function renderPluginsNavMenuButton({
                           autoComplete="off"
                           type="search"
                         />
-                      </div>
-                      <DisableAllPluginsButton
+                      </Stack>
+                      <button
                         type="button"
+                        data-element-id="disable-all-plugins-button"
                         aria-label={i18n._({
                           id: "B4j_x4",
                         })}
@@ -170,12 +175,14 @@ export function renderPluginsNavMenuButton({
                           id: "B4j_x4",
                         })}
                         disabled={0 === enabledPluginUUIDs.length}
+                        className="flex-none w-9 h-9 flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/10 dark:hover:bg-white/20 disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-slate-500 dark:disabled:hover:text-slate-400 disabled:cursor-default"
                         onClick={disableAllPlugins}
                       >
                         <WidthHeightView2 className="w-5 h-5" />
-                      </DisableAllPluginsButton>
-                      <NewPluginPresetButton
+                      </button>
+                      <button
                         type="button"
+                        data-element-id="new-plugin-preset-button"
                         aria-label={i18n._({
                           id: "dMVx8s",
                         })}
@@ -183,11 +190,12 @@ export function renderPluginsNavMenuButton({
                         data-tooltip-content={i18n._({
                           id: "dMVx8s",
                         })}
+                        className="flex-none w-9 h-9 flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/10 dark:hover:bg-white/20"
                         onClick={value2}
                       >
                         <WidthHeightView16 className="w-5 h-5" />
-                      </NewPluginPresetButton>
-                    </div>
+                      </button>
+                    </Stack>
                     {0 === allPlugins.length ? (
                       <div className="text-sm text-center text-slate-600 dark:text-slate-400 py-2">
                         <Trans id="Eo6Lg5" />
@@ -376,38 +384,64 @@ export function renderPluginsNavMenuButton({
                     </div>
                   </div>
                 ) : null}
-                <div className="antialiased flex flex-col gap-2 flex-none">
+                <Stack
+                  layout="column"
+                  gap="2"
+                  className="antialiased flex-none"
+                >
                   {allowModifyPlugins ? null : (
-                    <div className="p-2 text-sm font-semibold text-gray-600 dark:text-slate-400">
+                    <Stack
+                      padding="2"
+                      textSize="sm"
+                      weight="semibold"
+                      className="text-gray-600 dark:text-slate-400"
+                    >
                       <Trans id="bPwU1X" />
-                    </div>
+                    </Stack>
                   )}
                   {activatePlugins && inactive ? (
-                    <div className="p-2 text-sm font-semibold text-gray-600 dark:text-slate-400">
+                    <Stack
+                      padding="2"
+                      textSize="sm"
+                      weight="semibold"
+                      className="text-gray-600 dark:text-slate-400"
+                    >
                       <Trans id="-f7Oe7" />
-                    </div>
+                    </Stack>
                   ) : null}
                   <MenuItem>
-                    <ManagePluginsRow
+                    <div
+                      data-element-id="manage-plugins-row"
+                      className="data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 w-full rounded-[10px] flex items-center justify-between gap-2 px-2 py-1.5 text-base sm:text-sm cursor-pointer hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25"
                       onClick={() => {
                         onOpenPluginSettings();
                       }}
                     >
-                      <div className="flex items-center gap-1 truncate">
+                      <Stack
+                        layout="row"
+                        align="center"
+                        gap="1"
+                        className="truncate"
+                      >
                         <span className="flex items-center justify-center w-[24px] h-[24px]">
                           <SettingsGearIcon className="w-5 h-5" />
                         </span>
-                        <span className="truncate">
+                        <Text as="span" truncate>
                           <Trans id="ohUJJM" />
-                        </span>
+                        </Text>
                         {allowModifyPlugins && V10?.togglePlugins ? (
-                          <span className="ms-1 text-slate-500 dark:text-slate-400 text-xs">
+                          <Text
+                            as="span"
+                            tone="soft"
+                            scale="xs"
+                            className="ms-1"
+                          >
                             <PlatformShortcut showBracket={true}>
                               {"⌘⌥" + V10.togglePlugins}
                             </PlatformShortcut>
-                          </span>
+                          </Text>
                         ) : null}
-                      </div>
+                      </Stack>
                       {allowModifyPlugins ? (
                         <span
                           data-element-id="plugins-nav-activate-panel"
@@ -420,9 +454,9 @@ export function renderPluginsNavMenuButton({
                           />
                         </span>
                       ) : null}
-                    </ManagePluginsRow>
+                    </div>
                   </MenuItem>
-                </div>
+                </Stack>
               </div>
             </MenuItems>
           </Transition>

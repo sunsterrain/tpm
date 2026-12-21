@@ -43,9 +43,9 @@ function SkillInstallationDialog({
           theme="blue"
           onClick={onSignIn}
         >
-          <span className="whitespace-nowrap">
+          <Text as="span" nowrap>
             <Trans id="5lWFkC" />
-          </span>
+          </Text>
         </ThemedButton>
       ) : hasPreviews ? (
         <ThemedButton
@@ -60,7 +60,7 @@ function SkillInstallationDialog({
           ) : (
             <PlusIcon className="w-4 h-4 shrink-0" />
           )}
-          <span className="whitespace-nowrap">
+          <Text as="span" nowrap>
             {installing ? (
               matches ? (
                 <Trans
@@ -83,7 +83,7 @@ function SkillInstallationDialog({
             ) : (
               <Trans id="3qDsdf" />
             )}
-          </span>
+          </Text>
         </ThemedButton>
       ) : (
         <ThemedButton
@@ -93,9 +93,9 @@ function SkillInstallationDialog({
           disabled={!canSubmit}
         >
           {validating ? <LoadingSpinner className="text-white" /> : null}
-          <span className="whitespace-nowrap">
+          <Text as="span" nowrap>
             <Trans id="xGVfLh" />
-          </span>
+          </Text>
         </ThemedButton>
       )}
     </div>
@@ -111,13 +111,15 @@ function SkillInstallationDialogView({ children }) {
 function SkillUrlInput({ url, setUrl, disabled }) {
   let { _: _ } = useLingui();
   return (
-    <div className="flex flex-col gap-1.5">
-      <label
+    <Stack layout="column" className="gap-1.5">
+      <FieldLabel
         htmlFor="add-skill-github-url"
-        className="text-sm font-medium text-slate-800 dark:text-slate-200"
+        scale="sm"
+        weight="medium"
+        className="text-slate-800 dark:text-slate-200"
       >
         <Trans id="tVCa6I" />
-      </label>
+      </FieldLabel>
       <StyledTextInput
         data-element-id="skills-add-github-url-input"
         id="add-skill-github-url"
@@ -132,7 +134,7 @@ function SkillUrlInput({ url, setUrl, disabled }) {
         autoComplete="off"
         autoFocus={true}
       />
-      <MutedCaptionParagraph>
+      <Text as="p" tone="soft" scale="xs">
         <Trans
           id="6KNVO8"
           components={{
@@ -140,14 +142,15 @@ function SkillUrlInput({ url, setUrl, disabled }) {
             1: <code />,
           }}
         />
-      </MutedCaptionParagraph>
-    </div>
+      </Text>
+    </Stack>
   );
 }
 import { SkillsSourceLinkView } from "./SkillInstallationDialogParts/SkillsSourceLinkView.jsx";
-import { MutedCaptionParagraph } from "../components/text/Muted.jsx";
-import { SkillsSelectionToggleAllButton } from "../components/buttons/SkillsSelectionToggleAllButton.jsx";
-import { SkillsSelectionItem } from "../components/layout/SkillsSelectionItem.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+import { Button } from "../components/ui/Button.jsx";
 function SkillPreview({ preview }) {
   let { catalogueEntry, repackagedBlob, resourceZipSize } = preview,
     skill = catalogueEntry?.skill || {},
@@ -160,19 +163,19 @@ function SkillPreview({ preview }) {
         <SidebarIconButton className="w-4 h-4" />
         <Trans id="33bEjA" />
       </div>
-      <div className="flex gap-3">
+      <Stack layout="row" gap="3">
         <SparkleHexagonIcon className="w-9 h-9 shrink-0 text-slate-600 dark:text-slate-300 mt-0.5" />
-        <div className="min-w-0 flex-1 space-y-1.5">
-          <div className="flex items-baseline gap-2 flex-wrap">
-            <span className="font-semibold text-slate-900 dark:text-white truncate">
+        <Stack grow minZero className="space-y-1.5">
+          <Stack layout="wrap" gap="2" className="items-baseline">
+            <Text as="span" tone="strong" weight="semibold" truncate>
               {catalogueEntry.title}
-            </span>
+            </Text>
             {skill.name ? (
-              <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">
+              <Text as="span" tone="soft" scale="xs" className="font-mono">
                 {skill.name}
-              </span>
+              </Text>
             ) : null}
-          </div>
+          </Stack>
           {skill.description ? (
             <p className="text-sm text-slate-700 dark:text-slate-300 break-words">
               {skill.description}
@@ -190,8 +193,8 @@ function SkillPreview({ preview }) {
               <SkillsSourceLinkView sourceURL={skill.sourceURL} />
             </div>
           ) : null}
-        </div>
-      </div>
+        </Stack>
+      </Stack>
     </div>
   );
 }
@@ -214,7 +217,13 @@ function SkillPreviewList({
     value2 = filtered.every((item) => !selectedNames.has(item));
   return (
     <div className="rounded-xl border border-green-200 dark:border-green-700/50 bg-green-50/60 dark:bg-green-900/15 p-3 sm:p-4">
-      <div className="flex items-center justify-between gap-3 mb-3">
+      <Stack
+        layout="row"
+        align="center"
+        justify="between"
+        gap="3"
+        className="mb-3"
+      >
         <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-green-700 dark:text-green-400">
           <SidebarIconButton className="w-4 h-4" />
           <Trans
@@ -224,7 +233,8 @@ function SkillPreviewList({
             }}
           />
         </div>
-        <SkillsSelectionToggleAllButton
+        <Button
+          data-element-id="skills-selection-toggle-all-button"
           type="button"
           onClick={() => {
             matches
@@ -232,10 +242,15 @@ function SkillPreviewList({
               : setSelectedNames(new Set(filtered));
           }}
           disabled={disabled}
+          variant="linkSoft"
+          weight="medium"
+          scale="xs"
+          noShrink
+          className="disabled:opacity-50"
         >
           {matches ? <Trans id="U-R4tW" /> : <Trans id="wgNoIs" />}
-        </SkillsSelectionToggleAllButton>
-      </div>
+        </Button>
+      </Stack>
       <ul className="flex flex-col gap-2">
         {previews.map((preview) => {
           let { catalogueEntry, repackagedBlob, resourceZipSize } = preview,
@@ -248,8 +263,10 @@ function SkillPreviewList({
             _ = skill.name && value.has(skill.name),
             name2 = skill.name && failedName === skill.name;
           return (
-            <SkillsSelectionItem
+            <li
+              data-element-id="skills-selection-item"
               data-element-key={skill.name}
+              className="rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.04] p-3 flex items-start gap-3"
               key={skill.name || catalogueEntry.id}
             >
               <div className="pt-0.5 w-6 h-6 flex items-center justify-center shrink-0">
@@ -289,21 +306,37 @@ function SkillPreviewList({
                 )}
               </div>
               <SparkleHexagonIcon className="w-7 h-7 shrink-0 text-slate-600 dark:text-slate-300 mt-0.5" />
-              <div className="min-w-0 flex-1 space-y-1">
-                <div className="flex items-baseline gap-2 flex-wrap">
-                  <span className="font-semibold text-sm text-slate-900 dark:text-white truncate">
+              <Stack space="1" grow minZero>
+                <Stack layout="wrap" gap="2" className="items-baseline">
+                  <Text
+                    as="span"
+                    tone="strong"
+                    scale="sm"
+                    weight="semibold"
+                    truncate
+                  >
                     {catalogueEntry.title}
-                  </span>
+                  </Text>
                   {skill.name ? (
-                    <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">
+                    <Text
+                      as="span"
+                      tone="soft"
+                      scale="xs"
+                      className="font-mono"
+                    >
                       {skill.name}
-                    </span>
+                    </Text>
                   ) : null}
-                </div>
+                </Stack>
                 {skill.description ? (
-                  <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 break-words">
+                  <Text
+                    as="p"
+                    tone="body"
+                    scale="xs"
+                    className="line-clamp-2 break-words"
+                  >
                     {skill.description}
-                  </p>
+                  </Text>
                 ) : null}
                 {size ? (
                   <div className="flex flex-wrap gap-1.5 pt-0.5">
@@ -312,15 +345,15 @@ function SkillPreviewList({
                     </SkillInstallationDialogView>
                   </div>
                 ) : null}
-              </div>
-            </SkillsSelectionItem>
+              </Stack>
+            </li>
           );
         })}
       </ul>
       {value2 ? (
-        <p className="mt-3 text-xs text-slate-500 dark:text-slate-400 italic">
+        <Text as="p" tone="soft" scale="xs" italic className="mt-3">
           <Trans id="Ff_C9G" />
-        </p>
+        </Text>
       ) : null}
     </div>
   );

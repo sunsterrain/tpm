@@ -31,10 +31,10 @@ import {
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { ChatItemSelectPanel } from "../../components/layout/ChatItemSelectPanel.jsx";
-import { ChatItemSelectCheckbox } from "../../components/forms/ChatItemSelectCheckbox.jsx";
-import { ChatItemTagsList } from "../../components/layout/ChatItemTagsList.jsx";
-import { ChatItemTagButton } from "../../components/buttons/ChatItemTagButton.jsx";
+import { Field } from "../../components/ui/Field.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Text } from "../../components/ui/Text.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 export function renderChatItemSelectPanel({
   selected,
   chat,
@@ -111,20 +111,31 @@ export function renderChatItemSelectPanel({
           <LoadingSpinner />
         </div>
       ) : onCheck ? (
-        <ChatItemSelectPanel onClick={(event) => event.stopPropagation()}>
+        <div
+          data-element-id="chat-item-select-panel"
+          className={""}
+          onClick={(event) => event.stopPropagation()}
+        >
           <div
             data-element-id="chat-item-select-button"
             onClick={(event) => onCheck(chat, event)}
           >
             <div className="pointer-events-none">
-              <ChatItemSelectCheckbox
+              <Field
+                as="input"
+                data-element-id="chat-item-select-checkbox"
                 type="checkbox"
                 checked={checked}
                 onChange={() => {}}
+                variant="soft"
+                scale="box"
+                rounded="lg"
+                layout="none"
+                className="appearance-none focus:ring-0 focus:ring-offset-0 focus-visible:outline-none focus-visible:ring-0"
               />
             </div>
           </div>
-        </ChatItemSelectPanel>
+        </div>
       ) : thin ? null : (
         <div className="text-gray-300 flex-shrink-0">
           {chat.character?.avatarURL ? (
@@ -146,8 +157,8 @@ export function renderChatItemSelectPanel({
           )}
         </div>
       )}
-      <div className="flex flex-col gap-y-1 text-start w-full min-w-0">
-        <div className="justify-center items-center gap-2.5 flex">
+      <Stack layout="column" fullWidth minZero className="gap-y-1 text-start">
+        <Stack layout="row" align="center" justify="center" className="gap-2.5">
           {S10 ? (
             <ReactTextareaAutosizeReactTextareaAutosize
               data-element-id="chat-item-title-textarea"
@@ -196,19 +207,31 @@ export function renderChatItemSelectPanel({
             </div>
           )}
           {syncFailureReason ? (
-            <span
-              className="flex-shrink-0 text-red-500"
+            <Text
+              as="span"
+              tone="error"
+              className="flex-shrink-0"
               role="img"
               aria-label={F10()}
               data-tooltip-id="global"
               data-tooltip-content={F10()}
             >
               <WarningTriangleIcon className="w-4 h-4" />
-            </span>
+            </Text>
           ) : null}
-          <div className="justify-start items-center gap-1.5 flex">
+          <Stack
+            layout="row"
+            align="center"
+            justify="start"
+            className="gap-1.5"
+          >
             {S10 ? (
-              <div className="flex items-center justify-center gap-x-0.5">
+              <Stack
+                layout="row"
+                align="center"
+                justify="center"
+                className="gap-x-0.5"
+              >
                 <SidebarThemedIconButton
                   data-element-id="chat-item-title-confirm-button"
                   icon={CheckIcon}
@@ -227,7 +250,7 @@ export function renderChatItemSelectPanel({
                     id: "ifkrYE",
                   })}
                 />
-              </div>
+              </Stack>
             ) : (
               <div
                 data-element-id="chat-item-actions-panel"
@@ -235,9 +258,12 @@ export function renderChatItemSelectPanel({
               >
                 <Menu as={React.Fragment}>
                   {({ open }) => (
-                    <div
+                    <Stack
                       data-open={open}
-                      className="flex items-center justify-center group"
+                      layout="row"
+                      align="center"
+                      justify="center"
+                      className="group"
                     >
                       <ConfirmationButton
                         data-element-id="chat-item-delete-button"
@@ -465,26 +491,34 @@ export function renderChatItemSelectPanel({
                           ) : null}
                         </MenuItems>
                       </Transition>
-                    </div>
+                    </Stack>
                   )}
                 </Menu>
               </div>
             )}
-          </div>
-        </div>
+          </Stack>
+        </Stack>
         {thin ? null : (
-          <div className="flex items-center justify-between gap-x-1.5">
+          <Stack
+            layout="row"
+            align="center"
+            justify="between"
+            className="gap-x-1.5"
+          >
             {chat.tags?.length ? (
-              <div className="flex-1 w-full min-w-0 h-5">
-                <ChatItemTagsList
+              <Stack fullWidth grow minZero className="h-5">
+                <div
+                  data-element-id="chat-item-tags-list"
                   style={{
                     scrollbarWidth: "none",
                     msOverflowStyle: "none",
                   }}
+                  className="flex items-center text-xs text-gray-400 font-normal space-x-1 overflow-x-auto"
                 >
                   {chat.tags.map((tag, index) => (
                     <React.Fragment key={tag.id}>
-                      <ChatItemTagButton
+                      <Button
+                        data-element-id="chat-item-tag-button"
                         data-element-key={tag.id}
                         onClick={(event) => {
                           event.stopPropagation();
@@ -493,13 +527,18 @@ export function renderChatItemSelectPanel({
                         style={{
                           backgroundColor: nameToHexColor(tag.name),
                         }}
+                        rounded="sm"
+                        scale="xs"
+                        cursor="default"
+                        wrap="nowrap"
+                        className="text-white px-1 py-[2px] hover:opacity-70"
                       >
                         {tag.name}
-                      </ChatItemTagButton>
+                      </Button>
                     </React.Fragment>
                   ))}
-                </ChatItemTagsList>
-              </div>
+                </div>
+              </Stack>
             ) : null}
             <div
               className={joinClassNames(
@@ -519,19 +558,21 @@ export function renderChatItemSelectPanel({
                 </div>
               )}
               {chat?.lastMessageCreatedAt && (
-                <span className="flex gap-x-0.5 items-center justify-end">
-                  <span className="text-xs leading-4">•</span>
+                <Text as="span" layout="row" className="gap-x-0.5 justify-end">
+                  <Text as="span" scale="xs" className="leading-4">
+                    •
+                  </Text>
                   <span>
                     {DateTimeFormatting(new Date(chat.lastMessageCreatedAt), {
                       format: "short",
                     })}
                   </span>
-                </span>
+                </Text>
               )}
             </div>
-          </div>
+          </Stack>
         )}
-      </div>
+      </Stack>
     </div>
   );
 }

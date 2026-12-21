@@ -12,9 +12,9 @@ import JsCookieJsCookie from "js-cookie";
 import * as React from "react";
 import { SEARCH_KB_PLUGIN_ID } from "./state/ApplicationConstants.jsx";
 import { resolveApiOrigin } from "./ChatUtilities.jsx";
-import { KbFilesDocsLink } from "./components/links/KbFilesDocsLink.jsx";
-import { Row2 } from "./components/layout/Row.jsx";
-import { KbFilesGuideDocsLink } from "./components/links/KbFilesGuideDocsLink.jsx";
+import { Stack } from "./components/ui/Stack.jsx";
+import { Text } from "./components/ui/Text.jsx";
+import { TextLink } from "./components/ui/TextLink.jsx";
 let FilesApi;
 let messageFWsBTs = {
   id: "fWsBTs",
@@ -61,14 +61,21 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
   };
   return (
     <div className="h-screen overflow-y-auto">
-      <div className="w-full h-full flex flex-col">
-        <div className="p-6 flex sm:flex-row flex-col items-start justify-between gap-2 w-full">
+      <Stack layout="column" fullWidth className="h-full">
+        <Stack
+          layout="column"
+          align="start"
+          justify="between"
+          gap="2"
+          fullWidth
+          className="p-6 sm:flex-row"
+        >
           <div>
-            <h2 className="text-3xl font-bold flex items-center justify-start gap-2">
+            <Text as="h2" scale="xl3" weight="bold" layout="rowStart" gap="2">
               <span>
                 <Trans id="yWH3P0" />{" "}
               </span>
-            </h2>
+            </Text>
             <div className="text-gray-500 text-sm mt-2">
               <Trans id="qgyLhK" />
             </div>
@@ -83,7 +90,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
               <Trans id="8AULTO" />
             </span>
           </ThemedButton>
-        </div>
+        </Stack>
         {cloudTokenPayload ? (
           <ReactJsxRuntime.Fragment>
             {src ? (
@@ -92,14 +99,25 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                 src={src}
               />
             ) : (
-              <div className="w-full h-full flex items-center justify-center">
+              <Stack
+                layout="row"
+                align="center"
+                justify="center"
+                fullWidth
+                className="h-full"
+              >
                 {flag ? <LoadingSpinner /> : null}
                 {state ? <div className="text-red-500">{state}</div> : null}
-              </div>
+              </Stack>
             )}
           </ReactJsxRuntime.Fragment>
         ) : (
-          <div className="flex items-center justify-center flex-grow flex-col">
+          <Stack
+            layout="column"
+            align="center"
+            justify="center"
+            className="flex-grow"
+          >
             <img
               src="/assets/kb-connections-small.png"
               className="w-full max-w-[467px] aspect-[895/467]"
@@ -123,19 +141,22 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                 </span>
               </ThemedButton>
               <div className="text-sm text-gray-500 my-4">
-                <KbFilesDocsLink
+                <TextLink
+                  data-element-id="kb-files-docs-link"
                   href="https://docs.typingmind.com/knowledge-base-(rag)"
+                  variant="link"
+                  weight="semibold"
                   target="_blank"
                 >
                   {" "}
                   {"→ "}
                   <Trans id="BpKSYw" />
-                </KbFilesDocsLink>
+                </TextLink>
               </div>
             </div>
-          </div>
+          </Stack>
         )}
-      </div>
+      </Stack>
       <AppDialog
         data-element-id="kb-files-guide-dialog"
         open={isOpen}
@@ -144,18 +165,18 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
         wide={true}
       >
         <div className="@container antialiased space-y-5 sm:space-y-7">
-          <div className="text-center font-semibold text-2xl">
+          <Stack textAlign="center" weight="semibold" className="text-2xl">
             <Trans id="8AULTO" />
-          </div>
+          </Stack>
           <div className="text-base space-y-2">
-            <Row2>
+            <Stack layout="row" align="center" gap="2">
               <div className="h-fit bg-blue-600 text-white p-1.5 rounded-full">
                 <OpenBookIcon className="w-4 h-4" />
               </div>
-              <p className="text-lg font-semibold">
+              <Text as="p" scale="lg" weight="semibold">
                 <Trans id="QTYFtz" />
-              </p>
-            </Row2>
+              </Text>
+            </Stack>
             <div className="ms-9 space-y-2">
               <p>
                 <Trans id="FPqUH0" />
@@ -172,14 +193,14 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
             </div>
           </div>
           <div className="text-base space-y-2">
-            <Row2>
+            <Stack layout="row" align="center" gap="2">
               <div className="h-fit bg-blue-600 text-white p-1.5 rounded-full">
                 <ChatbotIcon className="w-4 h-4" />
               </div>
-              <p className="text-lg font-semibold">
+              <Text as="p" scale="lg" weight="semibold">
                 <Trans id="QP1jA8" />
-              </p>
-            </Row2>
+              </Text>
+            </Stack>
             <div className="ms-9 space-y-2">
               <ul className="list-disc space-y-2 ms-4">
                 {[
@@ -207,13 +228,15 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                 <Trans id="ItbKtc" />
               </span>
             </ThemedButton>
-            <KbFilesGuideDocsLink
+            <TextLink
+              data-element-id="kb-files-guide-docs-link"
               href="https://docs.typingmind.com/knowledge-base-(rag)"
+              variant="linkAuto"
               target="_blank"
             >
               <Trans id="BpKSYw" />
               {" →"}
-            </KbFilesGuideDocsLink>
+            </TextLink>
           </div>
         </div>
       </AppDialog>

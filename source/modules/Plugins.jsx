@@ -206,7 +206,7 @@ function PluginsPermissionCheckboxView({
   disabled,
 }) {
   return 0 === PLUGIN_PERMISSION_OPTIONS.length ? null : (
-    <Stack4>
+    <Stack space="4">
       {PLUGIN_PERMISSION_OPTIONS.map((item) => (
         <LabeledCheckbox
           data-element-id="plugins-permission-checkbox"
@@ -225,7 +225,7 @@ function PluginsPermissionCheckboxView({
           containerClassName="items-start"
           labelClassName="text-sm"
           label={
-            <span className="flex flex-wrap items-center gap-2">
+            <Text as="span" layout="row" gap="2" className="flex-wrap">
               <span>{item.label}</span>
               <ThemedBadge
                 theme="default-light"
@@ -233,13 +233,13 @@ function PluginsPermissionCheckboxView({
               >
                 {item.id}
               </ThemedBadge>
-            </span>
+            </Text>
           }
           description={item.description}
           key={item.id}
         />
       ))}
-    </Stack4>
+    </Stack>
   );
 }
 let useCachedPluginPreviewSettings = LocalState(
@@ -307,7 +307,9 @@ function LeadingHiddenView({ title, leading, children, hidden = false }) {
       )}
     >
       {title ? (
-        <h2 className="whitespace-nowrap text-2xl font-semibold">{title}</h2>
+        <Text as="h2" scale="xl2" weight="semibold" nowrap>
+          {title}
+        </Text>
       ) : null}
       {leading}
       {children ? (
@@ -345,16 +347,18 @@ function SearchExpandButtonView({ value, placeholder, onBlur, ...rest }) {
       }}
     />
   ) : (
-    <SearchExpandButton
+    <button
       type="button"
+      data-element-id="search-expand-button"
       onClick={() => setFlag(true)}
       aria-label={restEntry}
       aria-expanded={false}
       data-tooltip-id="global"
       data-tooltip-content={restEntry}
+      className="h-11 w-11 shrink-0 flex items-center justify-center rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-900/10 dark:hover:bg-white/10 focus-visible:outline-blue-600 transition-colors"
     >
       <SearchIcon className="h-5 w-5" aria-hidden="true" />
-    </SearchExpandButton>
+    </button>
   );
 }
 let getPluginIconUrl = (value) => {
@@ -392,11 +396,9 @@ let messageFWsBTs = {
   id: "fWsBTs",
 };
 import { PluginsShareLinkButtonView } from "./PluginsParts/PluginsShareLinkButtonView.jsx";
-import { Stack4 } from "./components/layout/Stack.jsx";
-import { SearchExpandButton } from "./components/buttons/SearchExpandButton.jsx";
-import { PluginsImportUrlForm } from "./components/forms/PluginsImportUrlForm.jsx";
-import { PluginUrlInput } from "./components/forms/PluginUrlInput.jsx";
-import { ContinueImportPluginButton } from "./components/buttons/ContinueImportPluginButton.jsx";
+import { Stack } from "./components/ui/Stack.jsx";
+import { Text } from "./components/ui/Text.jsx";
+import { Button } from "./components/ui/Button.jsx";
 function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
   let [text, setText] = React.useState(""),
     [plugin, setPlugin] = React.useState(null),
@@ -490,7 +492,8 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
           <div className="my-4 text-center text-gray-500 hidden sm:block">
             <LinguiReact.O id="m5Z2VD" />
           </div>
-          <PluginsImportUrlForm
+          <form
+            data-element-id="plugins-import-url-form"
             onSubmit={(event) => {
               event.preventDefault();
               let value = event.target.url.value,
@@ -501,8 +504,10 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
               setText(value4 || value5);
               setIsOpen2(false);
             }}
+            className="my-4 flex flex-col items-center justify-center gap-2"
           >
-            <PluginUrlInput
+            <input
+              data-element-id="plugin-url-input"
               type="text"
               name="url"
               required={true}
@@ -512,13 +517,25 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
               placeholder={LinguiCore.f._({
                 id: "16o4lC",
               })}
+              className="w-full text-sm border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500 dark:bg-zinc-800"
             />
-            <div className="text-center">
-              <ContinueImportPluginButton>
+            <Stack textAlign="center">
+              <Button
+                data-element-id="continue-import-plugin-button"
+                variant="primary"
+                rounded="md"
+                weight="medium"
+                layout="inlineRow"
+                gap="2"
+                focusRing
+                scale="sm"
+                padding="cozy"
+                wrap="nowrap"
+              >
                 <LinguiReact.O id="xGVfLh" />
-              </ContinueImportPluginButton>
-            </div>
-          </PluginsImportUrlForm>
+              </Button>
+            </Stack>
+          </form>
         </div>
       </AppDialog>
     </div>

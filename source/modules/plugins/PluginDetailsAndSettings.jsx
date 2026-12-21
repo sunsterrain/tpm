@@ -22,8 +22,8 @@ import RemarkBreaksRemarkBreaks from "remark-breaks";
 import RemarkGfmRemarkGfm from "remark-gfm";
 import { MathRenderer } from "../MathRenderer.jsx";
 import { SkillsSourceLinkView } from "../agents/SkillInstallationDialog.jsx";
-import { Column4 } from "../components/layout/Column.jsx";
-import { MutedCaptionParagraph } from "../components/text/Muted.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 var ToolboxSection6 = ToolboxSection6Import;
 let useEnabledPluginsMap = LocalState("useEnabledPluginsMap");
 let useUserPluginSettings = LocalState("useUserPluginSettings");
@@ -129,7 +129,7 @@ function PluginDetailsAndSettings({ plugin }) {
     found = tabList.find((item) => item.id === text) || tabList[0];
   return (
     <div className="flex flex-col h-full min-h-0">
-      <div className="shrink-0">
+      <Stack noShrink>
         {plugin.mcpHttpPlugin ? (
           <McpConnectorDialog connectionID={plugin.id} />
         ) : null}
@@ -140,20 +140,32 @@ function PluginDetailsAndSettings({ plugin }) {
           setSelectedTab={(value2) => setText(value2.id)}
           indicatorClassname="absolute top-[20px] end-0.5 bg-red-600 dark:bg-red-400 w-2 h-2 rounded-full"
         />
-      </div>
+      </Stack>
       <div className="mt-4 flex-1 overflow-y-auto min-h-0 custom-scrollbar">
         {"Overview" === text ? (
           <div>
             {plugin.overviewMarkdown ? (
               <PluginOverview plugin={plugin} />
             ) : plugin.mcpDetails?.generated ? (
-              <p className="text-sm text-slate-500 dark:text-slate-400 px-4 py-10 text-center">
+              <Text
+                as="p"
+                tone="soft"
+                scale="sm"
+                layout="center"
+                className="px-4 py-10"
+              >
                 <Trans id="yZ96aI" />
-              </p>
+              </Text>
             ) : (
-              <p className="flex items-center justify-center text-slate-500 dark:text-slate-400 p-4 italic">
+              <Text
+                as="p"
+                tone="soft"
+                layout="row"
+                italic
+                className="justify-center p-4"
+              >
                 <Trans id="LQLgsn" />
-              </p>
+              </Text>
             )}
           </div>
         ) : null}
@@ -208,19 +220,29 @@ function PluginDetailsAndSettings({ plugin }) {
               />
             </div>
             {items2.map((item) => (
-              <div
-                className="mt-2 flex items-center justify-start gap-2"
+              <Stack
+                layout="row"
+                align="center"
+                justify="start"
+                gap="2"
+                className="mt-2"
                 key={item.id}
               >
                 {plugin.uuid === ToolboxSection6.f.uuid && options[item.id] ? (
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center">
+                  <Stack
+                    layout="row"
+                    align="center"
+                    justify="center"
+                    noShrink
+                    className="h-8 w-8"
+                  >
                     <NameView name={options[item.id]} />
-                  </div>
+                  </Stack>
                 ) : (
                   <McpConnectorSettings type={item.implementationType} />
                 )}
                 <div className="font-medium text-sm">{item.name}</div>
-              </div>
+              </Stack>
             ))}
           </div>
         ) : null}
@@ -246,18 +268,18 @@ function PluginDetailsAndSettings({ plugin }) {
           </div>
         ) : null}
         {"Auth" === text ? (
-          <Column4>
+          <Stack layout="column" gap="4">
             {"AUTH_TYPE_OAUTH" !== plugin.authenticationType ||
             plugin.isServerPlugin ? null : (
               <ReactJsxRuntime.Fragment>
-                <MutedCaptionParagraph>
+                <Text as="p" tone="soft" scale="xs">
                   <Trans
                     id="18Bc3l"
                     components={{
                       0: <b />,
                     }}
                   />
-                </MutedCaptionParagraph>
+                </Text>
                 <PluginOAuthCredentialsForm
                   getCallbackURL={getOAuthCallbackURL}
                   oauthCredentials={{
@@ -278,7 +300,7 @@ function PluginDetailsAndSettings({ plugin }) {
               </ReactJsxRuntime.Fragment>
             )}
             <PluginOAuthAuthentication plugin={plugin} />
-          </Column4>
+          </Stack>
         ) : null}
       </div>
     </div>
@@ -306,9 +328,9 @@ function PluginSkillInstructions({ plugin }) {
       </MathRenderer>
     </div>
   ) : (
-    <p className="text-sm italic text-slate-500 dark:text-slate-400 p-4 text-center">
+    <Text as="p" tone="soft" scale="sm" layout="center" italic className="p-4">
       <Trans id="TqX6uB" />
-    </p>
+    </Text>
   );
 }
 function PluginSkillOverview({ plugin }) {
@@ -319,30 +341,30 @@ function PluginSkillOverview({ plugin }) {
         {skill.description ? (
           <p className="whitespace-pre-wrap">{skill.description}</p>
         ) : (
-          <p className="italic text-slate-500 dark:text-slate-400">
+          <Text as="p" tone="soft" italic>
             <Trans id="nsi5FV" />
-          </p>
+          </Text>
         )}
       </div>
       {skill.compatibility || skill.sourceURL ? (
         <dl className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs text-slate-600 dark:text-slate-400">
           {skill.compatibility ? (
-            <div className="flex gap-2 sm:col-span-2">
+            <Stack layout="row" gap="2" className="sm:col-span-2">
               <dt className="font-semibold">
                 <Trans id="Na6zmY" />
               </dt>
               <dd>{skill.compatibility}</dd>
-            </div>
+            </Stack>
           ) : null}
           {skill.sourceURL ? (
-            <div className="flex gap-2 sm:col-span-2 min-w-0">
+            <Stack layout="row" gap="2" minZero className="sm:col-span-2">
               <dt className="font-semibold shrink-0">
                 <Trans id="wdxz7K" />
               </dt>
               <dd className="min-w-0 flex-1">
                 <SkillsSourceLinkView sourceURL={skill.sourceURL} />
               </dd>
-            </div>
+            </Stack>
           ) : null}
         </dl>
       ) : null}

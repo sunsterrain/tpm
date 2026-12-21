@@ -50,11 +50,9 @@ import { TestimonialShowSourceView } from "./TestimonialShowSourceView.jsx";
 import { LicenseCostComparison } from "./LicenseCostComparison.jsx";
 import { ApiKeyIcon } from "./ApiKeyIcon.jsx";
 import { ShowTitleView } from "./ShowTitleView.jsx";
-import { PricingChangeLicenseKeyButton } from "../components/buttons/PricingChangeLicenseKeyButton.jsx";
-import { Stack2, Stack4 } from "../components/layout/Stack.jsx";
-import { Column2, Column4 } from "../components/layout/Column.jsx";
-import { SmallText } from "../components/text/Text.jsx";
-import { PricingFeatureListLink } from "../components/links/PricingFeatureListLink.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function LicensePricing({
   onChangeLicenseKey,
   licensePayload,
@@ -172,10 +170,10 @@ export function LicensePricing({
     <div className="text-slate-900 dark:text-white antialiased">
       {licenseKey2 && onChangeLicenseKey && !flag ? (
         <section className="text-center space-y-2 border-b border-slate-900/10 pb-12 pt-8 border-dashed dark:border-white/10">
-          <div className="space-y-2 text-sm text-center">
-            <h2 className="text-3xl sm:text-4xl font-semibold">
+          <Stack space="2" textSize="sm" textAlign="center">
+            <Text as="h2" scale="xl3" weight="semibold" className="sm:text-4xl">
               {value5 ? <Trans id="XZFk-E" /> : <Trans id="ivQI97" />}
-            </h2>
+            </Text>
             <div className="text-slate-600 dark:text-slate-300 space-x-1">
               <Trans
                 id="WQv9_K"
@@ -186,13 +184,20 @@ export function LicensePricing({
                   0: <code />,
                 }}
               />
-              <PricingChangeLicenseKeyButton onClick={onChangeLicenseKey}>
+              <Button
+                data-element-id="pricing-change-license-key-button"
+                onClick={onChangeLicenseKey}
+                variant="linkSoft"
+                weight="semibold"
+                transition="all"
+                className="inline-block"
+              >
                 (<Trans id="o-XJ9D" />)
-              </PricingChangeLicenseKeyButton>
+              </Button>
             </div>
-          </div>
+          </Stack>
           {licensePayload ? (
-            <Stack4>
+            <Stack space="4">
               <div>
                 <Trans
                   id="2LLYJB"
@@ -207,7 +212,7 @@ export function LicensePricing({
               {value5 ? (
                 <UpgradeLicenseButtonView licensePayload={licensePayload} />
               ) : null}
-            </Stack4>
+            </Stack>
           ) : null}
           <ThemedButton
             data-element-id="buy-another-license-button"
@@ -247,13 +252,19 @@ export function LicensePricing({
           className="absolute inset-0 bg-[url('/assets/marketing/dark-hero-bg.webp')] bg-cover bg-center -scale-y-100 dark:block hidden"
           aria-hidden="true"
         />
-        <div className="relative px-6 flex flex-col gap-8">
-          <h2 className="text-2xl sm:text-3xl font-semibold text-center">
+        <Stack layout="column" position="relative" className="px-6 gap-8">
+          <Text
+            as="h2"
+            scale="xl2"
+            weight="semibold"
+            layout="center"
+            className="sm:text-3xl"
+          >
             <Trans id="fq0Gc0" />
             <span className="inline-block">
               <Trans id="jkbHit" />
             </span>
-          </h2>
+          </Text>
           <ReviewRatings />
           <div className="mx-auto w-full min-w-0 flow-root">
             <div
@@ -273,7 +284,12 @@ export function LicensePricing({
               </div>
             </div>
             {customerReviews.length > 8 ? (
-              <div className="mt-4 relative z-10 flex justify-center">
+              <Stack
+                layout="row"
+                justify="center"
+                position="relative"
+                className="mt-4 z-10"
+              >
                 <ThemedButton
                   data-element-id="pricing-testimonials-toggle-button"
                   theme="transparent"
@@ -289,27 +305,39 @@ export function LicensePricing({
                     )}
                   />
                 </ThemedButton>
-              </div>
+              </Stack>
             ) : null}
           </div>
-        </div>
+        </Stack>
       </section>
       <section>
         <LicenseCostComparison />
       </section>
       <section className="mt-24 space-y-8">
-        <h2 className="sm:text-center text-start text-3xl sm:text-4xl font-semibold">
+        <Text
+          as="h2"
+          scale="xl3"
+          weight="semibold"
+          layout="start"
+          className="sm:text-center sm:text-4xl"
+        >
           <Trans id="ZR-NTl" />
-        </h2>
-        <Column4>
+        </Text>
+        <Stack layout="column" gap="4">
           <div className="p-4 border border-slate-900/10 dark:border-white/10 rounded-2xl grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-3 sm:flex sm:flex-row sm:items-center sm:justify-between sm:gap-4">
             <div className="contents sm:block sm:space-y-2">
-              <Column2>
+              <Stack layout="column" gap="2">
                 <ApiKeyIcon className="w-5 h-5 text-green-600 dark:text-green-400" />
-                <h3 className="text-lg sm:text-xl font-semibold whitespace-nowrap sm:whitespace-normal">
+                <Text
+                  as="h3"
+                  scale="lg"
+                  weight="semibold"
+                  nowrap
+                  className="sm:text-xl sm:whitespace-normal"
+                >
                   <Trans id="HttmMg" />
-                </h3>
-              </Column2>
+                </Text>
+              </Stack>
               <div className="col-span-2 row-start-2 sm:col-auto sm:row-auto text-sm text-slate-600 dark:text-slate-300">
                 <Trans
                   id="9IfllE"
@@ -328,9 +356,9 @@ export function LicensePricing({
                   {"% "}
                   <Trans id="Bdtwnw" />
                 </span>
-                <span className="text-3xl font-bold">
+                <Text as="span" scale="xl3" weight="bold">
                   ${licensePrice.price}
-                </span>
+                </Text>
                 <span className="relative text-base font-medium text-slate-600 dark:text-slate-300">
                   ${licensePrice.originalPrice}
                   <span className="w-full h-px bg-slate-500 -rotate-[10deg] absolute inset-x-0 top-1/2 dark:bg-slate-200" />
@@ -356,12 +384,12 @@ export function LicensePricing({
             </div>
           </div>
           <div className="p-4 border border-slate-900/10 dark:border-white/10 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <Stack2>
+            <Stack space="2">
               <UserGroupIcon className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-              <h3 className="text-lg sm:text-xl font-semibold">
+              <Text as="h3" scale="lg" weight="semibold" className="sm:text-xl">
                 {"TypingMind "}
                 <Trans id="Ank_43" />
-              </h3>
+              </Text>
               <div className="text-sm text-slate-600 dark:text-slate-300">
                 <Trans
                   id="Ix4ZTb"
@@ -371,7 +399,7 @@ export function LicensePricing({
                   }}
                 />
               </div>
-            </Stack2>
+            </Stack>
             <div className="flex w-full flex-col gap-2 items-start w-full sm:max-w-[155px] sm:items-end">
               <ThemedButton
                 data-element-id="pricing-custom-link"
@@ -385,20 +413,26 @@ export function LicensePricing({
               </ThemedButton>
             </div>
           </div>
-        </Column4>
+        </Stack>
       </section>
       <section className="mt-24 text-white p-4 sm:p-10 flex flex-col gap-4 text-center rounded-3xl bg-[url('/assets/landing-page/cta-bg.webp')] bg-cover bg-top">
-        <h3 className="text-center text-xl sm:text-2xl font-semibold">
+        <Text
+          as="h3"
+          scale="xl"
+          weight="semibold"
+          layout="center"
+          className="sm:text-2xl"
+        >
           <Trans id="h902gP" />
-        </h3>
-        <p className="text-sm font-medium">
+        </Text>
+        <Text as="p" scale="sm" weight="medium">
           <Trans
             id="3-bTLm"
             components={{
               0: <b />,
             }}
           />
-        </p>
+        </Text>
         <ThemedButton
           data-element-id="pricing-changelog-link"
           theme="white"
@@ -411,27 +445,41 @@ export function LicensePricing({
         </ThemedButton>
       </section>
       <section className="mt-24 sm:p-2 flex flex-col gap-8">
-        <h2 className="text-3xl sm:text-4xl font-semibold text-center">
+        <Text
+          as="h2"
+          scale="xl3"
+          weight="semibold"
+          layout="center"
+          className="sm:text-4xl"
+        >
           <Trans id="I8g_BK" />
-        </h2>
+        </Text>
         <div className="w-full columns-1 gap-x-10 sm:columns-2">
           {pricingSections.map((pricingSection) => (
             <div
               className="mb-6 break-inside-avoid cursor-default text-start"
               key={pricingSection.title.id}
             >
-              <h3 className="pb-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
+              <Text
+                as="h3"
+                tone="soft"
+                scale="xs"
+                weight="semibold"
+                className="pb-1"
+              >
                 {i18n._(pricingSection.title)}
-              </h3>
+              </Text>
               <ul>
                 {pricingSection.items.map((item) => (
                   <li
                     className="flex items-center justify-between py-1.5"
                     key={item.label.id}
                   >
-                    <SmallText>{i18n._(item.label)}</SmallText>
+                    <Text as="span" scale="sm">
+                      {i18n._(item.label)}
+                    </Text>
                     {item.icons ? (
-                      <span className="flex shrink-0 items-center gap-1">
+                      <Text as="span" layout="row" gap="1" noShrink>
                         {item.icons.map((_Viewe3, index) => (
                           <_Viewe3
                             aria-hidden="true"
@@ -441,9 +489,9 @@ export function LicensePricing({
                             key={index}
                           />
                         ))}
-                      </span>
+                      </Text>
                     ) : item.logos ? (
-                      <span className="flex shrink-0 items-center gap-1">
+                      <Text as="span" layout="row" gap="1" noShrink>
                         {item.logos.map((logo) =>
                           logo.icon ? (
                             <logo.icon
@@ -476,7 +524,7 @@ export function LicensePricing({
                             />
                           ),
                         )}
-                      </span>
+                      </Text>
                     ) : (
                       <item.icon
                         aria-hidden="true"
@@ -491,15 +539,17 @@ export function LicensePricing({
             </div>
           ))}
         </div>
-        <div className="flex justify-center -mt-6">
-          <PricingFeatureListLink
+        <Stack layout="row" justify="center" className="-mt-6">
+          <a
+            data-element-id="pricing-feature-list-link"
             href="https://docs.typingmind.com/feature-list"
             target="_blank"
+            className="flex items-center justify-center gap-1 w-fit font-medium text-blue-600 dark:text-blue-400 mx-auto hover:underline text-center transition-all"
           >
             <Trans id="EVqBJV" />
             <ArrowRightIcon className="h-4 w-4 shrink-0" />
-          </PricingFeatureListLink>
-        </div>
+          </a>
+        </Stack>
       </section>
       <div className="mt-24">
         <ShowTitleView showTitle={true} />

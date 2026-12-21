@@ -41,16 +41,9 @@ import { i18n as CoreI18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { ProfileSettingTitle } from "../components/text/ProfileSettingTitle.jsx";
-import { Stack2, Stack4 } from "../components/layout/Stack.jsx";
-import { WrappingRow2 } from "../components/layout/Row.jsx";
-import { ProfileSettingProfileList } from "../components/layout/ProfileSettingProfileList.jsx";
-import { Column2 } from "../components/layout/Column.jsx";
-import { ProfileSettingDeselectProfileButton } from "../components/buttons/ProfileSettingDeselectProfileButton.jsx";
-import { ProfileSettingSelectProfileButton } from "../components/buttons/ProfileSettingSelectProfileButton.jsx";
-import { UserProfileImage } from "../components/media/UserProfileImage.jsx";
-import { ProfileSettingEditProfileButton } from "../components/buttons/ProfileSettingEditProfileButton.jsx";
-import { ProfileSettingAddProfileButton } from "../components/buttons/ProfileSettingAddProfileButton.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function ProfileSettings({ hostConfig, onDone }) {
   let { i18n } = useLingui(),
     [userProfiles5, setUserProfiles5] = useUserProfiles5([]),
@@ -194,7 +187,14 @@ export function ProfileSettings({ hostConfig, onDone }) {
     };
   return (
     <div className="antialiased">
-      <ProfileSettingTitle>
+      <Text
+        as="h2"
+        data-element-id="profile-setting-title"
+        tone="strong"
+        scale="xl"
+        weight="semibold"
+        layout="center"
+      >
         {selectedProfile ? (
           flag ? (
             <Trans id="aoFVdB" />
@@ -204,7 +204,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
         ) : (
           <Trans id="rguv_K" />
         )}
-      </ProfileSettingTitle>
+      </Text>
       {selectedProfile ? (
         <ReactJsxRuntime.Fragment>
           <div
@@ -231,7 +231,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
                 <Trans id="tgg7_2" />
               </span>
             </button>
-            <Stack2>
+            <Stack space="2">
               <label
                 data-element-id="profile-setting-name"
                 className={FIELD_LABEL_CLASS}
@@ -250,8 +250,8 @@ export function ProfileSettings({ hostConfig, onDone }) {
                 })}
                 onChange={(event) => callback3("name", event.target.value)}
               />
-            </Stack2>
-            <div className="flex items-start gap-4">
+            </Stack>
+            <Stack layout="row" align="start" gap="4">
               <div className="w-[72px] h-[72px] shrink-0 rounded-xl bg-slate-100 dark:bg-white/10 overflow-hidden flex items-center justify-center text-slate-400">
                 {selectedProfile.picURL ? (
                   <img
@@ -263,14 +263,14 @@ export function ProfileSettings({ hostConfig, onDone }) {
                   <UserOutlineIcon className="h-8 w-8" />
                 )}
               </div>
-              <div className="min-w-0 flex-1 space-y-2">
+              <Stack space="2" grow minZero>
                 <label
                   data-element-id="profile-setting-image"
                   className={FIELD_LABEL_CLASS}
                 >
                   <Trans id="evVq27" />
                 </label>
-                <WrappingRow2>
+                <Stack layout="wrap" align="center" gap="2">
                   <ImageUploader
                     isPublic={true}
                     disabled={!isMissing}
@@ -291,15 +291,15 @@ export function ProfileSettings({ hostConfig, onDone }) {
                       <Trans id="t_YqKh" />
                     </button>
                   ) : null}
-                </WrappingRow2>
+                </Stack>
                 {isMissing ? null : (
                   <div className={WARNING_NOTICE_CLASS}>
                     <Trans id="H7F5bT" />
                   </div>
                 )}
-              </div>
-            </div>
-            <Stack2>
+              </Stack>
+            </Stack>
+            <Stack space="2">
               <div>
                 <label
                   data-element-id="profile-setting-information"
@@ -325,8 +325,8 @@ export function ProfileSettings({ hostConfig, onDone }) {
                   callback3("information", event.target.value)
                 }
               />
-            </Stack2>
-            <Stack2>
+            </Stack>
+            <Stack space="2">
               <div>
                 <label
                   data-element-id="profile-setting-custom-instruction"
@@ -352,9 +352,9 @@ export function ProfileSettings({ hostConfig, onDone }) {
                   callback3("customInstruction", event.target.value)
                 }
               />
-            </Stack2>
+            </Stack>
             {!hostConfig.managed || hostConfig.allowUserAPIKey ? (
-              <Stack4 key={selectedProfile.id}>
+              <Stack space="4" key={selectedProfile.id}>
                 <ConfigurableToggleSwitch
                   data-element-id="profile-setting-assign-api-keys-toggle"
                   size="small"
@@ -383,7 +383,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
                   }}
                 />
                 {selectedProfile.providerSettings ? (
-                  <Stack4>
+                  <Stack space="4">
                     <ProvidersProviderSettingsView
                       providers={providers2}
                       providerSettings={selectedProfile.providerSettings}
@@ -396,11 +396,11 @@ export function ProfileSettings({ hostConfig, onDone }) {
                         setSelectedProfile={setSelectedProfile}
                       />
                     ) : null}
-                  </Stack4>
+                  </Stack>
                 ) : null}
-              </Stack4>
+              </Stack>
             ) : null}
-            <div className="flex justify-end pt-2">
+            <Stack layout="row" justify="end" className="pt-2">
               <ThemedButton
                 data-element-id="profile-setting-save-button"
                 disabled={isDisabled}
@@ -411,7 +411,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
               >
                 <Trans id="DPfwMq" />
               </ThemedButton>
-            </div>
+            </Stack>
           </div>
         </ReactJsxRuntime.Fragment>
       ) : (
@@ -431,7 +431,11 @@ export function ProfileSettings({ hostConfig, onDone }) {
               )}
             </div>
           </div>
-          <ProfileSettingProfileList ref={divRef}>
+          <div
+            data-element-id="profile-setting-profile-list"
+            ref={divRef}
+            className="mt-2 grid grid-cols-3 sm:grid-cols-4 gap-4"
+          >
             {userProfiles5.map((item) => {
               let name =
                 item.name ||
@@ -439,14 +443,17 @@ export function ProfileSettings({ hostConfig, onDone }) {
                   id: "MEIAzV",
                 });
               return (
-                <Column2
+                <Stack
                   data-element-id="profile-setting-profile-item"
                   data-element-key={item.id}
+                  layout="column"
+                  gap="2"
                   key={item.id}
                 >
-                  <div className="relative">
+                  <Stack position="relative">
                     {found?.id === item.id ? (
-                      <ProfileSettingDeselectProfileButton
+                      <button
+                        data-element-id="profile-setting-deselect-profile-button"
                         type="button"
                         aria-label={CoreI18n._({
                           id: "kWdFj-",
@@ -455,12 +462,14 @@ export function ProfileSettings({ hostConfig, onDone }) {
                         data-tooltip-content={CoreI18n._({
                           id: "8J70rq",
                         })}
+                        className="absolute top-2 end-2 z-10 -m-2 rounded-full p-2 text-green-600 hover:text-green-700 dark:text-green-400 dark:hover:text-green-300 focus-visible:outline-blue-600"
                         onClick={handleClick}
                       >
                         <CheckCircleFilledIcon className="h-5 w-5" />
-                      </ProfileSettingDeselectProfileButton>
+                      </button>
                     ) : null}
-                    <ProfileSettingSelectProfileButton
+                    <Button
+                      data-element-id="profile-setting-select-profile-button"
                       type="button"
                       aria-pressed={found?.id === item.id}
                       aria-label={CoreI18n._({
@@ -469,6 +478,18 @@ export function ProfileSettings({ hostConfig, onDone }) {
                           profileName: name,
                         },
                       })}
+                      rounded="xl"
+                      layout="rowCenter"
+                      gap="2"
+                      fullWidth
+                      transition="all"
+                      box="square"
+                      cursor="pointer"
+                      border
+                      overflowHidden
+                      outlineOffset
+                      ring
+                      className="border-slate-200 dark:border-slate-700 h-full group hover:bg-slate-900/5 dark:hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-blue-600"
                       onClick={() => {
                         setUserProfiles5(
                           userProfiles5.map((item2) => ({
@@ -495,17 +516,30 @@ export function ProfileSettings({ hostConfig, onDone }) {
                       }}
                     >
                       {item.picURL ? (
-                        <UserProfileImage src={item.picURL} alt={""} />
+                        <img
+                          src={item.picURL}
+                          alt={""}
+                          data-element-id="user-profile-image"
+                          className="w-full h-full object-cover error-fallback-gray"
+                        />
                       ) : (
                         <ProfileLeafIcon
                           data-element-id="user-profile-symbol"
                           className="h-6 w-6"
                         />
                       )}
-                    </ProfileSettingSelectProfileButton>
-                  </div>
-                  <div className="flex flex-col items-center gap-1">
-                    <p className="flex w-full items-center justify-center gap-1 text-sm font-semibold text-slate-900 dark:text-white">
+                    </Button>
+                  </Stack>
+                  <Stack layout="column" align="center" gap="1">
+                    <Text
+                      as="p"
+                      tone="strong"
+                      scale="sm"
+                      weight="semibold"
+                      layout="row"
+                      gap="1"
+                      className="w-full justify-center"
+                    >
                       {callback4(item) ? (
                         <span
                           role="img"
@@ -520,10 +554,13 @@ export function ProfileSettings({ hostConfig, onDone }) {
                           <KeyVerticalIcon className="rotate-45 h-4 w-4 text-orange-600 dark:text-orange-400" />
                         </span>
                       ) : null}
-                      <span className="truncate">{name}</span>
-                    </p>
-                    <div className="flex items-center justify-center gap-1">
-                      <ProfileSettingEditProfileButton
+                      <Text as="span" truncate>
+                        {name}
+                      </Text>
+                    </Text>
+                    <Stack layout="row" align="center" justify="center" gap="1">
+                      <Button
+                        data-element-id="profile-setting-edit-profile-button"
                         type="button"
                         data-profile-edit-id={item.id}
                         aria-label={CoreI18n._({
@@ -532,12 +569,19 @@ export function ProfileSettings({ hostConfig, onDone }) {
                             profileName: name,
                           },
                         })}
+                        rounded="lg"
+                        layout="rowCenter"
+                        transition="colors"
+                        box="square"
+                        outlineOffset
+                        ring
+                        className="h-9 hover:bg-slate-900/10 dark:hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-blue-600"
                         onClick={() => {
                           setSelectedProfile(item);
                         }}
                       >
                         <EditPencilIcon className="w-[18px] h-[18px]" />
-                      </ProfileSettingEditProfileButton>
+                      </Button>
                       <ConfirmationButton
                         data-element-id="profile-setting-delete-profile-button"
                         aria-label={CoreI18n._({
@@ -555,29 +599,42 @@ export function ProfileSettings({ hostConfig, onDone }) {
                         }}
                         className="h-9 px-2.5 flex items-center justify-center rounded-lg hover:bg-slate-900/10 dark:hover:bg-white/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                         confirmText={() => (
-                          <span
+                          <Text
+                            as="span"
                             data-tooltip-id="global"
                             data-tooltip-content={CoreI18n._({
                               id: "GdhD7H",
                             })}
-                            className="text-red-500 dark:text-red-400 font-semibold hover:underline"
+                            tone="error"
+                            weight="semibold"
+                            className="dark:text-red-400 hover:underline"
                           >
                             <Trans id="Aqw8Kb" />
-                          </span>
+                          </Text>
                         )}
                       >
                         <TrashIcon className="w-[18px] h-[18px]" />
                       </ConfirmationButton>
-                    </div>
-                  </div>
-                </Column2>
+                    </Stack>
+                  </Stack>
+                </Stack>
               );
             })}
-            <div className="flex flex-col items-center gap-2">
-              <ProfileSettingAddProfileButton
+            <Stack layout="column" align="center" gap="2">
+              <Button
+                data-element-id="profile-setting-add-profile-button"
                 aria-label={CoreI18n._({
                   id: "aoFVdB",
                 })}
+                rounded="xl"
+                layout="rowCenter"
+                gap="2"
+                fullWidth
+                transition="all"
+                box="square"
+                cursor="pointer"
+                border
+                className="border-dashed border-blue-600 dark:border-blue-400 group hover:bg-slate-900/5 dark:hover:bg-white/5"
                 onClick={() => {
                   let selectedProfile2 = {
                     id: uuidv4(),
@@ -588,13 +645,13 @@ export function ProfileSettings({ hostConfig, onDone }) {
                 }}
               >
                 <PlusIcon className="h-6 w-6 text-blue-600 dark:text-blue-400" />
-              </ProfileSettingAddProfileButton>
-              <p className="text-sm font-semibold text-slate-900 dark:text-white">
+              </Button>
+              <Text as="p" tone="strong" scale="sm" weight="semibold">
                 <Trans id="aoFVdB" />
-              </p>
-            </div>
-          </ProfileSettingProfileList>
-          <div className="mt-6 flex justify-end">
+              </Text>
+            </Stack>
+          </div>
+          <Stack layout="row" justify="end" className="mt-6">
             <ThemedButton
               data-element-id="profile-setting-save-button"
               theme="slate"
@@ -604,7 +661,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
             >
               <Trans id="yz7wBu" />
             </ThemedButton>
-          </div>
+          </Stack>
         </ReactJsxRuntime.Fragment>
       )}
     </div>

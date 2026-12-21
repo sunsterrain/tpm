@@ -19,8 +19,9 @@ import { SettingsTitleGenerationModelSelectView } from "./SettingsTitleGeneratio
 import { SettingsContextSummaryResetButtonView } from "./SettingsContextSummaryResetButtonView.jsx";
 import { SettingsFinalizeResponseResetButtonView } from "./SettingsFinalizeResponseResetButtonView.jsx";
 import { SettingsInternalPromptsSideChatModelSelectView } from "./SettingsInternalPromptsSideChatModelSelectView.jsx";
-import { Stack4 } from "../components/layout/Stack.jsx";
-import { DisclosureGroup } from "../components/surfaces/Disclosure.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { DisclosureGroup } from "../components/common/DisclosureGroup.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function SettingsPanelView() {
   let [automaticTitle, setAutomaticTitle] = useAutomaticTitle(true),
     [titleGenerationSettings, setTitleGenerationSettings] =
@@ -43,7 +44,7 @@ export function SettingsPanelView() {
     { installedModels } = InstalledModelsHook(),
     chatRuntimeContext = useChatRuntimeContext();
   return (
-    <Stack4>
+    <Stack space="4">
       <div className="text-xs text-slate-600 dark:text-slate-300">
         {i18n._({
           id: "lO8gYi",
@@ -137,7 +138,7 @@ export function SettingsPanelView() {
       ) ? (
         <DisclosureGroup>
           <summary className="cursor-pointer">
-            <div className="flex items-center gap-x-2">
+            <Stack layout="row" align="center" className="gap-x-2">
               <div className="flex h-6 w-10 flex-shrink-0 items-center justify-center">
                 <ChevronRightIcon
                   className="h-4 w-4 text-slate-500 transition-transform group-open:rotate-90 rtl:group-open:-rotate-90 dark:text-slate-400"
@@ -146,18 +147,18 @@ export function SettingsPanelView() {
                 />
               </div>
               <div className="flex w-full flex-col gap-0.5 text-slate-900 leading-5 dark:text-white">
-                <span className="text-sm font-medium">
+                <Text as="span" scale="sm" weight="medium">
                   {i18n._({
                     id: "59gGH5",
                   })}
-                </span>
-                <span className="text-sm font-normal text-slate-600 dark:text-slate-400">
+                </Text>
+                <Text as="span" tone="body" scale="sm" className="font-normal">
                   {i18n._({
                     id: "AYaPRG",
                   })}
-                </span>
+                </Text>
               </div>
-            </div>
+            </Stack>
           </summary>
           <div className="!mt-2 ps-1 ms-12">
             <SettingsFinalizeResponseResetButtonView
@@ -186,6 +187,6 @@ export function SettingsPanelView() {
           }))
         }
       />
-    </Stack4>
+    </Stack>
   );
 }

@@ -15,15 +15,11 @@ import { InstalledModelsHook } from "../providers/InstalledModelsHook.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import { ModelSettingsModalTitle } from "../components/text/ModelSettingsModalTitle.jsx";
-import { Row2, RowBetween } from "../components/layout/Row.jsx";
-import { Stack2 } from "../components/layout/Stack.jsx";
-import { UnderlineButtonXs } from "../components/buttons/TextButtons.jsx";
-import { ModelSettingsSystemInstructionHelpLink } from "../components/links/ModelSettingsSystemInstructionHelpLink.jsx";
-import { NewSystemInstruction3 } from "../components/forms/NewSystemInstruction3.jsx";
-import { ModelSettingsAdvancedToggleButton } from "../components/buttons/ModelSettingsAdvancedToggleButton.jsx";
-import { SaveModelSettingsButton } from "../components/buttons/SaveModelSettingsButton.jsx";
-import { ModelSettingsCancelButton } from "../components/buttons/ModelSettingsCancelButton.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { TextLink } from "../components/ui/TextLink.jsx";
 export function ModelSettingsDialog({
   open,
   setOpen,
@@ -81,11 +77,17 @@ export function ModelSettingsDialog({
         <div className="grid grid-cols-1 @[1000px]:grid-cols-2 gap-6">
           {showHeader ? (
             <div>
-              <ModelSettingsModalTitle>
+              <Text
+                as="h2"
+                data-element-id="model-settings-modal-title"
+                scale="xl"
+                weight="semibold"
+                layout="center"
+              >
                 <span>
                   <Trans id="VdtyvK" />
                 </span>
-              </ModelSettingsModalTitle>
+              </Text>
               <div className="flex items-center justify-center mx-auto px-3 py-1 bg-yellow-300 rounded-full text-xs w-fit text-yellow-900 mt-2">
                 <Trans id="P-2e0U" />
               </div>
@@ -94,7 +96,7 @@ export function ModelSettingsDialog({
           <div className="space-y-4 mt-4">
             {isMultiModelMode ? (
               <div className="border border-yellow-400 dark:border-yellow-400/60 bg-yellow-50 dark:bg-yellow-900/30 p-4 rounded-xl">
-                <Row2>
+                <Stack layout="row" align="center" gap="2">
                   <InfoCircleIcon
                     className="h-5 w-5 text-yellow-500 shrink-0"
                     aria-hidden="true"
@@ -104,37 +106,47 @@ export function ModelSettingsDialog({
                       <Trans id="5qctn8" />
                     </p>
                   </div>
-                </Row2>
+                </Stack>
               </div>
             ) : null}
             {allowChangeModel ? (
-              <Stack2>
-                <RowBetween>
-                  <label className="block text-sm font-medium leading-6">
+              <Stack space="2">
+                <Stack layout="row" align="center" justify="between">
+                  <FieldLabel
+                    scale="sm"
+                    weight="medium"
+                    layout="block"
+                    leading="6"
+                  >
                     <Trans id="scu3wk" />
-                  </label>
-                </RowBetween>
+                  </FieldLabel>
+                </Stack>
                 <ModelSelector
                   allModels={installedModels}
                   model={model}
                   setModel={setModel2}
                   inputClassName="w-full cursor-default !rounded-md bg-white text-start text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 dark:ring-gray-500 dark:focus:ring-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm sm:leading-6 dark:bg-zinc-800 dark:text-white"
                 />
-              </Stack2>
+              </Stack>
             ) : null}
             {showSystemMessage ? (
               <div>
-                <RowBetween>
+                <Stack layout="row" align="center" justify="between">
                   <div className="block text-sm font-medium leading-6">
                     <Trans id="MfdckZ" />{" "}
-                    <UnderlineButtonXs
+                    <Button
                       data-element-id="model-settings-system-instruction-reset-button"
                       onClick={() => setValue(defaultSystemPrompt)}
+                      variant="link"
+                      scale="xs"
                     >
                       (<Trans id="L-rMC9" />)
-                    </UnderlineButtonXs>
+                    </Button>
                   </div>
-                  <ModelSettingsSystemInstructionHelpLink
+                  <TextLink
+                    data-element-id="model-settings-system-instruction-help-link"
+                    variant="link"
+                    className="text-xs"
                     target="_blank"
                     rel="noreferrer noopener"
                     href={
@@ -144,12 +156,14 @@ export function ModelSettingsDialog({
                   >
                     <Trans id="zwWKhA" />
                     {" →"}
-                  </ModelSettingsSystemInstructionHelpLink>
-                </RowBetween>
-                <NewSystemInstruction3
+                  </TextLink>
+                </Stack>
+                <textarea
+                  data-element-id="new-system-instruction"
                   placeholder={i18n._({
                     id: "rHUldn",
                   })}
+                  className="mt-2 block w-full rounded-md border-0 py-1.5 ps-3 pe-10 text-gray-900 ring-1 ring-inset ring-gray-300 dark:ring-gray-500 dark:focus:ring-blue-500 focus:ring-2 focus:ring-blue-600 sm:text-sm sm:leading-6 dark:bg-zinc-800 dark:text-white disabled:text-gray-500"
                   value={value}
                   rows={3}
                   onChange={(event) => setValue(event.target.value)}
@@ -178,11 +192,15 @@ export function ModelSettingsDialog({
             />
             {isChatFeatureEnabledResult ? (
               <div>
-                <ModelSettingsAdvancedToggleButton
+                <Button
+                  data-element-id="model-settings-advanced-toggle-button"
                   onClick={() => setFlag((previousFlag) => !previousFlag)}
+                  variant="link"
+                  weight="semibold"
+                  cursor="pointer"
                 >
                   {flag ? "⏷" : "⏵"} <Trans id="mGLgVd" />
-                </ModelSettingsAdvancedToggleButton>
+                </Button>
                 {flag ? (
                   <div className="mt-2">
                     <ModelParametersEditor
@@ -203,19 +221,38 @@ export function ModelSettingsDialog({
             ) : null}
           </div>
           {_ ? <div className="text-red-500 text-sm mt-2">{_}</div> : null}
-          <div className="text-center flex items-center justify-center gap-2">
-            <SaveModelSettingsButton
+          <Stack
+            layout="row"
+            align="center"
+            justify="center"
+            gap="2"
+            textAlign="center"
+          >
+            <Button
+              data-element-id="save-model-settings-button"
               onClick={() => {
                 callback2();
                 setOpen(false);
               }}
+              variant="primary"
+              rounded="md"
+              weight="medium"
+              layout="inlineRow"
+              gap="space1"
+              focusRing
+              transition="colors"
+              scale="sm"
+              padding="md"
+              wrap="nowrap"
+              disabledCursor
             >
               <CheckIcon className="w-4 h-4" />
               <span>
                 <Trans id="5zTU9p" />
               </span>
-            </SaveModelSettingsButton>
-            <ModelSettingsCancelButton
+            </Button>
+            <Button
+              data-element-id="model-settings-cancel-button"
               onClick={() => {
                 setModel2(model2);
                 setValue(systemMessage);
@@ -223,10 +260,22 @@ export function ModelSettingsDialog({
                 setEnabled(streaming);
                 setOpen(false);
               }}
+              rounded="md"
+              weight="medium"
+              layout="inlineRow"
+              gap="space1"
+              focusRing
+              transition="colors"
+              scale="sm"
+              padding="md"
+              wrap="nowrap"
+              border
+              disabledCursor
+              className="border-transparent text-gray-800 focus:ring-blue-500 disabled:bg-gray-400 dark:text-gray-200"
             >
               <Trans id="dEgA5A" />
-            </ModelSettingsCancelButton>
-          </div>
+            </Button>
+          </Stack>
         </div>
       </div>
     </AppDialog>

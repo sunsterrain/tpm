@@ -6,7 +6,8 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { ToolboxApi as ToolboxApiImport } from "../Toolbox.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
-import { SecretInputFieldPanel } from "../components/layout/SecretInputFieldPanel.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 var ToolboxApi = ToolboxApiImport;
 let text =
     "-my-1 p-1 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 disabled:opacity-50",
@@ -33,7 +34,9 @@ export function SecretInput({
       data-element-id={rest["data-element-id"]}
       className={joinClassNames(className, "flex items-center gap-3")}
     >
-      <span className="grow truncate">••••••••{(0, ToolboxApi.a)(value)}</span>
+      <Text as="span" truncate className="grow">
+        ••••••••{(0, ToolboxApi.a)(value)}
+      </Text>
       <button
         data-element-id="secret-input-change-button"
         type="button"
@@ -68,7 +71,13 @@ export function SecretInput({
       )}
     </div>
   ) : (
-    <SecretInputFieldPanel data-element-key={rest["data-element-id"]} dir="ltr">
+    <Stack
+      data-element-id="secret-input-field-panel"
+      data-element-key={rest["data-element-id"]}
+      fullWidth
+      position="relative"
+      dir="ltr"
+    >
       <input
         {...rest}
         autoFocus={autoFocus}
@@ -96,7 +105,13 @@ export function SecretInput({
           })(event.target.value)
         }
       />
-      <div className="absolute inset-y-0 end-4 flex items-center gap-2">
+      <Stack
+        layout="row"
+        align="center"
+        gap="2"
+        position="absolute"
+        className="inset-y-0 end-4"
+      >
         {matches ? (
           <button
             data-element-id="secret-input-reveal-button"
@@ -135,7 +150,7 @@ export function SecretInput({
             <Trans id="dEgA5A" />
           </button>
         ) : null}
-      </div>
-    </SecretInputFieldPanel>
+      </Stack>
+    </Stack>
   );
 }

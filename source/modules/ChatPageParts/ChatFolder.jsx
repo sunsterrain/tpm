@@ -33,7 +33,8 @@ import {
   Transition,
 } from "@headlessui/react";
 import { Trans } from "@lingui/react";
-import { ChatFolderToggleButton } from "../components/buttons/ChatFolderToggleButton.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export const ChatFolder = ({
   onEdit,
   onDeleteFolder,
@@ -134,10 +135,16 @@ export const ChatFolder = ({
               ...dragHandle?.listeners,
             })}
       >
-        <ChatFolderToggleButton
+        <Button
+          data-element-id="chat-folder-toggle-button"
           onClick={() => {
             flag || setOpen(!open);
           }}
+          layout="rowStart"
+          fullWidth
+          scale="sm"
+          cursor="default"
+          className="ps-2 py-2 space-x-2 min-w-0"
         >
           {open ? (
             <FolderOpenIcon className="text-slate-400 h-6 w-6 flex-shrink-0" />
@@ -171,7 +178,13 @@ export const ChatFolder = ({
                 )}
               />
             ) : (
-              <span className="text-sm font-medium w-full flex items-center">
+              <Text
+                as="span"
+                scale="sm"
+                weight="medium"
+                layout="row"
+                className="w-full"
+              >
                 <span
                   ref={spanRef}
                   className="truncate min-w-0 [unicode-bidi:plaintext]"
@@ -235,10 +248,10 @@ export const ChatFolder = ({
                     ) : null}
                   </div>
                 ) : null}
-              </span>
+              </Text>
             )}
           </span>
-        </ChatFolderToggleButton>
+        </Button>
         <div>
           {flag ? (
             <div className="flex items-center justify-center gap-x-0 sm:gap-x-0.5 pe-2">

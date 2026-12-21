@@ -55,6 +55,7 @@ import * as StyledJsxStyle from "styled-jsx/style";
 import { FolderSelectDialogView } from "./FolderSelectDialogView.jsx";
 import { FolderDeleteDialogView } from "./FolderDeleteDialogView.jsx";
 import { ChatTagsDialogView } from "./ChatTagsDialogView.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function createChatSidebar() {
   return React.memo(function ({
     chats,
@@ -561,8 +562,9 @@ export function createChatSidebar() {
         return (
           <ReactJsxRuntime.Fragment>
             {record2[value2]?.start && !matches ? (
-              <div
-                className="relative p-2"
+              <Stack
+                position="relative"
+                padding="2"
                 style={{
                   paddingInlineStart: `calc(${16 * value3}px)`,
                 }}
@@ -597,7 +599,7 @@ export function createChatSidebar() {
                     }}
                   />
                 </button>
-              </div>
+              </Stack>
             ) : null}
             {value7Entry
               .slice(
@@ -674,8 +676,9 @@ export function createChatSidebar() {
             {
               ((length = value7Entry.length),
               (end = record2[value2]?.end || 19) < length - 1 ? (
-                <div
-                  className="relative p-2"
+                <Stack
+                  position="relative"
+                  padding="2"
                   style={{
                     paddingInlineStart: `calc(${16 * value3}px)`,
                   }}
@@ -707,7 +710,7 @@ export function createChatSidebar() {
                       }}
                     />
                   </button>
-                </div>
+                </Stack>
               ) : null)
             }
           </ReactJsxRuntime.Fragment>
@@ -834,7 +837,12 @@ export function createChatSidebar() {
         }}
         className="jsx-7078ffb922cb3c38 flex min-h-0 flex-1 flex-col bg-gray-800 max-w-[100vw] hide-when-print"
       >
-        <div id="navbar" className="jsx-7078ffb922cb3c38 flex flex-1 flex-col">
+        <Stack
+          id="navbar"
+          layout="column"
+          grow
+          className="jsx-7078ffb922cb3c38"
+        >
           <nav
             data-element-id="side-bar-background"
             className={
@@ -935,7 +943,7 @@ export function createChatSidebar() {
               />
             </div>
           </nav>
-        </div>
+        </Stack>
         <StyledJsxStyle.default id="7078ffb922cb3c38">
           {
             "#navbar.jsx-7078ffb922cb3c38{--lightningcss-light: ;--lightningcss-dark:initial;--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}"

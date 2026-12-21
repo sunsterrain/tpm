@@ -1,9 +1,9 @@
 import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import { ShareLinkManageSharedLinksButton } from "../components/buttons/ShareLinkManageSharedLinksButton.jsx";
-import { RowBetween } from "../components/layout/Row.jsx";
-import { TextInput } from "../components/forms/Inputs.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Field } from "../components/ui/Field.jsx";
 function PublicShareLinkPanel({
   link,
   deleteLink,
@@ -25,8 +25,13 @@ function PublicShareLinkPanel({
               id="V5qHtW"
               components={{
                 0: (
-                  <ShareLinkManageSharedLinksButton
+                  <Button
+                    data-element-id="share-link-manage-shared-links-button"
                     onClick={onOpenManageSharedLinks}
+                    variant="link"
+                    weight="semibold"
+                    layout="inlineCenter"
+                    gap="1"
                   />
                 ),
               }}
@@ -38,10 +43,10 @@ function PublicShareLinkPanel({
           </div>
         )}
         <div className="my-4">
-          <RowBetween>
-            <div className="text-sm font-semibold my-2">
+          <Stack layout="row" align="center" justify="between">
+            <Stack textSize="sm" weight="semibold" className="my-2">
               <Trans id="uYL3GC" />
-            </div>
+            </Stack>
             <div>
               {flag
                 ? _({
@@ -49,19 +54,24 @@ function PublicShareLinkPanel({
                   })
                 : ""}
             </div>
-          </RowBetween>
-          <TextInput
+          </Stack>
+          <Field
+            as="input"
             data-element-id="share-link-public-link-input"
             onClick={() => {
               setFlag(true);
               navigator.clipboard?.writeText(link);
             }}
+            variant="raisedLight"
+            scale="field"
+            rounded="md"
+            layout="none"
             value={link}
             readOnly={true}
           />
         </div>
         <div className="my-4">
-          <RowBetween>
+          <Stack layout="row" align="center" justify="between">
             <div className="text-sm font-semibold my-2 text-red-500">
               <Trans id="J5C0cq" />
             </div>
@@ -72,13 +82,18 @@ function PublicShareLinkPanel({
                   })
                 : ""}
             </div>
-          </RowBetween>
-          <TextInput
+          </Stack>
+          <Field
+            as="input"
             data-element-id="share-link-delete-link-input"
             onClick={() => {
               setFlag2(true);
               navigator.clipboard?.writeText(deleteLink);
             }}
+            variant="raisedLight"
+            scale="field"
+            rounded="md"
+            layout="none"
             value={deleteLink}
             readOnly={true}
           />

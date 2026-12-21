@@ -10,17 +10,11 @@ import { uuidv4 } from "../state/UuidUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { McpNewConnectionForm } from "../components/forms/McpNewConnectionForm.jsx";
-import { McpNewIconRemoveButton } from "../components/buttons/McpNewIconRemoveButton.jsx";
-import { BlockFieldLabel } from "../components/forms/Labels.jsx";
-import { FilledTextInput } from "../components/forms/Inputs.jsx";
-import { McpNewDescriptionTextarea } from "../components/forms/McpNewDescriptionTextarea.jsx";
-import { McpNewAdvancedToggleButton } from "../components/buttons/McpNewAdvancedToggleButton.jsx";
-import { Stack2, Stack3 } from "../components/layout/Stack.jsx";
-import { McpNewHeaderItem } from "../components/layout/McpNewHeaderItem.jsx";
-import { McpNewHeaderRemoveButton } from "../components/buttons/McpNewHeaderRemoveButton.jsx";
-import { McpNewHeaderAddButton } from "../components/buttons/McpNewHeaderAddButton.jsx";
-import { Row2 } from "../components/layout/Row.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+import { Field } from "../components/ui/Field.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function McpConnectionForm({
   onClose,
   onSubmit,
@@ -159,9 +153,13 @@ export function McpConnectionForm({
           {text}
         </p>
       ) : null}
-      <McpNewConnectionForm onSubmit={handleSubmit}>
-        <div className="flex flex-row gap-2 items-center">
-          <div className="flex items-center gap-4">
+      <form
+        data-element-id="mcp-new-connection-form"
+        onSubmit={handleSubmit}
+        className="space-y-4"
+      >
+        <Stack layout="row" align="center" gap="2" className="flex-row">
+          <Stack layout="row" align="center" gap="4">
             {src ? (
               <img
                 src={src}
@@ -180,22 +178,31 @@ export function McpConnectionForm({
               onLoadingStateChanged={(event) => {}}
             />
             {src && (
-              <McpNewIconRemoveButton
+              <button
+                data-element-id="mcp-new-icon-remove-button"
                 type="button"
                 onClick={() => setSrc("")}
+                className="text-sm text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 focus:outline-none"
                 disabled={locked}
               >
                 <Trans id="t_YqKh" />
-              </McpNewIconRemoveButton>
+              </button>
             )}
-          </div>
-        </div>
+          </Stack>
+        </Stack>
         <div>
-          <BlockFieldLabel htmlFor="mcp-url">
+          <FieldLabel
+            htmlFor="mcp-url"
+            scale="sm"
+            weight="medium"
+            layout="block"
+            className="mb-1"
+          >
             <Trans id="9rG25a" />
             {" *"}
-          </BlockFieldLabel>
-          <FilledTextInput
+          </FieldLabel>
+          <Field
+            as="input"
             data-element-id="mcp-new-url-input"
             dir="ltr"
             id="mcp-url"
@@ -203,15 +210,26 @@ export function McpConnectionForm({
             value={value}
             onChange={(event) => setValue(event.target.value)}
             placeholder="https://example.com/mcp"
+            variant="inset"
+            scale="tall"
+            rounded="lg"
+            layout="plain"
             required={true}
             disabled={locked}
           />
         </div>
         <div>
-          <BlockFieldLabel htmlFor="mcp-name">
+          <FieldLabel
+            htmlFor="mcp-name"
+            scale="sm"
+            weight="medium"
+            layout="block"
+            className="mb-1"
+          >
             <Trans id="JEoqaL" />
-          </BlockFieldLabel>
-          <FilledTextInput
+          </FieldLabel>
+          <Field
+            as="input"
             data-element-id="mcp-new-name-input"
             id="mcp-name"
             type="text"
@@ -220,14 +238,26 @@ export function McpConnectionForm({
             placeholder={_10({
               id: "JEoqaL",
             })}
+            variant="inset"
+            scale="tall"
+            rounded="lg"
+            layout="plain"
             disabled={locked}
           />
         </div>
         <div>
-          <BlockFieldLabel htmlFor="mcp-description">
+          <FieldLabel
+            htmlFor="mcp-description"
+            scale="sm"
+            weight="medium"
+            layout="block"
+            className="mb-1"
+          >
             <Trans id="m1x-M6" />
-          </BlockFieldLabel>
-          <McpNewDescriptionTextarea
+          </FieldLabel>
+          <Field
+            as="textarea"
+            data-element-id="mcp-new-description-textarea"
             id="mcp-description"
             value={value3}
             onChange={(event) => setValue3(event.target.value)}
@@ -242,13 +272,23 @@ export function McpConnectionForm({
               id: "wDLneH",
             })}
             rows={4}
+            variant="inset"
+            scale="tall"
+            rounded="lg"
+            layout="plain"
+            className="resize-y"
             disabled={locked}
           />
         </div>
         <div>
-          <McpNewAdvancedToggleButton
+          <Button
+            data-element-id="mcp-new-advanced-toggle-button"
             type="button"
             onClick={() => setFlag(!flag)}
+            layout="row"
+            gap="2"
+            scale="sm"
+            className="focus:outline-none"
           >
             {flag ? (
               <ChevronDownIcon className="w-3 h-3" />
@@ -258,10 +298,10 @@ export function McpConnectionForm({
             <span>
               <Trans id="x4BdSX" />
             </span>
-          </McpNewAdvancedToggleButton>
+          </Button>
           {flag && (
             <div className="mt-3 space-y-6 ps-7">
-              <Stack3>
+              <Stack space="3">
                 <ConfigurableToggleSwitch
                   data-element-id="mcp-new-headers-toggle"
                   enabled={enabled}
@@ -276,13 +316,18 @@ export function McpConnectionForm({
                   labelOrder="last"
                 />
                 {enabled && (
-                  <Stack2>
+                  <Stack space="2">
                     {items.map((item, index) => (
-                      <McpNewHeaderItem
+                      <Stack
+                        data-element-id="mcp-new-header-item"
                         data-element-key={item.id}
+                        layout="column"
+                        gap="2"
+                        className="sm:flex-row sm:items-center"
                         key={item.id}
                       >
-                        <FilledTextInput
+                        <Field
+                          as="input"
                           data-element-id="mcp-new-header-name-input"
                           type="text"
                           value={item.key}
@@ -292,6 +337,10 @@ export function McpConnectionForm({
                           placeholder={_10({
                             id: "HUk3sK",
                           })}
+                          variant="inset"
+                          scale="tall"
+                          rounded="lg"
+                          layout="plain"
                           disabled={locked}
                         />
                         <SecretInput
@@ -306,7 +355,8 @@ export function McpConnectionForm({
                           disabled={locked}
                         />
                         {items.length > 1 && (
-                          <McpNewHeaderRemoveButton
+                          <button
+                            data-element-id="mcp-new-header-remove-button"
                             type="button"
                             onClick={() => {
                               setItems(
@@ -315,14 +365,16 @@ export function McpConnectionForm({
                                 ),
                               );
                             }}
+                            className="self-start sm:self-auto px-3 py-2 text-sm text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 focus:outline-none"
                             disabled={locked}
                           >
                             <Trans id="t_YqKh" />
-                          </McpNewHeaderRemoveButton>
+                          </button>
                         )}
-                      </McpNewHeaderItem>
+                      </Stack>
                     ))}
-                    <McpNewHeaderAddButton
+                    <Button
+                      data-element-id="mcp-new-header-add-button"
                       type="button"
                       onClick={() => {
                         setItems([
@@ -334,14 +386,17 @@ export function McpConnectionForm({
                           },
                         ]);
                       }}
+                      variant="linkHover"
+                      scale="sm"
+                      className="dark:hover:text-blue-300 focus:outline-none"
                       disabled={locked}
                     >
                       <Trans id="zB4Ej1" />
-                    </McpNewHeaderAddButton>
-                  </Stack2>
+                    </Button>
+                  </Stack>
                 )}
-              </Stack3>
-              <Stack3>
+              </Stack>
+              <Stack space="3">
                 <ConfigurableToggleSwitch
                   data-element-id="mcp-new-oauth-toggle"
                   enabled={enabled2}
@@ -356,25 +411,32 @@ export function McpConnectionForm({
                   labelOrder="last"
                 />
                 {enabled2 && (
-                  <Stack3>
+                  <Stack space="3">
                     {callbackURL ? (
                       <ReactJsxRuntime.Fragment>
-                        <p className="text-sm text-slate-600 dark:text-slate-400">
+                        <Text as="p" tone="body" scale="sm">
                           <Trans id="QXR8CD" />
-                        </p>
-                        <Row2>
+                        </Text>
+                        <Stack layout="row" align="center" gap="2">
                           <span className="font-mono text-xs bg-gray-100 dark:bg-gray-700 dark:text-gray-200 px-3 py-2 rounded-md break-all flex-1">
                             {callbackURL}
                           </span>
                           <CopyContentButton content={callbackURL} />
-                        </Row2>
+                        </Stack>
                       </ReactJsxRuntime.Fragment>
                     ) : null}
                     <div>
-                      <BlockFieldLabel htmlFor="oauth-client-id">
+                      <FieldLabel
+                        htmlFor="oauth-client-id"
+                        scale="sm"
+                        weight="medium"
+                        layout="block"
+                        className="mb-1"
+                      >
                         <Trans id="FHJMtd" />
-                      </BlockFieldLabel>
-                      <FilledTextInput
+                      </FieldLabel>
+                      <Field
+                        as="input"
                         data-element-id="mcp-new-oauth-client-id-input"
                         id="oauth-client-id"
                         type="text"
@@ -383,6 +445,10 @@ export function McpConnectionForm({
                         placeholder={_10({
                           id: "b9Y4up",
                         })}
+                        variant="inset"
+                        scale="tall"
+                        rounded="lg"
+                        layout="plain"
                         disabled={locked}
                         data-1p-ignore={true}
                         data-lpignore="true"
@@ -390,9 +456,15 @@ export function McpConnectionForm({
                       />
                     </div>
                     <div>
-                      <BlockFieldLabel htmlFor="oauth-client-secret">
+                      <FieldLabel
+                        htmlFor="oauth-client-secret"
+                        scale="sm"
+                        weight="medium"
+                        layout="block"
+                        className="mb-1"
+                      >
                         <Trans id="EAEmSC" />
-                      </BlockFieldLabel>
+                      </FieldLabel>
                       <SecretInput
                         data-element-id="mcp-new-oauth-client-secret-input"
                         id="oauth-client-secret"
@@ -405,13 +477,13 @@ export function McpConnectionForm({
                         disabled={locked}
                       />
                     </div>
-                  </Stack3>
+                  </Stack>
                 )}
-              </Stack3>
+              </Stack>
             </div>
           )}
         </div>
-        <div className="flex justify-end gap-3 pt-4">
+        <Stack layout="row" justify="end" gap="3" className="pt-4">
           <ThemedButton
             data-element-id="mcp-new-cancel-button"
             type="button"
@@ -439,8 +511,8 @@ export function McpConnectionForm({
               <Trans id="O7sXbf" />
             )}
           </ThemedButton>
-        </div>
-      </McpNewConnectionForm>
+        </Stack>
+      </form>
     </div>
   );
 }

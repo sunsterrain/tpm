@@ -10,7 +10,9 @@ import { AppDialog } from "../Dialog.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { InitialContextErrorCloseButton } from "../components/buttons/InitialContextErrorCloseButton.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function InitialContextErrorDialogView({
   findCharacterByID,
   userCharactersLoaded,
@@ -114,21 +116,47 @@ export function InitialContextErrorDialogView({
         showCloseButton={false}
         wide={true}
       >
-        <h2 className="text-center text-xl font-bold flex items-center justify-center space-x-2">
+        <Text
+          as="h2"
+          scale="xl"
+          weight="bold"
+          layout="row"
+          className="text-center justify-center space-x-2"
+        >
           <span>
             <Trans id="O7Pt9v" />
           </span>
-        </h2>
-        <div className="my-2 text-center text-sm">
+        </Text>
+        <Stack textSize="sm" textAlign="center" className="my-2">
           <Trans id="W4JNTJ" />
-        </div>
-        <div className="mt-6 text-center gap-2 flex items-center justify-center">
-          <InitialContextErrorCloseButton onClick={() => setIsOpen(false)}>
+        </Stack>
+        <Stack
+          layout="row"
+          align="center"
+          justify="center"
+          gap="2"
+          textAlign="center"
+          className="mt-6"
+        >
+          <Button
+            data-element-id="initial-context-error-close-button"
+            onClick={() => setIsOpen(false)}
+            variant="primaryFlat"
+            rounded="md"
+            weight="medium"
+            layout="inlineRow"
+            gap="space1"
+            focusRing
+            scale="sm"
+            padding="md"
+            border
+            className="border-transparent shadow-sm focus:ring-blue-500 disabled:bg-gray-500"
+          >
             <span>
               <Trans id="76gPWk" />
             </span>
-          </InitialContextErrorCloseButton>
-        </div>
+          </Button>
+        </Stack>
       </AppDialog>
     </ReactJsxRuntime.Fragment>
   );

@@ -4,8 +4,7 @@ import * as React from "react";
 import "../SettingsPanel.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { i18n } from "@lingui/core";
-import { SettingsPanel } from "../components/layout/SettingsPanel.jsx";
-import { SettingsSectionPanel } from "../components/layout/SettingsSectionPanel.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function SettingsNavigation({ sections = [] }) {
   let [state, setState] = React.useState(
       sections.filter((section) => !section.type)[0],
@@ -22,7 +21,13 @@ export function SettingsNavigation({ sections = [] }) {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
   return (
-    <SettingsPanel>
+    <Stack
+      data-element-id="settings-panel"
+      layout="row"
+      align="start"
+      justify="start"
+      gap="4"
+    >
       <nav
         data-element-id="settings-nav-list"
         className={joinClassNames(
@@ -91,16 +96,22 @@ export function SettingsNavigation({ sections = [] }) {
                 ) : null}
               </button>
               {flag && record[section.label] ? (
-                <SettingsSectionPanel data-element-key={section.id}>
+                <Stack
+                  data-element-id="settings-section-panel"
+                  data-element-key={section.id}
+                  fullWidth
+                  padding="2"
+                  className="mb-4"
+                >
                   {section.renderSection?.()}
-                </SettingsSectionPanel>
+                </Stack>
               ) : null}
             </React.Fragment>
           ),
         )}
       </nav>
       {flag ? null : (
-        <div className="w-full min-w-0">
+        <Stack fullWidth minZero>
           {found?.hideLabel ? null : (
             <h1 className="text-xl font-bold mb-2">{found?.label}</h1>
           )}
@@ -110,8 +121,8 @@ export function SettingsNavigation({ sections = [] }) {
           >
             {found?.renderSection?.()}
           </div>
-        </div>
+        </Stack>
       )}
-    </SettingsPanel>
+    </Stack>
   );
 }

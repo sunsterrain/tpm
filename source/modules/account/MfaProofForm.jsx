@@ -26,7 +26,7 @@ var LoadingSpinnerApi = LoadingSpinnerApiImport;
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
 import { MfaProofCancelButtonView } from "./MfaProofFormParts/MfaProofCancelButtonView.jsx";
 import { UserSecurityPasskeyNameFormView } from "./MfaProofFormParts/UserSecurityPasskeyNameFormView.jsx";
-import { Column3 } from "../components/layout/Column.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 let items = [
   "setup_expired",
   "passkey_not_verified",
@@ -204,7 +204,7 @@ function MfaProofForm({
         />
       ) : null}
       {"intro" === state || "prompt" === state ? (
-        <Column3>
+        <Stack layout="column" gap="3">
           {error ? (
             <div
               role="alert"
@@ -214,7 +214,9 @@ function MfaProofForm({
               )}
             >
               <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
-              <div className="min-w-0 flex-1">{error}</div>
+              <Stack grow minZero>
+                {error}
+              </Stack>
             </div>
           ) : null}
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
@@ -235,7 +237,7 @@ function MfaProofForm({
               {error ? <Trans id="KDw4GX" /> : <Trans id="xGVfLh" />}
             </ThemedButton>
           </div>
-        </Column3>
+        </Stack>
       ) : null}
       {"name" === state ? (
         <UserSecurityPasskeyNameFormView

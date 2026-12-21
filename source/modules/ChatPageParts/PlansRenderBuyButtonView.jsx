@@ -6,7 +6,7 @@ import {
 } from "../ChatPage.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { useLingui } from "@lingui/react";
-import { Stack2 } from "../components/layout/Stack.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function PlansRenderBuyButtonView({ plans, renderBuyButton }) {
   let { i18n, _: _ } = useLingui(),
     value = (
@@ -40,12 +40,16 @@ export function PlansRenderBuyButtonView({ plans, renderBuyButton }) {
                 )}
                 key={plan.id}
               >
-                <Stack2>
-                  <div className="text-sm sm:text-base font-semibold">
+                <Stack space="2">
+                  <Stack
+                    textSize="sm"
+                    weight="semibold"
+                    className="sm:text-base"
+                  >
                     {plan.name}
-                  </div>
+                  </Stack>
                   {renderBuyButton ? renderBuyButton(plan) : null}
-                </Stack2>
+                </Stack>
               </th>
             ))}
           </tr>

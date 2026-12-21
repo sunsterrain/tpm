@@ -14,8 +14,8 @@ import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { TextIsDisabledView } from "./TextIsDisabledView.jsx";
-import { SettingsReferralLinkInput } from "../components/forms/SettingsReferralLinkInput.jsx";
-import { SettingsReferralCopyButton } from "../components/buttons/SettingsReferralCopyButton.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function SettingsReferralLinkInputView() {
   let encodeURIComponentResult,
     encodeURIComponentResult2,
@@ -134,14 +134,17 @@ export function SettingsReferralLinkInputView() {
         <Trans id="GLkg7p" />
       </label>
       <div className="relative mb-3">
-        <SettingsReferralLinkInput
+        <input
+          data-element-id="settings-referral-link-input"
           ref={inputRef}
           type="text"
           readOnly={true}
           value={link}
           onClick={(event) => event.target.select()}
+          className="bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white text-sm placeholder:text-slate-400 dark:placeholder:text-slate-400 ps-4 pe-28 focus:ring-blue-600 focus:ring-2 grow border-none rounded-xl h-12 w-full font-mono truncate"
         />
-        <SettingsReferralCopyButton
+        <button
+          data-element-id="settings-referral-copy-button"
           type="button"
           onClick={handleClick}
           data-tooltip-id="global"
@@ -154,9 +157,10 @@ export function SettingsReferralLinkInputView() {
                   id: "y1eoq1",
                 })
           }
+          className="absolute end-1.5 top-1.5 bottom-1.5 px-3 inline-flex items-center justify-center rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/10 active:bg-slate-300 dark:active:bg-white/15 transition-colors focus-visible:outline-blue-600"
         >
           <CopyIcon className="w-4 h-4" />
-          <span className="ms-2 text-sm font-semibold">
+          <Text as="span" scale="sm" weight="semibold" className="ms-2">
             {flag2
               ? i18n._({
                   id: "PiH3UR",
@@ -164,8 +168,8 @@ export function SettingsReferralLinkInputView() {
               : i18n._({
                   id: "he3ygx",
                 })}
-          </span>
-        </SettingsReferralCopyButton>
+          </Text>
+        </button>
       </div>
       <div className="grid grid-cols-3 gap-2 mb-8">
         <TextIsDisabledView
@@ -225,28 +229,44 @@ export function SettingsReferralLinkInputView() {
       </div>
       {recentReferrals && recentReferrals.length ? (
         <div>
-          <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-2">
+          <Text
+            as="h4"
+            tone="soft"
+            scale="xs"
+            weight="semibold"
+            className="uppercase tracking-wide mb-2"
+          >
             <Trans id="MVQNt0" />
-          </h4>
+          </Text>
           <ul className="divide-y divide-slate-200 dark:divide-white/10 border border-slate-200 dark:border-white/10 rounded-2xl overflow-hidden">
             {recentReferrals.map((recentReferral, index) => (
               <li
                 className="flex items-center justify-between px-4 py-3 bg-white dark:bg-zinc-900"
                 key={index}
               >
-                <div className="flex items-center gap-3 min-w-0">
+                <Stack layout="row" align="center" gap="3" minZero>
                   <span className="w-8 h-8 rounded-full bg-green-50 dark:bg-green-500/10 text-green-600 dark:text-green-400 flex items-center justify-center text-xs font-bold flex-shrink-0">
                     +0.5
                   </span>
-                  <span className="text-sm text-slate-700 dark:text-slate-200 truncate">
+                  <Text
+                    as="span"
+                    scale="sm"
+                    truncate
+                    className="text-slate-700 dark:text-slate-200"
+                  >
                     {recentReferral.maskedEmail}
-                  </span>
-                </div>
-                <span className="text-xs text-slate-500 dark:text-slate-400 ms-2 flex-shrink-0">
+                  </Text>
+                </Stack>
+                <Text
+                  as="span"
+                  tone="soft"
+                  scale="xs"
+                  className="ms-2 flex-shrink-0"
+                >
                   {recentReferral.createdAt
                     ? new Date(recentReferral.createdAt).toLocaleDateString()
                     : ""}
-                </span>
+                </Text>
               </li>
             ))}
           </ul>
@@ -262,9 +282,15 @@ export function SettingsReferralLinkInputView() {
         </div>
       )}
       <div className="mt-6 pt-4 border-t border-slate-200 dark:border-white/10">
-        <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-2">
+        <Text
+          as="h4"
+          tone="soft"
+          scale="xs"
+          weight="semibold"
+          className="uppercase tracking-wide mb-2"
+        >
           <Trans id="4Y5H-g" />
-        </h4>
+        </Text>
         <ul className="text-xs text-slate-500 dark:text-slate-400 space-y-1.5 list-disc ps-5">
           <li>
             <Trans

@@ -12,8 +12,8 @@ import { LocalState } from "../LocalState.jsx";
 import { MemoryCommandRuntimeApi as MemoryCommandRuntimeApiImport } from "./MemoryCommandRuntime.jsx";
 import { getMemoryTitleAndDescription } from "./MemoryCommandRuntime.jsx";
 import { localizeExamplesFolderTitle } from "../chat/ExamplesFolderLocalization.jsx";
-import { RowTop3 } from "../components/layout/Row.jsx";
-import { MutedCaptionText } from "../components/text/Muted.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 function FolderFilledIcon({
   className = "",
   width = "18px",
@@ -112,16 +112,22 @@ function MemoryDetailDialog({ memory, open, setOpen }) {
       setOpen={setOpen}
       wide={true}
     >
-      <RowTop3>
+      <Stack layout="row" align="start" gap="3">
         <div
           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${option.className}`}
         >
           <_Viewv className="h-5 w-5" aria-hidden="true" />
         </div>
-        <div className="min-w-0 flex-1">
-          <h3 className="text-lg font-semibold leading-snug text-slate-900 dark:text-white">
+        <Stack grow minZero>
+          <Text
+            as="h3"
+            tone="strong"
+            scale="lg"
+            weight="semibold"
+            className="leading-snug"
+          >
             {value.title}
-          </h3>
+          </Text>
           <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
             {text ? (
               <span className="max-w-full truncate rounded-md bg-slate-100 px-1.5 py-0.5 text-xs font-medium text-slate-600 dark:bg-white/10 dark:text-slate-300">
@@ -129,18 +135,18 @@ function MemoryDetailDialog({ memory, open, setOpen }) {
               </span>
             ) : null}
             {value3 ? (
-              <MutedCaptionText>
+              <Text as="span" tone="soft" scale="xs">
                 <Trans
                   id="arb7Bd"
                   values={{
                     updatedLabel: value3,
                   }}
                 />
-              </MutedCaptionText>
+              </Text>
             ) : null}
           </div>
-        </div>
-      </RowTop3>
+        </Stack>
+      </Stack>
       <div className="custom-scrollbar mt-4 max-h-[50vh] overflow-y-auto rounded-xl bg-slate-50 px-4 py-3 dark:bg-white/5">
         {memory ? (
           <p className="whitespace-pre-line text-sm leading-relaxed text-slate-800 dark:text-slate-200">

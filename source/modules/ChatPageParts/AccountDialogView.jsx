@@ -10,6 +10,7 @@ import { useLingui, Trans } from "@lingui/react";
 import { DialogTitle } from "@headlessui/react";
 import * as React from "react";
 import { handleEnabled } from "./handleEnabled.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function AccountDialogView({
   target,
   setTarget,
@@ -55,7 +56,13 @@ export function AccountDialogView({
       setOpen={helper}
       showCloseButton={false}
     >
-      <div className="mb-5 flex items-center justify-between gap-3">
+      <Stack
+        layout="row"
+        align="center"
+        justify="between"
+        gap="3"
+        className="mb-5"
+      >
         <DialogTitle
           as="h2"
           className="text-xl font-semibold text-slate-900 dark:text-white"
@@ -76,7 +83,7 @@ export function AccountDialogView({
             <CloseIcon className="h-5 w-5" aria-hidden="true" />
           </ThemedButton>
         )}
-      </div>
+      </Stack>
       {state ? (
         <AccountSecuritySection
           showSecurity={showSecurity}

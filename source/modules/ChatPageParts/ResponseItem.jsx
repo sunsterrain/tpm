@@ -17,8 +17,9 @@ import { joinClassNames } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { ResponseDeltaMessageView } from "./ResponseDeltaMessageView.jsx";
-import { MultiResponseTitleButton } from "../components/buttons/MultiResponseTitleButton.jsx";
-import { MultiResponseInfoButton } from "../components/buttons/MultiResponseInfoButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function ResponseItem({
   className,
   isPrimary,
@@ -92,8 +93,17 @@ export function ResponseItem({
             : "sm:border-gray-200 sm:dark:border-gray-600",
         )}
       >
-        <div className="flex items-center justify-between mb-2">
-          <MultiResponseTitleButton onClick={onTitleClick}>
+        <Stack layout="row" align="center" justify="between" className="mb-2">
+          <Button
+            data-element-id="multi-response-title-button"
+            onClick={onTitleClick}
+            rounded="lg"
+            layout="row"
+            gap="2"
+            transition="colors"
+            padding="iconMd"
+            className="hover:bg-gray-100 active:bg-gray-200 dark:hover:bg-white/10"
+          >
             <span className="relative">
               {response.combined ? (
                 <span className="w-7 h-7 bg-gray-200 dark:bg-gray-700 rounded-full relative flex items-center justify-center">
@@ -117,15 +127,15 @@ export function ResponseItem({
                 <span className="w-2 h-2 rounded-full absolute bg-red-500 bottom-0 end-0" />
               ) : null}
             </span>
-            <span className="text-gray-500 font-semibold text-xs">
+            <Text as="span" tone="captionGray" scale="xs" weight="semibold">
               {response.combined
                 ? _({
                     id: "C5ATQG",
                   })
                 : modelInfo?.title}
-            </span>
-          </MultiResponseTitleButton>
-          <div className=" flex items-center justify-end gap-1">
+            </Text>
+          </Button>
+          <Stack layout="row" align="center" justify="end" gap="1">
             <button
               data-element-id="multi-response-width-button"
               onClick={() => setWidenResponse(!widenResponse)}
@@ -176,9 +186,15 @@ export function ResponseItem({
                 data-element-id="multi-response-delete-button"
                 onConfirmed={() => onDelete(response.id)}
                 confirmText={() => (
-                  <span className="text-red-500 hover:underline font-semibold text-sm">
+                  <Text
+                    as="span"
+                    tone="error"
+                    scale="sm"
+                    weight="semibold"
+                    className="hover:underline"
+                  >
                     <Trans id="go7MC4" />
-                  </span>
+                  </Text>
                 )}
                 className="text-gray-400 hover:text-gray-500 dark:hover:text-white/80 hover:bg-black/5 dark:hover:bg-white/20 rounded-md px-2 transition-colors h-9 flex items-center justify-center"
                 data-tooltip-id="global"
@@ -190,8 +206,15 @@ export function ResponseItem({
               </ConfirmationButton>
             )}
             {!readOnly && showMultiResponseInfo ? (
-              <MultiResponseInfoButton
+              <Button
+                data-element-id="multi-response-info-button"
                 onClick={onShowResponseInfo}
+                rounded="md"
+                layout="rowCenter"
+                transition="colors"
+                padding="iconLg"
+                box="9"
+                className="dark:hover:text-white/80 hover:bg-black/5 dark:hover:bg-white/20 text-gray-400 hover:text-gray-500"
                 data-tooltip-id="global"
                 data-tooltip-content={_({
                   id: "ZCKc3z",
@@ -201,10 +224,10 @@ export function ResponseItem({
                 })}
               >
                 <InfoCircleIcon className="w-5 h-5" />
-              </MultiResponseInfoButton>
+              </Button>
             ) : null}
-          </div>
-        </div>
+          </Stack>
+        </Stack>
         <div data-element-id="multi-response-content">
           {response.combined ? (
             <PromptView prompt={response.finalizePrompt} />

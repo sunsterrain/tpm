@@ -14,7 +14,7 @@ import {
   DialogTitle,
 } from "@headlessui/react";
 import * as React from "react";
-import { TableViewerBackdropPanel } from "../../components/layout/TableViewerBackdropPanel.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
 export function TableViewerDialogView({ children, onClose }) {
   let { _: _ } = useLingui(),
     tableRef = React.useRef(null),
@@ -34,7 +34,7 @@ export function TableViewerDialogView({ children, onClose }) {
             <DialogTitle className="min-w-0 flex-1 truncate px-1 text-sm font-medium">
               <Trans id="4hJhzz" />
             </DialogTitle>
-            <div className="flex shrink-0 items-center gap-1">
+            <Stack layout="row" align="center" gap="1" noShrink>
               <button
                 data-element-id="table-viewer-copy-button"
                 type="button"
@@ -68,15 +68,17 @@ export function TableViewerDialogView({ children, onClose }) {
               >
                 <CloseIcon className={VIEWER_ICON_SIZE_CLASS} />
               </button>
-            </div>
+            </Stack>
           </div>
-          <TableViewerBackdropPanel
+          <div
+            data-element-id="table-viewer-backdrop-panel"
             onPointerDown={(event) => {
               ref.current = event.target === event.currentTarget;
             }}
             onClick={(event) => {
               event.target === event.currentTarget && ref.current && callback();
             }}
+            className="flex min-h-0 flex-1 p-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] transition-transform duration-200 ease-out group-data-[closed]:scale-95 motion-reduce:duration-0 sm:p-6"
           >
             <div
               dir="auto"
@@ -86,7 +88,7 @@ export function TableViewerDialogView({ children, onClose }) {
                 {children}
               </table>
             </div>
-          </TableViewerBackdropPanel>
+          </div>
         </DialogPanel>
       </Dialog>
     </Transition>

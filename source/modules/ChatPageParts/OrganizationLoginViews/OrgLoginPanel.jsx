@@ -22,9 +22,9 @@ import {
 } from "../../ui/AccountFormStyles.jsx";
 import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { OrgLoginPanel } from "../../components/layout/OrgLoginPanel.jsx";
-import { DividerLine } from "../../components/surfaces/Divider.jsx";
-import { OrgLoginOwnerEmailLink } from "../../components/buttons/OrgLoginOwnerEmailLink.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { DividerLine } from "../../components/common/DividerLine.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 export function renderOrgLoginPanel({
   b: value,
   hostConfig,
@@ -67,7 +67,7 @@ export function renderOrgLoginPanel({
   ed: ed2,
 }) {
   return (
-    <OrgLoginPanel>
+    <div data-element-id="org-login-panel" className="mx-auto w-full max-w-md">
       {value ? (
         <OrgLoginSsoConnectionButtonView hostConfig={hostConfig} />
       ) : (
@@ -76,13 +76,13 @@ export function renderOrgLoginPanel({
             <div className="mt-4">
               <OrgLoginGoogleButtonView />
               {hostConfig.allowLoginWithEmail ? (
-                <div className="my-4 flex items-center gap-4">
+                <Stack layout="row" align="center" gap="4" className="my-4">
                   <DividerLine />
-                  <span className="text-sm text-slate-400 dark:text-slate-500">
+                  <Text as="span" tone="faint" scale="sm">
                     <Trans id="BzEFor" />
-                  </span>
+                  </Text>
                   <DividerLine />
-                </div>
+                </Stack>
               ) : null}
             </div>
           ) : null}
@@ -148,7 +148,7 @@ export function renderOrgLoginPanel({
                       {value7}
                     </div>
                   ) : null}
-                  <div className="mt-4 flex items-center gap-2">
+                  <Stack layout="row" align="center" gap="2" className="mt-4">
                     <ThemedButton
                       data-element-id="org-login-verify-code-button"
                       className="!h-11 grow !text-sm"
@@ -168,7 +168,7 @@ export function renderOrgLoginPanel({
                     >
                       <Trans id="dEgA5A" />
                     </ThemedButton>
-                  </div>
+                  </Stack>
                 </div>
               ) : (
                 <div>
@@ -230,7 +230,7 @@ export function renderOrgLoginPanel({
                       )}
                     >
                       <Account_WidthHeightView8 className="mt-0.5 h-4 w-4 shrink-0" />
-                      <div className="min-w-0 flex-1">
+                      <Stack grow minZero>
                         {value8.verificationEmailSent ? (
                           <Trans
                             id="A1e7aR"
@@ -265,7 +265,7 @@ export function renderOrgLoginPanel({
                             </div>
                           </ReactJsxRuntime.Fragment>
                         )}
-                      </div>
+                      </Stack>
                     </div>
                   ) : null}
                   {ev2 ? (
@@ -342,13 +342,13 @@ export function renderOrgLoginPanel({
           {hostConfig.oauthConnections?.length && eo2 ? (
             <div className={hostConfig.allowLoginWithEmail ? "" : "mt-4"}>
               {hostConfig.allowLoginWithEmail ? (
-                <div className="my-4 flex items-center gap-4">
+                <Stack layout="row" align="center" gap="4" className="my-4">
                   <DividerLine />
-                  <span className="text-sm text-slate-400 dark:text-slate-500">
+                  <Text as="span" tone="faint" scale="sm">
                     <Trans id="BzEFor" />
-                  </span>
+                  </Text>
                   <DividerLine />
-                </div>
+                </Stack>
               ) : null}
               {hostConfig.oauthConnections.map((oauthConnection) => (
                 <LoginOauthButtonView
@@ -364,13 +364,13 @@ export function renderOrgLoginPanel({
         value ? (
           <div className={hostConfig.allowLoginWithEmail ? "" : "mt-8"}>
             {hostConfig.allowLoginWithEmail ? (
-              <div className="my-4 flex items-center gap-4">
+              <Stack layout="row" align="center" gap="4" className="my-4">
                 <DividerLine />
-                <span className="text-sm text-slate-400 dark:text-slate-500">
+                <Text as="span" tone="faint" scale="sm">
                   <Trans id="BzEFor" />
-                </span>
+                </Text>
                 <DividerLine />
-              </div>
+              </Stack>
             ) : null}
             <ThemedButton
               data-element-id="org-login-use-email-button"
@@ -414,15 +414,17 @@ export function renderOrgLoginPanel({
           data-element-id="org-login-owner-email-link-container"
           className={joinClassNames(MUTED_TEXT_CLASS, "mt-6 text-center")}
         >
-          <OrgLoginOwnerEmailLink
+          <button
             type="button"
+            data-element-id="org-login-owner-email-link"
+            className="underline underline-offset-2 hover:text-slate-900 dark:hover:text-white"
             onClick={() => {
               callback5(true);
               callback6("");
             }}
           >
             <Trans id="IqAWxf" />
-          </OrgLoginOwnerEmailLink>
+          </button>
         </div>
       ) : null}
       {hostConfig.allowSSOLogin ||
@@ -434,6 +436,6 @@ export function renderOrgLoginPanel({
           <Trans id="_6BsWs" />
         </div>
       )}
-    </OrgLoginPanel>
+    </div>
   );
 }

@@ -10,10 +10,9 @@ import { resolveVariableDefaults } from "../Toolbox.jsx";
 import { hasRequiredPluginSettings } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import { RowBetween2 } from "../components/layout/Row.jsx";
-import { PluginsPreviewSettingsButton } from "../components/buttons/PluginsPreviewSettingsButton.jsx";
-import { PluginsPreviewDebugButton } from "../components/buttons/PluginsPreviewDebugButton.jsx";
-import { Stack2 } from "../components/layout/Stack.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function PluginsPreviewSettingsButtonView({ plugin }) {
   let { i18n, _: _ } = useLingui(),
     [cachedPluginPreviewSettings, setCachedPluginPreviewSettings] =
@@ -31,11 +30,20 @@ export function PluginsPreviewSettingsButtonView({ plugin }) {
     ),
     length = (plugin.userSettings || []).length;
   return (
-    <div className="h-full flex flex-col gap-4">
+    <Stack layout="column" gap="4" className="h-full">
       <div className="rounded-xl border border-slate-200 dark:border-white/10 p-2">
-        <RowBetween2>
-          <PluginsPreviewSettingsButton
+        <Stack layout="row" align="center" justify="between" gap="2">
+          <Button
+            data-element-id="plugins-preview-settings-button"
             onClick={() => setState2((previousState2) => !previousState2)}
+            rounded="md"
+            weight="semibold"
+            layout="row"
+            gap="1.5"
+            scale="base"
+            padding="slim"
+            align="start"
+            className="min-w-0 text-slate-900 dark:text-white"
           >
             {state2 ? (
               <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 rotate-90 rtl:-rotate-90" />
@@ -65,13 +73,20 @@ export function PluginsPreviewSettingsButtonView({ plugin }) {
             {hasRequiredPluginSettingsResult ? null : (
               <div className="bg-red-500 w-2 h-2 rounded-full" />
             )}
-          </PluginsPreviewSettingsButton>
+          </Button>
           {hasRequiredPluginSettingsResult ? null : (
-            <span className="shrink-0 pe-2 text-sm font-semibold text-red-600 dark:text-red-400">
+            <Text
+              as="span"
+              tone="danger"
+              scale="sm"
+              weight="semibold"
+              noShrink
+              className="pe-2"
+            >
               <Trans id="lbiCCY" />
-            </span>
+            </Text>
           )}
-        </RowBetween2>
+        </Stack>
         {state2 ? (
           <div className="ps-7 pe-2 pt-2 pb-2 space-y-4">
             <PluginUserSettingsForm
@@ -138,8 +153,18 @@ export function PluginsPreviewSettingsButtonView({ plugin }) {
       </div>
       {hasRequiredPluginSettingsResult ? (
         <div className="rounded-xl border border-slate-200 dark:border-white/10 p-2">
-          <PluginsPreviewDebugButton
+          <Button
+            data-element-id="plugins-preview-debug-button"
             onClick={() => setFlag((previousFlag) => !previousFlag)}
+            rounded="md"
+            weight="semibold"
+            layout="row"
+            gap="1.5"
+            fullWidth
+            scale="base"
+            padding="slim"
+            align="start"
+            className="text-slate-900 dark:text-white"
           >
             {flag ? (
               <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 rotate-90 rtl:-rotate-90" />
@@ -149,12 +174,12 @@ export function PluginsPreviewSettingsButtonView({ plugin }) {
             <span>
               <Trans id="a5Zg1q" />
             </span>
-          </PluginsPreviewDebugButton>
+          </Button>
           {flag ? (
             state ? (
               <div className="ps-7 pe-2 pt-2 pb-2 space-y-4">
                 {state.functionArguments ? (
-                  <Stack2>
+                  <Stack space="2">
                     <div className="text-sm font-semibold text-slate-900 dark:text-white">
                       <Trans id="lw9tGO" />
                     </div>
@@ -163,10 +188,10 @@ export function PluginsPreviewSettingsButtonView({ plugin }) {
                         {JSON.stringify(state.functionArguments, null, 2)}
                       </code>
                     </pre>
-                  </Stack2>
+                  </Stack>
                 ) : null}
                 {state.error ? (
-                  <Stack2>
+                  <Stack space="2">
                     <div className="text-sm font-semibold text-red-600 dark:text-red-400">
                       <Trans id="4BITzH" />
                     </div>
@@ -177,10 +202,10 @@ export function PluginsPreviewSettingsButtonView({ plugin }) {
                           : JSON.stringify(state.error, null, 2)}
                       </code>
                     </pre>
-                  </Stack2>
+                  </Stack>
                 ) : null}
                 {state.toolResponse ? (
-                  <Stack2>
+                  <Stack space="2">
                     <div className="text-sm font-semibold text-slate-900 dark:text-white">
                       <Trans id="xmmt-l" />
                     </div>
@@ -191,7 +216,7 @@ export function PluginsPreviewSettingsButtonView({ plugin }) {
                           : JSON.stringify(state.toolResponse, null, 2)}
                       </code>
                     </pre>
-                  </Stack2>
+                  </Stack>
                 ) : null}
               </div>
             ) : (
@@ -221,6 +246,6 @@ export function PluginsPreviewSettingsButtonView({ plugin }) {
           }}
         />
       </div>
-    </div>
+    </Stack>
   );
 }

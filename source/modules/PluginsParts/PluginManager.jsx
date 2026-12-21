@@ -36,7 +36,8 @@ import "./PluginsStoreSelectMultipleButtonView.jsx";
 import "./SkillsStoreSelectMultipleButtonView.jsx";
 import "./McpStore.jsx";
 import "./PluginEditor.jsx";
-import { PluginsManagerSkillSignInButton } from "../components/buttons/PluginsManagerSkillSignInButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function PluginManager({
   onShare,
   preSelectedPlugin,
@@ -220,18 +221,24 @@ export function PluginManager({
               : toast.error(userMessage);
           let value7 = loadingToastID || "skill-install-sign-in-required";
           toast.error(
-            <div className="flex flex-col items-start gap-3">
+            <Stack layout="column" align="start" gap="3">
               <div>{userMessage}</div>
-              <PluginsManagerSkillSignInButton
+              <Button
+                data-element-id="plugins-manager-skill-sign-in-button"
                 type="button"
                 onClick={() => {
                   toast.dismiss(value7);
                   onSignInRequired2();
                 }}
+                rounded="lg"
+                weight="semibold"
+                scale="sm"
+                padding="cozy"
+                className="bg-white/95 text-red-700 hover:bg-white"
               >
                 <Trans id="ODLze2" />
-              </PluginsManagerSkillSignInButton>
-            </div>,
+              </Button>
+            </Stack>,
             {
               id: value7,
               duration: 1e4,

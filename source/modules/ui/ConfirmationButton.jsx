@@ -2,6 +2,7 @@ import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
+import { Text } from "../components/ui/Text.jsx";
 export function ConfirmationButton({
   type = "button",
   onConfirmed,
@@ -17,15 +18,17 @@ export function ConfirmationButton({
     callback =
       confirmText ||
       (() => (
-        <span
+        <Text
+          as="span"
           data-tooltip-id="global"
           data-tooltip-content={_({
             id: "GdhD7H",
           })}
-          className="hover:underline font-semibold"
+          weight="semibold"
+          className="hover:underline"
         >
           <Trans id="Aqw8Kb" />
-        </span>
+        </Text>
       )),
     [flag, setFlag] = React.useState(false),
     ref = React.useRef(null);

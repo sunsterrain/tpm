@@ -32,19 +32,19 @@ function PluginOAuthCredentialsForm({
     isMissing =
       !sharedOAuthConnection && (value !== clientID || value2 !== clientSecret);
   return (
-    <Column4>
+    <Stack layout="column" gap="4">
       {sharedOAuthConnection ? (
         <p className="text-sm text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-white/5 rounded-xl p-4">
           <Trans id="Uq12gN" />
         </p>
       ) : null}
-      <Stack2>
+      <Stack space="2">
         {getCallbackURL ? (
-          <Column2>
+          <Stack layout="column" gap="2">
             <div>
-              <label className="block text-sm font-medium leading-6">
+              <FieldLabel scale="sm" weight="medium" layout="block" leading="6">
                 <Trans id="cPsPnt" />
-              </label>
+              </FieldLabel>
               <MutedCaptionBlock>
                 <Trans id="0WKTdg" />
               </MutedCaptionBlock>
@@ -56,13 +56,13 @@ function PluginOAuthCredentialsForm({
               value={getCallbackURL()}
               readOnly={true}
             />
-          </Column2>
+          </Stack>
         ) : null}
-        <Column2>
+        <Stack layout="column" gap="2">
           <div>
-            <label className="block text-sm font-medium leading-6">
+            <FieldLabel scale="sm" weight="medium" layout="block" leading="6">
               <Trans id="FHJMtd" />
-            </label>
+            </FieldLabel>
             <MutedCaptionBlock>
               <Trans id="adLo0Q" />
             </MutedCaptionBlock>
@@ -80,12 +80,12 @@ function PluginOAuthCredentialsForm({
             value={value}
             onChange={(event) => setValue(event.target.value)}
           />
-        </Column2>
-        <Column2>
+        </Stack>
+        <Stack layout="column" gap="2">
           <div>
-            <label className="block text-sm font-medium leading-6">
+            <FieldLabel scale="sm" weight="medium" layout="block" leading="6">
               <Trans id="EAEmSC" />
-            </label>
+            </FieldLabel>
             <MutedCaptionBlock>
               <Trans id="oKCuHn" />
             </MutedCaptionBlock>
@@ -100,9 +100,9 @@ function PluginOAuthCredentialsForm({
             value={value2}
             onChange={setValue2}
           />
-        </Column2>
-      </Stack2>
-      <Row2>
+        </Stack>
+      </Stack>
+      <Stack layout="row" align="center" gap="2">
         <ThemedButton
           data-element-id="plugins-oauth-credentials-save-button"
           onClick={() => {
@@ -130,8 +130,8 @@ function PluginOAuthCredentialsForm({
             <Trans id="3EbjfR" />
           </ThemedButton>
         ) : null}
-      </Row2>
-    </Column4>
+      </Stack>
+    </Stack>
   );
 }
 var ChatRuntimeContextApi = ChatRuntimeContextApiImport;
@@ -293,10 +293,9 @@ let documentFormatFeatures = [
   },
 ];
 import { PluginOAuthCredentialsFormView } from "./PluginOAuthCredentialsFormParts/PluginOAuthCredentialsFormView.jsx";
-import { Column2, Column4 } from "../components/layout/Column.jsx";
-import { Stack2 } from "../components/layout/Stack.jsx";
-import { MutedCaptionBlock } from "../components/text/Muted.jsx";
-import { Row2 } from "../components/layout/Row.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+import { MutedCaptionBlock } from "../components/common/MutedCaptionBlock.jsx";
 var ToolboxSection6 = ToolboxSection6Import;
 function PluginOverview({ plugin }) {
   let matches = plugin.uuid === ToolboxSection6.f.uuid,

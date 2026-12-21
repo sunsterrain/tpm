@@ -3,9 +3,8 @@ import { localizeExamplesFolderTitle } from "../chat/ExamplesFolderLocalization.
 import { AppDialog } from "../Dialog.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import { FolderSelectList } from "../components/layout/FolderSelectList.jsx";
-import { FolderSelectRootButton } from "../components/buttons/FolderSelectRootButton.jsx";
-import { FolderSelectItem } from "../components/layout/FolderSelectItem.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function FolderSelectDialogView({
   open,
   setOpen,
@@ -24,20 +23,32 @@ export function FolderSelectDialogView({
       setOpen={setOpen}
       title={<Trans id="JCPOml" />}
     >
-      <FolderSelectList>
-        <FolderSelectRootButton onClick={() => callback("ROOT")}>
-          <span className="w-full flex items-center space-x-2">
+      <div
+        data-element-id="folder-select-list"
+        className="mt-4 flex flex-col max-h-[calc(100vh-400px)] overflow-y-auto"
+      >
+        <Button
+          data-element-id="folder-select-root-button"
+          rounded="md"
+          padding="iconMd"
+          align="start"
+          className="hover:bg-gray-300 hover:dark:bg-gray-700 duration-300"
+          onClick={() => callback("ROOT")}
+        >
+          <Text as="span" layout="row" className="w-full space-x-2">
             <FolderOptionIcon className="w-6 h-6 shrink-0" />
-            <span className="truncate min-w-0">
+            <Text as="span" truncate className="min-w-0">
               <Trans id="8uJpao" />
-            </span>
-          </span>
-        </FolderSelectRootButton>
+            </Text>
+          </Text>
+        </Button>
         {folders.map((folder) => {
           let isDisabled = excludedFolderIDs.includes(folder.id);
           return (
-            <FolderSelectItem
+            <div
+              data-element-id="folder-select-item"
               data-element-key={folder.id}
+              className="relative sticky bg-white dark:bg-zinc-950"
               style={{
                 top: `${40 * folder.depth}px`,
               }}
@@ -62,20 +73,20 @@ export function FolderSelectDialogView({
                   paddingInlineStart: `calc(0.5rem + ${16 * folder.depth}px)`,
                 }}
               >
-                <span className="w-full flex items-center space-x-2">
+                <Text as="span" layout="row" className="w-full space-x-2">
                   <FolderOptionIcon className="w-6 h-6 shrink-0" />
-                  <span className="truncate min-w-0">
+                  <Text as="span" truncate className="min-w-0">
                     {localizeExamplesFolderTitle(folder) ||
                       i18n._({
                         id: "e43Ana",
                       })}
-                  </span>
-                </span>
+                  </Text>
+                </Text>
               </button>
-            </FolderSelectItem>
+            </div>
           );
         })}
-      </FolderSelectList>
+      </div>
     </AppDialog>
   );
 }

@@ -1,4 +1,5 @@
 import { AppDialog } from "../../Dialog.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 import { Trans } from "@lingui/react";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
 export function KbWelcomeDialogView({ open, setOpen, onGotoKBClicked }) {
@@ -10,9 +11,15 @@ export function KbWelcomeDialogView({ open, setOpen, onGotoKBClicked }) {
       showCloseButton={false}
       wide={true}
     >
-      <h2 className="text-center text-xl font-semibold mb-4">
+      <Text
+        as="h2"
+        scale="xl"
+        weight="semibold"
+        layout="center"
+        className="mb-4"
+      >
         <Trans id="hFjdEL" />
-      </h2>
+      </Text>
       <img
         src="/assets/search-kb-demo-light.png"
         className="dark:hidden w-full aspect-[1623/690]"

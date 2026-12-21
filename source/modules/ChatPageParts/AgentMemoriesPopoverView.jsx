@@ -7,9 +7,8 @@ import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { FaintSlateText } from "../components/text/Text.jsx";
-import { AgentMemoriesList } from "../components/layout/AgentMemoriesList.jsx";
-import { AgentMemoriesItemButton } from "../components/buttons/AgentMemoriesItemButton.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function AgentMemoriesPopoverView({ memories = [], showCount = false }) {
   let [memory, setMemory] = React.useState(null),
     items = React.useMemo(
@@ -61,36 +60,65 @@ export function AgentMemoriesPopoverView({ memories = [], showCount = false }) {
           anchor="bottom"
           className="z-[60] w-[280px] rounded-xl bg-white p-2 text-sm shadow-lg ring-1 ring-slate-200 [--anchor-gap:8px] focus:outline-none dark:bg-[--main-dark-popup-color] dark:ring-white/[15%]"
         >
-          <p className="flex items-center gap-1 px-2 pt-1 text-xs font-medium tracking-tight text-slate-500 dark:text-slate-400">
+          <Text
+            as="p"
+            tone="soft"
+            scale="xs"
+            weight="medium"
+            layout="row"
+            gap="1"
+            className="px-2 pt-1 tracking-tight"
+          >
             <span>
               <Trans id="QCEzof" />
             </span>
             {items.length > 0 ? (
-              <FaintSlateText>({items.length})</FaintSlateText>
+              <Text as="span" tone="faint">
+                ({items.length})
+              </Text>
             ) : null}
-          </p>
+          </Text>
           {0 === items.length ? (
-            <p className="px-2 py-6 text-center text-sm italic text-slate-500 dark:text-slate-400">
+            <Text
+              as="p"
+              tone="soft"
+              scale="sm"
+              layout="center"
+              italic
+              className="px-2 py-6"
+            >
               <Trans id="bzsFGp" />
-            </p>
+            </Text>
           ) : (
-            <AgentMemoriesList>
+            <ul
+              data-element-id="agent-memories-list"
+              className="custom-scrollbar mt-2 max-h-[7.5rem] overflow-y-auto"
+            >
               {items.map(({ memory: memory2, metadata }) => (
                 <li
                   data-element-id="agent-memories-item"
                   data-element-key={memory2.id}
                   key={memory2.id}
                 >
-                  <AgentMemoriesItemButton
+                  <Button
+                    data-element-id="agent-memories-item-button"
                     type="button"
                     title={metadata.title}
                     onClick={() => setMemory(memory2)}
+                    rounded="md"
+                    fullWidth
+                    scale="xs"
+                    padding="mini"
+                    align="start"
+                    cursor="pointer"
+                    truncate
+                    className="block leading-4 text-slate-700 hover:bg-slate-900/10 dark:text-slate-300 dark:hover:bg-white/10"
                   >
                     {metadata.title}
-                  </AgentMemoriesItemButton>
+                  </Button>
                 </li>
               ))}
-            </AgentMemoriesList>
+            </ul>
           )}
         </PopoverPanel>
       </Popover>

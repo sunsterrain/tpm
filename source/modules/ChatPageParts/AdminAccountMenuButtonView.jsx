@@ -15,11 +15,12 @@ import {
   Transition,
 } from "@headlessui/react";
 import * as React from "react";
-import { SmallText } from "../components/text/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function AdminAccountMenuButtonView({ setOpenOrgUserProfilePopup }) {
   let { user, logout } = useHostedUser();
   return (
-    <div className="flex items-start w-full">
+    <Stack layout="row" align="start" fullWidth>
       <div className="self-center me-2">
         <div className="w-8 h-8 bg-white/20 flex items-center justify-center flex-shrink-0 rounded-full">
           <AccountIcon className="h-4 w-4 text-white" />
@@ -35,7 +36,7 @@ export function AdminAccountMenuButtonView({ setOpenOrgUserProfilePopup }) {
         </div>
         <div className="break-all text-sm truncate">
           {user?.externalUserData?.provider ? (
-            <SmallText>
+            <Text as="span" scale="sm">
               <Trans
                 id="twilsj"
                 values={{
@@ -45,7 +46,7 @@ export function AdminAccountMenuButtonView({ setOpenOrgUserProfilePopup }) {
                   0: <span className="capitalize" />,
                 }}
               />
-            </SmallText>
+            </Text>
           ) : (
             user.email || user.externalUserID
           )}
@@ -115,6 +116,6 @@ export function AdminAccountMenuButtonView({ setOpenOrgUserProfilePopup }) {
           </MenuItems>
         </Transition>
       </Menu>
-    </div>
+    </Stack>
   );
 }

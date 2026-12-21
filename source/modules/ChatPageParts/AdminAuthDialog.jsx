@@ -5,8 +5,9 @@ import { AppDialog } from "../Dialog.jsx";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
 import * as React from "react";
 import { OrganizationLogin } from "./OrganizationLogin.jsx";
-import { CenteredHeading } from "../components/text/Headings.jsx";
-import { AdminUnauthCloseButton } from "../components/buttons/AdminUnauthCloseButton.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
   let { user } = useHostedUser(),
     isMissing = !!hostConfig.orgHadTrial;
@@ -36,38 +37,76 @@ export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
       {orgActive ? (
         user ? (
           <div>
-            <CenteredHeading>⛔ Server License Expired</CenteredHeading>
-            <p className="my-4 text-sm text-center">
+            <Text as="h2" scale="xl" weight="bold" layout="center">
+              ⛔ Server License Expired
+            </Text>
+            <Text as="p" scale="sm" layout="center" className="my-4">
               {"Action Required: "}
               <b>{hostConfig.name}</b>
               {
                 " server license has expired. Please contact your server administrator to renew the license. If you are the server administrator, please go to the Admin panel to see more details."
               }
-            </p>
-            <div className="mt-4 text-center flex items-center justify-center space-x-2">
-              <AdminUnauthCloseButton onClick={() => setOpen(false)}>
+            </Text>
+            <Stack
+              layout="row"
+              align="center"
+              justify="center"
+              textAlign="center"
+              className="mt-4 space-x-2"
+            >
+              <Button
+                data-element-id="admin-unauth-close-button"
+                onClick={() => setOpen(false)}
+                variant="field"
+                rounded="md"
+                weight="medium"
+                layout="inlineRow"
+                gap="space1"
+                focusRing
+                scale="sm"
+                padding="md"
+              >
                 <span>Close</span>
-              </AdminUnauthCloseButton>
-            </div>
+              </Button>
+            </Stack>
           </div>
         ) : (
           <div>
-            <CenteredHeading>Please login first</CenteredHeading>
-            <p className="my-4 text-sm text-center">
+            <Text as="h2" scale="xl" weight="bold" layout="center">
+              Please login first
+            </Text>
+            <Text as="p" scale="sm" layout="center" className="my-4">
               <b>{hostConfig.name}</b>
               {" requires an account. Please login to continue."}
-            </p>
+            </Text>
             <OrganizationLogin
               hostConfig={hostConfig}
               onLoggedIn={() => {
                 window.location.reload();
               }}
             />
-            <div className="mt-4 text-center flex items-center justify-center space-x-2">
-              <AdminUnauthCloseButton onClick={() => setOpen(false)}>
+            <Stack
+              layout="row"
+              align="center"
+              justify="center"
+              textAlign="center"
+              className="mt-4 space-x-2"
+            >
+              <Button
+                data-element-id="admin-unauth-close-button"
+                onClick={() => setOpen(false)}
+                variant="field"
+                rounded="md"
+                weight="medium"
+                layout="inlineRow"
+                gap="space1"
+                focusRing
+                scale="sm"
+                padding="md"
+              >
                 <span>I'll login later</span>
-              </AdminUnauthCloseButton>
-            </div>
+              </Button>
+            </Stack>
           </div>
         )
       ) : (
@@ -79,11 +118,16 @@ export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
               className="h-56 w-full object-cover sm:h-[250px]"
             />
           </div>
-          <h2 className="mt-6 text-xl font-semibold text-slate-900">
+          <Text
+            as="h2"
+            scale="xl"
+            weight="semibold"
+            className="mt-6 text-slate-900"
+          >
             {isMissing
               ? "You don't have an active subscription"
               : `Activate ${hostConfig.name} to continue`}
-          </h2>
+          </Text>
           {isMissing && hostConfig.currentUserCanStartTrial ? (
             <p className="mt-2 text-sm text-slate-600">
               {"You currently do not have access to "}

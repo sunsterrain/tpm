@@ -1,6 +1,7 @@
 import * as React from "react";
 import "../SkillInstallationDialog.jsx";
 import { GitHubIcon } from "../../icons/ReactIconsLargeSolidPack.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 export function SkillsSourceLinkView({ sourceURL, className = "" }) {
   let value = React.useMemo(() => {
     let value2;
@@ -52,9 +53,9 @@ export function SkillsSourceLinkView({ sourceURL, className = "" }) {
       className={text}
     >
       <GitHubIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
-      <span className="truncate">
+      <Text as="span" truncate>
         {value.user}/{value.repo}
-      </span>
+      </Text>
     </a>
   ) : (
     <a
@@ -65,7 +66,9 @@ export function SkillsSourceLinkView({ sourceURL, className = "" }) {
       title={sourceURL}
       className={text}
     >
-      <span className="truncate">{value?.hostname || sourceURL}</span>
+      <Text as="span" truncate>
+        {value?.hostname || sourceURL}
+      </Text>
     </a>
   );
 }

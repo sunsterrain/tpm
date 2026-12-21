@@ -17,11 +17,10 @@ import { LocalStateApi as LocalStateApiImport } from "../LocalState.jsx";
 import { InstalledPluginsHook } from "./InstalledPluginsHook.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import PluginImportAndValidation from "./PluginImportAndValidation.jsx";
-import { BlueLink } from "../components/links/Links.jsx";
-import {
-  DangerButtonLarge,
-  PrimaryButtonLarge,
-} from "../components/buttons/PrimaryButtons.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { TextLink } from "../components/ui/TextLink.jsx";
+import { Button } from "../components/ui/Button.jsx";
 ReactHotToastImport;
 LocalStateApiImport;
 let message2sahWU = {
@@ -126,17 +125,31 @@ function PluginImportDialog({
       open={open}
       setOpen={setOpen}
     >
-      <div className="p-4">
+      <Stack padding="4">
         {isDisabled ? (
-          <h2 className="text-lg text-center my-10 flex items-center justify-center gap-2">
+          <Text
+            as="h2"
+            scale="lg"
+            layout="row"
+            gap="2"
+            className="text-center my-10 justify-center"
+          >
             <LoadingSpinner />
             <span>
               <Trans id="r53GSi" />
             </span>
-          </h2>
+          </Text>
         ) : null}
         {state2 ? (
-          <h2 className="text-lg text-red-500 text-center my-10">{state2}</h2>
+          <Text
+            as="h2"
+            tone="error"
+            scale="lg"
+            layout="center"
+            className="my-10"
+          >
+            {state2}
+          </Text>
         ) : null}
         {state ? (
           <div className="text-lg text-center">
@@ -152,8 +165,9 @@ function PluginImportDialog({
               />
             </div>
             <div className="mt-4 text-lg text-center">
-              <BlueLink
+              <TextLink
                 data-element-id="plugins-import-source-link"
+                variant="link"
                 href={
                   PluginImportAndValidation.GITHUB_PLUGIN_REGEX.test(id)
                     ? state.data?.githubURL
@@ -164,10 +178,10 @@ function PluginImportDialog({
                 target="_blank"
               >
                 <Trans id="SZw9tS" />
-              </BlueLink>
+              </TextLink>
             </div>
             {value2 && (
-              <span className="block mt-2 text-orange-500 text-sm">
+              <Text as="span" scale="sm" block className="mt-2 text-orange-500">
                 <Trans
                   id="q1Iujb"
                   values={{
@@ -180,10 +194,17 @@ function PluginImportDialog({
                     3: <br />,
                   }}
                 />
-              </span>
+              </Text>
             )}
-            <div className="mt-6 text-center flex items-center justify-center flex-wrap gap-2">
-              <PrimaryButtonLarge
+            <Stack
+              layout="wrap"
+              align="center"
+              justify="center"
+              gap="2"
+              textAlign="center"
+              className="mt-6"
+            >
+              <Button
                 data-element-id="plugins-import-confirm-button"
                 onClick={() =>
                   void (onImport
@@ -203,21 +224,37 @@ function PluginImportDialog({
                       ]),
                   setOpen(false))
                 }
+                variant="primary"
+                rounded="md"
+                weight="medium"
+                layout="inlineRow"
+                gap="2"
+                focusRing
+                scale="base"
+                padding="md"
                 disabled={isDisabled}
               >
                 {value2 ? <Trans id="2iY5s_" /> : <Trans id="T_YuOx" />}
-              </PrimaryButtonLarge>
-              <DangerButtonLarge
+              </Button>
+              <Button
                 data-element-id="plugins-import-cancel-button"
                 onClick={() => setOpen(false)}
+                variant="danger"
+                rounded="md"
+                weight="medium"
+                layout="inlineRow"
+                gap="2"
+                focusRing
+                scale="base"
+                padding="md"
                 disabled={isDisabled}
               >
                 <Trans id="dEgA5A" />
-              </DangerButtonLarge>
-            </div>
+              </Button>
+            </Stack>
           </div>
         ) : null}
-      </div>
+      </Stack>
     </AppDialog>
   );
 }

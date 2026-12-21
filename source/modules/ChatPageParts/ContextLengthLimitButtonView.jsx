@@ -2,15 +2,18 @@ import * as React from "react";
 import "../ChatPage.jsx";
 import { AppDialog } from "../Dialog.jsx";
 import { Trans } from "@lingui/react";
-import { ContextLengthLimitButton } from "../components/buttons/ContextLengthLimitButton.jsx";
-import { Stack2 } from "../components/layout/Stack.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function ContextLengthLimitButtonView({ skippedMessagesCount, model }) {
   let [isOpen, setIsOpen] = React.useState(false);
   return (
     <div className="px-4 text-end mt-6">
-      <ContextLengthLimitButton onClick={() => setIsOpen(true)}>
+      <button
+        data-element-id="context-length-limit-button"
+        onClick={() => setIsOpen(true)}
+        className="text-gray-500 text-xs italic text-end hover:underline"
+      >
         <Trans id="OI8spO" />
-      </ContextLengthLimitButton>
+      </button>
       <AppDialog
         data-element-id="context-length-limit-dialog"
         open={isOpen}
@@ -20,7 +23,7 @@ export function ContextLengthLimitButtonView({ skippedMessagesCount, model }) {
           {"🧠 "}
           <Trans id="HQF-Mf" />
         </div>
-        <Stack2>
+        <Stack space="2">
           <div>
             <Trans
               id="sTxGM6"
@@ -45,7 +48,7 @@ export function ContextLengthLimitButtonView({ skippedMessagesCount, model }) {
               />
             </b>
           </div>
-        </Stack2>
+        </Stack>
       </AppDialog>
     </div>
   );

@@ -1,6 +1,5 @@
 import { useHostedUser } from "../../account/HostedUserProvider.jsx";
 import { handleEnabled } from "../handleEnabled.jsx";
-import { NavSecuritySection } from "../../components/layout/NavSecuritySection.jsx";
 import { joinClassNames } from "../../ChatUtilities.jsx";
 import { ShieldIcon } from "../../icons/ShieldIcon.jsx";
 import { Trans } from "@lingui/react";
@@ -21,7 +20,7 @@ export function NavSecuritySectionView({
     });
   return managed &&
     (handleEnabledResult?.available || handleEnabledResult?.enabled) ? (
-    <NavSecuritySection>
+    <div data-element-id="nav-security-section" className="px-2 pb-2">
       <button
         type="button"
         data-element-id="nav-security-button"
@@ -38,6 +37,6 @@ export function NavSecuritySectionView({
           <Trans id="a3LDKx" />
         </span>
       </button>
-    </NavSecuritySection>
+    </div>
   ) : null;
 }

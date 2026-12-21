@@ -3,6 +3,8 @@ import { ChevronLeftIcon } from "../icons/ChevronLeftIcon.jsx";
 import * as React from "react";
 import "../ChatPage.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export const AlternatingArrows = () => {
   let [text, setText] = React.useState("left");
   React.useEffect(() => {
@@ -12,7 +14,13 @@ export const AlternatingArrows = () => {
     return () => clearInterval(setIntervalResult);
   }, []);
   return (
-    <div className="w-full h-full p-6 flex items-center justify-center">
+    <Stack
+      layout="row"
+      align="center"
+      justify="center"
+      fullWidth
+      className="h-full p-6"
+    >
       <span className="flex flex-col gap-2 w-full">
         <span
           className={joinClassNames(
@@ -20,13 +28,19 @@ export const AlternatingArrows = () => {
             "p-3 flex items-center gap-2 bg-blue-600 h-fit rounded-2xl transition-all",
           )}
         >
-          <span className="overflow-hidden w-7 h-7 rounded-full shrink-0 block">
+          <Text
+            as="span"
+            noShrink
+            block
+            rounded="full"
+            className="overflow-hidden w-7 h-7"
+          >
             <img
               loading="lazy"
               decoding="async"
               src="https://custom.typingmind.com/assets/testimonials/tonydinh.png"
             />
-          </span>
+          </Text>
           <span className="flex flex-col gap-1 w-full">
             <span
               className={joinClassNames(
@@ -42,7 +56,14 @@ export const AlternatingArrows = () => {
             />
           </span>
         </span>
-        <span className="flex items-center gap-1 text-slate-900 text-start text-sm font-semibold">
+        <Text
+          as="span"
+          scale="sm"
+          weight="semibold"
+          layout="row"
+          gap="1"
+          className="text-slate-900 text-start"
+        >
           <span
             className={joinClassNames(
               "left" === text ? "bg-slate-900/20 animate-pulse" : "bg-white",
@@ -63,7 +84,7 @@ export const AlternatingArrows = () => {
           >
             <ChevronRightIcon className="w-4 h-4" />
           </span>
-        </span>
+        </Text>
         <span className="mt-2 p-3 w-full flex items-start gap-2 flex-1 flex-grow h-full bg-slate-900/5 rounded-xl">
           <span className="p-0.5 bg-white w-7 h-7 rounded-full overflow-hidden shrink-0 block">
             <img
@@ -95,6 +116,6 @@ export const AlternatingArrows = () => {
           </span>
         </span>
       </span>
-    </div>
+    </Stack>
   );
 };

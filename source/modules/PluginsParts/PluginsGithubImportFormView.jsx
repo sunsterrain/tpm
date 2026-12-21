@@ -6,7 +6,7 @@ import { ERROR_NOTICE_CLASS } from "../ui/AccountFormStyles.jsx";
 import PluginImportAndValidation from "../plugins/PluginImportAndValidation.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import { PluginsGithubImportForm } from "../components/forms/PluginsGithubImportForm.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export const PluginsGithubImportFormView = ({ onSuccess }) => {
   let { _: _ } = useLingui(),
     [value, setValue] = React.useState(""),
@@ -33,8 +33,12 @@ export const PluginsGithubImportFormView = ({ onSuccess }) => {
       }
     };
   return (
-    <PluginsGithubImportForm onSubmit={handleSubmit}>
-      <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+    <form
+      data-element-id="plugins-github-import-form"
+      onSubmit={handleSubmit}
+      className="mt-2 space-y-2"
+    >
+      <Stack layout="column" gap="2" className="sm:flex-row sm:items-center">
         <StyledTextInput
           data-element-id="plugin-url-input"
           name="url"
@@ -58,8 +62,8 @@ export const PluginsGithubImportFormView = ({ onSuccess }) => {
             <Trans id="KhmHXQ" />
           </span>
         </ThemedButton>
-      </div>
+      </Stack>
       {text ? <div className={ERROR_NOTICE_CLASS}>{text}</div> : null}
-    </PluginsGithubImportForm>
+    </form>
   );
 };

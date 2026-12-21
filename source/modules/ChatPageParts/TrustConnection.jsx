@@ -18,8 +18,7 @@ import {
 } from "../ui/AccountFormStyles.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import { LoginConnectionTrustPanel } from "../components/layout/LoginConnectionTrustPanel.jsx";
-import { LoginConnectionTrustForm } from "../components/forms/LoginConnectionTrustForm.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function TrustConnection({
   maskedEmail,
   connectionType,
@@ -113,8 +112,8 @@ export function TrustConnection({
       }
     };
   return (
-    <LoginConnectionTrustPanel>
-      <div className="mb-4 flex items-start gap-3">
+    <div data-element-id="login-connection-trust-panel" className="my-4">
+      <Stack layout="row" align="start" gap="3" className="mb-4">
         <ShieldIcon
           className="mt-0.5 h-5 w-5 shrink-0 text-slate-500 dark:text-slate-400"
           aria-hidden="true"
@@ -122,7 +121,7 @@ export function TrustConnection({
         <h3 className={FIELD_TITLE_CLASS}>
           <Trans id="6uNoaV" />
         </h3>
-      </div>
+      </Stack>
       {flag2 ? (
         <div>
           <div
@@ -145,7 +144,12 @@ export function TrustConnection({
           </ThemedButton>
         </div>
       ) : (
-        <LoginConnectionTrustForm onSubmit={handleSubmit} noValidate={true}>
+        <form
+          data-element-id="login-connection-trust-form"
+          onSubmit={handleSubmit}
+          noValidate={true}
+          className="flex flex-col gap-2"
+        >
           <p id={value3} className={joinClassNames(MUTED_TEXT_CLASS, "mb-2")}>
             <Trans
               id="Q_P2Af"
@@ -186,7 +190,7 @@ export function TrustConnection({
               setValue(event.target.value.replace(/\D/g, "").slice(0, 8))
             }
           />
-          <div className="flex flex-col items-start">
+          <Stack layout="column" align="start">
             <button
               type="button"
               data-element-id="login-connection-trust-resend-button"
@@ -196,7 +200,7 @@ export function TrustConnection({
             >
               <Trans id="YQG-gM" />
             </button>
-          </div>
+          </Stack>
           <div aria-live="polite">
             {text ? (
               <div
@@ -208,7 +212,9 @@ export function TrustConnection({
                 )}
               >
                 <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
-                <div className="min-w-0 flex-1">{text}</div>
+                <Stack grow minZero>
+                  {text}
+                </Stack>
               </div>
             ) : null}
             {text2 && !text ? (
@@ -217,7 +223,7 @@ export function TrustConnection({
               </div>
             ) : null}
           </div>
-          <div className="mt-2 flex flex-col gap-2">
+          <Stack layout="column" gap="2" className="mt-2">
             <ThemedButton
               data-element-id="login-connection-trust-submit-button"
               type="submit"
@@ -237,9 +243,9 @@ export function TrustConnection({
             >
               <Trans id="dEgA5A" />
             </ThemedButton>
-          </div>
-        </LoginConnectionTrustForm>
+          </Stack>
+        </form>
       )}
-    </LoginConnectionTrustPanel>
+    </div>
   );
 }

@@ -1,5 +1,6 @@
 import "react/jsx-runtime";
 import { joinClassNames } from "../ChatUtilities.jsx";
+import { Text } from "../components/ui/Text.jsx";
 let PrefixedSelectApi;
 export function PrefixedSelect({
   id: id,
@@ -20,9 +21,16 @@ export function PrefixedSelect({
         containerClassName,
       )}
     >
-      <span className="shrink-0 ps-4 text-base text-slate-500 dark:text-slate-400 whitespace-nowrap pointer-events-none">
+      <Text
+        as="span"
+        tone="soft"
+        scale="base"
+        noShrink
+        nowrap
+        className="ps-4 pointer-events-none"
+      >
         {text}
-      </span>
+      </Text>
       <select
         className={joinClassNames(
           "bg-transparent text-slate-900 dark:text-white text-base border-none rounded-xl h-full w-0 min-w-0 flex-1 truncate appearance-none ps-1 pe-8 focus:outline-none focus:ring-0",

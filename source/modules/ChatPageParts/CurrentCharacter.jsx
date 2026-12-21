@@ -23,13 +23,8 @@ import { Tooltip } from "react-tooltip";
 import { Trans } from "@lingui/react";
 import { DialogTitle } from "@headlessui/react";
 import { AgentMemoriesPopoverView } from "./AgentMemoriesPopoverView.jsx";
-import { CurrentCharacterDetailsButton } from "../components/layout/CurrentCharacterDetailsButton.jsx";
-import { CurrentCharacterDescription4 } from "../components/text/CurrentCharacterDescription4.jsx";
-import { FaintSlateText } from "../components/text/Text.jsx";
-import { Column1 } from "../components/layout/Column.jsx";
-import { CurrentCharacterDescription } from "../components/layout/CurrentCharacterDescription.jsx";
-import { CurrentCharacter2 } from "../components/layout/CurrentCharacter2.jsx";
-import { CurrentCharacterDescription2 } from "../components/layout/CurrentCharacterDescription2.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function CurrentCharacter({
   character,
   installedPlugins = [],
@@ -100,16 +95,21 @@ export function CurrentCharacter({
         id: "wNkqsH",
       });
     return (
-      <div
+      <Stack
         data-element-id="current-character"
-        className="mx-auto mb-4 flex w-full items-center gap-1"
+        layout="row"
+        align="center"
+        gap="1"
+        fullWidth
+        className="mx-auto mb-4"
         style={{
           maxWidth: contentWidth,
         }}
       >
-        <CurrentCharacterDetailsButton
+        <div
           role="button"
           tabIndex={0}
+          data-element-id="current-character-details-button"
           data-tooltip-id={value ? "global" : void 0}
           data-tooltip-content={value ? value2 : void 0}
           onClick={onOpenDetails}
@@ -119,36 +119,54 @@ export function CurrentCharacter({
               onOpenDetails?.();
             }
           }}
+          className="flex min-w-0 flex-1 items-center gap-3 rounded-xl p-2 text-start transition-colors sm:hover:bg-slate-900/5 active:bg-slate-900/10 focus-visible:outline-blue-600 sm:dark:hover:bg-white/5 dark:active:bg-white/10"
         >
           <ResolvedImageAndCharacterAvatar
             character={character}
             size="size10"
           />
           <span className="min-w-0">
-            <span className="block truncate text-base font-semibold text-slate-900 dark:text-white">
+            <Text
+              as="span"
+              tone="strong"
+              scale="base"
+              weight="semibold"
+              truncate
+              block
+            >
               {character.title}
-            </span>
+            </Text>
             {character.description ? (
-              <CurrentCharacterDescription4>
+              <Text
+                as="span"
+                data-element-id="current-character-description"
+                tone="body"
+                scale="sm"
+                truncate
+                block
+              >
                 {character.description}
-              </CurrentCharacterDescription4>
+              </Text>
             ) : null}
           </span>
           {value ? (
-            <span
+            <Text
+              as="span"
               role="img"
               aria-label={value2}
-              className="ms-auto shrink-0 p-1 text-red-600 dark:text-red-400"
+              tone="danger"
+              noShrink
+              className="ms-auto p-1"
             >
               <Account_WidthHeightView5
                 className="h-4 w-4"
                 aria-hidden="true"
               />
-            </span>
+            </Text>
           ) : null}
-        </CurrentCharacterDetailsButton>
+        </div>
         {length > 0 ? <AgentMemoriesPopoverView memories={memories} /> : null}
-      </div>
+      </Stack>
     );
   }
   let mapped = items.map(
@@ -226,14 +244,16 @@ export function CurrentCharacter({
           value: (
             <span className="inline-flex items-center gap-1.5">
               <span>{modelTitle}</span>
-              <FaintSlateText
+              <Text
+                as="span"
                 data-tooltip-id="global"
                 data-tooltip-content={i18n._({
                   id: "hNBYQY",
                 })}
+                tone="faint"
               >
                 <LockIcon className="h-3.5 w-3.5" />
-              </FaintSlateText>
+              </Text>
             </span>
           ),
         },
@@ -245,7 +265,7 @@ export function CurrentCharacter({
             id: "ohUJJM",
           }),
           value: (
-            <Column1>
+            <Stack layout="column" gap="1">
               <div className="flex flex-wrap gap-x-3 gap-y-1">{mapped}</div>
               {items
                 .filter(({ available }) => !available)
@@ -272,7 +292,7 @@ export function CurrentCharacter({
                     )}
                   </div>
                 ))}
-            </Column1>
+            </Stack>
           ),
         },
         {
@@ -351,12 +371,12 @@ export function CurrentCharacter({
       ].filter((item) => item.isVisible);
     return (
       <div data-element-id="current-character">
-        <div className="flex items-start gap-4">
+        <Stack layout="row" align="start" gap="4">
           <ResolvedImageAndCharacterAvatar
             character={character}
             size="default"
           />
-          <div className="min-w-0">
+          <Stack minZero>
             <DialogTitle
               as="div"
               className="text-lg font-semibold text-slate-900 dark:text-white"
@@ -364,19 +384,26 @@ export function CurrentCharacter({
               {character.title}
             </DialogTitle>
             {character.description ? (
-              <CurrentCharacterDescription>
+              <div
+                data-element-id="current-character-description"
+                className="mt-1 whitespace-pre-line text-sm text-slate-600 dark:text-slate-400"
+              >
                 {character.description}
-              </CurrentCharacterDescription>
+              </div>
             ) : null}
-          </div>
-        </div>
+          </Stack>
+        </Stack>
         {filtered.length ? (
-          <div className="mt-4 flex flex-col">
+          <Stack layout="column" className="mt-4">
             {filtered.map((item) => {
               let _Viewt2 = item.icon;
               return (
-                <div
-                  className="flex items-start gap-3 py-1.5 text-sm"
+                <Stack
+                  layout="row"
+                  align="start"
+                  gap="3"
+                  textSize="sm"
+                  className="py-1.5"
                   key={item.id}
                 >
                   <div className="flex min-h-6 w-36 shrink-0 items-center gap-2 text-slate-600 dark:text-slate-400">
@@ -386,19 +413,28 @@ export function CurrentCharacter({
                   <div className="flex min-h-6 min-w-0 flex-1 items-center text-slate-900 dark:text-white">
                     {item.value}
                   </div>
-                </div>
+                </Stack>
               );
             })}
-          </div>
+          </Stack>
         ) : null}
       </div>
     );
   }
   return (
-    <CurrentCharacter2>
-      <div className="antialiased flex items-center justify-center gap-4 flex-col">
+    <div
+      data-element-id="current-character"
+      className="p-4 flex items-center justify-center mb-8 max-w-lg mx-auto"
+    >
+      <Stack
+        layout="column"
+        align="center"
+        justify="center"
+        gap="4"
+        className="antialiased"
+      >
         <ResolvedImageAndCharacterAvatar character={character} size="default" />
-        <div className="text-center">
+        <Stack textAlign="center">
           <div className={showResetButtons ? "md:px-20" : ""}>
             <div className="relative inline-block">
               <div className="text-lg font-semibold text-balance">
@@ -443,9 +479,12 @@ export function CurrentCharacter({
             </div>
           </div>
           {character.description ? (
-            <CurrentCharacterDescription2>
+            <div
+              data-element-id="current-character-description"
+              className="mt-2 text-sm text-slate-600 dark:text-slate-400 whitespace-pre-line"
+            >
               {character.description}
-            </CurrentCharacterDescription2>
+            </div>
           ) : null}
           <div className="mt-3 flex items-center justify-center gap-x-4 gap-y-1.5 flex-wrap empty:hidden cursor-default">
             {mapped}
@@ -470,8 +509,8 @@ export function CurrentCharacter({
               <AgentMemoriesPopoverView memories={memories} showCount={true} />
             ) : null}
           </div>
-        </div>
-      </div>
-    </CurrentCharacter2>
+        </Stack>
+      </Stack>
+    </div>
   );
 }

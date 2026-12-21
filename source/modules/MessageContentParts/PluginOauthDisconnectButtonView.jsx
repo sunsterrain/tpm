@@ -4,6 +4,7 @@ import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { Text } from "../components/ui/Text.jsx";
 export function PluginOauthDisconnectButtonView({ plugin }) {
   let { i18n, _: _ } = useLingui(),
     [flag, setFlag] = React.useState(false),
@@ -87,15 +88,17 @@ export function PluginOauthDisconnectButtonView({ plugin }) {
         onConfirmed={handleConfirmed}
         className="text-red-500 italic enabled:hover:underline disabled:opacity-50 disabled:cursor-not-allowed"
         confirmText={() => (
-          <span
+          <Text
+            as="span"
             data-tooltip-id="global"
             data-tooltip-content={_({
               id: "GdhD7H",
             })}
-            className="text-red-500 hover:underline"
+            tone="error"
+            className="hover:underline"
           >
             <Trans id="Aqw8Kb" />
-          </span>
+          </Text>
         )}
         disabled={isDisabled}
       >

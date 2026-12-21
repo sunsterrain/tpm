@@ -15,12 +15,8 @@ import { UploadIcon } from "../../attachments/ImageUploader.jsx";
 import { AppDialog } from "../../Dialog.jsx";
 import { Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
-import { Row3 } from "../../components/layout/Row.jsx";
-import { MutedSmallParagraph } from "../../components/text/Muted.jsx";
-import { ImportDataSkippedChatsPanel } from "../../components/layout/ImportDataSkippedChatsPanel.jsx";
-import { ImportDataSkippedChatsToggleButton } from "../../components/layout/ImportDataSkippedChatsToggleButton.jsx";
-import { ImportDataSkippedChatItem } from "../../components/layout/ImportDataSkippedChatItem.jsx";
-import { ImportDataSkippedChatToggleButton } from "../../components/layout/ImportDataSkippedChatToggleButton.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 export function renderImportDataDialog({
   open,
   setOpen,
@@ -45,26 +41,26 @@ export function renderImportDataDialog({
       showCloseButton={false}
       delayMount={true}
     >
-      <Row3>
+      <Stack layout="row" align="center" gap="3">
         <div className="flex items-center justify-center w-10 h-10 rounded-xl flex-shrink-0 bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400">
           <UploadIcon className="w-5 h-5" aria-hidden="true" />
         </div>
-        <div className="min-w-0">
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+        <Stack minZero>
+          <Text as="h2" tone="strong" scale="lg" weight="semibold">
             <Trans id="FhMhTR" />
-          </h2>
+          </Text>
           {ev2 ? (
-            <MutedSmallParagraph>
+            <Text as="p" tone="soft" scale="sm">
               <Trans id="AmBtT_" />
-            </MutedSmallParagraph>
+            </Text>
           ) : null}
-        </div>
-      </Row3>
+        </Stack>
+      </Stack>
       <div className="mt-5 space-y-5">
         {ec2 === IMPORT_STEP_PREPARING && ex2 ? (
-          <div className="flex justify-center py-6">
+          <Stack layout="row" justify="center" className="py-6">
             <LoadingSpinner />
-          </div>
+          </Stack>
         ) : null}
         {(() => {
           if (!er2) return null;
@@ -102,14 +98,14 @@ export function renderImportDataDialog({
                     className="w-5 h-5 flex-shrink-0 text-slate-500 dark:text-slate-400"
                     aria-hidden="true"
                   />
-                  <div className="min-w-0">
+                  <Stack minZero>
                     <div className="text-base font-semibold tabular-nums text-slate-900 dark:text-white">
                       {item.count.toLocaleString(i18n.locale)}
                     </div>
                     <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
                       {item.label}
                     </div>
-                  </div>
+                  </Stack>
                 </li>
               );
             })}
@@ -130,28 +126,39 @@ export function renderImportDataDialog({
           </div>
         ) : null}
         {data?.fail?.length > 0 && em2 && (
-          <ImportDataSkippedChatsPanel>
-            <ImportDataSkippedChatsToggleButton>
+          <details
+            data-element-id="import-data-skipped-chats-panel"
+            className="!mt-4"
+          >
+            <summary
+              data-element-id="import-data-skipped-chats-toggle-button"
+              className="text-center hover:underline cursor-pointer"
+            >
               <Trans
                 id="Ada8m-"
                 values={{
                   0: data?.fail?.length,
                 }}
               />
-            </ImportDataSkippedChatsToggleButton>
-            <div className="mt-4 space-y-4 w-full">
+            </summary>
+            <Stack space="4" fullWidth className="mt-4">
               {data?.fail.map((value, value2) => (
-                <ImportDataSkippedChatItem
+                <details
+                  data-element-id="import-data-skipped-chat-item"
                   data-element-key={value.id}
+                  className={""}
                   key={value.id}
                 >
-                  <ImportDataSkippedChatToggleButton>
+                  <summary
+                    data-element-id="import-data-skipped-chat-toggle-button"
+                    className="max-w-[300px] mx-auto  hover:underline cursor-pointer"
+                  >
                     {value.title ||
                       value.id ||
                       CoreI18n._({
                         id: "e43Ana",
                       })}
-                  </ImportDataSkippedChatToggleButton>
+                  </summary>
                   <LazyRenderContainer minHeight={200} className="mt-1">
                     <div>
                       <Highlight.U
@@ -162,10 +169,10 @@ export function renderImportDataDialog({
                       </Highlight.U>
                     </div>
                   </LazyRenderContainer>
-                </ImportDataSkippedChatItem>
+                </details>
               ))}
-            </div>
-          </ImportDataSkippedChatsPanel>
+            </Stack>
+          </details>
         )}
         {(() => {
           switch (ec2) {

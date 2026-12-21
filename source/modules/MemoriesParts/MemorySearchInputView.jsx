@@ -26,10 +26,8 @@ import { i18n } from "@lingui/core";
 import { formatDistanceToNow } from "date-fns";
 import { Trans } from "@lingui/react";
 import * as React from "react";
-import { Stack5 } from "../components/layout/Stack.jsx";
-import { MemoryItem } from "../components/layout/MemoryItem.jsx";
-import { MemoryItemOpenButton } from "../components/buttons/MemoryItemOpenButton.jsx";
-import { MutedCaptionText } from "../components/text/Muted.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function MemorySearchInputView() {
   let { userMemories, setUserMemories } = useUserMemories(),
     [, callback] = useDeletedMemoryIDs([]),
@@ -241,8 +239,8 @@ export function MemorySearchInputView() {
             id: "1EWoXy",
           });
   return (
-    <Stack5>
-      <div className="flex w-full min-w-0 items-center gap-2">
+    <Stack space="5">
+      <Stack layout="row" align="center" gap="2" fullWidth minZero>
         <SearchInput
           data-element-id="memory-search-input"
           containerClassName="min-w-0 flex-1"
@@ -260,7 +258,7 @@ export function MemorySearchInputView() {
           containerClassName="!w-auto !min-w-0 !grow-0 shrink-0"
           className="!w-auto"
         />
-      </div>
+      </Stack>
       {0 === items5.length ? (
         <div className="text-slate-500 dark:text-slate-400 text-sm w-full py-8 px-4 text-center border-2 border-slate-300 border-dashed rounded-xl dark:border-slate-600">
           {value10}
@@ -288,17 +286,24 @@ export function MemorySearchInputView() {
                 memoryScopeStyles[item.scope] || memoryScopeStyles.global,
               _Viewr = memoryScopeStyle.Icon;
             return (
-              <MemoryItem data-element-key={item.id} key={item.id}>
-                <MemoryItemOpenButton
+              <li
+                data-element-id="memory-item"
+                data-element-key={item.id}
+                className="flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-slate-100 dark:hover:bg-white/10"
+                key={item.id}
+              >
+                <button
+                  data-element-id="memory-item-open-button"
                   type="button"
                   onClick={() => setMemory(item)}
+                  className="flex min-w-0 flex-1 cursor-pointer items-start gap-3 text-start"
                 >
                   <div
                     className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${memoryScopeStyle.className}`}
                   >
                     <_Viewr className="h-4 w-4" aria-hidden="true" />
                   </div>
-                  <div className="min-w-0">
+                  <Stack minZero>
                     <div className="truncate font-semibold text-slate-900 dark:text-slate-100">
                       {value6.get(item.id).title}
                     </div>
@@ -307,18 +312,18 @@ export function MemorySearchInputView() {
                         {callback2Result}
                       </span>
                       {value9 ? (
-                        <MutedCaptionText>
+                        <Text as="span" tone="soft" scale="xs">
                           <Trans
                             id="arb7Bd"
                             values={{
                               updatedLabel: value9,
                             }}
                           />
-                        </MutedCaptionText>
+                        </Text>
                       ) : null}
                     </div>
-                  </div>
-                </MemoryItemOpenButton>
+                  </Stack>
+                </button>
                 <ConfirmationButton
                   data-element-id="memory-item-delete-button"
                   className="shrink-0 text-sm text-red-500 font-medium hover:underline"
@@ -326,7 +331,7 @@ export function MemorySearchInputView() {
                 >
                   <Trans id="cnGeoo" />
                 </ConfirmationButton>
-              </MemoryItem>
+              </li>
             );
           })}
         </ul>
@@ -338,6 +343,6 @@ export function MemorySearchInputView() {
           value9 || setMemory(null);
         }}
       />
-    </Stack5>
+    </Stack>
   );
 }

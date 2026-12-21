@@ -19,10 +19,8 @@ import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { McpConnectorLoginBackButton } from "../../components/buttons/McpConnectorLoginBackButton.jsx";
-import { SmallText } from "../../components/text/Text.jsx";
-import { McpConnectorPrivateSetupLinkButton } from "../../components/buttons/McpConnectorPrivateSetupLinkButton.jsx";
-import { Row2 } from "../../components/layout/Row.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 export function ConnectorDialog({
   open,
   setOpen,
@@ -151,14 +149,18 @@ export function ConnectorDialog({
           }}
         />
       ) : flag2 ? (
-        <div className="flex flex-col items-center">
+        <Stack layout="column" align="center">
           <div className="w-full max-w-[350px]">
-            <McpConnectorLoginBackButton onClick={() => setFlag2(false)}>
+            <button
+              data-element-id="mcp-connector-login-back-button"
+              onClick={() => setFlag2(false)}
+              className="flex items-center gap-2 mb-4 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors"
+            >
               <ChevronLeftIcon className="w-4 h-4" />
-              <SmallText>
+              <Text as="span" scale="sm">
                 <Trans id="iH8pgl" />
-              </SmallText>
-            </McpConnectorLoginBackButton>
+              </Text>
+            </button>
             <CloudLoginForm
               onLoggedIn={async () => {
                 setFlag2(false);
@@ -170,53 +172,95 @@ export function ConnectorDialog({
               }}
             />
           </div>
-        </div>
+        </Stack>
       ) : (
         <div>
-          <div className="flex items-center justify-center mb-4">
-            <h2 className="text-xl font-bold text-center">
+          <Stack layout="row" align="center" justify="center" className="mb-4">
+            <Text as="h2" scale="xl" weight="bold" layout="center">
               <Trans id="vjLwPu" />
-            </h2>
-          </div>
+            </Text>
+          </Stack>
           <div className="mb-6">
-            <div className="flex items-start justify-center gap-3 sm:gap-6">
-              <div className="flex flex-col items-center gap-2 flex-1 max-w-[120px]">
+            <Stack
+              layout="row"
+              align="start"
+              justify="center"
+              gap="3"
+              className="sm:gap-6"
+            >
+              <Stack
+                layout="column"
+                align="center"
+                gap="2"
+                grow
+                className="max-w-[120px]"
+              >
                 <div className="p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center flex-shrink-0">
                   <SidebarLayoutIcon className="w-6 h-6 sm:w-8 sm:h-8 text-blue-600 dark:text-blue-400" />
                 </div>
-                <span className="text-xs text-gray-600 dark:text-gray-400 font-medium text-center">
+                <Text
+                  as="span"
+                  scale="xs"
+                  weight="medium"
+                  layout="center"
+                  className="text-gray-600 dark:text-gray-400"
+                >
                   <Trans id="kv2GrU" />
-                </span>
-              </div>
+                </Text>
+              </Stack>
               <div className="flex items-center text-gray-400 dark:text-gray-500 flex-1 min-w-0 px-2 self-start pt-[28px] sm:pt-[32px]">
                 <div className="flex-1 h-px bg-gray-300 dark:bg-gray-600 relative">
                   <div className="absolute start-0 top-1/2 -translate-y-1/2 w-0 h-0 border-e-[6px] border-e-gray-400 dark:border-e-gray-500 border-t-[4px] border-t-transparent border-b-[4px] border-b-transparent" />
                   <div className="absolute end-0 top-1/2 -translate-y-1/2 w-0 h-0 border-s-[6px] border-s-gray-400 dark:border-s-gray-500 border-t-[4px] border-t-transparent border-b-[4px] border-b-transparent" />
                 </div>
               </div>
-              <div className="flex flex-col items-center gap-2 flex-1 max-w-[120px]">
+              <Stack
+                layout="column"
+                align="center"
+                gap="2"
+                grow
+                className="max-w-[120px]"
+              >
                 <div className="p-3 bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded-lg w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center flex-shrink-0">
                   <DisconnectedPlugIcon className="w-6 h-6 sm:w-8 sm:h-8 text-purple-600 dark:text-purple-400" />
                 </div>
-                <span className="text-xs text-gray-600 dark:text-gray-400 font-medium text-center">
+                <Text
+                  as="span"
+                  scale="xs"
+                  weight="medium"
+                  layout="center"
+                  className="text-gray-600 dark:text-gray-400"
+                >
                   <Trans id="wIGJyX" />
-                </span>
-              </div>
+                </Text>
+              </Stack>
               <div className="flex items-center text-gray-400 dark:text-gray-500 flex-1 min-w-0 px-2 self-start pt-[28px] sm:pt-[32px]">
                 <div className="flex-1 h-px bg-gray-300 dark:bg-gray-600 relative">
                   <div className="absolute start-0 top-1/2 -translate-y-1/2 w-0 h-0 border-e-[6px] border-e-gray-400 dark:border-e-gray-500 border-t-[4px] border-t-transparent border-b-[4px] border-b-transparent" />
                   <div className="absolute end-0 top-1/2 -translate-y-1/2 w-0 h-0 border-s-[6px] border-s-gray-400 dark:border-s-gray-500 border-t-[4px] border-t-transparent border-b-[4px] border-b-transparent" />
                 </div>
               </div>
-              <div className="flex flex-col items-center gap-2 flex-1 max-w-[120px]">
+              <Stack
+                layout="column"
+                align="center"
+                gap="2"
+                grow
+                className="max-w-[120px]"
+              >
                 <div className="p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center flex-shrink-0">
                   <CloudOutlineIcon className="w-6 h-6 sm:w-8 sm:h-8 text-green-600 dark:text-green-400" />
                 </div>
-                <span className="text-xs text-gray-600 dark:text-gray-400 font-medium text-center">
+                <Text
+                  as="span"
+                  scale="xs"
+                  weight="medium"
+                  layout="center"
+                  className="text-gray-600 dark:text-gray-400"
+                >
                   <Trans id="9NBDhx" />
-                </span>
-              </div>
-            </div>
+                </Text>
+              </Stack>
+            </Stack>
           </div>
           <div className="space-y-3 mb-6">
             {availableConnectors.map((availableConnector) => (
@@ -232,7 +276,11 @@ export function ConnectorDialog({
                 )}
                 key={availableConnector.id}
               >
-                <div className="flex flex-col sm:flex-row sm:items-start gap-3">
+                <Stack
+                  layout="column"
+                  gap="3"
+                  className="sm:flex-row sm:items-start"
+                >
                   <div
                     className={joinClassNames(
                       "w-5 h-5 rounded-full border-2 mt-0.5 flex items-center justify-center flex-shrink-0",
@@ -246,8 +294,14 @@ export function ConnectorDialog({
                     ) : null}
                   </div>
                   <div className="flex-1 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-3">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 font-semibold text-gray-900 dark:text-white">
+                    <Stack grow>
+                      <Stack
+                        layout="row"
+                        align="center"
+                        gap="2"
+                        weight="semibold"
+                        className="text-gray-900 dark:text-white"
+                      >
                         {"MCP_CONNECTOR_TM_CLOUD" === availableConnector.id ? (
                           <CloudIcon className="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0" />
                         ) : "MCP_CONNECTOR_PRIVATE" ===
@@ -255,15 +309,20 @@ export function ConnectorDialog({
                           <DisconnectedPlugIcon className="w-5 h-5 text-purple-600 dark:text-purple-400 flex-shrink-0" />
                         ) : null}
                         <span>{availableConnector.name}</span>
-                      </div>
+                      </Stack>
                       {availableConnector.description ? (
                         <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">
                           {availableConnector.description}
                         </div>
                       ) : null}
-                    </div>
+                    </Stack>
                     {record[availableConnector.id] ? (
-                      <div className="flex items-center gap-2 flex-shrink-0">
+                      <Stack
+                        layout="row"
+                        align="center"
+                        gap="2"
+                        className="flex-shrink-0"
+                      >
                         {"checking" === record[availableConnector.id] ? (
                           <ReactJsxRuntime.Fragment>
                             <LoadingSpinner className="w-3 h-3 text-gray-400" />
@@ -297,9 +356,15 @@ export function ConnectorDialog({
                               />
                             </button>
                             <div className="w-3 h-3 rounded-full bg-green-500" />
-                            <span className="text-xs text-green-600 dark:text-green-400 font-medium">
+                            <Text
+                              as="span"
+                              tone="success"
+                              scale="xs"
+                              weight="medium"
+                              className="dark:text-green-400"
+                            >
                               <Trans id="oXOSPE" />
-                            </span>
+                            </Text>
                           </ReactJsxRuntime.Fragment>
                         ) : "not-ready" === record[availableConnector.id] ? (
                           <ReactJsxRuntime.Fragment>
@@ -327,15 +392,20 @@ export function ConnectorDialog({
                               />
                             </button>
                             <div className="w-3 h-3 rounded-full bg-gray-400" />
-                            <span className="text-xs text-yellow-600 dark:text-yellow-400 font-medium">
+                            <Text
+                              as="span"
+                              scale="xs"
+                              weight="medium"
+                              className="text-yellow-600 dark:text-yellow-400"
+                            >
                               <Trans id="rrvhQC" />
-                            </span>
+                            </Text>
                           </ReactJsxRuntime.Fragment>
                         ) : null}
-                      </div>
+                      </Stack>
                     ) : null}
                   </div>
-                </div>
+                </Stack>
               </button>
             ))}
           </div>
@@ -344,7 +414,12 @@ export function ConnectorDialog({
           cloudTokenPayload?.user?.email ? (
             <div className="mb-6 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
               <div>
-                <p className="text-sm font-medium text-green-900 dark:text-green-100">
+                <Text
+                  as="p"
+                  scale="sm"
+                  weight="medium"
+                  className="text-green-900 dark:text-green-100"
+                >
                   <Trans
                     id="jm8fwM"
                     values={{
@@ -354,7 +429,7 @@ export function ConnectorDialog({
                       0: <span className="font-mono" />,
                     }}
                   />
-                </p>
+                </Text>
                 <p className="text-xs text-green-700 dark:text-green-300 mt-1">
                   <Trans id="yiqGVh" />
                 </p>
@@ -365,7 +440,12 @@ export function ConnectorDialog({
             savedMCPConnectorDetails?.url ? (
             <div className="mb-6 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
               <div>
-                <p className="text-sm font-medium text-green-900 dark:text-green-100">
+                <Text
+                  as="p"
+                  scale="sm"
+                  weight="medium"
+                  className="text-green-900 dark:text-green-100"
+                >
                   <Trans
                     id="esxpva"
                     values={{
@@ -373,16 +453,18 @@ export function ConnectorDialog({
                     }}
                     components={{
                       0: (
-                        <McpConnectorPrivateSetupLinkButton
+                        <button
+                          data-element-id="mcp-connector-private-setup-link-button"
                           onClick={(event) => {
                             event.stopPropagation();
                             setFlag(true);
                           }}
+                          className="font-mono underline hover:text-green-800 dark:hover:text-green-200 transition-colors"
                         />
                       ),
                     }}
                   />
-                </p>
+                </Text>
                 <p className="text-xs text-green-700 dark:text-green-300 mt-1">
                   <Trans id="Z2tX7W" />
                 </p>
@@ -390,9 +472,14 @@ export function ConnectorDialog({
             </div>
           ) : state && "not-ready" === record[state] ? (
             <div className="mb-6 p-4 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg">
-              <div className="flex items-center justify-between gap-4">
-                <div className="flex-1">
-                  <p className="text-sm font-medium text-yellow-900 dark:text-yellow-100">
+              <Stack layout="row" align="center" justify="between" gap="4">
+                <Stack grow>
+                  <Text
+                    as="p"
+                    scale="sm"
+                    weight="medium"
+                    className="text-yellow-900 dark:text-yellow-100"
+                  >
                     {"MCP_CONNECTOR_TM_CLOUD" === state
                       ? i18n._({
                           id: "SYIxS6",
@@ -400,7 +487,7 @@ export function ConnectorDialog({
                       : i18n._({
                           id: "rrvhQC",
                         })}
-                  </p>
+                  </Text>
                   <p className="text-xs text-yellow-700 dark:text-yellow-300 mt-1">
                     {"MCP_CONNECTOR_TM_CLOUD" === state
                       ? i18n._({
@@ -410,7 +497,7 @@ export function ConnectorDialog({
                           id: "iGmdso",
                         })}
                   </p>
-                </div>
+                </Stack>
                 {"MCP_CONNECTOR_TM_CLOUD" === state ? (
                   <ThemedButton
                     data-element-id="mcp-connector-login-button"
@@ -421,12 +508,12 @@ export function ConnectorDialog({
                     }}
                     className="px-6"
                   >
-                    <Row2>
+                    <Stack layout="row" align="center" gap="2">
                       <CloudIcon className="w-4 h-4" />
                       <span>
                         <Trans id="z0t9bb" />
                       </span>
-                    </Row2>
+                    </Stack>
                   </ThemedButton>
                 ) : "MCP_CONNECTOR_PRIVATE" === state ? (
                   <ThemedButton
@@ -441,7 +528,7 @@ export function ConnectorDialog({
                     <Trans id="RDjuBN" />
                   </ThemedButton>
                 ) : null}
-              </div>
+              </Stack>
             </div>
           ) : null}
           <div className="mb-6">
@@ -455,7 +542,7 @@ export function ConnectorDialog({
               labelClassName="text-sm"
             />
           </div>
-          <div className="flex gap-3 justify-end">
+          <Stack layout="row" justify="end" gap="3">
             <ThemedButton
               data-element-id="mcp-connector-cancel-button"
               theme="slate"
@@ -483,7 +570,7 @@ export function ConnectorDialog({
             >
               <Trans id="ojBKr2" />
             </ThemedButton>
-          </div>
+          </Stack>
         </div>
       )}
     </AppDialog>

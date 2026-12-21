@@ -20,11 +20,10 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { AdminLimitsRulesetFormView } from "./AdminLimitsRulesetFormView.jsx";
-import { Stack4 } from "../components/layout/Stack.jsx";
-import { AdminLimitsAssignedLimitItem } from "../components/layout/AdminLimitsAssignedLimitItem.jsx";
-import { AdminLimitsAssignedLimitRulesetSelect } from "../components/forms/AdminLimitsAssignedLimitRulesetSelect.jsx";
-import { AdminLimitsAssignedLimitTargetSelect } from "../components/forms/AdminLimitsAssignedLimitTargetSelect.jsx";
-import { AdminLimitsAssignedLimitAddButton } from "../components/buttons/AdminLimitsAssignedLimitAddButton.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Field } from "../components/ui/Field.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function AdminLimitsAssignedLimitItemView({
   limits,
   setLimits,
@@ -100,22 +99,33 @@ export function AdminLimitsAssignedLimitItemView({
     <ReactJsxRuntime.Fragment>
       <div>
         {text ? (
-          <p className="mt-2 text-sm text-red-500"> {i18n._(text)}</p>
+          <Text as="p" tone="error" scale="sm" className="mt-2">
+            {" "}
+            {i18n._(text)}
+          </Text>
         ) : flag2 ? (
           <div className="mt-2">
             <LoadingSpinner />
           </div>
         ) : (
-          <Stack4>
+          <Stack space="4">
             {limits.length > 0 && (
-              <Stack4>
+              <Stack space="4">
                 {limits.map((limit, index) => (
-                  <AdminLimitsAssignedLimitItem
+                  <div
+                    data-element-id="admin-limits-assigned-limit-item"
                     data-element-key={limit.id}
+                    className="border border-gray-300 dark:border-gray-600 bg-white dark:bg-zinc-700 rounded-md p-4 shadow"
                     key={limit.id}
                   >
                     <div>
-                      <div className="flex items-center justify-between gap-2 mb-2">
+                      <Stack
+                        layout="row"
+                        align="center"
+                        justify="between"
+                        gap="2"
+                        className="mb-2"
+                      >
                         <div className="font-semibold mb-1">
                           <Trans
                             id="8j0gVU"
@@ -140,9 +150,15 @@ export function AdminLimitsAssignedLimitItemView({
                         >
                           <Trans id="t_YqKh" />
                         </ConfirmationButton>
-                      </div>
-                      <AdminLimitsAssignedLimitRulesetSelect
+                      </Stack>
+                      <Field
+                        as="select"
+                        data-element-id="admin-limits-assigned-limit-ruleset-select"
                         disabled={flag || disabled}
+                        variant="raisedLight"
+                        scale="selectLoose"
+                        rounded="md"
+                        layout="animated"
                         value={limit.limitGroupID}
                         onChange={(event) => {
                           let value = event.target.value;
@@ -180,13 +196,19 @@ export function AdminLimitsAssignedLimitItemView({
                             id: "VuFyIA",
                           })}
                         </option>
-                      </AdminLimitsAssignedLimitRulesetSelect>
+                      </Field>
                     </div>
                     <div className="font-semibold mb-1 mt-4">
                       <Trans id="LAoKgo" />
                     </div>
-                    <AdminLimitsAssignedLimitTargetSelect
+                    <Field
+                      as="select"
+                      data-element-id="admin-limits-assigned-limit-target-select"
                       disabled={flag || disabled}
+                      variant="raisedLight"
+                      scale="selectLoose"
+                      rounded="md"
+                      layout="animated"
                       value={limit.appliedRule}
                       onChange={(event) => {
                         let value = event.target.value;
@@ -221,7 +243,7 @@ export function AdminLimitsAssignedLimitItemView({
                           id: "sH3H9t",
                         })}
                       </option>
-                    </AdminLimitsAssignedLimitTargetSelect>
+                    </Field>
                     {"all" !== limit.appliedRule && (
                       <ReactJsxRuntime.Fragment>
                         <div className="font-semibold mb-1 mt-4">
@@ -258,23 +280,29 @@ export function AdminLimitsAssignedLimitItemView({
                           />
                         </div>
                         {!orgUserGroups?.length && (
-                          <p className="text-red-500 text-sm mt-1">
+                          <Text as="p" tone="error" scale="sm" className="mt-1">
                             <Trans id="tn6Mst" />
-                          </p>
+                          </Text>
                         )}
                         {isRuleMissingUserTags(limit) ? (
-                          <p className="text-sm text-red-600 dark:text-red-400 mt-1">
+                          <Text
+                            as="p"
+                            tone="danger"
+                            scale="sm"
+                            className="mt-1"
+                          >
                             <Trans id="qX6B6e" />
-                          </p>
+                          </Text>
                         ) : null}
                       </ReactJsxRuntime.Fragment>
                     )}
-                  </AdminLimitsAssignedLimitItem>
+                  </div>
                 ))}
-              </Stack4>
+              </Stack>
             )}
             <div>
-              <AdminLimitsAssignedLimitAddButton
+              <Button
+                data-element-id="admin-limits-assigned-limit-add-button"
                 disabled={flag || disabled}
                 onClick={() => {
                   items.some(isNamedLimitGroup)
@@ -284,14 +312,18 @@ export function AdminLimitsAssignedLimitItemView({
                         rules: [],
                       });
                 }}
+                variant="link"
+                weight="semibold"
+                layout="rowCenter"
+                gap="1"
               >
                 <PlusIcon className="w-4 h-4" />
                 <span>
                   <Trans id="qtYf-J" />
                 </span>
-              </AdminLimitsAssignedLimitAddButton>
+              </Button>
             </div>
-          </Stack4>
+          </Stack>
         )}
       </div>
       <AppDialog

@@ -29,14 +29,8 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { WhisperRecorderDownloadLink } from "../components/links/WhisperRecorderDownloadLink.jsx";
-import {
-  DangerButtonLarge,
-  PrimaryButtonLarge,
-} from "../components/buttons/PrimaryButtons.jsx";
-import { WhisperRecorderCancelButton } from "../components/buttons/WhisperRecorderCancelButton.jsx";
-import { WhisperRecorderUploadButton } from "../components/buttons/WhisperRecorderUploadButton.jsx";
-import { HiddenInput } from "../components/forms/Inputs.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function WhisperRecorderDownloadLinkView({
   onTextAvailable,
   onCancel,
@@ -293,7 +287,14 @@ export function WhisperRecorderDownloadLinkView({
     }
   }
   return (
-    <div className="p-2 w-full flex items-center justify-center flex-col gap-4">
+    <Stack
+      layout="column"
+      align="center"
+      justify="center"
+      gap="4"
+      fullWidth
+      padding="2"
+    >
       {flag2 || text ? null : flag ? (
         <div className="text-gray-500 text-lg font-light p-4">
           <div className="text-center my-2 relative isolate p-1">
@@ -329,7 +330,12 @@ export function WhisperRecorderDownloadLinkView({
           <RecordingView />
         </div>
       ) : (
-        <div className="text-gray-500 text-sm p-4 text-center">
+        <Stack
+          padding="4"
+          textSize="sm"
+          textAlign="center"
+          className="text-gray-500"
+        >
           {transcribeService === speechRecognitionProviders.GROQ_WHISPER ? (
             <Trans id="NpzMnQ" />
           ) : transcribeService === speechRecognitionProviders.AZURE_WHISPER ? (
@@ -337,15 +343,22 @@ export function WhisperRecorderDownloadLinkView({
           ) : (
             <Trans id="mWkeNy" />
           )}
-        </div>
+        </Stack>
       )}
       {flag2 ? (
-        <div className="text-gray-500 text-lg font-light p-4 flex items-center justify-center gap-2">
+        <Stack
+          layout="row"
+          align="center"
+          justify="center"
+          gap="2"
+          padding="4"
+          className="text-gray-500 text-lg font-light"
+        >
           <LoadingSpinner />
           <span>
             <Trans id="fp5rKh" />
           </span>
-        </div>
+        </Stack>
       ) : null}
       {text ? (
         <div className="text-start py-2 px-4 bg-gray-100 rounded-md max-w-lg">
@@ -354,18 +367,31 @@ export function WhisperRecorderDownloadLinkView({
       ) : null}
       {state ? <div className="text-red-500 text-sm">{state}</div> : null}
       {href && (
-        <WhisperRecorderDownloadLink href={href} download={true}>
+        <a
+          data-element-id="whisper-recorder-download-link"
+          href={href}
+          download={true}
+          className="text-blue-500 cursor-pointer hover:underline disabled:no-underline disabled:cursor-default flex items-center space-x-1"
+        >
           <DownloadIcon size={16} />
           <span>
             <Trans id="uOcnoU" />
           </span>
-        </WhisperRecorderDownloadLink>
+        </a>
       )}
-      <div className="flex items-center justify-center gap-2 flex-wrap">
+      <Stack layout="wrap" align="center" justify="center" gap="2">
         {flag ? (
           <ReactJsxRuntime.Fragment>
-            <DangerButtonLarge
+            <Button
               data-element-id="whisper-recorder-finish-button"
+              variant="danger"
+              rounded="md"
+              weight="medium"
+              layout="inlineRow"
+              gap="2"
+              focusRing
+              scale="base"
+              padding="md"
               onClick={() => {
                 callback3();
               }}
@@ -376,17 +402,37 @@ export function WhisperRecorderDownloadLinkView({
               <span>
                 <Trans id="JmZ_-d" />
               </span>
-            </DangerButtonLarge>
-            <WhisperRecorderCancelButton onClick={onCancel}>
+            </Button>
+            <Button
+              data-element-id="whisper-recorder-cancel-button"
+              rounded="md"
+              weight="medium"
+              layout="inlineRow"
+              gap="2"
+              focusRing
+              scale="base"
+              padding="md"
+              border
+              className="border-transparent shadow-sm text-white bg-gray-600 hover:bg-gray-700 focus:ring-gray-500 disabled:bg-gray-400"
+              onClick={onCancel}
+            >
               <TrashIcon className="w-4 h-4" />
               <span>
                 <Trans id="dEgA5A" />
               </span>
-            </WhisperRecorderCancelButton>
+            </Button>
           </ReactJsxRuntime.Fragment>
         ) : flag2 ? null : (
-          <PrimaryButtonLarge
+          <Button
             data-element-id="whisper-recorder-start-button"
+            variant="primary"
+            rounded="md"
+            weight="medium"
+            layout="inlineRow"
+            gap="2"
+            focusRing
+            scale="base"
+            padding="md"
             onClick={() => {
               setText("");
               setHref(null);
@@ -405,27 +451,33 @@ export function WhisperRecorderDownloadLinkView({
                     id: "w80YWM",
                   })}
             </span>
-          </PrimaryButtonLarge>
+          </Button>
         )}
-      </div>
+      </Stack>
       {!flag2 && !flag && (
         <div>
           <Trans
             id="mp5yqd"
             components={{
               0: (
-                <WhisperRecorderUploadButton
+                <Button
+                  data-element-id="whisper-recorder-upload-button"
+                  variant="link"
+                  cursor="pointer"
+                  disabledCursor
+                  className="disabled:no-underline"
                   onClick={() => inputRef.current?.click()}
                   disabled={flag || flag2}
                 />
               ),
             }}
           />
-          <HiddenInput
+          <input
             data-element-id="whisper-recorder-file-input"
             ref={inputRef}
             type="file"
             accept=".flac,.mp3,.mp4,.mpeg,.mpga,.m4a,.ogg,.wav,.webm"
+            className="hidden"
             onChange={(event) => {
               setState("");
               try {
@@ -441,6 +493,6 @@ export function WhisperRecorderDownloadLinkView({
           />
         </div>
       )}
-    </div>
+    </Stack>
   );
 }

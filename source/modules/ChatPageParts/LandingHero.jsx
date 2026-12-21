@@ -8,6 +8,8 @@ import {
 } from "../ChatPage.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { IncludeDarkModeView } from "./IncludeDarkModeView.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function LandingHero({
   title: title2,
   description,
@@ -63,7 +65,7 @@ export function LandingHero({
             </p>
           )}
         </div>
-        <div className="mt-8 sm:mt-10 flex flex-col items-center gap-3">
+        <Stack layout="column" align="center" gap="3" className="mt-8 sm:mt-10">
           <ThemedButton
             data-element-id="landing-hero-buy-license-button"
             id="main-buy-license-button"
@@ -79,16 +81,22 @@ export function LandingHero({
               })}
             <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
           </ThemedButton>
-          <p className="text-sm text-slate-500">
+          <Text as="p" scale="sm" className="text-slate-500">
             <Trans
               id="dgZ_yu"
               components={{
-                0: <span className="font-semibold text-red-500" />,
+                0: <Text as="span" tone="error" weight="semibold" />,
               }}
             />
-          </p>
-        </div>
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3">
+          </Text>
+        </Stack>
+        <Stack
+          layout="column"
+          align="center"
+          justify="center"
+          gap="2"
+          className="mt-8 sm:flex-row sm:gap-3"
+        >
           <img
             decoding="async"
             src="/assets/landing-page/user-avatars.webp"
@@ -97,15 +105,15 @@ export function LandingHero({
             })}
             className="w-[180px] aspect-[628/143] mix-blend-multiply"
           />
-          <p className="text-sm text-slate-600">
+          <Text as="p" scale="sm" className="text-slate-600">
             <Trans
               id="POlfVr"
               components={{
                 0: <b className="text-slate-900" />,
               }}
             />
-          </p>
-        </div>
+          </Text>
+        </Stack>
       </div>
       <ul className="mx-auto mt-14 sm:mt-16 grid max-w-6xl grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-2xl bg-slate-200 ring-1 ring-slate-200 shadow-sm">
         {(

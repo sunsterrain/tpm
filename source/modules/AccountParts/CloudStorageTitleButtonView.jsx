@@ -16,13 +16,9 @@ import { useLingui, Trans } from "@lingui/react";
 import JsCookieJsCookie from "js-cookie";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
-import { CloudStorageTitleButton } from "../components/text/CloudStorageTitleButton.jsx";
-import { Column2 } from "../components/layout/Column.jsx";
-import { RowStart2 } from "../components/layout/Row.jsx";
-import { CloudStoragePlanCheckbox } from "../components/forms/CloudStoragePlanCheckbox.jsx";
-import { SemiboldText } from "../components/text/Text.jsx";
-import { CloudStorageShowMoreButton } from "../components/buttons/CloudStorageShowMoreButton.jsx";
-import { CloudStorageBuyButton } from "../components/buttons/CloudStorageBuyButton.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function CloudStorageTitleButtonView({ showExpandControl = true }) {
   let { i18n } = useLingui(),
     [text, setText] = React.useState("YEARLY"),
@@ -113,35 +109,42 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
         )}
       >
         <div className="text-white p-4 bg-gradient-to-br from-blue-700 to-blue-600 h-full relative flex items-center justify-between flex-col gap-4 rounded-2xl">
-          <CloudStorageTitleButton
+          <Text
+            as="p"
+            data-element-id="cloud-storage-title-button"
             onClick={() => {
               window.__DEBUG_COUNTER = (window.__DEBUG_COUNTER || 0) + 1;
               window.__DEBUG_COUNTER >= 5 && setFlag2(false);
             }}
+            scale="xl"
+            weight="semibold"
+            layout="rowStart"
+            gap="2"
+            className="antialiased tracking-tight"
           >
             <CloudFilledIcon className="w-8 h-8" />
             <span>TypingMind Cloud</span>
-          </CloudStorageTitleButton>
-          <Column2>
-            <RowStart2>
+          </Text>
+          <Stack layout="column" gap="2">
+            <Stack layout="row" align="center" justify="start" gap="2">
               <CheckCircleFilledIcon className="text-green-400 flex-shrink-0" />
               <span>
                 <Trans id="2UeFj9" />
               </span>
-            </RowStart2>
-            <RowStart2>
+            </Stack>
+            <Stack layout="row" align="center" justify="start" gap="2">
               <CheckCircleFilledIcon className="text-green-400 flex-shrink-0" />
               <span>
                 <Trans id="RQg3Qq" />
               </span>
-            </RowStart2>
-            <RowStart2>
+            </Stack>
+            <Stack layout="row" align="center" justify="start" gap="2">
               <CheckCircleFilledIcon className="text-green-400 flex-shrink-0" />
               <span>
                 <Trans id="bbwmyn" />
               </span>
-            </RowStart2>
-          </Column2>
+            </Stack>
+          </Stack>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {[
@@ -269,7 +272,8 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
                     <CheckIcon className="w-4 h-4 text-white inline align-middle" />
                   ) : null}
                 </span>
-                <CloudStoragePlanCheckbox
+                <input
+                  data-element-id="cloud-storage-plan-checkbox"
                   type="radio"
                   name="cloudStorage"
                   checked={item.label === text}
@@ -277,19 +281,24 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
                   onChange={(event) => {
                     setText(event.target.value);
                   }}
+                  className="absolute top-0 start-0 w-full h-full opacity-0"
                 />
-                <span className="ms-7 flex items-center justify-between gap-2">
-                  <SemiboldText>{item.description}</SemiboldText>
-                  <span className="ms-auto text-slate-600 dark:text-slate-400">
+                <Text
+                  as="span"
+                  layout="row"
+                  gap="2"
+                  className="ms-7 justify-between"
+                >
+                  <Text as="span" weight="semibold">
+                    {item.description}
+                  </Text>
+                  <Text as="span" tone="body" className="ms-auto">
                     {item.price}
-                  </span>
-                </span>
+                  </Text>
+                </Text>
                 <span className="flex flex-col gap-2">
                   {item.features.map((feature) => (
-                    <span
-                      className="flex items-center gap-2"
-                      key={feature.name}
-                    >
+                    <Text as="span" layout="row" gap="2" key={feature.name}>
                       <CheckIcon className="dark:text-green-400 w-4 h-4 text-green-600 inline align-middle" />
                       <span
                         className={joinClassNames(
@@ -300,20 +309,47 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
                       >
                         {feature.name}
                       </span>
-                    </span>
+                    </Text>
                   ))}
                 </span>
               </label>
             ))}
         </div>
-        <div className="flex flex-row items-center justify-between gap-2">
+        <Stack
+          layout="row"
+          align="center"
+          justify="between"
+          gap="2"
+          className="flex-row"
+        >
           {flag ? null : (
-            <CloudStorageShowMoreButton onClick={() => setFlag(true)}>
+            <Button
+              data-element-id="cloud-storage-show-more-button"
+              onClick={() => setFlag(true)}
+              variant="linkSoft"
+              layout="rowCenter"
+              gap="1"
+              className="w-fit"
+            >
               <Trans id="i5gfd6" />
-            </CloudStorageShowMoreButton>
+            </Button>
           )}
-          <CloudStorageBuyButton
+          <Button
+            data-element-id="cloud-storage-buy-button"
             type="button"
+            rounded="lg"
+            weight="medium"
+            layout="inlineCenter"
+            gap="2"
+            transition="colors"
+            scale="sm"
+            padding="cozy"
+            align="center"
+            wrap="nowrap"
+            position="relative"
+            overflowHidden
+            outlineOffset
+            className="ms-auto disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-blue-600/80 active:bg-blue-600/75 bg-blue-600 text-white focus-visible:outline-blue-600"
             onClick={handleClick}
             disabled={isDisabled}
           >
@@ -325,8 +361,8 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
             <span>
               <Trans id="IURrEe" />
             </span>
-          </CloudStorageBuyButton>
-        </div>
+          </Button>
+        </Stack>
         {text2 ? (
           <div
             role="alert"
@@ -368,9 +404,9 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
       className="no-marker group scroll-mt-20 gap-5 bg-slate-50 dark:bg-white/5 flex flex-col rounded-xl w-full"
     >
       <summary className="cursor-pointer -mb-4 px-4 py-4 flex flex-row items-center justify-between gap-2">
-        <span className="leading-none text-base font-medium">
+        <Text as="span" scale="base" weight="medium" className="leading-none">
           <Trans id="ZuDIxL" />
-        </span>
+        </Text>
         <ChevronRightIcon className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-open:rotate-90 rtl:group-open:-rotate-90" />
       </summary>
       {value4}

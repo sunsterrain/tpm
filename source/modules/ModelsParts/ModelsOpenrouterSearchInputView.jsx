@@ -3,9 +3,9 @@ import { SearchInput } from "../ui/SearchInput.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { TableHeaderCell } from "../components/surfaces/Table.jsx";
-import { ModelsOpenrouterModelItem } from "../components/tables/ModelsOpenrouterModelItem.jsx";
-import { MutedCaptionBlock } from "../components/text/Muted.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { TableHeaderCell } from "../components/common/TableHeaderCell.jsx";
+import { MutedCaptionBlock } from "../components/common/MutedCaptionBlock.jsx";
 export function ModelsOpenrouterSearchInputView({
   models,
   selectedOrModels,
@@ -28,7 +28,7 @@ export function ModelsOpenrouterSearchInputView({
       selectedOrModels2.length > 0 &&
       selectedOrModels2.every((item) => selectedOrModels.includes(item));
   return (
-    <div className="w-full flex flex-col gap-3">
+    <Stack layout="column" gap="3" fullWidth>
       <SearchInput
         data-element-id="models-openrouter-search-input"
         placeholder={_({
@@ -75,8 +75,10 @@ export function ModelsOpenrouterSearchInputView({
           <tbody className="overflow-y-auto">
             {selectedOrModels2.length > 0 ? (
               selectedOrModels2.map((item) => (
-                <ModelsOpenrouterModelItem
+                <tr
+                  data-element-id="models-openrouter-model-item"
                   data-element-key={item.modelID}
+                  className="border-b border-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 dark:border-slate-600"
                   key={item.modelID}
                 >
                   <td className="py-2 px-4">
@@ -126,7 +128,7 @@ export function ModelsOpenrouterSearchInputView({
                       <Trans id="5ELsGs" />
                     )}
                   </td>
-                </ModelsOpenrouterModelItem>
+                </tr>
               ))
             ) : value ? (
               <tr>
@@ -155,6 +157,6 @@ export function ModelsOpenrouterSearchInputView({
           </tbody>
         </table>
       </div>
-    </div>
+    </Stack>
   );
 }

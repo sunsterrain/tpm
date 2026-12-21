@@ -4,11 +4,8 @@ import { formatBytes } from "../ChatUtilities.jsx";
 import { AppDialog } from "../Dialog.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { Stack4 } from "../components/layout/Stack.jsx";
-import { Column2 } from "../components/layout/Column.jsx";
-import { InfoCard } from "../components/surfaces/Cards.jsx";
-import { MutedInlineParagraph } from "../components/text/Muted.jsx";
-import { StrongParagraph } from "../components/text/Headings.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function ResponseStatsDialog({
   open,
   setOpen,
@@ -38,90 +35,105 @@ export function ResponseStatsDialog({
       wide2={true}
       position="top"
     >
-      <Stack4>
+      <Stack space="4">
         <h1 className="text-xl font-bold">{title}</h1>
-        <div className="flex items-start justify-center gap-8 flex-col">
-          <Column2>
+        <Stack layout="column" align="start" justify="center" className="gap-8">
+          <Stack layout="column" gap="2">
             {createdAt ? (
-              <div className="text-slate-500 dark:text-slate-400 flex items-center gap-2">
+              <Stack
+                layout="row"
+                align="center"
+                gap="2"
+                className="text-slate-500 dark:text-slate-400"
+              >
                 <span>
                   <Trans id="YeUQpx" />:
                 </span>
-                <span className="font-medium text-slate-900 dark:text-white">
+                <Text as="span" tone="strong" weight="medium">
                   {new Date(createdAt).toLocaleString()}
-                </span>
-              </div>
+                </Text>
+              </Stack>
             ) : null}
             {createdAt2 ? (
-              <div className="text-slate-500 dark:text-slate-400 flex items-center gap-2">
+              <Stack
+                layout="row"
+                align="center"
+                gap="2"
+                className="text-slate-500 dark:text-slate-400"
+              >
                 <span className="min-w-[71px]">
                   <Trans id="JGvwnU" />:
                 </span>
-                <span className="font-medium text-slate-900 dark:text-white">
+                <Text as="span" tone="strong" weight="medium">
                   {new Date(createdAt2).toLocaleString()}
-                </span>
-              </div>
+                </Text>
+              </Stack>
             ) : null}
-          </Column2>
-          <div className="w-full space-y-2">
-            <h2 className="tracking-tight font-medium">
+          </Stack>
+          <Stack space="2" fullWidth>
+            <Text as="h2" weight="medium" className="tracking-tight">
               <Trans id="2NbyY_" />
-            </h2>
+            </Text>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
-              <InfoCard>
-                <MutedInlineParagraph>
+              <Stack surface="panel" layout="column" gap="2">
+                <Text as="p" tone="soft" scale="sm" layout="row" gap="1">
                   <Trans id="X4STYl" />
-                </MutedInlineParagraph>
-                <StrongParagraph>
+                </Text>
+                <Text as="p" tone="strong" scale="base" weight="semibold">
                   {
                     messages.filter(
                       (message) => message && "system" !== message.role,
                     ).length
                   }
-                </StrongParagraph>
-              </InfoCard>
-              <InfoCard>
-                <MutedInlineParagraph>
+                </Text>
+              </Stack>
+              <Stack surface="panel" layout="column" gap="2">
+                <Text as="p" tone="soft" scale="sm" layout="row" gap="1">
                   <Trans id="vXYLWC" />
-                </MutedInlineParagraph>
-                <StrongParagraph>
+                </Text>
+                <Text as="p" tone="strong" scale="base" weight="semibold">
                   {formatTokenCount(tokenUsage.totalTokens)}{" "}
-                  <span className="text-xs font-normal text-slate-500 dark:text-slate-400">
+                  <Text
+                    as="span"
+                    tone="soft"
+                    scale="xs"
+                    className="font-normal"
+                  >
                     <Trans id="RMz1kh" />
-                  </span>
-                </StrongParagraph>
-              </InfoCard>
-              <InfoCard>
-                <MutedInlineParagraph>
+                  </Text>
+                </Text>
+              </Stack>
+              <Stack surface="panel" layout="column" gap="2">
+                <Text as="p" tone="soft" scale="sm" layout="row" gap="1">
                   <Trans id="22YcmH" />
-                </MutedInlineParagraph>
-                <StrongParagraph>
+                </Text>
+                <Text as="p" tone="strong" scale="base" weight="semibold">
                   {formatTokenCount(tokenUsage.totalCachedTokens)}
-                </StrongParagraph>
-              </InfoCard>
+                </Text>
+              </Stack>
               {tokenUsage.totalReasoningTokens ? (
-                <InfoCard>
-                  <MutedInlineParagraph>
+                <Stack surface="panel" layout="column" gap="2">
+                  <Text as="p" tone="soft" scale="sm" layout="row" gap="1">
                     <Trans id="uv692r" />
-                  </MutedInlineParagraph>
-                  <StrongParagraph>
+                  </Text>
+                  <Text as="p" tone="strong" scale="base" weight="semibold">
                     {formatTokenCount(tokenUsage.totalReasoningTokens)}
-                  </StrongParagraph>
-                </InfoCard>
+                  </Text>
+                </Stack>
               ) : null}
-              <InfoCard>
-                <MutedInlineParagraph>
+              <Stack surface="panel" layout="column" gap="2">
+                <Text as="p" tone="soft" scale="sm" layout="row" gap="1">
                   <Trans id="ytTeWV" />
-                </MutedInlineParagraph>
-                <StrongParagraph>
+                </Text>
+                <Text as="p" tone="strong" scale="base" weight="semibold">
                   {formatBytes(JSON.stringify(response || {}).length)}
-                </StrongParagraph>
-              </InfoCard>
+                </Text>
+              </Stack>
               {showCostEstimation && tokenUsage.totalCostUSD > 0 ? (
-                <InfoCard>
-                  <MutedInlineParagraph>
+                <Stack surface="panel" layout="column" gap="2">
+                  <Text as="p" tone="soft" scale="sm" layout="row" gap="1">
                     <Trans id="OPndva" />
-                  </MutedInlineParagraph>
+                  </Text>
                   <div
                     data-tooltip-id="global"
                     data-tooltip-content={i18n._({
@@ -129,15 +141,18 @@ export function ResponseStatsDialog({
                     })}
                     className="flex items-center gap-1 w-fit cursor-default font-semibold text-base"
                   >
-                    <span className="text-slate-900 dark:text-white">{`$${(tokenUsage.totalCostUSD || 0).toFixed(4).toLocaleString()}`}</span>
+                    <Text
+                      as="span"
+                      tone="strong"
+                    >{`$${(tokenUsage.totalCostUSD || 0).toFixed(4).toLocaleString()}`}</Text>
                     <AlertCircleIcon className="sm:inline-block hidden w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400" />
                   </div>
-                </InfoCard>
+                </Stack>
               ) : null}
             </div>
-          </div>
-        </div>
-      </Stack4>
+          </Stack>
+        </Stack>
+      </Stack>
     </AppDialog>
   );
 }

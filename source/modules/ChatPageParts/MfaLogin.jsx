@@ -25,12 +25,9 @@ import { useLingui, Trans } from "@lingui/react";
 import { startAuthentication } from "@simplewebauthn/browser";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { LoginMfaLowCodesPanel } from "../components/layout/LoginMfaLowCodesPanel.jsx";
-import { LoginMfaPanel } from "../components/layout/LoginMfaPanel.jsx";
-import { Column2 } from "../components/layout/Column.jsx";
-import { LoginMfaCheckingMethods } from "../components/layout/LoginMfaCheckingMethods.jsx";
-import { LoginMfaSupportEmailLink } from "../components/links/LoginMfaSupportEmailLink.jsx";
-import { LoginMfaAdminEmailLink } from "../components/links/LoginMfaAdminEmailLink.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { LoginMfaSupportEmailLink } from "../components/Login/LoginMfaSupportEmailLink.jsx";
+import { TextLink } from "../components/ui/TextLink.jsx";
 export function MfaLogin({
   workspaceName,
   adminContactEmail,
@@ -185,7 +182,7 @@ export function MfaLogin({
     let recoveryCodesRemaining = state2.recoveryCodesRemaining,
       matches2 = recoveryCodesRemaining <= LOW_RECOVERY_CODES_THRESHOLD;
     return (
-      <LoginMfaLowCodesPanel>
+      <div data-element-id="login-mfa-low-codes-panel" className="my-4">
         <h3 className={FIELD_TITLE_CLASS}>
           {0 === recoveryCodesRemaining ? (
             <Trans id="DKqNKj" />
@@ -206,7 +203,7 @@ export function MfaLogin({
           </p>
         ) : null}
         {matches2 ? (
-          <div className="mt-4 flex flex-col gap-2">
+          <Stack layout="column" gap="2" className="mt-4">
             <ThemedButton
               data-element-id="login-mfa-get-new-codes-button"
               className="!h-11 w-full !text-sm"
@@ -234,7 +231,7 @@ export function MfaLogin({
             >
               <Trans id="PBxg_E" />
             </ThemedButton>
-          </div>
+          </Stack>
         ) : (
           <ThemedButton
             data-element-id="login-mfa-continue-button"
@@ -251,12 +248,12 @@ export function MfaLogin({
             <Trans id="xGVfLh" />
           </ThemedButton>
         )}
-      </LoginMfaLowCodesPanel>
+      </div>
     );
   }
   return (
-    <LoginMfaPanel>
-      <div className="mb-4 flex items-start gap-3">
+    <div data-element-id="login-mfa-panel" className="my-4">
+      <Stack layout="row" align="start" gap="3" className="mb-4">
         <ShieldIcon
           className="mt-0.5 h-5 w-5 shrink-0 text-slate-500 dark:text-slate-400"
           aria-hidden="true"
@@ -264,7 +261,7 @@ export function MfaLogin({
         <h3 className={FIELD_TITLE_CLASS}>
           <Trans id="EIU345" />
         </h3>
-      </div>
+      </Stack>
       {flag ? (
         <div>
           <div
@@ -288,12 +285,16 @@ export function MfaLogin({
         </div>
       ) : allowAuthenticator || flag2 ? (
         isMissing3 ? (
-          <Column2 data-element-id="login-mfa-passkey-panel">
+          <Stack
+            data-element-id="login-mfa-passkey-panel"
+            layout="column"
+            gap="2"
+          >
             <p className={MUTED_TEXT_CLASS}>
               <Trans id="5yiTFj" />
             </p>
             {allowRecoveryCode ? (
-              <div className="flex flex-col items-start">
+              <Stack layout="column" align="start">
                 <button
                   type="button"
                   data-element-id="login-mfa-use-recovery-code-button"
@@ -309,7 +310,7 @@ export function MfaLogin({
                 >
                   <Trans id="8wYUzl" />
                 </button>
-              </div>
+              </Stack>
             ) : null}
             {state5 ? (
               <div
@@ -320,10 +321,12 @@ export function MfaLogin({
                 )}
               >
                 <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
-                <div className="min-w-0 flex-1">{state5}</div>
+                <Stack grow minZero>
+                  {state5}
+                </Stack>
               </div>
             ) : null}
-            <div className="mt-2 flex flex-col gap-2">
+            <Stack layout="column" gap="2" className="mt-2">
               <ThemedButton
                 data-element-id="login-mfa-passkey-button"
                 theme="slate"
@@ -343,8 +346,8 @@ export function MfaLogin({
               >
                 <Trans id="dEgA5A" />
               </ThemedButton>
-            </div>
-          </Column2>
+            </Stack>
+          </Stack>
         ) : (
           <ReactJsxRuntime.Fragment>
             {isMissing4 ? (
@@ -403,7 +406,10 @@ export function MfaLogin({
           </ReactJsxRuntime.Fragment>
         )
       ) : (
-        <LoginMfaCheckingMethods />
+        <div
+          data-element-id="login-mfa-checking-methods"
+          className="min-h-[9rem]"
+        />
       )}
       {!flag && (isMissing5 || matches) ? (
         <p
@@ -436,9 +442,15 @@ export function MfaLogin({
               );
             let value = adminContactEmail ? (
               isMissing5 ? (
-                <LoginMfaAdminEmailLink href={`mailto:${adminContactEmail}`}>
+                <TextLink
+                  data-element-id="login-mfa-admin-email-link"
+                  variant="linkSoft"
+                  weight="medium"
+                  className="break-words"
+                  href={`mailto:${adminContactEmail}`}
+                >
                   {adminContactEmail}
-                </LoginMfaAdminEmailLink>
+                </TextLink>
               ) : (
                 <span className="break-words">{adminContactEmail}</span>
               )
@@ -483,6 +495,6 @@ export function MfaLogin({
           })()}
         </p>
       ) : null}
-    </LoginMfaPanel>
+    </div>
   );
 }

@@ -17,9 +17,10 @@ import JsCookieJsCookie from "js-cookie";
 import * as React from "react";
 import * as NextRouter from "next/router";
 import { CurrentCharacter } from "./CurrentCharacter.jsx";
-import { BlueLink } from "../components/links/Links.jsx";
-import { AgentsImportUseButton } from "../components/buttons/AgentsImportUseButton.jsx";
-import { PrimaryButtonLarge } from "../components/buttons/PrimaryButtons.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { TextLink } from "../components/ui/TextLink.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
   let [value, callback] = UserCharactersHook(null),
     [flag, setFlag] = React.useState(false),
@@ -147,17 +148,31 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
         open2 || callback2();
       }}
     >
-      <div className="p-4">
+      <Stack padding="4">
         {flag ? (
-          <h2 className="text-lg text-center my-10 flex items-center justify-center gap-2">
+          <Text
+            as="h2"
+            scale="lg"
+            layout="row"
+            gap="2"
+            className="text-center my-10 justify-center"
+          >
             <LoadingSpinner />
             <span>
               <Trans id="JcNZht" />
             </span>
-          </h2>
+          </Text>
         ) : null}
         {state2 ? (
-          <h2 className="text-lg text-red-500 text-center my-10">{state2}</h2>
+          <Text
+            as="h2"
+            tone="error"
+            scale="lg"
+            layout="center"
+            className="my-10"
+          >
+            {state2}
+          </Text>
         ) : null}
         {state ? (
           <div className="text-lg text-center">
@@ -171,9 +186,10 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
                 chatRuntimeContext.serverHostConfig?.chatFeatures,
               )}
             />
-            <div className="my-4 text-sm text-center">
-              <BlueLink
+            <Stack textSize="sm" textAlign="center" className="my-4">
+              <TextLink
                 data-element-id="agents-import-view-link"
+                variant="link"
                 href={
                   getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
                   `/characters/${state?.id}`
@@ -181,37 +197,60 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
                 target="_blank"
               >
                 <Trans id="SZw9tS" />
-              </BlueLink>
-            </div>
-            <div className="text-center flex items-center justify-center flex-wrap gap-2">
-              <AgentsImportUseButton
+              </TextLink>
+            </Stack>
+            <Stack
+              layout="wrap"
+              align="center"
+              justify="center"
+              gap="2"
+              textAlign="center"
+            >
+              <Button
+                data-element-id="agents-import-use-button"
                 onClick={() =>
                   callback4({
                     saveForLater: false,
                   })
                 }
+                variant="success"
+                rounded="md"
+                weight="medium"
+                layout="inlineRow"
+                gap="2"
+                focusRing
+                scale="base"
+                padding="md"
                 disabled={flag || flag2}
               >
                 <Trans id="a_CfFR" />
-              </AgentsImportUseButton>
-              <PrimaryButtonLarge
+              </Button>
+              <Button
                 data-element-id="agents-import-save-button"
                 onClick={() =>
                   callback4({
                     saveForLater: true,
                   })
                 }
+                variant="primary"
+                rounded="md"
+                weight="medium"
+                layout="inlineRow"
+                gap="2"
+                focusRing
+                scale="base"
+                padding="md"
                 disabled={flag || flag2}
               >
                 <SaveIcon className="w-4 h-4" />
                 <span>
                   <Trans id="n89h5a" />
                 </span>
-              </PrimaryButtonLarge>
-            </div>
+              </Button>
+            </Stack>
           </div>
         ) : null}
-      </div>
+      </Stack>
     </AppDialog>
   );
 }

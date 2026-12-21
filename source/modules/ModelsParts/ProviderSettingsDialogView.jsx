@@ -11,7 +11,8 @@ import {
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import * as React from "react";
-import { Column4 } from "../components/layout/Column.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export const ProviderSettingsDialogView = ({
   provider,
   settings,
@@ -163,13 +164,20 @@ export const ProviderSettingsDialogView = ({
       wide2={true}
       showCloseButton={false}
     >
-      <Column4>
-        <h2 className="text-base text-center sm:text-xl font-semibold shrink-0">
+      <Stack layout="column" gap="4">
+        <Text
+          as="h2"
+          scale="base"
+          weight="semibold"
+          layout="center"
+          noShrink
+          className="sm:text-xl"
+        >
           {provider?.title}{" "}
           {_({
             id: "ywFj2D",
           })}
-        </h2>
+        </Text>
         {provider ? (
           <ProviderSettingsCardEditButtonView
             provider={provider}
@@ -195,7 +203,7 @@ export const ProviderSettingsDialogView = ({
           />
         ) : null}
         {editing ? null : (
-          <div className="flex justify-end">
+          <Stack layout="row" justify="end">
             <ThemedButton
               data-element-id="provider-settings-close-button"
               variant="secondary"
@@ -206,9 +214,9 @@ export const ProviderSettingsDialogView = ({
             >
               <Trans id="yz7wBu" />
             </ThemedButton>
-          </div>
+          </Stack>
         )}
-      </Column4>
+      </Stack>
     </AppDialog>
   );
 };

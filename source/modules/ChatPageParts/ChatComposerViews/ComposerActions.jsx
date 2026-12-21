@@ -18,7 +18,7 @@ import { VoiceInputButtonView } from "../VoiceInputButtonView.jsx";
 import { ToggleKbButtonView } from "../ToggleKbButtonView.jsx";
 import { ThinkingEffortButton } from "../ThinkingEffortButton.jsx";
 import { BackgroundModeButton } from "../BackgroundModeButton.jsx";
-import { ScreenReaderOnly } from "../../components/text/Text.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 export function renderComposerActions({
   inert,
   edittingIndex,
@@ -133,9 +133,9 @@ export function renderComposerActions({
             className={composerActionButtonClasses.default}
           >
             <ChatbotIcon className="w-5 h-5" />
-            <ScreenReaderOnly>
+            <Text as="span" srOnly>
               <Trans id="uHkL3b" />
-            </ScreenReaderOnly>
+            </Text>
           </button>
         ) : null}
         {-1 === edittingIndex &&
@@ -160,9 +160,9 @@ export function renderComposerActions({
             className={composerActionButtonClasses.default}
           >
             <BookmarkBookIcon className="w-5 h-5" />
-            <ScreenReaderOnly>
+            <Text as="span" srOnly>
               <Trans id="MqJtNb" />
-            </ScreenReaderOnly>
+            </Text>
           </button>
         ) : null}
         {-1 === edittingIndex &&
@@ -187,9 +187,9 @@ export function renderComposerActions({
           >
             <span className="relative">
               <MagicWandIcon className="w-5 h-5" />
-              <ScreenReaderOnly>
+              <Text as="span" srOnly>
                 <Trans id="WKm6XW" />
-              </ScreenReaderOnly>
+              </Text>
               {sC2 ? (
                 <span className="bg-orange-500 w-2 h-2 rounded-full inline-block absolute bottom-[0.9px] -end-[0.8px]" />
               ) : null}

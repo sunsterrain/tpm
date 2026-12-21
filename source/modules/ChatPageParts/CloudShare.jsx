@@ -16,10 +16,11 @@ import { toast } from "react-hot-toast";
 import { handleMessagesIsHiddenToolCall } from "./handleMessagesIsHiddenToolCall.jsx";
 import * as LodashPick from "lodash/pick";
 import * as FastJsonStableStringify from "fast-json-stable-stringify";
-import { CloudShareManageLinksButton } from "../components/buttons/CloudShareManageLinksButton.jsx";
-import { RowBetween, RowCentered } from "../components/layout/Row.jsx";
-import { TextInput } from "../components/forms/Inputs.jsx";
-import { PrimaryButton } from "../components/buttons/PrimaryButtons.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Field } from "../components/ui/Field.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 export function CloudShare({
   chatData,
   onOpenManageSharedLinks,
@@ -165,8 +166,13 @@ export function CloudShare({
                 id="V5qHtW"
                 components={{
                   0: (
-                    <CloudShareManageLinksButton
+                    <Button
+                      data-element-id="cloud-share-manage-links-button"
                       onClick={onOpenManageSharedLinks}
+                      variant="link"
+                      weight="semibold"
+                      layout="inlineCenter"
+                      gap="1"
                     />
                   ),
                 }}
@@ -178,10 +184,10 @@ export function CloudShare({
             </div>
           )}
           <div className="my-4">
-            <RowBetween>
-              <div className="text-sm font-semibold my-2">
+            <Stack layout="row" align="center" justify="between">
+              <Stack textSize="sm" weight="semibold" className="my-2">
                 <Trans id="uYL3GC" />
-              </div>
+              </Stack>
               <div>
                 {flag
                   ? CoreI18n._({
@@ -189,19 +195,24 @@ export function CloudShare({
                     })
                   : ""}
               </div>
-            </RowBetween>
-            <TextInput
+            </Stack>
+            <Field
+              as="input"
               data-element-id="cloud-share-share-link-input"
               onClick={() => {
                 setFlag(true);
                 navigator.clipboard?.writeText(apiOrigin2 + state.shareLink);
               }}
+              variant="raisedLight"
+              scale="field"
+              rounded="md"
+              layout="none"
               value={apiOrigin2 + state.shareLink}
               readOnly={true}
             />
           </div>
           <div className="my-4">
-            <RowBetween>
+            <Stack layout="row" align="center" justify="between">
               <div className="text-sm font-semibold my-2 text-red-500">
                 <Trans id="J5C0cq" />
               </div>
@@ -212,13 +223,18 @@ export function CloudShare({
                     })
                   : ""}
               </div>
-            </RowBetween>
-            <TextInput
+            </Stack>
+            <Field
+              as="input"
               data-element-id="cloud-share-delete-link-input"
               onClick={() => {
                 setFlag2(true);
                 navigator.clipboard?.writeText(apiOrigin2 + state.deleteLink);
               }}
+              variant="raisedLight"
+              scale="field"
+              rounded="md"
+              layout="none"
               value={apiOrigin2 + state.deleteLink}
               readOnly={true}
             />
@@ -226,16 +242,22 @@ export function CloudShare({
         </div>
       ) : (
         <div>
-          <p className="my-2 text-lg">
+          <Text as="p" scale="lg" className="my-2">
             <b>
               <Trans
                 id="iUoYrq"
                 components={{
-                  0: <span className="font-semibold text-blue-500" />,
+                  0: (
+                    <Text
+                      as="span"
+                      weight="semibold"
+                      className="text-blue-500"
+                    />
+                  ),
                 }}
               />
             </b>
-          </p>
+          </Text>
           <ul className="list-disc ps-4">
             <li className="my-2">
               <Trans
@@ -276,8 +298,8 @@ export function CloudShare({
               {state2}
             </div>
           )}
-          <RowCentered>
-            <label className="flex items-center justify-start gap-2">
+          <Stack layout="row" align="center" justify="center">
+            <FieldLabel layout="rowStart" gap="2">
               <input
                 data-element-id="cloud-share-understand-checkbox"
                 type="checkbox"
@@ -287,19 +309,27 @@ export function CloudShare({
               <span>
                 <Trans id="ow9Olb" />
               </span>
-            </label>
-          </RowCentered>
+            </FieldLabel>
+          </Stack>
           <div className="my-4 text-center">
-            <PrimaryButton
+            <Button
               data-element-id="cloud-share-create-button"
               disabled={flag3 || !isChecked}
               onClick={handleClick}
+              variant="primary"
+              rounded="md"
+              weight="medium"
+              layout="inlineRow"
+              gap="space1"
+              focusRing
+              scale="sm"
+              padding="md"
             >
               <ShareOutlineIcon className="w-4 h-4" />
               <span>
                 <Trans id="QxxWAu" />
               </span>
-            </PrimaryButton>
+            </Button>
           </div>
         </div>
       )}

@@ -6,6 +6,7 @@ import {
 } from "../marketing/PromotionPricingRules.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
+import { Text } from "../components/ui/Text.jsx";
 export function PromotionView({ className, promotion = null }) {
   let value,
     callback,
@@ -47,7 +48,7 @@ export function PromotionView({ className, promotion = null }) {
       )}
     >
       <Trans id="NuXUDA" />{" "}
-      <span className="font-semibold tabular-nums">
+      <Text as="span" weight="semibold" className="tabular-nums">
         {_({
           id: "88vBQO",
           values: {
@@ -57,7 +58,7 @@ export function PromotionView({ className, promotion = null }) {
             seconds,
           },
         })}
-      </span>
+      </Text>
     </div>
   );
 }

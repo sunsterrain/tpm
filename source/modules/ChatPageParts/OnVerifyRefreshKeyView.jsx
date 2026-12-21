@@ -2,6 +2,8 @@ import * as React from "react";
 import { NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY } from "../ChatPage.jsx";
 import { Trans } from "@lingui/react";
 import * as NextScript from "next/script";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function OnVerifyRefreshKeyView({ onVerify, refreshKey = 0 }) {
   let divRef = React.useRef(null),
     [state, setState] = React.useState(!1),
@@ -52,7 +54,7 @@ export function OnVerifyRefreshKeyView({ onVerify, refreshKey = 0 }) {
     return () => turnstile.remove(value);
   }, [onVerify, state, refreshKey, state2]),
   NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY) ? (
-    <div className="w-full min-w-0">
+    <Stack fullWidth minZero>
       <NextScript.default
         src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
         onLoad={() => setState(!0)}
@@ -64,14 +66,14 @@ export function OnVerifyRefreshKeyView({ onVerify, refreshKey = 0 }) {
       />
       <div ref={divRef} />
       {text ? (
-        <p role="alert" className="mt-2 text-sm text-red-500">
+        <Text as="p" role="alert" tone="error" scale="sm" className="mt-2">
           {"load" === text ? <Trans id="cPEOrV" /> : <Trans id="22Z-iM" />}
-        </p>
+        </Text>
       ) : null}
-    </div>
+    </Stack>
   ) : (
-    <p role="alert" className="text-sm text-red-500">
+    <Text as="p" role="alert" tone="error" scale="sm">
       <Trans id="jzSaYE" />
-    </p>
+    </Text>
   );
 }

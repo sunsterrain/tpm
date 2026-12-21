@@ -7,7 +7,6 @@ import { joinClassNames } from "../ChatUtilities.jsx";
 import { Transition } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import * as React from "react";
-import { ChatRightPanelResizeButton } from "../components/layout/ChatRightPanelResizeButton.jsx";
 export function ChatRightPanelView({ open, children, maxWidth }) {
   let [chatRightPanelWidth, setChatRightPanelWidth] =
       useChatRightPanelWidth(null),
@@ -76,7 +75,8 @@ export function ChatRightPanelView({ open, children, maxWidth }) {
           null !== state2 ? "!transition-none select-none" : "",
         )}
       >
-        <ChatRightPanelResizeButton
+        <div
+          data-element-id="chat-right-panel-resize-button"
           role="separator"
           aria-label={i18n._({
             id: "EOU1hb",
@@ -86,6 +86,7 @@ export function ChatRightPanelView({ open, children, maxWidth }) {
           aria-valuemax={Math.round(number)}
           aria-valuenow={callbackResult}
           tabIndex={open ? 0 : -1}
+          className="absolute inset-y-0 start-0 z-20 hidden w-1.5 touch-none cursor-col-resize lg:block hover:bg-blue-500/50 focus-visible:bg-blue-500/50 focus-visible:outline-none"
           onPointerDown={(event) => {
             if (0 !== event.button) return;
             event.preventDefault();

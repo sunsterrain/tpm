@@ -3,11 +3,9 @@ import "../ChatPage.jsx";
 import { KeyAngledIcon } from "../icons/ReactIconsThreeGlyphPack.jsx";
 import { AppDialog } from "../Dialog.jsx";
 import { Trans } from "@lingui/react";
-import { CenteredHeading } from "../components/text/Headings.jsx";
-import { RedText } from "../components/text/Text.jsx";
-import { CustomLicenseReminderBuyButton } from "../components/buttons/CustomLicenseReminderBuyButton.jsx";
-import { CustomLicenseReminderEnterKeyButton } from "../components/buttons/CustomLicenseReminderEnterKeyButton.jsx";
-import { CustomLicenseReminderLaterButton } from "../components/buttons/CustomLicenseReminderLaterButton.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function CustomLicenseReminderDialogView({
   open,
   setOpen,
@@ -34,54 +32,96 @@ export function CustomLicenseReminderDialogView({
       }}
       showCloseButton={false}
     >
-      <CenteredHeading>
+      <Text as="h2" scale="xl" weight="bold" layout="center">
         <Trans id="R0g4gG" />
-      </CenteredHeading>
-      <p className="my-4 text-sm text-center">
+      </Text>
+      <Text as="p" scale="sm" layout="center" className="my-4">
         <b>
           <Trans
             id="pKmr0j"
             components={{
-              0: <RedText />,
+              0: <Text as="span" tone="error" />,
             }}
           />
         </b>
-      </p>
-      <div className="my-4 text-center flex items-center justify-center flex-wrap gap-2">
-        <CustomLicenseReminderBuyButton
+      </Text>
+      <Stack
+        layout="wrap"
+        align="center"
+        justify="center"
+        gap="2"
+        textAlign="center"
+        className="my-4"
+      >
+        <Button
+          data-element-id="custom-license-reminder-buy-button"
           onClick={() => {
             0 === count && setOpen(false);
             setTimeout(() => {
               setOpenBuy(true);
             }, 1);
           }}
+          rounded="md"
+          weight="medium"
+          layout="inlineRow"
+          gap="space1"
+          focusRing
+          scale="sm"
+          padding="md"
+          border
+          className="border-transparent shadow-sm text-white bg-green-600 hover:bg-green-700 focus:ring-green-500 disabled:bg-gray-500"
         >
           <span>
             {"→ "}
             <Trans id="5B9kHs" />
           </span>
-        </CustomLicenseReminderBuyButton>
-      </div>
-      <p className="mt-4 text-xs text-center">
+        </Button>
+      </Stack>
+      <Text as="p" scale="xs" layout="center" className="mt-4">
         <Trans id="Wkdy65" />
-      </p>
-      <div className="my-2 text-center flex items-center justify-center flex-wrap gap-2">
-        <CustomLicenseReminderEnterKeyButton
+      </Text>
+      <Stack
+        layout="wrap"
+        align="center"
+        justify="center"
+        gap="2"
+        textAlign="center"
+        className="my-2"
+      >
+        <Button
+          data-element-id="custom-license-reminder-enter-key-button"
           onClick={() => {
             0 === count && setOpen(false);
             setTimeout(() => {
               setOpenLicenseKey(true);
             }, 1);
           }}
+          variant="primaryFlat"
+          rounded="md"
+          weight="medium"
+          layout="inlineRow"
+          gap="space1"
+          focusRing
+          scale="sm"
+          padding="md"
+          border
+          className="border-transparent shadow-sm focus:ring-blue-500 disabled:bg-gray-500"
         >
           <KeyAngledIcon className="w-4 h-4" />
           <span>
             <Trans id="IRwH-C" />
           </span>
-        </CustomLicenseReminderEnterKeyButton>
-      </div>
-      <div className="mt-4 text-center flex items-center justify-center space-x-2">
-        <CustomLicenseReminderLaterButton
+        </Button>
+      </Stack>
+      <Stack
+        layout="row"
+        align="center"
+        justify="center"
+        textAlign="center"
+        className="mt-4 space-x-2"
+      >
+        <Button
+          data-element-id="custom-license-reminder-later-button"
           onClick={() => {
             setOpen(false);
             setTimeout(() => {
@@ -89,6 +129,14 @@ export function CustomLicenseReminderDialogView({
             }, 1);
           }}
           disabled={count > 0}
+          variant="field"
+          rounded="md"
+          weight="medium"
+          layout="inlineRow"
+          gap="space1"
+          focusRing
+          scale="sm"
+          padding="md"
         >
           <span>
             <Trans
@@ -98,8 +146,8 @@ export function CustomLicenseReminderDialogView({
               }}
             />
           </span>
-        </CustomLicenseReminderLaterButton>
-      </div>
+        </Button>
+      </Stack>
     </AppDialog>
   );
 }

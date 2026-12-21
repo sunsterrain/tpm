@@ -48,16 +48,10 @@ import { AgentEditor } from "./AgentEditor.jsx";
 import { AgentsMobileCategoryItemView } from "./AgentsMobileCategoryItemView.jsx";
 import "./AgentsEmptyCreateButtonView.jsx";
 import { TrainingExamples } from "./TrainingExamples.jsx";
-import { LargeHeading } from "../components/text/Headings.jsx";
-import { ScreenReaderOnly } from "../components/text/Text.jsx";
-import { AgentsImportJsonMenuItem } from "../components/buttons/AgentsImportJsonMenuItem.jsx";
-import { CharacterListHeader } from "../components/layout/CharacterListHeader.jsx";
-import { CreateChatacter2 } from "../components/buttons/CreateChatacter2.jsx";
-import { StickyAgentHeaderMobile } from "../components/layout/StickyAgentHeaderMobile.jsx";
-import { CreateChatacter } from "../components/buttons/CreateChatacter.jsx";
-import { Column4 } from "../components/layout/Column.jsx";
-import { SaveAiCharacterChangesButton } from "../components/buttons/SaveAiCharacterChangesButton.jsx";
-import { AgentsHistoryVersionCancelButton } from "../components/buttons/AgentsHistoryVersionCancelButton.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { SaveAiCharacterChangesButton } from "../components/common/SaveAiCharacterChangesButton.jsx";
 export function AgentLibrary({
   onCharacterSelected,
   systemCharacters,
@@ -336,12 +330,12 @@ export function AgentLibrary({
     ),
     callback3 = ({ className }) => (
       <div className={className}>
-        <LargeHeading>
+        <Text as="h2" scale="xl3" weight="bold">
           <Trans id="8Uv5e6" />
-        </LargeHeading>
-        <p className="text-gray-500 text-sm">
+        </Text>
+        <Text as="p" tone="captionGray" scale="sm">
           <Trans id="AP0pC3" />
-        </p>
+        </Text>
       </div>
     ),
     callback4 = ({ className }) => (
@@ -448,9 +442,9 @@ export function AgentLibrary({
           className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors p-2.5 rounded-xl rounded-s-none border-s border-black border-opacity-40 inline-flex justify-center items-center gap-2 overflow-hidden text-white bg-blue-600 hover:bg-blue-600/80 active:bg-blue-600/75 focus-visible:outline-blue-600 h-10"
           disabled={isDisabled}
         >
-          <ScreenReaderOnly>
+          <Text as="span" srOnly>
             <Trans id="aR3Jrq" />
-          </ScreenReaderOnly>
+          </Text>
           <ChevronDownIcon className="w-6 h-6" aria-hidden="true" />
         </MenuButton>
         <MenuItems
@@ -460,7 +454,14 @@ export function AgentLibrary({
         >
           <div className="p-1">
             <MenuItem>
-              <AgentsImportJsonMenuItem
+              <Button
+                data-element-id="agents-import-json-menu-item"
+                layout="row"
+                gap="2"
+                scale="sm"
+                padding="md"
+                wrap="nowrap"
+                className="rounded-[5px] text-slate-900 justify-end hover:bg-slate-100 dark:text-white dark:hover:bg-white/20"
                 onClick={handleClick2}
                 disabled={isDisabled}
               >
@@ -471,7 +472,7 @@ export function AgentLibrary({
                 ) : (
                   <Trans id="Owtkdq" />
                 )}
-              </AgentsImportJsonMenuItem>
+              </Button>
             </MenuItem>
           </div>
         </MenuItems>
@@ -547,21 +548,45 @@ export function AgentLibrary({
         </div>
       ) : (
         <div>
-          <CharacterListHeader>
+          <div
+            data-element-id="character-list-header"
+            className="z-10 px-6 py-4 hidden lg:flex items-center justify-between gap-5 lg:sticky top-0 bg-white dark:bg-[--main-dark-color]"
+          >
             {callback3({
               className: "space-y-1",
             })}
-            <div className="flex gap-2">
+            <Stack layout="row" gap="2">
               {callback4({
                 className: "relative w-full",
               })}
               {isChatFeatureEnabledResult ? (
-                <div className="antialiased rounded-xl flex justify-start items-center">
-                  <CreateChatacter2 onClick={() => setShowAddCharacter(true)}>
+                <Stack
+                  layout="row"
+                  align="center"
+                  justify="start"
+                  rounded="xl"
+                  className="antialiased"
+                >
+                  <Button
+                    data-element-id="create-chatacter"
+                    onClick={() => setShowAddCharacter(true)}
+                    variant="solid"
+                    rounded="xl"
+                    weight="semibold"
+                    layout="inlineCenter"
+                    gap="2"
+                    transition="colors"
+                    scale="sm"
+                    padding="wide"
+                    align="center"
+                    wrap="nowrap"
+                    outlineOffset
+                    className="py-2.5 sm:text-base leading-normal rounded-e-none h-10"
+                  >
                     <Trans id="1DAtaq" />
-                  </CreateChatacter2>
+                  </Button>
                   {callback6()}
-                </div>
+                </Stack>
               ) : null}
               {isChatFeatureEnabledResult2 ? (
                 <ThemedButton
@@ -570,34 +595,58 @@ export function AgentLibrary({
                   type="button"
                   theme="slate"
                 >
-                  <span className="whitespace-nowrap">
+                  <Text as="span" nowrap>
                     <Trans id="kxIENU" />
-                  </span>
+                  </Text>
                 </ThemedButton>
               ) : null}
-            </div>
-          </CharacterListHeader>
+            </Stack>
+          </div>
           {callback3({
             className: "block lg:hidden px-6 pt-4 space-y-1",
           })}
-          <StickyAgentHeaderMobile>
-            <div className="justify-between flex gap-2 flex-wrap">
+          <div
+            data-element-id="sticky-agent-header-mobile"
+            className="block lg:hidden px-6 pt-4 pb-1.5 lg:py-4 bg-white dark:bg-[--main-dark-color] sticky top-0 w-full z-10 space-y-2"
+          >
+            <Stack layout="wrap" justify="between" gap="2">
               {callback4({
                 className: "relative grow w-full",
               })}
               {isChatFeatureEnabledResult || isChatFeatureEnabledResult2 ? (
-                <div className="justify-end flex gap-2 flex-1">
+                <Stack layout="row" justify="end" gap="2" grow>
                   {isChatFeatureEnabledResult ? (
-                    <div className="antialiased rounded-xl flex justify-start items-center w-full sm:w-fit">
-                      <CreateChatacter
+                    <Stack
+                      layout="row"
+                      align="center"
+                      justify="start"
+                      fullWidth
+                      rounded="xl"
+                      className="antialiased sm:w-fit"
+                    >
+                      <Button
+                        data-element-id="create-chatacter"
                         onClick={() => setShowAddCharacter(true)}
+                        variant="solid"
+                        rounded="xl"
+                        weight="semibold"
+                        layout="inlineCenter"
+                        gap="2"
+                        fullWidth
+                        transition="colors"
+                        scale="sm"
+                        padding="wide"
+                        align="center"
+                        wrap="nowrap"
+                        outlineOffset
+                        className="py-2.5 sm:text-base leading-normal rounded-e-none flex-grow self-stretch h-10"
                       >
                         <span>
                           <Trans id="1DAtaq" />
                         </span>
-                      </CreateChatacter>
+                      </Button>
                       {callback6()}
-                    </div>
+                    </Stack>
                   ) : null}
                   {isChatFeatureEnabledResult2 ? (
                     <ThemedButton
@@ -606,14 +655,14 @@ export function AgentLibrary({
                       type="button"
                       theme="slate"
                     >
-                      <span className="whitespace-nowrap">
+                      <Text as="span" nowrap>
                         <Trans id="kxIENU" />
-                      </span>
+                      </Text>
                     </ThemedButton>
                   ) : null}
-                </div>
+                </Stack>
               ) : null}
-            </div>
+            </Stack>
             {value5 || !flag ? null : (
               <AgentsMobileCategoryItemView
                 items={items7}
@@ -621,7 +670,7 @@ export function AgentLibrary({
                 selectedCategory={selectedCategory}
               />
             )}
-          </StickyAgentHeaderMobile>
+          </div>
           {renderStaticCategoryNavigation({
             em: value5,
             F: flag,
@@ -707,13 +756,13 @@ export function AgentLibrary({
       >
         <div className="min-h-screen">
           {state ? (
-            <Column4>
+            <Stack layout="column" gap="4">
               <TrainingExamples
                 character={state.data}
                 showKnowledgeBaseSection={true}
                 allModels={allModels}
               />
-              <div className="flex gap-2 justify-center">
+              <Stack layout="row" justify="center" gap="2">
                 {state.id === historyVersions[0]?.id ? (
                   <SaveAiCharacterChangesButton
                     onClick={() => {
@@ -763,19 +812,21 @@ export function AgentLibrary({
                         <Trans id="vHfdKp" />
                       </span>
                     </SaveAiCharacterChangesButton>
-                    <AgentsHistoryVersionCancelButton
+                    <button
+                      data-element-id="agents-history-version-cancel-button"
                       onClick={() => {
                         setState(null);
                       }}
+                      className="-me-2 sm:me-0 aspect-square h-fit sm:h-auto sm:aspect-auto inline-flex items-center p-2 sm:px-4 sm:py-2 border border-transparent text-sm font-medium rounded-md text-gray-900 sm:bg-gray-200 dark:text-white hover:bg-gray-300 dark:sm:bg-gray-700 dark:hover:bg-gray-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-600 disabled:bg-gray-100 dark:disabled:bg-gray-800 disabled:cursor-not-allowed dark:focus-visible:ring-offset-black transition-colors whitespace-nowrap gap-1"
                     >
                       <span>
                         <Trans id="dEgA5A" />
                       </span>
-                    </AgentsHistoryVersionCancelButton>
+                    </button>
                   </ReactJsxRuntime.Fragment>
                 )}
-              </div>
-            </Column4>
+              </Stack>
+            </Stack>
           ) : null}
         </div>
       </AppDialog>

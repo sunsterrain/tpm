@@ -14,8 +14,9 @@ import {
 } from "../ui/AccountFormStyles.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import { Stack2, Stack4 } from "../components/layout/Stack.jsx";
-import { WrappingRow2 } from "../components/layout/Row.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function PluginsOauthDocsLinkView({
   oauthConfig,
   onUpdated,
@@ -87,7 +88,7 @@ export function PluginsOauthDocsLinkView({
         </div>
       ) : null}
       {sharedOAuthConnections?.length > 0 ? (
-        <Stack2>
+        <Stack space="2">
           <label className={FIELD_LABEL_CLASS}>
             <Trans id="8rcG6m" />
           </label>
@@ -108,18 +109,18 @@ export function PluginsOauthDocsLinkView({
               })),
             ]}
           />
-        </Stack2>
+        </Stack>
       ) : null}
-      <Stack4>
-        <label className="block space-y-2">
-          <span className="block">
+      <Stack space="4">
+        <FieldLabel layout="block" spaceY="2">
+          <Text as="span" block>
             <span className={FIELD_LABEL_CLASS}>
               <Trans id="WyzrCD" />
             </span>
             <span className={JoinClassNames(MUTED_TEXT_CLASS, "block mt-1")}>
               <Trans id="vTNv5F" />
             </span>
-          </span>
+          </Text>
           <StyledTextInput
             data-element-id="plugins-oauth-authorization-url-input"
             placeholder="https://example.com/oauth/authorize"
@@ -127,9 +128,9 @@ export function PluginsOauthDocsLinkView({
             value={value4}
             onChange={(event) => setValue4(event.target.value)}
           />
-        </label>
-        <label className="block space-y-2">
-          <span className="block">
+        </FieldLabel>
+        <FieldLabel layout="block" spaceY="2">
+          <Text as="span" block>
             <span className={FIELD_LABEL_CLASS}>
               <Trans id="vWNv6D" />
             </span>
@@ -153,7 +154,7 @@ export function PluginsOauthDocsLinkView({
                 />
               </span>
             ) : null}
-          </span>
+          </Text>
           <StyledTextInput
             data-element-id="plugins-oauth-token-url-input"
             placeholder="https://example.com/oauth/token"
@@ -161,16 +162,16 @@ export function PluginsOauthDocsLinkView({
             value={value3}
             onChange={(event) => setValue3(event.target.value)}
           />
-        </label>
-        <label className="block space-y-2">
-          <span className="block">
+        </FieldLabel>
+        <FieldLabel layout="block" spaceY="2">
+          <Text as="span" block>
             <span className={FIELD_LABEL_CLASS}>
               <Trans id="IbYr_u" />
             </span>
             <span className={JoinClassNames(MUTED_TEXT_CLASS, "block mt-1")}>
               <Trans id="O6y01T" />
             </span>
-          </span>
+          </Text>
           <PrefixedSelect
             data-element-id="plugins-oauth-content-type-select"
             disabled={isDisabled}
@@ -181,16 +182,16 @@ export function PluginsOauthDocsLinkView({
               label: labelMsg ? i18n._(labelMsg) : rest.label,
             }))}
           />
-        </label>
-        <label className="block space-y-2">
-          <span className="block">
+        </FieldLabel>
+        <FieldLabel layout="block" spaceY="2">
+          <Text as="span" block>
             <span className={FIELD_LABEL_CLASS}>
               <Trans id="N_rFzD" />
             </span>
             <span className={JoinClassNames(MUTED_TEXT_CLASS, "block mt-1")}>
               <Trans id="86dQmw" />
             </span>
-          </span>
+          </Text>
           <StyledTextInput
             data-element-id="plugins-oauth-scope-input"
             placeholder="openid email profile"
@@ -198,16 +199,16 @@ export function PluginsOauthDocsLinkView({
             value={value}
             onChange={(event) => setValue(event.target.value)}
           />
-        </label>
-        <label className="block space-y-2">
-          <span className="block">
+        </FieldLabel>
+        <FieldLabel layout="block" spaceY="2">
+          <Text as="span" block>
             <span className={FIELD_LABEL_CLASS}>
               <Trans id="eF9mAH" />
             </span>
             <span className={JoinClassNames(MUTED_TEXT_CLASS, "block mt-1")}>
               <Trans id="hFoJs-" />
             </span>
-          </span>
+          </Text>
           <StyledTextInput
             data-element-id="plugins-oauth-access-type-input"
             placeholder="offline"
@@ -215,16 +216,16 @@ export function PluginsOauthDocsLinkView({
             onChange={(event) => setValue5(event.target.value)}
             disabled={isDisabled}
           />
-        </label>
-        <label className="block space-y-2">
-          <span className="block">
+        </FieldLabel>
+        <FieldLabel layout="block" spaceY="2">
+          <Text as="span" block>
             <span className={FIELD_LABEL_CLASS}>
               <Trans id="W9uQXX" />
             </span>
             <span className={JoinClassNames(MUTED_TEXT_CLASS, "block mt-1")}>
               <Trans id="0xdQjs" />
             </span>
-          </span>
+          </Text>
           <StyledTextInput
             data-element-id="plugins-oauth-prompt-input"
             placeholder="consent"
@@ -232,8 +233,8 @@ export function PluginsOauthDocsLinkView({
             onChange={(event) => setValue6(event.target.value)}
             disabled={isDisabled}
           />
-        </label>
-      </Stack4>
+        </FieldLabel>
+      </Stack>
       {sharedOAuthConnectionID !== state ||
       (matches &&
         (value !== oauthConfig?.scopes ||
@@ -242,7 +243,7 @@ export function PluginsOauthDocsLinkView({
           value4 !== oauthConfig?.authorizationURL ||
           value5 !== oauthConfig?.accessType ||
           value6 !== oauthConfig?.prompt)) ? (
-        <WrappingRow2>
+        <Stack layout="wrap" align="center" gap="2">
           <ThemedButton
             data-element-id="plugins-oauth-save-button"
             onClick={() => {
@@ -286,7 +287,7 @@ export function PluginsOauthDocsLinkView({
               <Trans id="3EbjfR" />
             </span>
           </ThemedButton>
-        </WrappingRow2>
+        </Stack>
       ) : null}
     </div>
   );

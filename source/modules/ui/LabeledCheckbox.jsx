@@ -1,5 +1,6 @@
 import { JoinClassNames } from "./JoinClassNames.jsx";
 import "react/jsx-runtime";
+import { Text } from "../components/ui/Text.jsx";
 export function LabeledCheckbox({
   checked,
   onChange,
@@ -40,9 +41,9 @@ export function LabeledCheckbox({
         >
           {label2}
           {description ? (
-            <span className="text-slate-600 text-sm font-normal dark:text-slate-400">
+            <Text as="span" tone="body" scale="sm" className="font-normal">
               {description}
-            </span>
+            </Text>
           ) : null}
         </span>
       ) : null}

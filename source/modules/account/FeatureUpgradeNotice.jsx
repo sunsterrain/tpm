@@ -1,6 +1,5 @@
 import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
-import { FeatureNotAvailableBuyButton } from "../components/buttons/FeatureNotAvailableBuyButton.jsx";
 function FeatureUpgradeNotice({ name }) {
   let { _: _ } = useLingui();
   return (
@@ -16,11 +15,13 @@ function FeatureUpgradeNotice({ name }) {
         }}
       />
       {"."}{" "}
-      <FeatureNotAvailableBuyButton
+      <button
+        data-element-id="feature-not-available-buy-button"
         onClick={() => document.getElementById("nav-buy-button").click()}
+        className="underline"
       >
         <Trans id="HPC6Gz" />
-      </FeatureNotAvailableBuyButton>
+      </button>
       .
     </div>
   );

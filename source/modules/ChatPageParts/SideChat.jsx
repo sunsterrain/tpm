@@ -4,8 +4,8 @@ import { EmbeddedChat } from "../chat/EmbeddedChat.jsx";
 import { useAttachmentViewer } from "../chat/AttachmentAndImageViewer.jsx";
 import { i18n } from "@lingui/core";
 import * as React from "react";
-import { SideChatWindow } from "../components/layout/SideChatWindow.jsx";
-import { SideChatCloseButton } from "../components/buttons/SideChatCloseButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function SideChat({
   question,
   position,
@@ -81,13 +81,15 @@ export function SideChat({
 
 `;
   return (
-    <SideChatWindow
+    <div
+      data-element-id="side-chat-window"
       style={{
         left: `${state.x}px`,
         top: `${state.y}px`,
         width: `${record.width}px`,
         height: `${record.height}px`,
       }}
+      className="fixed bg-white border border-gray-300 rounded-2xl shadow-lg z-[200] overflow-hidden flex items-center justify-center flex-col dark:bg-black dark:border-gray-600"
     >
       <div
         onMouseDown={(event) => {
@@ -99,26 +101,33 @@ export function SideChat({
         }}
         className="cursor-move select-none px-4 py-4 bg-gray-50 border-b border-gray-200 rounded-t-xl flex items-center justify-center relative shrink-0 w-full dark:bg-gray-900 dark:border-gray-700"
       >
-        <div className="flex gap-1">
+        <Stack layout="row" gap="1">
           <div className="w-1 h-1 rounded-full bg-gray-400" />
           <div className="w-1 h-1 rounded-full bg-gray-400" />
           <div className="w-1 h-1 rounded-full bg-gray-400" />
-        </div>
+        </Stack>
         {onClose && (
-          <SideChatCloseButton
+          <Button
+            data-element-id="side-chat-close-button"
             onClick={(event) => {
               event.stopPropagation();
               onClose();
             }}
+            rounded="full"
+            transition="colors"
+            padding="icon"
+            cursor="pointer"
+            position="absolute"
+            className="end-2 top-1/2 -translate-y-1/2 hover:bg-gray-200 dark:hover:bg-gray-700"
             aria-label={i18n._({
               id: "yz7wBu",
             })}
           >
             <CloseIcon />
-          </SideChatCloseButton>
+          </Button>
         )}
       </div>
-      <div className="text-sm grow w-full">
+      <Stack fullWidth textSize="sm" className="grow">
         <EmbeddedChat
           maxHeight={`${record.height - 40}px`}
           defaultModel={modelID}
@@ -136,7 +145,7 @@ export function SideChat({
             onClose();
           }}
         />
-      </div>
+      </Stack>
       <div
         onMouseDown={(event) => {
           event.stopPropagation();
@@ -155,6 +164,6 @@ export function SideChat({
       >
         <FillSecondaryfillView4 className="scale-x-[-1] scale-y-[-1]" />
       </div>
-    </SideChatWindow>
+    </div>
   );
 }

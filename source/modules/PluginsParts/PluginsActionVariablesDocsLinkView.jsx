@@ -22,7 +22,7 @@ import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { Stack2, Stack4 } from "../components/layout/Stack.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function PluginsActionVariablesDocsLinkView({
   onDelete,
   onFieldChange,
@@ -113,8 +113,13 @@ export function PluginsActionVariablesDocsLinkView({
       </div>
       {hideDetails ? null : (
         <ReactJsxRuntime.Fragment>
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
-            <div className="shrink-0 w-full sm:w-40 space-y-2">
+          <Stack
+            layout="column"
+            align="stretch"
+            gap="3"
+            className="sm:flex-row sm:items-end"
+          >
+            <Stack space="2" fullWidth noShrink className="sm:w-40">
               <div className={FIELD_LABEL_CLASS}>
                 <Trans id="bHXYoC" />
               </div>
@@ -130,8 +135,8 @@ export function PluginsActionVariablesDocsLinkView({
                 }}
                 options={httpMethodOptions}
               />
-            </div>
-            <div className="w-full min-w-0 space-y-2">
+            </Stack>
+            <Stack space="2" fullWidth minZero>
               <div className={FIELD_LABEL_CLASS}>
                 <Trans id="T3juzf" />
               </div>
@@ -145,10 +150,10 @@ export function PluginsActionVariablesDocsLinkView({
                 }}
                 disabled={isDisabled || readOnly}
               />
-            </div>
-          </div>
-          <Stack4>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            </Stack>
+          </Stack>
+          <Stack space="4">
+            <Stack layout="wrap" align="center" className="gap-x-6 gap-y-2">
               <LabeledCheckbox
                 data-element-id="plugins-action-headers-checkbox"
                 checked={!!httpAction.hasHeaders}
@@ -187,9 +192,9 @@ export function PluginsActionVariablesDocsLinkView({
                 labelClassName="text-sm"
                 label={<Trans id="QGP6it" />}
               />
-            </div>
+            </Stack>
             {httpAction.hasHeaders ? (
-              <Stack2>
+              <Stack space="2">
                 <div className={FIELD_LABEL_CLASS}>
                   <Trans id="ArNNAV" />
                 </div>
@@ -205,10 +210,10 @@ export function PluginsActionVariablesDocsLinkView({
                   }}
                   disabled={isDisabled || readOnly}
                 />
-              </Stack2>
+              </Stack>
             ) : null}
             {httpAction.hasBody ? (
-              <Stack2>
+              <Stack space="2">
                 <div className={FIELD_LABEL_CLASS}>
                   <Trans id="yWOswz" />
                 </div>
@@ -224,10 +229,10 @@ export function PluginsActionVariablesDocsLinkView({
                   }}
                   disabled={isDisabled || readOnly}
                 />
-              </Stack2>
+              </Stack>
             ) : null}
             {httpAction.hasBody ? (
-              <Stack2>
+              <Stack space="2">
                 <div>
                   <div className={FIELD_LABEL_CLASS}>
                     <Trans id="dZjnSE" />
@@ -245,10 +250,10 @@ export function PluginsActionVariablesDocsLinkView({
                   disabled={isDisabled || readOnly}
                   options={requestBodyFormatOptions}
                 />
-              </Stack2>
+              </Stack>
             ) : null}
             {httpAction.hasResultTransform ? (
-              <Stack2>
+              <Stack space="2">
                 <div>
                   <div className={FIELD_LABEL_CLASS}>
                     <Trans id="gF9SeK" />
@@ -265,8 +270,13 @@ export function PluginsActionVariablesDocsLinkView({
                     </a>
                   </div>
                 </div>
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-start gap-3">
-                  <div className="shrink-0 w-full sm:w-64 space-y-2">
+                <Stack
+                  layout="column"
+                  align="stretch"
+                  gap="3"
+                  className="sm:flex-row sm:items-start"
+                >
+                  <Stack space="2" fullWidth noShrink className="sm:w-64">
                     <div className={FIELD_LABEL_CLASS}>
                       <Trans id="k-M-xc" />
                     </div>
@@ -287,9 +297,9 @@ export function PluginsActionVariablesDocsLinkView({
                         }),
                       )}
                     />
-                  </div>
+                  </Stack>
                   {httpAction.resultTransform?.engine === "jmes" ? (
-                    <div className="w-full min-w-0 space-y-2">
+                    <Stack space="2" fullWidth minZero>
                       <label className={FIELD_LABEL_CLASS}>
                         <Trans id="JToDwi" />
                       </label>
@@ -305,9 +315,9 @@ export function PluginsActionVariablesDocsLinkView({
                         }}
                         disabled={isDisabled || readOnly}
                       />
-                    </div>
+                    </Stack>
                   ) : httpAction.resultTransform?.engine === "handlebars" ? (
-                    <div className="w-full min-w-0 space-y-2">
+                    <Stack space="2" fullWidth minZero>
                       <label className={FIELD_LABEL_CLASS}>
                         <Trans id="lHk6rb" />
                       </label>
@@ -324,16 +334,16 @@ export function PluginsActionVariablesDocsLinkView({
                         }}
                         disabled={isDisabled || readOnly}
                       />
-                    </div>
+                    </Stack>
                   ) : null}
-                </div>
-              </Stack2>
+                </Stack>
+              </Stack>
             ) : null}
-          </Stack4>
+          </Stack>
         </ReactJsxRuntime.Fragment>
       )}
       {isChecked ? (
-        <Stack2>
+        <Stack space="2">
           <div className={FIELD_LABEL_CLASS}>
             <Trans id="cQfI46" />
           </div>
@@ -349,9 +359,9 @@ export function PluginsActionVariablesDocsLinkView({
             }}
             disabled={isDisabled}
           />
-        </Stack2>
+        </Stack>
       ) : null}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+      <Stack layout="wrap" align="center" className="gap-x-4 gap-y-2">
         <ThemedButton
           data-element-id="plugins-action-test-button"
           onClick={() => {
@@ -392,9 +402,9 @@ export function PluginsActionVariablesDocsLinkView({
           labelClassName="text-sm"
           label={<Trans id="QfjSf_" />}
         />
-      </div>
+      </Stack>
       {state ? (
-        <Stack2>
+        <Stack space="2">
           {state.error ? (
             <div className="text-sm font-semibold text-red-600 dark:text-red-400">
               <Trans id="sCG3Yu" />
@@ -429,7 +439,7 @@ export function PluginsActionVariablesDocsLinkView({
               readOnly={true}
             />
           )}
-        </Stack2>
+        </Stack>
       ) : null}
     </div>
   );

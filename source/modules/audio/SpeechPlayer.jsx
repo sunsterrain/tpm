@@ -51,9 +51,9 @@ let useOpenAISpeechVoice = LocalState("useOpenAISpeechVoice");
 let useOpenAISpeechModel = LocalState("useOpenAISpeechModel");
 let useOpenAISpeechSpeed = LocalState("useOpenAISpeechSpeed");
 import { OpenAISpeechPlayer } from "./SpeechPlayerParts/OpenAISpeechPlayer.jsx";
-import { InMessagePlayButton } from "../components/buttons/InMessagePlayButton.jsx";
-import { AudioControlSettingsButton } from "../components/buttons/AudioControlSettingsButton.jsx";
-import { ScreenReaderOnly } from "../components/text/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Text } from "../components/ui/Text.jsx";
 let useSpeechSource = LocalState("useSpeechSource");
 let useElevenAPIKey2 = LocalState("useElevenAPIKey");
 let useOpenAISpeechVoice2 = LocalState("useOpenAISpeechVoice");
@@ -157,14 +157,26 @@ let SpeechPlayer = React.forwardRef(function (
     play: handleClick,
   }));
   return (
-    <div className="flex items-center justify-start gap-2 flex-wrap w-full group">
+    <Stack
+      layout="wrap"
+      align="center"
+      justify="start"
+      gap="2"
+      fullWidth
+      className="group"
+    >
       {flag ? null : (
-        <InMessagePlayButton onClick={handleClick} type="submit">
+        <button
+          data-element-id="in-message-play-button"
+          onClick={handleClick}
+          type="submit"
+          className="dark:border-slate-600 dark:text-white dark:hover:bg-white/5 dark:active:bg-white/10 hover:bg-slate-900/20 active:bg-slate-900/25 focus-visible:outline-offset-4 focus-visible:outline-slate-500 text-slate-900 tts-play-button ps-2.5 pe-3.5 h-9 rounded-lg border border-slate-400 text-center text-sm font-semibold leading-5 flex items-center justify-center gap-x-1.5 transition-all"
+        >
           <PlayIcon className="w-[18px] h-[18px] shrink-0" />
           <span>
             <Trans id="T91vKp" />
           </span>
-        </InMessagePlayButton>
+        </button>
       )}
       {"browser" === speechSource2 ? (
         flag ? (
@@ -202,14 +214,23 @@ let SpeechPlayer = React.forwardRef(function (
       ) : null}
       {state ? <div className="text-red-500">{state}</div> : null}
       {onSettingClick ? (
-        <AudioControlSettingsButton onClick={onSettingClick}>
-          <ScreenReaderOnly>
+        <Button
+          data-element-id="audio-control-settings-button"
+          onClick={onSettingClick}
+          variant="menu"
+          slateOutline
+          rounded="lg"
+          layout="inlineCenter"
+          box="9"
+          className="focus-visible:outline-offset-4 group-hover:inline-flex sm:hidden"
+        >
+          <Text as="span" srOnly>
             <Trans id="Tz0i8g" />
-          </ScreenReaderOnly>
+          </Text>
           <SettingsGearIcon className="w-5 h-5" />
-        </AudioControlSettingsButton>
+        </Button>
       ) : null}
-    </div>
+    </Stack>
   );
 });
 export {

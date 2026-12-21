@@ -1,6 +1,7 @@
 import { OpenInSquareIcon } from "../../icons/OpenInSquareIcon.jsx";
 import { u, getHostname } from "../ArtifactCardsAndSearchSources.jsx";
 import { IsHttpUrl } from "../../state/IsHttpUrl.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
 export function WebSearchSourcesListView({
   sources,
   compact = false,
@@ -85,7 +86,7 @@ export function WebSearchSourcesListView({
                   <span className={compact ? "w-4 h-4" : "w-5 h-5"} />
                 )}
               </div>
-              <div className="min-w-0 flex-1">
+              <Stack grow minZero>
                 <div
                   className={u(
                     "font-medium text-gray-900 dark:text-white truncate",
@@ -97,7 +98,7 @@ export function WebSearchSourcesListView({
                 <div className="text-xs text-gray-500 dark:text-gray-400 truncate">
                   {hostname || url}
                 </div>
-              </div>
+              </Stack>
               {compact ? null : (
                 <div className="flex-none ms-auto mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity text-gray-400 dark:text-gray-500">
                   <OpenInSquareIcon className="w-4 h-4" />

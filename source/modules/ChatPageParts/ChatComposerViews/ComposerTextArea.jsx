@@ -13,8 +13,7 @@ import ReactTextareaAutosizeReactTextareaAutosize from "react-textarea-autosize"
 import { ChatSearch } from "../ChatSearch.jsx";
 import { AgentCombobox } from "../AgentCombobox.jsx";
 import { PromptCombobox } from "../PromptCombobox.jsx";
-import { InlineCharacterLabel } from "../../components/layout/InlineCharacterLabel.jsx";
-import { ChatInputRemoveAgentButton } from "../../components/buttons/ChatInputRemoveAgentButton.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
 export function renderComposerTextArea({
   inert,
   character,
@@ -89,8 +88,18 @@ export function renderComposerTextArea({
       inert={inert}
     >
       {character ? (
-        <InlineCharacterLabel>
-          <div className="flex items-center justify-start gap-2 w-full p-2">
+        <div
+          data-element-id="inline-character-label"
+          className="text-sm text-slate-600 dark:text-slate-400 pb-0.5 rounded-t-xl flex space-x-1 w-full truncate -mb-1 bg-slate-100 dark:bg-slate-950"
+        >
+          <Stack
+            layout="row"
+            align="center"
+            justify="start"
+            gap="2"
+            fullWidth
+            padding="2"
+          >
             <ResolvedImageAndCharacterAvatar
               character={character}
               size="rounded-small"
@@ -106,16 +115,18 @@ export function renderComposerTextArea({
                 }}
               />
             </span>
-          </div>
-          <ChatInputRemoveAgentButton
+          </Stack>
+          <button
+            data-element-id="chat-input-remove-agent-button"
             aria-label={i18n._({
               id: "WEzOdk",
             })}
             onClick={() => setCharacter(null)}
+            className="p-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
           >
             <CloseIcon className="h-4 w-4" />
-          </ChatInputRemoveAgentButton>
-        </InlineCharacterLabel>
+          </button>
+        </div>
       ) : null}
       <div>
         <div

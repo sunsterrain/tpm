@@ -14,6 +14,7 @@ import { modelPricing } from "../ProviderCatalog.jsx";
 import { useLingui } from "@lingui/react";
 import * as React from "react";
 import "react/jsx-runtime";
+import { Stack } from "../components/ui/Stack.jsx";
 export function ModelDetails({
   onEdit,
   onDelete,
@@ -137,9 +138,15 @@ export function ModelDetails({
       .filter(Boolean);
   if (flag3)
     return (
-      <div className="w-full flex items-center justify-center h-full">
+      <Stack
+        layout="row"
+        align="center"
+        justify="center"
+        fullWidth
+        className="h-full"
+      >
         <LoadingSpinner />
-      </div>
+      </Stack>
     );
   let isMissing = !enforceDefaultModel && !(isDefault && !multiModelsSelected);
   return renderModelsDetailEditButton({

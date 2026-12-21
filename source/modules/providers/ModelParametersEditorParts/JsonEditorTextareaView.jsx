@@ -2,8 +2,8 @@ import * as React from "react";
 import "../ModelParametersEditor.jsx";
 import { joinClassNames } from "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
-import { JsonEditorSaveButton } from "../../components/buttons/JsonEditorSaveButton.jsx";
-import { JsonEditorDiscardButton } from "../../components/buttons/JsonEditorDiscardButton.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 export function JsonEditorTextareaView({
   defaultValue,
   onChange,
@@ -49,28 +49,52 @@ export function JsonEditorTextareaView({
         onChange={(event) => setValue(event.target.value)}
       />
       {matches ? (
-        <div className="flex items-center justify-start gap-2 my-2">
-          <JsonEditorSaveButton
+        <Stack
+          layout="row"
+          align="center"
+          justify="start"
+          gap="2"
+          className="my-2"
+        >
+          <Button
+            data-element-id="json-editor-save-button"
             onClick={() => {
               onChange(value);
             }}
             type="submit"
+            variant="success"
+            rounded="md"
+            weight="medium"
+            layout="inlineRow"
+            gap="2"
+            focusRing
+            scale="sm"
+            padding="compact"
           >
             <span>
               <Trans id="tfDRzk" />
             </span>
-          </JsonEditorSaveButton>
-          <JsonEditorDiscardButton
+          </Button>
+          <Button
+            data-element-id="json-editor-discard-button"
             onClick={() => {
               setValue(defaultValue);
             }}
             type="submit"
+            variant="danger"
+            rounded="md"
+            weight="medium"
+            layout="inlineRow"
+            gap="2"
+            focusRing
+            scale="sm"
+            padding="compact"
           >
             <span>
               <Trans id="bzSI52" />
             </span>
-          </JsonEditorDiscardButton>
-        </div>
+          </Button>
+        </Stack>
       ) : null}
     </div>
   );

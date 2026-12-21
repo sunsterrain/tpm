@@ -1,20 +1,23 @@
-// Turn repeated, identical host elements into small shared components.
+// Turn host elements into shared components with parameters.
 //
-// scripts/components.json lists element shapes: a host tag plus one literal className, with a name and a
-// `<category>/<File>` for each. Every element that has that tag and that exact className becomes the named
-// component, and the component is the same element with the remaining props passed straight through:
-//     <button className="x" onClick={f}>Go</button>   ->   <LinkButton onClick={f}>Go</LinkButton>
-//     export function LinkButton(props) { return <button className="x" {...props} />; }
-// What stays the same: the DOM element, its class string, every other attribute, children, `key` and `ref`
-// (React 19 passes `ref` as a prop). An element is left alone when:
-//   - a spread attribute comes before className (the spread could be overridden there, not after),
-//   - the component name is already bound in that scope (reported, never renamed around).
-// An element that carries a literal `data-element-id` as well as a literal className is the author's own name
-// for that piece of UI. Those become components too, named from the id (`chat-edit-title-regenerate-button`
-// -> `ChatEditTitleRegenerateButton`), with the id and the class string moved into the component:
-//     <button data-element-id="stop-button" className="x" onClick={f} />   ->   <StopButton onClick={f} />
-// Components are written to <modules>/components/<category>/<File>.jsx, only when something uses them.
-//   node scripts/components.mjs <modules dir> [table=scripts/components.json]
+// Two kinds of component come out of this pass.
+//
+// 1. Shared primitives (scripts/ui-spec.json): Button, TextLink, TextInput, SelectInput, TextArea, FieldLabel,
+//    Stack, Text. Each has axes (variant, size, rounded, ...). Every axis is a map of option name -> class tokens.
+//    An element's class tokens are covered axis by axis: the largest option whose tokens are all present wins, the
+//    tokens are used up, and whatever is left stays in `className`:
+//      <button className="bg-blue-600 ... rounded-full px-4 py-2 gap-2" onClick={f}>
+//        ->  <Button variant="primary" size="md" rounded="full" className="gap-2" onClick={f}>
+//    The primitive writes the same class tokens back out. The token SET is identical; the ORDER of tokens inside
+//    the class attribute can change (CSS does not depend on it).
+// 2. Feature components: the same element (same tag, same class string, same data-element-id) used in at least two
+//    places. These keep one name, taken from scripts/components.json when it lists the shape, otherwise from the
+//    data-element-id, and live in components/<Feature>/. A shape used once is not a component: it is written
+//    inline (as a primitive when one fits, else as the plain element).
+//
+// An element is left alone when a spread attribute is present (the spread could replace className), when its
+// className is not a plain string, or when the component name is already bound in that scope.
+//   node scripts/components.mjs <modules dir> [table=scripts/components.json] [spec=scripts/ui-spec.json]
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -25,102 +28,235 @@ import * as t from "@babel/types";
 
 const traverse = traverseModule.default || traverseModule;
 const gen = generate.default || generate;
-const defaultTable = path.join(path.dirname(fileURLToPath(import.meta.url)), "components.json");
+const here = path.dirname(fileURLToPath(import.meta.url));
+const defaultTable = path.join(here, "components.json");
+const defaultSpec = path.join(here, "ui-spec.json");
 const COMPONENT_DIR = "components";
+const UI_DIR = "ui";
 
-const classOf = (attr) => {
+const strOf = (attr) => {
   const v = attr.value;
   if (t.isStringLiteral(v)) return v.value;
   if (t.isJSXExpressionContainer(v) && t.isStringLiteral(v.expression)) return v.expression.value;
   return null;
 };
-
-const attrIndex = (open, name, value) =>
-  open.attributes.findIndex((a) => t.isJSXAttribute(a) && t.isJSXIdentifier(a.name, { name }) && classOf(a) === value);
-
-const CATEGORY = {
-  button: "buttons", a: "links", img: "media", audio: "media", video: "media", iframe: "media",
-  input: "forms", textarea: "forms", select: "forms", form: "forms", label: "forms", fieldset: "forms",
-  table: "tables", tbody: "tables", tr: "tables", thead: "tables", td: "tables", th: "tables",
-  p: "text", span: "text", h1: "text", h2: "text", h3: "text", h4: "text", code: "text", pre: "text",
-};
+const attrNamed = (open, name) => open.attributes.find((a) => t.isJSXAttribute(a) && t.isJSXIdentifier(a.name, { name }));
 const pascal = (id) => {
   const name = id.split(/[^A-Za-z0-9]+/).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join("");
   return /^[A-Za-z]/.test(name) ? name : "Element" + name;
 };
+const words = (name) => name.match(/[A-Z][a-z0-9]*/g) || [name];
+const lit = (k, v) => (/^[^"&\\\n]*$/.test(v) ? `${k}="${v}"` : `${k}={${JSON.stringify(v)}}`);
+const constName = (axis) => axis.replace(/[A-Z]/g, (m) => "_" + m).toUpperCase();
 
-// The element shapes worth a component of their own: literal data-element-id and className, and not already a table entry.
-export function deriveElements(dir, table) {
-  const have = new Set(table.map((c) => c.tag + "\0" + c.className));
-  const names = new Set(table.map((c) => c.name));
-  const found = new Map();
-  const rels = fs.readdirSync(dir, { recursive: true }).filter((x) => x.endsWith(".jsx") && !x.startsWith(COMPONENT_DIR + path.sep));
-  for (const rel of rels) {
-    const code = fs.readFileSync(path.join(dir, rel), "utf8");
-    if (!code.includes("data-element-id")) continue;
+// ---- the cover engine -------------------------------------------------------------------------------------------
+const tokensOf = (s) => s.split(/\s+/).filter(Boolean);
+
+export function loadSpec(specPath = defaultSpec) {
+  const spec = JSON.parse(fs.readFileSync(specPath, "utf8"));
+  for (const p of spec.primitives) {
+    p.axisList = Object.entries(p.axes).map(([axis, options]) => ({
+      axis,
+      options: Object.entries(options).map(([name, value]) => ({ name, tokens: tokensOf(value) })).sort((a, b) => b.tokens.length - a.tokens.length),
+    }));
+  }
+  spec.byTag = new Map();
+  for (const p of spec.primitives) for (const tag of p.tags) spec.byTag.set(tag, [...(spec.byTag.get(tag) || []), p]);
+  return spec;
+}
+
+// Which props reproduce this class string on this primitive, or null when it does not fit.
+export function cover(primitive, className) {
+  const have = tokensOf(className);
+  if (new Set(have).size !== have.length) return null;
+  const left = new Set(have);
+  const props = [];
+  for (const { axis, options } of primitive.axisList) {
+    const pick = options.find((o) => o.tokens.every((x) => left.has(x)));
+    if (!pick) continue;
+    for (const x of pick.tokens) left.delete(x);
+    props.push([axis, pick.name]);
+  }
+  const covered = have.length - left.size;
+  if (covered < (primitive.minCovered ?? 1)) return null;
+  if (primitive.full && left.size) return null;
+  if (covered / have.length < (primitive.minRatio ?? 0)) return null;
+  return { props, rest: have.filter((x) => left.has(x)).join(" ") };
+}
+
+function primitiveSource(p) {
+  const lines = [`import { cx } from "./cx.js";`, ""];
+  const parts = [];
+  for (const { axis, options } of p.axisList) {
+    const bool = options.length === 1 && options[0].name === "true";
+    if (bool) {
+      parts.push(`${axis} && ${JSON.stringify(options[0].tokens.join(" "))}`);
+      continue;
+    }
+    lines.push(`const ${constName(axis)} = {`);
+    for (const o of [...options].sort((a, b) => a.name.localeCompare(b.name))) lines.push(`  ${/^[A-Za-z_$][\w$]*$/.test(o.name) ? o.name : JSON.stringify(o.name)}: ${JSON.stringify(o.tokens.join(" "))},`);
+    lines.push(`};`, "");
+    parts.push(`${constName(axis)}[${axis}]`);
+  }
+  const names = [...p.axisList.map((a) => a.axis), "className"];
+  const as = p.tags.length > 1;
+  lines.push(
+    `export function ${p.name}({ ${as ? `as: Tag = ${JSON.stringify(p.tags[0])}, ` : ""}${names.join(", ")}, ...props }) {`,
+    `  return (`,
+    `    <${as ? "Tag" : p.tags[0]} className={cx(${[...parts, "className"].join(", ")})} {...props} />`,
+    `  );`,
+    `}`,
+    "",
+  );
+  return lines.join("\n");
+}
+
+// ---- finding shapes -----------------------------------------------------------------------------------------------
+const shapeOf = (open) => {
+  if (!t.isJSXIdentifier(open.name) || !/^[a-z]/.test(open.name.name)) return null;
+  const c = attrNamed(open, "className");
+  const cls = c && strOf(c);
+  if (cls === null || cls === undefined) return null;
+  const idAttr = attrNamed(open, "data-element-id");
+  const id = idAttr ? strOf(idAttr) : null;
+  return { tag: open.name.name, cls, id };
+};
+const shapeKey = (s) => [s.tag, s.cls, s.id ?? ""].join("\0");
+
+function jsxFiles(dir) {
+  return fs.readdirSync(dir, { recursive: true }).filter((x) => x.endsWith(".jsx") && !x.startsWith(COMPONENT_DIR + path.sep));
+}
+
+// Shapes used at least twice: tag + class + data-element-id. Elements with a spread are not counted.
+export function countShapes(sources) {
+  const counts = new Map();
+  for (const code of sources) {
+    if (!code.includes("className")) continue;
     const ast = parse(code, { sourceType: "module", plugins: ["jsx"] });
     traverse(ast, {
       JSXOpeningElement(p) {
-        const open = p.node;
-        if (!t.isJSXIdentifier(open.name) || !/^[a-z]/.test(open.name.name)) return;
-        const attr = (k) => open.attributes.find((a) => t.isJSXAttribute(a) && t.isJSXIdentifier(a.name, { name: k }));
-        const id = attr("data-element-id") && classOf(attr("data-element-id"));
-        const cls = attr("className") && classOf(attr("className"));
-        if (!id || cls === null || cls === undefined || have.has(open.name.name + "\0" + cls)) return;
-        found.set([open.name.name, id, cls].join("\0"), { tag: open.name.name, id, className: cls });
+        const s = shapeOf(p.node);
+        if (!s || p.node.attributes.some((a) => t.isJSXSpreadAttribute(a))) return;
+        counts.set(shapeKey(s), { ...s, uses: (counts.get(shapeKey(s))?.uses || 0) + 1 });
       },
     });
   }
-  const out = [];
-  for (const key of [...found.keys()].sort()) {
-    const { tag, id, className } = found.get(key);
-    let name = pascal(id), n = 2;
+  return counts;
+}
+
+// The shapes that become feature components: used 2+ times and named by hand (table) or by data-element-id.
+export function planShared(counts, table, spec) {
+  const byTable = new Map(table.map((c) => [c.tag + "\0" + c.className + "\0" + (c.attrs?.["data-element-id"] ?? ""), c]));
+  const names = new Set();
+  const plan = new Map();
+  for (const key of [...counts.keys()].sort()) {
+    const s = counts.get(key);
+    if (s.uses < 2) continue;
+    // a shape is only worth a name of its own when a primitive cannot carry it whole
+    const fits = rendered(spec, s);
+    if (fits && !fits.rest) continue; // a primitive carries it whole; the call site just adds the id
+    if (s.id === null && fits) continue;
+    const named = byTable.get(key) || (s.id === null ? byTable.get(s.tag + "\0" + s.cls + "\0") : null);
+    let name = named?.name || (s.id ? pascal(s.id) : null);
+    if (!name) continue;
     const base = name;
-    while (names.has(name)) name = base + n++;
+    for (let n = 2; names.has(name); n++) name = base + n;
     names.add(name);
-    out.push({ tag, className, attrs: { "data-element-id": id }, name, file: `${CATEGORY[tag] || "layout"}/${name}` });
+    plan.set(key, { ...s, name });
+  }
+  return plan;
+}
+
+// features: { "<name prefix>": "<folder>" }; the longest prefix that ends on a word boundary wins.
+export function featureOf(name, features) {
+  const hit = Object.keys(features).filter((f) => name.startsWith(f) && (name.length === f.length || /[A-Z0-9]/.test(name[f.length]))).sort((a, b) => b.length - a.length)[0];
+  return hit ? features[hit] : "common";
+}
+
+// The attributes a shape carries once it is a component: data-element-id and the primitive props / class.
+function rendered(spec, s) {
+  for (const p of spec.byTag.get(s.tag) || []) {
+    const c = cover(p, s.cls);
+    if (c) return { primitive: p, ...c };
+  }
+  return null;
+}
+
+export function componentSource(spec, shared) {
+  const out = [];
+  for (const s of shared) {
+    const r = rendered(spec, s);
+    const fixed = [];
+    if (s.id !== null) fixed.push(lit("data-element-id", s.id));
+    if (r) {
+      for (const [axis, name] of r.props) fixed.push(name === "true" ? axis : lit(axis, name));
+      if (r.rest) fixed.push(lit("className", r.rest));
+      if (r.primitive.tags.length > 1) fixed.unshift(lit("as", s.tag));
+      out.push({ name: s.name, uses: r.primitive.name, body: `export function ${s.name}(props) {\n  return <${r.primitive.name} ${fixed.join(" ")} {...props} />;\n}\n` });
+    } else {
+      fixed.push(lit("className", s.cls));
+      out.push({ name: s.name, uses: null, body: `export function ${s.name}(props) {\n  return <${s.tag} ${fixed.join(" ")} {...props} />;\n}\n` });
+    }
   }
   return out;
 }
 
-export function componentise(code, relFile, table, used) {
-  if (!code.includes("className")) return { code, stats: { elements: 0, skipped: 0 } };
-  const byShape = new Map();
-  for (const c of table) byShape.set(c.tag + "\0" + c.className, [...(byShape.get(c.tag + "\0" + c.className) || []), c]);
+// ---- rewriting one file -------------------------------------------------------------------------------------------
+// `ctx` = { spec, plan (shapeKey -> shared component), features, used (Set of names), stats }
+export function componentise(code, relFile, ctx) {
+  const stats = { elements: 0, primitives: 0, shared: 0, skipped: 0 };
+  if (!code.includes("className")) return { code, stats };
+  const { spec, plan, used } = ctx;
   const ast = parse(code, { sourceType: "module", plugins: ["jsx"] });
-  const stats = { elements: 0, skipped: 0 };
-  const imports = new Map(); // name -> component
+  const imports = new Map(); // local name -> { from: "ui/Button" | "<Feature>/<Name>" }
   const fileDir = path.posix.dirname(relFile);
   traverse(ast, {
     JSXElement(p) {
       const open = p.node.openingElement;
-      if (!t.isJSXIdentifier(open.name) || !/^[a-z]/.test(open.name.name)) return;
-      const ci = open.attributes.findIndex((a) => t.isJSXAttribute(a) && t.isJSXIdentifier(a.name, { name: "className" }));
-      if (ci < 0) return;
-      const cls = classOf(open.attributes[ci]);
-      if (cls === null) return;
-      const comp = (byShape.get(open.name.name + "\0" + cls) || []).find((c) => Object.entries(c.attrs || {}).every(([k, v]) => attrIndex(open, k, v) >= 0));
-      if (!comp) return;
-      const fixed = [ci, ...Object.entries(comp.attrs || {}).map(([k, v]) => attrIndex(open, k, v))];
-      if (open.attributes.slice(0, Math.max(...fixed)).some((a) => t.isJSXSpreadAttribute(a))) return void stats.skipped++;
-      if (p.scope.hasBinding(comp.name) || p.scope.hasGlobal(comp.name) || p.scope.hasReference(comp.name))
-        if (!imports.has(comp.name)) return void stats.skipped++;
-      open.attributes = open.attributes.filter((_, i) => !fixed.includes(i));
-      open.name = t.jsxIdentifier(comp.name);
-      if (p.node.closingElement) p.node.closingElement.name = t.jsxIdentifier(comp.name);
-      imports.set(comp.name, comp);
-      used.add(comp.name);
+      const s = shapeOf(open);
+      if (!s) return;
+      if (open.attributes.some((a) => t.isJSXSpreadAttribute(a))) return void stats.skipped++;
+      const shared = plan.get(shapeKey(s));
+      let name, from, props = [], rest = null;
+      if (shared) {
+        name = shared.name;
+        from = `${featureOf(name, ctx.features)}/${name}`;
+        open.attributes = open.attributes.filter((a) => a !== attrNamed(open, "className") && a !== attrNamed(open, "data-element-id"));
+        // a shared component carries its own data-element-id; an element that had none stays the same
+      } else {
+        const r = rendered(spec, s);
+        if (!r) return;
+        name = r.primitive.name;
+        from = `${UI_DIR}/${name}`;
+        props = r.props;
+        rest = r.rest;
+      }
+      if (p.scope.hasBinding(name) || p.scope.hasGlobal(name) || p.scope.hasReference(name)) if (!imports.has(name)) return void stats.skipped++;
+      if (imports.has(name) && imports.get(name).from !== from) return void stats.skipped++;
+      if (!shared) {
+        const cls = attrNamed(open, "className");
+        const at = open.attributes.indexOf(cls);
+        const made = props.map(([axis, option]) => t.jsxAttribute(t.jsxIdentifier(axis), option === "true" ? null : t.stringLiteral(option)));
+        if (rest) made.push(t.jsxAttribute(t.jsxIdentifier("className"), t.stringLiteral(rest)));
+        open.attributes.splice(at, 1, ...made);
+        const tagName = open.name.name;
+        if (spec.primitives.find((x) => x.name === name).tags.length > 1) open.attributes.unshift(t.jsxAttribute(t.jsxIdentifier("as"), t.stringLiteral(tagName)));
+        stats.primitives++;
+      } else stats.shared++;
+      open.name = t.jsxIdentifier(name);
+      if (p.node.closingElement) p.node.closingElement.name = t.jsxIdentifier(name);
+      imports.set(name, { from });
+      used.add(from);
       stats.elements++;
     },
   });
   if (!imports.size) return { code, stats };
-  // one import per component file, after the last existing import
   const byFile = new Map();
-  for (const c of imports.values()) byFile.set(c.file, [...(byFile.get(c.file) || []), c.name]);
-  const decls = [...byFile].map(([file, names]) => {
-    let spec = path.posix.relative(fileDir, `${COMPONENT_DIR}/${file}.jsx`);
-    if (!spec.startsWith(".")) spec = "./" + spec;
-    return t.importDeclaration(names.sort().map((n) => t.importSpecifier(t.identifier(n), t.identifier(n))), t.stringLiteral(spec));
+  for (const [name, { from }] of imports) byFile.set(from, [...(byFile.get(from) || []), name]);
+  const decls = [...byFile].map(([from, names]) => {
+    let spec2 = path.posix.relative(fileDir, `${COMPONENT_DIR}/${from}.jsx`);
+    if (!spec2.startsWith(".")) spec2 = "./" + spec2;
+    return t.importDeclaration(names.sort().map((n) => t.importSpecifier(t.identifier(n), t.identifier(n))), t.stringLiteral(spec2));
   });
   const body = ast.program.body;
   let at = 0;
@@ -129,44 +265,49 @@ export function componentise(code, relFile, table, used) {
   return { code: gen(ast, { jsescOption: { minimal: true } }).code + "\n", stats };
 }
 
-function componentSource(list) {
-  return (
-    list
-      .map((c) => {
-        const lit = (k, v) => (/^[^"&\\\n]*$/.test(v) ? `${k}="${v}"` : `${k}={${JSON.stringify(v)}}`);
-        const attrs = [...Object.entries(c.attrs || {}), ["className", c.className]].map(([k, v]) => lit(k, v)).join(" ");
-        return `export function ${c.name}(props) {\n  return <${c.tag} ${attrs} {...props} />;\n}\n`;
-      })
-      .join("\n")
-  );
-}
-
-export function componentsDir(dir, tablePath = defaultTable) {
-  const base = JSON.parse(fs.readFileSync(tablePath, "utf8"));
-  const derived = process.env.COMPONENTS_AUTO === "0" ? [] : deriveElements(dir, base);
-  const table = [...base, ...derived];
-  const total = { files: 0, elements: 0, skipped: 0, components: 0, derived: derived.length };
-  const used = new Set();
-  const rels = fs.readdirSync(dir, { recursive: true }).filter((x) => x.endsWith(".jsx") && !x.startsWith(COMPONENT_DIR + path.sep));
+export function componentsDir(dir, tablePath = defaultTable, specPath = defaultSpec) {
+  const table = JSON.parse(fs.readFileSync(tablePath, "utf8"));
+  const spec = loadSpec(specPath);
+  const rels = jsxFiles(dir);
+  const sources = new Map(rels.map((rel) => [rel, fs.readFileSync(path.join(dir, rel), "utf8")]));
+  const counts = countShapes(sources.values());
+  const plan = planShared(counts, table, spec);
+  const ctx = { spec, plan, features: spec.features, used: new Set(), stats: null };
+  const total = { files: 0, elements: 0, primitives: 0, shared: 0, skipped: 0, components: 0, primitiveFiles: 0 };
   for (const rel of rels) {
-    const file = path.join(dir, rel);
-    const before = fs.readFileSync(file, "utf8");
-    const { code, stats } = componentise(before, rel.split(path.sep).join("/"), table, used);
+    const before = sources.get(rel);
+    const { code, stats } = componentise(before, rel.split(path.sep).join("/"), ctx);
     total.skipped += stats.skipped;
     if (code === before) continue;
-    fs.writeFileSync(file, code);
+    fs.writeFileSync(path.join(dir, rel), code);
     total.files++;
     total.elements += stats.elements;
+    total.primitives += stats.primitives;
+    total.shared += stats.shared;
   }
-  const files = new Map();
-  for (const c of table) if (used.has(c.name)) files.set(c.file, [...(files.get(c.file) || []), c]);
-  for (const [file, list] of files) {
-    const target = path.join(dir, COMPONENT_DIR, file + ".jsx");
+  // write what got used
+  const sharedByFolder = new Map();
+  for (const s of plan.values()) {
+    const from = `${featureOf(s.name, spec.features)}/${s.name}`;
+    if (ctx.used.has(from)) sharedByFolder.set(from, s);
+  }
+  for (const [from, s] of sharedByFolder) {
+    const [{ body, uses }] = componentSource(spec, [s]);
+    const target = path.join(dir, COMPONENT_DIR, from + ".jsx");
     fs.mkdirSync(path.dirname(target), { recursive: true });
-    fs.writeFileSync(target, componentSource(list));
-    total.components += list.length;
+    const imp = uses ? `import { ${uses} } from "../ui/${uses}.jsx";\n\n` : "";
+    fs.writeFileSync(target, imp + body);
+    ctx.used.add(`ui/${uses}`);
+    total.components++;
+  }
+  fs.mkdirSync(path.join(dir, COMPONENT_DIR, UI_DIR), { recursive: true });
+  fs.writeFileSync(path.join(dir, COMPONENT_DIR, UI_DIR, "cx.js"), `// Join class names, skipping empty ones.\nexport const cx = (...names) => names.filter(Boolean).join(" ");\n`);
+  for (const p of spec.primitives) {
+    if (!ctx.used.has(`${UI_DIR}/${p.name}`)) continue;
+    fs.writeFileSync(path.join(dir, COMPONENT_DIR, UI_DIR, p.name + ".jsx"), primitiveSource(p));
+    total.primitiveFiles++;
   }
   return total;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) console.log("components:", JSON.stringify(componentsDir(process.argv[2], process.argv[3])));
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) console.log("components:", JSON.stringify(componentsDir(process.argv[2], process.argv[3], process.argv[4])));

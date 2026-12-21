@@ -11,6 +11,7 @@ import { AppDialog } from "../Dialog.jsx";
 import { isPluginAllowed } from "../ChatUtilities.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import * as React from "react";
+import { Text } from "../components/ui/Text.jsx";
 export function PluginsDialogView({ open, setOpen, plugin }) {
   let [enabledPluginsMap4, setEnabledPluginsMap4] = useEnabledPluginsMap4({}),
     [flag, setFlag] = React.useState(false),
@@ -49,10 +50,22 @@ export function PluginsDialogView({ open, setOpen, plugin }) {
               }
             }}
             label={
-              <h2 className="min-w-0 text-2xl font-semibold flex items-center justify-start gap-2">
-                <span className="w-8 h-8 shrink-0 flex items-center justify-center">
+              <Text
+                as="h2"
+                scale="xl2"
+                weight="semibold"
+                layout="rowStart"
+                gap="2"
+                className="min-w-0"
+              >
+                <Text
+                  as="span"
+                  layout="row"
+                  noShrink
+                  className="w-8 h-8 justify-center"
+                >
                   <PluginIcon size="medium" plugin={plugin} />
-                </span>
+                </Text>
                 <span className="min-w-0 break-words">{plugin?.title}</span>
                 {getPluginFunctions(plugin).find(
                   (item) => "mcp" === item.implementationType,
@@ -61,7 +74,7 @@ export function PluginsDialogView({ open, setOpen, plugin }) {
                     MCP
                   </span>
                 ) : null}
-              </h2>
+              </Text>
             }
             labelOrder="last"
           />

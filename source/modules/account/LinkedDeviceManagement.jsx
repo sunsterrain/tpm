@@ -25,9 +25,9 @@ let messageFWsBTs = {
   id: "fWsBTs",
 };
 import { UnlinkDeviceButtonView } from "./LinkedDeviceManagementParts/UnlinkDeviceButtonView.jsx";
-import { SettingsLicenseUnlinkDevicesLink } from "../components/links/SettingsLicenseUnlinkDevicesLink.jsx";
-import { SettingsLicenseFaqLink } from "../components/links/SettingsLicenseFaqLink.jsx";
-import { SettingsLicenseLimitManagerLink } from "../components/links/SettingsLicenseLimitManagerLink.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { TextLink } from "../components/ui/TextLink.jsx";
+import { Text } from "../components/ui/Text.jsx";
 let useLicenseKey2 = LocalState("useLicenseKey");
 let messageFWsBTs2 = {
   id: "fWsBTs",
@@ -123,7 +123,7 @@ function LinkedDeviceManagement({
         }
         if (data.limitReached) {
           setText(
-            <div className="text-start flex flex-col gap-2">
+            <Stack layout="column" gap="2" className="text-start">
               <div>
                 <Trans id="cTdBYz" />
               </div>
@@ -146,22 +146,29 @@ function LinkedDeviceManagement({
                 </div>
               </div>
               <div>
-                <SettingsLicenseUnlinkDevicesLink
+                <TextLink
+                  data-element-id="settings-license-unlink-devices-link"
                   href={`${getIndividualAppUrl()}/license-manager`}
                   target="_blank"
+                  variant="underline"
+                  weight="semibold"
                 >
                   <Trans id="r0TY50" />
-                </SettingsLicenseUnlinkDevicesLink>
+                </TextLink>
               </div>
               <div>
                 <Trans id="yrJwaG" />{" "}
               </div>
               <div>
-                <SettingsLicenseFaqLink href="https://www.typingmind.com/faqs">
+                <TextLink
+                  data-element-id="settings-license-faq-link"
+                  variant="underline"
+                  href="https://www.typingmind.com/faqs"
+                >
                   <Trans id="vXqHoZ" />
-                </SettingsLicenseFaqLink>
+                </TextLink>
               </div>
-            </div>,
+            </Stack>,
           );
           setIsDisabled(false);
           return;
@@ -213,10 +220,13 @@ function LinkedDeviceManagement({
                 components={{
                   0: <br />,
                   1: (
-                    <SettingsLicenseLimitManagerLink
+                    <TextLink
+                      data-element-id="settings-license-limit-manager-link"
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
+                      variant="underline"
+                      weight="semibold"
                     />
                   ),
                 }}
@@ -246,9 +256,9 @@ function LinkedDeviceManagement({
       <div className={`mt-4 ${DISABLED_FIELDS_CLASS}`}>
         {flag ? (
           <div className="flex items-center gap-3 h-11 px-4 rounded-xl bg-slate-100 dark:bg-white/10 text-base text-slate-900 dark:text-white">
-            <span className="grow truncate">
+            <Text as="span" truncate className="grow">
               ••••••••••••{licenseKey2.slice(-4)}
-            </span>
+            </Text>
             <button
               data-element-id="settings-license-change-key-button"
               onClick={() => {
@@ -288,7 +298,7 @@ function LinkedDeviceManagement({
         )}
       </div>
       {flag && licenseKey2 && !isMissing2 ? (
-        <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+        <Text as="p" tone="body" scale="sm" className="mt-1.5">
           <a
             data-element-id="settings-license-replace-key-link"
             className={LINK_BUTTON_CLASS}
@@ -298,7 +308,7 @@ function LinkedDeviceManagement({
           >
             <Trans id="RoIeT5" />
           </a>
-        </p>
+        </Text>
       ) : null}
       {text ? (
         <div
@@ -309,16 +319,13 @@ function LinkedDeviceManagement({
         </div>
       ) : null}
       {value && value.startsWith("sk-") ? (
-        <p
-          className="mt-1.5 text-sm text-red-600 dark:text-red-400"
-          role="alert"
-        >
+        <Text as="p" tone="danger" scale="sm" className="mt-1.5" role="alert">
           <Trans id="vVD6Dy" />
-        </p>
+        </Text>
       ) : null}
       {flag ? null : (
         <ReactJsxRuntime.Fragment>
-          <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">
+          <Text as="p" tone="body" scale="sm" className="mt-4">
             <Trans
               id="OQp4Du"
               components={{
@@ -333,8 +340,8 @@ function LinkedDeviceManagement({
                 ),
               }}
             />
-          </p>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          </Text>
+          <Text as="p" tone="body" scale="sm" className="mt-1">
             <Trans id="4TQrIR" />{" "}
             <a
               data-element-id="settings-license-recover-link"
@@ -345,8 +352,8 @@ function LinkedDeviceManagement({
             >
               <Trans id="XiyT-i" />
             </a>
-          </p>
-          <div className="mt-6 flex justify-center">
+          </Text>
+          <Stack layout="row" justify="center" className="mt-6">
             <ThemedButton
               data-element-id="settings-license-activate-button"
               size="compact"
@@ -364,7 +371,7 @@ function LinkedDeviceManagement({
                 <Trans id="FeBqGm" />
               </span>
             </ThemedButton>
-          </div>
+          </Stack>
         </ReactJsxRuntime.Fragment>
       )}
       {licensePayload ? (
@@ -382,7 +389,7 @@ function LinkedDeviceManagement({
       ) : null}
       <div>
         {flag || isMissing3 ? (
-          <div className="mt-4 flex flex-wrap gap-2">
+          <Stack layout="wrap" gap="2" className="mt-4">
             {flag ? (
               <ThemedButton
                 data-element-id="settings-license-buy-button"
@@ -412,7 +419,7 @@ function LinkedDeviceManagement({
                 <Trans id="Lmb4Pc" />
               </span>
             </ThemedButton>
-          </div>
+          </Stack>
         ) : null}
         <div>
           <UnlinkDeviceButtonView />

@@ -3,9 +3,7 @@ import * as React from "react";
 import "../MessageContent.jsx";
 import { getMessageText } from "../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
-import { ThinkingBlock } from "../components/layout/ThinkingBlock.jsx";
-import { ThinkingBlockToggleButton } from "../components/layout/ThinkingBlockToggleButton.jsx";
-import { ThinkingBlockCollapseButton } from "../components/buttons/ThinkingBlockCollapseButton.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function ThinkingBlockView({
   durationSeconds,
   content,
@@ -14,14 +12,21 @@ export function ThinkingBlockView({
   let [isOpen, setIsOpen] = React.useState(false),
     detailsRef = React.useRef(null);
   return (
-    <ThinkingBlock ref={detailsRef} open={isOpen}>
-      <ThinkingBlockToggleButton
+    <details
+      ref={detailsRef}
+      open={isOpen}
+      data-element-id="thinking-block"
+      className="text-slate-900 dark:text-white mb-4 scroll-mt-32"
+    >
+      <summary
+        data-element-id="thinking-block-toggle-button"
         onClick={(event) => {
           event.preventDefault();
           setIsOpen((previousIsOpen) => !previousIsOpen);
         }}
+        className="text-sm text-gray-500 italic inline-flex items-center gap-1 cursor-pointer"
       >
-        <span className=" hover:underline flex items-center justify-start gap-2">
+        <Text as="span" layout="rowStart" gap="2" className="hover:underline">
           {durationSeconds ? (
             <span>
               <Trans
@@ -36,15 +41,16 @@ export function ThinkingBlockView({
               <Trans id="cDuld0" />
             </span>
           )}
-        </span>
+        </Text>
         <span
           className={`transition-transform transform ${isOpen ? "rotate-0" : "-rotate-90"}`}
         >
           <ChevronDownIcon className="w-4 h-4" />
         </span>
-      </ThinkingBlockToggleButton>
+      </summary>
       <div className="relative border-s-2 ps-4 text-slate-600 dark:text-slate-400 italic">
-        <ThinkingBlockCollapseButton
+        <button
+          data-element-id="thinking-block-collapse-button"
           type="button"
           tabIndex={-1}
           aria-hidden="true"
@@ -56,11 +62,12 @@ export function ThinkingBlockView({
               });
             });
           }}
+          className="group/thinking-border absolute inset-y-0 -start-2.5 w-4 cursor-pointer"
         >
           <span className="absolute inset-y-0 start-2 w-0.5 transition-colors group-hover/thinking-border:bg-gray-400 dark:group-hover/thinking-border:bg-gray-500" />
-        </ThinkingBlockCollapseButton>
+        </button>
         {renderTextContent(getMessageText(content))}
       </div>
-    </ThinkingBlock>
+    </details>
   );
 }

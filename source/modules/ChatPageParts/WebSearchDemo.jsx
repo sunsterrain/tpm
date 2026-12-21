@@ -2,7 +2,8 @@ import "../ChatPage.jsx";
 import { SpriteImage } from "../i18n/SiteLocaleHook.jsx";
 import { useLingui } from "@lingui/react";
 import { ReversePauseOnHoverView } from "./ReversePauseOnHoverView.jsx";
-import { Row3 } from "../components/layout/Row.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function WebSearchDemo() {
   let { _: _ } = useLingui(),
     items = [
@@ -189,7 +190,7 @@ export function WebSearchDemo() {
     ],
     callback = ({ plugin }) => (
       <div className="cursor-default w-full max-w-xs p-4 rounded-2xl bg-slate-100">
-        <Row3>
+        <Stack layout="row" align="center" gap="3">
           <div className="ring-1 ring-slate-200 w-12 h-12 flex items-center justify-center rounded-full overflow-hidden bg-white shrink-0">
             <SpriteImage
               src={plugin.imageSrc}
@@ -198,16 +199,18 @@ export function WebSearchDemo() {
             />
           </div>
           <div className="text-start">
-            <h3 className="font-medium text-base">{plugin.name}</h3>
+            <Text as="h3" scale="base" weight="medium">
+              {plugin.name}
+            </Text>
             <p className="text-sm text-slate-600 line-clamp-1">
               {plugin.description}
             </p>
           </div>
-        </Row3>
+        </Stack>
       </div>
     );
   return (
-    <div className="relative">
+    <Stack position="relative">
       <div
         style={{
           background:
@@ -226,31 +229,31 @@ export function WebSearchDemo() {
         pauseOnHover={!0}
         className="bg-white rounded-lg"
       >
-        <div className="flex items-center gap-x-4">
+        <Stack layout="row" align="center" className="gap-x-4">
           {items.slice(0, 10).map((item) => (
-            <div className="flex justify-center items-center" key={item.name}>
+            <Stack layout="row" align="center" justify="center" key={item.name}>
               {callback({
                 plugin: item,
               })}
-            </div>
+            </Stack>
           ))}
-        </div>
+        </Stack>
       </ReversePauseOnHoverView>
       <ReversePauseOnHoverView
         pauseOnHover={!0}
         reverse={!0}
         className="bg-white rounded-lg"
       >
-        <div className="flex items-center gap-x-4">
+        <Stack layout="row" align="center" className="gap-x-4">
           {items.slice(10, 20).map((item) => (
-            <div className="flex justify-center items-center" key={item.name}>
+            <Stack layout="row" align="center" justify="center" key={item.name}>
               {callback({
                 plugin: item,
               })}
-            </div>
+            </Stack>
           ))}
-        </div>
+        </Stack>
       </ReversePauseOnHoverView>
-    </div>
+    </Stack>
   );
 }

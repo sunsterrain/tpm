@@ -31,11 +31,8 @@ import { toast } from "react-hot-toast";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import { AgentSelector } from "./AgentSelector.jsx";
-import { Column2, Column4, Column4Y } from "../components/layout/Column.jsx";
-import { RowEnd2, RowStart2 } from "../components/layout/Row.jsx";
-import { ProjectSettingsTitleInput } from "../components/forms/ProjectSettingsTitleInput.jsx";
-import { ProjectSettingsTitleEditButton } from "../components/layout/ProjectSettingsTitleEditButton.jsx";
-import { NewSystemInstruction2 } from "../components/forms/NewSystemInstruction2.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function ProjectSettings({
   folder,
   onSaved,
@@ -201,28 +198,35 @@ export function ProjectSettings({
   if (!folder) return null;
   let isMissing = !chatRuntimeContext.userCanUse("project"),
     callback4 = ({ title: title2, description }) => (
-      <div className="flex flex-col gap-1 antialiased">
-        <p className="text-sm font-semibold leading-6 text-slate-900 dark:text-white">
+      <Stack layout="column" gap="1" className="antialiased">
+        <Text
+          as="p"
+          tone="strong"
+          scale="sm"
+          weight="semibold"
+          className="leading-6"
+        >
           {title2}
-        </p>
-        <p className="text-slate-600 dark:text-slate-400 text-xs">
+        </Text>
+        <Text as="p" tone="body" scale="xs">
           {description}
-        </p>
-      </div>
+        </Text>
+      </Stack>
     );
   return (
-    <Column4Y>
-      <RowStart2>
+    <Stack layout="column" className="gap-y-4">
+      <Stack layout="row" align="center" justify="start" gap="2">
         <FolderOpenIcon
           className="text-slate-600 dark:text-slate-400 h-8 w-8 flex-shrink-0"
           aria-hidden="true"
         />
-        <div className="flex-1 min-w-0">
+        <Stack grow minZero>
           <div className="text-slate-600 dark:text-slate-400 text-xs">
             <Trans id="e0NrBM" />
           </div>
           {flag ? (
-            <ProjectSettingsTitleInput
+            <input
+              data-element-id="project-settings-title-input"
               type="text"
               value={value2}
               onChange={(event) => setValue2(event.target.value)}
@@ -235,25 +239,28 @@ export function ProjectSettings({
                 }
               }}
               autoFocus={true}
+              className="px-2 py-0.5 text-base font-semibold text-slate-900 dark:text-white bg-transparent border-b border-blue-500 outline-none rounded-md w-full"
             />
           ) : (
-            <ProjectSettingsTitleEditButton
+            <div
+              data-element-id="project-settings-title-edit-button"
+              className="text-base font-semibold text-slate-900 dark:text-white cursor-pointer hover:text-blue-600 dark:hover:text-blue-400 group flex items-center gap-1"
               onClick={() => !isMissing && setFlag(true)}
             >
               {value2 && value2 !== folder.title
                 ? value2
                 : localizeExamplesFolderTitle(folder)}
               <EditPencilIcon className="w-4 h-4 text-slate-600 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400" />
-            </ProjectSettingsTitleEditButton>
+            </div>
           )}
-        </div>
-      </RowStart2>
+        </Stack>
+      </Stack>
       <div className="text-slate-600 dark:text-slate-400">
         <Trans id="0_N6LP" />
       </div>
       {isMissing ? <FeatureUpgradeNotice /> : null}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Column2>
+        <Stack layout="column" gap="2">
           {callback4({
             title: i18n._({
               id: "XC1WDF",
@@ -262,18 +269,20 @@ export function ProjectSettings({
               id: "g6OdIQ",
             }),
           })}
-          <NewSystemInstruction2
+          <textarea
+            data-element-id="new-system-instruction"
             placeholder={i18n._({
               id: "ktuiaA",
             })}
+            className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 border-none w-full focus:ring-2 focus:ring-blue-600 bg-slate-100 dark:bg-white/15 rounded-xl p-2.5 text-slate-900 dark:text-white dark:placeholder:text-slate-400 placeholder:text-slate-600 text-base sm:text-sm font-normal leading-normal mt-2 flex-grow min-h-[280px] max-h-[400px] block"
             value={value}
             onChange={(event) => setValue(event.target.value)}
             disabled={isMissing}
           />
-        </Column2>
-        <Column4>
+        </Stack>
+        <Stack layout="column" gap="4">
           {isChatFeatureEnabledResult ? (
-            <Column2>
+            <Stack layout="column" gap="2">
               {callback4({
                 title: i18n._({
                   id: "473JrP",
@@ -299,9 +308,9 @@ export function ProjectSettings({
                   ...installedModels,
                 ]}
               />
-            </Column2>
+            </Stack>
           ) : null}
-          <Column2>
+          <Stack layout="column" gap="2">
             {callback4({
               title: i18n._({
                 id: "c8gY9W",
@@ -329,14 +338,14 @@ export function ProjectSettings({
               ]}
               size="small"
             />
-          </Column2>
+          </Stack>
           {showMemorySection ? (
-            <Column2>
+            <Stack layout="column" gap="2">
               {callback4({
                 title: (
-                  <span className="flex items-center gap-1">
+                  <Text as="span" layout="row" gap="1">
                     <Trans id="v8o-Rn" />
-                  </span>
+                  </Text>
                 ),
                 description: i18n._({
                   id: "rPHtpe",
@@ -360,9 +369,9 @@ export function ProjectSettings({
                   <Trans id="nQ0KdV" />
                 </div>
               )}
-            </Column2>
+            </Stack>
           ) : null}
-          <Column2>
+          <Stack layout="column" gap="2">
             {callback4({
               title: i18n._({
                 id: "IK1rrU",
@@ -388,7 +397,13 @@ export function ProjectSettings({
               />
             </div>
             {state.length > 0 ? (
-              <div className="flex items-center justify-start gap-2 flex-wrap mt-2">
+              <Stack
+                layout="wrap"
+                align="center"
+                justify="start"
+                gap="2"
+                className="mt-2"
+              >
                 {state.map((item, index) => (
                   <AttachmentAndImageViewer
                     attachmentFile={item}
@@ -404,9 +419,9 @@ export function ProjectSettings({
                     key={item.id}
                   />
                 ))}
-              </div>
+              </Stack>
             ) : null}
-          </Column2>
+          </Stack>
           {showDynamicContextSection ? (
             <div>
               <div className="text-sm font-semibold leading-6 text-slate-900 dark:text-white antialiased">
@@ -420,9 +435,9 @@ export function ProjectSettings({
               />
             </div>
           ) : null}
-        </Column4>
+        </Stack>
       </div>
-      <RowEnd2>
+      <Stack layout="row" align="center" justify="end" gap="2">
         {matches ? (
           <div className="text-xs text-orange-600 dark:text-orange-500">
             <Trans id="TKppIR" />
@@ -469,7 +484,7 @@ export function ProjectSettings({
             <Trans id="tfDRzk" />
           </span>
         </ThemedButton>
-      </RowEnd2>
-    </Column4Y>
+      </Stack>
+    </Stack>
   );
 }

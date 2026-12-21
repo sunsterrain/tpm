@@ -28,6 +28,8 @@ import {
 } from "../ui/TabButtonStyles.jsx";
 import { ChatStorageSection2 as ChatStorageSection2Import } from "../ChatStorage.jsx";
 import { IS_TYPINGMIND_MAC_APP, joinClassNames } from "../ChatUtilities.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 let callback = async (items) => {
   let filtered = items.filter(
       (item) => item.sync?.url && !item.sync.url.includes("presign_token="),
@@ -508,7 +510,9 @@ function ArtifactPreviewAndToolbar({
                   onClick={item.onClick}
                 >
                   {item.icon}
-                  <span className="flex-1 text-start">{item.label}</span>
+                  <Text as="span" layout="start" className="flex-1">
+                    {item.label}
+                  </Text>
                   {item.selected ? (
                     <CheckIcon className="w-4 h-4 shrink-0" />
                   ) : null}
@@ -527,14 +531,18 @@ function ArtifactPreviewAndToolbar({
                   onClick={item.onClick}
                 >
                   {item.icon}
-                  <span className="flex-1 text-start">{item.label}</span>
+                  <Text as="span" layout="start" className="flex-1">
+                    {item.label}
+                  </Text>
                 </button>
               </MenuItem>
             ))}
           </MenuItems>
         </Menu>
         {navbarTrailingActions ? (
-          <div className="flex shrink-0 sm:hidden">{navbarTrailingActions}</div>
+          <Stack layout="row" noShrink className="sm:hidden">
+            {navbarTrailingActions}
+          </Stack>
         ) : null}
       </div>
       <div

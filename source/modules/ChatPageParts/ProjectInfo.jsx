@@ -16,10 +16,9 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { OptionMenuButton } from "../components/buttons/MenuButtons.jsx";
-import { FaintSlateText } from "../components/text/Text.jsx";
-import { ProjectInfoMemoryList } from "../components/layout/ProjectInfoMemoryList.jsx";
-import { ProjectInfoMemoryButton } from "../components/buttons/ProjectInfoMemoryButton.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function ProjectInfo({
   folder,
   onEditFolderName,
@@ -85,22 +84,45 @@ export function ProjectInfo({
                   aria-hidden="true"
                 />
               )}
-              <span className="dark:text-white text-slate-900 text-sm truncate max-w-[200px] [unicode-bidi:plaintext]">
+              <Text
+                as="span"
+                tone="strong"
+                scale="sm"
+                truncate
+                className="max-w-[200px] [unicode-bidi:plaintext]"
+              >
                 {localizeExamplesFolderTitle(folder) ||
                   i18n._({
                     id: "-8C1tw",
                   })}
-              </span>
+              </Text>
             </PopoverButton>
             <PopoverPanel
               data-element-id="project-info-panel"
               anchor="bottom start"
               className="z-[60] w-[320px] text-sm p-2 ring-1 ring-slate-200 dark:ring-white/[15%] [--anchor-gap:4px] dark:bg-[--main-dark-popup-color] rounded-xl bg-white shadow-lg focus:outline-none"
             >
-              <div className="flex flex-col justify-center">
+              <Stack layout="column" justify="center">
                 {showSettingsAndDetails ? (
-                  <OptionMenuButton
+                  <Button
                     data-element-id="project-info-settings-button"
+                    variant="menu"
+                    mutedWhenDisabled
+                    slateOutline
+                    menuFocus
+                    rounded="lg"
+                    weight="normal"
+                    layout="row"
+                    fullWidth
+                    scale="sm"
+                    padding="slim"
+                    align="start"
+                    cursor="pointer"
+                    truncate
+                    antialiased
+                    outlineOffset
+                    grow
+                    className="gap-x-2"
                     onClick={() => {
                       close();
                       onEditFolderName?.();
@@ -110,10 +132,27 @@ export function ProjectInfo({
                     <span>
                       <Trans id="jXsah0" />
                     </span>
-                  </OptionMenuButton>
+                  </Button>
                 ) : null}
-                <OptionMenuButton
+                <Button
                   data-element-id="project-info-new-chat-button"
+                  variant="menu"
+                  mutedWhenDisabled
+                  slateOutline
+                  menuFocus
+                  rounded="lg"
+                  weight="normal"
+                  layout="row"
+                  fullWidth
+                  scale="sm"
+                  padding="slim"
+                  align="start"
+                  cursor="pointer"
+                  truncate
+                  antialiased
+                  outlineOffset
+                  grow
+                  className="gap-x-2"
                   onClick={() => {
                     close();
                     onNewChatInFolder?.();
@@ -123,21 +162,32 @@ export function ProjectInfo({
                   <span>
                     <Trans id="j7PcTp" />
                   </span>
-                </OptionMenuButton>
-              </div>
+                </Button>
+              </Stack>
               {showSettingsAndDetails ? (
                 <ReactJsxRuntime.Fragment>
                   <span className="my-2 w-full h-px flex bg-slate-200 dark:bg-slate-700" />
-                  <p className="px-2 pt-2 dark:text-slate-400 text-xs text-slate-500 tracking-tight font-medium">
+                  <Text
+                    as="p"
+                    tone="soft"
+                    scale="xs"
+                    weight="medium"
+                    className="px-2 pt-2 tracking-tight"
+                  >
                     <Trans id="URmyfc" />
-                  </p>
+                  </Text>
                   {_ ? (
-                    <div className="flex flex-col gap-3 p-2">
+                    <Stack layout="column" gap="3" padding="2">
                       {systemMessage ? (
                         <div className="cursor-default flex flex-col gap-1.5">
-                          <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                          <Text
+                            as="span"
+                            scale="xs"
+                            weight="semibold"
+                            className="text-slate-700 dark:text-slate-300"
+                          >
                             <Trans id="XC1WDF" />
-                          </span>
+                          </Text>
                           <div className="text-slate-700 dark:text-slate-300 text-xs bg-slate-100 dark:bg-white/15 rounded-lg p-2">
                             <span className="line-clamp-3">
                               {systemMessage}
@@ -146,47 +196,83 @@ export function ProjectInfo({
                         </div>
                       ) : null}
                       {model ? (
-                        <div className="flex flex-col gap-1.5">
-                          <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        <Stack layout="column" className="gap-1.5">
+                          <Text
+                            as="span"
+                            scale="xs"
+                            weight="semibold"
+                            className="text-slate-700 dark:text-slate-300"
+                          >
                             <Trans id="473JrP" />
-                          </span>
-                          <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300 text-xs">
+                          </Text>
+                          <Stack
+                            layout="row"
+                            align="center"
+                            gap="2"
+                            textSize="xs"
+                            className="text-slate-700 dark:text-slate-300"
+                          >
                             <ModelAndProviderIcons model={model} size="size4" />
-                            <span className="truncate">
+                            <Text as="span" truncate>
                               {value2?.title || model}
-                            </span>
-                          </div>
-                        </div>
+                            </Text>
+                          </Stack>
+                        </Stack>
                       ) : null}
                       {character ? (
-                        <div className="flex flex-col gap-1.5">
-                          <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        <Stack layout="column" className="gap-1.5">
+                          <Text
+                            as="span"
+                            scale="xs"
+                            weight="semibold"
+                            className="text-slate-700 dark:text-slate-300"
+                          >
                             <Trans id="c8gY9W" />
-                          </span>
-                          <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300 text-xs">
+                          </Text>
+                          <Stack
+                            layout="row"
+                            align="center"
+                            gap="2"
+                            textSize="xs"
+                            className="text-slate-700 dark:text-slate-300"
+                          >
                             <ResolvedImageAndCharacterAvatar
                               character={character}
                               size="size4"
                             />
-                            <span className="truncate">
+                            <Text as="span" truncate>
                               {character.title ||
                                 character.name ||
                                 i18n._({
                                   id: "NXcIL1",
                                 })}
-                            </span>
-                          </div>
-                        </div>
+                            </Text>
+                          </Stack>
+                        </Stack>
                       ) : null}
                       {files.length > 0 ? (
                         <div>
-                          <div className="flex items-center gap-1 text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                            <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                          <Stack
+                            layout="row"
+                            align="center"
+                            gap="1"
+                            textSize="xs"
+                            weight="semibold"
+                            className="text-slate-700 dark:text-slate-300 mb-1.5"
+                          >
+                            <Text
+                              as="span"
+                              scale="xs"
+                              weight="semibold"
+                              className="text-slate-700 dark:text-slate-300"
+                            >
                               <Trans id="IK1rrU" />
-                            </span>
-                            <FaintSlateText>({files.length})</FaintSlateText>
-                          </div>
-                          <div className="flex flex-wrap gap-1">
+                            </Text>
+                            <Text as="span" tone="faint">
+                              ({files.length})
+                            </Text>
+                          </Stack>
+                          <Stack layout="wrap" gap="1">
                             {files.slice(0, 3).map((item, index) => (
                               <span
                                 className="inline-block px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/10 text-xs text-slate-600 dark:text-slate-400 truncate max-w-[285px]"
@@ -204,47 +290,80 @@ export function ProjectInfo({
                                 +{files.length - 3}
                               </span>
                             ) : null}
-                          </div>
+                          </Stack>
                         </div>
                       ) : null}
                       {items.length > 0 ? (
                         <div>
-                          <div className="flex items-center gap-1 text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                          <Stack
+                            layout="row"
+                            align="center"
+                            gap="1"
+                            textSize="xs"
+                            weight="semibold"
+                            className="text-slate-700 dark:text-slate-300 mb-1.5"
+                          >
                             <span>
                               <Trans id="QCEzof" />
                             </span>
-                            <FaintSlateText>({items.length})</FaintSlateText>
-                          </div>
-                          <ProjectInfoMemoryList>
+                            <Text as="span" tone="faint">
+                              ({items.length})
+                            </Text>
+                          </Stack>
+                          <ul
+                            data-element-id="project-info-memory-list"
+                            className="custom-scrollbar max-h-[7.5rem] overflow-y-auto"
+                          >
                             {items.map(({ memory: memory2, metadata }) => (
                               <li
                                 data-element-id="project-info-memory-item"
                                 data-element-key={memory2.id}
                                 key={memory2.id}
                               >
-                                <ProjectInfoMemoryButton
+                                <Button
+                                  data-element-id="project-info-memory-button"
                                   type="button"
                                   title={metadata.title}
                                   onClick={() => setMemory(memory2)}
+                                  rounded="md"
+                                  fullWidth
+                                  scale="xs"
+                                  padding="mini"
+                                  align="start"
+                                  cursor="pointer"
+                                  truncate
+                                  className="block leading-4 text-slate-700 hover:bg-slate-900/10 dark:text-slate-300 dark:hover:bg-white/10"
                                 >
                                   {metadata.title}
-                                </ProjectInfoMemoryButton>
+                                </Button>
                               </li>
                             ))}
-                          </ProjectInfoMemoryList>
+                          </ul>
                         </div>
                       ) : null}
                       {dynamicContextEndpoints.length > 0 ? (
                         <div>
-                          <div className="flex items-center gap-1 text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                            <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                          <Stack
+                            layout="row"
+                            align="center"
+                            gap="1"
+                            textSize="xs"
+                            weight="semibold"
+                            className="text-slate-700 dark:text-slate-300 mb-1.5"
+                          >
+                            <Text
+                              as="span"
+                              scale="xs"
+                              weight="semibold"
+                              className="text-slate-700 dark:text-slate-300"
+                            >
                               <Trans id="tonI3H" />
-                            </span>
-                            <FaintSlateText>
+                            </Text>
+                            <Text as="span" tone="faint">
                               ({dynamicContextEndpoints.length})
-                            </FaintSlateText>
-                          </div>
-                          <div className="flex flex-wrap gap-1">
+                            </Text>
+                          </Stack>
+                          <Stack layout="wrap" gap="1">
                             {dynamicContextEndpoints
                               .slice(0, 3)
                               .map((item, index) => (
@@ -263,14 +382,21 @@ export function ProjectInfo({
                                 +{dynamicContextEndpoints.length - 3}
                               </span>
                             ) : null}
-                          </div>
+                          </Stack>
                         </div>
                       ) : null}
-                    </div>
+                    </Stack>
                   ) : (
-                    <p className="italic px-2 py-6 text-sm text-slate-500 dark:text-slate-400 text-center">
+                    <Text
+                      as="p"
+                      tone="soft"
+                      scale="sm"
+                      layout="center"
+                      italic
+                      className="px-2 py-6"
+                    >
                       <Trans id="notA-r" />
-                    </p>
+                    </Text>
                   )}
                 </ReactJsxRuntime.Fragment>
               ) : null}

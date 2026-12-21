@@ -13,10 +13,10 @@ import {
 } from "../providers/UsageLimitUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { Stack2 } from "../components/layout/Stack.jsx";
-import { WrappingRow2 } from "../components/layout/Row.jsx";
-import { ScreenReaderOnly } from "../components/text/Text.jsx";
-import { AdminLimitsRuleRemoveButton } from "../components/buttons/AdminLimitsRuleRemoveButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function AdminLimitsRuleItemView({
   rules,
   setRules,
@@ -42,11 +42,14 @@ export function AdminLimitsRuleItemView({
       );
     };
   return (
-    <Stack2>
+    <Stack space="2">
       {filtered2.map((item) => (
-        <WrappingRow2
+        <Stack
           data-element-id="admin-limits-rule-item"
           data-element-key={item.id}
+          layout="wrap"
+          align="center"
+          gap="2"
           key={item.id}
         >
           <div className="w-28 shrink-0">
@@ -69,9 +72,9 @@ export function AdminLimitsRuleItemView({
             />
           </div>
           <label className="grow min-w-0 w-36">
-            <ScreenReaderOnly>
+            <Text as="span" srOnly>
               <Trans id="CgohER" />
-            </ScreenReaderOnly>
+            </Text>
             <PrefixedSelect
               data-element-id="admin-limits-rule-type-select"
               value={item.limitBy}
@@ -101,9 +104,9 @@ export function AdminLimitsRuleItemView({
           </label>
           {item.limitCheckIn === LIMIT_CHECK_IN.PERIOD ? (
             <ReactJsxRuntime.Fragment>
-              <span className="text-sm text-slate-600">
+              <Text as="span" scale="sm" className="text-slate-600">
                 <Trans id="m8lilg" />
-              </span>
+              </Text>
               <div className="w-20 shrink-0">
                 <StyledTextInput
                   data-element-id="admin-limits-rule-period-input"
@@ -124,10 +127,10 @@ export function AdminLimitsRuleItemView({
                   max={MAX_TIME_VALUE_BY_UNIT[item.timeUnit]}
                 />
               </div>
-              <label className="w-28 shrink-0">
-                <ScreenReaderOnly>
+              <FieldLabel fixed className="w-28">
+                <Text as="span" srOnly>
                   <Trans id="D6Omt7" />
-                </ScreenReaderOnly>
+                </Text>
                 <PrefixedSelect
                   data-element-id="admin-limits-rule-period-unit-select"
                   value={item.timeUnit}
@@ -170,10 +173,11 @@ export function AdminLimitsRuleItemView({
                     }),
                   }))}
                 />
-              </label>
+              </FieldLabel>
             </ReactJsxRuntime.Fragment>
           ) : null}
-          <AdminLimitsRuleRemoveButton
+          <Button
+            data-element-id="admin-limits-rule-remove-button"
             type="button"
             disabled={disabled}
             onClick={() =>
@@ -183,17 +187,23 @@ export function AdminLimitsRuleItemView({
                 ),
               )
             }
+            rounded="xl"
+            layout="rowCenter"
+            transition="colors"
+            padding="chip"
+            noShrink
+            className="h-11 min-w-11 text-slate-500 hover:text-red-600 hover:bg-red-50"
             data-tooltip-id="global"
             data-tooltip-content={_({
               id: "cnGeoo",
             })}
           >
             <TrashIcon className="w-5 h-5" aria-hidden="true" />
-            <ScreenReaderOnly>
+            <Text as="span" srOnly>
               <Trans id="cnGeoo" />
-            </ScreenReaderOnly>
-          </AdminLimitsRuleRemoveButton>
-        </WrappingRow2>
+            </Text>
+          </Button>
+        </Stack>
       ))}
       <button
         data-element-id="admin-limits-rule-add-button"
@@ -233,6 +243,6 @@ export function AdminLimitsRuleItemView({
           <Trans id="O8tK4v" />
         </span>
       </button>
-    </Stack2>
+    </Stack>
   );
 }

@@ -11,8 +11,9 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import JsCookieJsCookie from "js-cookie";
 import * as LodashSnakeCase from "lodash/snakeCase";
-import { CenteredSubheading } from "../components/text/Headings.jsx";
-import { PrimaryButton } from "../components/buttons/PrimaryButtons.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function ShareAgent({
   character,
   onOpenManageSharedLinks,
@@ -92,14 +93,14 @@ export function ShareAgent({
     };
   return (
     <div>
-      <CenteredSubheading>
+      <Text as="h2" scale="xl" weight="semibold" layout="center">
         <Trans
           id="h-U8sH"
           values={{
             0: character?.title,
           }}
         />
-      </CenteredSubheading>
+      </Text>
       {isMissing ? (
         <div className="mt-2">
           <FeatureUpgradeNotice />
@@ -115,24 +116,47 @@ export function ShareAgent({
       ) : (
         <div>
           <div className="my-4">
-            <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-[auto,1fr]">
-              <div className="flex items-center justify-start sm:justify-end">
-                <PrimaryButton
+            <Stack
+              layout="grid"
+              align="center"
+              gap="4"
+              className="grid-cols-1 sm:grid-cols-[auto,1fr]"
+            >
+              <Stack
+                layout="row"
+                align="center"
+                justify="start"
+                className="sm:justify-end"
+              >
+                <Button
                   data-element-id="agents-share-cloud-button"
                   disabled={isDisabled || isMissing}
                   onClick={handleClick}
+                  variant="primary"
+                  rounded="md"
+                  weight="medium"
+                  layout="inlineRow"
+                  gap="space1"
+                  focusRing
+                  scale="sm"
+                  padding="md"
                 >
                   <CloudIcon className="h-5 w-5" />
                   <span>
                     <Trans id="WNypG5" />
                   </span>
-                </PrimaryButton>
-              </div>
+                </Button>
+              </Stack>
               <div>
                 <Trans id="HlMu3W" />
               </div>
-              <div className="flex items-center justify-start sm:justify-end">
-                <PrimaryButton
+              <Stack
+                layout="row"
+                align="center"
+                justify="start"
+                className="sm:justify-end"
+              >
+                <Button
                   data-element-id="agents-share-download-json-button"
                   disabled={isDisabled}
                   onClick={() =>
@@ -166,24 +190,37 @@ export function ShareAgent({
                       element.click();
                     })()
                   }
+                  variant="primary"
+                  rounded="md"
+                  weight="medium"
+                  layout="inlineRow"
+                  gap="space1"
+                  focusRing
+                  scale="sm"
+                  padding="md"
                 >
                   <JsonFileIcon className="h-5 w-5" />
                   <span>
                     <Trans id="B2Zb_F" />
                   </span>
-                </PrimaryButton>
-              </div>
+                </Button>
+              </Stack>
               <div>
                 <Trans id="A-GBJc" />
               </div>
-            </div>
+            </Stack>
           </div>
         </div>
       )}
       {text ? (
-        <div className="text-sm font-semibold text-red-500 text-center">
+        <Stack
+          textSize="sm"
+          textAlign="center"
+          weight="semibold"
+          className="text-red-500"
+        >
           {text}
-        </div>
+        </Stack>
       ) : null}
     </div>
   );

@@ -20,10 +20,10 @@ import {
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as React from "react";
-import { Column2, Column4 } from "../components/layout/Column.jsx";
-import { ModelSettingsSystemInstructionResetButton } from "../components/buttons/ModelSettingsSystemInstructionResetButton.jsx";
-import { NewSystemInstruction } from "../components/forms/NewSystemInstruction.jsx";
-import { RowEnd2 } from "../components/layout/Row.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { NewSystemInstruction } from "../components/common/NewSystemInstruction.jsx";
 export function NewSystemInstructionView() {
   let [defaultModel, setDefaultModel] = useDefaultModel(defaultModelId),
     [defaultSystemMessage, setDefaultSystemMessage] =
@@ -45,11 +45,19 @@ export function NewSystemInstructionView() {
     value2 = Array.isArray(defaultModel),
     model = value2 ? defaultModel[0] : defaultModel;
   return (
-    <Column4>
-      <Column2>
-        <p className="flex items-center antialiased text-sm font-semibold gap-2 text-slate-900 leading-5 dark:text-white">
+    <Stack layout="column" gap="4">
+      <Stack layout="column" gap="2">
+        <Text
+          as="p"
+          tone="strong"
+          scale="sm"
+          weight="semibold"
+          layout="row"
+          gap="2"
+          className="antialiased leading-5"
+        >
           {value2 ? <Trans id="r_OXi2" /> : <Trans id="OtTlfU" />}
-        </p>
+        </Text>
         <div className="max-w-md w-full">
           <ModelSelector
             model={model}
@@ -63,24 +71,27 @@ export function NewSystemInstructionView() {
             allModels={installedModels}
           />
         </div>
-      </Column2>
+      </Stack>
       {isChatFeatureEnabledResult ? (
-        <Column2>
-          <div className="flex items-center justify-between flex-wrap">
+        <Stack layout="column" gap="2">
+          <Stack layout="wrap" align="center" justify="between">
             <div className="flex items-center antialiased text-sm font-semibold gap-2 text-slate-900 leading-5 dark:text-white">
               <Trans id="WUMeSt" />{" "}
-              <ModelSettingsSystemInstructionResetButton
+              <Button
+                data-element-id="model-settings-system-instruction-reset-button"
                 onClick={() => setValue(defaultSystemPrompt)}
+                variant="linkAuto"
+                scale="xs"
               >
                 (<Trans id="L-rMC9" />)
-              </ModelSettingsSystemInstructionResetButton>
+              </Button>
             </div>
             {value !== defaultSystemMessage ? (
               <div className="text-xs text-orange-600 dark:text-orange-500">
                 <Trans id="TKppIR" />
               </div>
             ) : null}
-          </div>
+          </Stack>
           <NewSystemInstruction
             placeholder={i18n._({
               id: "rHUldn",
@@ -90,7 +101,7 @@ export function NewSystemInstructionView() {
             onChange={(event) => setValue(event.target.value)}
           />
           {value !== defaultSystemMessage ? (
-            <RowEnd2>
+            <Stack layout="row" align="center" justify="end" gap="2">
               <ConfirmationButton
                 data-element-id="model-settings-system-instruction-revert-button"
                 onConfirmed={() => setValue(defaultSystemMessage)}
@@ -118,9 +129,9 @@ export function NewSystemInstructionView() {
               >
                 <Trans id="tfDRzk" />
               </ThemedButton>
-            </RowEnd2>
+            </Stack>
           ) : null}
-        </Column2>
+        </Stack>
       ) : null}
       <ConfigurableToggleSwitch
         data-element-id="model-settings-streaming-toggle"
@@ -148,6 +159,6 @@ export function NewSystemInstructionView() {
           />
         </div>
       ) : null}
-    </Column4>
+    </Stack>
   );
 }

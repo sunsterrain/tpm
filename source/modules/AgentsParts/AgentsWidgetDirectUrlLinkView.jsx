@@ -5,10 +5,10 @@ import {
 } from "../agents/DynamicContextEndpointEditor.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import { Column1 } from "../components/layout/Column.jsx";
-import { AgentsWidgetDirectUrlLink } from "../components/links/AgentsWidgetDirectUrlLink.jsx";
-import { AgentsWidgetApiDocsLink } from "../components/links/AgentsWidgetApiDocsLink.jsx";
-import { AgentsWidgetApiCopyButton } from "../components/buttons/AgentsWidgetApiCopyButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { TextLink } from "../components/ui/TextLink.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function AgentsWidgetDirectUrlLinkView({
   character,
   instanceBaseURL,
@@ -51,32 +51,37 @@ export function AgentsWidgetDirectUrlLinkView({
     };
   return (
     <div className="flex flex-col gap-6 pt-2">
-      <Column1>
-        <p className="flex items-center gap-2 font-semibold">
+      <Stack layout="column" gap="1">
+        <Text as="p" weight="semibold" layout="row" gap="2">
           <LinkIcon className="h-5 w-5" />
           <Trans id="jgVkKn" />
-        </p>
-        <AgentsWidgetDirectUrlLink
+        </Text>
+        <a
+          data-element-id="agents-widget-direct-url-link"
           href={instanceBaseURL + `?agent=${character.id}`}
           target="_blank"
+          className="text-blue-500 cursor-pointer underline ms-7"
         >
           {instanceBaseURL + `?agent=${character.id}`}
-        </AgentsWidgetDirectUrlLink>
-      </Column1>
+        </a>
+      </Stack>
       {isOrgAdmin ? (
-        <Column1>
-          <p className="flex items-center gap-2 font-semibold">
+        <Stack layout="column" gap="1">
+          <Text as="p" weight="semibold" layout="row" gap="2">
             <CodeBracketsIcon className="h-5 w-5" />
             <Trans id="fr9vN2" />
-          </p>
+          </Text>
           <div className="text-sm text-gray-600 mb-2 ms-7">
             <Trans id="f8mmPH" />{" "}
-            <AgentsWidgetApiDocsLink
+            <TextLink
+              data-element-id="agents-widget-api-docs-link"
               href="/admin/integration-api-keys"
               target="_blank"
+              variant="underline"
+              className="text-blue-500"
             >
               <Trans id="cfRkDx" />
-            </AgentsWidgetApiDocsLink>
+            </TextLink>
           </div>
           <div className="bg-gray-200 p-2 whitespace-nowrap overflow-auto ms-7">
             <pre>
@@ -84,12 +89,21 @@ export function AgentsWidgetDirectUrlLinkView({
             </pre>
           </div>
           <div className="flex items-center justify-center mt-2 rounded-xl px-2 py-1 border border-gray-300 shadow-sm w-fit ms-7">
-            <AgentsWidgetApiCopyButton onClick={() => callback(text)}>
+            <Button
+              data-element-id="agents-widget-api-copy-button"
+              weight="semibold"
+              layout="row"
+              gap="1"
+              scale="sm"
+              align="center"
+              className="w-24"
+              onClick={() => callback(text)}
+            >
               <CodeBracketsIcon className="size-4" />
               {options[text2]}
-            </AgentsWidgetApiCopyButton>
+            </Button>
           </div>
-        </Column1>
+        </Stack>
       ) : null}
     </div>
   );

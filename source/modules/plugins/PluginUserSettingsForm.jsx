@@ -6,10 +6,10 @@ import { Trans } from "@lingui/react";
 import * as React from "react";
 import { ToolboxApi as ToolboxApiImport } from "../Toolbox.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
-import { Column2, Column4 } from "../components/layout/Column.jsx";
-import { Stack2 } from "../components/layout/Stack.jsx";
-import { MutedCaptionBlock } from "../components/text/Muted.jsx";
-import { PluginsUserSettingsSelect } from "../components/forms/PluginsUserSettingsSelect.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { MutedCaptionBlock } from "../components/common/MutedCaptionBlock.jsx";
+import { Field } from "../components/ui/Field.jsx";
 var ToolboxApi = ToolboxApiImport;
 let text =
   "disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base sm:text-sm dark:placeholder:text-slate-400 px-3 py-2.5 focus:ring-blue-600 focus:ring-2 focus:ring-inset grow w-full border-none rounded-lg";
@@ -36,17 +36,19 @@ function PluginUserSettingsForm({
   }, [entries]);
   let value = Object.keys(state).some((item) => state[item] !== entries[item]);
   return (
-    <Column4>
+    <Stack layout="column" gap="4">
       {0 === (userSettings || []).length ? (
-        <p className="text-center text-slate-500 dark:text-slate-400 p-4">
+        <Text as="p" tone="soft" layout="center" className="p-4">
           <Trans id="saqKEO" />
-        </p>
+        </Text>
       ) : null}
-      <Stack2>
+      <Stack space="2">
         {(userSettings || []).map((item, index) => (
-          <Column2
+          <Stack
             data-element-id="plugins-user-settings-item"
             data-element-key={item.name}
+            layout="column"
+            gap="2"
             key={index}
           >
             <div>
@@ -68,8 +70,14 @@ function PluginUserSettingsForm({
             {showInput ? (
               <ReactJsxRuntime.Fragment>
                 {"enum" === item.type ? (
-                  <PluginsUserSettingsSelect
+                  <Field
+                    as="select"
+                    data-element-id="plugins-user-settings-select"
                     id="model"
+                    variant="inset"
+                    scale="selectTall"
+                    rounded="lg"
+                    layout="plain"
                     value={state[item.name]}
                     onChange={(event) => {
                       setState((previousState) => ({
@@ -87,7 +95,7 @@ function PluginUserSettingsForm({
                         {item.valueLabels?.[item2] ?? item2}
                       </option>
                     ))}
-                  </PluginsUserSettingsSelect>
+                  </Field>
                 ) : "password" === item.type ||
                   (0, ToolboxApi.v)(entries[item.name]) ? (
                   <SecretInput
@@ -129,9 +137,9 @@ function PluginUserSettingsForm({
                 )}
               </ReactJsxRuntime.Fragment>
             ) : null}
-          </Column2>
+          </Stack>
         ))}
-      </Stack2>
+      </Stack>
       {readOnly || 0 === (userSettings || []).length ? null : (
         <ThemedButton
           data-element-id="plugins-user-settings-save-button"
@@ -147,7 +155,7 @@ function PluginUserSettingsForm({
           </span>
         </ThemedButton>
       )}
-    </Column4>
+    </Stack>
   );
 }
 export { PluginUserSettingsForm };

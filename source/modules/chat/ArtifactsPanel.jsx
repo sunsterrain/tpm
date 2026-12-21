@@ -30,8 +30,9 @@ import { joinClassNames, isChatFeatureEnabled } from "../ChatUtilities.jsx";
 import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.jsx";
 import { MathRenderer } from "../MathRenderer.jsx";
 import { ArtifactPreviewAndToolbar } from "./ArtifactPreviewAndToolbar.jsx";
-import { ScreenReaderOnly } from "../components/text/Text.jsx";
-import { ArtifactsPanelViewInChatButton } from "../components/buttons/ArtifactsPanelViewInChatButton.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 let ArtifactsPanelApi;
 let items = ["image_generation_via_dalle_3"];
 let joinClassNamesResult = joinClassNames(
@@ -151,9 +152,16 @@ function ArtifactsPanel({
             "w-full px-2.5 data-[open]:bg-slate-900/20 dark:data-[open]:bg-white/20",
           )}
         >
-          <span className="block font-semibold text-sm truncate min-w-0">
+          <Text
+            as="span"
+            scale="sm"
+            weight="semibold"
+            truncate
+            block
+            className="min-w-0"
+          >
             {callback(value3, selectedArtifact)}
-          </span>
+          </Text>
           <ChevronDownIcon className="dark:text-slate-400 text-slate-500 h-4 w-4 flex-shrink-0" />
         </MenuButton>
         <Transition
@@ -187,9 +195,15 @@ function ArtifactsPanel({
                       matches || selectArtifact(item.latestArtifactUUID);
                     }}
                   >
-                    <span className="block flex-1 whitespace-nowrap text-start">
+                    <Text
+                      as="span"
+                      layout="start"
+                      block
+                      nowrap
+                      className="flex-1"
+                    >
                       {item.label}
-                    </span>
+                    </Text>
                     {matches ? (
                       <CheckIcon className="w-4 h-4 shrink-0" />
                     ) : null}
@@ -207,12 +221,14 @@ function ArtifactsPanel({
     matches3 = amount === length,
     value6 =
       length > 1 ? (
-        <div
+        <Stack
           role="group"
           aria-label={i18n._({
             id: "IYNSdp",
           })}
-          className="flex shrink-0 items-center"
+          layout="row"
+          align="center"
+          noShrink
         >
           <button
             data-element-id="artifacts-panel-previous-version-button"
@@ -228,15 +244,19 @@ function ArtifactsPanel({
           >
             <ChevronLeftIcon className="w-4 h-4 shrink-0" />
           </button>
-          <span
+          <Text
+            as="span"
             aria-hidden="true"
-            className="whitespace-nowrap text-sm tabular-nums text-slate-500 dark:text-slate-400"
+            tone="soft"
+            scale="sm"
+            nowrap
+            className="tabular-nums"
           >
             {amount}
             {" / "}
             {length}
-          </span>
-          <ScreenReaderOnly aria-live="polite">
+          </Text>
+          <Text as="span" srOnly aria-live="polite">
             {i18n._({
               id: "CnkKw1",
               values: {
@@ -244,7 +264,7 @@ function ArtifactsPanel({
                 versionCount: length,
               },
             })}
-          </ScreenReaderOnly>
+          </Text>
           <button
             data-element-id="artifacts-panel-next-version-button"
             type="button"
@@ -259,14 +279,14 @@ function ArtifactsPanel({
           >
             <ChevronRightIcon className="w-4 h-4 shrink-0" />
           </button>
-        </div>
+        </Stack>
       ) : null,
     navbarItem =
       value5 || value6 ? (
-        <div className="flex min-w-0 items-center gap-1">
+        <Stack layout="row" align="center" gap="1" minZero>
           {value5}
           {value6}
-        </div>
+        </Stack>
       ) : null,
     isMissing2 = isMissing && !items.includes(selectedArtifact.name),
     navbarTrailingActions = (
@@ -333,9 +353,20 @@ function ArtifactsPanel({
           <div className="max-w-lg">
             <FeatureUpgradeNotice />
           </div>
-          <ArtifactsPanelViewInChatButton onClick={onUnpinArtifacts}>
+          <Button
+            data-element-id="artifacts-panel-view-in-chat-button"
+            variant="primaryFlat"
+            rounded="md"
+            weight="medium"
+            focusRing
+            scale="sm"
+            padding="mini"
+            border
+            className="inline-flex justify-center border-transparent shadow-sm focus:ring-blue-500 sm:text-sm"
+            onClick={onUnpinArtifacts}
+          >
             <Trans id="xZykeZ" />
-          </ArtifactsPanelViewInChatButton>
+          </Button>
         </div>
       ) : null}
     </div>

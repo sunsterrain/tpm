@@ -12,8 +12,10 @@ import JsCookieJsCookie from "js-cookie";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { CharacterSummary } from "./CharacterSummary.jsx";
-import { MutedSmallParagraph } from "../components/text/Muted.jsx";
-import { DesktopOnlyText, MobileOnlyText } from "../components/text/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { DesktopOnlyText } from "../components/common/DesktopOnlyText.jsx";
+import { MobileOnlyText } from "../components/common/MobileOnlyText.jsx";
 export function ChatSnapshotViewerDialogView({
   open,
   setOpen,
@@ -78,15 +80,19 @@ export function ChatSnapshotViewerDialogView({
       position="top"
       showCloseButton={false}
     >
-      <div className="flex flex-col h-[80vh]">
+      <Stack layout="column" className="h-[80vh]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-white/10">
-          <div className="min-w-0">
-            <h2 className="text-lg font-semibold">
+          <Stack minZero>
+            <Text as="h2" scale="lg" weight="semibold">
               <Trans id="VQlqd2" />
-            </h2>
-            {text2 ? <MutedSmallParagraph>{text2}</MutedSmallParagraph> : null}
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
+            </Text>
+            {text2 ? (
+              <Text as="p" tone="soft" scale="sm">
+                {text2}
+              </Text>
+            ) : null}
+          </Stack>
+          <Stack layout="row" align="center" gap="2" noShrink>
             <ThemedButton
               data-element-id="chat-snapshot-viewer-clone-button"
               theme="slate"
@@ -114,22 +120,36 @@ export function ChatSnapshotViewerDialogView({
               <CloseIcon className="w-4 h-4" />
               <Trans id="yz7wBu" />
             </ThemedButton>
-          </div>
+          </Stack>
         </div>
         <div className="flex-1 overflow-y-auto mt-4">
           {flag ? (
-            <div className="flex items-center justify-center py-16">
+            <Stack
+              layout="row"
+              align="center"
+              justify="center"
+              className="py-16"
+            >
               <LoadingSpinner className="w-6 h-6 text-slate-500" />
-            </div>
+            </Stack>
           ) : state ? (
-            <div className="flex flex-col items-center justify-center gap-2 py-16 text-center">
-              <p className="text-sm text-red-500">{state}</p>
-            </div>
+            <Stack
+              layout="column"
+              align="center"
+              justify="center"
+              gap="2"
+              textAlign="center"
+              className="py-16"
+            >
+              <Text as="p" tone="error" scale="sm">
+                {state}
+              </Text>
+            </Stack>
           ) : data3 ? (
             <CharacterSummary chat={data3} showThinkingBlock={true} />
           ) : null}
         </div>
-      </div>
+      </Stack>
     </AppDialog>
   );
 }

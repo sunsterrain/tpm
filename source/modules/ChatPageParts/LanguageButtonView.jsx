@@ -13,7 +13,8 @@ import { useLingui } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { LanguageOptionView } from "./LanguageOptionView.jsx";
-import { LanguageButton } from "../components/buttons/LanguageButton.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function LanguageButtonView({ languages, renderTrigger }) {
   let { _: _ } = useLingui(),
     [isOpen, setIsOpen] = React.useState(false),
@@ -55,26 +56,38 @@ export function LanguageButtonView({ languages, renderTrigger }) {
           openPopup: () => setIsOpen(true),
         })
       ) : (
-        <LanguageButton
+        <Button
           onClick={() => {
             setIsOpen(true);
           }}
           type="button"
+          data-element-id="language-button"
           aria-haspopup="dialog"
+          rounded="md"
+          weight="medium"
+          layout="rowCenter"
+          gap="1.5"
+          transition="all"
+          scale="sm"
+          padding="mini"
+          cursor="default"
+          outlineOffset
+          ring
+          className="bg-white/20 text-white group min-w-0 hover:bg-white/40 focus-visible:outline-2 focus-visible:outline-white"
         >
           {getLocaleFlag(found?.locale) ? (
             <LocaleView locale={found.locale} size="small" />
           ) : (
             <GlobeIcon aria-hidden="true" className="h-4 w-4 shrink-0" />
           )}
-          <span lang={found?.locale} className="truncate">
+          <Text as="span" lang={found?.locale} truncate>
             {found?.nativeName ||
               found?.name ||
               _({
                 id: "vXIe7J",
               })}
-          </span>
-        </LanguageButton>
+          </Text>
+        </Button>
       )}
       <AppDialog
         data-element-id="language-dialog"

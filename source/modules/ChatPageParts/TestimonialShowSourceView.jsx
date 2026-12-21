@@ -7,12 +7,13 @@ import {
 } from "../ChatPage.jsx";
 import { SpriteImage } from "../i18n/SiteLocaleHook.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
-import { Row2 } from "../components/layout/Row.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function TestimonialShowSourceView({ testimonial, showSource = true }) {
   let value = testimonialBadgeSources.includes(testimonial.source);
   return (
     <div className="cursor-default break-inside-avoid mb-4 space-y-4 p-4 rounded-2xl bg-white shadow-sm border border-slate-900/10 dark:bg-black dark:border-white/15">
-      <Row2>
+      <Stack layout="row" align="center" gap="2">
         <div className="w-7 h-7 shrink-0 rounded-full overflow-hidden bg-slate-100 dark:bg-slate-800">
           <HandleAltView
             handle={testimonial.author.handle}
@@ -20,12 +21,14 @@ export function TestimonialShowSourceView({ testimonial, showSource = true }) {
             className="block h-full w-full"
           />
         </div>
-        <div className="min-w-0">
-          <p className="truncate font-semibold">{testimonial.author.name}</p>
-          <p className="truncate text-slate-600 dark:text-slate-400 text-xs">
+        <Stack minZero>
+          <Text as="p" weight="semibold" truncate>
+            {testimonial.author.name}
+          </Text>
+          <Text as="p" tone="body" scale="xs" truncate>
             {testimonial.author.title}
-          </p>
-        </div>
+          </Text>
+        </Stack>
         {showSource ? (
           <div className="fade-in ms-auto flex flex-col shrink-0 items-end gap-1.5">
             <RatingView
@@ -50,7 +53,7 @@ export function TestimonialShowSourceView({ testimonial, showSource = true }) {
             </span>
           </div>
         ) : null}
-      </Row2>
+      </Stack>
       <div className="flex flex-col gap-1.5 text-slate-700 dark:text-slate-300">
         {testimonial.body}
       </div>

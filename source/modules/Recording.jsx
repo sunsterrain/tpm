@@ -21,7 +21,13 @@ let useVoiceLanguage = LocalState("useVoiceLanguage");
 let VoiceLanguageSelectView = () => {
   let [voiceLanguage, setVoiceLanguage] = useVoiceLanguage("en-US");
   return (
-    <VoiceLanguageSelect
+    <Field
+      as="select"
+      data-element-id="voice-language-select"
+      variant="ringGrayPlain"
+      scale="selectCompact"
+      rounded="md"
+      className="border-0 focus:ring-2"
       value={voiceLanguage}
       onChange={(event) => setVoiceLanguage(event.target.value)}
     >
@@ -34,7 +40,7 @@ let VoiceLanguageSelectView = () => {
           {speechLocale.label}
         </option>
       ))}
-    </VoiceLanguageSelect>
+    </Field>
   );
 };
 import { createSpeechLocales } from "./RecordingParts/speechLocales.jsx";
@@ -66,17 +72,18 @@ let RecordingView = () => {
     };
   }, [count]);
   return (
-    <p
+    <Text
+      as="p"
       style={{
         fontVariantNumeric: "tabular-nums",
       }}
-      className="text-center"
+      layout="center"
     >
       {parseInt(count / 60)
         .toString()
         .padStart(2, "0")}
       :{(count % 60).toString().padStart(2, "0")}
-    </p>
+    </Text>
   );
 };
 import { WhisperRecorderDownloadLinkView } from "./RecordingParts/WhisperRecorderDownloadLinkView.jsx";
@@ -95,13 +102,11 @@ let useGroqAPIKey2 = LocalState("useGroqAPIKey");
 let useGroqWhisperModel2 = LocalState("useGroqWhisperModel");
 let useGroqWhisperPrompt2 = LocalState("useGroqWhisperPrompt");
 import { SettingsGroqWhisperRegisterLinkView } from "./RecordingParts/SettingsGroqWhisperRegisterLinkView.jsx";
-import { VoiceLanguageSelect } from "./components/forms/VoiceLanguageSelect.jsx";
-import { Stack4 } from "./components/layout/Stack.jsx";
-import { VoiceInputEngineSelect } from "./components/forms/VoiceInputEngineSelect.jsx";
-import { VoiceInputAdvancedButton } from "./components/buttons/VoiceInputAdvancedButton.jsx";
-import { FieldLabel } from "./components/forms/Labels.jsx";
-import { DarkTextInput } from "./components/forms/Inputs.jsx";
-import { BlueLink } from "./components/links/Links.jsx";
+import { Field } from "./components/ui/Field.jsx";
+import { Text } from "./components/ui/Text.jsx";
+import { Stack } from "./components/ui/Stack.jsx";
+import { FieldLabel } from "./components/ui/FieldLabel.jsx";
+import { TextLink } from "./components/ui/TextLink.jsx";
 let useTranscribeService = LocalState("useTranscribeService");
 let useVoiceAutoSend = LocalState("useVoiceAutoSend");
 let useAutoStartRecord = LocalState("useAutoStartRecord");
@@ -132,18 +137,24 @@ function Recording({
       setTranscribeService(speechRecognitionProviders.BROWSER);
   });
   return (
-    <Stack4>
+    <Stack space="4">
       <div>
         {showTitle ? (
           <div className="text-xl font-bold text-center mb-2">
             <Trans id="JGrfzE" />
           </div>
         ) : null}
-        <div className="text-sm font-semibold my-2">
+        <Stack textSize="sm" weight="semibold" className="my-2">
           <Trans id="MbTAbA" />
-        </div>
-        <VoiceInputEngineSelect
+        </Stack>
+        <Field
+          as="select"
+          data-element-id="voice-input-engine-select"
           id="model"
+          variant="ringGray"
+          scale="selectCompact"
+          rounded="md"
+          layout="borderless"
           value={transcribeService}
           onChange={(event) => setTranscribeService(event.target.value)}
         >
@@ -165,43 +176,53 @@ function Recording({
           <option value={speechRecognitionProviders.AZURE_WHISPER}>
             <Trans id="pVQ52w" />
           </option>
-        </VoiceInputEngineSelect>
+        </Field>
       </div>
       {transcribeService === speechRecognitionProviders.OPENAI_WHISPER && (
-        <VoiceInputAdvancedButton onClick={() => setFlag(!flag)}>
+        <button
+          data-element-id="voice-input-advanced-button"
+          className="text-blue-500 ms-auto block"
+          onClick={() => setFlag(!flag)}
+        >
           {flag ? <Trans id="9aHqty" /> : <Trans id="PUO6ed" />}
-        </VoiceInputAdvancedButton>
+        </button>
       )}
       {transcribeService === speechRecognitionProviders.OPENAI_WHISPER &&
         flag && (
           <div className="space-y-2 pb-2">
-            <FieldLabel>
+            <FieldLabel weight="semibold" fixed>
               <Trans id="t8fFLT" />
             </FieldLabel>
-            <DarkTextInput
+            <Field
+              as="input"
               data-element-id="voice-input-prompt-input"
               type="text"
               placeholder={i18n._({
                 id: "ZMHXQC",
               })}
+              variant="raised"
+              scale="field"
+              rounded="md"
+              layout="none"
               autoComplete="off"
               value={whisperPrompt2}
               onChange={(event) => setWhisperPrompt2(event.target.value)}
             />
-            <p className="text-xs text-gray-500">
+            <Text as="p" tone="captionGray" scale="xs">
               <Trans
                 id="PyaHIt"
                 components={{
                   0: (
-                    <BlueLink
+                    <TextLink
                       data-element-id="voice-input-prompt-help-link"
                       href="https://platform.openai.com/docs/guides/speech-to-text/prompting"
+                      variant="link"
                       target="_blank"
                     />
                   ),
                 }}
               />
-            </p>
+            </Text>
           </div>
         )}
       {transcribeService === speechRecognitionProviders.GROQ_WHISPER && (
@@ -210,7 +231,13 @@ function Recording({
       {transcribeService === speechRecognitionProviders.AZURE_WHISPER && (
         <SettingsAzureWhisperAdvancedButtonView />
       )}
-      <div className="my-4 flex items-start justify-center flex-col gap-2">
+      <Stack
+        layout="column"
+        align="start"
+        justify="center"
+        gap="2"
+        className="my-4"
+      >
         <LabeledToggleSwitch
           data-element-id="voice-input-auto-start-toggle"
           enabled={autoStartRecord}
@@ -227,7 +254,7 @@ function Recording({
             id: "bE4siw",
           })}
         />
-      </div>
+      </Stack>
       {showRecord ? (
         <ReactJsxRuntime.Fragment>
           {[
@@ -251,7 +278,7 @@ function Recording({
           ) : null}
         </ReactJsxRuntime.Fragment>
       ) : null}
-    </Stack4>
+    </Stack>
   );
 }
 export {

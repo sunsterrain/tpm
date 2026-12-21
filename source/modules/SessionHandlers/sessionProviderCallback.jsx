@@ -1,0 +1,196 @@
+import { tryParseJson, uploadChatFile } from "../ChatUtilities.jsx";
+import { getLocalStorage } from "../Storage.jsx";
+import {
+  chatStorage,
+  getBlob,
+  recordBlobUploadOnChat,
+} from "../ChatStorage.jsx";
+import { AsyncPriorityQueue } from "../state/AsyncPriorityQueue.jsx";
+import { captureException } from "@sentry/browser";
+import { value8, value9 } from "../Session.jsx";
+export async function sessionProviderCallback({ ref6, setFolderList }) {
+  let value10,
+    number = 0,
+    number2 = 0,
+    text4 = "";
+  try {
+    let folderList2 =
+        tryParseJson(getLocalStorage().getItem("TM_useFolderList")) || [],
+      items = [];
+    await chatStorage.scanAllLocalBlobs(async (value11) => {
+      items.push(value11);
+    });
+    let asyncPriorityQueue = new AsyncPriorityQueue({
+        concurrency: 2,
+      }),
+      number3 = 1 / 0,
+      flag2 = false;
+    asyncPriorityQueue.on("error", (value11) => {
+      console.error("upload queue error:", value11);
+      captureException(value11);
+    });
+    items.forEach((item) => {
+      asyncPriorityQueue.add(async () => {
+        try {
+          let localBlobID = item.localBlobID;
+          if (
+            "blob_source_draft" === item.source ||
+            ("blob_source_skill" === item.source &&
+              item.plugin?.skill?.sync?.blobID)
+          )
+            return;
+          let blob = await getBlob(localBlobID);
+          if (!blob) return;
+          let file = new File(
+            [blob],
+            item.metadata?.name || `file_${localBlobID}`,
+            {
+              type: blob.type,
+            },
+          );
+          if (!file.size)
+            return void console.warn(
+              "Found empty file, skip upload",
+              item.metadata,
+            );
+          number += 1;
+          let matches = file.size >= number3;
+          if (flag2 || matches) return;
+          let { blobURL, error, errorMessage, blobID } = await uploadChatFile({
+            file: file,
+          });
+          if (errorMessage) {
+            "storage_limit_exceeded" === error
+              ? (number3 = Math.min(number3, file.size))
+              : "upload_rate_limited" === error && (flag2 = true);
+            if (error) throw new value8(errorMessage);
+            throw new value9("Unexpected upload error: " + errorMessage);
+          }
+          number2 += 1;
+          if ("blob_source_chat" === item.source) {
+            let id = item.chat.id || item.chat.chatID;
+            await chatStorage.bulkUpdateChatFields({
+              [id]: (value11) => {
+                let result = {
+                  ...value11,
+                };
+                if (
+                  !recordBlobUploadOnChat({
+                    chat: result,
+                    localBlobID,
+                    blobPath: item.path,
+                    duplicateBlobPath: item.duplicatePath,
+                    blobID,
+                    blobURL,
+                  })
+                )
+                  throw new value8(
+                    `Content not found for the blob source in plugin data, blobID: ${localBlobID}, chatID: ${id} `,
+                  );
+                result.syncedAt = null;
+                return result;
+              },
+            });
+            "attachmentRegistry" === item.path[0] &&
+              ref6.current?.emit("syncChatAttachmentRegistryUpdated", id);
+          } else if ("blob_source_agent" === item.source) {
+            let agent = item.agent,
+              found = (agent.trainingFiles || []).find(
+                (item2) => item2.metadata?.localBlobID === localBlobID,
+              );
+            if (!found)
+              throw new value8(
+                "Training file not found for the blob source: " + localBlobID,
+              );
+            found.metadata.localBlobID = void 0;
+            found.sync = {
+              at: new Date(),
+              blobID,
+              url: blobURL,
+            };
+            agent.syncedAt = null;
+            await chatStorage.bulkUpdateAgents({
+              [agent.id]: agent,
+            });
+          } else if ("blob_source_project" === item.source) {
+            let found = folderList2.find(
+                (item2) => item2.id === item.project?.id,
+              ),
+              found2 = (found?.settings?.files || []).find(
+                (item2) => item2.metadata?.localBlobID === localBlobID,
+              );
+            if (!found2)
+              throw new value8(
+                "File not found for the blob source: " + localBlobID,
+              );
+            found2.metadata.localBlobID = void 0;
+            found2.sync = {
+              at: new Date(),
+              blobID,
+              url: blobURL,
+            };
+            found.syncedAt = null;
+            found.updatedAt = new Date();
+            setFolderList(folderList2);
+          } else if ("blob_source_skill" === item.source) {
+            let uuid = item.plugin?.uuid,
+              skill = item.plugin?.skill;
+            if (!uuid || !skill || skill.localBlobID !== localBlobID)
+              throw new value8(
+                `Skill resource bundle not found for blob: ${localBlobID}`,
+              );
+            await chatStorage.bulkUpdateInstalledPlugins({
+              [uuid]: {
+                skill: {
+                  ...skill,
+                  sync: {
+                    at: new Date(),
+                    blobID,
+                    url: blobURL,
+                  },
+                },
+                syncedAt: null,
+              },
+            });
+          } else {
+            captureException(
+              Error("Unhandled blob source during sync upload"),
+              {
+                extra: {
+                  source: item.source,
+                  localBlobID,
+                  blobLocationDescription: item.blobLocationDescription,
+                },
+              },
+            );
+            throw new value8(
+              `Unsupported blob source "${item.source}" — blob was uploaded but not linked.`,
+            );
+          }
+        } catch (error) {
+          value10 = error;
+          text4 = item.blobLocationDescription;
+          if (!(error instanceof value8)) {
+            console.error("upload blob error", error);
+            captureException(error, {
+              extra: {
+                source: "upload-blob-error",
+              },
+            });
+          }
+        }
+      });
+    });
+    await asyncPriorityQueue.onIdle();
+  } catch (error) {
+    console.error("general upload blob error", error);
+    value10 = error;
+  }
+  return {
+    pending: number - number2,
+    total: number,
+    uploaded: number2,
+    error: value10,
+    blobLocationDescription: text4,
+  };
+}

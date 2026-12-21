@@ -5,7 +5,7 @@ import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { genericErrorMessage } from "../ChatPage.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import { OrgLoginForceReloginHelpButton } from "../components/buttons/OrgLoginForceReloginHelpButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function OrgLoginSsoConnectionButtonView({ hostConfig }) {
   let { _: _ } = useLingui(),
     [flag, setFlag] = React.useState(false),
@@ -48,14 +48,14 @@ export function OrgLoginSsoConnectionButtonView({ hostConfig }) {
     <div>
       <div className="max-w-3xl mx-auto">
         {flag ? (
-          <div className=" flex items-center justify-center p-4">
+          <Stack layout="row" align="center" justify="center" padding="4">
             <LoadingSpinner />
-          </div>
+          </Stack>
         ) : (
           <div className="my-4 space-y-4">
-            <div className="text-sm font-semibold">
+            <Stack textSize="sm" weight="semibold">
               <Trans id="AYyOBa" />
-            </div>
+            </Stack>
             {items?.length > 0 ? (
               <div className="max-w-md mx-auto space-y-4">
                 {items.map((item) => (
@@ -82,7 +82,12 @@ export function OrgLoginSsoConnectionButtonView({ hostConfig }) {
                     {item.name}
                   </ThemedButton>
                 ))}
-                <div className="my-2 flex items-center justify-center gap-1.5">
+                <Stack
+                  layout="row"
+                  align="center"
+                  justify="center"
+                  className="my-2 gap-1.5"
+                >
                   <LabeledCheckbox
                     data-element-id="org-login-force-relogin-checkbox"
                     checked={isChecked}
@@ -93,7 +98,8 @@ export function OrgLoginSsoConnectionButtonView({ hostConfig }) {
                     labelClassName="text-sm"
                     containerClassName="cursor-pointer"
                   />
-                  <OrgLoginForceReloginHelpButton
+                  <button
+                    data-element-id="org-login-force-relogin-help-button"
                     type="button"
                     aria-label={_({
                       id: "SIJ3KY",
@@ -103,10 +109,11 @@ export function OrgLoginSsoConnectionButtonView({ hostConfig }) {
                       id: "Aq7VYs",
                     })}
                     data-tooltip-place="top"
+                    className="shrink-0 text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300"
                   >
                     <InfoCircleIcon className="h-4 w-4" />
-                  </OrgLoginForceReloginHelpButton>
-                </div>
+                  </button>
+                </Stack>
               </div>
             ) : (
               <div className="text-sm text-slate-600 dark:text-slate-400 mt-2">

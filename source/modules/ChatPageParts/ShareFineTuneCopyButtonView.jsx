@@ -3,7 +3,8 @@ import * as Lodash from "lodash";
 import { Highlight } from "../ChatPage.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import { PillButton } from "../components/buttons/PrimaryButtons.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function ShareFineTuneCopyButtonView({ chatData }) {
   let [state, setState] = React.useState(!1),
     callback = () =>
@@ -19,11 +20,11 @@ export function ShareFineTuneCopyButtonView({ chatData }) {
       });
   return (
     <div>
-      <div className="text-center font-semibold my-5">
+      <Stack textAlign="center" weight="semibold" className="my-5">
         <Trans id="_hc_Aq" />
-      </div>
+      </Stack>
       <div className="text-center space-x-2">
-        <PillButton
+        <Button
           data-element-id="share-fine-tune-copy-button"
           onClick={() => {
             navigator.clipboard.writeText(callback());
@@ -32,6 +33,11 @@ export function ShareFineTuneCopyButtonView({ chatData }) {
               setState(!1);
             }, 2e3);
           }}
+          variant="outline"
+          rounded="full"
+          weight="semibold"
+          scale="sm"
+          padding="tight"
         >
           {state
             ? i18n._({
@@ -40,8 +46,8 @@ export function ShareFineTuneCopyButtonView({ chatData }) {
             : i18n._({
                 id: "EXTouI",
               })}
-        </PillButton>
-        <PillButton
+        </Button>
+        <Button
           data-element-id="share-fine-tune-download-button"
           onClick={() => {
             let element = window.document.createElement("a");
@@ -56,9 +62,14 @@ export function ShareFineTuneCopyButtonView({ chatData }) {
             );
             element.click();
           }}
+          variant="outline"
+          rounded="full"
+          weight="semibold"
+          scale="sm"
+          padding="tight"
         >
           <Trans id="egdeNe" />
-        </PillButton>
+        </Button>
       </div>
       <Highlight.U language="json">{callback()}</Highlight.U>
     </div>

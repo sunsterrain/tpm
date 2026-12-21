@@ -1,38 +1,61 @@
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { Column1Y } from "../components/layout/Column.jsx";
-import { OutputFormatSettingTitle } from "../components/forms/OutputFormatSettingTitle.jsx";
-import { OrangeDot } from "../components/surfaces/Dots.jsx";
-import { LinkButtonSmall } from "../components/buttons/TextButtons.jsx";
-import { RoundedSelect } from "../components/forms/Selects.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+import { OrangeDot } from "../components/common/OrangeDot.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Field } from "../components/ui/Field.jsx";
 export function OutputFormatSettings({ outputFormat, setOutputFormat }) {
   return (
-    <Column1Y data-element-id="output-format-setting-container">
-      <OutputFormatSettingTitle htmlFor="name">
+    <Stack
+      data-element-id="output-format-setting-container"
+      layout="column"
+      className="gap-y-1"
+    >
+      <FieldLabel
+        data-element-id="output-format-setting-title"
+        htmlFor="name"
+        tone="strong"
+        scale="base"
+        weight="semibold"
+        layout="rowStart"
+        gap="2"
+        leading="normal"
+      >
         <span>
           <Trans id="kUi10t" />
         </span>
         {"" !== outputFormat ? (
           <ReactJsxRuntime.Fragment>
             <OrangeDot />
-            <LinkButtonSmall
+            <Button
               data-element-id="output-format-setting-reset-button"
               onClick={() => {
                 setOutputFormat("");
               }}
+              variant="link"
+              weight="semibold"
+              scale="sm"
             >
               <Trans id="OfhWJH" />
-            </LinkButtonSmall>
+            </Button>
           </ReactJsxRuntime.Fragment>
         ) : null}
-      </OutputFormatSettingTitle>
-      <RoundedSelect
+      </FieldLabel>
+      <Field
+        as="select"
         data-element-id="output-format-setting-options"
         value={outputFormat}
         onChange={(event) => {
           setOutputFormat(event.target.value);
         }}
+        variant="dark"
+        rounded="xl"
+        layout="flat"
+        padding="y2"
+        text="base"
+        className="leading-normal ps-4 pe-2"
       >
         <option value={""}>
           <Trans id="ovBPCi" />
@@ -317,7 +340,7 @@ export function OutputFormatSettings({ outputFormat, setOutputFormat }) {
         >
           <Trans id="z2HsPn" />
         </option>
-      </RoundedSelect>
-    </Column1Y>
+      </Field>
+    </Stack>
   );
 }

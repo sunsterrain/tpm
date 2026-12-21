@@ -1,18 +1,19 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { emptyCreateButtonOptions } from "../Agents.jsx";
 import { Trans } from "@lingui/react";
-import { RowCentered } from "../components/layout/Row.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function AgentsEmptyCreateButtonView({ canAddNew, onCreateClick }) {
   return (
-    <RowCentered>
+    <Stack layout="row" align="center" justify="center">
       <div className="w-full max-w-lg mx-auto px-4">
         <div className="text-center mb-6">
           <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-2">
             <Trans id="fdrxqc" />
           </h3>
-          <p className="text-gray-500 dark:text-gray-400 text-sm">
+          <Text as="p" tone="grayMuted" scale="sm">
             <Trans id="Ke-qqv" />
-          </p>
+          </Text>
         </div>
         {canAddNew ? (
           <div className="hidden sm:flex justify-center mt-10 mb-20">
@@ -36,13 +37,18 @@ export function AgentsEmptyCreateButtonView({ canAddNew, onCreateClick }) {
               >
                 <emptyCreateButtonOption.icon className="w-3.5 h-3.5 text-white" />
               </div>
-              <span className="font-medium text-gray-700 dark:text-gray-200 text-sm">
+              <Text
+                as="span"
+                scale="sm"
+                weight="medium"
+                className="text-gray-700 dark:text-gray-200"
+              >
                 {emptyCreateButtonOption.label}
-              </span>
+              </Text>
             </div>
           ))}
         </div>
       </div>
-    </RowCentered>
+    </Stack>
   );
 }

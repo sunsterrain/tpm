@@ -10,7 +10,6 @@ import { filesToAttachments } from "./AttachmentContentBuilders.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { useFileUploader } from "../ModelResponse.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
-import { HiddenInput } from "../components/forms/Inputs.jsx";
 let TrainingDataFileUploader = React.memo(function ({
   onAttachmentsParsed,
   disabled,
@@ -140,12 +139,13 @@ let TrainingDataFileUploader = React.memo(function ({
           <Trans id="Vhdpu5" />
         </span>
       </button>
-      <HiddenInput
+      <input
         data-element-id="admin-training-data-file-input"
         ref={inputRef}
         id="file-upload"
         name="file-upload"
         type="file"
+        className="hidden"
         disabled={isDisabled}
         onChange={handleChange}
         multiple={true}

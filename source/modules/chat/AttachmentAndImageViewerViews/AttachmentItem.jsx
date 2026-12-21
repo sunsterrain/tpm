@@ -8,12 +8,10 @@ import { joinClassNames, formatBytes } from "../../ChatUtilities.jsx";
 import { AttachmentTypeIcon } from "../../attachments/AttachmentTypeIcon.jsx";
 import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { AttachmentViewButton } from "../../components/buttons/AttachmentViewButton.jsx";
-import { AttachmentNameInput } from "../../components/forms/AttachmentNameInput.jsx";
-import { AttachmentRenameButton } from "../../components/buttons/AttachmentRenameButton.jsx";
-import { AttachmentDownloadButton } from "../../components/buttons/AttachmentDownloadButton.jsx";
-import { AttachmentPasteAsTextButton } from "../../components/buttons/AttachmentPasteAsTextButton.jsx";
-import { AttachmentRemoveButton } from "../../components/buttons/AttachmentRemoveButton.jsx";
+import { Button } from "../../components/ui/Button.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Text } from "../../components/ui/Text.jsx";
+import { AttachmentRemoveButton } from "../../components/Attachments/AttachmentRemoveButton.jsx";
 export function renderAttachmentItem({
   attachmentFile,
   $: $10,
@@ -68,7 +66,8 @@ export function renderAttachmentItem({
         />
       ) : null}
       {C10 ? (
-        <AttachmentViewButton
+        <Button
+          data-element-id="attachment-view-button"
           type="button"
           aria-label={R10({
             id: "9_euHO",
@@ -81,6 +80,11 @@ export function renderAttachmentItem({
               attachment: attachmentFile,
             })
           }
+          rounded="xl"
+          position="absolute"
+          outlineOffset
+          ring
+          className="inset-0 z-10 focus-visible:outline-2 focus-visible:outline-blue-500"
         />
       ) : null}
       <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-slate-400">
@@ -101,10 +105,11 @@ export function renderAttachmentItem({
           <AttachmentTypeIcon attachment={attachmentFile} className="h-6 w-6" />
         )}
       </div>
-      <div className="min-w-0 flex-1">
-        <div className="flex min-w-0 items-center gap-1">
+      <Stack grow minZero>
+        <Stack layout="row" align="center" gap="1" minZero>
           {D10 ? (
-            <AttachmentNameInput
+            <input
+              data-element-id="attachment-name-input"
               ref={inputRef}
               value={T10}
               type="text"
@@ -114,17 +119,23 @@ export function renderAttachmentItem({
               onChange={(event) => O10(event.target.value)}
               onBlur={G10}
               onKeyDown={Z10}
+              className="min-w-0 w-full rounded border border-slate-300 bg-transparent px-1 py-0.5 text-sm outline-none focus:border-blue-500 dark:border-slate-600"
             />
           ) : (
-            <span
-              className="truncate text-sm font-medium leading-5"
+            <Text
+              as="span"
+              scale="sm"
+              weight="medium"
+              truncate
+              className="leading-5"
               title={V10}
             >
               {V10}
-            </span>
+            </Text>
           )}
           {"clipboard" === $10.source && onRename && !D10 ? (
-            <AttachmentRenameButton
+            <button
+              data-element-id="attachment-rename-button"
               type="button"
               onClick={K10}
               aria-label={R10({
@@ -134,12 +145,14 @@ export function renderAttachmentItem({
               data-tooltip-content={R10({
                 id: "2wxgft",
               })}
+              className="relative z-20 shrink-0 rounded p-1 text-slate-400 hover:bg-slate-900/10 hover:text-slate-700 dark:hover:bg-white/10 dark:hover:text-white"
             >
               <EditPencilIcon className="h-3.5 w-3.5" />
-            </AttachmentRenameButton>
+            </button>
           ) : null}
           {showDownload ? (
-            <AttachmentDownloadButton
+            <button
+              data-element-id="attachment-download-button"
               type="button"
               onClick={() =>
                 X10({
@@ -153,19 +166,31 @@ export function renderAttachmentItem({
               data-tooltip-content={R10({
                 id: "mzI_c-",
               })}
+              className="ms-1 shrink-0 text-slate-500 transition-colors hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
             >
               <DownloadIcon className="h-4 w-4" />
-            </AttachmentDownloadButton>
+            </button>
           ) : null}
           {showPasteAsText &&
           onPasteAsText &&
           "clipboard" === $10.source &&
           !D10 ? (
-            <AttachmentPasteAsTextButton type="button" onClick={onPasteAsText}>
+            <Button
+              data-element-id="attachment-paste-as-text-button"
+              type="button"
+              onClick={onPasteAsText}
+              variant="linkSoft"
+              weight="medium"
+              scale="xs"
+              wrap="nowrap"
+              noShrink
+              position="relative"
+              className="z-20"
+            >
               <Trans id="U42vrt" />
-            </AttachmentPasteAsTextButton>
+            </Button>
           ) : null}
-        </div>
+        </Stack>
         <div className="mt-0.5 truncate text-xs leading-5 text-slate-500 dark:text-slate-400">
           {error ? (
             value2
@@ -231,7 +256,7 @@ export function renderAttachmentItem({
             </ReactJsxRuntime.Fragment>
           ) : null}
         </div>
-      </div>
+      </Stack>
       {showError ? (
         <span
           className="relative z-20 shrink-0 text-amber-500"

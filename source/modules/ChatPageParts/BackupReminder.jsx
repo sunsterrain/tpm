@@ -9,12 +9,10 @@ import { AppDialog } from "../Dialog.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as React from "react";
-import { RemindBackupSyncSetupButton } from "../components/buttons/RemindBackupSyncSetupButton.jsx";
-import { RemindBackupSyncSkipButton } from "../components/buttons/RemindBackupSyncSkipButton.jsx";
-import { RemindBackupSyncUnderstoodCheckbox } from "../components/forms/RemindBackupSyncUnderstoodCheckbox.jsx";
-import { SmallText } from "../components/text/Text.jsx";
-import { RemindBackupSyncDontShowCheckbox } from "../components/forms/RemindBackupSyncDontShowCheckbox.jsx";
-import { RemindBackupSyncConfirmSkipButton } from "../components/buttons/RemindBackupSyncConfirmSkipButton.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
   let [remindBackupDone, setRemindBackupDone] = useRemindBackupDone(false),
     [lastReminded, setLastReminded] = useLastReminded(0),
@@ -35,11 +33,24 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
       max={true}
       position="top"
     >
-      <h2 className="text-3xl font-bold tracking-tight my-4 text-center flex items-center justify-center gap-2">
+      <Text
+        as="h2"
+        scale="xl3"
+        weight="bold"
+        layout="row"
+        gap="2"
+        className="tracking-tight my-4 text-center justify-center"
+      >
         <ShieldHalfIcon className="inline-block text-green-500" />
         <Trans id="y-HKwM" />
-      </h2>
-      <div className=" flex items-center justify-start gap-2 flex-col sm:flex-row">
+      </Text>
+      <Stack
+        layout="column"
+        align="center"
+        justify="start"
+        gap="2"
+        className="sm:flex-row"
+      >
         <img
           src="/assets/privacy-badge.png"
           alt={i18n._({
@@ -48,10 +59,10 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
           className="w-48 h-48"
         />
         <div className="my-4 space-y-2">
-          <h3 className="text-lg font-semibold">
+          <Text as="h3" scale="lg" weight="semibold">
             <WarningTriangleIcon className="w-5 h-5 text-orange-500 me-2 inline-block" />
             <Trans id="24snR-" />
-          </h3>
+          </Text>
           <p>
             <Trans
               id="6nDmw9"
@@ -75,10 +86,18 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
             />
           </p>
         </div>
-      </div>
-      <div className="text-center flex items-center justify-center gap-2 flex-wrap flex-col">
-        <div className="grid grid-cols-1 gap-2">
-          <RemindBackupSyncSetupButton
+      </Stack>
+      <Stack
+        layout="column"
+        align="center"
+        justify="center"
+        gap="2"
+        textAlign="center"
+        className="flex-wrap"
+      >
+        <Stack layout="grid" gap="2" className="grid-cols-1">
+          <Button
+            data-element-id="remind-backup-sync-setup-button"
             onClick={() => {
               setOpen(false);
               if (isChecked2) {
@@ -90,25 +109,39 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
               }, 700);
             }}
             type="submit"
+            variant="primary"
+            rounded="md"
+            weight="medium"
+            layout="inlineCenter"
+            gap="2"
+            focusRing
+            scale="sm"
+            padding="md"
           >
             <DatabaseIcon className="w-4 h-4" />
             <span>
               <Trans id="ah70YE" />
             </span>
-          </RemindBackupSyncSetupButton>
-          <RemindBackupSyncSkipButton
+          </Button>
+          <Button
+            data-element-id="remind-backup-sync-skip-button"
             onClick={() => {
               setFlag(true);
             }}
             type="submit"
+            weight="semibold"
+            layout="inlineCenter"
+            gap="2"
+            padding="md"
+            className="text-orange-600"
           >
             <span>→</span>
             <span>
               <Trans id="TSjITo" />
             </span>
-          </RemindBackupSyncSkipButton>
-        </div>
-      </div>
+          </Button>
+        </Stack>
+      </Stack>
       {flag ? (
         <div className="mt-4">
           <div className="text-orange-600 text-xs">
@@ -116,35 +149,40 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
           </div>
           <div className="my-4 space-y-2">
             <div>
-              <label className="flex items-center justify-start gap-1">
-                <RemindBackupSyncUnderstoodCheckbox
+              <FieldLabel layout="rowStart" gap="1">
+                <input
+                  data-element-id="remind-backup-sync-understood-checkbox"
                   type="checkbox"
+                  className="me-2"
                   checked={isChecked}
                   onChange={(event) => {
                     setIsChecked(event.target.checked);
                   }}
                 />
-                <SmallText>
+                <Text as="span" scale="sm">
                   <Trans id="rNQi7X" />
-                </SmallText>
-              </label>
+                </Text>
+              </FieldLabel>
             </div>
             <div>
-              <label className="flex items-center justify-start gap-1">
-                <RemindBackupSyncDontShowCheckbox
+              <FieldLabel layout="rowStart" gap="1">
+                <input
+                  data-element-id="remind-backup-sync-dont-show-checkbox"
                   type="checkbox"
+                  className="me-2"
                   checked={isChecked2}
                   onChange={(event) => {
                     setIsChecked2(event.target.checked);
                   }}
                 />
-                <SmallText>
+                <Text as="span" scale="sm">
                   <Trans id="HdQ8cc" />
-                </SmallText>
-              </label>
+                </Text>
+              </FieldLabel>
             </div>
           </div>
-          <RemindBackupSyncConfirmSkipButton
+          <Button
+            data-element-id="remind-backup-sync-confirm-skip-button"
             disabled={!isChecked}
             onClick={() => {
               if (isChecked2) {
@@ -156,12 +194,21 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
               setOpen(false);
             }}
             type="submit"
+            rounded="md"
+            weight="medium"
+            layout="inlineCenter"
+            gap="2"
+            focusRing
+            scale="sm"
+            padding="md"
+            border
+            className="border-transparent shadow-sm text-white bg-orange-600 hover:bg-orange-700 focus:ring-orange-500 disabled:bg-gray-400"
           >
             <span>{" →"}</span>
             <span>
               <Trans id="7VpPHA" />
             </span>
-          </RemindBackupSyncConfirmSkipButton>
+          </Button>
         </div>
       ) : null}
     </AppDialog>

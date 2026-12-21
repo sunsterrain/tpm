@@ -3,8 +3,7 @@ import { modelSectionHeadingClasses } from "../../Models.jsx";
 import { HelpCircleIcon } from "../../icons/ReactIconsMediumPack.jsx";
 import { providerToolDefinitions } from "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
-import { Stack6 } from "../../components/layout/Stack.jsx";
-import { Row1, Row2, RowBetween } from "../../components/layout/Row.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
 export function renderCustomModelCapabilitiesAutoCheckCheckbox({
   enabled2,
   setEnabled2,
@@ -37,7 +36,7 @@ export function renderCustomModelCapabilitiesAutoCheckCheckbox({
   tc: tc2,
 }) {
   return (
-    <Stack6>
+    <Stack space="6">
       <LabeledToggleSwitch
         data-element-id="custom-model-capabilities-auto-check-checkbox"
         enabled={enabled2}
@@ -50,7 +49,7 @@ export function renderCustomModelCapabilitiesAutoCheckCheckbox({
           id: "QNEYi_",
         })}
       />
-      <Stack6>
+      <Stack space="6">
         <div>
           <h4 className={modelSectionHeadingClasses}>
             <Trans id="PpZkda" />
@@ -155,11 +154,11 @@ export function renderCustomModelCapabilitiesAutoCheckCheckbox({
           </div>
         </div>
         <div className="pt-2">
-          <RowBetween>
+          <Stack layout="row" align="center" justify="between">
             <h4 className={modelSectionHeadingClasses}>
               <Trans id="auvYlS" />
             </h4>
-          </RowBetween>
+          </Stack>
           <p className="mt-1 text-xs text-gray-600 dark:text-gray-400">
             <Trans id="Gb8AS4" />
           </p>
@@ -186,14 +185,14 @@ export function renderCustomModelCapabilitiesAutoCheckCheckbox({
           </div>
         </div>
         <div className="pt-2">
-          <Row2>
+          <Stack layout="row" align="center" gap="2">
             <h4 className={modelSectionHeadingClasses}>
               <Trans id="sl-bjT" />
             </h4>
-          </Row2>
+          </Stack>
           <div className="mt-3 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
             {Q10.filter((item) => ti2(eg2).includes(item.id)).map((item) => (
-              <Row1 key={item.id}>
+              <Stack layout="row" align="center" gap="1" key={item.id}>
                 {tD2({
                   key: item.id,
                   enabled: to2.includes(item.id),
@@ -214,11 +213,11 @@ export function renderCustomModelCapabilitiesAutoCheckCheckbox({
                 >
                   <HelpCircleIcon className="text-gray-400" />
                 </span>
-              </Row1>
+              </Stack>
             ))}
           </div>
         </div>
-      </Stack6>
-    </Stack6>
+      </Stack>
+    </Stack>
   );
 }

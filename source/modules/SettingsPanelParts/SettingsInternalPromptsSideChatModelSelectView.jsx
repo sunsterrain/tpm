@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Trans } from "@lingui/react";
-import { SettingsInternalPromptsSideChatModelSelect } from "../components/forms/SettingsInternalPromptsSideChatModelSelect.jsx";
+import { Field } from "../components/ui/Field.jsx";
 export function SettingsInternalPromptsSideChatModelSelectView({
   modelOptions,
   initialValues,
@@ -22,7 +22,14 @@ export function SettingsInternalPromptsSideChatModelSelectView({
       <div className="mt-1 text-slate-500 dark:text-slate-400 text-xs w-full">
         <Trans id="jkzfTH" />
       </div>
-      <SettingsInternalPromptsSideChatModelSelect
+      <Field
+        as="select"
+        data-element-id="settings-internal-prompts-side-chat-model-select"
+        variant="insetSelect"
+        scale="selectTall"
+        rounded="lg"
+        layout="plain"
+        className="mt-1"
         value={value[state] ? state : ""}
         onChange={(event) => {
           setState(event.target.value);
@@ -37,7 +44,7 @@ export function SettingsInternalPromptsSideChatModelSelectView({
             {modelOption.title}
           </option>
         ))}
-      </SettingsInternalPromptsSideChatModelSelect>
+      </Field>
     </div>
   );
 }

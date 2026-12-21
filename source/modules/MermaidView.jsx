@@ -7,10 +7,9 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { ImageViewerDialog } from "./chat/AttachmentAndImageViewer.jsx";
 import { Theme } from "./Theme.jsx";
-import { ResponseCodeBlockPanel } from "./components/layout/ResponseCodeBlockPanel.jsx";
-import { ResponseCodeBlockCopyButton } from "./components/buttons/ResponseCodeBlockCopyButton.jsx";
-import { ResponseCodeBlockCodepenForm } from "./components/forms/ResponseCodeBlockCodepenForm.jsx";
-import { ResponseCodeBlockCodepenButton } from "./components/buttons/ResponseCodeBlockCodepenButton.jsx";
+import { Stack } from "./components/ui/Stack.jsx";
+import { Text } from "./components/ui/Text.jsx";
+import { Button } from "./components/ui/Button.jsx";
 let options = {
   js: "js",
   javascript: "js",
@@ -29,15 +28,22 @@ function MermaidView({
     [flag, setFlag] = React.useState(false),
     divRef = React.useRef(null);
   return (
-    <ResponseCodeBlockPanel dir="ltr">
+    <Stack
+      data-element-id="response-code-block-panel"
+      position="relative"
+      dir="ltr"
+    >
       <div
         ref={divRef}
         className={`sticky top-0 flex items-center bg-gray-200 dark:bg-gray-900 ps-[12px] pe-1 ${language ? "justify-between" : "justify-end"}`}
       >
         {language ? (
-          <span className="text-xs font-light">{language}</span>
+          <Text as="span" scale="xs" className="font-light">
+            {language}
+          </Text>
         ) : null}
-        <ResponseCodeBlockCopyButton
+        <Button
+          data-element-id="response-code-block-copy-button"
           onClick={() => {
             navigator.clipboard.writeText(code2);
             setFlag(true);
@@ -45,6 +51,12 @@ function MermaidView({
               setFlag(false);
             }, 2e3);
           }}
+          rounded="full"
+          layout="row"
+          gap="1"
+          scale="xs"
+          padding="tight"
+          className="dark:bg-gray-900 dark:text-white font-light text-gray-900 font-sans select-none"
         >
           {flag ? (
             <CheckIcon className="w-3 h-3" />
@@ -60,12 +72,14 @@ function MermaidView({
                   id: "NmPNJJ",
                 },
           )}
-        </ResponseCodeBlockCopyButton>
+        </Button>
       </div>
       <div>{children}</div>
       <div className="text-center space-x-2">
         {showOpenInCodePen && language && options.hasOwnProperty(language) ? (
-          <ResponseCodeBlockCodepenForm
+          <form
+            data-element-id="response-code-block-codepen-form"
+            className="inline-block"
             action="https://codepen.io/pen/define"
             method="POST"
             target="_blank"
@@ -78,14 +92,25 @@ function MermaidView({
                 [options[language]]: code2,
               })}
             />
-            <ResponseCodeBlockCodepenButton type="submit">
+            <Button
+              data-element-id="response-code-block-codepen-button"
+              type="submit"
+              variant="menu"
+              rounded="full"
+              weight="semibold"
+              layout="rowCenter"
+              transition="all"
+              scale="sm"
+              padding="tight"
+              className="mb-2 sm:mb-0 ring-1 ring-inset ring-slate-400 dark:ring-slate-600 font-sans"
+            >
               <Trans id="jZlMgr" />{" "}
               <OpenInSquareIcon className="h-3 w-3 inline-block" />
-            </ResponseCodeBlockCodepenButton>
-          </ResponseCodeBlockCodepenForm>
+            </Button>
+          </form>
         ) : null}
       </div>
-    </ResponseCodeBlockPanel>
+    </Stack>
   );
 }
 function ExpandDiagonalIcon({
@@ -294,15 +319,18 @@ function MermaidDiagram({ code: code2 }) {
           />
         </div>
       ) : (
-        <div
+        <Stack
           role="status"
           aria-label={_({
             id: "Q7XuGe",
           })}
-          className="flex min-h-32 items-center justify-center text-slate-400"
+          layout="row"
+          align="center"
+          justify="center"
+          className="min-h-32 text-slate-400"
         >
           <LoadingSpinner />
-        </div>
+        </Stack>
       )}
       {flag && value?.url ? (
         <ImageViewerDialog

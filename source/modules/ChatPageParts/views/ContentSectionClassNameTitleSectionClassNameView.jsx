@@ -1,4 +1,5 @@
 import { joinClassNames } from "../../ChatUtilities.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 export function ContentSectionClassNameTitleSectionClassNameView({
   title: title2,
   className,
@@ -33,7 +34,9 @@ export function ContentSectionClassNameTitleSectionClassNameView({
           >
             {title2}
           </div>
-          <p className="text-start text-sm text-slate-700">{description}</p>
+          <Text as="p" scale="sm" layout="start" className="text-slate-700">
+            {description}
+          </Text>
         </div>
       </div>
     </div>

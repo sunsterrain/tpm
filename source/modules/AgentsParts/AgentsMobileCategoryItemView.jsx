@@ -7,8 +7,7 @@ import {
   RightToLeftLayoutUtilities,
 } from "../i18n/RightToLeftLayoutUtilities.jsx";
 import { i18n } from "@lingui/core";
-import { AgentsMobileCategoryScrollLeftButton } from "../components/buttons/AgentsMobileCategoryScrollLeftButton.jsx";
-import { AgentsMobileCategoryScrollRightButton } from "../components/buttons/AgentsMobileCategoryScrollRightButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function AgentsMobileCategoryItemView({
   items,
   onClick,
@@ -49,7 +48,7 @@ export function AgentsMobileCategoryItemView({
       });
   };
   return (
-    <div className="relative w-full max-w-screen-xl">
+    <Stack fullWidth position="relative" className="max-w-screen-xl">
       <div
         ref={divRef}
         className={joinClassNames(
@@ -79,25 +78,29 @@ export function AgentsMobileCategoryItemView({
         ))}
       </div>
       {flag && (
-        <AgentsMobileCategoryScrollLeftButton
+        <button
+          data-element-id="agents-mobile-category-scroll-left-button"
           aria-label={i18n._({
             id: "K3F3RN",
           })}
           onClick={() => callback2("left")}
+          className="z-10 absolute -start-0.5 top-1/2 transform -translate-y-1/2 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 transition-all rounded-full p-1.5 aspect-square"
         >
           <ArrowRightIcon className="h-4 w-4 shrink-0 rotate-180 rtl:-scale-x-100" />
-        </AgentsMobileCategoryScrollLeftButton>
+        </button>
       )}
       {flag2 && (
-        <AgentsMobileCategoryScrollRightButton
+        <button
+          data-element-id="agents-mobile-category-scroll-right-button"
           aria-label={i18n._({
             id: "QoDvq2",
           })}
           onClick={() => callback2("right")}
+          className="z-10 absolute -end-0.5 top-1/2 transform -translate-y-1/2 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 transition-all rounded-full p-1.5 aspect-square"
         >
           <ArrowRightIcon className="h-4 w-4 shrink-0 rtl:-scale-x-100" />
-        </AgentsMobileCategoryScrollRightButton>
+        </button>
       )}
-    </div>
+    </Stack>
   );
 }

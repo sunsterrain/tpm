@@ -1030,26 +1030,30 @@ let trackVercelEvent = (value, value2) => {
 let referralBonusHardCapGB = roundToBillions(UsageLimitUtilities_w);
 function AccountView4() {
   return (
-    <div className="flex items-start gap-4 mb-6">
+    <Stack layout="row" align="start" gap="4" className="mb-6">
       <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-500/10 flex items-center justify-center text-blue-600 dark:text-blue-400 flex-shrink-0">
         <GiftIcon width="24px" height="24px" />
       </div>
-      <div className="flex-1">
-        <h3 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+      <Stack grow>
+        <Text
+          as="h3"
+          tone="strong"
+          scale="xl"
+          weight="bold"
+          className="tracking-tight"
+        >
           <Trans id="LZs-zg" />
-        </h3>
+        </Text>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
           <Trans
             id="MKp0K0"
             components={{
-              0: (
-                <span className="font-semibold text-slate-900 dark:text-white" />
-              ),
+              0: <Text as="span" tone="strong" weight="semibold" />,
             }}
           />
         </p>
-      </div>
-    </div>
+      </Stack>
+    </Stack>
   );
 }
 function LabelView({ label: label2, value }) {
@@ -1073,6 +1077,8 @@ let messageFWsBTs7 = {
   id: "fWsBTs",
 };
 import { CloudSyncTabListView } from "./AccountParts/CloudSyncTabListView.jsx";
+import { Stack } from "./components/ui/Stack.jsx";
+import { Text } from "./components/ui/Text.jsx";
 function Account({ licensePayload, allowCloudSubscription, onNavigateToKB }) {
   return (
     <CloudSyncTabListView

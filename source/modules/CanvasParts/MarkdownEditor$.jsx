@@ -4,6 +4,7 @@ import "../Canvas.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import { i18n } from "@lingui/core";
+import { Text } from "../components/ui/Text.jsx";
 export function MarkdownEditor$({ disabled, symbol, sections }) {
   return (
     <Menu as="div" className="relative shrink-0 @[50rem]/editor-toolbar:hidden">
@@ -14,7 +15,9 @@ export function MarkdownEditor$({ disabled, symbol, sections }) {
         })}
         className="flex h-9 items-center gap-1 rounded-md px-1.5 text-sm font-medium enabled:hover:bg-gray-200 dark:enabled:hover:bg-zinc-700 data-[open]:bg-gray-200 dark:data-[open]:bg-zinc-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 disabled:opacity-50"
       >
-        <span className="w-5 text-center">{symbol}</span>
+        <Text as="span" layout="center" className="w-5">
+          {symbol}
+        </Text>
         <ChevronDownIcon className="h-3 w-3 text-gray-500" />
       </MenuButton>
       <MenuItems
@@ -44,9 +47,15 @@ export function MarkdownEditor$({ disabled, symbol, sections }) {
                     ? (value = <_Viewr className="h-4 w-4 shrink-0" />)
                     : symbol2 &&
                       (value = (
-                        <span className="w-4 shrink-0 text-xs font-medium">
+                        <Text
+                          as="span"
+                          scale="xs"
+                          weight="medium"
+                          noShrink
+                          className="w-4"
+                        >
                           {symbol2}
-                        </span>
+                        </Text>
                       ));
                   return (
                     <MenuItem key={label}>

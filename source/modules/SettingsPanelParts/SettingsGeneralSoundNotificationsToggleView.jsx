@@ -12,9 +12,8 @@ import { DEFAULT_QUEUE_DELAY_SECONDS } from "../ChatUtilities.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as React from "react";
-import { Stack4 } from "../components/layout/Stack.jsx";
-import { FilledSelect } from "../components/forms/Selects.jsx";
-import { SettingsGeneralQueueDelayInput } from "../components/forms/SettingsGeneralQueueDelayInput.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Field } from "../components/ui/Field.jsx";
 export function SettingsGeneralSoundNotificationsToggleView({
   showSuggestKeywords = true,
 }) {
@@ -34,7 +33,7 @@ export function SettingsGeneralSoundNotificationsToggleView({
   );
   return (
     <div>
-      <Stack4>
+      <Stack space="4">
         <ConfigurableToggleSwitch
           data-element-id="settings-general-sound-notifications-toggle"
           labelOrder="last"
@@ -104,8 +103,13 @@ export function SettingsGeneralSoundNotificationsToggleView({
             <div className="text-sm text-slate-900 dark:text-white">
               <Trans id="WAOQ5J" />
             </div>
-            <FilledSelect
+            <Field
+              as="select"
               data-element-id="settings-general-auto-archive-select"
+              variant="insetSelect"
+              scale="selectTall"
+              rounded="lg"
+              layout="plain"
               value={autoArchiveOldChats}
               onChange={(event) => {
                 setAutoArchiveOldChats(Number(event.target.value));
@@ -138,7 +142,7 @@ export function SettingsGeneralSoundNotificationsToggleView({
               <option value={2160}>
                 <Trans id="x1VeBD" />
               </option>
-            </FilledSelect>
+            </Field>
           </div>
         ) : null}
         <ConfigurableToggleSwitch
@@ -162,8 +166,13 @@ export function SettingsGeneralSoundNotificationsToggleView({
             <div className="text-sm text-slate-900 dark:text-white">
               <Trans id="tN5-68" />
             </div>
-            <FilledSelect
+            <Field
+              as="select"
               data-element-id="settings-general-auto-delete-select"
+              variant="insetSelect"
+              scale="selectTall"
+              rounded="lg"
+              layout="plain"
               value={autoDeleteArchivedChats}
               onChange={(event) => {
                 setAutoDeleteArchivedChats(Number(event.target.value));
@@ -196,7 +205,7 @@ export function SettingsGeneralSoundNotificationsToggleView({
               <option value={2160}>
                 <Trans id="x1VeBD" />
               </option>
-            </FilledSelect>
+            </Field>
           </div>
         ) : null}
         <ConfigurableToggleSwitch
@@ -220,10 +229,16 @@ export function SettingsGeneralSoundNotificationsToggleView({
             <div className="text-sm text-slate-900 dark:text-white">
               <Trans id="Lw8BDY" />
             </div>
-            <SettingsGeneralQueueDelayInput
+            <Field
+              as="input"
+              data-element-id="settings-general-queue-delay-input"
               type="number"
               min={1}
               max={120}
+              variant="insetSelect"
+              scale="selectTall"
+              rounded="lg"
+              layout="plain"
               value={queueDelaySeconds}
               onChange={(event) => {
                 setQueueDelaySeconds(event.target.value);
@@ -231,7 +246,7 @@ export function SettingsGeneralSoundNotificationsToggleView({
             />
           </div>
         ) : null}
-      </Stack4>
+      </Stack>
     </div>
   );
 }

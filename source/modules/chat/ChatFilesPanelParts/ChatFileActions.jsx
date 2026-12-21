@@ -33,10 +33,9 @@ import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { Column4 } from "../../components/layout/Column.jsx";
-import { Row2 } from "../../components/layout/Row.jsx";
-import { DividedColumn } from "../../components/surfaces/Divider.jsx";
-import { ChatFilesItem } from "../../components/layout/ChatFilesItem.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Text } from "../../components/ui/Text.jsx";
+import { DividedColumn } from "../../components/common/DividedColumn.jsx";
 export function ChatFileActions({
   attachments,
   internalDataSize,
@@ -245,9 +244,15 @@ export function ChatFileActions({
     ),
     callback5 = (value3, { iconClassName }) =>
       value3.internal ? (
-        <div className="w-full h-full flex items-center justify-center">
+        <Stack
+          layout="row"
+          align="center"
+          justify="center"
+          fullWidth
+          className="h-full"
+        >
           <DatabaseIcon className={iconClassName} />
-        </div>
+        </Stack>
       ) : isImageAttachment(value3) ? (
         <AttachmentBlobUrlHook
           attachment={{
@@ -279,19 +284,31 @@ export function ChatFileActions({
                 className="w-full h-full object-cover"
               />
             ) : (
-              <div className="w-full h-full flex items-center justify-center">
+              <Stack
+                layout="row"
+                align="center"
+                justify="center"
+                fullWidth
+                className="h-full"
+              >
                 <AttachmentTypeIcon
                   attachment={value3}
                   className={iconClassName}
                 />
-              </div>
+              </Stack>
             )
           }
         </AttachmentBlobUrlHook>
       ) : (
-        <div className="w-full h-full flex items-center justify-center">
+        <Stack
+          layout="row"
+          align="center"
+          justify="center"
+          fullWidth
+          className="h-full"
+        >
           <AttachmentTypeIcon attachment={value3} className={iconClassName} />
-        </div>
+        </Stack>
       ),
     el = (value3) =>
       joinClassNames(
@@ -305,8 +322,8 @@ export function ChatFileActions({
       setValue("");
     };
   return (
-    <Column4 data-element-id="chat-files-filter-list">
-      <Row2>
+    <Stack data-element-id="chat-files-filter-list" layout="column" gap="4">
+      <Stack layout="row" align="center" gap="2">
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar grow">
           {items.map((item) => {
             let matches = state === item.id;
@@ -332,7 +349,7 @@ export function ChatFileActions({
             );
           })}
         </div>
-        <div className="flex items-center gap-0.5 shrink-0">
+        <Stack layout="row" align="center" noShrink className="gap-0.5">
           <button
             data-element-id="chat-files-search-button"
             type="button"
@@ -380,8 +397,8 @@ export function ChatFileActions({
           >
             <EqualsIcon className="w-4 h-4" />
           </button>
-        </div>
-      </Row2>
+        </Stack>
+      </Stack>
       {flag ? (
         <SearchInput
           data-element-id="chat-files-search-input"
@@ -427,16 +444,23 @@ export function ChatFileActions({
               })}
               {isMediaMimeType(item.metadata?.type) ? null : (
                 <div className="absolute inset-x-0 bottom-0 px-2 pb-2 text-center">
-                  <span className="block text-xs font-medium text-slate-700 dark:text-slate-200 truncate">
+                  <Text
+                    as="span"
+                    scale="xs"
+                    weight="medium"
+                    truncate
+                    block
+                    className="text-slate-700 dark:text-slate-200"
+                  >
                     {item.metadata?.name ||
                       i18n._({
                         id: "MZLSHw",
                       })}
-                  </span>
+                  </Text>
                   {item.internal ? (
-                    <span className="block text-xs text-slate-500 dark:text-slate-400 truncate">
+                    <Text as="span" tone="soft" scale="xs" truncate block>
                       {formatBytes(item.metadata.size)}
-                    </span>
+                    </Text>
                   ) : null}
                 </div>
               )}
@@ -446,9 +470,9 @@ export function ChatFileActions({
                     {callback3(item)}
                   </div>
                   <div className="absolute inset-x-0 bottom-0 p-1.5 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between gap-1">
-                    <span className="text-white text-xs truncate">
+                    <Text as="span" scale="xs" truncate className="text-white">
                       {item.metadata?.name || ""}
-                    </span>
+                    </Text>
                     {callback4(
                       item,
                       "text-white hover:bg-white/20 active:bg-white/30 shrink-0",
@@ -462,7 +486,12 @@ export function ChatFileActions({
       ) : (
         <DividedColumn>
           {items3.map((item) => (
-            <ChatFilesItem data-element-key={item.key} key={item.key}>
+            <div
+              data-element-id="chat-files-item"
+              data-element-key={item.key}
+              className="hover:bg-slate-900/10 active:bg-slate-900/20 dark:hover:bg-white/15 dark:active:bg-white/20 flex items-center justify-between sm:gap-2 hover:rounded-xl transition-all"
+              key={item.key}
+            >
               <button
                 type="button"
                 className={joinClassNames(
@@ -483,30 +512,30 @@ export function ChatFileActions({
                   })}
                 </span>
                 <span className="text-start flex-1 min-w-0 flex flex-col gap-0.5">
-                  <span className="font-medium text-sm truncate">
+                  <Text as="span" scale="sm" weight="medium" truncate>
                     {item.metadata?.name ||
                       i18n._({
                         id: "MZLSHw",
                       })}
-                  </span>
-                  <span className="text-sm text-slate-500 dark:text-slate-400 truncate whitespace-nowrap">
+                  </Text>
+                  <Text as="span" tone="soft" scale="sm" truncate nowrap>
                     {formatBytes(item.metadata?.size || 0)}
-                  </span>
+                  </Text>
                 </span>
               </button>
               {item.internal ? null : (
-                <div className="flex items-center gap-1 px-2">
+                <Stack layout="row" align="center" gap="1" className="px-2">
                   {callback3(item, "p-2")}
                   {callback4(
                     item,
                     "hover:bg-slate-900/10 dark:hover:bg-white/10 active:bg-slate-900/15 dark:active:bg-white/15",
                   )}
-                </div>
+                </Stack>
               )}
-            </ChatFilesItem>
+            </div>
           ))}
         </DividedColumn>
       )}
-    </Column4>
+    </Stack>
   );
 }

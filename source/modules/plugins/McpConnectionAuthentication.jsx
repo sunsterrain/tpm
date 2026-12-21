@@ -15,10 +15,9 @@ import "../icons/WarningTriangleIcon.jsx";
 import { initiateOAuthAndWaitForCallback } from "../ModelResponse.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { ExpirationInfoView } from "./McpConnectionAuthenticationParts/ExpirationInfoView.jsx";
-import { McpConnectionConnectorButton2 } from "../components/buttons/McpConnectionConnectorButton2.jsx";
-import { McpConnectionConnectorButton } from "../components/buttons/McpConnectionConnectorButton.jsx";
-import { MediumText } from "../components/text/Text.jsx";
-import { Row2 } from "../components/layout/Row.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
 function McpConnectionAuthentication({
   connection,
   isConnected,
@@ -168,18 +167,18 @@ function McpConnectionAuthentication({
               : "bg-blue-50 dark:bg-blue-400/20",
           )}
         >
-          <div className="flex-1">
+          <Stack grow>
             {authURL ? (
-              <div className="text-sm">
+              <Stack textSize="sm">
                 <p className="text-yellow-900 dark:text-yellow-200 font-medium">
                   <Trans id="TOWTDS" />
                 </p>
                 <p className="text-yellow-800 dark:text-yellow-200 text-xs mt-1">
                   <Trans id="zoFe7D" />
                 </p>
-              </div>
+              </Stack>
             ) : isConnected ? null : (
-              <div className="text-sm">
+              <Stack textSize="sm">
                 <p className="text-slate-700 dark:text-slate-200 font-medium">
                   {onViaTextClicked ? (
                     <Trans
@@ -189,8 +188,10 @@ function McpConnectionAuthentication({
                       }}
                       components={{
                         0: (
-                          <McpConnectionConnectorButton2
+                          <button
+                            data-element-id="mcp-connection-connector-button"
                             onClick={onViaTextClicked}
+                            className="text-blue-600 dark:text-blue-400 underline hover:text-blue-800 dark:hover:text-blue-200 font-medium cursor-pointer"
                           />
                         ),
                       }}
@@ -214,9 +215,9 @@ function McpConnectionAuthentication({
                 <p className="text-slate-700 dark:text-slate-200 text-xs mt-1">
                   <Trans id="iF3hpY" />
                 </p>
-              </div>
+              </Stack>
             )}
-          </div>
+          </Stack>
           {authURL ? (
             <ThemedButton
               data-element-id="mcp-connection-authenticate-button"
@@ -261,8 +262,16 @@ function McpConnectionAuthentication({
         </div>
       ) : null}
       {isConnected ? (
-        <div className="flex items-center justify-between gap-4 bg-slate-50 dark:bg-white/5 p-4 rounded-xl">
-          <div className="flex-1 flex items-start gap-3">
+        <Stack
+          layout="row"
+          align="center"
+          justify="between"
+          gap="4"
+          padding="4"
+          rounded="xl"
+          className="bg-slate-50 dark:bg-white/5"
+        >
+          <Stack layout="row" align="start" gap="3" grow>
             {connection.openID?.picture ? (
               <img
                 src={connection.openID.picture}
@@ -279,7 +288,7 @@ function McpConnectionAuthentication({
               />
             ) : null}
             <div className="text-slate-700 dark:text-slate-200 text-sm flex-1">
-              <p className="flex items-center gap-1">
+              <Text as="p" layout="row" gap="1">
                 <SidebarIconButton className="w-4 h-4 text-green-600 dark:text-green-400" />
                 {via ? (
                   onViaTextClicked ? (
@@ -290,8 +299,12 @@ function McpConnectionAuthentication({
                       }}
                       components={{
                         0: (
-                          <McpConnectionConnectorButton
+                          <Button
+                            data-element-id="mcp-connection-connector-button"
                             onClick={onViaTextClicked}
+                            variant="linkSoft"
+                            weight="medium"
+                            cursor="pointer"
                           />
                         ),
                       }}
@@ -312,9 +325,9 @@ function McpConnectionAuthentication({
                 ) : (
                   <Trans id="QHcLEN" />
                 )}
-              </p>
+              </Text>
               {connection.openID ? (
-                <p className="text-xs mt-1">
+                <Text as="p" scale="xs" className="mt-1">
                   {[
                     connection.openID.name && (
                       <span key="name">
@@ -324,7 +337,7 @@ function McpConnectionAuthentication({
                             openIDName: name,
                           }}
                           components={{
-                            0: <MediumText />,
+                            0: <Text as="span" weight="medium" />,
                           }}
                         />
                       </span>
@@ -347,7 +360,7 @@ function McpConnectionAuthentication({
                             openIDUsername: preferred_username,
                           }}
                           components={{
-                            0: <MediumText />,
+                            0: <Text as="span" weight="medium" />,
                           }}
                         />
                       </span>
@@ -360,7 +373,7 @@ function McpConnectionAuthentication({
                             openIDSub: sub,
                           }}
                           components={{
-                            0: <MediumText />,
+                            0: <Text as="span" weight="medium" />,
                           }}
                         />
                       </span>
@@ -374,9 +387,9 @@ function McpConnectionAuthentication({
                       </span>
                     ))}
                   <ExpirationInfoView expirationInfo={expirationInfo} />
-                </p>
+                </Text>
               ) : connection.connectedAccountName ? (
-                <p className="text-xs mt-1">
+                <Text as="p" scale="xs" className="mt-1">
                   <Trans
                     id="HWWO9J"
                     values={{
@@ -384,11 +397,11 @@ function McpConnectionAuthentication({
                     }}
                   />
                   <ExpirationInfoView expirationInfo={expirationInfo} />
-                </p>
+                </Text>
               ) : null}
             </div>
-          </div>
-          <Row2>
+          </Stack>
+          <Stack layout="row" align="center" gap="2">
             <SidebarThemedIconButton
               data-element-id="mcp-connection-refresh-button"
               onClick={handleClick2}
@@ -451,8 +464,8 @@ function McpConnectionAuthentication({
                 </ReactJsxRuntime.Fragment>
               )}
             </Popover>
-          </Row2>
-        </div>
+          </Stack>
+        </Stack>
       ) : null}
     </ReactJsxRuntime.Fragment>
   );

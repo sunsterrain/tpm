@@ -15,9 +15,8 @@ import { uuidv4 } from "../state/UuidUtilities.jsx";
 import { i18n } from "@lingui/core";
 import { ProviderSettings } from "../ProviderSettings.jsx";
 import { AppDialog } from "../Dialog.jsx";
-import { ModelsTabContent } from "../components/layout/ModelsTabContent.jsx";
-import { Stack2 } from "../components/layout/Stack.jsx";
-import { LargeHeading } from "../components/text/Headings.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function renderModelsTabContent({
   H: H10,
   _,
@@ -56,15 +55,24 @@ export function renderModelsTabContent({
   customModel,
 }) {
   return (
-    <ModelsTabContent>
-      <div className="gap-4 flex flex-col sm:h-full">
-        <Stack2>
+    <div
+      data-element-id="models-tab-content"
+      className="@container pt-6 pb-4 px-4 h-[calc(100svh-var(--workspace-height))] sm:h-[100svh] overflow-auto"
+    >
+      <Stack layout="column" gap="4" className="sm:h-full">
+        <Stack space="2">
           <div>
-            <div className="flex items-start justify-between gap-2 ps-2">
+            <Stack
+              layout="row"
+              align="start"
+              justify="between"
+              gap="2"
+              className="ps-2"
+            >
               <div>
-                <LargeHeading>
+                <Text as="h2" scale="xl3" weight="bold">
                   <Trans id="__nm2_" />
-                </LargeHeading>
+                </Text>
               </div>
               <div>
                 {H10 ? (
@@ -79,7 +87,7 @@ export function renderModelsTabContent({
                   </ThemedButton>
                 ) : null}
               </div>
-            </div>
+            </Stack>
             <div className="text-slate-600 dark:text-slate-400 text-sm ps-2 sm:mt-0 mt-2">
               <Trans id="V7tkSw" />
             </div>
@@ -90,7 +98,7 @@ export function renderModelsTabContent({
             selectedTab={selectedTab}
             setSelectedTab={setSelectedTab}
           />
-        </Stack2>
+        </Stack>
         {selectedTab?.id === "model-list" ? (
           <div className="flex flex-col lg:flex-row flex-grow gap-6 min-h-0 w-full">
             {selectedModelID ? (
@@ -321,9 +329,9 @@ export function renderModelsTabContent({
                   <div className="w-20 aspect-square dark:opacity-80">
                     <img src="/assets/modellist-icon.webp" />
                   </div>
-                  <p className="text-slate-500 text-xs antialiased dark:text-slate-400">
+                  <Text as="p" tone="soft" scale="xs" className="antialiased">
                     <Trans id="yJwuqX" />
-                  </p>
+                  </Text>
                 </div>
               )}
             </div>
@@ -341,7 +349,7 @@ export function renderModelsTabContent({
             <NewSystemInstructionView />
           </div>
         ) : null}
-      </div>
+      </Stack>
       <AppDialog
         data-element-id="models-add-custom-model-dialog"
         position="top"
@@ -393,6 +401,6 @@ export function renderModelsTabContent({
           </div>
         ) : null}
       </AppDialog>
-    </ModelsTabContent>
+    </div>
   );
 }

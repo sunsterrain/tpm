@@ -13,9 +13,8 @@ import { isOwnAppUrl } from "../state/RuntimeEnvironment.jsx";
 import { ActivePromotionHook } from "../marketing/ActivePromotionHook.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import { UpgradeOfferBadge } from "../components/layout/UpgradeOfferBadge.jsx";
-import { UpgradeOfferBadgeOpen } from "../components/buttons/UpgradeOfferBadgeOpen.jsx";
-import { UpgradeOfferBadgeClose } from "../components/buttons/UpgradeOfferBadgeClose.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function UpgradeOfferBadgeView({
   hostConfig,
   licenseVerified,
@@ -44,16 +43,25 @@ export function UpgradeOfferBadgeView({
     return null;
   let text = `$${formatPrice(value.price)}`;
   return (
-    <UpgradeOfferBadge>
-      <UpgradeOfferBadgeOpen type="button" onClick={() => setOpenBuy(true)}>
+    <Stack
+      position="relative"
+      padding="2"
+      data-element-id="upgrade-offer-badge"
+    >
+      <button
+        type="button"
+        data-element-id="upgrade-offer-badge-open"
+        onClick={() => setOpenBuy(true)}
+        className="flex w-full items-center gap-2 rounded-lg border border-pink-300/70 bg-gradient-to-r from-pink-700 to-red-700 py-2 ps-2 pe-9 text-start text-sm text-white shadow-lg shadow-red-500/25 transition-colors hover:from-pink-800 hover:to-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/15 ring-1 ring-white/25">
           <GemIcon className="h-5 w-5" aria-hidden="true" />
         </span>
         <span className="min-w-0" dir="auto">
-          <span className="block font-semibold">
+          <Text as="span" weight="semibold" block>
             <Trans id="XZFk-E" />
-          </span>
-          <span className="block text-xs text-white">
+          </Text>
+          <Text as="span" scale="xs" block className="text-white">
             {ActivePromotionHookResult.isCyberMonday ? (
               <Trans
                 id="i0NUMm"
@@ -69,11 +77,12 @@ export function UpgradeOfferBadgeView({
                 }}
               />
             )}
-          </span>
+          </Text>
         </span>
-      </UpgradeOfferBadgeOpen>
-      <UpgradeOfferBadgeClose
+      </button>
+      <button
         type="button"
+        data-element-id="upgrade-offer-badge-close"
         aria-label={_({
           id: "yz7wBu",
         })}
@@ -89,9 +98,10 @@ export function UpgradeOfferBadgeView({
             }),
           )
         }
+        className="absolute end-3 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-white/80 transition-colors hover:bg-white/15 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
       >
         <CloseIcon className="h-4 w-4" aria-hidden="true" />
-      </UpgradeOfferBadgeClose>
-    </UpgradeOfferBadge>
+      </button>
+    </Stack>
   );
 }

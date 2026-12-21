@@ -9,9 +9,8 @@ import {
 import { DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD } from "../ChatUtilities.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { Stack4 } from "../components/layout/Stack.jsx";
-import { SettingsDisplayMessagesToLoadInput } from "../components/forms/SettingsDisplayMessagesToLoadInput.jsx";
-import { FilledSelect } from "../components/forms/Selects.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Field } from "../components/ui/Field.jsx";
 export function SettingsDisplayStreamToggleView() {
   let [streaming, setStreaming] = useStreaming(true),
     [enhancedRendering, setEnhancedRendering] = useEnhancedRendering(true),
@@ -23,7 +22,7 @@ export function SettingsDisplayStreamToggleView() {
       useFloatingToolbarPosition("top");
   return (
     <div>
-      <Stack4>
+      <Stack space="4">
         <ConfigurableToggleSwitch
           data-element-id="settings-display-stream-toggle"
           labelOrder="last"
@@ -79,9 +78,15 @@ export function SettingsDisplayStreamToggleView() {
             <div className="text-sm text-slate-900 dark:text-white">
               <Trans id="50-Rqx" />
             </div>
-            <SettingsDisplayMessagesToLoadInput
+            <Field
+              as="input"
+              data-element-id="settings-display-messages-to-load-input"
               type="number"
               min={1}
+              variant="insetSelect"
+              scale="selectTall"
+              rounded="lg"
+              layout="plain"
               value={customNumberMessagesToLoad}
               onChange={(event) => {
                 setCustomNumberMessagesToLoad(event.target.value);
@@ -110,8 +115,13 @@ export function SettingsDisplayStreamToggleView() {
             <div className="text-sm text-slate-900 dark:text-white">
               <Trans id="aVHK3q" />
             </div>
-            <FilledSelect
+            <Field
+              as="select"
               data-element-id="settings-display-floating-toolbar-position-select"
+              variant="insetSelect"
+              scale="selectTall"
+              rounded="lg"
+              layout="plain"
               value={floatingToolbarPosition}
               onChange={(event) => {
                 setFloatingToolbarPosition(event.target.value);
@@ -123,10 +133,10 @@ export function SettingsDisplayStreamToggleView() {
               <option value="bottom">
                 <Trans id="zsiX7I" />
               </option>
-            </FilledSelect>
+            </Field>
           </div>
         ) : null}
-      </Stack4>
+      </Stack>
     </div>
   );
 }

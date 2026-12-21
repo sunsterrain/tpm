@@ -7,12 +7,9 @@ import { toast } from "react-hot-toast";
 import { isIndexedDbAvailable } from "./Storage.jsx";
 import { tryParseJson } from "./ChatUtilities.jsx";
 import { LocalizedFileSizeFormatter } from "./attachments/LocalizedFileSizeFormatter.jsx";
-import { FaintGrayText } from "./components/text/Text.jsx";
-import { CompactTableHeaderCell } from "./components/surfaces/Table.jsx";
-import { StorageReportItemList } from "./components/tables/StorageReportItemList.jsx";
-import { StorageReportItem } from "./components/tables/StorageReportItem.jsx";
-import { StorageReportExportChatButton } from "./components/buttons/StorageReportExportChatButton.jsx";
-import { StorageReportDeleteItemButton } from "./components/buttons/StorageReportDeleteItemButton.jsx";
+import { Stack } from "./components/ui/Stack.jsx";
+import { Text } from "./components/ui/Text.jsx";
+import { CompactTableHeaderCell } from "./components/common/CompactTableHeaderCell.jsx";
 LoadingSpinnerApiImport;
 const StorageDebug = () => {
   let [state, setState] = React.useState(null),
@@ -169,9 +166,9 @@ const StorageDebug = () => {
   }, [callback]);
   if (flag)
     return (
-      <div className="flex items-center justify-center h-48">
+      <Stack layout="row" align="center" justify="center" className="h-48">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 dark:border-blue-400" />
-      </div>
+      </Stack>
     );
   if (!state)
     return (
@@ -190,36 +187,36 @@ const StorageDebug = () => {
       {state2 ? (
         <div className="bg-gray-100 dark:bg-gray-800 rounded px-3 py-2 text-xs text-gray-600 dark:text-gray-300 flex flex-wrap gap-x-4 gap-y-1">
           <span>
-            <FaintGrayText>
+            <Text as="span" tone="faintGray">
               {i18n._({
                 id: "jCqIvz",
               })}
-            </FaintGrayText>{" "}
+            </Text>{" "}
             {state2.browser}
           </span>
           <span>
-            <FaintGrayText>
+            <Text as="span" tone="faintGray">
               {i18n._({
                 id: "Ub5E2C",
               })}
-            </FaintGrayText>{" "}
+            </Text>{" "}
             {state2.platform}
           </span>
           <span>
-            <FaintGrayText>
+            <Text as="span" tone="faintGray">
               {i18n._({
                 id: "zwE9Td",
               })}
-            </FaintGrayText>{" "}
+            </Text>{" "}
             {state2.hostname}
             {state2.port ? `:${state2.port}` : ""}
           </span>
           <span>
-            <FaintGrayText>
+            <Text as="span" tone="faintGray">
               {i18n._({
                 id: "eOtMnD",
               })}
-            </FaintGrayText>{" "}
+            </Text>{" "}
             <span
               className={
                 state2.localStorageAvailable
@@ -231,11 +228,11 @@ const StorageDebug = () => {
             </span>
           </span>
           <span>
-            <FaintGrayText>
+            <Text as="span" tone="faintGray">
               {i18n._({
                 id: "bV4ePT",
               })}
-            </FaintGrayText>{" "}
+            </Text>{" "}
             <span
               className={
                 state2.indexedDBAvailable
@@ -251,19 +248,24 @@ const StorageDebug = () => {
       <div className="bg-white dark:bg-gray-900 rounded shadow-sm">
         <div className="flex justify-between items-center px-3 py-2 bg-gray-50 dark:bg-gray-800 border-b dark:border-gray-700">
           <div>
-            <h2 className="text-sm font-medium text-gray-700 dark:text-gray-200">
+            <Text
+              as="h2"
+              scale="sm"
+              weight="medium"
+              className="text-gray-700 dark:text-gray-200"
+            >
               {i18n._({
                 id: "E1NZ-o",
               })}
-            </h2>
-            <p className="text-xs text-gray-500 dark:text-gray-400">
+            </Text>
+            <Text as="p" tone="grayMuted" scale="xs">
               {i18n._({
                 id: "AJZP4o",
                 values: {
                   totalLocalSize: LocalizedFileSizeFormatterResult,
                 },
               })}
-            </p>
+            </Text>
           </div>
           <div className="text-xs text-gray-500 dark:text-gray-400">
             {i18n._({
@@ -296,10 +298,15 @@ const StorageDebug = () => {
                 </CompactTableHeaderCell>
               </tr>
             </thead>
-            <StorageReportItemList>
+            <tbody
+              data-element-id="storage-report-item-list"
+              className="divide-y divide-gray-100 dark:divide-gray-700"
+            >
               {state.localItems.map((localItem, index) => (
-                <StorageReportItem
+                <tr
+                  data-element-id="storage-report-item"
                   data-element-key={localItem.key}
+                  className="hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
                   key={localItem.key}
                 >
                   <td className="px-3 py-2 text-gray-500 dark:text-gray-400">
@@ -321,34 +328,38 @@ const StorageDebug = () => {
                   </td>
                   <td className="px-3 py-2">
                     {localItem.isChatKey || localItem.isBlobKey ? (
-                      <div className="flex flex-wrap gap-2">
+                      <Stack layout="wrap" gap="2">
                         {localItem.isChatKey ? (
-                          <StorageReportExportChatButton
+                          <button
+                            data-element-id="storage-report-export-chat-button"
                             type="button"
+                            className="text-blue-600 hover:underline text-xs"
                             onClick={() => callback2(localItem.data)}
                           >
                             {i18n._({
                               id: "GS-Mus",
                             })}
-                          </StorageReportExportChatButton>
+                          </button>
                         ) : null}
-                        <StorageReportDeleteItemButton
+                        <button
+                          data-element-id="storage-report-delete-item-button"
                           type="button"
+                          className="text-red-600 hover:underline text-xs"
                           disabled={isDisabled}
                           onClick={() => callback3(localItem)}
                         >
                           {i18n._({
                             id: "cnGeoo",
                           })}
-                        </StorageReportDeleteItemButton>
-                      </div>
+                        </button>
+                      </Stack>
                     ) : (
                       <span className="text-gray-400">—</span>
                     )}
                   </td>
-                </StorageReportItem>
+                </tr>
               ))}
-            </StorageReportItemList>
+            </tbody>
           </table>
         </div>
       </div>

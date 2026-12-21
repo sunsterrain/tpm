@@ -11,14 +11,12 @@ import { TrainingDataFileUploader } from "../../attachments/TrainingDataFileUplo
 import { Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { Column1 } from "../../components/layout/Column.jsx";
-import { Stack3, Stack4, Stack5 } from "../../components/layout/Stack.jsx";
-import { GrayCaptionBlock } from "../../components/text/Muted.jsx";
-import { AgentsEditorTrainingDataAccessSelect } from "../../components/forms/AgentsEditorTrainingDataAccessSelect.jsx";
-import { BorderedCard } from "../../components/surfaces/Cards.jsx";
-import { AgentsEditorTrainingExampleUserTextarea } from "../../components/forms/AgentsEditorTrainingExampleUserTextarea.jsx";
-import { AgentsEditorTrainingExampleAssistantTextarea } from "../../components/forms/AgentsEditorTrainingExampleAssistantTextarea.jsx";
-import { AiCharactersAddTrainingExamples } from "../../components/buttons/AiCharactersAddTrainingExamples.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Text } from "../../components/ui/Text.jsx";
+import { GrayCaptionBlock } from "../../components/common/GrayCaptionBlock.jsx";
+import { Field } from "../../components/ui/Field.jsx";
+import { OneTrainingExampleBlock } from "../../components/common/OneTrainingExampleBlock.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 export function renderAgentMemory({
   showMemorySection,
   se: se2,
@@ -53,10 +51,16 @@ export function renderAgentMemory({
   tZ: tZ2,
 }) {
   return (
-    <Column1>
-      <p className="px-2 text-sm cursor-default text-gray-500 font-semibold">
+    <Stack layout="column" gap="1">
+      <Text
+        as="p"
+        tone="captionGray"
+        scale="sm"
+        weight="semibold"
+        className="px-2 cursor-default"
+      >
         <Trans id="Ev5qq2" />
-      </p>
+      </Text>
       {showMemorySection
         ? se2({
             sectionCode: "memory",
@@ -72,7 +76,7 @@ export function renderAgentMemory({
                 );
             },
             children: (
-              <Stack3>
+              <Stack space="3">
                 <LabeledToggleSwitch
                   data-element-id="agents-editor-memory-checkbox"
                   className="text-gray-200"
@@ -90,7 +94,7 @@ export function renderAgentMemory({
                     <Trans id="WPsZPS" />
                   </div>
                 ) : null}
-              </Stack3>
+              </Stack>
             ),
           })
         : null}
@@ -163,7 +167,13 @@ export function renderAgentMemory({
                   )}
                 </div>
                 {es2.length > 0 ? (
-                  <div className="flex items-center justify-start gap-2 flex-wrap mt-2">
+                  <Stack
+                    layout="wrap"
+                    align="center"
+                    justify="start"
+                    gap="2"
+                    className="mt-2"
+                  >
                     {es2.map((item, index) => (
                       <AttachmentAndImageViewer
                         attachmentFile={item}
@@ -177,7 +187,7 @@ export function renderAgentMemory({
                         key={item.id}
                       />
                     ))}
-                  </div>
+                  </Stack>
                 ) : null}
               </div>
             ),
@@ -206,8 +216,14 @@ export function renderAgentMemory({
                       : "?",
               ),
             children: (
-              <Stack5>
-                <AgentsEditorTrainingDataAccessSelect
+              <Stack space="5">
+                <Field
+                  as="select"
+                  data-element-id="agents-editor-training-data-access-select"
+                  scale="selectLoose"
+                  rounded="md"
+                  layout="animated"
+                  className="border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-zinc-700"
                   value={void 0 === tg2 ? "ALL" : tg2}
                   onChange={(event) => {
                     tf2(event.target.value);
@@ -224,12 +240,12 @@ export function renderAgentMemory({
                   <option value={TRAINING_DATA_ACCESSIBILITY.WITH_TAGS}>
                     <Trans id="TnJB0v" />
                   </option>
-                </AgentsEditorTrainingDataAccessSelect>
+                </Field>
                 {tg2 === TRAINING_DATA_ACCESSIBILITY.WITH_TAGS ? (
-                  <Stack3>
-                    <div className="font-semibold">
+                  <Stack space="3">
+                    <Stack weight="semibold">
                       <Trans id="eS4XLX" />
-                    </div>
+                    </Stack>
                     <div>
                       <PromptTagsInput
                         data-element-id="agents-editor-training-data-tags-input"
@@ -253,18 +269,18 @@ export function renderAgentMemory({
                         }
                       />
                       {knowledgeBaseTags?.error ? (
-                        <p className="text-red-500 text-sm mt-1">
+                        <Text as="p" tone="error" scale="sm" className="mt-1">
                           <Trans id="zDlgr8" />
-                        </p>
+                        </Text>
                       ) : knowledgeBaseTags?.data?.length ? null : (
-                        <p className="text-red-500 text-sm mt-1">
+                        <Text as="p" tone="error" scale="sm" className="mt-1">
                           <Trans id="Qb8eR8" />
-                        </p>
+                        </Text>
                       )}
                     </div>
-                  </Stack3>
+                  </Stack>
                 ) : null}
-              </Stack5>
+              </Stack>
             ),
           })
         : null}
@@ -317,15 +333,20 @@ export function renderAgentMemory({
             </GrayCaptionBlock>
             {J10.length > 0 ? (
               <div>
-                <Stack4>
+                <Stack space="4">
                   {J10.map((item, index) => (
-                    <BorderedCard
-                      data-element-id="one-training-example-block"
+                    <OneTrainingExampleBlock
                       data-element-key={item.id}
                       key={item.id}
                     >
                       <div>
-                        <div className="flex items-center justify-between gap-2 mb-2">
+                        <Stack
+                          layout="row"
+                          align="center"
+                          justify="between"
+                          gap="2"
+                          className="mb-2"
+                        >
                           <div className="font-semibold mb-1">
                             <Trans id="y9LVx0" />:
                           </div>
@@ -343,10 +364,17 @@ export function renderAgentMemory({
                           >
                             <Trans id="t_YqKh" />
                           </ConfirmationButton>
-                        </div>
-                        <AgentsEditorTrainingExampleUserTextarea
+                        </Stack>
+                        <Field
+                          as="textarea"
+                          data-element-id="agents-editor-training-example-user-textarea"
                           data-element-key={item.id}
                           disabled={en2 || isUpdating}
+                          variant="raisedLight"
+                          scale="roomy"
+                          rounded="md"
+                          layout="animated"
+                          className="dark:border-gray-500 dark:focus:border-blue-500"
                           rows={3}
                           placeholder={D10({
                             id: "QOqjv5",
@@ -366,9 +394,16 @@ export function renderAgentMemory({
                         <div className="font-semibold my-2">
                           <Trans id="fyOcj3" />
                         </div>
-                        <AgentsEditorTrainingExampleAssistantTextarea
+                        <Field
+                          as="textarea"
+                          data-element-id="agents-editor-training-example-assistant-textarea"
                           data-element-key={item.id}
                           disabled={en2 || isUpdating}
+                          variant="raisedLight"
+                          scale="roomy"
+                          rounded="md"
+                          layout="animated"
+                          className="dark:border-gray-600"
                           rows={3}
                           placeholder={D10({
                             id: "4rpXj6",
@@ -384,13 +419,14 @@ export function renderAgentMemory({
                           }}
                         />
                       </div>
-                    </BorderedCard>
+                    </OneTrainingExampleBlock>
                   ))}
-                </Stack4>
+                </Stack>
               </div>
             ) : null}
             <div>
-              <AiCharactersAddTrainingExamples
+              <Button
+                data-element-id="ai-characters-add-training-examples"
                 onClick={() => {
                   Z10((items) => [
                     ...items,
@@ -401,16 +437,20 @@ export function renderAgentMemory({
                     },
                   ]);
                 }}
+                variant="link"
+                weight="semibold"
+                layout="rowCenter"
+                gap="1"
               >
                 <PlusIcon className="w-4 h-4" />
                 <span>
                   <Trans id="N9WKcZ" />
                 </span>
-              </AiCharactersAddTrainingExamples>
+              </Button>
             </div>
           </ReactJsxRuntime.Fragment>
         ),
       })}
-    </Column1>
+    </Stack>
   );
 }

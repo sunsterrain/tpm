@@ -1,0 +1,72 @@
+import { Stack } from "../../components/ui/Stack.jsx";
+import { formLabelClasses, modelInputClasses } from "../../Models.jsx";
+import { Trans } from "@lingui/react";
+import { Text } from "../../components/ui/Text.jsx";
+import { ImageUploader } from "../../attachments/ImageUploader.jsx";
+export function CustomModelNameInput({
+  callback,
+  callback2,
+  el,
+  flag,
+  locked,
+  setFlag,
+  setSrc,
+  showIconInput,
+  src,
+  uploadIconAsPublic,
+}) {
+  return (
+    <Stack layout="grid" align="end" gap="3" className="grid-cols-[1fr_auto]">
+      <div>
+        <label className={formLabelClasses}>
+          <Trans id="6YtxFj" />{" "}
+          <Text as="span" tone="error">
+            *
+          </Text>
+        </label>
+        <input
+          data-element-id="custom-model-name-input"
+          type="text"
+          placeholder={callback("Kimi 2.5")}
+          className={modelInputClasses}
+          value={el}
+          onChange={(event) => callback2(event.target.value)}
+          disabled={locked}
+          required={true}
+        />
+      </div>
+      {showIconInput ? (
+        <Stack layout="row" align="center" gap="2">
+          {src ? (
+            <img
+              src={src}
+              alt={""}
+              className="w-11 h-11 rounded-xl object-cover border border-slate-900/20 dark:border-white/20"
+            />
+          ) : (
+            <div className="w-11 h-11 flex items-center justify-center text-xs text-slate-600 dark:text-slate-400 border border-slate-900/20 dark:border-white/20 rounded-xl border-dashed">
+              <Trans id="wwu18a" />
+            </div>
+          )}
+          <ImageUploader
+            onLoadingStateChanged={setFlag}
+            onUploaded={(event) => setSrc(event)}
+            disabled={locked}
+            isPublic={uploadIconAsPublic}
+          />
+          {src ? (
+            <button
+              data-element-id="custom-model-icon-remove-button"
+              type="button"
+              onClick={() => setSrc("")}
+              className="text-sm text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 focus:outline-none disabled:text-neutral-400 disabled:hover:bg-transparent dark:disabled:text-neutral-500"
+              disabled={locked || flag}
+            >
+              <Trans id="t_YqKh" />
+            </button>
+          ) : null}
+        </Stack>
+      ) : null}
+    </Stack>
+  );
+}

@@ -30,11 +30,8 @@ import { WebsearchCallsBlockView } from "../WebsearchCallsBlockView.jsx";
 import { ToolUseDetailsButtonView } from "../ToolUseDetailsButtonView.jsx";
 import { ResponseCitationsToggleButtonView } from "../ResponseCitationsToggleButtonView.jsx";
 import { WebsearchSourcesButtonView } from "../WebsearchSourcesButtonView.jsx";
-import { ResponseSelectPanel } from "../../components/layout/ResponseSelectPanel.jsx";
-import { GrayCaptionBlock } from "../../components/text/Muted.jsx";
-import { ForkChatButton } from "../../components/buttons/ForkChatButton.jsx";
-import { AdditionalActionsOfResponseContainer } from "../../components/layout/AdditionalActionsOfResponseContainer.jsx";
-import { CitationsBlock } from "../../components/layout/CitationsBlock.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { GrayCaptionBlock } from "../../components/common/GrayCaptionBlock.jsx";
 export function renderResponseBlock({
   message,
   showAvatar,
@@ -145,7 +142,11 @@ export function renderResponseBlock({
         }
       >
         {selectMode ? (
-          <ResponseSelectPanel onClick={(event) => event.stopPropagation()}>
+          <div
+            data-element-id="response-select-panel"
+            className="absolute top-2 start-2 z-10"
+            onClick={(event) => event.stopPropagation()}
+          >
             <LabeledCheckbox
               data-element-id="response-select-checkbox"
               checked={responseSelected}
@@ -157,7 +158,7 @@ export function renderResponseBlock({
               }}
               containerClassName="relative z-10"
             />
-          </ResponseSelectPanel>
+          </div>
         ) : null}
         {isPinned && (
           <PinFilledIcon
@@ -212,17 +213,24 @@ export function renderResponseBlock({
             key={index}
           />
         ) : null}
-        <div ref={ref} className="w-full">
+        <Stack ref={ref} fullWidth>
           {"user" === message.role ? (
             <ReactJsxRuntime.Fragment>
               {"attachment" === message.type ? (
                 <div>
-                  <div className="text-sm text-gray-500 flex items-start justify-start gap-2">
+                  <Stack
+                    layout="row"
+                    align="start"
+                    justify="start"
+                    gap="2"
+                    textSize="sm"
+                    className="text-gray-500"
+                  >
                     <div className="w-9 h-9 bg-gray-200 dark:bg-gray-700 rounded-md flex items-center justify-center flex-shrink-0">
                       <PaperclipIcon className="w-4 h-4" />
                     </div>
                     <div>
-                      <div className="font-semibold ">
+                      <Stack weight="semibold">
                         {message.metadata?.name ? (
                           <span>{message.metadata?.name}</span>
                         ) : (
@@ -230,7 +238,7 @@ export function renderResponseBlock({
                             <Trans id="wVeekH" />
                           </span>
                         )}
-                      </div>
+                      </Stack>
                       {message.metadata ? (
                         <GrayCaptionBlock>
                           <Trans
@@ -249,7 +257,7 @@ export function renderResponseBlock({
                         </GrayCaptionBlock>
                       ) : null}
                     </div>
-                  </div>
+                  </Stack>
                 </div>
               ) : (
                 <UserMessageView
@@ -264,18 +272,20 @@ export function renderResponseBlock({
                   <div className="my-2 text-slate-600 dark:text-slate-400 text-xs font-normal">
                     <Trans id="1w2Cpf" />
                   </div>
-                  <ForkChatButton
+                  <button
+                    data-element-id="fork-chat-button"
                     onClick={() =>
                       onForkChat(index, {
                         defaultEditting: true,
                       })
                     }
+                    className="dark:bg-white dark:text-slate-900 dark:hover:bg-white/80 dark:active:bg-white/75 focus-visible:outline-offset-2 focus-visible:outline-slate-500 hover:bg-slate-900/80 active:bg-slate-900/75 h-9 text-center text-white text-sm font-semibold leading-5 ps-2.5 pe-3.5 bg-slate-900 rounded-lg fork-chat-button inline-flex items-center justify-center transition-all group space-x-1.5"
                   >
                     <BranchSplitIcon className="w-[18px] h-[18px]" />
                     <span>
                       <Trans id="JRJf8U" />
                     </span>
-                  </ForkChatButton>
+                  </button>
                   <Tooltip anchorSelect=".fork-chat-button" place="top">
                     <Trans id="d9HU83" />
                   </Tooltip>
@@ -435,9 +445,22 @@ export function renderResponseBlock({
                   ) : message.function_call || message.tool_calls ? null : (
                     <i className="text-gray-500 text-xs"> </i>
                   )}
-                  <AdditionalActionsOfResponseContainer>
+                  <Stack
+                    data-element-id="additional-actions-of-response-container"
+                    layout="column"
+                    align="start"
+                    justify="center"
+                    gap="4"
+                    className="empty:min-h-0 min-h-8"
+                  >
                     {eV2 && message.function_call ? (
-                      <div className="flex items-start justify-start gap-2 w-full">
+                      <Stack
+                        layout="row"
+                        align="start"
+                        justify="start"
+                        gap="2"
+                        fullWidth
+                      >
                         <div className="w-9 h-9 bg-gray-200 rounded-md  flex-none flex items-center justify-center text-gray-500 transition-all group active:bg-gray-200 dark:bg-gray-700 overflow-hidden">
                           <PluginIcon size="regular" plugin={functionInfo} />
                         </div>
@@ -457,7 +480,7 @@ export function renderResponseBlock({
                             <i>{ta2}</i>
                           </div>
                         </div>
-                      </div>
+                      </Stack>
                     ) : null}
                     {eV2 &&
                     message.tool_calls &&
@@ -495,15 +518,15 @@ export function renderResponseBlock({
                         speechSettings={speechSettings}
                       />
                     ) : null}
-                  </AdditionalActionsOfResponseContainer>
+                  </Stack>
                 </ReactJsxRuntime.Fragment>
               )}
               {ez2 && message.citations?.length ? (
-                <CitationsBlock>
+                <div data-element-id="citations-block" className="mt-2">
                   <ResponseCitationsToggleButtonView
                     citations={message.citations}
                   />
-                </CitationsBlock>
+                </div>
               ) : null}
               {ez2 && list.length && showActions ? (
                 <WebsearchSourcesButtonView
@@ -562,7 +585,7 @@ export function renderResponseBlock({
               </button>{" "}
             </div>
           ) : null}
-        </div>
+        </Stack>
         {eW2 ? <ResponseTruncatedNotice reason={eW2} /> : null}
         {eG2 && "incomplete" === message.finish ? <MessageContentView /> : null}
       </div>

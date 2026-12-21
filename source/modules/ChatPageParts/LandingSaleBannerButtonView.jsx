@@ -6,6 +6,7 @@ import { ActivePromotionHook } from "../marketing/ActivePromotionHook.jsx";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { Text } from "../components/ui/Text.jsx";
 export const LandingSaleBannerButtonView = ({ onClick }) => {
   let campaign = ActivePromotionHook(),
     { percentOff, endDate } = campaign || {},
@@ -39,7 +40,7 @@ export const LandingSaleBannerButtonView = ({ onClick }) => {
         )}
       >
         {campaign ? (
-          <span className="whitespace-nowrap">
+          <Text as="span" nowrap>
             <span aria-hidden="true">{"🎉 "}</span>
             <SaleCouponButton campaign={campaign} />
             {" ·"}{" "}
@@ -59,7 +60,7 @@ export const LandingSaleBannerButtonView = ({ onClick }) => {
                 }}
               />
             </span>
-          </span>
+          </Text>
         ) : (
           <span>
             <Trans

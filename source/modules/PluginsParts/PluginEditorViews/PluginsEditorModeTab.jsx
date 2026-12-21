@@ -28,11 +28,10 @@ import { ParserOverridingErrorMessageView } from "../ParserOverridingErrorMessag
 import { PluginsOauthDocsLinkView } from "../PluginsOauthDocsLinkView.jsx";
 import { PluginFunctions } from "../PluginFunctions.jsx";
 import { PluginsJsonDocsLinkView } from "../PluginsJsonDocsLinkView.jsx";
-import { Stack2, Stack4, Stack6 } from "../../components/layout/Stack.jsx";
-import {
-  DisclosureGroup,
-  DisclosureSummary,
-} from "../../components/surfaces/Disclosure.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Text } from "../../components/ui/Text.jsx";
+import { PluginsEditorSectionItem } from "../../components/Plugins/PluginsEditorSectionItem.jsx";
+import { PluginsEditorSectionToggleButton } from "../../components/Plugins/PluginsEditorSectionToggleButton.jsx";
 export function renderPluginsEditorModeTab({
   isSystemPlugin,
   plugin,
@@ -79,7 +78,7 @@ export function renderPluginsEditorModeTab({
   extraHTTPActionVariables,
 }) {
   return (
-    <Stack6>
+    <Stack space="6">
       {isSystemPlugin ? (
         <div className={WARNING_NOTICE_CLASS}>
           <Trans id="aLYsEA" />
@@ -95,24 +94,28 @@ export function renderPluginsEditorModeTab({
         />
       )}
       {"manually" === value ? (
-        <Stack4>
-          <div className="antialiased flex flex-col gap-1">
-            <p className="px-2 text-sm font-semibold text-slate-500">
+        <Stack space="4">
+          <Stack layout="column" gap="1" className="antialiased">
+            <Text
+              as="p"
+              scale="sm"
+              weight="semibold"
+              className="px-2 text-slate-500"
+            >
               <Trans id="a-arkZ" />
-            </p>
-            <DisclosureGroup
-              data-element-id="plugins-editor-section-item"
+            </Text>
+            <PluginsEditorSectionItem
               data-element-key="name-description"
               open={true}
             >
-              <DisclosureSummary data-element-id="plugins-editor-section-toggle-button">
+              <PluginsEditorSectionToggleButton>
                 <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 transition-transform group-open:rotate-90 rtl:group-open:-rotate-90" />
                 <span>
                   <Trans id="vDh3Tu" />
                 </span>
-              </DisclosureSummary>
+              </PluginsEditorSectionToggleButton>
               <div className="ps-7 pe-2 pt-2 pb-2 space-y-4">
-                <Stack2>
+                <Stack space="2">
                   <div className="flex flex-wrap items-baseline gap-x-2">
                     <label htmlFor="plugin-name" className={FIELD_LABEL_CLASS}>
                       <Trans id="OQiR6L" />
@@ -133,8 +136,8 @@ export function renderPluginsEditorModeTab({
                     value={ex2}
                     onChange={(event) => ep2(event.target.value)}
                   />
-                </Stack2>
-                <div className="flex items-start gap-4">
+                </Stack>
+                <Stack layout="row" align="start" gap="4">
                   <div className="w-[72px] h-[72px] shrink-0 rounded-xl bg-slate-100 dark:bg-white/10 overflow-hidden flex items-center justify-center text-slate-400">
                     {eh2 ? (
                       <img
@@ -148,7 +151,7 @@ export function renderPluginsEditorModeTab({
                       <PluginIcon size="medium" />
                     )}
                   </div>
-                  <div className="min-w-0 flex-1 space-y-2">
+                  <Stack space="2" grow minZero>
                     <div className="flex flex-wrap items-baseline gap-x-2">
                       <label
                         htmlFor="plugin-icon-url"
@@ -160,7 +163,11 @@ export function renderPluginsEditorModeTab({
                         <Trans id="aBx50I" />
                       </span>
                     </div>
-                    <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+                    <Stack
+                      layout="column"
+                      gap="2"
+                      className="sm:flex-row sm:items-center"
+                    >
                       <StyledTextInput
                         data-element-id="plugins-editor-icon-url-input"
                         id="plugin-icon-url"
@@ -176,10 +183,10 @@ export function renderPluginsEditorModeTab({
                         onUploaded={eg2}
                         disabled={loading || readOnly}
                       />
-                    </div>
-                  </div>
-                </div>
-                <Stack2>
+                    </Stack>
+                  </Stack>
+                </Stack>
+                <Stack space="2">
                   <div>
                     <div className="flex flex-wrap items-baseline gap-x-2">
                       <label
@@ -208,20 +215,22 @@ export function renderPluginsEditorModeTab({
                     onChange={(event) => ej2(event.target.value)}
                     rows={5}
                   />
-                </Stack2>
+                </Stack>
               </div>
-            </DisclosureGroup>
-          </div>
+            </PluginsEditorSectionItem>
+          </Stack>
           <span className="block h-px w-full bg-slate-200 dark:bg-white/10" />
-          <div className="antialiased flex flex-col gap-1">
-            <p className="px-2 text-sm font-semibold text-slate-500">
-              <Trans id="tEYN0-" />
-            </p>
-            <DisclosureGroup
-              data-element-id="plugins-editor-section-item"
-              data-element-key="user-settings"
+          <Stack layout="column" gap="1" className="antialiased">
+            <Text
+              as="p"
+              scale="sm"
+              weight="semibold"
+              className="px-2 text-slate-500"
             >
-              <DisclosureSummary data-element-id="plugins-editor-section-toggle-button">
+              <Trans id="tEYN0-" />
+            </Text>
+            <PluginsEditorSectionItem data-element-key="user-settings">
+              <PluginsEditorSectionToggleButton>
                 <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 transition-transform group-open:rotate-90 rtl:group-open:-rotate-90" />
                 <span>
                   <Trans id="lcDO4m" />
@@ -243,7 +252,7 @@ export function renderPluginsEditorModeTab({
                     })
                   )}
                 </ThemedBadge>
-              </DisclosureSummary>
+              </PluginsEditorSectionToggleButton>
               <div className="ps-7 pe-2 pt-2 pb-2 space-y-4">
                 <div className={MUTED_TEXT_CLASS}>
                   <Trans
@@ -300,12 +309,9 @@ export function renderPluginsEditorModeTab({
                   />
                 </div>
               </div>
-            </DisclosureGroup>
-            <DisclosureGroup
-              data-element-id="plugins-editor-section-item"
-              data-element-key="authentication"
-            >
-              <DisclosureSummary data-element-id="plugins-editor-section-toggle-button">
+            </PluginsEditorSectionItem>
+            <PluginsEditorSectionItem data-element-key="authentication">
+              <PluginsEditorSectionToggleButton>
                 <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 transition-transform group-open:rotate-90 rtl:group-open:-rotate-90" />
                 <span>
                   <Trans id="P8fBlG" />
@@ -319,7 +325,7 @@ export function renderPluginsEditorModeTab({
                       id: "EdQY6l",
                     })}
                 </ThemedBadge>
-              </DisclosureSummary>
+              </PluginsEditorSectionToggleButton>
               <div className="ps-7 pe-2 pt-2 pb-2 space-y-4">
                 <PrefixedSelect
                   data-element-id="plugins-editor-auth-type-select"
@@ -331,7 +337,7 @@ export function renderPluginsEditorModeTab({
                 {"AUTH_TYPE_NONE" === ey2 ? null : (
                   <div className="ms-1.5 border-s border-slate-200 ps-4 dark:border-white/10">
                     {"AUTH_TYPE_OAUTH" === ey2 ? (
-                      <Stack2>
+                      <Stack space="2">
                         <div
                           className={joinClassNames(MUTED_TEXT_CLASS, "mt-1")}
                         >
@@ -350,7 +356,7 @@ export function renderPluginsEditorModeTab({
                           sharedOAuthConnections={sharedOAuthConnections}
                           isAdmin={isAdmin}
                         />
-                      </Stack2>
+                      </Stack>
                     ) : "AUTH_TYPE_API_KEY" === ey2 ? (
                       <div
                         className={joinClassNames(
@@ -358,9 +364,9 @@ export function renderPluginsEditorModeTab({
                           "space-y-2",
                         )}
                       >
-                        <div className="font-semibold">
+                        <Stack weight="semibold">
                           <Trans id="CcJuiO" />
-                        </div>
+                        </Stack>
                         <div>
                           <Trans
                             id="ELgLcF"
@@ -411,12 +417,9 @@ export function renderPluginsEditorModeTab({
                   </div>
                 )}
               </div>
-            </DisclosureGroup>
-            <DisclosureGroup
-              data-element-id="plugins-editor-section-item"
-              data-element-key="permissions"
-            >
-              <DisclosureSummary data-element-id="plugins-editor-section-toggle-button">
+            </PluginsEditorSectionItem>
+            <PluginsEditorSectionItem data-element-key="permissions">
+              <PluginsEditorSectionToggleButton>
                 <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 transition-transform group-open:rotate-90 rtl:group-open:-rotate-90" />
                 <span>
                   <Trans id="9cDpsw" />
@@ -438,7 +441,7 @@ export function renderPluginsEditorModeTab({
                     })
                   )}
                 </ThemedBadge>
-              </DisclosureSummary>
+              </PluginsEditorSectionToggleButton>
               <div className="ps-7 pe-2 pt-2 pb-2 space-y-4">
                 <div className={MUTED_TEXT_CLASS}>
                   <Trans id="iYKV2o" />
@@ -449,18 +452,20 @@ export function renderPluginsEditorModeTab({
                   disabled={loading || readOnly}
                 />
               </div>
-            </DisclosureGroup>
-          </div>
+            </PluginsEditorSectionItem>
+          </Stack>
           <span className="block h-px w-full bg-slate-200 dark:bg-white/10" />
-          <div className="antialiased flex flex-col gap-1">
-            <p className="px-2 text-sm font-semibold text-slate-500">
-              <Trans id="TwnPwd" />
-            </p>
-            <DisclosureGroup
-              data-element-id="plugins-editor-section-item"
-              data-element-key="context"
+          <Stack layout="column" gap="1" className="antialiased">
+            <Text
+              as="p"
+              scale="sm"
+              weight="semibold"
+              className="px-2 text-slate-500"
             >
-              <DisclosureSummary data-element-id="plugins-editor-section-toggle-button">
+              <Trans id="TwnPwd" />
+            </Text>
+            <PluginsEditorSectionItem data-element-key="context">
+              <PluginsEditorSectionToggleButton>
                 <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 transition-transform group-open:rotate-90 rtl:group-open:-rotate-90" />
                 <span>
                   <Trans id="M73whl" />
@@ -482,7 +487,7 @@ export function renderPluginsEditorModeTab({
                     })
                   )}
                 </ThemedBadge>
-              </DisclosureSummary>
+              </PluginsEditorSectionToggleButton>
               <div className="ps-7 pe-2 pt-2 pb-2 space-y-4">
                 <div className={MUTED_TEXT_CLASS}>
                   <Trans id="ChOctX" />
@@ -497,12 +502,9 @@ export function renderPluginsEditorModeTab({
                   additionalVariables={ez2}
                 />
               </div>
-            </DisclosureGroup>
-            <DisclosureGroup
-              data-element-id="plugins-editor-section-item"
-              data-element-key="functions"
-            >
-              <DisclosureSummary data-element-id="plugins-editor-section-toggle-button">
+            </PluginsEditorSectionItem>
+            <PluginsEditorSectionItem data-element-key="functions">
+              <PluginsEditorSectionToggleButton>
                 <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 transition-transform group-open:rotate-90 rtl:group-open:-rotate-90" />
                 <span>
                   <Trans id="xbRJgw" />
@@ -518,12 +520,12 @@ export function renderPluginsEditorModeTab({
                     }}
                   />
                 </ThemedBadge>
-              </DisclosureSummary>
+              </PluginsEditorSectionToggleButton>
               <div className="ps-7 pe-2 pt-2 pb-2 space-y-4">
                 <div className={MUTED_TEXT_CLASS}>
                   <Trans id="2xo_Qy" />
                 </div>
-                <Stack4>
+                <Stack space="4">
                   {eM2.map((item) => (
                     <PluginFunctions
                       pluginFunction={item}
@@ -553,7 +555,7 @@ export function renderPluginsEditorModeTab({
                       key={item.id}
                     />
                   ))}
-                </Stack4>
+                </Stack>
                 <button
                   data-element-id="plugins-editor-add-function-button"
                   type="button"
@@ -574,9 +576,9 @@ export function renderPluginsEditorModeTab({
                   </span>
                 </button>
               </div>
-            </DisclosureGroup>
-          </div>
-        </Stack4>
+            </PluginsEditorSectionItem>
+          </Stack>
+        </Stack>
       ) : "json" === value ? (
         <PluginsJsonDocsLinkView
           value={eL2}
@@ -591,6 +593,6 @@ export function renderPluginsEditorModeTab({
           <Trans id="DuNZOe" />
         </div>
       )}
-    </Stack6>
+    </Stack>
   );
 }

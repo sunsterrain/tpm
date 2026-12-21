@@ -18,7 +18,9 @@ import { toast } from "react-hot-toast";
 import { DialogTitle } from "@headlessui/react";
 import * as React from "react";
 import { AdminLimitsRuleItemView } from "./AdminLimitsRuleItemView.jsx";
-import { Stack2 } from "../components/layout/Stack.jsx";
+import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export const AdminLimitsRulesetFormView = ({
   group,
   title,
@@ -111,7 +113,7 @@ export const AdminLimitsRulesetFormView = ({
           {title}
         </DialogTitle>
       ) : null}
-      <label className="flex flex-col gap-2">
+      <FieldLabel layout="column" gap="2">
         <span className={FIELD_TITLE_CLASS}>
           <Trans id="nUY_TW" />
         </span>
@@ -124,9 +126,9 @@ export const AdminLimitsRulesetFormView = ({
           onChange={(event) => setValue(event.target.value)}
           required={true}
         />
-      </label>
+      </FieldLabel>
       {usedByLimits.length > 0 ? (
-        <Stack2>
+        <Stack space="2">
           <p className={MUTED_TEXT_CLASS}>
             {_({
               id: "yG8LKz",
@@ -151,9 +153,9 @@ export const AdminLimitsRulesetFormView = ({
             </button>
           </p>
           {N ? <UsedByLimitsView usedByLimits={usedByLimits} /> : null}
-        </Stack2>
+        </Stack>
       ) : null}
-      <Stack2>
+      <Stack space="2">
         <div className={FIELD_TITLE_CLASS}>
           <Trans id="4EZrJN" />
         </div>
@@ -163,15 +165,12 @@ export const AdminLimitsRulesetFormView = ({
           supportedLimitTypes={supportedLimitTypes}
           disabled={!!isDisabled}
         />
-      </Stack2>
-      <div className="flex flex-wrap items-center justify-end gap-2">
+      </Stack>
+      <Stack layout="wrap" align="center" justify="end" gap="2">
         {text ? (
-          <p
-            role="alert"
-            className="w-full text-sm text-red-600 dark:text-red-400"
-          >
+          <Text as="p" role="alert" tone="danger" scale="sm" className="w-full">
             {text}
-          </p>
+          </Text>
         ) : null}
         <ThemedButton
           data-element-id="admin-limits-ruleset-form-cancel-button"
@@ -199,7 +198,7 @@ export const AdminLimitsRulesetFormView = ({
             </span>
           )}
         </ThemedButton>
-      </div>
+      </Stack>
     </form>
   );
 };

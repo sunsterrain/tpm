@@ -13,16 +13,10 @@ import { Trans } from "@lingui/react";
 import { localizeExamplesFolderTitle } from "../ExamplesFolderLocalization.jsx";
 import { formatBytes } from "../../ChatUtilities.jsx";
 import { ModelAndProviderIcons } from "../../providers/ModelAndProviderIcons.jsx";
-import { ChatInfoPanel } from "../../components/layout/ChatInfoPanel.jsx";
-import { ChatInfoCloseButton } from "../../components/buttons/ChatInfoCloseButton.jsx";
-import { InfoCard } from "../../components/surfaces/Cards.jsx";
-import {
-  MutedInlineParagraph,
-  MutedSmallParagraph,
-} from "../../components/text/Muted.jsx";
-import { StrongParagraph } from "../../components/text/Headings.jsx";
-import { DividedColumn } from "../../components/surfaces/Divider.jsx";
-import { Column1, Column2 } from "../../components/layout/Column.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Button } from "../../components/ui/Button.jsx";
+import { Text } from "../../components/ui/Text.jsx";
+import { DividedColumn } from "../../components/common/DividedColumn.jsx";
 export function renderChatInfoPanel({
   el,
   selectedTab,
@@ -66,12 +60,14 @@ export function renderChatInfoPanel({
   setEnabled,
 }) {
   return (
-    <ChatInfoPanel
+    <section
+      data-element-id="chat-info-panel"
       aria-label={CoreI18n._({
         id: "B8fJxx",
       })}
+      className="flex h-full min-h-0 flex-col text-slate-900 dark:text-white"
     >
-      <div className="shrink-0 flex items-center gap-2 px-4 pt-2">
+      <Stack layout="row" align="center" gap="2" noShrink className="px-4 pt-2">
         <TabBar
           data-element-id="chat-info-tab-list"
           tabList={el}
@@ -79,16 +75,22 @@ export function renderChatInfoPanel({
           setSelectedTab={setSelectedTab}
           className="min-w-0 flex-1"
         />
-        <ChatInfoCloseButton
+        <Button
+          data-element-id="chat-info-close-button"
           type="button"
           onClick={onClose}
           aria-label={CoreI18n._({
             id: "mO95sp",
           })}
+          rounded="lg"
+          layout="rowCenter"
+          box="9"
+          noShrink
+          className="hover:bg-slate-900/10 dark:hover:bg-white/10"
         >
           <CloseIcon className="h-5 w-5" />
-        </ChatInfoCloseButton>
-      </div>
+        </Button>
+      </Stack>
       <div className="min-h-0 flex-1 overflow-y-auto custom-scrollbar p-4">
         {"history" === selectedTab.id ? (
           <ChatSnapshotsListView
@@ -153,45 +155,72 @@ export function renderChatInfoPanel({
             }}
           />
         ) : "about-this-chat" === selectedTab.id ? (
-          <div className="flex items-start justify-center gap-8 flex-col">
-            <div className="flex flex-col gap-2 text-sm">
+          <Stack
+            layout="column"
+            align="start"
+            justify="center"
+            className="gap-8"
+          >
+            <Stack layout="column" gap="2" textSize="sm">
               <ChatTitleRegeneration
                 chatTitle={chatTitle}
                 onRegenerateTitleClicked={onRegenerateTitleClicked}
                 containerClassName="leading-6 text-base font-semibold flex items-center gap-2"
               />
               {currentFolder ? (
-                <div className="text-sm flex flex-wrap items-center gap-2 text-slate-500 dark:text-slate-400">
+                <Stack
+                  layout="wrap"
+                  align="center"
+                  gap="2"
+                  textSize="sm"
+                  className="text-slate-500 dark:text-slate-400"
+                >
                   <span>
                     <Trans id="kNqMMd" />:
                   </span>
-                  <p className="font-medium text-slate-900 dark:text-white">
+                  <Text as="p" tone="strong" weight="medium">
                     {localizeExamplesFolderTitle(currentFolder)}
-                  </p>
-                </div>
+                  </Text>
+                </Stack>
               ) : null}
               {U10 ? (
-                <div className="text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-2">
+                <Stack
+                  layout="wrap"
+                  align="center"
+                  gap="2"
+                  className="text-slate-500 dark:text-slate-400"
+                >
                   <span>
                     <Trans id="YeUQpx" />:
                   </span>
-                  <span className="font-medium text-slate-900 dark:text-white">
+                  <Text as="span" tone="strong" weight="medium">
                     {new Date(U10).toLocaleString()}
-                  </span>
-                </div>
+                  </Text>
+                </Stack>
               ) : null}
               {lastAssistantMessage?.createdAt ? (
-                <div className="text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-2">
+                <Stack
+                  layout="wrap"
+                  align="center"
+                  gap="2"
+                  className="text-slate-500 dark:text-slate-400"
+                >
                   <span className="min-w-[71px]">
                     <Trans id="JGvwnU" />:
                   </span>
-                  <span className="font-medium text-slate-900 dark:text-white">
+                  <Text as="span" tone="strong" weight="medium">
                     {new Date(lastAssistantMessage?.createdAt).toLocaleString()}
-                  </span>
-                </div>
+                  </Text>
+                </Stack>
               ) : null}
               {selectedMultimodelIDs.length > 1 ? null : (
-                <div className="text-sm flex flex-wrap items-center gap-2 text-slate-500 dark:text-slate-400">
+                <Stack
+                  layout="wrap"
+                  align="center"
+                  gap="2"
+                  textSize="sm"
+                  className="text-slate-500 dark:text-slate-400"
+                >
                   <p>
                     <Trans id="Xi_nPV" />:
                   </p>
@@ -212,48 +241,58 @@ export function renderChatInfoPanel({
                         currentContextLength,
                       }}
                     />
-                    <span className="text-xs font-normal text-slate-500 dark:text-slate-400">
+                    <Text
+                      as="span"
+                      tone="soft"
+                      scale="xs"
+                      className="font-normal"
+                    >
                       ({currentContextLengthPercent}%)
-                    </span>
+                    </Text>
                   </div>
-                </div>
+                </Stack>
               )}
-            </div>
-            <div className="w-full space-y-2">
-              <h2 className="tracking-tight font-medium">
+            </Stack>
+            <Stack space="2" fullWidth>
+              <Text as="h2" weight="medium" className="tracking-tight">
                 <Trans id="2NbyY_" />
-              </h2>
-              <div className="grid grid-cols-2 gap-2">
-                <InfoCard>
-                  <MutedInlineParagraph>
+              </Text>
+              <Stack layout="grid" gap="2" className="grid-cols-2">
+                <Stack surface="panel" layout="column" gap="2">
+                  <Text as="p" tone="soft" scale="sm" layout="row" gap="1">
                     <Trans id="X4STYl" />
-                  </MutedInlineParagraph>
-                  <StrongParagraph>
+                  </Text>
+                  <Text as="p" tone="strong" scale="base" weight="semibold">
                     {
                       (ex2 || []).filter((item) => "system" !== item.role)
                         .length
                     }
-                  </StrongParagraph>
-                </InfoCard>
-                <InfoCard>
-                  <MutedInlineParagraph>
+                  </Text>
+                </Stack>
+                <Stack surface="panel" layout="column" gap="2">
+                  <Text as="p" tone="soft" scale="sm" layout="row" gap="1">
                     <Trans id="vXYLWC" />
-                  </MutedInlineParagraph>
-                  <StrongParagraph>
+                  </Text>
+                  <Text as="p" tone="strong" scale="base" weight="semibold">
                     {es2(B10)}{" "}
-                    <span className="text-xs font-normal text-slate-500 dark:text-slate-400">
+                    <Text
+                      as="span"
+                      tone="soft"
+                      scale="xs"
+                      className="font-normal"
+                    >
                       <Trans id="RMz1kh" />
-                    </span>
-                  </StrongParagraph>
-                </InfoCard>
-                <InfoCard>
-                  <MutedInlineParagraph>
+                    </Text>
+                  </Text>
+                </Stack>
+                <Stack surface="panel" layout="column" gap="2">
+                  <Text as="p" tone="soft" scale="sm" layout="row" gap="1">
                     <Trans id="22YcmH" />
-                  </MutedInlineParagraph>
+                  </Text>
                   {estimatedCost?.totalCachedTokens ? (
-                    <StrongParagraph>
+                    <Text as="p" tone="strong" scale="base" weight="semibold">
                       {es2(estimatedCost?.totalCachedTokens)}
-                    </StrongParagraph>
+                    </Text>
                   ) : modelInfo.promptCachingSupported ? (
                     promptCachingEnabled ? (
                       <div
@@ -290,32 +329,32 @@ export function renderChatInfoPanel({
                       <AlertCircleIcon className="sm:inline-block hidden w-3.5 h-3.5 shrink-0" />
                     </div>
                   )}
-                </InfoCard>
+                </Stack>
                 {estimatedCost?.totalReasoningTokens ? (
-                  <InfoCard>
-                    <MutedInlineParagraph>
+                  <Stack surface="panel" layout="column" gap="2">
+                    <Text as="p" tone="soft" scale="sm" layout="row" gap="1">
                       <Trans id="uv692r" />
-                    </MutedInlineParagraph>
-                    <StrongParagraph>
+                    </Text>
+                    <Text as="p" tone="strong" scale="base" weight="semibold">
                       {es2(estimatedCost?.totalReasoningTokens)}
-                    </StrongParagraph>
-                  </InfoCard>
+                    </Text>
+                  </Stack>
                 ) : null}
                 {isTemporaryChat ? null : (
-                  <InfoCard>
-                    <MutedInlineParagraph>
+                  <Stack surface="panel" layout="column" gap="2">
+                    <Text as="p" tone="soft" scale="sm" layout="row" gap="1">
                       <Trans id="ytTeWV" />
-                    </MutedInlineParagraph>
+                    </Text>
                     <div className="font-semibold text-base text-slate-900 dark:text-white">
                       {ec2 ? formatBytes(ec2) : 0}
                     </div>
-                  </InfoCard>
+                  </Stack>
                 )}
                 {showCostEstimation && estimatedCost?.totalCostUSD > 0 ? (
-                  <InfoCard>
-                    <MutedInlineParagraph>
+                  <Stack surface="panel" layout="column" gap="2">
+                    <Text as="p" tone="soft" scale="sm" layout="row" gap="1">
                       <Trans id="OPndva" />
-                    </MutedInlineParagraph>
+                    </Text>
                     <div
                       data-tooltip-id="global"
                       data-tooltip-content={CoreI18n._({
@@ -323,24 +362,33 @@ export function renderChatInfoPanel({
                       })}
                       className="flex items-center gap-1 w-fit cursor-default font-semibold text-base"
                     >
-                      <span className="text-slate-900 dark:text-white">{`$${(estimatedCost?.totalCostUSD || 0).toFixed(4).toLocaleString()}`}</span>
+                      <Text
+                        as="span"
+                        tone="strong"
+                      >{`$${(estimatedCost?.totalCostUSD || 0).toFixed(4).toLocaleString()}`}</Text>
                       <AlertCircleIcon className="sm:inline-block hidden w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400" />
                     </div>
-                  </InfoCard>
+                  </Stack>
                 ) : null}
-              </div>
-            </div>
+              </Stack>
+            </Stack>
             {U10 ? (
-              <div className="w-full space-y-2">
-                <h2 className="tracking-tight font-medium">
+              <Stack space="2" fullWidth>
+                <Text as="h2" weight="medium" className="tracking-tight">
                   <Trans id="__nm2_" />
-                  <span className="ms-1 text-sm text-slate-500 dark:text-slate-400">
+                  <Text as="span" tone="soft" scale="sm" className="ms-1">
                     ({em2?.length})
-                  </span>
-                </h2>
+                  </Text>
+                </Text>
                 <DividedColumn>
                   {em2.map((item) => (
-                    <div className="p-2 gap-2 flex items-center" key={item.id}>
+                    <Stack
+                      layout="row"
+                      align="center"
+                      gap="2"
+                      padding="2"
+                      key={item.id}
+                    >
                       <ModelAndProviderIcons
                         model={item.id}
                         size="size6"
@@ -350,27 +398,27 @@ export function renderChatInfoPanel({
                         <span className="break-words min-w-0">
                           {item?.title}
                         </span>
-                        <span className="text-sm text-slate-500 dark:text-slate-400 truncate">
+                        <Text as="span" tone="soft" scale="sm" truncate>
                           ({item?.modelID || item?.id})
-                        </span>
+                        </Text>
                       </span>
-                    </div>
+                    </Stack>
                   ))}
                 </DividedColumn>
-              </div>
+              </Stack>
             ) : null}
-          </div>
+          </Stack>
         ) : (
-          <div className="flex gap-6 flex-col">
-            <Column1>
+          <Stack layout="column" className="gap-6">
+            <Stack layout="column" gap="1">
               <h1 className="leading-6 w-full text-base font-semibold flex items-center justify-between gap-2">
                 <Trans id="lLeEP7" />
               </h1>
-              <MutedSmallParagraph>
+              <Text as="p" tone="soft" scale="sm">
                 <Trans id="nPWFGn" />
-              </MutedSmallParagraph>
-            </Column1>
-            <Column2>
+              </Text>
+            </Stack>
+            <Stack layout="column" gap="2">
               <ConfigurableToggleSwitch
                 data-element-id="chat-info-context-indicator-toggle"
                 label={CoreI18n._({
@@ -400,10 +448,10 @@ export function renderChatInfoPanel({
                   setEnabled={setEnabled}
                 />
               ) : null}
-            </Column2>
-          </div>
+            </Stack>
+          </Stack>
         )}
       </div>
-    </ChatInfoPanel>
+    </section>
   );
 }

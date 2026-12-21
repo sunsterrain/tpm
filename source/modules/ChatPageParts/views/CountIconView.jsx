@@ -1,5 +1,6 @@
 import * as React from "react";
 import { FillSecondaryfillView as ProviderSettings_FillSecondaryfillView } from "../../ProviderSettings.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 import { ChevronUpIcon } from "../../icons/ChevronUpIcon.jsx";
 let text2 =
   "M3.15 3.25H5.35V4.65H6.75V6.85H5.35V8.25H3.15V6.85H1.75V4.65H3.15Z";
@@ -65,7 +66,7 @@ export function CountIconView({ count, icon: icon2 }) {
   ) : "bolt-plus" === icon2 ? (
     <FillSecondaryfillView5 width="18px" height="18px" />
   ) : (
-    <span className="flex flex-col items-center w-[18px]">
+    <Text as="span" layout="row" className="flex-col w-[18px]">
       {Array.from({
         length: count,
       }).map((item, index) => (
@@ -76,6 +77,6 @@ export function CountIconView({ count, icon: icon2 }) {
           key={index}
         />
       ))}
-    </span>
+    </Text>
   );
 }

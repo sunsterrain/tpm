@@ -208,10 +208,23 @@ Measured on the promoted tree (regeneration `v`, digest `7676f954e8572c0fa85baa2
 
 | Item | Now | State |
 | --- | --- | --- |
-| `components/` folder with categories | 682 files in 8 categories (buttons, forms, layout, links, media, surfaces, tables, text); 1646 elements use them | done for literal-`className` elements; elements with computed class strings stay inline |
+| `components/` | superseded: 6 parameterised primitives in `ui/`, 32 shared components in `common/` and feature folders; 2806 elements handled, 6 skipped (see HANDOFF section 14) | done for literal-`className` elements; computed class strings and spreads stay inline |
 | One or two letter local names | 37 declarations left, all `_` or `id` (legitimate); 0 short arrow or function parameters found by pattern | done, with alpha-check proof that only names changed |
 | Placeholder names | about 13,600 uses of `value`, `helper`, `Component` | open: no evidence for a better name |
 | Large files | `ChatPage` 1971 lines (3907 before the split pass); 404 declarations moved to 337 files | partly done |
 | Files over 1500 lines | 8 (see HANDOFF section 14) | open: need JSX or logic extraction |
 
 Order of the remaining work: (1) extract the view sections of `ChatComposer`, `ModelResponseGenerator`, `ChatWorkspace` into components with explicit props, one extraction per regeneration check; (2) replace placeholder names file by file where a reading of the code gives evidence; (3) shrink the 191-file import cycle. Each step is accepted only after check-tree, orphans strict, unit tests, build, parity and a repeat run with the same digest.
+
+## 12. Status after the big-file split (2026-12-21, regeneration `ac`)
+
+Measured on the promoted tree (digest `303e6abb61db5b19ee2c95210dc4d36124d2225698b021585bb6363214ee6387`, 1384 module files, 129 unit tests passing). This section supersedes the file-size rows in sections 10 and 11.
+
+| Item | Now | State |
+| --- | --- | --- |
+| Files over 1500 formatted lines | 0. `ChatComposer` 1359 (was 5106). Others: ChatPage 1365, ChatWorkspace 1036, ModelResponseGenerator 703, PageMetadata 443, CustomModelEditor 407, Session 194, builtInModels 27 | 8 of 8 done. `ChatComposer` needed the `objectify` pass (hook results read as one object) plus a second extract |
+| Placeholder names | about 13,600 uses of `value`, `helper`, `Component` | open |
+| Import cycle | 234 files (was 191), grew because moved module-level bindings are imported back from the parent | open |
+| Native React/Next analysis | `docs/NATIVE-ANALYSIS.md`, findings only | done; no code changed |
+
+Next, if requested: convert the 43 exported `render*` helpers to components; replace `history.replaceState` with the router after adding a reload test; narrow the very wide hook interfaces of `ChatComposer` and `ChatPage`.

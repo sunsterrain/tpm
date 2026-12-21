@@ -3,6 +3,8 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Highlight } from "../ChatPage.jsx";
 import { ImageContentBlock } from "../chat/ImageContentBlock.jsx";
 import { Trans } from "@lingui/react";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function InputLanguageView({ input: input2, language }) {
   let value = "python" === language ? input2.packages : input2.libraries,
     items = Array.isArray(value)
@@ -16,7 +18,7 @@ export function InputLanguageView({ input: input2, language }) {
     text = `${String(input2.code.split("\n").length).length + 2}ch`,
     text2 = "text-gray-500 dark:text-gray-400";
   return (
-    <div className="min-w-0">
+    <Stack minZero>
       <div className="space-y-3 px-4 py-3 text-xs">
         {"string" == typeof input2.task_description &&
         input2.task_description.trim() ? (
@@ -75,9 +77,9 @@ export function InputLanguageView({ input: input2, language }) {
         </dl>
       </div>
       <div className="flex items-center justify-between border-t border-gray-200 px-4 py-1 dark:border-gray-700">
-        <span className="text-xs font-medium text-gray-500 dark:text-gray-400">
+        <Text as="span" tone="grayMuted" scale="xs" weight="medium">
           {"python" === language ? "Python" : "JavaScript"}
-        </span>
+        </Text>
         <CopyContentButton content={input2.code} />
       </div>
       <div
@@ -112,6 +114,6 @@ export function InputLanguageView({ input: input2, language }) {
           {input2.code}
         </Highlight.U>
       </div>
-    </div>
+    </Stack>
   );
 }

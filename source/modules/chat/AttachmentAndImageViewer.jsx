@@ -21,8 +21,7 @@ import {
   getFileTypeLabel,
   isImageAttachment,
 } from "../attachments/FileFormatAndMimeUtilities.jsx";
-import { AttachmentItem } from "../components/layout/AttachmentItem.jsx";
-import { AttachmentRemoveButton } from "../components/buttons/AttachmentRemoveButton.jsx";
+import { AttachmentRemoveButton } from "../components/Attachments/AttachmentRemoveButton.jsx";
 function ProgressNameView({ progress, name, borderRadius = 8 }) {
   let number = Math.min(100, Math.max(0, 100 * progress));
   return (
@@ -572,8 +571,10 @@ function AttachmentAndImageViewer({
       let src = blobURL || metadata.base64 || attachmentFile.image_url?.url;
       if (isImageAttachmentResult && previewImage && !error)
         return (
-          <AttachmentItem
+          <div
+            data-element-id="attachment-item"
             data-element-key={attachmentFile.id || metadata.localBlobID}
+            className="group/attachment relative isolate flex h-[60px] max-w-full items-center"
           >
             <div className="h-full overflow-hidden rounded-[8px] border border-slate-200 dark:border-slate-700">
               {loading2 && !src ? (
@@ -627,7 +628,7 @@ function AttachmentAndImageViewer({
                 <WarningTriangleIcon className="h-4 w-4" />
               </span>
             ) : null}
-          </AttachmentItem>
+          </div>
         );
       let isMissing =
           !error &&

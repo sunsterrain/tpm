@@ -11,7 +11,7 @@ import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { UserProfileImageView } from "./UserProfileImageView.jsx";
 import { UserPanel } from "./UserPanel.jsx";
-import { ScreenReaderOnly } from "../components/text/Text.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function WorkspaceProfileButtonView({
   hostConfig,
   setOpenBackupSync,
@@ -57,9 +57,9 @@ export function WorkspaceProfileButtonView({
               </div>
             ) : null}
             <UserProfileImageView className={small ? "h-9 w-9 shrink-0" : ""} />
-            <ScreenReaderOnly>
+            <Text as="span" srOnly>
               <Trans id="WzMCru" />
-            </ScreenReaderOnly>
+            </Text>
             <div
               className={joinClassNames(
                 "absolute bottom-1",

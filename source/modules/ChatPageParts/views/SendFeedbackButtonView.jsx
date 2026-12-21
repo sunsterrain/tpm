@@ -1,47 +1,59 @@
 import * as React from "react";
-import { SidebarMenuButton } from "../../components/buttons/MenuButtons.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 import { FeedbackIcon, AppDialog } from "../../Dialog.jsx";
 import { Trans } from "@lingui/react";
-import { CenteredSubheading } from "../../components/text/Headings.jsx";
-import { FeedbackLink } from "../../components/links/FeedbackLink.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Text } from "../../components/ui/Text.jsx";
+import { TextLink } from "../../components/ui/TextLink.jsx";
 export function SendFeedbackButtonView({
   link: link2 = "mailto:feedback@typingmind.com",
 }) {
   let [isOpen, setIsOpen] = React.useState(false);
   return (
     <div>
-      <SidebarMenuButton
+      <Button
         data-element-id="send-feedback-button"
         onClick={() => setIsOpen(true)}
         type="button"
+        variant="glass"
+        rounded="md"
+        layout="rowStart"
+        gap="2"
+        fullWidth
+        transition="colors"
+        padding="md"
+        align="start"
+        cursor="default"
       >
         <FeedbackIcon className="h-4 w-4" aria-hidden="true" />
         <span>
           <Trans id="PDCXEl" />
         </span>
-      </SidebarMenuButton>
+      </Button>
       <AppDialog
         data-element-id="feedback-dialog"
         open={isOpen}
         setOpen={setIsOpen}
       >
-        <div className="text-center">
-          <CenteredSubheading>
+        <Stack textAlign="center">
+          <Text as="h2" scale="xl" weight="semibold" layout="center">
             <Trans id="PDCXEl" />
-          </CenteredSubheading>
+          </Text>
           <p className="my-4">
             <Trans id="OZbbiL" />
           </p>
           <p className="my-4">
-            <FeedbackLink
+            <TextLink
+              data-element-id="feedback-link"
               href={link2}
+              variant="linkPlain"
               target="_blank"
               rel="noreferrer noopener"
             >
               {link2.startsWith("mailto:") ? link2.slice(7) : link2}
-            </FeedbackLink>
+            </TextLink>
           </p>
-        </div>
+        </Stack>
       </AppDialog>
     </div>
   );

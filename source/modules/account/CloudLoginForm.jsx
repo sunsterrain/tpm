@@ -30,13 +30,9 @@ let LOGIN_EVENT_REQUEST = "request";
 let LOGIN_EVENT_TOKEN_CHANGED = "tokenChanged";
 import "./CloudLoginFormParts/handleIsQueuedIsReady.jsx";
 import { handleIsReadyIsBusy } from "./CloudLoginFormParts/handleIsReadyIsBusy.jsx";
-import { LoginCodeInput } from "../components/forms/LoginCodeInput.jsx";
-import { LoginAlternativeMethodButton } from "../components/buttons/LoginAlternativeMethodButton.jsx";
-import { LoginVerifyCodeButton } from "../components/buttons/LoginVerifyCodeButton.jsx";
-import { LoginCancelCodeButton } from "../components/buttons/LoginCancelCodeButton.jsx";
-import { LoginEmailInput } from "../components/forms/LoginEmailInput.jsx";
-import { LoginSendEmailButton } from "../components/buttons/LoginSendEmailButton.jsx";
-import { LoginPasskeyButton } from "../components/buttons/LoginPasskeyButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Field } from "../components/ui/Field.jsx";
+import { Button } from "../components/ui/Button.jsx";
 let messageFWsBTs = {
   id: "fWsBTs",
 };
@@ -356,7 +352,13 @@ function CloudLoginForm({
           <div className="my-4 text-center text-gray-600 dark:text-gray-300">
             <Trans id="xSdr2m" />
           </div>
-          <div className="text-center flex items-center justify-center gap-2">
+          <Stack
+            layout="row"
+            align="center"
+            justify="center"
+            gap="2"
+            textAlign="center"
+          >
             <ThemedButton
               data-element-id="login-add-passkey-button"
               onClick={handleClick4}
@@ -375,7 +377,7 @@ function CloudLoginForm({
             >
               <Trans id="Dd7YLj" />
             </ThemedButton>
-          </div>
+          </Stack>
         </div>
       ) : flag ? (
         <div>
@@ -389,11 +391,19 @@ function CloudLoginForm({
             <div className="my-1 font-semibold">
               <Trans id="B9mcRt" />
             </div>
-            <LoginCodeInput
+            <Field
+              as="input"
+              data-element-id="login-code-input"
               ref={inputRef2}
               type="text"
               disabled={isDisabled}
               placeholder="XXXXXXXX"
+              variant="raisedLight"
+              rounded="md"
+              layout="none"
+              padding="y2"
+              fullWidth
+              className="px-3 text-xl text-center"
               value={value2}
               onChange={(event) => setValue2(event.target.value)}
               onKeyDown={(event) => {
@@ -405,12 +415,15 @@ function CloudLoginForm({
             />
           </div>
           {flag2 ? null : (
-            <div className="text-xs">
+            <Stack textSize="xs">
               <Trans
                 id="4-9ATe"
                 components={{
                   0: (
-                    <LoginAlternativeMethodButton
+                    <Button
+                      data-element-id="login-alternative-method-button"
+                      variant="link"
+                      weight="medium"
                       onClick={() => {
                         setFlag2(true);
                         setFlag(false);
@@ -419,28 +432,62 @@ function CloudLoginForm({
                   ),
                 }}
               />
-            </div>
+            </Stack>
           )}
           {_ && (
-            <div className="text-center text-red-500 text-sm font-semibold my-2">
+            <Stack
+              textSize="sm"
+              textAlign="center"
+              weight="semibold"
+              className="text-red-500 my-2"
+            >
               {_}
-            </div>
+            </Stack>
           )}
-          <div className="my-4 flex items-center justify-center gap-2">
-            <LoginVerifyCodeButton
+          <Stack
+            layout="row"
+            align="center"
+            justify="center"
+            gap="2"
+            className="my-4"
+          >
+            <Button
+              data-element-id="login-verify-code-button"
               onClick={handleClick3}
               disabled={isDisabled || !value2}
+              variant="primary"
+              rounded="md"
+              weight="medium"
+              layout="rowCenter"
+              gap="2"
+              focusRing
+              transition="colors"
+              scale="sm"
+              padding="cozy"
+              disabledCursor
             >
               {isDisabled ? <LoadingSpinner /> : null}
               <Trans id="hQRttt" />
-            </LoginVerifyCodeButton>
-            <LoginCancelCodeButton
+            </Button>
+            <Button
+              data-element-id="login-cancel-code-button"
               onClick={() => setFlag(false)}
               disabled={isDisabled}
+              rounded="md"
+              weight="medium"
+              layout="rowCenter"
+              gap="2"
+              focusRing
+              transition="colors"
+              scale="sm"
+              padding="cozy"
+              border
+              disabledCursor
+              className="border-transparent text-black disabled:bg-gray-400 disabled:text-white dark:text-white"
             >
               <Trans id="dEgA5A" />
-            </LoginCancelCodeButton>
-          </div>
+            </Button>
+          </Stack>
         </div>
       ) : (
         <div>
@@ -465,11 +512,18 @@ function CloudLoginForm({
                 </span>
               )}
             </div>
-            <LoginEmailInput
+            <Field
+              as="input"
+              data-element-id="login-email-input"
               ref={inputRef}
               type="email"
               disabled={isDisabled || !allowChangeEmail}
               placeholder="example@gmail.com"
+              variant="raisedLight"
+              scale="field"
+              rounded="md"
+              layout="none"
+              className="disabled:text-gray-500 dark:border-zinc-500"
               value={value}
               onChange={(event) => {
                 setValue(event.target.value);
@@ -496,15 +550,38 @@ function CloudLoginForm({
               />
             </div>
             {_ && (
-              <div className="text-center text-red-500 text-sm font-semibold my-2">
+              <Stack
+                textSize="sm"
+                textAlign="center"
+                weight="semibold"
+                className="text-red-500 my-2"
+              >
                 {_}
-              </div>
+              </Stack>
             )}
             {isDisabled && "passkey" === text ? null : (
-              <div className="my-4 flex items-center justify-center gap-2">
-                <LoginSendEmailButton
+              <Stack
+                layout="row"
+                align="center"
+                justify="center"
+                gap="2"
+                className="my-4"
+              >
+                <Button
+                  data-element-id="login-send-email-button"
                   onClick={handleClick2}
                   disabled={isDisabled || isQueued || flag5 || !value}
+                  variant="primary"
+                  rounded="md"
+                  weight="medium"
+                  layout="rowCenter"
+                  gap="2"
+                  fullWidth
+                  focusRing
+                  transition="colors"
+                  scale="sm"
+                  padding="cozy"
+                  disabledCursor
                 >
                   {isDisabled || isQueued ? (
                     <LoadingSpinner />
@@ -512,8 +589,8 @@ function CloudLoginForm({
                     <AccountLocaleAndAuthIcons />
                   )}
                   {isQueued ? <Trans id="QOq-NN" /> : <Trans id="7xHXyX" />}
-                </LoginSendEmailButton>
-              </div>
+                </Button>
+              </Stack>
             )}
           </div>
           {showPasskeyOption ? (
@@ -526,18 +603,36 @@ function CloudLoginForm({
               )}
             >
               <hr className="my-4" />
-              <div className="my-4 flex items-center justify-center gap-2">
-                <LoginPasskeyButton
+              <Stack
+                layout="row"
+                align="center"
+                justify="center"
+                gap="2"
+                className="my-4"
+              >
+                <Button
+                  data-element-id="login-passkey-button"
                   onClick={() => {
                     cancelQueuedSend();
                     callback4();
                   }}
                   disabled={isDisabled}
+                  variant="primary"
+                  rounded="md"
+                  weight="medium"
+                  layout="rowCenter"
+                  gap="2"
+                  fullWidth
+                  focusRing
+                  transition="colors"
+                  scale="sm"
+                  padding="cozy"
+                  disabledCursor
                 >
                   {isDisabled ? <LoadingSpinner /> : <KeyVerticalIcon />}
                   <Trans id="91gK4_" />
-                </LoginPasskeyButton>
-              </div>
+                </Button>
+              </Stack>
             </div>
           ) : null}
         </div>

@@ -5,7 +5,7 @@ import { maskSecret } from "../ProviderCatalog.jsx";
 import { useLingui } from "@lingui/react";
 import * as React from "react";
 import { handleI18nText } from "./handleI18nText.jsx";
-import { ProviderSettingsSecretInput } from "../components/forms/ProviderSettingsSecretInput.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function ProviderSettingsSecretEditButtonView({
   provider,
   setting,
@@ -24,12 +24,16 @@ export function ProviderSettingsSecretEditButtonView({
   }, [autoFocus]),
   savedValue && !matches) ? (
     <div className="flex items-center gap-2 rounded-xl h-11 px-3 text-neutral-400 bg-gray-200 dark:bg-gray-700 dark:text-neutral-500">
-      <span
+      <Text
+        as="span"
         dir="ltr"
-        className="min-w-0 flex-1 truncate text-sm text-slate-900 dark:text-white"
+        tone="strong"
+        scale="sm"
+        truncate
+        className="min-w-0 flex-1"
       >
         {maskSecret(savedValue)}
-      </span>
+      </Text>
       {showEditButton ? (
         <button
           data-element-id="provider-settings-secret-edit-button"
@@ -51,11 +55,13 @@ export function ProviderSettingsSecretEditButtonView({
       ) : null}
     </div>
   ) : (
-    <ProviderSettingsSecretInput
+    <input
       dir="auto"
+      data-element-id="provider-settings-secret-input"
       data-element-key={setting.name}
       ref={inputRef}
       id={provider.id + setting.name}
+      className="min-w-0 w-full rounded-xl h-11 border-none bg-slate-100 px-3 text-sm text-slate-900 placeholder:text-slate-400 placeholder:opacity-70 focus:ring-0 disabled:text-neutral-400 dark:bg-white/10 dark:text-white dark:placeholder:text-slate-500"
       value={draftValue ?? ""}
       onChange={(event) => onChange(event.target.value)}
       type="text"

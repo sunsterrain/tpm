@@ -18,9 +18,7 @@ import {
   MenuItem,
   Transition,
 } from "@headlessui/react";
-import { TextSelectionPanel } from "../components/layout/TextSelectionPanel.jsx";
-import { TextSelectionQuoteButton } from "../components/buttons/TextSelectionQuoteButton.jsx";
-import { TextSelectionAskButton } from "../components/buttons/TextSelectionAskButton.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
   let [flag, setFlag] = React.useState(false),
     [record, setRecord] = React.useState({
@@ -122,8 +120,10 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
     };
   }, [cssSelector, floatingToolbarPosition]),
   flag) ? (
-    <TextSelectionPanel
+    <div
+      data-element-id="text-selection-panel"
       ref={divRef}
+      className="fixed z-[300] animate-in fade-in slide-in-from-bottom-2 duration-200"
       style={{
         left: `${record.x}px`,
         top: `${record.y}px`,
@@ -131,7 +131,9 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
       }}
     >
       <div className="flex items-center gap-0.5 rounded-xl bg-white p-1 text-slate-900 shadow-lg ring-1 ring-slate-200 dark:bg-[--main-dark-popup-color] dark:text-white dark:ring-white/[15%]">
-        <TextSelectionQuoteButton
+        <button
+          data-element-id="text-selection-quote-button"
+          className="flex min-h-8 touch-manipulation items-center gap-1.5 rounded-lg px-2 py-1.5 transition-colors hover:bg-slate-900/10 active:bg-slate-900/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:bg-white/10 dark:active:bg-white/15"
           onClick={() => {
             onQuote(text);
             setFlag(false);
@@ -143,11 +145,13 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
             height="18px"
             className="shrink-0 text-slate-500 dark:text-slate-400"
           />
-          <span className="text-sm whitespace-nowrap">
+          <Text as="span" scale="sm" nowrap>
             <Trans id="ZhhOwV" />
-          </span>
-        </TextSelectionQuoteButton>
-        <TextSelectionAskButton
+          </Text>
+        </button>
+        <button
+          data-element-id="text-selection-ask-button"
+          className="flex min-h-8 touch-manipulation items-center gap-1.5 rounded-lg px-2 py-1.5 transition-colors hover:bg-slate-900/10 active:bg-slate-900/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:bg-white/10 dark:active:bg-white/15"
           onClick={() => {
             onAsk({
               selectedText: text,
@@ -158,10 +162,10 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
           }}
         >
           <ChatSparkleIcon className="shrink-0 text-slate-500 dark:text-slate-400" />
-          <span className="text-sm whitespace-nowrap">
+          <Text as="span" scale="sm" nowrap>
             <Trans id="EaH0Xm" />
-          </span>
-        </TextSelectionAskButton>
+          </Text>
+        </button>
         <div className="h-4 w-px shrink-0 bg-slate-200 dark:bg-white/15" />
         <Menu as="div" className="relative">
           <MenuButton
@@ -208,6 +212,6 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
           </Transition>
         </Menu>
       </div>
-    </TextSelectionPanel>
+    </div>
   ) : null;
 }

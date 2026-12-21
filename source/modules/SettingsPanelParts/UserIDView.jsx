@@ -5,7 +5,7 @@ import { messageFWsBTs } from "../SettingsPanel.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { AdminLimitsProgressListView } from "./AdminLimitsProgressListView.jsx";
-import { Stack2 } from "../components/layout/Stack.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function UserIDView({ userID }) {
   let { data, loading, error, refresh } = (({ userID: userID2 } = {}) => {
       let url = userID2
@@ -49,12 +49,12 @@ export function UserIDView({ userID }) {
     }),
     matches = data?.entities.length > 0;
   return (
-    <Stack2>
+    <Stack space="2">
       {error ? <InlineErrorMessage message={error} /> : null}
       {loading && !data ? (
-        <div className="my-10 flex items-center justify-center">
+        <Stack layout="row" align="center" justify="center" className="my-10">
           <LoadingSpinner />
-        </div>
+        </Stack>
       ) : null}
       {data && matches ? (
         <AdminLimitsProgressListView
@@ -68,6 +68,6 @@ export function UserIDView({ userID }) {
           {userID ? <Trans id="2DlS4f" /> : <Trans id="4ciclj" />}
         </div>
       ) : null}
-    </Stack2>
+    </Stack>
   );
 }

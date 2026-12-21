@@ -15,9 +15,10 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { SearchInput } from "../components/forms/SearchInput.jsx";
-import { ChatMinimapContent } from "../components/layout/ChatMinimapContent.jsx";
-import { ChatMinimapMessageButton } from "../components/buttons/ChatMinimapMessageButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Field } from "../components/ui/Field.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function ChatMinimap({
   chatTitle,
   messages,
@@ -117,14 +118,20 @@ export function ChatMinimap({
         ref={divRef}
         className="text-slate-900 dark:text-white p-2 rounded-xl bg-white shadow-lg ring-1 ring-slate-200 dark:ring-white/[15%] [--anchor-gap:1px] dark:bg-[--main-dark-popup-color] z-50 sm:absolute sm:end-2 sm:top-full pointer-events-auto w-[calc(100vw-2rem)] sm:w-80 focus:outline-none max-h-[calc(100vh-100px)] overflow-hidden flex flex-col"
       >
-        <div className="p-2">
+        <Stack padding="2">
           <ChatTitleRegeneration
             chatTitle={chatTitle}
             onRegenerateTitleClicked={onRegenerateTitleClicked}
           />
-        </div>
+        </Stack>
         <div className="px-2 py-1">
-          <SearchInput
+          <Field
+            as="input"
+            data-element-id="search-input"
+            variant="outlined"
+            scale="wide"
+            rounded="lg"
+            layout="none"
             type="search"
             placeholder={i18n._({
               id: "BWF1kC",
@@ -142,7 +149,9 @@ export function ChatMinimap({
             autoFocus={true}
           />
         </div>
-        <ChatMinimapContent
+        <div
+          data-element-id="chat-minimap-content"
+          className="py-1 -mb-1 overflow-auto custom-scrollbar"
           style={{
             maxHeight: "400px",
           }}
@@ -158,8 +167,18 @@ export function ChatMinimap({
                 minHeight={56}
                 key={item.uuid}
               >
-                <ChatMinimapMessageButton
+                <Button
+                  data-element-id="chat-minimap-message-button"
                   data-element-key={item.uuid}
+                  rounded="tenPx"
+                  layout="row"
+                  fullWidth
+                  scale="sm"
+                  padding="iconMd"
+                  align="start"
+                  cursor="pointer"
+                  truncate
+                  className="text-slate-700 dark:text-slate-100 hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/20 dark:hover:bg-white/20 active:bg-slate-900/25 dark:active:bg-white/25 gap-x-2"
                   onClick={() => {
                     onMessageSelected(item.uuid);
                     window.matchMedia("(max-width: 640px)").matches &&
@@ -199,8 +218,12 @@ export function ChatMinimap({
                     {item.highlightedContent}
                   </p>
                   {item.updatedAt || item.createdAt ? (
-                    <span
-                      className="shrink-0 text-xs self-stretch flex items-center justify-center"
+                    <Text
+                      as="span"
+                      scale="xs"
+                      layout="row"
+                      noShrink
+                      className="self-stretch justify-center"
                       data-tooltip-id="global"
                       data-tooltip-content={formatLocalizedDate(
                         new Date(item.updatedAt || item.createdAt),
@@ -211,13 +234,13 @@ export function ChatMinimap({
                         new Date(item.updatedAt || item.createdAt),
                         "HH:mm",
                       )}
-                    </span>
+                    </Text>
                   ) : null}
-                </ChatMinimapMessageButton>
+                </Button>
               </LazyRenderContainer>
             ))
           )}
-        </ChatMinimapContent>
+        </div>
       </div>
     </div>
   );

@@ -24,7 +24,7 @@ import {
 import { useLingui, Trans } from "@lingui/react";
 import { DialogTitle } from "@headlessui/react";
 import * as React from "react";
-import { MfaRequiredScreen } from "../components/layout/MfaRequiredScreen.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function MfaRequired({
   requirement,
   workspaceName,
@@ -151,7 +151,10 @@ export function MfaRequired({
       </button>
     );
   return (
-    <MfaRequiredScreen>
+    <div
+      data-element-id="mfa-required-screen"
+      className="min-h-[100svh] bg-slate-50 dark:bg-slate-950"
+    >
       <AppDialog
         data-element-id="mfa-required-dialog"
         wide={true}
@@ -196,7 +199,9 @@ export function MfaRequired({
             >
               <Trans id="TqD3H5" />
             </ThemedButton>
-            <div className="mt-4 flex justify-end">{value6}</div>
+            <Stack layout="row" justify="end" className="mt-4">
+              {value6}
+            </Stack>
           </div>
         ) : null}
         {"choose" === state ? (
@@ -286,15 +291,18 @@ export function MfaRequired({
                 error={error}
               />
             ) : (
-              <div
+              <Stack
                 role="status"
                 aria-label={_10({
                   id: "yQE2r9",
                 })}
-                className="flex min-h-[8rem] items-center justify-center"
+                layout="row"
+                align="center"
+                justify="center"
+                className="min-h-[8rem]"
               >
                 <LoadingSpinner />
-              </div>
+              </Stack>
             )}
             {isMissing2 ? (
               <p
@@ -333,7 +341,9 @@ export function MfaRequired({
                 />
               </p>
             ) : null}
-            <div className="mt-4 flex justify-end">{value6}</div>
+            <Stack layout="row" justify="end" className="mt-4">
+              {value6}
+            </Stack>
           </div>
         ) : null}
         {"codesLeft" === state ? (
@@ -372,6 +382,6 @@ export function MfaRequired({
           </div>
         ) : null}
       </AppDialog>
-    </MfaRequiredScreen>
+    </div>
   );
 }

@@ -7,10 +7,7 @@ import {
   MUTED_TEXT_CLASS,
 } from "../ui/AccountFormStyles.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
-import { UserSecurityPasskeys } from "../components/layout/UserSecurityPasskeys.jsx";
-import { UserSecurityPasskeyList } from "../components/layout/UserSecurityPasskeyList.jsx";
-import { UserSecurityPasskeyItem } from "../components/layout/UserSecurityPasskeyItem.jsx";
-import { UserSecurityPasskeyReaddHint } from "../components/layout/UserSecurityPasskeyReaddHint.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 let options = {
   year: "numeric",
   month: "short",
@@ -46,7 +43,7 @@ function PasskeyManagement({
         id: "YjvhJv",
       }));
   return (
-    <UserSecurityPasskeys>
+    <div data-element-id="user-security-passkeys" className="py-3">
       <dt className="font-medium text-slate-900 dark:text-white">
         <Trans id="UZKLEA" />
       </dt>
@@ -57,10 +54,18 @@ function PasskeyManagement({
           </p>
         ) : null}
         {items.length > 0 ? (
-          <UserSecurityPasskeyList>
+          <ul
+            data-element-id="user-security-passkey-list"
+            className="divide-y divide-slate-200 dark:divide-white/10"
+          >
             {items.map((item) => (
-              <UserSecurityPasskeyItem data-element-key={item.id} key={item.id}>
-                <div className="min-w-0 flex-1">
+              <li
+                data-element-id="user-security-passkey-item"
+                data-element-key={item.id}
+                className="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+                key={item.id}
+              >
+                <Stack grow minZero>
                   <div
                     title={item.name}
                     className="line-clamp-2 break-words text-slate-900 dark:text-white"
@@ -86,9 +91,13 @@ function PasskeyManagement({
                     )}
                   </div>
                   {false === item.canSignIn ? (
-                    <UserSecurityPasskeyReaddHint data-element-key={item.id}>
+                    <div
+                      data-element-id="user-security-passkey-readd-hint"
+                      data-element-key={item.id}
+                      className="break-words"
+                    >
                       <Trans id="QssVEf" />
-                    </UserSecurityPasskeyReaddHint>
+                    </div>
                   ) : null}
                   {item.usableHere ? null : (
                     <div className="break-words">
@@ -100,8 +109,8 @@ function PasskeyManagement({
                       />
                     </div>
                   )}
-                </div>
-                <div className="flex shrink-0 items-center gap-4">
+                </Stack>
+                <Stack layout="row" align="center" gap="4" noShrink>
                   <button
                     type="button"
                     data-element-id="user-security-passkey-rename-button"
@@ -140,10 +149,10 @@ function PasskeyManagement({
                       <Trans id="t_YqKh" />
                     </button>
                   ) : null}
-                </div>
-              </UserSecurityPasskeyItem>
+                </Stack>
+              </li>
             ))}
-          </UserSecurityPasskeyList>
+          </ul>
         ) : null}
         {value2 ? (
           <p
@@ -167,7 +176,7 @@ function PasskeyManagement({
           </button>
         )}
       </dd>
-    </UserSecurityPasskeys>
+    </div>
   );
 }
 export { PasskeyManagement };

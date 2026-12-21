@@ -6,7 +6,8 @@ import {
 import { keyboardShortcuts, isMacOS } from "../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import * as React from "react";
-import { SettingsShortcutsKeySelect } from "../components/forms/SettingsShortcutsKeySelect.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Field } from "../components/ui/Field.jsx";
 export const SettingsShortcutsKeySelectView = () => {
   let [keyboardShortcuts2, setKeyboardShortcuts2] =
     useKeyboardShortcuts2(keyboardShortcuts);
@@ -25,7 +26,13 @@ export const SettingsShortcutsKeySelectView = () => {
         <Trans id="DVMnO1" />
       </div>
       <div className="space-y-4 my-4 hidden md:block">
-        <div className="grid grid-cols-2 items-center justify-start gap-2">
+        <Stack
+          layout="grid"
+          align="center"
+          justify="start"
+          gap="2"
+          className="grid-cols-2"
+        >
           {[
             {
               label: <Trans id="s19V4z" />,
@@ -79,9 +86,17 @@ export const SettingsShortcutsKeySelectView = () => {
             },
           ].map((item) => (
             <React.Fragment key={item.field}>
-              <div className="text-sm font-semibold">{item.label}</div>
-              <SettingsShortcutsKeySelect
+              <Stack textSize="sm" weight="semibold">
+                {item.label}
+              </Stack>
+              <Field
+                as="select"
+                data-element-id="settings-shortcuts-key-select"
                 data-element-key={item.field}
+                variant="ringGray"
+                rounded="md"
+                layout="borderless"
+                className="w-fit min-w-[140px] py-1.5 ps-3 pe-10 sm:text-sm sm:leading-6"
                 value={keyboardShortcuts2 ? keyboardShortcuts2[item.field] : ""}
                 onChange={(event) =>
                   (({ type, value }) => {
@@ -105,10 +120,10 @@ export const SettingsShortcutsKeySelectView = () => {
                     {item2}
                   </option>
                 ))}
-              </SettingsShortcutsKeySelect>
+              </Field>
             </React.Fragment>
           ))}
-        </div>
+        </Stack>
       </div>
     </div>
   );

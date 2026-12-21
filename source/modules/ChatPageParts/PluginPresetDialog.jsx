@@ -15,9 +15,8 @@ import {
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
-import { PluginPresetForm } from "../components/forms/PluginPresetForm.jsx";
-import { PluginPresetPluginList } from "../components/layout/PluginPresetPluginList.jsx";
-import { Row2 } from "../components/layout/Row.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function PluginPresetDialog({
   preset,
   onClose,
@@ -64,10 +63,12 @@ export function PluginPresetDialog({
             })
       }
     >
-      <p className="mt-2 text-center text-sm text-slate-500 dark:text-slate-400">
+      <Text as="p" tone="soft" scale="sm" layout="center" className="mt-2">
         <Trans id="S6mBhI" />
-      </p>
-      <PluginPresetForm
+      </Text>
+      <form
+        data-element-id="plugin-preset-form"
+        className="mt-4 flex flex-col gap-3"
         onSubmit={(event) => {
           event.preventDefault();
           if (matches) {
@@ -107,7 +108,10 @@ export function PluginPresetDialog({
             id: "2nEemi",
           })}
         />
-        <PluginPresetPluginList>
+        <div
+          data-element-id="plugin-preset-plugin-list"
+          className="max-h-[45vh] overflow-y-auto custom-scrollbar rounded-xl border border-slate-200 dark:border-white/10 divide-y divide-slate-100 dark:divide-white/5"
+        >
           {0 === items3.length ? (
             <div className="text-sm text-center text-slate-500 dark:text-slate-400 py-6">
               <Trans id="uLNH6C" />
@@ -143,14 +147,20 @@ export function PluginPresetDialog({
                   }}
                 />
                 <PluginIcon plugin={item} size="size6" />
-                <span className="truncate text-sm text-slate-900 dark:text-white">
+                <Text as="span" tone="strong" scale="sm" truncate>
                   {item.title}
-                </span>
+                </Text>
               </label>
             );
           })}
-        </PluginPresetPluginList>
-        <div className="flex items-center justify-between gap-2 pt-2">
+        </div>
+        <Stack
+          layout="row"
+          align="center"
+          justify="between"
+          gap="2"
+          className="pt-2"
+        >
           <div className="text-sm text-slate-500 dark:text-slate-400">
             <Trans
               id="R_3nkY"
@@ -159,7 +169,7 @@ export function PluginPresetDialog({
               }}
             />
           </div>
-          <Row2>
+          <Stack layout="row" align="center" gap="2">
             {isMissing ? null : (
               <ConfirmationButton
                 data-element-id="plugin-preset-delete-button"
@@ -193,9 +203,9 @@ export function PluginPresetDialog({
             >
               <Trans id="tfDRzk" />
             </ThemedButton>
-          </Row2>
-        </div>
-      </PluginPresetForm>
+          </Stack>
+        </Stack>
+      </form>
     </AppDialog>
   );
 }

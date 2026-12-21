@@ -15,6 +15,8 @@ import { ProviderSettingsHook } from "../providers/ProviderSettingsHook.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as React from "react";
+import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
   let { providers, getProviderSettingsByID, resetPasswordSettings } =
       ProviderSettingsHook(),
@@ -123,12 +125,16 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
           callback();
         }}
       >
-        <h2
+        <Text
+          as="h2"
           id={value2}
-          className="text-xl text-center font-semibold text-slate-900 dark:text-white"
+          tone="strong"
+          scale="xl"
+          weight="semibold"
+          layout="center"
         >
           <Trans id="f7sXvi" />
-        </h2>
+        </Text>
         <div className={joinClassNames(MUTED_TEXT_CLASS, "mt-1 text-center")}>
           <Trans id="gLj__H" />
         </div>
@@ -164,7 +170,7 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
           <div className={joinClassNames(MUTED_TEXT_CLASS, "text-center")}>
             <Trans id="-hdF_5" />
           </div>
-          <div className="flex justify-center">
+          <Stack layout="row" justify="center">
             <ConfirmationButton
               data-element-id="api-keys-decrypt-reset-button"
               onConfirmed={handleConfirmed}
@@ -179,7 +185,7 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
                 <Trans id="z_5ptt" />
               </span>
             </ConfirmationButton>
-          </div>
+          </Stack>
         </div>
       </form>
     </AppDialog>

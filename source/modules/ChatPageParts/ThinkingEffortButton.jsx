@@ -13,7 +13,7 @@ import {
 } from "@headlessui/react";
 import { EffortView } from "./EffortView.jsx";
 import * as React from "react";
-import { ScreenReaderOnly } from "../components/text/Text.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function ThinkingEffortButton({
   thinkingOptions,
   supportedReasoningEfforts,
@@ -48,9 +48,9 @@ export function ThinkingEffortButton({
         id: "aXYSXE",
       })}
     >
-      <ScreenReaderOnly>
+      <Text as="span" srOnly>
         <Trans id="mQepIa" />
-      </ScreenReaderOnly>
+      </Text>
       <RadialIndicatorIcon className="w-5 h-5 flex-shrink-0" />
       <EffortView effort={value ? reasoningEffort : null} />
     </button>
@@ -71,9 +71,9 @@ export function ThinkingEffortButton({
           id: "aXYSXE",
         })}
       >
-        <ScreenReaderOnly>
+        <Text as="span" srOnly>
           <Trans id="9B5tBr" />
-        </ScreenReaderOnly>
+        </Text>
         <LightbulbIcon className="w-5 h-5 flex-shrink-0" />
       </MenuButton>
       <Transition
@@ -91,9 +91,15 @@ export function ThinkingEffortButton({
           className="z-[70] rounded-xl bg-white dark:bg-[--main-dark-popup-color] shadow-lg ring-1 ring-slate-200 dark:ring-white/[15%] p-2 focus:outline-none"
         >
           <div className="px-2 py-1.5 mb-1">
-            <span className="font-semibold text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wide">
+            <Text
+              as="span"
+              tone="soft"
+              scale="xs"
+              weight="semibold"
+              className="uppercase tracking-wide"
+            >
               <Trans id="UTt_Ta" />
-            </span>
+            </Text>
           </div>
           {items.map((item) => (
             <MenuItem key={item.value}>

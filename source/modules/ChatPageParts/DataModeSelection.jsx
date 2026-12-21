@@ -7,10 +7,10 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { RadioGroup, Radio } from "@headlessui/react";
 import * as React from "react";
-import { DataModeCopyLicenseKeyButton } from "../components/layout/DataModeCopyLicenseKeyButton.jsx";
-import { DataModeUnderstoodCheckbox } from "../components/forms/DataModeUnderstoodCheckbox.jsx";
-import { SmallText } from "../components/text/Text.jsx";
-import { DataModeLocalConfirmButton } from "../components/buttons/DataModeLocalConfirmButton.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function DataModeSelection({
   licensePayload,
   savedLicenseKey,
@@ -84,22 +84,45 @@ export function DataModeSelection({
             >
               <span className="flex flex-1">
                 <span className="flex flex-col">
-                  <span className=" flex items-center justify-start gap-2 text-sm font-medium text-gray-900 dark:text-white">
+                  <Text
+                    as="span"
+                    scale="sm"
+                    weight="medium"
+                    layout="rowStart"
+                    gap="2"
+                    className="text-gray-900 dark:text-white"
+                  >
                     {item.icon()}
                     <span>{item.title}</span>
-                  </span>
-                  <span className="mt-1 flex items-center text-sm text-gray-500">
+                  </Text>
+                  <Text
+                    as="span"
+                    tone="captionGray"
+                    scale="sm"
+                    layout="row"
+                    className="mt-1"
+                  >
                     {item.description}
-                  </span>
+                  </Text>
                   {item.recommended ? (
-                    <span className="text-xs font-semibold mt-1 text-blue-500">
+                    <Text
+                      as="span"
+                      scale="xs"
+                      weight="semibold"
+                      className="mt-1 text-blue-500"
+                    >
                       <Trans id="WEYdDv" />
                       {" ⋅ "}
                       <Trans id="E4xoys" />
-                    </span>
+                    </Text>
                   ) : null}
                   {"local" === item.id && null !== state ? (
-                    <span className="text-xs font-semibold mt-1 text-orange-500">
+                    <Text
+                      as="span"
+                      scale="xs"
+                      weight="semibold"
+                      className="mt-1 text-orange-500"
+                    >
                       {(function (value2) {
                         if (0 === value2) return "0 B";
                         let value3 = Math.floor(
@@ -114,7 +137,7 @@ export function DataModeSelection({
                         );
                       })(state)}{" "}
                       <Trans id="4jM5os" />
-                    </span>
+                    </Text>
                   ) : null}
                 </span>
               </span>
@@ -174,7 +197,7 @@ export function DataModeSelection({
           </ul>
         </div>
       ) : value?.id === "local" ? (
-        <div className="p-4 ">
+        <Stack padding="4">
           <div className="font-semibold my-2">
             <Trans id="rXS98F" />
           </div>
@@ -222,11 +245,13 @@ export function DataModeSelection({
                 }}
               />
             </div>
-            <DataModeCopyLicenseKeyButton
+            <div
+              data-element-id="data-mode-copy-license-key-button"
+              className="text-center text-lg font-bold bg-gray-100 p-2 rounded-md dark:bg-gray-700"
               onClick={() => navigator.clipboard.writeText(savedLicenseKey)}
             >
               {savedLicenseKey}
-            </DataModeCopyLicenseKeyButton>
+            </div>
             <div className="my-2">
               <Trans
                 id="d_uOLs"
@@ -237,39 +262,50 @@ export function DataModeSelection({
             </div>
           </div>
           <div className="my-4">
-            <label className="flex items-center justify-start gap-1 text-red-500">
-              <DataModeUnderstoodCheckbox
+            <FieldLabel layout="rowStart" gap="1" className="text-red-500">
+              <input
+                data-element-id="data-mode-understood-checkbox"
                 type="checkbox"
+                className="me-2"
                 checked={isChecked}
                 onChange={(event) => {
                   setIsChecked(event.target.checked);
                 }}
               />
-              <SmallText>
+              <Text as="span" scale="sm">
                 <Trans id="24Fs8p" />
-              </SmallText>
-            </label>
+              </Text>
+            </FieldLabel>
           </div>
           <div className="my-2 text-center">
-            <DataModeLocalConfirmButton
+            <Button
+              data-element-id="data-mode-local-confirm-button"
               onClick={() => {
                 callback();
                 onLocalOnlyModeConfirmed();
               }}
               type="submit"
+              variant="primary"
+              rounded="md"
+              weight="medium"
+              layout="inlineRow"
+              gap="2"
+              focusRing
+              scale="sm"
+              padding="md"
               disabled={!isChecked}
             >
               {flag ? <LoadingSpinner /> : "→"}
               <span>
                 <Trans id="xGVfLh" />
               </span>
-            </DataModeLocalConfirmButton>
+            </Button>
           </div>
-        </div>
+        </Stack>
       ) : (
-        <div className="p-4 text-center text-gray-500">
+        <Stack padding="4" textAlign="center" className="text-gray-500">
           <Trans id="uvUq-_" />
-        </div>
+        </Stack>
       )}
     </div>
   );

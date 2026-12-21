@@ -22,10 +22,8 @@ import { MfaCodeForm } from "./MfaVerificationForm.jsx";
 import { MfaProofCancelButtonView } from "./MfaProofForm.jsx";
 import * as React from "react";
 import { joinClassNames } from "../ChatUtilities.jsx";
-import { PlainColumn } from "../components/layout/Column.jsx";
-import { MfaRecoveryCodesList } from "../components/layout/MfaRecoveryCodesList.jsx";
-import { MfaRecoveryCodeItem } from "../components/layout/MfaRecoveryCodeItem.jsx";
-import { MfaSetupKey } from "../components/text/MfaSetupKey.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 function MfaRecoveryCodesPanel({
   codes,
   entryName,
@@ -56,7 +54,7 @@ function MfaRecoveryCodesPanel({
       }
     };
   return (
-    <PlainColumn data-element-id="mfa-recovery-codes-panel">
+    <Stack data-element-id="mfa-recovery-codes-panel" layout="column">
       <div className="space-y-0.5 mb-5">
         <DialogSectionHeading inDialog={inDialog}>
           <Trans id="LFV6Vh" />
@@ -65,19 +63,26 @@ function MfaRecoveryCodesPanel({
           <Trans id="Atj50G" />
         </p>
       </div>
-      <MfaRecoveryCodesList
+      <ol
+        data-element-id="mfa-recovery-codes-list"
         aria-label={_({
           id: "x5rgeJ",
         })}
+        className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 rounded-xl bg-slate-50 dark:bg-white/5 p-4 font-mono text-sm text-slate-900 dark:text-white"
       >
         {codes.map((code) => (
-          <MfaRecoveryCodeItem data-element-key={code} key={code}>
+          <li
+            data-element-id="mfa-recovery-code-item"
+            data-element-key={code}
+            className="break-all"
+            key={code}
+          >
             {code}
-          </MfaRecoveryCodeItem>
+          </li>
         ))}
-      </MfaRecoveryCodesList>
+      </ol>
       <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center">
-        <div className="flex gap-2">
+        <Stack layout="row" gap="2">
           <ThemedButton
             data-element-id="mfa-recovery-codes-download-button"
             theme="light-slate"
@@ -115,7 +120,7 @@ function MfaRecoveryCodesPanel({
             <ClipboardIcon className="h-4 w-4 shrink-0" />
             <Trans id="he3ygx" />
           </ThemedButton>
-        </div>
+        </Stack>
         <ThemedButton
           data-element-id="mfa-recovery-codes-done-button"
           className="sm:ms-auto"
@@ -126,7 +131,7 @@ function MfaRecoveryCodesPanel({
           <Trans id="fPORJ6" />
         </ThemedButton>
       </div>
-    </PlainColumn>
+    </Stack>
   );
 }
 function MfaRecoveryCodesSetupPanel({
@@ -276,7 +281,7 @@ function MfaRecoveryCodesSetupPanel({
       }
     };
   return (
-    <PlainColumn data-element-id="mfa-setup-panel">
+    <Stack data-element-id="mfa-setup-panel" layout="column">
       <div className="space-y-0.5 mb-5">
         <DialogSectionHeading inDialog={inDialog}>
           {isSecondFactor ? <Trans id="ULm7Fz" /> : <Trans id="gHXLSB" />}
@@ -308,9 +313,9 @@ function MfaRecoveryCodesSetupPanel({
           )}
         >
           <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
-          <div className="min-w-0 flex-1">
+          <Stack grow minZero>
             <div>{state4}</div>
-            <div className="mt-2 flex gap-2">
+            <Stack layout="row" gap="2" className="mt-2">
               <ThemedButton
                 data-element-id="mfa-setup-retry-button"
                 size="compact"
@@ -327,8 +332,8 @@ function MfaRecoveryCodesSetupPanel({
               >
                 <Trans id="dEgA5A" />
               </ThemedButton>
-            </div>
-          </div>
+            </Stack>
+          </Stack>
         </div>
       ) : (
         <ReactJsxRuntime.Fragment>
@@ -343,14 +348,19 @@ function MfaRecoveryCodesSetupPanel({
                   className="h-full w-full"
                 />
               ) : flag3 ? (
-                <p className="px-2 text-center text-xs text-slate-600">
+                <Text
+                  as="p"
+                  scale="xs"
+                  layout="center"
+                  className="px-2 text-slate-600"
+                >
                   <Trans id="BO_nbg" />
-                </p>
+                </Text>
               ) : (
                 <LoadingSpinner />
               )}
             </div>
-            <div className="min-w-0 flex-1 space-y-3 text-sm">
+            <Stack space="3" grow minZero textSize="sm">
               <div>
                 <div className={FIELD_LABEL_CLASS}>
                   <Trans id="5Onwpd" />
@@ -359,7 +369,10 @@ function MfaRecoveryCodesSetupPanel({
                   <Trans id="SaiVRo" />
                 </p>
                 <div className="mt-1.5 flex items-center gap-2 rounded-xl bg-slate-100 py-1 ps-3 pe-1 dark:bg-white/10">
-                  <MfaSetupKey>
+                  <code
+                    data-element-id="mfa-setup-key"
+                    className="min-h-[2.5rem] min-w-0 flex-1 break-words font-mono text-sm text-slate-900 dark:text-white"
+                  >
                     {state2?.secret
                       ? ((text = state2.secret),
                         text
@@ -367,7 +380,7 @@ function MfaRecoveryCodesSetupPanel({
                           .match(/.{1,4}/g)
                           ?.join(" ") || text)
                       : " "}
-                  </MfaSetupKey>
+                  </code>
                   <ThemedButton
                     data-element-id="mfa-setup-copy-key-button"
                     size="compact"
@@ -382,7 +395,7 @@ function MfaRecoveryCodesSetupPanel({
                   </ThemedButton>
                 </div>
               </div>
-            </div>
+            </Stack>
           </div>
           <div className="mt-5">
             <MfaCodeForm
@@ -418,7 +431,7 @@ function MfaRecoveryCodesSetupPanel({
           </div>
         </ReactJsxRuntime.Fragment>
       )}
-    </PlainColumn>
+    </Stack>
   );
 }
 export { MfaRecoveryCodesPanel };

@@ -259,9 +259,9 @@ function UsedByLimitsView({ usedByLimits }) {
     <ul className="ms-1.5 border-s border-slate-200 ps-4 space-y-2 text-sm text-slate-600 max-h-60 overflow-auto custom-scrollbar">
       {usedByLimits.map((usedByLimit) => (
         <li className="min-w-0" key={usedByLimit.id}>
-          <span className="font-semibold text-slate-900 dark:text-white">
+          <Text as="span" tone="strong" weight="semibold">
             {usedByLimit.title}
-          </span>
+          </Text>
           {usedByLimit.appliesToText
             ? ` \xb7 ${usedByLimit.appliesToText}`
             : null}
@@ -544,6 +544,7 @@ let messageFWsBTs3 = {
   id: "fWsBTs",
 };
 import { AgentLibrary } from "./AgentsParts/AgentLibrary.jsx";
+import { Text } from "./components/ui/Text.jsx";
 function Agents({ onCharacterSelected, systemCharacters, onShare }) {
   let [showAddCharacter, setShowAddCharacter] = React.useState(false),
     [editingCharacter, setEditingCharacter] = React.useState(null);

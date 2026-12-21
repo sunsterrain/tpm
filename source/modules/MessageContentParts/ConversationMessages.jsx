@@ -55,7 +55,7 @@ import "./WebsearchCallsBlockView.jsx";
 import "./ToolUseDetailsButtonView.jsx";
 import "./ResponseCitationsToggleButtonView.jsx";
 import "./WebsearchSourcesButtonView.jsx";
-import { ResponseCollapseRawButton } from "../components/buttons/ResponseCollapseRawButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function createConversationMessages() {
   return React.memo(function ({
     index,
@@ -399,9 +399,9 @@ export function createConversationMessages() {
             maxWidth: contentWidth,
           }}
         >
-          <div className="font-semibold">
+          <Stack weight="semibold">
             <Trans id="CBvQ0G" />
-          </div>
+          </Stack>
           <MessageItem
             showCopy={false}
             index={index}
@@ -436,7 +436,7 @@ export function createConversationMessages() {
             maxWidth: contentWidth,
           }}
         >
-          <div className="font-semibold">
+          <Stack weight="semibold">
             {isMissing6 ? (
               <ReactJsxRuntime.Fragment>
                 <LoadingSpinner className="w-4 h-4 inline-block me-1 mb-0.5 text-gray-400 dark:text-gray-500" />
@@ -459,13 +459,17 @@ export function createConversationMessages() {
                   <Trans id="Gn62Xj" />{" "}
                 </span>
                 {showRaw ? (
-                  <ResponseCollapseRawButton onClick={() => setShowRaw(false)}>
+                  <button
+                    data-element-id="response-collapse-raw-button"
+                    onClick={() => setShowRaw(false)}
+                    className="underline font-normal"
+                  >
                     <Trans id="-53zPu" />
-                  </ResponseCollapseRawButton>
+                  </button>
                 ) : null}
               </span>
             )}
-          </div>
+          </Stack>
           {showRaw && !isMissing6 ? (
             <div>
               <div className="text-gray-500 mt-2 p-2 mx-2 border border-gray-200 rounded-md bg-gray-50 dark:bg-gray-800 dark:border-zinc-600 text-xs italic">
@@ -625,7 +629,7 @@ export function createConversationMessages() {
           ATTACHMENT_REF_TYPE ? (
           <ImageContentBlock attachmentID={props.id} key={props.id || value5} />
         ) : "image_url" === props.type ? (
-          <div className="w-full">
+          <Stack fullWidth>
             <img
               src={props.image_url?.url}
               {...getImageProps({
@@ -633,9 +637,9 @@ export function createConversationMessages() {
                 className: "max-w-full rounded-md !my-0",
               })}
             />
-          </div>
+          </Stack>
         ) : "tm_image_file" === props.type ? (
-          <div className="w-full">
+          <Stack fullWidth>
             <AttachmentBlobUrlHook attachment={props}>
               {({ blobURL }) => (
                 <img
@@ -649,7 +653,7 @@ export function createConversationMessages() {
                 />
               )}
             </AttachmentBlobUrlHook>
-          </div>
+          </Stack>
         ) : props.type === PROVIDER_TOOL_CALL_TYPE ? (
           <ToolCodeBlock
             block={props}
@@ -660,9 +664,16 @@ export function createConversationMessages() {
           PROVIDER_TOOL_CALL_RESULT_TYPE ? null : ATTACHMENT_BLOCK_TYPES.includes(
             props.type,
           ) ? (
-          <div className="mt-1 flex items-start justify-start flex-col gap-2 mb-2 w-full">
+          <Stack
+            layout="column"
+            align="start"
+            justify="start"
+            gap="2"
+            fullWidth
+            className="mt-1 mb-2"
+          >
             <BlockAllowPreviewView block={props} />
-          </div>
+          </Stack>
         ) : (
           <div
             className="text-gray-500 text-xs my-2 italic p-2 bg-gray-100 dark:bg-gray-800 rounded-md w-fit"

@@ -6,6 +6,8 @@ import {
 } from "../ChatPage.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function LicenseCostComparison() {
   let { i18n, _: _ } = useLingui(),
     value = (
@@ -21,10 +23,10 @@ export function LicenseCostComparison() {
     text = "border-t border-slate-900/10 dark:border-white/10";
   return (
     <section className="mt-20 text-start space-y-8">
-      <div className="text-center space-y-2">
-        <h2 className="text-2xl sm:text-3xl font-semibold">
+      <Stack space="2" textAlign="center">
+        <Text as="h2" scale="xl2" weight="semibold" className="sm:text-3xl">
           <Trans id="6nIz3E" />
-        </h2>
+        </Text>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
           <Trans
             id="vzMeTv"
@@ -33,7 +35,7 @@ export function LicenseCostComparison() {
             }}
           />
         </p>
-      </div>
+      </Stack>
       <div className="bg-white dark:bg-[#09090b]">
         <div className="relative hidden sm:block">
           <div className="grid grid-cols-12">
@@ -49,7 +51,9 @@ export function LicenseCostComparison() {
                 aria-hidden="true"
                 className="h-6 w-6 shrink-0 rounded-md"
               />
-              <span className="text-base font-semibold">TypingMind</span>
+              <Text as="span" scale="base" weight="semibold">
+                TypingMind
+              </Text>
             </div>
             <div className="mx-auto col-span-4 px-5 py-4 text-base font-semibold">
               <Trans id="8bo68k" />
@@ -105,13 +109,23 @@ export function LicenseCostComparison() {
         <ul className="sm:hidden overflow-hidden rounded-2xl border border-slate-900/10 dark:border-white/10">
           {licenseComparisonRows.map((licenseComparisonRow) => (
             <li className="p-4 space-y-3" key={licenseComparisonRow.label.id}>
-              <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">
+              <Text
+                as="p"
+                scale="sm"
+                weight="semibold"
+                className="text-slate-600 dark:text-slate-300"
+              >
                 {i18n._(licenseComparisonRow.label)}
-              </p>
+              </Text>
               <div className="space-y-2 rounded-2xl border-2 border-blue-600 dark:border-blue-400 p-3">
-                <div className="flex items-center gap-1.5 text-base font-semibold">
+                <Stack
+                  layout="row"
+                  align="center"
+                  weight="semibold"
+                  className="gap-1.5 text-base"
+                >
                   {value}
-                  <span className="flex items-center gap-1">
+                  <Text as="span" layout="row" gap="1">
                     <img
                       src="/logo.png"
                       alt={""}
@@ -119,8 +133,8 @@ export function LicenseCostComparison() {
                       className="h-4 w-4 shrink-0 rounded"
                     />
                     TypingMind
-                  </span>
-                </div>
+                  </Text>
+                </Stack>
                 <p className="ps-6 text-sm text-slate-800 dark:text-slate-200">
                   {renderFeatureDescription(
                     licenseComparisonRow.typingmind,
@@ -128,7 +142,7 @@ export function LicenseCostComparison() {
                   )}
                 </p>
               </div>
-              <div className="space-y-2 rounded-xl px-3">
+              <Stack space="2" rounded="xl" className="px-3">
                 <div className="flex items-center gap-1.5 text-base font-semibold text-slate-700 dark:text-slate-300">
                   {value2}
                   <span>ChatGPT Plus / Claude Pro</span>
@@ -136,7 +150,7 @@ export function LicenseCostComparison() {
                 <p className="ps-6 text-sm text-slate-800 dark:text-slate-200">
                   {renderFeatureDescription(licenseComparisonRow.subs, i18n)}
                 </p>
-              </div>
+              </Stack>
             </li>
           ))}
         </ul>

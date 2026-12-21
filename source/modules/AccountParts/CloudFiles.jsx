@@ -22,15 +22,9 @@ import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
 import "react/jsx-runtime";
 import "lodash/range";
-import { Column4Y } from "../components/layout/Column.jsx";
-import { CloudFilesBackButton } from "../components/buttons/CloudFilesBackButton.jsx";
-import { SectionHeading } from "../components/text/Headings.jsx";
-import { Row2, RowTop3 } from "../components/layout/Row.jsx";
-import { Stack1 } from "../components/layout/Stack.jsx";
-import { CloudFilesDeleteAllConfirmInput } from "../components/forms/CloudFilesDeleteAllConfirmInput.jsx";
-import { CloudFilesDeleteAllConfirmButton } from "../components/buttons/CloudFilesDeleteAllConfirmButton.jsx";
-import { CloudFilesDeleteAllCancelButton } from "../components/buttons/CloudFilesDeleteAllCancelButton.jsx";
-import { CloudFilesTypeButton } from "../components/buttons/CloudFilesTypeButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function CloudFiles({ dataType, onBackButtonClicked }) {
   let { scheduleSync, syncStats } = useSession(),
     { i18n } = useLingui(),
@@ -437,20 +431,31 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
   let amount = Math.ceil(count2 / 50) - 1;
   return (
     <div className="@container flex flex-col gap-y-4 min-h-[450px]">
-      <Column4Y>
-        <CloudFilesBackButton
+      <Stack layout="column" className="gap-y-4">
+        <Button
+          data-element-id="cloud-files-back-button"
           onClick={() => {
             onBackButtonClicked();
           }}
+          variant="linkHover"
+          weight="medium"
+          layout="row"
+          gap="2"
+          scale="sm"
+          className="dark:hover:text-blue-400"
         >
           <ChevronLeftIcon className="w-3.5 h-3.5 shrink-0" />
           <Trans id="h4ON-K" />
-        </CloudFilesBackButton>
-        <SectionHeading>
+        </Button>
+        <Text as="h3" scale="xl" weight="bold">
           {i18n._(DATA_TYPE_LABEL_MESSAGES[dataType])}
-        </SectionHeading>
-      </Column4Y>
-      {state4 && <p className="text-sm text-red-500">{state4}</p>}
+        </Text>
+      </Stack>
+      {state4 && (
+        <Text as="p" tone="error" scale="sm">
+          {state4}
+        </Text>
+      )}
       {flag2 ? (
         <div
           className={joinClassNames(
@@ -458,7 +463,7 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
             "border border-yellow-400 dark:border-yellow-400/60 bg-yellow-50 dark:bg-yellow-900/30 p-4 rounded-xl",
           )}
         >
-          <RowTop3>
+          <Stack layout="row" align="start" gap="3">
             <WarningTriangleIcon
               className="h-5 w-5 text-yellow-500 shrink-0"
               aria-hidden="true"
@@ -472,7 +477,7 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
                   }}
                 />
               </p>
-              <Stack1>
+              <Stack space="1">
                 <p>
                   <Trans
                     id="hUL_8-"
@@ -484,16 +489,31 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
                     }}
                   />
                 </p>
-                <CloudFilesDeleteAllConfirmInput
+                <input
+                  data-element-id="cloud-files-delete-all-confirm-input"
                   type="text"
+                  className="sm:text-sm text-base border border-slate-300 dark:border-white/30 py-2.5 disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/20 text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-slate-400 px-3 grow sm:min-w-[300px] h-full rounded-lg"
                   value={value2}
                   onChange={(event) => setValue2(event.target.value)}
                   disabled={flag || flag3}
                 />
-              </Stack1>
-              <Row2>
-                <CloudFilesDeleteAllConfirmButton
+              </Stack>
+              <Stack layout="row" align="center" gap="2">
+                <Button
+                  data-element-id="cloud-files-delete-all-confirm-button"
                   type="button"
+                  rounded="lg"
+                  weight="medium"
+                  layout="inlineCenter"
+                  transition="colors"
+                  scale="sm"
+                  padding="cozy"
+                  align="center"
+                  wrap="nowrap"
+                  position="relative"
+                  overflowHidden
+                  outlineOffset
+                  className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-red-600/80 active:bg-red-600/75 bg-red-600 text-white focus-visible:outline-red-600"
                   onClick={() => callback()}
                   disabled={
                     flag || flag3 || value2.trim().toLowerCase() !== text
@@ -507,9 +527,22 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
                       <LoadingSpinner />
                     </div>
                   ) : null}
-                </CloudFilesDeleteAllConfirmButton>
-                <CloudFilesDeleteAllCancelButton
+                </Button>
+                <Button
+                  data-element-id="cloud-files-delete-all-cancel-button"
                   type="button"
+                  rounded="lg"
+                  weight="medium"
+                  layout="inlineCenter"
+                  transition="colors"
+                  scale="sm"
+                  padding="cozy"
+                  align="center"
+                  wrap="nowrap"
+                  position="relative"
+                  overflowHidden
+                  outlineOffset
+                  className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 dark:bg-white dark:text-slate-900 dark:hover:bg-white/80 dark:active:bg-white/75 active:bg-slate-900/75 bg-slate-900 text-white focus-visible:outline-slate-900"
                   onClick={() => {
                     setFlag2(false);
                     setValue2("");
@@ -517,10 +550,10 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
                   disabled={flag || flag3}
                 >
                   <Trans id="dEgA5A" />
-                </CloudFilesDeleteAllCancelButton>
-              </Row2>
+                </Button>
+              </Stack>
             </div>
-          </RowTop3>
+          </Stack>
         </div>
       ) : null}
       {matches ? (
@@ -558,18 +591,27 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
               )}
               key={item.value}
             >
-              <CloudFilesTypeButton
+              <Button
+                data-element-id="cloud-files-type-button"
                 onClick={() => callback4(item.value)}
+                weight="medium"
+                layout="row"
+                gap="2"
+                scale="sm"
+                padding="iconMd"
+                wrap="nowrap"
+                grow
+                className="outline-none disabled:pointer-events-none"
                 disabled={isDisabled}
               >
                 {item.label}
-              </CloudFilesTypeButton>
+              </Button>
             </div>
           ))}
         </div>
       ) : null}
       {count2 > 0 && !isDisabled ? (
-        <Column4Y>
+        <Stack layout="column" className="gap-y-4">
           {renderCloudFilesClearSelectionButton({
             eb: matches,
             eL: length,
@@ -624,12 +666,17 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
             ey: helper4,
             eE: amount,
           })}
-        </Column4Y>
+        </Stack>
       ) : isDisabled || state4 ? (
         state4 ? null : (
-          <div className="pt-8 pb-8 flex items-center justify-center">
+          <Stack
+            layout="row"
+            align="center"
+            justify="center"
+            className="pt-8 pb-8"
+          >
             <LoadingSpinner />
-          </div>
+          </Stack>
         )
       ) : (
         <div className="pb-8 pt-8 text-center text-slate-600 dark:text-slate-400">

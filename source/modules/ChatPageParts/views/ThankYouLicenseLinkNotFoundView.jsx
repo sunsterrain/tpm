@@ -1,15 +1,23 @@
+import { Text } from "../../components/ui/Text.jsx";
 import { Trans } from "@lingui/react";
+import { Stack } from "../../components/ui/Stack.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
 export function ThankYouLicenseLinkNotFoundView({ onClose }) {
   return (
     <div data-element-id="thank-you-license-link-not-found">
-      <p className="my-2 text-center">
+      <Text as="p" layout="center" className="my-2">
         <Trans id="OcnBBc" />
-      </p>
+      </Text>
       <p className="my-2 text-center text-slate-600 dark:text-slate-300">
         <Trans id="bHzG7L" />
       </p>
-      <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+      <Stack
+        layout="wrap"
+        align="center"
+        justify="center"
+        gap="2"
+        className="mt-4"
+      >
         <ThemedButton
           data-element-id="thank-you-license-link-close-button"
           theme="light-slate"
@@ -24,7 +32,7 @@ export function ThankYouLicenseLinkNotFoundView({ onClose }) {
         >
           <Trans id="PrITul" />
         </ThemedButton>
-      </div>
+      </Stack>
     </div>
   );
 }

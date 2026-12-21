@@ -7,7 +7,8 @@ import {
 import { defaultExportSelections, joinClassNames } from "../ChatUtilities.jsx";
 import { useSession } from "../Session.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import { SettingsSyncOptionCheckbox } from "../components/forms/SettingsSyncOptionCheckbox.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Field } from "../components/ui/Field.jsx";
 export function SettingsSyncOptionCheckboxView() {
   let [syncSettingsEnabledMap, setSyncSettingsEnabledMap] =
       useSyncSettingsEnabledMap({}),
@@ -19,9 +20,9 @@ export function SettingsSyncOptionCheckboxView() {
     <details className="group gap-5 bg-slate-50 dark:bg-white/5 flex flex-col rounded-xl">
       <summary className="cursor-pointer p-4 -mb-4 flex flex-row items-center justify-between gap-2">
         <span className="flex flex-col gap-2">
-          <span className="leading-none text-base font-medium">
+          <Text as="span" scale="base" weight="medium" className="leading-none">
             <Trans id="sfnZ-f" />
-          </span>
+          </Text>
           <span className="text-xs text-slate-500 dark:text-slate-300">
             <Trans id="HPQQEj" />
           </span>
@@ -41,9 +42,16 @@ export function SettingsSyncOptionCheckboxView() {
               )}
               key={syncOptionSection.id}
             >
-              <SettingsSyncOptionCheckbox
+              <Field
+                as="input"
+                data-element-id="settings-sync-option-checkbox"
                 data-element-key={syncOptionSection.id}
                 type="checkbox"
+                variant="soft"
+                scale="box"
+                rounded="lg"
+                layout="none"
+                className="appearance-none focus:ring-0 focus:ring-offset-0 focus-visible:outline-none focus-visible:ring-0"
                 checked={isChecked}
                 onChange={() => {
                   setSyncSettingsEnabledMap({

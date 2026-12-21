@@ -3,8 +3,9 @@ import { resolveApiOrigin } from "../../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactDom from "react-dom";
-import { CloudLoginCaptcha } from "../../components/layout/CloudLoginCaptcha.jsx";
-import { CloudLoginCaptchaPopupButton } from "../../components/buttons/CloudLoginCaptchaPopupButton.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Text } from "../../components/ui/Text.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 export function CloudLoginCaptchaView({
   onVerify,
   onOff,
@@ -81,14 +82,11 @@ export function CloudLoginCaptchaView({
   if (!state || "off" === text) return null;
   let matches = count > 4 && "error" !== text;
   return (
-    <CloudLoginCaptcha>
+    <Stack fullWidth minZero data-element-id="cloud-login-captcha">
       {matches ? (
-        <p
-          role="status"
-          className="mb-2 text-sm text-slate-600 dark:text-slate-400"
-        >
+        <Text as="p" role="status" tone="body" scale="sm" className="mb-2">
           <Trans id="-_yPwB" />
-        </p>
+        </Text>
       ) : null}
       <iframe
         ref={iframeRef}
@@ -103,7 +101,7 @@ export function CloudLoginCaptchaView({
         key={refreshKey}
       />
       {"blocked" === text ? (
-        <CloudLoginCaptchaPopupButton
+        <Button
           type="button"
           onClick={() => {
             ref.current = window.open(
@@ -112,15 +110,21 @@ export function CloudLoginCaptchaView({
               "width=420,height=320",
             );
           }}
+          data-element-id="cloud-login-captcha-popup-button"
+          variant="link"
+          weight="medium"
+          fullWidth
+          scale="sm"
+          align="center"
         >
           <Trans id="sUiYaz" />
-        </CloudLoginCaptchaPopupButton>
+        </Button>
       ) : null}
       {"error" === text ? (
-        <p role="alert" className="mt-2 text-sm text-red-500">
+        <Text as="p" role="alert" tone="error" scale="sm" className="mt-2">
           <Trans id="cPEOrV" />
-        </p>
+        </Text>
       ) : null}
-    </CloudLoginCaptcha>
+    </Stack>
   );
 }

@@ -8,8 +8,7 @@ import { MathRenderer } from "../MathRenderer.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { Tooltip } from "react-tooltip";
 import { OrganizationLogin } from "./OrganizationLogin.jsx";
-import { LoginContainer } from "../components/layout/LoginContainer.jsx";
-import { LoginMessage } from "../components/layout/LoginMessage.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function LoginPageBgView({ hostConfig }) {
   let loginMessage = hostConfig?.metadata?.loginMessage,
     matches = loginMessage?.trim()?.length > 0;
@@ -21,7 +20,10 @@ export function LoginPageBgView({ hostConfig }) {
         "sm:bg-neutral-100 sm:dark:bg-neutral-900 h-screen py-8 px-6 overflow-auto",
       )}
     >
-      <LoginContainer>
+      <div
+        data-element-id="login-container"
+        className="antialiased w-full max-w-md m-auto bg-white dark:bg-white/5 p-6 sm:p-8 rounded-2xl"
+      >
         <div className="text-center mb-6">
           <div className="mb-4 inline-flex items-center gap-x-2 rounded-lg">
             <img
@@ -30,10 +32,10 @@ export function LoginPageBgView({ hostConfig }) {
               alt={hostConfig.name}
             />
           </div>
-          <h2 className="text-xl text-center font-semibold">
+          <Text as="h2" scale="xl" weight="semibold" layout="center">
             {"Login to "}
             {hostConfig.name}
-          </h2>
+          </Text>
         </div>
         <OrganizationLogin
           hostConfig={hostConfig}
@@ -41,7 +43,7 @@ export function LoginPageBgView({ hostConfig }) {
             window.location.reload();
           }}
         />
-      </LoginContainer>
+      </div>
       <Tooltip
         id="global"
         style={{
@@ -50,7 +52,9 @@ export function LoginPageBgView({ hostConfig }) {
         }}
       />
       {matches ? (
-        <LoginMessage
+        <div
+          data-element-id="login-message"
+          className="grid place-items-center md:overflow-y-auto max-w-full px-2 md:px-10"
           style={{
             msOverflowStyle: "none",
             scrollbarWidth: "none",
@@ -66,7 +70,7 @@ export function LoginPageBgView({ hostConfig }) {
               {loginMessage}
             </MathRenderer>
           </div>
-        </LoginMessage>
+        </div>
       ) : null}
     </div>
   );

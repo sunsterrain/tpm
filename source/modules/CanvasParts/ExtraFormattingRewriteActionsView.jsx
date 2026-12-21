@@ -38,6 +38,9 @@ import { Trans } from "@lingui/react";
 import * as React from "react";
 import { MarkdownEditor$ } from "./MarkdownEditor$.jsx";
 import { BlockTypeOnSelectView } from "./BlockTypeOnSelectView.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function ExtraFormattingRewriteActionsView({
   disabled,
   extraFormatting,
@@ -290,12 +293,28 @@ export function ExtraFormattingRewriteActionsView({
     ),
     blockTypeOptions = getBlockTypeOptions();
   return (
-    <div
+    <Stack
       ref={divRef}
-      className="@container/editor-toolbar flex min-w-0 flex-col gap-2 py-2"
+      layout="column"
+      gap="2"
+      minZero
+      className="@container/editor-toolbar py-2"
     >
-      <div className="flex min-w-0 items-center gap-1 @[50rem]/editor-toolbar:gap-2">
-        <div className="flex min-w-0 flex-1 items-center gap-1 @[50rem]/editor-toolbar:gap-2">
+      <Stack
+        layout="row"
+        align="center"
+        gap="1"
+        minZero
+        className="@[50rem]/editor-toolbar:gap-2"
+      >
+        <Stack
+          layout="row"
+          align="center"
+          gap="1"
+          grow
+          minZero
+          className="@[50rem]/editor-toolbar:gap-2"
+        >
           <MarkdownEditor$
             disabled={disabled}
             symbol={
@@ -338,12 +357,14 @@ export function ExtraFormattingRewriteActionsView({
               disabled={disabled}
             />
           </div>
-          <div
+          <Stack
             role="group"
             aria-label={i18n._({
               id: "maNyuq",
             })}
-            className="flex shrink-0 items-center"
+            layout="row"
+            align="center"
+            noShrink
           >
             {mapped2.map((item, index) => (
               <div
@@ -370,18 +391,24 @@ export function ExtraFormattingRewriteActionsView({
                 ))}
               </div>
             ))}
-          </div>
+          </Stack>
           <div
             data-formatting-group="rewrite"
             className="hidden shrink-0 @[50rem]/editor-toolbar:flex"
           >
             {extraFormatting}
           </div>
-        </div>
-        <div className="ms-auto flex shrink-0 items-center gap-1 @[50rem]/editor-toolbar:gap-2">
+        </Stack>
+        <Stack
+          layout="row"
+          align="center"
+          gap="1"
+          noShrink
+          className="ms-auto @[50rem]/editor-toolbar:gap-2"
+        >
           {children}
-        </div>
-      </div>
+        </Stack>
+      </Stack>
       {flag && !disabled ? (
         <form
           className="flex flex-wrap items-center gap-2 rounded-lg border border-gray-200 p-2 dark:border-zinc-700"
@@ -415,12 +442,16 @@ export function ExtraFormattingRewriteActionsView({
             placeholder="https://"
             className="min-w-0 flex-1 rounded-md border-gray-300 bg-transparent text-sm dark:border-zinc-600"
           />
-          <button
+          <Button
             type="submit"
-            className="rounded-md bg-blue-600 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-700"
+            variant="primaryFlat"
+            rounded="md"
+            weight="semibold"
+            scale="xs"
+            padding="cozy"
           >
             <Trans id="DB8zMK" />
-          </button>
+          </Button>
           {record.link ? (
             <button
               type="button"
@@ -441,15 +472,18 @@ export function ExtraFormattingRewriteActionsView({
             <Trans id="dEgA5A" />
           </button>
           {_ ? (
-            <span
+            <Text
+              as="span"
               role="alert"
-              className="w-full text-xs text-red-600 dark:text-red-400"
+              tone="danger"
+              scale="xs"
+              className="w-full"
             >
               {_}
-            </span>
+            </Text>
           ) : null}
         </form>
       ) : null}
-    </div>
+    </Stack>
   );
 }

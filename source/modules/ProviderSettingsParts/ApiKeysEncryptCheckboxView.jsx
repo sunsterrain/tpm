@@ -21,7 +21,7 @@ import { ProviderSettingsHook } from "../providers/ProviderSettingsHook.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as React from "react";
-import { Stack2, Stack4 } from "../components/layout/Stack.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function ApiKeysEncryptCheckboxView({
   selectedProfile,
   setSelectedProfile,
@@ -164,17 +164,25 @@ export function ApiKeysEncryptCheckboxView({
   }, [matches2]),
   matches) ? (
     matches3 ? (
-      <div className="space-y-1 text-center">
-        <div className="flex items-center justify-center gap-1 text-sm font-semibold text-green-600 dark:text-green-400">
+      <Stack space="1" textAlign="center">
+        <Stack
+          layout="row"
+          align="center"
+          justify="center"
+          gap="1"
+          textSize="sm"
+          weight="semibold"
+          className="text-green-600 dark:text-green-400"
+        >
           <LockIcon className="h-4 w-4 shrink-0" />
           <Trans id="uxcgu1" />
-        </div>
+        </Stack>
         <div className={MUTED_TEXT_CLASS}>
           <Trans id="iK_LRS" />
         </div>
-      </div>
+      </Stack>
     ) : (
-      <Stack4>
+      <Stack space="4">
         {matches2 && matches4 ? (
           <div className={WARNING_NOTICE_CLASS}>
             <Trans
@@ -195,7 +203,7 @@ export function ApiKeysEncryptCheckboxView({
           />
         )}
         {isChecked ? (
-          <Stack2>
+          <Stack space="2">
             <div>
               <label className={FIELD_LABEL_CLASS} htmlFor={value2}>
                 <Trans id="f7sXvi" />
@@ -226,7 +234,7 @@ export function ApiKeysEncryptCheckboxView({
                 {text}
               </div>
             ) : null}
-            <div className="flex justify-center">
+            <Stack layout="row" justify="center">
               <ThemedButton
                 data-element-id="api-keys-encrypt-lock-button"
                 onClick={handleClick}
@@ -238,10 +246,10 @@ export function ApiKeysEncryptCheckboxView({
                   <Trans id="HD2Tiz" />
                 </span>
               </ThemedButton>
-            </div>
-          </Stack2>
+            </Stack>
+          </Stack>
         ) : null}
-      </Stack4>
+      </Stack>
     )
   ) : null;
 }
