@@ -3,7 +3,8 @@ import "../ModelParametersEditor.jsx";
 import { joinClassNames } from "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { Button } from "../../components/ui/Button.jsx";
+import { SuccessButtonSmall } from "../../components/common/SuccessButtonSmall.jsx";
+import { DangerButtonSmall } from "../../components/common/DangerButtonSmall.jsx";
 export function JsonEditorTextareaView({
   defaultValue,
   onChange,
@@ -25,14 +26,14 @@ export function JsonEditorTextareaView({
   return (
     <div>
       {matches ? (
-        <div className="text-xs text-orange-500 mb-1">
+        <Stack textSize="xs" className="text-orange-500" mb="1">
           <Trans id="ICsA6P" />
-        </div>
+        </Stack>
       ) : null}
       {jsonObjectOnly && !isMissing ? (
-        <div className="text-xs text-red-500 mb-1">
+        <Stack textSize="xs" className="text-red-500" mb="1">
           <Trans id="TlBnce" />
-        </div>
+        </Stack>
       ) : null}
       <textarea
         data-element-id="json-editor-textarea"
@@ -49,51 +50,29 @@ export function JsonEditorTextareaView({
         onChange={(event) => setValue(event.target.value)}
       />
       {matches ? (
-        <Stack
-          layout="row"
-          align="center"
-          justify="start"
-          gap="2"
-          className="my-2"
-        >
-          <Button
+        <Stack layout="row" align="center" justify="start" gap="2" my="2">
+          <SuccessButtonSmall
             data-element-id="json-editor-save-button"
             onClick={() => {
               onChange(value);
             }}
             type="submit"
-            variant="success"
-            rounded="md"
-            weight="medium"
-            layout="inlineRow"
-            gap="2"
-            focusRing
-            scale="sm"
-            padding="compact"
           >
             <span>
               <Trans id="tfDRzk" />
             </span>
-          </Button>
-          <Button
+          </SuccessButtonSmall>
+          <DangerButtonSmall
             data-element-id="json-editor-discard-button"
             onClick={() => {
               setValue(defaultValue);
             }}
             type="submit"
-            variant="danger"
-            rounded="md"
-            weight="medium"
-            layout="inlineRow"
-            gap="2"
-            focusRing
-            scale="sm"
-            padding="compact"
           >
             <span>
               <Trans id="bzSI52" />
             </span>
-          </Button>
+          </DangerButtonSmall>
         </Stack>
       ) : null}
     </div>

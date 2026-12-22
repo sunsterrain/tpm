@@ -101,7 +101,7 @@ export function SettingsNavigation({ sections = [] }) {
                   data-element-key={section.id}
                   fullWidth
                   padding="2"
-                  className="mb-4"
+                  mb="4"
                 >
                   {section.renderSection?.()}
                 </Stack>

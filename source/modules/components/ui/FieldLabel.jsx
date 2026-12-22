@@ -1,4 +1,4 @@
-import { cx } from "./cx.js";
+import { ordered } from "./ordered.js";
 const TONE = {
   strong: "dark:text-white text-slate-900",
 };
@@ -28,36 +28,19 @@ const LEADING = {
   6: "leading-6",
   normal: "leading-normal",
 };
-export function FieldLabel({
-  tone,
-  scale,
-  weight,
-  layout,
-  gap,
-  fixed,
-  spaceY,
-  leading,
-  noShrink,
-  truncate,
-  className,
-  ...props
-}) {
-  return (
-    <label
-      className={cx(
-        TONE[tone],
-        SCALE[scale],
-        WEIGHT[weight],
-        LAYOUT[layout],
-        GAP[gap],
-        fixed && "shrink-0",
-        SPACE_Y[spaceY],
-        LEADING[leading],
-        noShrink && "shrink-0",
-        truncate && "truncate",
-        className,
-      )}
-      {...props}
-    />
-  );
+const AXES = {
+  tone: TONE,
+  scale: SCALE,
+  weight: WEIGHT,
+  layout: LAYOUT,
+  gap: GAP,
+  fixed: "shrink-0",
+  spaceY: SPACE_Y,
+  leading: LEADING,
+  noShrink: "shrink-0",
+  truncate: "truncate",
+};
+export function FieldLabel({ ...props }) {
+  const { className, rest } = ordered(props, AXES);
+  return <label className={className} {...rest} />;
 }

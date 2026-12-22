@@ -13,8 +13,8 @@ import { useLingui } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { LanguageOptionView } from "./LanguageOptionView.jsx";
-import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function LanguageButtonView({ languages, renderTrigger }) {
   let { _: _ } = useLingui(),
     [isOpen, setIsOpen] = React.useState(false),
@@ -56,38 +56,28 @@ export function LanguageButtonView({ languages, renderTrigger }) {
           openPopup: () => setIsOpen(true),
         })
       ) : (
-        <Button
+        <button
           onClick={() => {
             setIsOpen(true);
           }}
           type="button"
           data-element-id="language-button"
           aria-haspopup="dialog"
-          rounded="md"
-          weight="medium"
-          layout="rowCenter"
-          gap="1.5"
-          transition="all"
-          scale="sm"
-          padding="mini"
-          cursor="default"
-          outlineOffset
-          ring
-          className="bg-white/20 text-white group min-w-0 hover:bg-white/40 focus-visible:outline-2 focus-visible:outline-white"
+          className="cursor-default bg-white/20 text-white group flex min-w-0 items-center justify-center gap-1.5 rounded-md px-2 py-1 text-sm font-medium hover:bg-white/40 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           {getLocaleFlag(found?.locale) ? (
             <LocaleView locale={found.locale} size="small" />
           ) : (
             <GlobeIcon aria-hidden="true" className="h-4 w-4 shrink-0" />
           )}
-          <Text as="span" lang={found?.locale} truncate>
+          <Text lang={found?.locale} truncate>
             {found?.nativeName ||
               found?.name ||
               _({
                 id: "vXIe7J",
               })}
           </Text>
-        </Button>
+        </button>
       )}
       <AppDialog
         data-element-id="language-dialog"
@@ -98,8 +88,14 @@ export function LanguageButtonView({ languages, renderTrigger }) {
         })}
         wide2={true}
       >
-        <div className="@container mt-5">
-          <div className="grid grid-cols-1 gap-2 @[288px]:grid-cols-2 @[512px]:grid-cols-3">
+        <Stack container mt="5">
+          <Stack
+            layout="grid"
+            columns="1"
+            gap="2"
+            columnsAt288="2"
+            columnsAt512="3"
+          >
             {filtered.map((item) => (
               <LanguageOptionView
                 language={item}
@@ -109,8 +105,8 @@ export function LanguageButtonView({ languages, renderTrigger }) {
                 key={item.locale}
               />
             ))}
-          </div>
-        </div>
+          </Stack>
+        </Stack>
       </AppDialog>
     </ReactJsxRuntime.Fragment>
   );

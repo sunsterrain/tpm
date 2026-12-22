@@ -7,6 +7,7 @@ import { getProviderApiType } from "../ProviderCatalog.jsx";
 import { ProviderSettingsHook } from "../providers/ProviderSettingsHook.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
+import { Stack } from "../components/ui/Stack.jsx";
 export function CorsErrorEnableProxyButtonView({ modelID, modelInfo }) {
   let { i18n } = useLingui(),
     [flag, setFlag] = React.useState(false),
@@ -69,22 +70,34 @@ export function CorsErrorEnableProxyButtonView({ modelID, modelInfo }) {
     });
   return flag2 ? (
     flag ? (
-      <div className="my-4 font-semibold text-sm text-green-500">
+      <Stack my="4" weight="semibold" textSize="sm" className="text-green-500">
         <Trans id="ksODI8" />
-      </div>
+      </Stack>
     ) : (
-      <div className="my-4 text-red-500 font-medium text-sm bg-red-50 border-red-200 border p-4 rounded-xl text-start space-y-2 mx-4">
-        <div className="font-bold">
+      <Stack
+        my="4"
+        className="text-red-500"
+        weight="medium"
+        textSize="sm"
+        extraClassName="bg-red-50 border-red-200"
+        bordered
+        padding="4"
+        rounded="xl"
+        textAlign="start"
+        space="2"
+        mx="4"
+      >
+        <Stack weight="bold">
           <Trans
             id="Adz6Uy"
             values={{
               modelName: title,
             }}
           />
-        </div>
-        <div className="font-normal">
+        </Stack>
+        <Stack weight="normal">
           <Trans id="fAzJWm" />
-        </div>
+        </Stack>
         <ThemedButton
           data-element-id="cors-error-enable-proxy-button"
           onClick={handleClick}
@@ -92,11 +105,11 @@ export function CorsErrorEnableProxyButtonView({ modelID, modelInfo }) {
         >
           <Trans id="5EqvKl" />
         </ThemedButton>
-        <div className="font-normal">
+        <Stack weight="normal">
           <Trans id="eqr3af" />
-        </div>
+        </Stack>
         {isMissing ? (
-          <div className="font-normal">
+          <Stack weight="normal">
             <Trans
               id="ISZEPH"
               values={{
@@ -104,9 +117,9 @@ export function CorsErrorEnableProxyButtonView({ modelID, modelInfo }) {
                 routingSettingLabel: handleI18nTextResult,
               }}
             />
-          </div>
+          </Stack>
         ) : null}
-      </div>
+      </Stack>
     )
   ) : null;
 }

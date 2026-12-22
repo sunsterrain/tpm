@@ -109,7 +109,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
         <div className="shadow-xl rounded-xl bg-[#4380FF] p-4 text-white relative">
           <Stack layout="row" align="center" justify="between">
             {flag2 ? (
-              <Text as="h3" scale="lg" layout="center" className="w-full">
+              <Text as="h3" scale="lg" fullWidth layout="center">
                 <Trans id="I5kQvS" />
               </Text>
             ) : (
@@ -121,7 +121,9 @@ export const ReviewWidget = ({ requestShowTip }) => {
                   className="rounded-full"
                 />
                 <div className="ms-2">
-                  <div className="text-sm font-medium">Tony Dinh</div>
+                  <Stack textSize="sm" weight="medium">
+                    Tony Dinh
+                  </Stack>
                   <div className="text-xs text-gray-100">
                     <Trans id="7A7bWo" />
                   </div>
@@ -161,7 +163,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
               }}
             />
             {flag2 && (
-              <Stack layout="row" justify="center" className="mt-2">
+              <Stack layout="row" justify="center" mt="2">
                 <Button
                   data-element-id="review-widget-snooze-button"
                   onClick={async () => {
@@ -173,10 +175,10 @@ export const ReviewWidget = ({ requestShowTip }) => {
                     trackVercelEvent("snooze-review-widget");
                   }}
                   type="button"
-                  layout="row"
-                  gap="1"
                   padding="iconMd"
                   className="text-white/80 hover:text-white"
+                  layout="row"
+                  gap="1"
                 >
                   <WidthHeightView33 />
                   <span>
@@ -191,10 +193,10 @@ export const ReviewWidget = ({ requestShowTip }) => {
               <Text as="p" scale="sm" className="opacity-75">
                 <Trans id="kIKiOK" />
               </Text>
-              <Text as="h3" scale="lg" weight="medium" className="mt-1">
+              <Text as="h3" mt="1" scale="lg" weight="medium">
                 <Trans id="N3Bw7K" />
               </Text>
-              <Stack layout="row" justify="center" gap="4" className="mt-4">
+              <Stack layout="row" justify="center" gap="4" mt="4">
                 <Stack layout="column" align="center" gap="1">
                   <button
                     data-element-id="review-widget-good-experience-button"
@@ -206,7 +208,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
                   >
                     <SmileIcon size={32} />
                   </button>
-                  <Text as="span" scale="sm">
+                  <Text scale="sm">
                     <Trans id="OEEQKT" />
                   </Text>
                 </Stack>
@@ -221,7 +223,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
                   >
                     <FrownIcon size={32} />
                   </button>
-                  <Text as="span" scale="sm">
+                  <Text scale="sm">
                     <Trans id="-f5Tkb" />
                   </Text>
                 </Stack>
@@ -229,13 +231,13 @@ export const ReviewWidget = ({ requestShowTip }) => {
             </Stack>
           )}
           {flag3 ? (
-            <Stack layout="column" align="center" textAlign="center">
+            <Stack textAlign="center" layout="column" align="center">
               <Text as="h3" scale="lg" weight="medium">
                 <Trans id="n8BVEC" />
               </Text>
-              <p className="mt-1 text-sm opacity-75">
+              <Text as="p" mt="1" scale="sm" className="opacity-75">
                 <Trans id="J59eBU" />
-              </p>
+              </Text>
               <a
                 data-element-id="review-widget-ideas-link"
                 onClick={() => {

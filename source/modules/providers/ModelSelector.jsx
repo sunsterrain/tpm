@@ -13,6 +13,7 @@ import * as React from "react";
 import { filterByTitleSearch } from "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 function WidthHeightView({
   className = "",
   width = "18px",
@@ -20,12 +21,11 @@ function WidthHeightView({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
@@ -46,7 +46,7 @@ function WidthHeightView({
           strokeWidth="1.5"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 function callback(...args) {
@@ -82,8 +82,8 @@ function ModelSelector({
       <Stack
         data-element-id="model-select"
         layout="row"
-        fullWidth
         position="relative"
+        fullWidth
       >
         <div className="ps-0.5 absolute start-2 top-1/2 transform -translate-y-1/2 pointer-events-none">
           {found ? (
@@ -101,7 +101,7 @@ function ModelSelector({
           disabled={disabled || 0 === allModels.length}
           className="absolute end-2 top-1/2 transform -translate-y-1/2 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500"
         >
-          <Text as="span" srOnly>
+          <Text srOnly>
             <Trans id="9cUjxN" />
           </Text>
           <WidthHeightView className="w-5 h-5" />
@@ -139,7 +139,7 @@ function ModelSelector({
           width: "var(--input-width)",
         }}
       >
-        <div className="overflow-auto custom-scrollbar">
+        <Stack overflow="auto" scrollbar>
           {items.map((item) => (
             <ComboboxOption
               data-element-id="model-picker-model-item"
@@ -182,13 +182,19 @@ function ModelSelector({
             </ComboboxOption>
           ))}
           {0 === items.length && "" !== text && (
-            <div className="text-center antialiased cursor-default p-2 text-slate-600 dark:text-slate-400">
+            <Stack
+              textAlign="center"
+              antialiased
+              cursor="default"
+              padding="2"
+              className="text-slate-600 dark:text-slate-400"
+            >
               <Trans id="ensdru" />
               {' "'}
               {text}"
-            </div>
+            </Stack>
           )}
-        </div>
+        </Stack>
       </ComboboxOptions>
     </Combobox>
   );

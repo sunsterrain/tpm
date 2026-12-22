@@ -63,12 +63,15 @@ export function PluginPresetDialog({
             })
       }
     >
-      <Text as="p" tone="soft" scale="sm" layout="center" className="mt-2">
+      <Text as="p" mt="2" layout="center" scale="sm" tone="soft">
         <Trans id="S6mBhI" />
       </Text>
-      <form
+      <Stack
+        as="form"
         data-element-id="plugin-preset-form"
-        className="mt-4 flex flex-col gap-3"
+        mt="4"
+        layout="column"
+        gap="3"
         onSubmit={(event) => {
           event.preventDefault();
           if (matches) {
@@ -113,9 +116,14 @@ export function PluginPresetDialog({
           className="max-h-[45vh] overflow-y-auto custom-scrollbar rounded-xl border border-slate-200 dark:border-white/10 divide-y divide-slate-100 dark:divide-white/5"
         >
           {0 === items3.length ? (
-            <div className="text-sm text-center text-slate-500 dark:text-slate-400 py-6">
+            <Stack
+              textSize="sm"
+              textAlign="center"
+              className="text-slate-500 dark:text-slate-400"
+              py="6"
+            >
               <Trans id="uLNH6C" />
-            </div>
+            </Stack>
           ) : null}
           {items3.map((item) => {
             let isChecked = items.includes(item.uuid);
@@ -147,20 +155,14 @@ export function PluginPresetDialog({
                   }}
                 />
                 <PluginIcon plugin={item} size="size6" />
-                <Text as="span" tone="strong" scale="sm" truncate>
+                <Text truncate scale="sm" tone="strong">
                   {item.title}
                 </Text>
               </label>
             );
           })}
         </div>
-        <Stack
-          layout="row"
-          align="center"
-          justify="between"
-          gap="2"
-          className="pt-2"
-        >
+        <Stack layout="row" align="center" justify="between" gap="2" pt="2">
           <div className="text-sm text-slate-500 dark:text-slate-400">
             <Trans
               id="R_3nkY"
@@ -205,7 +207,7 @@ export function PluginPresetDialog({
             </ThemedButton>
           </Stack>
         </Stack>
-      </form>
+      </Stack>
     </AppDialog>
   );
 }

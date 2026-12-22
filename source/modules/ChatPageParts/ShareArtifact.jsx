@@ -19,7 +19,6 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
-import { Button } from "../components/ui/Button.jsx";
 export function ShareArtifact({
   source,
   inputParams,
@@ -194,7 +193,7 @@ export function ShareArtifact({
   return (
     <Stack space="4">
       <div>
-        <Text as="h2" scale="lg" weight="semibold" layout="row" gap="2">
+        <Text as="h2" layout="row" gap="2" scale="lg" weight="semibold">
           <Trans id="P11XmC" />
           {text2 ? (
             <WarningTriangleIcon
@@ -207,7 +206,7 @@ export function ShareArtifact({
             />
           ) : null}
         </Text>
-        <Text as="p" tone="grayMuted" scale="sm" className="mt-1">
+        <Text as="p" mt="1" scale="sm" tone="grayMuted">
           {value ? <Trans id="zSQM3H" /> : <Trans id="aoLbaE" />}
         </Text>
       </div>
@@ -216,10 +215,10 @@ export function ShareArtifact({
         <Stack space="3">
           <div>
             <FieldLabel
+              className="mb-1.5"
+              layout="block"
               scale="sm"
               weight="medium"
-              layout="block"
-              className="mb-1.5"
             >
               <Trans id="6YtxFj" />
             </FieldLabel>
@@ -235,10 +234,10 @@ export function ShareArtifact({
           </div>
           <div>
             <FieldLabel
+              className="mb-1.5"
+              layout="block"
               scale="sm"
               weight="medium"
-              layout="block"
-              className="mb-1.5"
             >
               <Trans id="Nu4oKW" />
             </FieldLabel>
@@ -260,22 +259,12 @@ export function ShareArtifact({
       {value ? (
         <Stack space="4">
           <div>
-            <Stack
-              layout="row"
-              align="center"
-              justify="between"
-              className="mb-1.5"
-            >
+            <Stack layout="row" align="center" justify="between" mb="1.5">
               <FieldLabel scale="sm" weight="medium">
                 <Trans id="UmPgGd" />
               </FieldLabel>
               {flag3 ? (
-                <Text
-                  as="span"
-                  tone="success"
-                  scale="xs"
-                  className="dark:text-green-400"
-                >
+                <Text scale="xs" tone="success" className="dark:text-green-400">
                   <Trans id="6V3Ea3" />
                 </Text>
               ) : null}
@@ -301,17 +290,16 @@ export function ShareArtifact({
             </Stack>
           </div>
           {showManageSharedLinks ? (
-            <Text as="p" tone="grayMuted" scale="sm">
+            <Text as="p" scale="sm" tone="grayMuted">
               <Trans
                 id="n6LZjg"
                 components={{
                   0: (
-                    <Button
+                    <button
                       data-element-id="share-artifact-manage-shared-links-button"
                       type="button"
                       onClick={handleClick}
-                      variant="link"
-                      weight="semibold"
+                      className="font-semibold text-blue-500 hover:underline"
                     />
                   ),
                 }}
@@ -352,15 +340,14 @@ export function ShareArtifact({
           {flag2 && showManageSharedLinks ? (
             <ReactJsxRuntime.Fragment>
               {" "}
-              <Button
+              <button
                 type="button"
                 data-element-id="share-artifact-error-manage-shared-links-button"
                 onClick={handleClick}
-                variant="linkSoft"
-                weight="semibold"
+                className="font-semibold text-blue-600 hover:underline dark:text-blue-400"
               >
                 <Trans id="2Q43sq" />
-              </Button>
+              </button>
             </ReactJsxRuntime.Fragment>
           ) : null}
         </div>

@@ -11,7 +11,7 @@ import JsCookieJsCookie from "js-cookie";
 import { PluginsShareJsonCopyButtonView } from "./PluginsShareJsonCopyButtonView.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { PrimaryButton } from "../components/common/PrimaryButton.jsx";
 export function PluginsShareLinkButtonView({
   plugin,
   onOpenManageSharedLinks,
@@ -93,72 +93,56 @@ export function PluginsShareLinkButtonView({
       ) : (
         <div>
           {isMissing ? (
-            <div className="mt-2">
+            <Stack mt="2">
               <FeatureUpgradeNotice />
-            </div>
+            </Stack>
           ) : (
-            <Stack textAlign="center" weight="semibold" className="text-lg">
+            <Stack textSize="lg" weight="semibold" textAlign="center">
               <Trans id="2_52pb" />
             </Stack>
           )}
-          <div className="my-4">
-            <Stack layout="grid" align="center" gap="4" className="grid-cols-2">
+          <Stack my="4">
+            <Stack layout="grid" columns="2" align="center" gap="4">
               <Stack layout="row" align="center" justify="end">
-                <Button
+                <PrimaryButton
                   data-element-id="plugins-share-link-button"
                   disabled={flag || isMissing}
                   onClick={handleClick}
-                  variant="primary"
-                  rounded="md"
-                  weight="medium"
-                  layout="inlineRow"
-                  gap="space1"
-                  focusRing
-                  scale="sm"
-                  padding="md"
                 >
                   <CloudIcon className="h-5 w-5" />
                   <span>
                     <Trans id="WNypG5" />
                   </span>
-                </Button>
+                </PrimaryButton>
               </Stack>
               <div>
                 <Trans id="xGQeda" />
               </div>
               <Stack layout="row" align="center" justify="end">
-                <Button
+                <PrimaryButton
                   data-element-id="plugins-share-json-button"
                   disabled={flag || isMissing}
                   onClick={() => setFlag2(true)}
-                  variant="primary"
-                  rounded="md"
-                  weight="medium"
-                  layout="inlineRow"
-                  gap="space1"
-                  focusRing
-                  scale="sm"
-                  padding="md"
                 >
                   <JsonFileIcon className="h-5 w-5" />
                   <span>
                     <Trans id="B2Zb_F" />
                   </span>
-                </Button>
+                </PrimaryButton>
               </Stack>
               <div>
                 <Trans id="nntTLt" />
               </div>
             </Stack>
-          </div>
+          </Stack>
         </div>
       )}
       {text ? (
         <Stack
           textSize="sm"
-          textAlign="center"
           weight="semibold"
           className="text-red-500"
+          textAlign="center"
         >
           {text}
         </Stack>

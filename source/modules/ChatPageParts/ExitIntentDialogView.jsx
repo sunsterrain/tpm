@@ -8,7 +8,6 @@ import { Trans } from "@lingui/react";
 import { OnVerifyRefreshKeyView } from "./OnVerifyRefreshKeyView.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
 export function ExitIntentDialogView({ open, setOpen }) {
   let [value, setValue] = React.useState(""),
     [flag, setFlag] = React.useState(false),
@@ -92,7 +91,7 @@ export function ExitIntentDialogView({ open, setOpen }) {
           }}
         />
       </Text>
-      <Stack textSize="sm" textAlign="center" className="my-4">
+      <Stack my="4" textAlign="center" textSize="sm">
         <Trans
           id="pODLm6"
           components={{
@@ -120,32 +119,24 @@ export function ExitIntentDialogView({ open, setOpen }) {
             required={true}
           />
         </div>
-        <Button
+        <button
           data-element-id="exit-intent-subscribe-button"
-          variant="primaryFlat"
-          rounded="md"
-          weight="semibold"
-          fullWidth
-          focusRing
-          scale="base"
-          padding="md"
-          align="center"
-          className="mt-4 focus:ring-blue-500"
+          className="w-full px-4 py-2 mt-4 text-base font-semibold text-center text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
           type="submit"
           disabled={flag || (flag2 && !text)}
         >
           {flag ? <Trans id="GDNcGc" /> : <Trans id="qmm0gd" />}
-        </Button>
+        </button>
         {open && flag2 ? (
-          <div className="mt-4">
+          <Stack mt="4">
             <OnVerifyRefreshKeyView
               onVerify={setText}
               refreshKey={refreshKey}
             />
-          </div>
+          </Stack>
         ) : null}
       </form>
-      <div className="text-xs text-center my-2 text-gray-500">
+      <Stack textSize="xs" textAlign="center" my="2" className="text-gray-500">
         <Trans
           id="qKRCLC"
           components={{
@@ -153,7 +144,7 @@ export function ExitIntentDialogView({ open, setOpen }) {
             1: <br />,
           }}
         />
-      </div>
+      </Stack>
     </AppDialog>
   );
 }

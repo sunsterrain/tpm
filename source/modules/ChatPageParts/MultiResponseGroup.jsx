@@ -21,6 +21,8 @@ import { ResponseItem } from "./ResponseItem.jsx";
 import { ResponseDeltaMessageView } from "./ResponseDeltaMessageView.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { RedCornerDot } from "../components/common/RedCornerDot.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function MultiResponseGroup({
   getModelInfo,
   lookupPluginByCallParam,
@@ -311,18 +313,19 @@ export function MultiResponseGroup({
                     responseID: items[0].id,
                   }));
           }}
-          weight="medium"
           layout="inlineCenter"
           gap="2"
           scale="sm"
-          className="text-gray-500 hover:text-gray-700 dark:text-white/80 dark:hover:text-white/100 ps-2"
+          className="text-gray-500"
+          weight="medium"
+          extraClassName="hover:text-gray-700 dark:text-white/80 dark:hover:text-white/100 ps-2"
         >
           {S ? (
             <span>
               <Trans id="4naYOx" />
             </span>
           ) : (
-            <Text as="span" layout="rowStart" className="ms-2">
+            <Text layout="rowStart" className="ms-2">
               {items.map((item) => (
                 <span
                   className={joinClassNames(
@@ -415,9 +418,7 @@ export function MultiResponseGroup({
                         defaultURL={value3[item.id]?.iconUrl}
                       />
                     )}
-                    {item.error ? (
-                      <span className="w-2 h-2 rounded-full absolute bg-red-500 bottom-0 end-0" />
-                    ) : null}
+                    {item.error ? <RedCornerDot /> : null}
                     {record[item.id] ? (
                       <span className="w-2 h-2 rounded-full absolute bg-green-500 bottom-0 end-0 animate-pulse" />
                     ) : null}
@@ -529,7 +530,7 @@ export function MultiResponseGroup({
                 maxWidth: contentWidth,
               }}
             >
-              <div className="text-xs pt-4 text-gray-500 px-2">
+              <Stack textSize="xs" pt="4" className="text-gray-500" px="2">
                 <InfoCircleIcon className="inline w-4 h-4 me-1 text-green-500" />
                 <Trans
                   id="HHtxz6"
@@ -537,7 +538,7 @@ export function MultiResponseGroup({
                     0: items.length,
                   }}
                 />
-              </div>
+              </Stack>
             </div>
           )}
           {items.length > 1 ? (
@@ -588,9 +589,18 @@ export function MultiResponseGroup({
               )}
             </div>
           ) : null}
-          <div
+          <Stack
             ref={divRef}
-            className="block sm:flex items-stretch justify-start gap-4 py-4 px-2 sm:px-4 pb-20 overflow-x-auto no-scrollbar"
+            className="block sm:flex"
+            align="stretch"
+            justify="start"
+            gap="4"
+            py="4"
+            px="2"
+            pxSm="4"
+            pb="20"
+            overflow="xAuto"
+            extraClassName="no-scrollbar"
             style={{
               paddingLeft: `max(calc((100% - ${contentWidth}px)/2), 5px)`,
               paddingRight: `max(calc((100% - ${contentWidth}px)/2), 5px)`,
@@ -664,7 +674,7 @@ export function MultiResponseGroup({
                 key={item.id}
               />
             ))}
-          </div>
+          </Stack>
         </ReactJsxRuntime.Fragment>
       ) : (
         <div>
@@ -681,14 +691,18 @@ export function MultiResponseGroup({
             key={response.id}
           />
           {response.error ? (
-            <div
+            <Stack
               style={{
                 maxWidth: contentWidth,
               }}
-              className="text-red-500 text-sm font-medium mt-4 mx-auto"
+              className="text-red-500"
+              textSize="sm"
+              weight="medium"
+              mt="4"
+              mx="auto"
             >
               {response.error}
-            </div>
+            </Stack>
           ) : null}
         </div>
       )}

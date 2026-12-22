@@ -9,6 +9,7 @@ import {
 import { getProviderTools } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { IconTile } from "../components/common/IconTile.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function WebsearchCallsBlockView({ calls }) {
   let { i18n, _: _ } = useLingui(),
@@ -19,7 +20,7 @@ export function WebsearchCallsBlockView({ calls }) {
       (item) => "PROVIDER_WEB_SEARCH" === item.providerToolID,
     ) || null;
   return (
-    <div data-element-id="websearch-calls-block" className="mb-2">
+    <Stack data-element-id="websearch-calls-block" mb="2">
       {items.map((item, index) => {
         let description2 =
             "string" == typeof item?.description ? item.description : "",
@@ -118,32 +119,32 @@ export function WebsearchCallsBlockView({ calls }) {
             justify="start"
             gap="2"
             fullWidth
-            className="mb-2"
+            mb="2"
             key={item?.id || `${index}:${query2 || description2}`}
           >
-            <div className="w-5 h-5 bg-gray-200 rounded-md flex-none flex items-center justify-center text-gray-500 transition-all group dark:bg-gray-700 overflow-hidden">
+            <IconTile>
               <PluginIcon size="extra-small" plugin={found} />
-            </div>
+            </IconTile>
             <Stack
+              textSize="xs"
+              className="text-slate-600 dark:text-slate-400"
+              truncate
+              fullWidth
               layout="row"
               align="center"
               justify="start"
               gap="2"
-              fullWidth
-              textSize="xs"
-              className="text-slate-600 dark:text-slate-400 truncate"
             >
-              <Text as="span" weight="semibold">
+              <Text weight="semibold">
                 {found?.title || <Trans id="waaE9P" />}
               </Text>
               <Text
-                as="span"
                 style={{
                   fontFeatureSettings: "tnum",
                   fontVariantNumeric: "tabular-nums",
                 }}
-                truncate
                 italic
+                truncate
               >
                 {value}
               </Text>
@@ -151,6 +152,6 @@ export function WebsearchCallsBlockView({ calls }) {
           </Stack>
         );
       })}
-    </div>
+    </Stack>
   );
 }

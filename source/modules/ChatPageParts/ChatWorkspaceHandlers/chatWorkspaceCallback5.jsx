@@ -4,7 +4,6 @@ import { toast } from "react-hot-toast";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { Trans } from "@lingui/react";
-import { Button } from "../../components/ui/Button.jsx";
 import { format } from "date-fns";
 export async function chatWorkspaceCallback5(
   { chatStoreRef, serverHostConfig },
@@ -26,23 +25,15 @@ export async function chatWorkspaceCallback5(
           align="center"
           justify="between"
           gap="2"
-          weight="semibold"
           className="text-red-500"
+          weight="semibold"
         >
-          <Text as="span" scale="sm">
+          <Text scale="sm">
             <Trans id="p6dT0Z" />
           </Text>
-          <Button
+          <button
             data-element-id="export-copy-json-button"
-            variant="primary"
-            rounded="md"
-            weight="medium"
-            layout="inlineRow"
-            gap="2"
-            focusRing
-            scale="sm"
-            padding="compact"
-            wrap="nowrap"
+            className="whitespace-nowrap inline-flex items-center px-3 py-1.5 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
             onClick={() => {
               navigator.clipboard.writeText(JSON.stringify(value3));
               toast.dismiss(value5.id);
@@ -50,7 +41,7 @@ export async function chatWorkspaceCallback5(
             }}
           >
             <Trans id="kjMqSj" />
-          </Button>
+          </button>
         </Stack>
       ));
     } catch (error) {

@@ -11,9 +11,7 @@ import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Field } from "../components/ui/Field.jsx";
 export function ProviderFormField({
   provider,
   settings,
@@ -66,33 +64,29 @@ export function ProviderFormField({
           layout="row"
           align="center"
           gap="3"
-          className="py-2"
+          py="2"
           key={setting.name}
         >
           <Stack layout="column" grow>
-            <FieldLabel
+            <label
               htmlFor={provider.id + setting.name}
-              tone="strong"
-              scale="sm"
-              weight="semibold"
-              leading="5"
-              className="antialiased"
+              className="antialiased text-sm font-semibold text-slate-900 leading-5 dark:text-white"
             >
               {handleI18nText({
                 i18n,
                 text: setting.label,
               })}
               {required ? (
-                <Text as="span" tone="error" className="ms-1">
+                <Text tone="error" className="ms-1">
                   *
                 </Text>
               ) : null}
-            </FieldLabel>
+            </label>
             {setting.description ? (
               <Text
                 as="p"
-                tone="body"
                 scale="xs"
+                tone="body"
                 className="leading-5 text-balance"
               >
                 {handleI18nText({
@@ -124,14 +118,9 @@ export function ProviderFormField({
         layout="column"
         key={setting.name}
       >
-        <FieldLabel
+        <label
           htmlFor={provider.id + setting.name}
-          tone="strong"
-          scale="sm"
-          weight="semibold"
-          gap="2"
-          leading="5"
-          className="flex items-center antialiased"
+          className="flex items-center gap-2 antialiased text-sm font-semibold text-slate-900 leading-5 dark:text-white"
         >
           <span>
             {handleI18nText({
@@ -139,7 +128,7 @@ export function ProviderFormField({
               text: setting.label,
             })}
             {required ? (
-              <Text as="span" tone="error" className="ms-1">
+              <Text tone="error" className="ms-1">
                 *
               </Text>
             ) : null}
@@ -162,9 +151,9 @@ export function ProviderFormField({
               <ExternalLinkIcon width={14} height={14} />
             </a>
           ) : null}
-        </FieldLabel>
+        </label>
         {setting.description ? (
-          <Text as="p" tone="body" scale="xs" className="leading-5">
+          <Text as="p" scale="xs" tone="body" className="leading-5">
             {handleI18nText({
               i18n,
               text: setting.description,
@@ -173,7 +162,7 @@ export function ProviderFormField({
         ) : null}
         {isMissing ? (
           <div className="mt-2 rounded-xl h-11 w-full overflow-hidden text-start cursor-text bg-slate-200/60 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 text-base dark:placeholder:text-slate-400 px-3 focus:ring-blue-600 focus:ring-2 grow border-none focus:ring-inset py-2 border border-gray-300  sm:text-sm dark:border-gray-500 dark:bg-zinc-700  flex items-center gap-2 min-w-0">
-            <Text as="span" dir="ltr" truncate>
+            <Text dir="ltr" truncate>
               {maskSecretResult}
             </Text>
             {isMissing2 ? (
@@ -202,20 +191,13 @@ export function ProviderFormField({
             ) : null}
           </div>
         ) : (
-          <Stack layout="row" gap="2" className="mt-2">
-            <Field
-              as="input"
+          <Stack mt="2" layout="row" gap="2">
+            <input
               dir="ltr"
               data-element-id="provider-settings-form-field-input"
               id={provider.id + setting.name}
               ref={autoFocus2 ? ref : null}
-              variant="inset"
-              rounded="xl"
-              layout="plain"
-              padding="x4"
-              fullWidth
-              text="sm"
-              className="h-11 placeholder:opacity-50"
+              className="px-4 h-11 grow w-full text-sm bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-slate-400 placeholder:opacity-50 focus:ring-blue-600 focus:ring-2 focus:ring-inset border-none rounded-xl disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 "
               value={value2}
               onChange={(event) =>
                 callback({

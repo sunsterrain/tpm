@@ -30,14 +30,27 @@ export function LandingHero({
         <div className="absolute left-1/2 top-48 h-72 w-full max-w-4xl -translate-x-1/2 rounded-full bg-blue-400/20 blur-3xl" />
       </div>
       <div className="mx-auto max-w-4xl">
-        <div className="mx-auto flex w-fit items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-sm font-medium text-slate-700 shadow-sm ring-1 ring-slate-200 backdrop-blur">
+        <Stack
+          mx="auto"
+          layout="row"
+          fitWidth
+          align="center"
+          gap="2"
+          rounded="full"
+          className="bg-white/80"
+          px="3"
+          py="1"
+          textSize="sm"
+          weight="medium"
+          extraClassName="text-slate-700 shadow-sm ring-1 ring-slate-200 backdrop-blur"
+        >
           <span className="h-2 w-2 shrink-0 rounded-full bg-gradient-to-r from-[#3c4cfb] via-[#a272f4] to-[#79c1f9]" />
           {intro ||
             _({
               id: "8rNn0K",
             })}
-        </div>
-        <div className="mt-6">
+        </Stack>
+        <Stack mt="6">
           {title2 || (
             <h1 className="text-[length:clamp(2.25rem,11vw,3rem)] leading-[1.1] sm:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900">
               <Trans
@@ -57,15 +70,15 @@ export function LandingHero({
               />
             </h1>
           )}
-        </div>
-        <div className="mt-5 sm:mt-6">
+        </Stack>
+        <Stack mt="5" mtSm="6">
           {description || (
             <p className="mx-auto max-w-2xl text-lg sm:text-xl text-slate-600 text-balance">
               <Trans id="ppDL3t" />
             </p>
           )}
-        </div>
-        <Stack layout="column" align="center" gap="3" className="mt-8 sm:mt-10">
+        </Stack>
+        <Stack mt="8" mtSm="10" layout="column" align="center" gap="3">
           <ThemedButton
             data-element-id="landing-hero-buy-license-button"
             id="main-buy-license-button"
@@ -85,17 +98,19 @@ export function LandingHero({
             <Trans
               id="dgZ_yu"
               components={{
-                0: <Text as="span" tone="error" weight="semibold" />,
+                0: <Text weight="semibold" tone="error" />,
               }}
             />
           </Text>
         </Stack>
         <Stack
+          mt="8"
           layout="column"
+          responsiveRow
           align="center"
           justify="center"
           gap="2"
-          className="mt-8 sm:flex-row sm:gap-3"
+          gapSm="3"
         >
           <img
             decoding="async"
@@ -115,15 +130,36 @@ export function LandingHero({
           </Text>
         </Stack>
       </div>
-      <ul className="mx-auto mt-14 sm:mt-16 grid max-w-6xl grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-2xl bg-slate-200 ring-1 ring-slate-200 shadow-sm">
+      <Stack
+        as="ul"
+        mx="auto"
+        mt="14"
+        mtSm="16"
+        layout="grid"
+        className="max-w-6xl"
+        columns="1"
+        columnsSm="2"
+        columnsLg="4"
+        gap="px"
+        overflow="hidden"
+        rounded="2xl"
+        extraClassName="bg-slate-200 ring-1 ring-slate-200 shadow-sm"
+      >
         {(
           benefits ||
           landingBenefitMessages.map((landingBenefitMessage) =>
             i18n._(landingBenefitMessage),
           )
         ).map((item) => (
-          <li
-            className="flex items-start gap-3 bg-white p-4 sm:p-5 text-start"
+          <Stack
+            as="li"
+            layout="row"
+            align="start"
+            gap="3"
+            className="bg-white"
+            padding="4"
+            paddingSm="5"
+            textAlign="start"
             key={item}
           >
             <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-600 ring-1 ring-blue-100">
@@ -132,12 +168,12 @@ export function LandingHero({
             <span className="text-[15px] leading-6 font-medium text-slate-700">
               {item}
             </span>
-          </li>
+          </Stack>
         ))}
-      </ul>
-      <div className="mt-14 sm:mt-16">
+      </Stack>
+      <Stack mt="14" mtSm="16">
         <IncludeDarkModeView />
-      </div>
+      </Stack>
       <GradientBackdrop className="mt-10 sm:mt-14" />
     </section>
   );

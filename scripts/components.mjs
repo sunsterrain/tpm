@@ -8,8 +8,10 @@
 //    tokens are used up, and whatever is left stays in `className`:
 //      <button className="bg-blue-600 ... rounded-full px-4 py-2 gap-2" onClick={f}>
 //        ->  <Button variant="primary" size="md" rounded="full" className="gap-2" onClick={f}>
-//    The primitive writes the same class tokens back out. The token SET is identical; the ORDER of tokens inside
-//    the class attribute can change (CSS does not depend on it).
+//    The primitive writes the same class tokens back out in the order the props are written (ui/ordered.js), and an
+//    element only becomes a primitive when its class attribute comes back token for token in the original order:
+//    options are used where their tokens sit together in the option's own order, and what lies between them stays
+//    in `className` / `extraClassName`.
 // 2. Feature components: the same element (same tag, same class string, same data-element-id) used in at least two
 //    places. These keep one name, taken from scripts/components.json when it lists the shape, otherwise from the
 //    data-element-id, and live in components/<Feature>/. A shape used once is not a component: it is written
@@ -65,46 +67,109 @@ export function loadSpec(specPath = defaultSpec) {
   return spec;
 }
 
-// Which props reproduce this class string on this primitive, or null when it does not fit.
+// The class string stays in the order it was written. An option is used only where all its tokens sit next to each
+// other in the option's own order; what is left between and around the options is kept as plain class runs. A call
+// site writes its props in that same sequence and the primitive joins them in the order it receives them, so the
+// rendered class attribute is the original string, token for token.
+const MAX_RUNS = 2; // className and extraClassName
+export const REST_PROPS = ["className", "extraClassName"];
+
+const findRun = (have, taken, tokens) => {
+  for (let i = 0; i + tokens.length <= have.length; i++) if (tokens.every((x, j) => taken[i + j] === null && have[i + j] === x)) return i;
+  return -1;
+};
+const runsOf = (taken) => {
+  let runs = 0;
+  taken.forEach((x, i) => { if (x === null && (i === 0 || taken[i - 1] !== null)) runs++; });
+  return runs;
+};
+
+// seq: [{ axis, name } | { rest: "tokens" }] in class order, or null when the primitive does not fit.
 export function cover(primitive, className) {
   const have = tokensOf(className);
   if (new Set(have).size !== have.length) return null;
-  const left = new Set(have);
-  const props = [];
+  const taken = new Array(have.length).fill(null);
+  const picks = [];
   for (const { axis, options } of primitive.axisList) {
-    const pick = options.find((o) => o.tokens.every((x) => left.has(x)));
-    if (!pick) continue;
-    for (const x of pick.tokens) left.delete(x);
-    props.push([axis, pick.name]);
+    for (const o of options) {
+      const at = findRun(have, taken, o.tokens);
+      if (at < 0) continue;
+      o.tokens.forEach((_, j) => (taken[at + j] = picks.length));
+      picks.push({ axis, name: o.name, size: o.tokens.length });
+      break;
+    }
   }
-  const covered = have.length - left.size;
+  // more separate leftover runs than there are class props: give the smallest options back
+  while (runsOf(taken) > MAX_RUNS) {
+    const drop = picks.reduce((m, x, i) => (x && (m < 0 || x.size < picks[m].size) ? i : m), -1);
+    taken.forEach((x, i) => { if (x === drop) taken[i] = null; });
+    picks[drop] = null;
+  }
+  const seq = [];
+  for (let i = 0; i < have.length; ) {
+    if (taken[i] === null) {
+      let j = i;
+      while (j < have.length && taken[j] === null) j++;
+      seq.push({ rest: have.slice(i, j).join(" ") });
+      i = j;
+    } else {
+      const k = taken[i];
+      seq.push({ axis: picks[k].axis, name: picks[k].name });
+      while (i < have.length && taken[i] === k) i++;
+    }
+  }
+  const left = taken.filter((x) => x === null).length;
+  const covered = have.length - left;
   if (covered < (primitive.minCovered ?? 1)) return null;
-  if (primitive.full && left.size) return null;
+  if (primitive.full && left) return null;
   if (covered / have.length < (primitive.minRatio ?? 0)) return null;
-  return { props, rest: have.filter((x) => left.has(x)).join(" ") };
+  const rest = seq.filter((x) => x.rest !== undefined).map((x) => x.rest).join(" ");
+  return { seq, props: seq.filter((x) => x.axis).map((x) => [x.axis, x.name]), rest };
 }
 
+// The attributes of a cover, in class order: [name, value] with value true for a bare boolean prop.
+export function attrsOf(seq) {
+  let run = 0;
+  return seq.map((x) => (x.axis ? [x.axis, x.name === "true" ? true : x.name] : [REST_PROPS[run++], x.rest]));
+}
+
+export const ORDERED_SOURCE = `// Class names in the order the props were written, so a call site reads like the class attribute it replaced.
+// \`axes\` maps a prop name to its class tokens: a string for a flag, an object for a choice. Props that are
+// not in \`axes\` are returned untouched in \`rest\`.
+export function ordered(props, axes) {
+  const names = [];
+  const rest = {};
+  for (const [key, value] of Object.entries(props)) {
+    if (key === "className" || key === "extraClassName") names.push(value);
+    else if (!Object.hasOwn(axes, key)) rest[key] = value;
+    else if (typeof axes[key] === "string") {
+      if (value) names.push(axes[key]);
+    } else names.push(axes[key][value]);
+  }
+  return { className: names.filter(Boolean).join(" "), rest };
+}
+`;
+
 function primitiveSource(p) {
-  const lines = [`import { cx } from "./cx.js";`, ""];
-  const parts = [];
+  const lines = [`import { ordered } from "./ordered.js";`, ""];
+  const entries = [];
   for (const { axis, options } of p.axisList) {
     const bool = options.length === 1 && options[0].name === "true";
     if (bool) {
-      parts.push(`${axis} && ${JSON.stringify(options[0].tokens.join(" "))}`);
+      entries.push(`  ${axis}: ${JSON.stringify(options[0].tokens.join(" "))},`);
       continue;
     }
     lines.push(`const ${constName(axis)} = {`);
     for (const o of [...options].sort((a, b) => a.name.localeCompare(b.name))) lines.push(`  ${/^[A-Za-z_$][\w$]*$/.test(o.name) ? o.name : JSON.stringify(o.name)}: ${JSON.stringify(o.tokens.join(" "))},`);
     lines.push(`};`, "");
-    parts.push(`${constName(axis)}[${axis}]`);
+    entries.push(`  ${axis}: ${constName(axis)},`);
   }
-  const names = [...p.axisList.map((a) => a.axis), "className"];
   const as = p.tags.length > 1;
+  lines.push(`const AXES = {`, ...entries, `};`, "");
   lines.push(
-    `export function ${p.name}({ ${as ? `as: Tag = ${JSON.stringify(p.tags[0])}, ` : ""}${names.join(", ")}, ...props }) {`,
-    `  return (`,
-    `    <${as ? "Tag" : p.tags[0]} className={cx(${[...parts, "className"].join(", ")})} {...props} />`,
-    `  );`,
+    `export function ${p.name}({ ${as ? `as: Tag = ${JSON.stringify(p.tags[0])}, ` : ""}...props }) {`,
+    `  const { className, rest } = ordered(props, AXES);`,
+    `  return <${as ? "Tag" : p.tags[0]} className={className} {...rest} />;`,
     `}`,
     "",
   );
@@ -147,11 +212,22 @@ export function countShapes(sources) {
 // The shapes that become feature components: used 2+ times and named by hand (table) or by data-element-id.
 export function planShared(counts, table, spec) {
   const byTable = new Map(table.map((c) => [c.tag + "\0" + c.className + "\0" + (c.attrs?.["data-element-id"] ?? ""), c]));
+  // A table entry without an id names the class string itself: every use counts, whatever data-element-id it carries
+  // (the call site keeps its own id and the component passes it on).
+  const byClass = new Map();
+  for (const s of counts.values()) byClass.set(s.tag + "\0" + s.cls, (byClass.get(s.tag + "\0" + s.cls) || 0) + s.uses);
+  const all = new Map(counts);
+  for (const c of table) {
+    if (c.attrs?.["data-element-id"] !== undefined) continue;
+    const key = [c.tag, c.className, ""].join("\0");
+    if (!all.has(key) && (byClass.get(c.tag + "\0" + c.className) || 0) >= 2) all.set(key, { tag: c.tag, cls: c.className, id: null, uses: 0 });
+  }
   const names = new Set();
   const plan = new Map();
-  for (const key of [...counts.keys()].sort()) {
-    const s = counts.get(key);
-    if (s.uses < 2) continue;
+  for (const key of [...all.keys()].sort()) {
+    const s = all.get(key);
+    const uses = s.id === null ? byClass.get(s.tag + "\0" + s.cls) || 0 : s.uses;
+    if (uses < 2) continue;
     // a shape is only worth a name of its own when a primitive cannot carry it whole
     const fits = rendered(spec, s);
     if (fits && !fits.rest) continue; // a primitive carries it whole; the call site just adds the id
@@ -174,10 +250,15 @@ export function featureOf(name, features) {
 }
 
 // The attributes a shape carries once it is a component: data-element-id and the primitive props / class.
+// The class string a cover writes out: what the primitive would join, option by option, in sequence.
+export function classesOf(primitive, seq) {
+  return seq.map((x) => (x.axis ? primitive.axisList.find((a) => a.axis === x.axis).options.find((o) => o.name === x.name).tokens.join(" ") : x.rest)).join(" ");
+}
 function rendered(spec, s) {
   for (const p of spec.byTag.get(s.tag) || []) {
     const c = cover(p, s.cls);
-    if (c) return { primitive: p, ...c };
+    // belt and braces: a cover that would not write the very same class string is not used
+    if (c && classesOf(p, c.seq) === tokensOf(s.cls).join(" ")) return { primitive: p, ...c };
   }
   return null;
 }
@@ -189,9 +270,8 @@ export function componentSource(spec, shared) {
     const fixed = [];
     if (s.id !== null) fixed.push(lit("data-element-id", s.id));
     if (r) {
-      for (const [axis, name] of r.props) fixed.push(name === "true" ? axis : lit(axis, name));
-      if (r.rest) fixed.push(lit("className", r.rest));
-      if (r.primitive.tags.length > 1) fixed.unshift(lit("as", s.tag));
+      for (const [name, value] of attrsOf(r.seq)) fixed.push(value === true ? name : lit(name, value));
+      if (s.tag !== r.primitive.tags[0]) fixed.unshift(lit("as", s.tag));
       out.push({ name: s.name, uses: r.primitive.name, body: `export function ${s.name}(props) {\n  return <${r.primitive.name} ${fixed.join(" ")} {...props} />;\n}\n` });
     } else {
       fixed.push(lit("className", s.cls));
@@ -216,31 +296,30 @@ export function componentise(code, relFile, ctx) {
       const s = shapeOf(open);
       if (!s) return;
       if (open.attributes.some((a) => t.isJSXSpreadAttribute(a))) return void stats.skipped++;
-      const shared = plan.get(shapeKey(s));
-      let name, from, props = [], rest = null;
+      // an exact match (class and id) wins; otherwise a component named for the class alone takes the element and its id
+      const shared = plan.get(shapeKey(s)) || (s.id !== null ? plan.get(shapeKey({ ...s, id: null })) : undefined);
+      let name, from, seq = null;
       if (shared) {
         name = shared.name;
         from = `${featureOf(name, ctx.features)}/${name}`;
-        open.attributes = open.attributes.filter((a) => a !== attrNamed(open, "className") && a !== attrNamed(open, "data-element-id"));
+        open.attributes = open.attributes.filter((a) => a !== attrNamed(open, "className") && !(shared.id !== null && a === attrNamed(open, "data-element-id")));
         // a shared component carries its own data-element-id; an element that had none stays the same
       } else {
         const r = rendered(spec, s);
         if (!r) return;
         name = r.primitive.name;
         from = `${UI_DIR}/${name}`;
-        props = r.props;
-        rest = r.rest;
+        seq = r.seq;
       }
       if (p.scope.hasBinding(name) || p.scope.hasGlobal(name) || p.scope.hasReference(name)) if (!imports.has(name)) return void stats.skipped++;
       if (imports.has(name) && imports.get(name).from !== from) return void stats.skipped++;
       if (!shared) {
         const cls = attrNamed(open, "className");
         const at = open.attributes.indexOf(cls);
-        const made = props.map(([axis, option]) => t.jsxAttribute(t.jsxIdentifier(axis), option === "true" ? null : t.stringLiteral(option)));
-        if (rest) made.push(t.jsxAttribute(t.jsxIdentifier("className"), t.stringLiteral(rest)));
+        const made = attrsOf(seq).map(([attr, value]) => t.jsxAttribute(t.jsxIdentifier(attr), value === true ? null : t.stringLiteral(value)));
         open.attributes.splice(at, 1, ...made);
         const tagName = open.name.name;
-        if (spec.primitives.find((x) => x.name === name).tags.length > 1) open.attributes.unshift(t.jsxAttribute(t.jsxIdentifier("as"), t.stringLiteral(tagName)));
+        if (tagName !== spec.primitives.find((x) => x.name === name).tags[0]) open.attributes.unshift(t.jsxAttribute(t.jsxIdentifier("as"), t.stringLiteral(tagName)));
         stats.primitives++;
       } else stats.shared++;
       open.name = t.jsxIdentifier(name);
@@ -301,7 +380,7 @@ export function componentsDir(dir, tablePath = defaultTable, specPath = defaultS
     total.components++;
   }
   fs.mkdirSync(path.join(dir, COMPONENT_DIR, UI_DIR), { recursive: true });
-  fs.writeFileSync(path.join(dir, COMPONENT_DIR, UI_DIR, "cx.js"), `// Join class names, skipping empty ones.\nexport const cx = (...names) => names.filter(Boolean).join(" ");\n`);
+  fs.writeFileSync(path.join(dir, COMPONENT_DIR, UI_DIR, "ordered.js"), ORDERED_SOURCE);
   for (const p of spec.primitives) {
     if (!ctx.used.has(`${UI_DIR}/${p.name}`)) continue;
     fs.writeFileSync(path.join(dir, COMPONENT_DIR, UI_DIR, p.name + ".jsx"), primitiveSource(p));

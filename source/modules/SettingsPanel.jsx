@@ -161,80 +161,35 @@ function DocumentSpeakerIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
-        <path
-          d="M14.25 6.7083V4.25C14.25 3.145 13.355 2.25 12.25 2.25H4.75C3.645 2.25 2.75 3.145 2.75 4.25V13.25C2.75 14.355 3.645 15.25 4.75 15.25"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
-        <path
-          d="M8.25 11.75H10.25L13.25 9.5V17L10.25 14.75H8.25C7.698 14.75 7.25 14.302 7.25 13.75V12.75C7.25 12.198 7.698 11.75 8.25 11.75Z"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
-        <path
-          d="M15.75 10.813C16.507 11.358 17 12.246 17 13.25C17 14.254 16.507 15.142 15.75 15.687"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
-        <path
-          d="M5.75 5.25H11.25"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
-        <path
-          d="M5.75 8.25H9"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
+        <StrokePath d="M14.25 6.7083V4.25C14.25 3.145 13.355 2.25 12.25 2.25H4.75C3.645 2.25 2.75 3.145 2.75 4.25V13.25C2.75 14.355 3.645 15.25 4.75 15.25" />
+        <StrokePath d="M8.25 11.75H10.25L13.25 9.5V17L10.25 14.75H8.25C7.698 14.75 7.25 14.302 7.25 13.75V12.75C7.25 12.198 7.698 11.75 8.25 11.75Z" />
+        <StrokePath d="M15.75 10.813C16.507 11.358 17 12.246 17 13.25C17 14.254 16.507 15.142 15.75 15.687" />
+        <StrokePath d="M5.75 5.25H11.25" />
+        <StrokePath d="M5.75 8.25H9" />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 var LinguiCoreAlias = LinguiCore;
 var DateFns = DateFnsImport;
 function SettingsArchivedChatsViewButtonView({ onViewArchivedChats }) {
   return (
-    <div className="my-4">
+    <Stack my="4">
       <Text as="h3" scale="xl" weight="bold">
         <LinguiReact.O id="-Lpf4M" />
       </Text>
-      <Button
+      <button
         data-element-id="settings-archived-chats-view-button"
         type="button"
-        variant="primary"
-        rounded="md"
-        weight="medium"
-        layout="inlineRow"
-        focusRing
-        transition="colors"
-        scale="sm"
-        padding="mini"
-        disabledCursor
-        className="mt-3"
+        className="mt-3 inline-flex items-center px-2 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors"
         onClick={onViewArchivedChats}
       >
         <ArchiveIcon
@@ -244,8 +199,8 @@ function SettingsArchivedChatsViewButtonView({ onViewArchivedChats }) {
         <span>
           <LinguiReact.O id="f9_4E5" />
         </span>
-      </Button>
-    </div>
+      </button>
+    </Stack>
   );
 }
 class ZipBatchWriter {
@@ -663,8 +618,10 @@ import "./SettingsPanelParts/EntityRuleView.jsx";
 import "./SettingsPanelParts/AdminLimitsProgressListView.jsx";
 import "./SettingsPanelParts/UserIDView.jsx";
 import { UserDataStoreRefOnStartChangeApparanceSettingsView } from "./SettingsPanelParts/UserDataStoreRefOnStartChangeApparanceSettingsView.jsx";
+import { Stack } from "./components/ui/Stack.jsx";
 import { Text } from "./components/ui/Text.jsx";
-import { Button } from "./components/ui/Button.jsx";
+import { StrokePath } from "./components/ui/StrokePath.jsx";
+import { SvgIcon } from "./components/ui/SvgIcon.jsx";
 function SettingsPanel({
   hostConfig,
   onStartChangeApparanceSettings,
@@ -684,7 +641,7 @@ function SettingsPanel({
   onNavigateToKB,
 }) {
   return (
-    <div className="p-6 h-screen overflow-y-auto">
+    <Stack padding="6" className="h-screen" overflow="yAuto">
       <UserDataStoreRefOnStartChangeApparanceSettingsView
         userDataStoreRef={userDataStoreRef}
         hostConfig={hostConfig}
@@ -703,7 +660,7 @@ function SettingsPanel({
         onPluginShortcutClick={onPluginShortcutClick}
         onNavigateToKB={onNavigateToKB}
       />
-    </div>
+    </Stack>
   );
 }
 SettingsPanelApi = {

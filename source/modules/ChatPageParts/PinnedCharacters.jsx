@@ -22,7 +22,6 @@ import * as React from "react";
 import * as LodashSortBy from "lodash/sortBy";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
 export function PinnedCharacters({
   systemCharacters = [],
   onCharacterSelected,
@@ -76,18 +75,23 @@ export function PinnedCharacters({
     onCharacterSelected(value4);
   };
   return items2.length ? (
-    <div
+    <Stack
       data-element-id="pinned-characters-container"
-      className="@container mx-auto antialiased mb-4"
+      container
+      mx="auto"
+      antialiased
+      mb="4"
       style={{
         maxWidth: DEFAULT_CONTENT_WIDTH,
       }}
     >
       <Stack
-        layout="column"
+        pt="8"
+        layout="row"
         align="center"
         justify="center"
-        className="pt-8 gap-y-4"
+        className="flex-col"
+        gapY="4"
       >
         <div
           data-element-id="pinned-characters-header"
@@ -122,24 +126,18 @@ export function PinnedCharacters({
           </div>
           {allowOpen ? (
             flag ? (
-              <div className="flex gap-x-2">
-                <Button
+              <Stack layout="row" gapX="2">
+                <button
                   data-element-id="agents-pinned-cancel-button"
                   onClick={() => {
                     setItems(pinnedCharacterOrder);
                     setRecord({});
                     setFlag(false);
                   }}
-                  variant="menu"
-                  rounded="lg"
-                  weight="semibold"
-                  layout="row"
-                  scale="sm"
-                  outlineOffset
-                  className="h-9 leading-5 px-3.5 focus-visible:outline-slate-600 dark:outline-slate-400"
+                  className="h-9 rounded-lg hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25 leading-5 text-sm font-semibold text-slate-900 dark:text-white px-3.5 flex items-center  focus-visible:outline-slate-600 focus-visible:outline-offset-2 dark:outline-slate-400"
                 >
                   <Trans id="dEgA5A" />
-                </Button>
+                </button>
                 <button
                   data-element-id="agents-pinned-save-button"
                   onClick={() => {
@@ -178,41 +176,31 @@ export function PinnedCharacters({
                 >
                   <Trans id="tfDRzk" />
                 </button>
-              </div>
+              </Stack>
             ) : (
               <Stack
-                layout="row"
-                align="center"
-                justify="start"
-                gap="4"
                 className="h-6"
+                justify="start"
+                align="center"
+                gap="4"
+                layout="row"
               >
-                <Button
+                <button
                   data-element-id="agents-pinned-edit-button"
                   onClick={() => {
                     setItems(pinnedCharacterOrder);
                     setRecord({});
                     setFlag(true);
                   }}
-                  variant="linkHover"
-                  weight="semibold"
-                  transition="colors"
-                  scale="sm"
-                  align="center"
-                  className="md:text-base leading-normal font-inter"
+                  className="text-center text-sm md:text-base font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 transition-colors leading-normal font-inter"
                 >
                   <Trans id="ePK91l" />
-                </Button>
+                </button>
                 <div className="h-6 w-[1px] bg-slate-200 dark:bg-slate-700" />
-                <Button
+                <button
                   data-element-id="agents-pinned-view-all-button"
                   onClick={onOpen}
-                  variant="linkHover"
-                  weight="semibold"
-                  transition="colors"
-                  scale="sm"
-                  align="center"
-                  className="md:text-base leading-normal font-inter"
+                  className="text-center text-sm md:text-base font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 transition-colors leading-normal font-inter"
                 >
                   <Trans
                     id="nDMP_Q"
@@ -220,7 +208,7 @@ export function PinnedCharacters({
                       count: amount,
                     }}
                   />
-                </Button>
+                </button>
               </Stack>
             )
           ) : null}
@@ -379,6 +367,6 @@ export function PinnedCharacters({
           </SortableContext>
         </Dragging2.f>
       </Stack>
-    </div>
+    </Stack>
   ) : null;
 }

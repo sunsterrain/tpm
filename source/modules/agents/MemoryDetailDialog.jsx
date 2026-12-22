@@ -14,6 +14,7 @@ import { getMemoryTitleAndDescription } from "./MemoryCommandRuntime.jsx";
 import { localizeExamplesFolderTitle } from "../chat/ExamplesFolderLocalization.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 function FolderFilledIcon({
   className = "",
   width = "18px",
@@ -21,12 +22,11 @@ function FolderFilledIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
@@ -39,7 +39,7 @@ function FolderFilledIcon({
           fill="currentColor"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 MemoryCommandRuntimeApiImport;
@@ -118,24 +118,24 @@ function MemoryDetailDialog({ memory, open, setOpen }) {
         >
           <_Viewv className="h-5 w-5" aria-hidden="true" />
         </div>
-        <Stack grow minZero>
+        <Stack minZero grow>
           <Text
             as="h3"
-            tone="strong"
             scale="lg"
             weight="semibold"
             className="leading-snug"
+            tone="strong"
           >
             {value.title}
           </Text>
-          <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
+          <Stack mt="2" layout="wrap" align="center" gapX="2" gapY="1">
             {text ? (
               <span className="max-w-full truncate rounded-md bg-slate-100 px-1.5 py-0.5 text-xs font-medium text-slate-600 dark:bg-white/10 dark:text-slate-300">
                 {text}
               </span>
             ) : null}
             {value3 ? (
-              <Text as="span" tone="soft" scale="xs">
+              <Text scale="xs" tone="soft">
                 <Trans
                   id="arb7Bd"
                   values={{
@@ -144,7 +144,7 @@ function MemoryDetailDialog({ memory, open, setOpen }) {
                 />
               </Text>
             ) : null}
-          </div>
+          </Stack>
         </Stack>
       </Stack>
       <div className="custom-scrollbar mt-4 max-h-[50vh] overflow-y-auto rounded-xl bg-slate-50 px-4 py-3 dark:bg-white/5">

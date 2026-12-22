@@ -20,7 +20,7 @@ export function DynamicContextResultsExpandButtonView({ results }) {
     value2 = results.some((result2) => "error" === result2.status);
   return (
     <div>
-      <div className="@[750px]:px-2">
+      <Stack pxAt750="2">
         <button
           data-element-id="dynamic-context-results-expand-button"
           onClick={() => setFlag((previousFlag) => !previousFlag)}
@@ -63,7 +63,7 @@ export function DynamicContextResultsExpandButtonView({ results }) {
           )}
         </button>
         {flag ? (
-          <Stack space="1" padding="2" textSize="xs" className="ms-1">
+          <Stack className="ms-1" padding="2" textSize="xs" space="1">
             {results.map((result2) => {
               let value3 = (
                 result2.details?.result?.length || 0
@@ -92,13 +92,13 @@ export function DynamicContextResultsExpandButtonView({ results }) {
                     data-element-id="dynamic-context-result-details-button"
                     data-element-key={result2.source.id}
                     onClick={() => setResult(result2)}
-                    rounded="lg"
+                    className="focus-visible:outline-slate-600 dark:focus-visible:outline-slate-400 rounded-lg -ms-1"
+                    padding="icon"
+                    extraClassName="hover:underline"
                     layout="rowCenter"
                     gap="2"
-                    padding="icon"
-                    className="focus-visible:outline-slate-600 dark:focus-visible:outline-slate-400 -ms-1 hover:underline"
                   >
-                    <Text as="span" weight="medium">
+                    <Text weight="medium">
                       {result2.source.name ||
                         CoreI18n._({
                           id: "pBfwxq",
@@ -120,7 +120,7 @@ export function DynamicContextResultsExpandButtonView({ results }) {
             })}
           </Stack>
         ) : null}
-      </div>
+      </Stack>
       <AppDialog
         data-element-id="dynamic-context-result-dialog"
         open={!!result}

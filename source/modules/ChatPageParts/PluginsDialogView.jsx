@@ -12,6 +12,7 @@ import { isPluginAllowed } from "../ChatUtilities.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import * as React from "react";
 import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function PluginsDialogView({ open, setOpen, plugin }) {
   let [enabledPluginsMap4, setEnabledPluginsMap4] = useEnabledPluginsMap4({}),
     [flag, setFlag] = React.useState(false),
@@ -52,36 +53,45 @@ export function PluginsDialogView({ open, setOpen, plugin }) {
             label={
               <Text
                 as="h2"
+                minZero
                 scale="xl2"
                 weight="semibold"
                 layout="rowStart"
                 gap="2"
-                className="min-w-0"
               >
                 <Text
-                  as="span"
-                  layout="row"
+                  className="w-8 h-8"
                   noShrink
-                  className="w-8 h-8 justify-center"
+                  layout="row"
+                  extraClassName="justify-center"
                 >
                   <PluginIcon size="medium" plugin={plugin} />
                 </Text>
-                <span className="min-w-0 break-words">{plugin?.title}</span>
+                <Text minZero className="break-words">
+                  {plugin?.title}
+                </Text>
                 {getPluginFunctions(plugin).find(
                   (item) => "mcp" === item.implementationType,
                 ) ? (
-                  <span className="bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs font-medium px-1.5 py-0.5 rounded-full">
+                  <Text
+                    className="bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200"
+                    scale="xs"
+                    weight="medium"
+                    px="1.5"
+                    py="0.5"
+                    rounded="full"
+                  >
                     MCP
-                  </span>
+                  </Text>
                 ) : null}
               </Text>
             }
             labelOrder="last"
           />
           {!isPluginAllowedResult && flag ? (
-            <div className="my-4">
+            <Stack my="4">
               <FeatureUpgradeNotice name={`"${plugin.title}" plugin`} />
-            </div>
+            </Stack>
           ) : null}
           {internalPlugin ? (
             <PluginOverview plugin={plugin} />

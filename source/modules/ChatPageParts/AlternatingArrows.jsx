@@ -15,13 +15,14 @@ export const AlternatingArrows = () => {
   }, []);
   return (
     <Stack
+      fullWidth
+      fullHeight
+      padding="6"
       layout="row"
       align="center"
       justify="center"
-      fullWidth
-      className="h-full p-6"
     >
-      <span className="flex flex-col gap-2 w-full">
+      <Text flex className="flex-col" gap="2" fullWidth>
         <span
           className={joinClassNames(
             "left" === text ? "w-2/3" : "w-1/2",
@@ -29,11 +30,10 @@ export const AlternatingArrows = () => {
           )}
         >
           <Text
-            as="span"
+            className="overflow-hidden w-7 h-7"
+            rounded="full"
             noShrink
             block
-            rounded="full"
-            className="overflow-hidden w-7 h-7"
           >
             <img
               loading="lazy"
@@ -41,7 +41,7 @@ export const AlternatingArrows = () => {
               src="https://custom.typingmind.com/assets/testimonials/tonydinh.png"
             />
           </Text>
-          <span className="flex flex-col gap-1 w-full">
+          <Text flex className="flex-col" gap="1" fullWidth>
             <span
               className={joinClassNames(
                 "left" === text ? "w-2/3" : "w-full",
@@ -54,15 +54,14 @@ export const AlternatingArrows = () => {
                 "animate-pulse h-2 bg-white/90 rounded-xl transition-all",
               )}
             />
-          </span>
+          </Text>
         </span>
         <Text
-          as="span"
-          scale="sm"
-          weight="semibold"
           layout="row"
           gap="1"
           className="text-slate-900 text-start"
+          scale="sm"
+          weight="semibold"
         >
           <span
             className={joinClassNames(
@@ -85,16 +84,32 @@ export const AlternatingArrows = () => {
             <ChevronRightIcon className="w-4 h-4" />
           </span>
         </Text>
-        <span className="mt-2 p-3 w-full flex items-start gap-2 flex-1 flex-grow h-full bg-slate-900/5 rounded-xl">
-          <span className="p-0.5 bg-white w-7 h-7 rounded-full overflow-hidden shrink-0 block">
+        <Text
+          mt="2"
+          padding="3"
+          fullWidth
+          flex
+          className="items-start"
+          gap="2"
+          grow
+          extraClassName="flex-grow h-full bg-slate-900/5 rounded-xl"
+        >
+          <Text
+            padding="0.5"
+            className="bg-white w-7 h-7"
+            rounded="full"
+            extraClassName="overflow-hidden"
+            noShrink
+            block
+          >
             <img
               loading="lazy"
               decoding="async"
               src="https://custom.typingmind.com/assets/models/mistralai.png"
               alt="Mistral"
             />
-          </span>
-          <span className="w-full text-start flex gap-2 flex-col">
+          </Text>
+          <Text fullWidth layout="start" flex gap="2" className="flex-col">
             <span
               className={joinClassNames(
                 "left" === text ? "w-2/3" : "w-full",
@@ -113,9 +128,9 @@ export const AlternatingArrows = () => {
                 "h-2 bg-slate-900/5 rounded-full animate-pulse transition-all duration-500",
               )}
             />{" "}
-          </span>
-        </span>
-      </span>
+          </Text>
+        </Text>
+      </Text>
     </Stack>
   );
 };

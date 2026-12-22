@@ -6,7 +6,7 @@ import { Stack } from "../components/ui/Stack.jsx";
 export function ContextLengthLimitButtonView({ skippedMessagesCount, model }) {
   let [isOpen, setIsOpen] = React.useState(false);
   return (
-    <div className="px-4 text-end mt-6">
+    <Stack px="4" textAlign="end" mt="6">
       <button
         data-element-id="context-length-limit-button"
         onClick={() => setIsOpen(true)}
@@ -19,10 +19,10 @@ export function ContextLengthLimitButtonView({ skippedMessagesCount, model }) {
         open={isOpen}
         setOpen={setIsOpen}
       >
-        <div className="text-xl font-bold text-center mb-4">
+        <Stack textSize="xl" weight="bold" textAlign="center" mb="4">
           {"🧠 "}
           <Trans id="HQF-Mf" />
-        </div>
+        </Stack>
         <Stack space="2">
           <div>
             <Trans
@@ -50,6 +50,6 @@ export function ContextLengthLimitButtonView({ skippedMessagesCount, model }) {
           </div>
         </Stack>
       </AppDialog>
-    </div>
+    </Stack>
   );
 }

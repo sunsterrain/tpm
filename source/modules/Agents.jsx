@@ -223,13 +223,12 @@ import "./AgentsParts/SettingsCharacterSpeechSourceSelectView.jsx";
 import "./AgentsParts/AgentsWidgetDirectUrlLinkView.jsx";
 function AgentsView3({ className }) {
   return (
-    <svg
+    <SvgIcon
       className={joinClassNames(className || "w-5 h-5")}
       stroke="currentColor"
       fill="url(#grad456)"
       strokeWidth="0"
       viewBox="0 0 512 512"
-      xmlns="http://www.w3.org/2000/svg"
     >
       <defs>
         <linearGradient id="grad456" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -250,7 +249,7 @@ function AgentsView3({ className }) {
         </linearGradient>
       </defs>
       <path d="M256 288c79.5 0 144-64.5 144-144S335.5 0 256 0 112 64.5 112 144s64.5 144 144 144zm128 32h-55.1c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16H128C57.3 320 0 377.3 0 448v16c0 26.5 21.5 48 48 48h416c26.5 0 48-21.5 48-48v-16c0-70.7-57.3-128-128-128z" />
-    </svg>
+    </SvgIcon>
   );
 }
 var HeadlessuiReact8 = HeadlessuiReactImport4;
@@ -258,14 +257,14 @@ function UsedByLimitsView({ usedByLimits }) {
   return (
     <ul className="ms-1.5 border-s border-slate-200 ps-4 space-y-2 text-sm text-slate-600 max-h-60 overflow-auto custom-scrollbar">
       {usedByLimits.map((usedByLimit) => (
-        <li className="min-w-0" key={usedByLimit.id}>
-          <Text as="span" tone="strong" weight="semibold">
+        <Stack as="li" minZero key={usedByLimit.id}>
+          <Text weight="semibold" tone="strong">
             {usedByLimit.title}
           </Text>
           {usedByLimit.appliesToText
             ? ` \xb7 ${usedByLimit.appliesToText}`
             : null}
-        </li>
+        </Stack>
       ))}
     </ul>
   );
@@ -374,12 +373,11 @@ function FolderSearchIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g
@@ -394,7 +392,7 @@ function FolderSearchIcon({
         <circle cx="14" cy="14" r="2.25" />
         <line x1="15.59" y1="15.59" x2="17.25" y2="17.25" />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 function LockFilledIcon({
@@ -404,12 +402,11 @@ function LockFilledIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
@@ -422,7 +419,7 @@ function LockFilledIcon({
           fill="currentColor"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 MemoryCommandRuntimeApiImport;
@@ -456,12 +453,11 @@ let emptyCreateButtonOptions = [
       ...rest
     }) {
       return (
-        <svg
+        <SvgIcon
           className={className}
           width={width}
           height={height}
           viewBox="0 0 18 18"
-          xmlns="http://www.w3.org/2000/svg"
           {...rest}
         >
           <g fill="currentColor">
@@ -470,7 +466,7 @@ let emptyCreateButtonOptions = [
               fill="currentColor"
             />
           </g>
-        </svg>
+        </SvgIcon>
       );
     },
     label: <LinguiReact.O id="PJ-Oxg" />,
@@ -504,12 +500,11 @@ let emptyCreateButtonOptions = [
       ...rest
     }) {
       return (
-        <svg
+        <SvgIcon
           className={className}
           width={width}
           height={height}
           viewBox="0 0 18 18"
-          xmlns="http://www.w3.org/2000/svg"
           {...rest}
         >
           <g fill="currentColor">
@@ -518,7 +513,7 @@ let emptyCreateButtonOptions = [
               fill="currentColor"
             />
           </g>
-        </svg>
+        </SvgIcon>
       );
     },
     label: <LinguiReact.O id="0xp5zI" />,
@@ -544,7 +539,9 @@ let messageFWsBTs3 = {
   id: "fWsBTs",
 };
 import { AgentLibrary } from "./AgentsParts/AgentLibrary.jsx";
+import { Stack } from "./components/ui/Stack.jsx";
 import { Text } from "./components/ui/Text.jsx";
+import { SvgIcon } from "./components/ui/SvgIcon.jsx";
 function Agents({ onCharacterSelected, systemCharacters, onShare }) {
   let [showAddCharacter, setShowAddCharacter] = React.useState(false),
     [editingCharacter, setEditingCharacter] = React.useState(null);

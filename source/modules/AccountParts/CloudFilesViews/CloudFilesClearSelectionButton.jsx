@@ -10,9 +10,10 @@ import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { SlateBodyParagraph } from "../../components/common/SlateBodyParagraph.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
-import { Button } from "../../components/ui/Button.jsx";
+import { TrailingMutedText } from "../../components/common/TrailingMutedText.jsx";
 export function CloudFilesClearSelectionButton({
   eb: eb2,
   eL: eL2,
@@ -35,21 +36,14 @@ export function CloudFilesClearSelectionButton({
   eo: eo2,
 }) {
   return (
-    <Stack
-      layout="column"
-      justify="between"
-      gap="4"
-      padding="4"
-      rounded="xl"
-      className="@[600px]:flex-row @[600px]:items-center bg-slate-50 dark:bg-white/5"
-    >
+    <div className="flex flex-col @[600px]:flex-row gap-4 @[600px]:items-center justify-between p-4 bg-slate-50 dark:bg-white/5 rounded-xl">
       {eb2 && eL2 > 0 ? null : eb2 ? (
-        <p className="text-sm text-slate-600 dark:text-slate-300">
+        <SlateBodyParagraph>
           <Trans id="QQv0M7" />
-        </p>
+        </SlateBodyParagraph>
       ) : (
         <Stack layout="column" gap="2">
-          <Text as="p" scale="base" weight="medium" className="leading-none">
+          <Text as="p" className="leading-none" scale="base" weight="medium">
             <Trans id="7FaY4u" />
           </Text>
           <Stack
@@ -103,21 +97,23 @@ export function CloudFilesClearSelectionButton({
                 disabled={0 === eL2 || value2 || value3}
                 className="gap-1.5 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-red-600/80 active:bg-red-600/75 transition-colors text-center text-sm font-medium px-3 py-2 whitespace-nowrap rounded-lg bg-red-600 text-white justify-center items-center inline-flex focus-visible:outline-red-600 focus-visible:outline-offset-2 overflow-hidden relative"
                 confirmText={() => (
-                  <span
+                  <Text
                     data-tooltip-id="global"
                     data-tooltip-content={i18n._({
                       id: "HiwCVF",
                     })}
-                    className="text-white font-medium px-2.5"
+                    className="text-white"
+                    weight="medium"
+                    px="2.5"
                   >
                     <Trans id="Aqw8Kb" />
-                  </span>
+                  </Text>
                 )}
               >
                 {value2 && !value3 && !value4 && eL2 > 0 ? (
-                  <div className="me-0.5 text-slate-600 dark:text-slate-400">
+                  <TrailingMutedText>
                     <LoadingSpinner />
-                  </div>
+                  </TrailingMutedText>
                 ) : (
                   <TrashIcon className="w-4 h-4 shrink-0" />
                 )}
@@ -125,41 +121,29 @@ export function CloudFilesClearSelectionButton({
                   <Trans id="AHveU-" />
                 </span>
               </ConfirmationButton>
-              <Button
+              <button
                 data-element-id="cloud-files-bulk-restore-button"
                 onClick={async () => {
                   let filtered = H10.filter((item) => C10[item.id]);
                   await eN2(filtered);
                 }}
                 disabled={0 === eL2 || value2 || value4}
-                rounded="lg"
-                weight="medium"
-                layout="inlineCenter"
-                gap="1.5"
-                transition="colors"
-                scale="sm"
-                padding="cozy"
-                align="center"
-                wrap="nowrap"
-                position="relative"
-                overflowHidden
-                outlineOffset
-                className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-green-600/80 active:bg-green-600/75 bg-green-600 text-white focus-visible:outline-green-600"
+                className="gap-1.5 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-green-600/80 active:bg-green-600/75 transition-colors text-center text-sm font-medium px-3 py-2 whitespace-nowrap rounded-lg bg-green-600 text-white justify-center items-center inline-flex focus-visible:outline-green-600 focus-visible:outline-offset-2 overflow-hidden relative"
               >
                 {value2 && !value4 && eL2 > 0 ? (
-                  <div className="me-0.5 text-slate-600 dark:text-slate-400">
+                  <TrailingMutedText>
                     <LoadingSpinner />
-                  </div>
+                  </TrailingMutedText>
                 ) : (
                   <FillSecondaryfillView className="w-4 h-4 shrink-0" />
                 )}
                 <span>
                   <Trans id="yKu_3Y" />
                 </span>
-              </Button>
+              </button>
             </ReactJsxRuntime.Fragment>
           ) : (
-            <Stack layout="inline" align="stretch" className="rounded-md">
+            <Stack layout="inline" rounded="md" align="stretch">
               <ConfirmationButton
                 data-element-id="cloud-files-bulk-delete-button"
                 onConfirmed={() => {
@@ -171,21 +155,23 @@ export function CloudFilesClearSelectionButton({
                   eA2 ? "rounded-e-none" : "",
                 )}
                 confirmText={() => (
-                  <span
+                  <Text
                     data-tooltip-id="global"
                     data-tooltip-content={i18n._({
                       id: "GdhD7H",
                     })}
-                    className="text-white font-medium px-2.5"
+                    className="text-white"
+                    weight="medium"
+                    px="2.5"
                   >
                     <Trans id="Aqw8Kb" />
-                  </span>
+                  </Text>
                 )}
               >
                 {value2 && !value5 && eL2 > 0 ? (
-                  <div className="me-0.5 text-slate-600 dark:text-slate-400">
+                  <TrailingMutedText>
                     <LoadingSpinner />
-                  </div>
+                  </TrailingMutedText>
                 ) : (
                   <TrashIcon className="w-4 h-4 shrink-0" />
                 )}
@@ -208,21 +194,10 @@ export function CloudFilesClearSelectionButton({
                     className="mt-1 p-2 ring-1 ring-slate-200 dark:ring-white/[15%] [--anchor-gap:4px] dark:bg-[--main-dark-popup-color] absolute top-full z-50 w-[200px] rounded-[16px] bg-white shadow-lg focus:outline-none"
                   >
                     <MenuItem>
-                      <Button
+                      <button
                         data-element-id="cloud-files-delete-all-menu-item"
                         onClick={() => eo2(true)}
-                        variant="menuDanger"
-                        menuFocus
-                        rounded="tenPx"
-                        layout="row"
-                        gap="2"
-                        fullWidth
-                        scale="sm"
-                        padding="slim"
-                        cursor="pointer"
-                        truncate
-                        antialiased
-                        className="flex-none"
+                        className="text-red-600 dark:text-red-400 data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 w-full rounded-[10px] antialiased flex-none text-sm flex items-center gap-2 truncate px-2 py-2 cursor-pointer hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25"
                       >
                         <TrashIcon className="w-4 h-4" />
                         <Trans
@@ -231,7 +206,7 @@ export function CloudFilesClearSelectionButton({
                             totalResult: E10,
                           }}
                         />
-                      </Button>
+                      </button>
                     </MenuItem>
                   </MenuItems>
                 </Menu>
@@ -240,6 +215,6 @@ export function CloudFilesClearSelectionButton({
           )}
         </div>
       ) : null}
-    </Stack>
+    </div>
   );
 }

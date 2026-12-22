@@ -20,7 +20,8 @@ import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
-import { Button } from "../../components/ui/Button.jsx";
+import { SlateNote } from "../../components/common/SlateNote.jsx";
+import { MediumBodyText } from "../../components/common/MediumBodyText.jsx";
 export function ModelsDetailEditButton({
   modelInfo,
   isDefault,
@@ -50,8 +51,17 @@ export function ModelsDetailEditButton({
   extraTabs,
 }) {
   return (
-    <div className="gap-4 py-4 @container bg-slate-50 dark:bg-white/5 flex flex-col sm:h-full w-full rounded-xl">
-      <div className="px-4 antialiased">
+    <Stack
+      gap="4"
+      py="4"
+      container
+      className="bg-slate-50 dark:bg-white/5"
+      layout="column"
+      extraClassName="sm:h-full"
+      fullWidth
+      rounded="xl"
+    >
+      <Stack px="4" antialiased>
         <div
           className={joinClassNames(
             "flex justify-between gap-4 flex-wrap items-center",
@@ -64,18 +74,13 @@ export function ModelsDetailEditButton({
               size="rounded-small"
             />
             <Stack layout="row" align="center" gap="2">
-              <Text
-                as="span"
-                scale="sm"
-                weight="semibold"
-                className="sm:text-base"
-              >
+              <Text scale="sm" className="sm:text-base" weight="semibold">
                 {modelInfo.title}
               </Text>
               {isDefault ? (
                 <div className="cursor-default flex items-center gap-1 ps-1.5 pe-2 py-1 bg-green-100 text-green-700 rounded-full dark:bg-green-500/20 dark:text-green-200">
                   <CheckIcon className="w-4 h-4" />
-                  <Text as="span" scale="xs" weight="semibold">
+                  <Text scale="xs" weight="semibold">
                     <Trans id="ovBPCi" />
                   </Text>
                 </div>
@@ -169,7 +174,7 @@ export function ModelsDetailEditButton({
                       size="size10"
                       className="w-fit whitespace-nowrap rounded-s-none !px-3"
                     >
-                      <Text as="span" srOnly>
+                      <Text srOnly>
                         <Trans id="2Tlx3a" />
                       </Text>
                       <ChevronDownIcon className="w-5 h-5" />
@@ -219,14 +224,12 @@ export function ModelsDetailEditButton({
           setSelectedTab={setSelectedTab}
           disabled={O10 || updateModelSettingLoading}
         />
-      </div>
-      <div className="px-4 pb-6 flex-1 overflow-y-auto custom-scrollbar">
+      </Stack>
+      <Stack px="4" pb="6" grow overflow="yAuto" scrollbar>
         {selectedTab?.id === "overview" ? (
           <Stack layout="column" gap="4">
             {modelInfo.details ? (
-              <div className="text-sm text-slate-600 dark:text-slate-400">
-                {modelInfo.details}
-              </div>
+              <SlateNote>{modelInfo.details}</SlateNote>
             ) : null}
             <Stack textSize="sm">
               <Stack layout="column" gap="4">
@@ -293,10 +296,11 @@ export function ModelsDetailEditButton({
                     : []),
                 ].map((item) => (
                   <Stack
-                    layout="grid"
-                    gap="4"
                     fullWidth
-                    className="max-w-md grid-cols-3"
+                    className="max-w-md"
+                    layout="grid"
+                    columns="3"
+                    gap="4"
                     key={item.label}
                   >
                     <Text as="p" tone="body" className="col-span-1">
@@ -305,8 +309,8 @@ export function ModelsDetailEditButton({
                     <div className="col-span-2">
                       <Text
                         as="p"
-                        tone="strong"
                         weight="medium"
+                        tone="strong"
                         className="break-words sm:break-normal"
                       >
                         {item.value}
@@ -316,10 +320,11 @@ export function ModelsDetailEditButton({
                 ))}
                 {showModelPricing ? (
                   <Stack
-                    layout="grid"
-                    gap="4"
                     fullWidth
-                    className="max-w-md grid-cols-3"
+                    className="max-w-md"
+                    layout="grid"
+                    columns="3"
+                    gap="4"
                   >
                     <Text as="p" tone="body" className="col-span-1">
                       <Trans id="aHCEmh" />
@@ -330,7 +335,7 @@ export function ModelsDetailEditButton({
                         </span>
                       </span>
                     </Text>
-                    <div className="font-medium text-slate-900 dark:text-white">
+                    <MediumBodyText>
                       {modelInfo?.source ? (
                         D10?.prompt || D10?.completion ? (
                           <Stack layout="row" align="center" gap="4">
@@ -418,14 +423,14 @@ export function ModelsDetailEditButton({
                           )}
                         </ReactJsxRuntime.Fragment>
                       )}
-                    </div>
+                    </MediumBodyText>
                   </Stack>
                 ) : null}
                 <Stack layout="row" gap="4">
                   <Text as="p" tone="body" className="w-[139px]">
                     <Trans id="PpZkda" />
                   </Text>
-                  <div className="grid grid-cols-2 @[550px]:grid-cols-3 gap-2">
+                  <Stack layout="grid" columns="2" columnsAt550="3" gap="2">
                     {E10.map((item) => {
                       let _Views = item.icon;
                       return (
@@ -433,7 +438,7 @@ export function ModelsDetailEditButton({
                           layout="row"
                           align="center"
                           gap="2"
-                          className="cursor-default"
+                          cursor="default"
                           key={item.label}
                         >
                           <span
@@ -472,7 +477,7 @@ export function ModelsDetailEditButton({
                         </Stack>
                       );
                     })}
-                  </div>
+                  </Stack>
                 </Stack>
                 {L10.length > 0 ? (
                   <Stack layout="row" gap="4">
@@ -485,17 +490,21 @@ export function ModelsDetailEditButton({
                           layout="row"
                           align="center"
                           gap="2"
-                          className="cursor-default"
+                          cursor="default"
                           key={item.id}
                         >
-                          <span className="p-1 rounded-md bg-green-100 dark:bg-green-800">
+                          <Text
+                            padding="1"
+                            rounded="md"
+                            className="bg-green-100 dark:bg-green-800"
+                          >
                             <img
                               src={item.iconURL}
                               alt={item.name}
                               className="w-3.5 h-3.5 dark:invert"
                             />
-                          </span>
-                          <Text as="span" tone="strong" scale="sm">
+                          </Text>
+                          <Text scale="sm" tone="strong">
                             {item.name}
                           </Text>
                         </Stack>
@@ -505,29 +514,29 @@ export function ModelsDetailEditButton({
                 ) : null}
                 {modelInfo.source || modelInfo.system ? null : (
                   <Stack
-                    layout="grid"
-                    gap="4"
+                    className="max-w-md"
                     fullWidth
-                    className="max-w-md grid-cols-3"
+                    layout="grid"
+                    columns="3"
+                    gap="4"
                   >
                     <Text as="p" tone="body" className="col-span-1">
                       <Trans id="XDMosx" />
                     </Text>
                     <div className="col-span-2">
-                      <Button
+                      <button
                         data-element-id="models-detail-json-toggle-button"
                         onClick={() => M10(!A10)}
-                        variant="linkAuto"
-                        weight="semibold"
+                        className="text-blue-600 hover:underline font-semibold dark:text-blue-500"
                       >
                         {A10 ? <Trans id="OSyEAt" /> : <Trans id="Y6SK9K" />}
-                      </Button>
+                      </button>
                     </div>
                   </Stack>
                 )}
               </Stack>
               {A10 ? (
-                <div className="mt-2 relative">
+                <Stack mt="2" position="relative">
                   <button
                     data-element-id="models-detail-copy-json-button"
                     onClick={() => {
@@ -553,7 +562,7 @@ export function ModelsDetailEditButton({
                   <pre className="text-xs p-3 bg-slate-900/10 dark:bg-white/10 rounded-xl whitespace-pre-wrap w-full overflow-auto">
                     {JSON.stringify(modelInfo, null, 2)}
                   </pre>
-                </div>
+                </Stack>
               ) : null}
             </Stack>
           </Stack>
@@ -563,7 +572,7 @@ export function ModelsDetailEditButton({
             <div key={extraTab.id}>{extraTab.content}</div>
           ) : null,
         )}
-      </div>
-    </div>
+      </Stack>
+    </Stack>
   );
 }

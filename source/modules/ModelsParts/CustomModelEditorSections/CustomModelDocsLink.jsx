@@ -63,8 +63,21 @@ export function CustomModelDocsLink({
         </a>
       </Stack>
       {isMissing ? null : (
-        <div className="flex gap-1 antialiased flex-shrink-0 justify-start max-w-full overflow-x-auto">
-          <div className="inline-flex p-1 bg-gray-100 dark:bg-gray-800 rounded-lg">
+        <Stack
+          layout="row"
+          gap="1"
+          antialiased
+          shrinkNone
+          justify="start"
+          className="max-w-full"
+          overflow="xAuto"
+        >
+          <Stack
+            layout="inline"
+            padding="1"
+            className="bg-gray-100 dark:bg-gray-800"
+            rounded="lg"
+          >
             {items.map((item) =>
               customModelEditorHandler5(
                 {
@@ -104,8 +117,8 @@ export function CustomModelDocsLink({
                 item,
               ),
             )}
-          </div>
-        </div>
+          </Stack>
+        </Stack>
       )}
     </div>
   );

@@ -16,15 +16,15 @@ export function VisibleView({ visible, className }) {
       )}
     >
       {changelogSkeletonRows.map((changelogSkeletonRow) => (
-        <div className="px-2.5 py-2" key={changelogSkeletonRow.id}>
+        <Stack px="2.5" py="2" key={changelogSkeletonRow.id}>
           <Stack layout="row" align="start" justify="between" gap="3">
-            <Stack grow minZero>
-              <Stack layout="row" align="center" className="h-5">
+            <Stack minZero grow>
+              <Stack layout="row" className="h-5" align="center">
                 <span
                   className={joinClassNames(joinClassNamesResult, "h-3 w-full")}
                 />
               </Stack>
-              <Stack layout="row" align="center" className="h-5">
+              <Stack layout="row" className="h-5" align="center">
                 <span
                   className={joinClassNames(
                     joinClassNamesResult,
@@ -34,13 +34,19 @@ export function VisibleView({ visible, className }) {
                 />
               </Stack>
             </Stack>
-            <Stack layout="row" align="center" noShrink className="h-5">
+            <Stack layout="row" className="h-5" noShrink align="center">
               <span
                 className={joinClassNames(joinClassNamesResult, "h-2.5 w-9")}
               />
             </Stack>
           </Stack>
-          <div className="mt-0.5 flex h-[18px] items-center gap-1.5">
+          <Stack
+            mt="0.5"
+            layout="row"
+            className="h-[18px]"
+            align="center"
+            gap="1.5"
+          >
             <span
               className={joinClassNames(
                 joinClassNamesResult,
@@ -54,8 +60,8 @@ export function VisibleView({ visible, className }) {
                 changelogSkeletonRow.summaryWidth,
               )}
             />
-          </div>
-        </div>
+          </Stack>
+        </Stack>
       ))}
     </div>
   );

@@ -17,8 +17,18 @@ import { i18n } from "@lingui/core";
 import { Tooltip } from "react-tooltip";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import * as LodashRange from "lodash/range";
-import { Text } from "../../components/ui/Text.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { DividedTable } from "../../components/common/DividedTable.jsx";
+import { RelativePaddedHeaderCell } from "../../components/common/RelativePaddedHeaderCell.jsx";
+import { SemiboldHeaderCell } from "../../components/common/SemiboldHeaderCell.jsx";
+import { NoWrapHeaderCell } from "../../components/common/NoWrapHeaderCell.jsx";
+import { RelativeHeaderCell } from "../../components/common/RelativeHeaderCell.jsx";
+import { DividedTableBody } from "../../components/common/DividedTableBody.jsx";
+import { RelativePaddedCell } from "../../components/common/RelativePaddedCell.jsx";
+import { Text } from "../../components/ui/Text.jsx";
+import { MutedTableCell } from "../../components/common/MutedTableCell.jsx";
+import { SlateBodyParagraph } from "../../components/common/SlateBodyParagraph.jsx";
+import { TextButton } from "../../components/common/TextButton.jsx";
 export function CloudFilesSelectAllCheckbox({
   h: value,
   eL: eL2,
@@ -46,11 +56,11 @@ export function CloudFilesSelectAllCheckbox({
 }) {
   return (
     <div>
-      <div className="overflow-auto">
-        <table className="w-full min-w-[540px] divide-y divide-slate-900/10 dark:divide-white/10">
+      <Stack overflow="auto">
+        <DividedTable>
           <thead>
             <tr>
-              <th scope="col" className="relative px-7">
+              <RelativePaddedHeaderCell scope="col">
                 <input
                   data-element-id="cloud-files-select-all-checkbox"
                   disabled={value}
@@ -61,21 +71,15 @@ export function CloudFilesSelectAllCheckbox({
                     eg2(event.target.checked);
                   }}
                 />
-              </th>
-              <th
-                scope="col"
-                className="font-semibold px-3 py-3.5 text-start text-sm text-slate-900 dark:text-white"
-              >
+              </RelativePaddedHeaderCell>
+              <SemiboldHeaderCell scope="col">
                 {dataType === resourceTypes.BLOB ? (
                   <Trans id="J2eKUI" />
                 ) : (
                   <Trans id="MHrjPM" />
                 )}
-              </th>
-              <th
-                scope="col"
-                className="whitespace-nowrap font-semibold px-3 py-3.5 text-start text-sm text-slate-900 dark:text-white"
-              >
+              </SemiboldHeaderCell>
+              <NoWrapHeaderCell scope="col">
                 <a
                   data-element-id="cloud-files-sort-size-link"
                   href="#"
@@ -98,11 +102,8 @@ export function CloudFilesSelectAllCheckbox({
                     />
                   </span>
                 </a>
-              </th>
-              <th
-                scope="col"
-                className="whitespace-nowrap font-semibold px-3 py-3.5 text-start text-sm text-slate-900 dark:text-white"
-              >
+              </NoWrapHeaderCell>
+              <NoWrapHeaderCell scope="col">
                 <a
                   data-element-id="cloud-files-sort-date-link"
                   href="#"
@@ -133,14 +134,11 @@ export function CloudFilesSelectAllCheckbox({
                     />
                   </span>
                 </a>
-              </th>
-              <th scope="col" className="relative py-3.5 ps-3 pe-0" />
+              </NoWrapHeaderCell>
+              <RelativeHeaderCell scope="col" />
             </tr>
           </thead>
-          <tbody
-            data-element-id="cloud-files-list"
-            className="divide-y divide-slate-100 dark:divide-white/5"
-          >
+          <DividedTableBody data-element-id="cloud-files-list">
             {H10.map((item) => (
               <tr
                 data-element-id="cloud-files-item"
@@ -154,7 +152,7 @@ export function CloudFilesSelectAllCheckbox({
                 onClick={() => ej2(item.id)}
                 key={item.id}
               >
-                <td className="relative px-7">
+                <RelativePaddedCell>
                   <input
                     data-element-id="cloud-files-select-checkbox"
                     disabled={value}
@@ -166,10 +164,10 @@ export function CloudFilesSelectAllCheckbox({
                       ej2(item.id);
                     }}
                   />
-                </td>
+                </RelativePaddedCell>
                 <td className="p-3 text-sm">
                   {dataType !== resourceTypes.BLOB ? (
-                    <Text as="p" tone="strong" scale="sm">
+                    <Text as="p" scale="sm" tone="strong">
                       {item.chatTitle ||
                         item.data?.title ||
                         item.data?.name ||
@@ -188,11 +186,7 @@ export function CloudFilesSelectAllCheckbox({
                       {({ blobURL }) => {
                         let value5;
                         return (
-                          <Stack
-                            layout="row"
-                            align="center"
-                            className="gap-x-3"
-                          >
+                          <Stack layout="row" align="center" gapX="3">
                             <button
                               data-element-id="cloud-files-open-button"
                               onClick={(event) => {
@@ -231,11 +225,7 @@ export function CloudFilesSelectAllCheckbox({
                             {item.expiredAt ? (
                               <ReactJsxRuntime.Fragment>
                                 <Tooltip id={"expired-file" + item.id}>
-                                  <Stack
-                                    space="2"
-                                    textSize="xs"
-                                    className="mb-2"
-                                  >
+                                  <Stack textSize="xs" space="2" mb="2">
                                     <Stack
                                       layout="row"
                                       align="center"
@@ -243,9 +233,9 @@ export function CloudFilesSelectAllCheckbox({
                                       gap="2"
                                     >
                                       <WarningTriangleIcon className="w-5 h-5" />
-                                      <div className="font-medium">
+                                      <Stack weight="medium">
                                         <Trans id="lyLs7B" />
-                                      </div>
+                                      </Stack>
                                     </Stack>
                                     <div>
                                       <Trans id="13rt0y" />
@@ -272,17 +262,17 @@ export function CloudFilesSelectAllCheckbox({
                     </AttachmentBlobUrlHook>
                   )}
                 </td>
-                <td className="whitespace-nowrap p-3 text-sm text-slate-500 dark:text-slate-400">
+                <MutedTableCell>
                   <span>{LocalizedFileSizeFormatter(item.size)}</span>
-                </td>
-                <td className="whitespace-nowrap p-3 text-sm text-slate-500 dark:text-slate-400">
+                </MutedTableCell>
+                <MutedTableCell>
                   {eb2
                     ? new Date(item.deletedAt).toLocaleString()
                     : new Date(item.syncedAt).toLocaleString()}
-                </td>
+                </MutedTableCell>
                 {eb2 ? (
                   <td className="whitespace-nowrap p-3 text-sm text-slate-500 dark:text-slate-400 min-w-[160px]">
-                    <Stack layout="row" align="center" justify="end" gap="3">
+                    <Stack layout="row" justify="end" align="center" gap="3">
                       <Stack position="relative">
                         {value2 === item.id ? (
                           <Stack layout="row" align="center" justify="center">
@@ -302,7 +292,6 @@ export function CloudFilesSelectAllCheckbox({
                             }}
                             confirmText={() => (
                               <Text
-                                as="span"
                                 data-tooltip-id="global"
                                 data-tooltip-content={i18n._({
                                   id: "HiwCVF",
@@ -346,7 +335,7 @@ export function CloudFilesSelectAllCheckbox({
                   </td>
                 ) : (
                   <td className="whitespace-nowrap p-3 text-sm text-slate-500 dark:text-slate-400 min-w-[80px]">
-                    <Stack layout="row" align="center" justify="end">
+                    <Stack layout="row" justify="end" align="center">
                       <Stack position="relative">
                         {value4 === item.id && (
                           <div
@@ -378,11 +367,19 @@ export function CloudFilesSelectAllCheckbox({
                 )}
               </tr>
             ))}
-          </tbody>
-        </table>
-      </div>
-      <div className="flex flex-wrap gap-2 items-center justify-between p-3 border-t border-slate-900/10 dark:border-white/10">
-        <p className="text-sm text-slate-600 dark:text-slate-300">
+          </DividedTableBody>
+        </DividedTable>
+      </Stack>
+      <Stack
+        layout="wrap"
+        gap="2"
+        align="center"
+        justify="between"
+        padding="3"
+        borderTop
+        className="border-slate-900/10 dark:border-white/10"
+      >
+        <SlateBodyParagraph>
           <Trans
             id="pRcxFW"
             values={{
@@ -391,29 +388,27 @@ export function CloudFilesSelectAllCheckbox({
               totalResult: E10,
             }}
             components={{
-              0: <Text as="span" weight="medium" />,
-              1: <Text as="span" weight="medium" />,
-              2: <Text as="span" weight="medium" />,
+              0: <Text weight="medium" />,
+              1: <Text weight="medium" />,
+              2: <Text weight="medium" />,
             }}
           />
-        </p>
+        </SlateBodyParagraph>
         <div className="ms-auto flex gap-x-5 text-slate-600 dark:text-slate-300">
-          <button
+          <TextButton
             data-element-id="cloud-files-first-page-button"
-            className="hover:underline font-semibold text-sm disabled:pointer-events-none disabled:text-gray-400"
             onClick={() => ey2(0)}
             disabled={L10 < 1}
           >
             <DoubleChevronLeftIcon className="h-3.5 w-3.5 shrink-0" />
-          </button>
-          <button
+          </TextButton>
+          <TextButton
             data-element-id="cloud-files-previous-page-button"
-            className="hover:underline font-semibold text-sm disabled:pointer-events-none disabled:text-gray-400"
             onClick={() => ey2(L10 - 1)}
             disabled={L10 < 1}
           >
             <ChevronLeftIcon className="h-3 w-3 shrink-0" />
-          </button>
+          </TextButton>
           {(0, LodashRange.default)(
             Math.max(0, Math.min(eE2 - 4, L10 - 2)),
             Math.min(eE2, Math.max(4, L10 + 2)) + 1,
@@ -431,24 +426,22 @@ export function CloudFilesSelectAllCheckbox({
               {item + 1}
             </button>
           ))}
-          <button
+          <TextButton
             data-element-id="cloud-files-next-page-button"
-            className="hover:underline font-semibold text-sm disabled:pointer-events-none disabled:text-gray-400"
             onClick={() => ey2(L10 + 1)}
             disabled={L10 > eE2 - 1}
           >
             <ChevronRightIcon className="h-3 w-3 shrink-0" />
-          </button>
-          <button
+          </TextButton>
+          <TextButton
             data-element-id="cloud-files-last-page-button"
-            className="hover:underline font-semibold text-sm disabled:pointer-events-none disabled:text-gray-400"
             onClick={() => ey2(eE2)}
             disabled={L10 > eE2 - 1}
           >
             <DoubleChevronRightIcon className="h-3.5 w-3.5 shrink-0" />
-          </button>
+          </TextButton>
         </div>
-      </div>
+      </Stack>
     </div>
   );
 }

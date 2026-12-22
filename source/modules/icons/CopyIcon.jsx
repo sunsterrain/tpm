@@ -1,4 +1,6 @@
 import "react/jsx-runtime";
+import { StrokePath } from "../components/ui/StrokePath.jsx";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function CopyIcon({
   className = "",
   width = "18px",
@@ -6,12 +8,11 @@ export function CopyIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
@@ -29,15 +30,8 @@ export function CopyIcon({
           x="5.25"
           y="5.25"
         />
-        <path
-          d="M3,12.605c-.733-.297-1.25-1.015-1.25-1.855V3.75c0-1.105,.895-2,2-2h7c.839,0,1.558,.517,1.855,1.25"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
+        <StrokePath d="M3,12.605c-.733-.297-1.25-1.015-1.25-1.855V3.75c0-1.105,.895-2,2-2h7c.839,0,1.558,.517,1.855,1.25" />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }

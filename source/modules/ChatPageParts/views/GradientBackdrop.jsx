@@ -19,20 +19,32 @@ export function GradientBackdrop({ className }) {
         <b>I tested so many!</b>
         {" So much better than the OpenAI user interface.❞"}
       </blockquote>
-      <Stack layout="row" align="center" justify="center" gap="3">
-        <div className="w-9 sm:w-12 rounded-full overflow-hidden flex-shrink-0 aspect-square">
+      <Stack align="center" justify="center" layout="row" gap="3">
+        <Stack
+          className="w-9 sm:w-12"
+          rounded="full"
+          overflow="hidden"
+          shrinkNone
+          squareAspect
+        >
           <img
             decoding="async"
             src="/assets/landing-page/mirel-vasile.webp"
             alt={alt2}
           />
-        </div>
-        <div className="text-sm sm:text-base flex flex-col text-start text-slate-900">
+        </Stack>
+        <Stack
+          textSize="sm"
+          className="sm:text-base"
+          layout="column"
+          textAlign="start"
+          extraClassName="text-slate-900"
+        >
           <b>{alt2}</b>
-          <Text as="span" scale="xs" className="sm:text-base">
+          <Text scale="xs" className="sm:text-base">
             Co-founder Nextasee and Anticipal
           </Text>
-        </div>
+        </Stack>
       </Stack>
     </div>
   );

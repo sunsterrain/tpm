@@ -30,11 +30,21 @@ export function TableViewerDialogView({ children, onClose }) {
           transition={true}
           className="group fixed inset-0 flex flex-col bg-black/95 text-white backdrop-blur-md transition-opacity duration-200 ease-out data-[closed]:opacity-0 motion-reduce:duration-0"
         >
-          <div className="flex shrink-0 items-center gap-2 px-3 pb-2 pt-[calc(env(safe-area-inset-top)+0.5rem)] sm:gap-3 sm:px-4">
+          <Stack
+            layout="row"
+            noShrink
+            align="center"
+            gap="2"
+            px="3"
+            pb="2"
+            className="pt-[calc(env(safe-area-inset-top)+0.5rem)]"
+            gapSm="3"
+            pxSm="4"
+          >
             <DialogTitle className="min-w-0 flex-1 truncate px-1 text-sm font-medium">
               <Trans id="4hJhzz" />
             </DialogTitle>
-            <Stack layout="row" align="center" gap="1" noShrink>
+            <Stack layout="row" noShrink align="center" gap="1">
               <button
                 data-element-id="table-viewer-copy-button"
                 type="button"
@@ -69,7 +79,7 @@ export function TableViewerDialogView({ children, onClose }) {
                 <CloseIcon className={VIEWER_ICON_SIZE_CLASS} />
               </button>
             </Stack>
-          </div>
+          </Stack>
           <div
             data-element-id="table-viewer-backdrop-panel"
             onPointerDown={(event) => {

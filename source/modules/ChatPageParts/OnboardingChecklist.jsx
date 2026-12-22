@@ -21,7 +21,6 @@ import { Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Button } from "../components/ui/Button.jsx";
 export function OnboardingChecklist({
   setOpenAPIKeysPopup,
   setOpenCloudLoginPopup,
@@ -110,7 +109,7 @@ export function OnboardingChecklist({
           <span className="rounded-full h-12 w-12 flex items-center justify-center bg-green-500">
             <CheckIcon className="w-8 h-8 text-white" />
           </span>
-          <Text as="span" scale="base" weight="bold">
+          <Text scale="base" weight="bold">
             <Trans id="Ooe1lZ" />
           </Text>
         </Stack>
@@ -122,7 +121,7 @@ export function OnboardingChecklist({
         >
           <Trans id="pcGj5q" />
         </div>
-        <div className="mt-4 grid grid-cols-2 gap-2">
+        <Stack mt="4" layout="grid" columns="2" gap="2">
           <a
             data-element-id="onboarding-checklist-docs-link"
             href="https://docs.typingmind.com"
@@ -135,25 +134,17 @@ export function OnboardingChecklist({
             </span>
             ↗
           </a>
-          <Button
+          <button
             data-element-id="onboarding-checklist-dismiss-button"
             onClick={() => setDismissedOnboarding(true)}
             type="submit"
-            variant="primary"
-            rounded="md"
-            weight="medium"
-            layout="rowCenter"
-            gap="2"
-            focusRing
-            scale="sm"
-            padding="compact"
-            cursor="default"
+            className="cursor-default flex justify-center items-center px-3 py-1.5 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
           >
             <span>
               <Trans id="JmZ_-d" />
             </span>
-          </Button>
-        </div>
+          </button>
+        </Stack>
       </div>
     </Stack>
   ) : (
@@ -169,11 +160,11 @@ export function OnboardingChecklist({
       >
         {flag ? null : (
           <Stack
-            layout="inline"
-            align="start"
-            justify="between"
-            gap="1"
             fullWidth
+            justify="between"
+            align="start"
+            gap="1"
+            layout="inline"
             className="overflow-visible"
           >
             <Stack
@@ -181,11 +172,11 @@ export function OnboardingChecklist({
               align="center"
               justify="start"
               gap="2"
-              minZero
               className="flex-shrink"
+              minZero
             >
               <div className="text-3xl flex-shrink-0">👋</div>
-              <Stack space="1" fullWidth minZero>
+              <Stack fullWidth space="1" minZero>
                 <div
                   className={joinClassNames5(
                     "text-sm font-semibold leading-5 truncate",
@@ -204,7 +195,14 @@ export function OnboardingChecklist({
                 </div>
               </Stack>
             </Stack>
-            <div className="flex items-center justify-center gap-x-0.5 flex-shrink-0 overflow-visible">
+            <Stack
+              layout="row"
+              align="center"
+              justify="center"
+              gapX="0.5"
+              shrinkNone
+              className="overflow-visible"
+            >
               <SidebarThemedIconButton
                 data-element-id="onboarding-checklist-minimize-button"
                 onClick={() => setFlag(!flag)}
@@ -229,7 +227,7 @@ export function OnboardingChecklist({
               >
                 <CloseIcon className="w-5 h-5 md:w-4 md:h-4" />
               </ConfirmationButton>
-            </div>
+            </Stack>
           </Stack>
         )}
         <Stack layout="row" align="center" justify="center" gap="2">

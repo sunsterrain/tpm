@@ -70,7 +70,7 @@ export function ChatSnapshotsListView({
   }, [chatID, isMissing]),
   isMissing) ? (
     flag ? (
-      <Stack layout="row" align="center" justify="center" className="py-8">
+      <Stack layout="row" align="center" justify="center" py="8">
         <LoadingSpinner className="w-6 h-6 text-slate-500" />
       </Stack>
     ) : state ? (
@@ -79,10 +79,10 @@ export function ChatSnapshotsListView({
         align="center"
         justify="center"
         gap="2"
+        py="8"
         textAlign="center"
-        className="py-8"
       >
-        <Text as="p" tone="error" scale="sm">
+        <Text as="p" scale="sm" tone="error">
           {state}
         </Text>
       </Stack>
@@ -92,13 +92,13 @@ export function ChatSnapshotsListView({
         align="center"
         justify="center"
         gap="2"
+        py="8"
         textAlign="center"
-        className="py-8"
       >
-        <Text as="p" tone="soft" scale="sm">
+        <Text as="p" scale="sm" tone="soft">
           <Trans id="GPB6W-" />
         </Text>
-        <Text as="p" tone="faint" scale="xs">
+        <Text as="p" scale="xs" tone="faint">
           <Trans id="S1f7ll" />
         </Text>
       </Stack>
@@ -117,27 +117,34 @@ export function ChatSnapshotsListView({
           className="flex flex-col divide-y divide-slate-900/5 dark:divide-white/5 max-h-[300px] overflow-y-auto"
         >
           {items.map((item) => (
-            <div
+            <Stack
               data-element-id="chat-snapshots-item"
               data-element-key={item.id}
-              className="py-2 px-2 flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-white/5 rounded-lg transition-colors"
+              py="2"
+              px="2"
+              layout="row"
+              align="center"
+              justify="between"
+              gap="4"
+              className="hover:bg-slate-50 dark:hover:bg-white/5"
+              rounded="lg"
+              extraClassName="transition-colors"
               key={item.id}
             >
               <Stack
                 layout="wrap"
                 align="center"
-                grow
+                gapX="3"
+                gapY="1"
                 minZero
+                grow
                 textSize="sm"
-                className="gap-x-3 gap-y-1"
               >
-                <Text as="span" tone="strong" noShrink>
+                <Text tone="strong" noShrink>
                   {new Date(item.createdAt).toLocaleString()}
                 </Text>
-                <Text as="span" tone="faint">
-                  •
-                </Text>
-                <Text as="span" tone="soft">
+                <Text tone="faint">•</Text>
+                <Text tone="soft">
                   <Trans
                     id="7dDfMK"
                     values={{
@@ -145,27 +152,22 @@ export function ChatSnapshotsListView({
                     }}
                   />
                 </Text>
-                <Text as="span" tone="faint">
-                  •
-                </Text>
-                <Text as="span" tone="soft">
-                  {formatBytes(item.size || 0)}
-                </Text>
+                <Text tone="faint">•</Text>
+                <Text tone="soft">{formatBytes(item.size || 0)}</Text>
               </Stack>
               <Button
                 data-element-id="chat-snapshots-view-button"
                 type="button"
                 onClick={() => onViewSnapshot?.(item.id)}
-                variant="linkHover"
-                weight="medium"
-                transition="colors"
-                scale="sm"
                 noShrink
-                className="dark:hover:text-blue-300"
+                scale="sm"
+                weight="medium"
+                className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300"
+                transition="colors"
               >
                 <Trans id="jpctdh" />
               </Button>
-            </div>
+            </Stack>
           ))}
         </div>
       </Stack>
@@ -176,17 +178,17 @@ export function ChatSnapshotsListView({
       align="center"
       justify="center"
       gap="4"
+      py="8"
       textAlign="center"
-      className="py-8"
     >
       <div className="p-4 rounded-full bg-slate-100 dark:bg-white/10">
         <CloudFilledIcon className="w-8 h-8 text-slate-400 dark:text-slate-500" />
       </div>
       <Stack space="2">
-        <Text as="p" tone="strong" weight="medium">
+        <Text as="p" weight="medium" tone="strong">
           <Trans id="j1yyns" />
         </Text>
-        <Text as="p" tone="soft" scale="sm" className="max-w-xs">
+        <Text as="p" scale="sm" tone="soft" className="max-w-xs">
           <Trans id="-sVqkY" />
         </Text>
       </Stack>
@@ -195,12 +197,12 @@ export function ChatSnapshotsListView({
           data-element-id="chat-snapshots-cloud-login-button"
           type="button"
           onClick={onRequestCloudLogin}
-          variant="primaryFlat"
-          rounded="lg"
-          weight="medium"
-          transition="colors"
-          scale="sm"
           padding="md"
+          scale="sm"
+          weight="medium"
+          className="text-white bg-blue-600 hover:bg-blue-700"
+          rounded="lg"
+          transition="colors"
         >
           <Trans id="c8Vv2J" />
         </Button>

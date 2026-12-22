@@ -122,10 +122,10 @@ export const ChatFilterSort = ({
             )}
           >
             <Stack
+              position="relative"
               layout="row"
               align="center"
               justify="center"
-              position="relative"
             >
               <WidthHeightView21 className="w-5 h-5 flex-shrink-0" />
             </Stack>
@@ -149,9 +149,9 @@ export const ChatFilterSort = ({
             >
               <Stack
                 data-element-id="chat-filter-sort-panel"
+                className="text-slate-900 dark:text-white"
                 layout="column"
                 gap="2"
-                className="text-slate-900 dark:text-white"
               >
                 <div className="-mx-2 -mt-2">
                   <TabBar
@@ -173,7 +173,7 @@ export const ChatFilterSort = ({
                       value={value}
                       onChange={(event) => setValue(event.target.value)}
                     />
-                    <div className="max-h-[260px] overflow-y-auto custom-scrollbar">
+                    <Stack className="max-h-[260px]" overflow="yAuto" scrollbar>
                       {items2.length > 0 ? (
                         <Disclosure defaultOpen={true}>
                           {({ open: open2 }) => (
@@ -206,19 +206,13 @@ export const ChatFilterSort = ({
                                       data-element-key={item.id}
                                       checked={isChecked}
                                       label={
-                                        <Text
-                                          as="span"
-                                          layout="row"
-                                          className="gap-1.5 min-w-0"
-                                        >
+                                        <Text layout="row" gap="1.5" minZero>
                                           <ModelAndProviderIcons
                                             model={item.id}
                                             defaultURL={item.iconUrl}
                                             size="size4"
                                           />
-                                          <Text as="span" truncate>
-                                            {item.title}
-                                          </Text>
+                                          <Text truncate>{item.title}</Text>
                                         </Text>
                                       }
                                       containerClassName={chatFilterRowClasses}
@@ -275,11 +269,7 @@ export const ChatFilterSort = ({
                                       data-element-key={item.id}
                                       checked={isChecked}
                                       label={
-                                        <Text
-                                          as="span"
-                                          layout="row"
-                                          className="gap-1.5 min-w-0"
-                                        >
+                                        <Text layout="row" gap="1.5" minZero>
                                           <span className="w-4 h-4 flex items-center justify-center flex-shrink-0">
                                             <span
                                               className="w-2.5 h-2.5 rounded-full"
@@ -290,9 +280,7 @@ export const ChatFilterSort = ({
                                               }}
                                             />
                                           </span>
-                                          <Text as="span" truncate>
-                                            {item.name}
-                                          </Text>
+                                          <Text truncate>{item.name}</Text>
                                         </Text>
                                       }
                                       containerClassName={chatFilterRowClasses}
@@ -318,15 +306,15 @@ export const ChatFilterSort = ({
                       {matches ? null : (
                         <Text
                           as="p"
-                          tone="body"
                           scale="sm"
                           layout="center"
-                          className="py-4"
+                          tone="body"
+                          py="4"
                         >
                           <Trans id="AxPAXW" />
                         </Text>
                       )}
-                    </div>
+                    </Stack>
                   </Stack>
                 ) : null}
                 {"sort" === text ? (
@@ -334,9 +322,11 @@ export const ChatFilterSort = ({
                     <div className="px-2 pt-1 text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wide">
                       <Trans id="_HgF9q" />
                     </div>
-                    <div
+                    <Stack
                       data-element-id="chat-filter-sort-options-list"
-                      className="max-h-[200px] overflow-y-auto custom-scrollbar"
+                      className="max-h-[200px]"
+                      overflow="yAuto"
+                      scrollbar
                     >
                       {chatSortOptions.map((chatSortOption) => (
                         <label
@@ -352,15 +342,23 @@ export const ChatFilterSort = ({
                             className="h-5 w-5 bg-slate-100 border-slate-400 text-blue-600 focus:ring-blue-600 cursor-pointer"
                             onChange={() => setState3(chatSortOption.id)}
                           />
-                          <Text as="span" weight="semibold" truncate>
+                          <Text truncate weight="semibold">
                             {i18n._(chatSortOption.name)}
                           </Text>
                         </label>
                       ))}
-                    </div>
+                    </Stack>
                   </Stack>
                 ) : null}
-                <div className="pt-2 border-t border-slate-200 dark:border-slate-700 flex justify-end items-center gap-1">
+                <Stack
+                  pt="2"
+                  borderTop
+                  className="border-slate-200 dark:border-slate-700"
+                  layout="row"
+                  justify="end"
+                  align="center"
+                  gap="1"
+                >
                   <ThemedButton
                     data-element-id="chat-filter-sort-reset-button"
                     theme="transparent"
@@ -403,7 +401,7 @@ export const ChatFilterSort = ({
                   >
                     <Trans id="DB8zMK" />
                   </ThemedButton>
-                </div>
+                </Stack>
               </Stack>
             </PopoverPanel>
           </Transition>

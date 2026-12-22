@@ -56,13 +56,16 @@ export function StaticCategoryNavigation({
   setShowAddCharacter,
 }) {
   return (
-    <Stack layout="row" fullWidth position="relative" className="pt-2 pb-8">
+    <Stack position="relative" layout="row" fullWidth pt="2" pb="8">
       {em2 || !F10 || 0 === ej2.length ? null : (
         <nav className="h-5/6 fixed ms-6 w-48 lg:block hidden">
           <Root className="h-full w-full -ms-3 ps-1" type="hover">
             <Viewport className="h-full w-full">
-              <div
-                className="flex flex-col gap-0.5 min-h-[600px] pb-6"
+              <Stack
+                layout="column"
+                gap="0.5"
+                className="min-h-[600px]"
+                pb="6"
                 data-element-id="static-category-navigation"
               >
                 {ej2.map((item) => (
@@ -87,7 +90,7 @@ export function StaticCategoryNavigation({
                     />
                   </button>
                 ))}
-              </div>
+              </Stack>
             </Viewport>
             <ScrollAreaScrollbar
               className="flex select-none p-0.5 transition-colors ease-out dark:hover:bg-gray-800 hover:bg-gray-50 data-[orientation=vertical]:w-2 data-[orientation=horizontal]:flex-col data-[orientation=horizontal]:h-2"
@@ -100,14 +103,15 @@ export function StaticCategoryNavigation({
       )}
       <div className={sx("flex-grow lg:ps-48 lg:ms-5")}>
         {F10 ? (
-          <div className="@container px-6">
+          <Stack container px="6">
             {ej2?.length > 0 ? (
               <ReactJsxRuntime.Fragment>
                 <Stack
                   layout="row"
                   align="center"
                   justify="end"
-                  className="space-x-4 mb-2"
+                  spaceX="4"
+                  mb="2"
                 >
                   <div className="text-gray-500 opacity-0 pointer-events-none @[640px]:pointer-events-auto @[640px]:opacity-100 hover:bg-gray-100 group flex sm:justify-center rounded transition-colors w-fit dark:hover:bg-zinc-700">
                     {[
@@ -156,18 +160,18 @@ export function StaticCategoryNavigation({
                     </option>
                   </select>
                 </Stack>
-                <div className=" space-y-10 md:space-y-12">
+                <Stack space="10" spaceMd="12">
                   {ej2.map((item, index) => (
                     <div
                       className="scroll-mt-32 md:scroll-mt-[7.3rem]"
                       id={item.id}
                       key={item.id}
                     >
-                      <div className="flex items-center group mb-4">
+                      <Stack layout="row" align="center" group mb="4">
                         <div className="text-2xl font-semibold">
                           {item.title}
                         </div>
-                      </div>
+                      </Stack>
                       {((
                         value2,
                         {
@@ -213,25 +217,28 @@ export function StaticCategoryNavigation({
                                     gap="4"
                                     fullWidth
                                   >
-                                    <div className="flex-shrink-0">
+                                    <Stack shrinkNone>
                                       <ResolvedImageAndCharacterAvatar
                                         character={item2}
                                         size="medium"
                                       />
-                                    </div>
+                                    </Stack>
                                     <Stack
-                                      layout="column"
+                                      layout="row"
                                       align="start"
                                       justify="start"
                                       gap="1"
+                                      className="flex-col"
                                     >
                                       <Stack
+                                        className="leading-5"
+                                        textSize="lg"
+                                        weight="semibold"
                                         layout="row"
+                                        fullWidth
                                         align="center"
                                         justify="between"
-                                        fullWidth
-                                        weight="semibold"
-                                        className="leading-5 text-lg gap-x-2"
+                                        gapX="2"
                                       >
                                         <div className="line-clamp-1 [unicode-bidi:plaintext]">
                                           {item2.title}
@@ -253,7 +260,17 @@ export function StaticCategoryNavigation({
                                       </div>
                                     </Stack>
                                   </Stack>
-                                  <div className="flex items-center justify-between gap-5 mt-5 pt-3.5 w-full border-t border-gray-100 dark:border-zinc-800">
+                                  <Stack
+                                    layout="row"
+                                    align="center"
+                                    justify="between"
+                                    gap="5"
+                                    mt="5"
+                                    pt="3.5"
+                                    fullWidth
+                                    borderTop
+                                    className="border-gray-100 dark:border-zinc-800"
+                                  >
                                     {showButtons && showButtons.length ? (
                                       <Stack
                                         data-element-id="agents-card-actions-panel"
@@ -355,7 +372,6 @@ export function StaticCategoryNavigation({
                                             className="text-red-500 p-1.5 focus-visible:outline-red-500"
                                             confirmText={() => (
                                               <Text
-                                                as="span"
                                                 aria-label={i18n._({
                                                   id: "BTpdhg",
                                                 })}
@@ -363,10 +379,12 @@ export function StaticCategoryNavigation({
                                                   id: "BTpdhg",
                                                 })}
                                                 data-tooltip-id="global"
+                                                padding="1.5"
+                                                className="-m-1.5"
                                                 scale="sm"
                                                 weight="medium"
                                                 block
-                                                className="p-1.5 -m-1.5 leading-4"
+                                                extraClassName="leading-4"
                                               >
                                                 <Trans id="Aqw8Kb" />
                                               </Text>
@@ -511,7 +529,7 @@ export function StaticCategoryNavigation({
                                     >
                                       <Trans id="Qy8_Ab" />
                                     </button>
-                                  </div>
+                                  </Stack>
                                 </div>
                               );
                             })}
@@ -524,14 +542,24 @@ export function StaticCategoryNavigation({
                       })}
                     </div>
                   ))}
-                </div>
+                </Stack>
               </ReactJsxRuntime.Fragment>
             ) : null}
-          </div>
+          </Stack>
         ) : null}
       </div>
       {F10 && ej2?.length === 0 ? (
-        <div className="-ms-[50%] pt-10 w-full mx-auto flex flex-col items-center justify-center gap-2 text-gray-600 dark:text-gray-300">
+        <Stack
+          className="-ms-[50%]"
+          pt="10"
+          fullWidth
+          mx="auto"
+          layout="column"
+          align="center"
+          justify="center"
+          gap="2"
+          extraClassName="text-gray-600 dark:text-gray-300"
+        >
           {value ? (
             <ReactJsxRuntime.Fragment>
               <FolderSearchIcon className="h-10 w-10 text-gray-400" />
@@ -544,10 +572,11 @@ export function StaticCategoryNavigation({
             </ReactJsxRuntime.Fragment>
           ) : (
             <Stack
+              className="min-h-[70vh]"
+              py="8"
               layout="row"
               align="center"
               justify="center"
-              className="min-h-[70vh] py-8"
             >
               <AgentsEmptyCreateButtonView
                 canAddNew={eh2}
@@ -555,7 +584,7 @@ export function StaticCategoryNavigation({
               />
             </Stack>
           )}
-        </div>
+        </Stack>
       ) : null}
     </Stack>
   );

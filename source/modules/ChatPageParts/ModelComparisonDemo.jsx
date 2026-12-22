@@ -4,7 +4,10 @@ import { FillSecondaryfillView3 } from "../ChatPage.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { SpriteImage } from "../i18n/SiteLocaleHook.jsx";
 import { Trans } from "@lingui/react";
+import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { RoundAvatar } from "../components/common/RoundAvatar.jsx";
+import { CoverImage } from "../components/common/CoverImage.jsx";
 export function ModelComparisonDemo() {
   let items = [
       {
@@ -41,37 +44,48 @@ export function ModelComparisonDemo() {
     return () => clearInterval(setIntervalResult);
   }, [items.length]);
   return (
-    <div className="cursor-default p-6 text-sm flex flex-col gap-4 h-full">
-      <Text
-        as="span"
-        scale="sm"
-        layout="row"
-        gap="2"
-        className="text-slate-600"
-      >
-        <span className="block w-7 h-7 rounded-full overflow-hidden">
+    <Stack
+      cursor="default"
+      padding="6"
+      textSize="sm"
+      layout="column"
+      gap="4"
+      fullHeight
+    >
+      <Text layout="row" gap="2" scale="sm" className="text-slate-600">
+        <RoundAvatar>
           <SpriteImage
             src="/assets/ai-characters/realistic-portraits.png"
             className="block w-full h-full"
           />
-        </span>
-        <span className="flex leading-none font-medium px-2.5 py-1.5 whitespace-nowrap bg-blue-600 text-white rounded-full text-xs">
+        </RoundAvatar>
+        <Text
+          flex
+          className="leading-none"
+          weight="medium"
+          px="2.5"
+          py="1.5"
+          nowrap
+          extraClassName="bg-blue-600 text-white"
+          rounded="full"
+          scale="xs"
+        >
           <Trans id="38qqRe" />
-        </span>
+        </Text>
       </Text>
-      <Text
-        as="span"
-        scale="xs"
-        layout="row"
-        gap="2"
-        className="text-slate-600"
-      >
+      <Text layout="row" gap="2" scale="xs" className="text-slate-600">
         <Trans id="4naYOx" /> <ChevronDownIcon className="w-3 h-3" />
       </Text>
-      <Text as="span" layout="row" className="gap-3">
+      <Text layout="row" gap="3">
         {items.map((item, index) => (
-          <span className="flex flex-col gap-2 relative" key={index}>
-            <span className="relative">
+          <Text
+            flex
+            className="flex-col"
+            gap="2"
+            position="relative"
+            key={index}
+          >
+            <Text position="relative">
               <span
                 className={joinClassNames(
                   "relative z-10 w-8 h-8 rounded-full overflow-hidden shrink-0 block transition-transform duration-300",
@@ -80,32 +94,39 @@ export function ModelComparisonDemo() {
                     : "scale-100",
                 )}
               >
-                <img
+                <CoverImage
                   loading="lazy"
                   decoding="async"
                   src={item.logo}
                   alt={item.model}
-                  className="w-full h-full object-cover"
                 />
               </span>
               {count === index ? (
                 <span className="animate-ping absolute inset-0 inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
               ) : null}
-            </span>
-          </span>
+            </Text>
+          </Text>
         ))}
         <span className="block w-px h-full bg-slate-900/10" />
         <span className="w-8 h-8 flex items-center justify-center rounded-full ring-1 ring-slate-900/10">
           <FillSecondaryfillView3 className="w-4 h-4 shrink-0" />
         </span>
       </Text>
-      <span className="p-3 w-full flex items-start gap-2 flex-1 flex-grow h-full bg-slate-900/5 rounded-xl">
+      <Text
+        padding="3"
+        fullWidth
+        flex
+        className="items-start"
+        gap="2"
+        grow
+        extraClassName="flex-grow h-full bg-slate-900/5 rounded-xl"
+      >
         <Text
-          as="span"
+          className="w-4 h-4"
+          rounded="full"
+          extraClassName="overflow-hidden"
           noShrink
           block
-          rounded="full"
-          className="w-4 h-4 overflow-hidden"
         >
           <img
             loading="lazy"
@@ -115,7 +136,7 @@ export function ModelComparisonDemo() {
             className={`transition-opacity duration-300 ${flag ? "opacity-100" : "opacity-0"}`}
           />
         </Text>
-        <span className="w-full text-start flex gap-2 flex-col">
+        <Text fullWidth layout="start" flex gap="2" className="flex-col">
           <span
             className={`text-xs text-slate-600 font-medium tracking-tight transition-opacity duration-300 ${flag ? "opacity-100" : "opacity-0"}`}
           >
@@ -142,8 +163,8 @@ export function ModelComparisonDemo() {
               flag ? "opacity-100" : "opacity-0",
             )}
           />
-        </span>
-      </span>
-    </div>
+        </Text>
+      </Text>
+    </Stack>
   );
 }

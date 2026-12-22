@@ -5,19 +5,17 @@ import os from "node:os";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { buildSync } from "esbuild";
-import { componentsDir, cover, loadSpec, featureOf } from "../scripts/components.mjs";
+import { componentsDir, cover, classesOf, loadSpec, featureOf } from "../scripts/components.mjs";
 
 const require = createRequire(import.meta.url);
 const { renderToStaticMarkup } = require("react-dom/server");
 const spec = loadSpec();
 const prim = (name) => spec.primitives.find((p) => p.name === name);
 
-// The class SET of every element is what must survive; the order of tokens may change.
+// Markup is compared with the attributes sorted (a primitive writes class first) but the class tokens exactly as
+// written: they must come back in the same order, not only as the same set.
 const normalise = (html) =>
-  html.replace(/<([a-z0-9]+)((?:\s+[^\s=>]+(?:="[^"]*")?)*)\s*>/g, (_, tag, attrs) => {
-    const list = (attrs.match(/[^\s=]+(?:="[^"]*")?/g) || []).map((a) => a.replace(/^class="([^"]*)"/, (_, c) => `class="${c.split(/\s+/).sort().join(" ")}"`));
-    return `<${tag}${list.sort().map((a) => " " + a).join("")}>`;
-  });
+  html.replace(/<([a-z0-9]+)((?:\s+[^\s=>]+(?:="[^"]*")?)*)\s*>/g, (_, tag, attrs) => `<${tag}${(attrs.match(/[^\s=]+(?:="[^"]*")?/g) || []).sort().map((a) => " " + a).join("")}>`);
 const tmp = (name) => fs.mkdtempSync(path.join(os.tmpdir(), name));
 
 // Writes the sources, runs the pass, bundles the result and returns { before, after } markup of `view`.
@@ -43,7 +41,7 @@ function run(files, table = []) {
 }
 
 test("buttons that differ only in colour, shape and state become one Button", () => {
-  const primary = "inline-flex items-center px-4 py-2 border border-transparent text-base font-semibold rounded-full shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2";
+  const primary = "bg-blue-600 border border-transparent disabled:bg-gray-400 focus:ring-blue-500 hover:bg-blue-700 shadow-sm text-white inline-flex items-center px-4 py-2 text-base font-semibold rounded-full gap-2";
   const danger = primary.replaceAll("blue", "red");
   const r = run({
     "Page.jsx": `export const view = <div><button data-element-id="a" className="${primary}" onClick={() => {}}>Go</button><button data-element-id="b" className="${danger}" disabled>Stop</button></div>;\n`,
@@ -55,7 +53,32 @@ test("buttons that differ only in colour, shape and state become one Button", ()
   assert.match(page, /variant="danger"/);
   assert.match(page, /data-element-id="a"/);
   assert.equal(r.total.components, 0, "used once each, so no wrapper component is written");
-  assert.deepEqual(fs.readdirSync(path.join(r.dir, "components/ui")).sort(), ["Button.jsx", "cx.js"]);
+  assert.deepEqual(fs.readdirSync(path.join(r.dir, "components/ui")).sort(), ["Button.jsx", "ordered.js"]);
+});
+
+test("an option whose tokens are split up by other classes is not used, so the class order is never changed", () => {
+  const cls = "text-white inline-flex bg-blue-600 items-center border border-transparent shadow-sm px-4 py-2";
+  const r = run({ "Page.jsx": `export const view = <button className="${cls}">x</button>;\n` });
+  assert.equal(r.after, r.before);
+  assert.ok(r.after.includes(`class="${cls}"`));
+});
+
+test("props are written in class order and the classes come back in that order", () => {
+  const r = run({ "Page.jsx": `export const view = <div className="mt-2 grid grid-cols-1 gap-3 @[600px]:grid-cols-3 @[600px]:gap-4 custom mb-4"><div className="@container w-full"><div className="grid grid-cols-1 @[1000px]:grid-cols-2 gap-6">x</div></div></div>;\n` });
+  assert.equal(r.after, r.before);
+  const page = r.read("Page.jsx");
+  assert.match(page, /<Stack mt="2" layout="grid" columns="1" gap="3" columnsAt600="3" gapAt600="4" className="custom" mb="4">/);
+  assert.match(page, /<Stack container fullWidth>/);
+  assert.match(page, /<Stack layout="grid" columns="1" columnsAt1000="2" gap="6">/);
+});
+
+test("two separate runs of plain classes go to className and extraClassName, a third run costs an option", () => {
+  const r = run({ "Page.jsx": `export const view = <div className="aaa flex bbb items-center justify-center gap-2">y</div>;\n` });
+  assert.equal(r.after, r.before);
+  assert.match(r.read("Page.jsx"), /<Stack className="aaa" layout="row" extraClassName="bbb" align="center" justify="center" gap="2">/);
+  const c = cover(prim("Stack"), "aaa flex bbb items-center ccc justify-center gap-2 w-full mt-2 mb-2");
+  assert.ok(c.seq.filter((x) => x.rest !== undefined).length <= 2, "never more runs than className and extraClassName");
+  assert.equal(c.seq.map((x) => x.rest ?? prim("Stack").axes[x.axis][x.name]).join(" "), "aaa flex bbb items-center ccc justify-center gap-2 w-full mt-2 mb-2");
 });
 
 test("a class that is not fully covered keeps the rest in className", () => {
@@ -117,7 +140,7 @@ test("one primitive covers several tags through `as`", () => {
   const r = run({ "Page.jsx": `export const view = <div><p className="text-sm font-medium">a</p><span className="text-sm font-medium">b</span></div>;\n` });
   assert.equal(r.after, r.before);
   assert.match(r.read("Page.jsx"), /<Text as="p"/);
-  assert.match(r.read("Page.jsx"), /<Text as="span"/);
+  assert.match(r.read("Page.jsx"), /<Text scale="sm" weight="medium">b/, "span is the default tag of Text");
 });
 
 test("key, children, ref-like props and boolean props pass through", () => {
@@ -135,4 +158,54 @@ test("feature folder is the longest matching prefix on a word boundary", () => {
 
 test("the shipped spec has no option token claimed by two options of one axis with the same name", () => {
   for (const p of spec.primitives) for (const a of p.axisList) assert.equal(new Set(a.options.map((o) => o.name)).size, a.options.length);
+});
+
+test("any class string a primitive accepts is written back token for token, in the same order", () => {
+  let seed = 7;
+  const rand = (n) => ((seed = (seed * 1103515245 + 12345) % 2147483648), seed % n);
+  let checked = 0;
+  for (const p of spec.primitives) {
+    const pool = p.axisList.flatMap((a) => a.options.flatMap((o) => o.tokens));
+    const unique = [...new Set([...pool, "zz-1", "zz-2", "zz-3"])];
+    for (let i = 0; i < 400; i++) {
+      const picked = [];
+      for (let k = 0, n = 2 + rand(9); k < n; k++) picked.push(unique[rand(unique.length)]);
+      const cls = [...new Set(picked)].join(" ");
+      const c = cover(p, cls);
+      if (!c) continue;
+      assert.equal(classesOf(p, c.seq), cls, `${p.name}: ${cls}`);
+      checked++;
+    }
+  }
+  assert.ok(checked > 200);
+});
+
+test("a table entry without an id names the class string for every use, and each call keeps its own id", () => {
+  const cls = "text-blue-600 underline-offset-4 hover:underline";
+  const r = run(
+    {
+      "Page.jsx": `export const view = <div>
+  <button className="${cls}" data-element-id="one" onClick={() => {}}>a</button>
+  <button className="${cls}" data-element-id="two">b</button>
+  <button className="${cls}">c</button>
+  <button className="${cls}" data-element-id={dynamicId}>d</button>
+</div>;
+const dynamicId = "three";\n`,
+    },
+    [{ tag: "button", className: cls, name: "BlueLinkAction" }],
+  );
+  assert.equal(r.after, r.before);
+  const page = r.read("Page.jsx");
+  assert.equal((page.match(/<BlueLinkAction/g) || []).length, 4);
+  assert.match(page, /<BlueLinkAction data-element-id="one"/);
+  assert.match(page, /<BlueLinkAction data-element-id=\{dynamicId\}/);
+  assert.doesNotMatch(page, /className=/);
+  assert.match(r.read("components/common/BlueLinkAction.jsx"), /className="text-blue-600 underline-offset-4 hover:underline"/);
+});
+
+test("a table entry used once is left as plain markup", () => {
+  const cls = "text-blue-600 underline-offset-4 hover:underline";
+  const r = run({ "Page.jsx": `export const view = <button className="${cls}" data-element-id="one">a</button>;\n` }, [{ tag: "button", className: cls, name: "BlueLinkAction" }]);
+  assert.equal(r.after, r.before);
+  assert.doesNotMatch(r.read("Page.jsx"), /BlueLinkAction/);
 });

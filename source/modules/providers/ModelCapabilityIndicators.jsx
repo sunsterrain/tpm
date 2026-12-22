@@ -3,6 +3,7 @@ import { useLingui } from "@lingui/react";
 import { formatTokenCount } from "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 function EyeOffIcon({
   className = "",
   width = "18px",
@@ -10,12 +11,11 @@ function EyeOffIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
@@ -32,7 +32,7 @@ function EyeOffIcon({
           strokeWidth={0}
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 function PuzzleOffIcon({
@@ -42,12 +42,11 @@ function PuzzleOffIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <defs>
@@ -85,7 +84,7 @@ function PuzzleOffIcon({
         strokeWidth="1.5"
         strokeLinecap="round"
       />
-    </svg>
+    </SvgIcon>
   );
 }
 function ModelCapabilityIndicators({ modelInfo }) {
@@ -118,14 +117,12 @@ function ModelCapabilityIndicators({ modelInfo }) {
             0: formatTokenCount(modelInfo.contextLength),
           },
         })}
+        className="text-slate-700 dark:text-slate-300"
         layout="row"
         align="center"
         justify="start"
-        className="text-slate-700 dark:text-slate-300"
       >
-        <Text as="span" scale="xs">
-          {formatTokenCount(modelInfo.contextLength)}
-        </Text>
+        <Text scale="xs">{formatTokenCount(modelInfo.contextLength)}</Text>
       </Stack>
     </Stack>
   );

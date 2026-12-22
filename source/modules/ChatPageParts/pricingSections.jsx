@@ -34,6 +34,8 @@ import { LightbulbIcon } from "../icons/ClockSearchAndUtilityIcons.jsx";
 import { PencilLineIcon } from "../ChatStorage.jsx";
 import { ChatBubbleIcon } from "./ChatBubbleIcon.jsx";
 import { CoinsIcon } from "./CoinsIcon.jsx";
+import { StrokePath } from "../components/ui/StrokePath.jsx";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function createPricingSections() {
   return [
     {
@@ -117,12 +119,11 @@ export function createPricingSections() {
             ...rest
           }) {
             return (
-              <svg
+              <SvgIcon
                 className={className}
                 width={width}
                 height={height}
                 viewBox="0 0 18 18"
-                xmlns="http://www.w3.org/2000/svg"
                 {...rest}
               >
                 <g fill="currentColor">
@@ -178,7 +179,7 @@ export function createPricingSections() {
                     y2="6.5905"
                   />
                 </g>
-              </svg>
+              </SvgIcon>
             );
           },
           label: {
@@ -207,11 +208,10 @@ export function createPricingSections() {
           }) {
             secondaryfill = secondaryfill || fill;
             return (
-              <svg
+              <SvgIcon
                 height={height}
                 width={width}
                 viewBox="0 0 18 18"
-                xmlns="http://www.w3.org/2000/svg"
                 {...rest}
               >
                 <g fill={fill}>
@@ -220,40 +220,15 @@ export function createPricingSections() {
                     fill={secondaryfill}
                     stroke="none"
                   />
-                  <path
-                    d="M11.75 14.25H16.25"
-                    fill="none"
-                    stroke={secondaryfill}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="1.5"
-                  />
-                  <path
-                    d="M1.75 14.25H8.75"
-                    fill="none"
-                    stroke={secondaryfill}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="1.5"
-                  />
-                  <path
+                  <StrokePath d="M11.75 14.25H16.25" stroke={secondaryfill} />
+                  <StrokePath d="M1.75 14.25H8.75" stroke={secondaryfill} />
+                  <StrokePath
                     d="M13.75 5.25C13.554 5.25 13.365 5.278 13.182 5.321C12.855 3.299 11.115 1.75 9 1.75C6.885 1.75 5.145 3.299 4.818 5.321C4.635 5.278 4.446 5.25 4.25 5.25C2.869 5.25 1.75 6.369 1.75 7.75C1.75 9.131 2.869 10.25 4.25 10.25H13.75C15.131 10.25 16.25 9.131 16.25 7.75C16.25 6.369 15.131 5.25 13.75 5.25Z"
-                    fill="none"
                     stroke={fill}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="1.5"
                   />
-                  <path
-                    d="M8.75 16V12.5"
-                    fill="none"
-                    stroke={secondaryfill}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="1.5"
-                  />
+                  <StrokePath d="M8.75 16V12.5" stroke={secondaryfill} />
                 </g>
-              </svg>
+              </SvgIcon>
             );
           },
           label: {
@@ -279,12 +254,11 @@ export function createPricingSections() {
               ...rest
             }) {
               return (
-                <svg
+                <SvgIcon
                   className={className}
                   width={width}
                   height={height}
                   viewBox="0 0 18 18"
-                  xmlns="http://www.w3.org/2000/svg"
                   {...rest}
                 >
                   <g fill="currentColor">
@@ -299,7 +273,7 @@ export function createPricingSections() {
                       strokeWidth="0"
                     />
                   </g>
-                </svg>
+                </SvgIcon>
               );
             },
             function ({
@@ -309,12 +283,11 @@ export function createPricingSections() {
               ...rest
             }) {
               return (
-                <svg
+                <SvgIcon
                   className={className}
                   width={width}
                   height={height}
                   viewBox="0 0 18 18"
-                  xmlns="http://www.w3.org/2000/svg"
                   {...rest}
                 >
                   <g fill="currentColor">
@@ -340,7 +313,7 @@ export function createPricingSections() {
                       fillRule="evenodd"
                     />
                   </g>
-                </svg>
+                </SvgIcon>
               );
             },
             function ({
@@ -350,12 +323,11 @@ export function createPricingSections() {
               ...rest
             }) {
               return (
-                <svg
+                <SvgIcon
                   className={className}
                   width={width}
                   height={height}
                   viewBox="0 0 18 18"
-                  xmlns="http://www.w3.org/2000/svg"
                   {...rest}
                 >
                   <g fill="currentColor">
@@ -370,7 +342,7 @@ export function createPricingSections() {
                       strokeWidth="0"
                     />
                   </g>
-                </svg>
+                </SvgIcon>
               );
             },
           ],
@@ -383,47 +355,18 @@ export function createPricingSections() {
             ...rest
           }) {
             return (
-              <svg
+              <SvgIcon
                 className={className}
                 width={width}
                 height={height}
                 viewBox="0 0 18 18"
-                xmlns="http://www.w3.org/2000/svg"
                 {...rest}
               >
                 <g fill="currentColor">
-                  <path
-                    d="M9.5 5.5C9.5 3.96 8.573 2.65005 7.25 2.06995V5.75H4.25V2.06995C2.927 2.65005 2 3.9599 2 5.5C2 7.0401 2.927 8.34995 4.25 8.93005V15.25C4.25 15.8 4.698 16.25 5.25 16.25H6.25C6.802 16.25 7.25 15.8 7.25 15.25V8.93005C8.573 8.34995 9.5 7.0401 9.5 5.5Z"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="1.5"
-                  />
-                  <path
-                    d="M15.25 9.25V15.25C15.25 15.8 14.802 16.25 14.25 16.25H13.25C12.698 16.25 12.25 15.8 12.25 15.25V9.25"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="1.5"
-                  />
-                  <path
-                    d="M11.25 9.25H16.25"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="1.5"
-                  />
-                  <path
-                    d="M13.75 9.25V2.25"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="1.5"
-                  />
+                  <StrokePath d="M9.5 5.5C9.5 3.96 8.573 2.65005 7.25 2.06995V5.75H4.25V2.06995C2.927 2.65005 2 3.9599 2 5.5C2 7.0401 2.927 8.34995 4.25 8.93005V15.25C4.25 15.8 4.698 16.25 5.25 16.25H6.25C6.802 16.25 7.25 15.8 7.25 15.25V8.93005C8.573 8.34995 9.5 7.0401 9.5 5.5Z" />
+                  <StrokePath d="M15.25 9.25V15.25C15.25 15.8 14.802 16.25 14.25 16.25H13.25C12.698 16.25 12.25 15.8 12.25 15.25V9.25" />
+                  <StrokePath d="M11.25 9.25H16.25" />
+                  <StrokePath d="M13.75 9.25V2.25" />
                   <path
                     d="M13.75 5.25L14.75 3.5L14.25 1.75H13.25L12.75 3.5L13.75 5.25Z"
                     fill="currentColor"
@@ -433,7 +376,7 @@ export function createPricingSections() {
                     strokeWidth="1.5"
                   />
                 </g>
-              </svg>
+              </SvgIcon>
             );
           },
           label: {
@@ -454,12 +397,11 @@ export function createPricingSections() {
             ...rest
           }) {
             return (
-              <svg
+              <SvgIcon
                 className={className}
                 width={width}
                 height={height}
                 viewBox="0 0 18 18"
-                xmlns="http://www.w3.org/2000/svg"
                 {...rest}
               >
                 <g fill="currentColor">
@@ -475,7 +417,7 @@ export function createPricingSections() {
                     fill="currentColor"
                   />
                 </g>
-              </svg>
+              </SvgIcon>
             );
           },
           label: {
@@ -651,23 +593,15 @@ export function createPricingSections() {
             ...rest
           }) {
             return (
-              <svg
+              <SvgIcon
                 className={className}
                 width={width}
                 height={height}
                 viewBox="0 0 18 18"
-                xmlns="http://www.w3.org/2000/svg"
                 {...rest}
               >
                 <g fill="currentColor">
-                  <path
-                    d="M4.372,11.06c1.914-3.398,2.933-4.274,3.491-4.099,.895,.279,.635,3.275,1.583,3.45,.699,.129,1.318-1.41,2.07-1.218,.607,.155,.57,1.249,1.258,1.461,.276,.085,.574,0,.853-.156"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="1.5"
-                  />
+                  <StrokePath d="M4.372,11.06c1.914-3.398,2.933-4.274,3.491-4.099,.895,.279,.635,3.275,1.583,3.45,.699,.129,1.318-1.41,2.07-1.218,.607,.155,.57,1.249,1.258,1.461,.276,.085,.574,0,.853-.156" />
                   <rect
                     height="12.5"
                     width="14.5"
@@ -682,7 +616,7 @@ export function createPricingSections() {
                     y="2.75"
                   />
                 </g>
-              </svg>
+              </SvgIcon>
             );
           },
           label: {
@@ -704,12 +638,11 @@ export function createPricingSections() {
             ...rest
           }) {
             return (
-              <svg
+              <SvgIcon
                 className={className}
                 width={width}
                 height={height}
                 viewBox="0 0 18 18"
-                xmlns="http://www.w3.org/2000/svg"
                 {...rest}
               >
                 <g
@@ -732,7 +665,7 @@ export function createPricingSections() {
                   <line x1="10.5" y1={13} x2="15.5" y2={13} />
                   <path d="M12.567,2.576l-2.266,3.924c-.192,.333,.048,.75,.433,.75h4.531c.385,0,.625-.417,.433-.75l-2.266-3.924c-.192-.333-.674-.333-.866,0Z" />
                 </g>
-              </svg>
+              </SvgIcon>
             );
           },
           label: {
@@ -771,14 +704,13 @@ export function createPricingSections() {
             ...rest
           }) {
             return (
-              <svg
+              <SvgIcon
                 className={className}
                 width={width}
                 height={height}
                 {...rest}
                 viewBox="0 0 18 18"
                 fill="none"
-                xmlns="http://www.w3.org/2000/svg"
               >
                 <g fill="currentColor">
                   <line
@@ -856,7 +788,7 @@ export function createPricingSections() {
                     strokeWidth="1.5"
                   />
                 </g>
-              </svg>
+              </SvgIcon>
             );
           },
           label: {
@@ -925,23 +857,15 @@ export function createPricingSections() {
             ...rest
           }) {
             return (
-              <svg
+              <SvgIcon
                 className={className}
                 width={width}
                 height={height}
                 viewBox="0 0 18 18"
-                xmlns="http://www.w3.org/2000/svg"
                 {...rest}
               >
                 <g fill="currentColor">
-                  <path
-                    d="M9,4.25V1.75c4.004,0,7.25,3.246,7.25,7.25s-3.246,7.25-7.25,7.25S1.75,13.004,1.75,9c0-2.002,.811-3.815,2.123-5.127"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="1.5"
-                  />
+                  <StrokePath d="M9,4.25V1.75c4.004,0,7.25,3.246,7.25,7.25s-3.246,7.25-7.25,7.25S1.75,13.004,1.75,9c0-2.002,.811-3.815,2.123-5.127" />
                   <line
                     x1="9"
                     y1="9"
@@ -954,7 +878,7 @@ export function createPricingSections() {
                     strokeWidth="1.5"
                   />
                 </g>
-              </svg>
+              </SvgIcon>
             );
           },
           label: {
@@ -1049,11 +973,10 @@ export function createPricingSections() {
               width = items.width || "1em",
               height = items.height || "1em";
             return (
-              <svg
+              <SvgIcon
                 height={height}
                 width={width}
                 viewBox="0 0 18 18"
-                xmlns="http://www.w3.org/2000/svg"
                 {...items}
               >
                 <g fill={fill}>
@@ -1157,7 +1080,7 @@ export function createPricingSections() {
                     strokeWidth="1.5"
                   />
                 </g>
-              </svg>
+              </SvgIcon>
             );
           },
           label: {
@@ -1177,11 +1100,10 @@ export function createPricingSections() {
               width = items.width || "1em",
               height = items.height || "1em";
             return (
-              <svg
+              <SvgIcon
                 height={height}
                 width={width}
                 viewBox="0 0 18 18"
-                xmlns="http://www.w3.org/2000/svg"
                 {...items}
               >
                 <g fill={fill}>
@@ -1210,7 +1132,7 @@ export function createPricingSections() {
                     y2="5.75"
                   />
                 </g>
-              </svg>
+              </SvgIcon>
             );
           },
           label: {
@@ -1305,12 +1227,11 @@ export function createPricingSections() {
             ...rest
           }) {
             return (
-              <svg
+              <SvgIcon
                 className={className}
                 width={width}
                 height={height}
                 viewBox="0 0 18 18"
-                xmlns="http://www.w3.org/2000/svg"
                 {...rest}
               >
                 <g fill="currentColor">
@@ -1359,7 +1280,7 @@ export function createPricingSections() {
                     y2="15.25"
                   />
                 </g>
-              </svg>
+              </SvgIcon>
             );
           },
           label: {
@@ -1411,12 +1332,11 @@ export function createPricingSections() {
             ...rest
           }) {
             return (
-              <svg
+              <SvgIcon
                 className={className}
                 width={width}
                 height={height}
                 viewBox="0 0 18 18"
-                xmlns="http://www.w3.org/2000/svg"
                 {...rest}
               >
                 <g
@@ -1469,7 +1389,7 @@ export function createPricingSections() {
                   />
                   <line x1={9} y1="9.5" x2={9} y2="10.5" />
                 </g>
-              </svg>
+              </SvgIcon>
             );
           },
           label: {

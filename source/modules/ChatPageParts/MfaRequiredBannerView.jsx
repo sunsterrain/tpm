@@ -13,7 +13,7 @@ import * as React from "react";
 import { AccountDialogView } from "./AccountDialogView.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function MfaRequiredBannerView({
   requirement,
   orgID,
@@ -79,13 +79,15 @@ export function MfaRequiredBannerView({
         >
           <ShieldIcon aria-hidden="true" className="mt-2 h-4 w-4 shrink-0" />
           <Stack
-            layout="wrap"
-            align="center"
-            grow
+            layout="row"
             minZero
-            className="gap-x-3 gap-y-1"
+            grow
+            wrapItems
+            align="center"
+            gapX="3"
+            gapY="1"
           >
-            <p className="min-w-0 break-words py-1.5">
+            <Text as="p" minZero className="break-words" py="1.5">
               {workspaceName && formatMfaRequirementDateResult ? (
                 <Trans
                   id="zReXaF"
@@ -104,7 +106,7 @@ export function MfaRequiredBannerView({
               ) : (
                 <Trans id="7806dL" />
               )}
-            </p>
+            </Text>
             <ThemedButton
               data-element-id="mfa-required-banner-set-up-button"
               theme="slate"
@@ -116,17 +118,13 @@ export function MfaRequiredBannerView({
               <Trans id="TqD3H5" />
             </ThemedButton>
           </Stack>
-          <Button
+          <button
             type="button"
             data-element-id="mfa-required-banner-dismiss-button"
             aria-label={_({
               id: "1QfxQT",
             })}
-            rounded="lg"
-            layout="inlineCenter"
-            box="9"
-            noShrink
-            className="-me-1 hover:bg-blue-100 focus-visible:outline-blue-600 dark:hover:bg-blue-500/20"
+            className="-me-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg hover:bg-blue-100 focus-visible:outline-blue-600 dark:hover:bg-blue-500/20"
             onClick={() => {
               try {
                 window.localStorage.setItem(mfaBannerDismissedKey, "1");
@@ -137,7 +135,7 @@ export function MfaRequiredBannerView({
             }}
           >
             <CloseIcon aria-hidden="true" className="h-4 w-4" />
-          </Button>
+          </button>
         </div>
       </div>
       {value2}

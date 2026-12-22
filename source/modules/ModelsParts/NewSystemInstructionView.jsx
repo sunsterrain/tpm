@@ -22,7 +22,8 @@ import { i18n } from "@lingui/core";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { ModelSettingsSystemInstructionResetButton } from "../components/Models/ModelSettingsSystemInstructionResetButton.jsx";
+import { OrangeSmallNote } from "../components/common/OrangeSmallNote.jsx";
 import { NewSystemInstruction } from "../components/common/NewSystemInstruction.jsx";
 export function NewSystemInstructionView() {
   let [defaultModel, setDefaultModel] = useDefaultModel(defaultModelId),
@@ -49,12 +50,12 @@ export function NewSystemInstructionView() {
       <Stack layout="column" gap="2">
         <Text
           as="p"
-          tone="strong"
+          layout="row"
+          antialiased
           scale="sm"
           weight="semibold"
-          layout="row"
           gap="2"
-          className="antialiased leading-5"
+          className="text-slate-900 leading-5 dark:text-white"
         >
           {value2 ? <Trans id="r_OXi2" /> : <Trans id="OtTlfU" />}
         </Text>
@@ -74,22 +75,27 @@ export function NewSystemInstructionView() {
       </Stack>
       {isChatFeatureEnabledResult ? (
         <Stack layout="column" gap="2">
-          <Stack layout="wrap" align="center" justify="between">
-            <div className="flex items-center antialiased text-sm font-semibold gap-2 text-slate-900 leading-5 dark:text-white">
+          <Stack layout="row" align="center" justify="between" wrapItems>
+            <Stack
+              layout="row"
+              align="center"
+              antialiased
+              textSize="sm"
+              weight="semibold"
+              gap="2"
+              className="text-slate-900 leading-5 dark:text-white"
+            >
               <Trans id="WUMeSt" />{" "}
-              <Button
-                data-element-id="model-settings-system-instruction-reset-button"
+              <ModelSettingsSystemInstructionResetButton
                 onClick={() => setValue(defaultSystemPrompt)}
-                variant="linkAuto"
-                scale="xs"
               >
                 (<Trans id="L-rMC9" />)
-              </Button>
-            </div>
+              </ModelSettingsSystemInstructionResetButton>
+            </Stack>
             {value !== defaultSystemMessage ? (
-              <div className="text-xs text-orange-600 dark:text-orange-500">
+              <OrangeSmallNote>
                 <Trans id="TKppIR" />
-              </div>
+              </OrangeSmallNote>
             ) : null}
           </Stack>
           <NewSystemInstruction
@@ -146,7 +152,7 @@ export function NewSystemInstructionView() {
         setEnabled={setStreaming}
       />
       {isChatFeatureEnabledResult2 ? (
-        <div className="text-sm pb-6">
+        <Stack textSize="sm" pb="6">
           <ModelParametersEditor
             modelParameters={defaultModelParameters}
             onPatchModelParameters={(event) =>
@@ -157,7 +163,7 @@ export function NewSystemInstructionView() {
             }
             supportedParameters={parameterGroups.global}
           />
-        </div>
+        </Stack>
       ) : null}
     </Stack>
   );

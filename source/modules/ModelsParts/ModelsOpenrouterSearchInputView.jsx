@@ -4,7 +4,10 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
+import { SmallSlateCaption } from "../components/common/SmallSlateCaption.jsx";
 import { TableHeaderCell } from "../components/common/TableHeaderCell.jsx";
+import { PaddedCell } from "../components/common/PaddedCell.jsx";
+import { MediumBodyText } from "../components/common/MediumBodyText.jsx";
 import { MutedCaptionBlock } from "../components/common/MutedCaptionBlock.jsx";
 export function ModelsOpenrouterSearchInputView({
   models,
@@ -28,7 +31,7 @@ export function ModelsOpenrouterSearchInputView({
       selectedOrModels2.length > 0 &&
       selectedOrModels2.every((item) => selectedOrModels.includes(item));
   return (
-    <Stack layout="column" gap="3" fullWidth>
+    <Stack fullWidth layout="column" gap="3">
       <SearchInput
         data-element-id="models-openrouter-search-input"
         placeholder={_({
@@ -37,7 +40,7 @@ export function ModelsOpenrouterSearchInputView({
         value={value}
         onChange={(event) => setValue(event.target.value)}
       />
-      <div className="text-xs text-slate-600 dark:text-slate-400">
+      <SmallSlateCaption>
         <Trans
           id="_-P8vA"
           values={{
@@ -45,8 +48,17 @@ export function ModelsOpenrouterSearchInputView({
             1: models.length,
           }}
         />
-      </div>
-      <div className="w-full text-sm max-h-[400px] overflow-auto custom-scrollbar rounded-xl border border-slate-200 dark:border-white/10">
+      </SmallSlateCaption>
+      <Stack
+        fullWidth
+        textSize="sm"
+        className="max-h-[400px]"
+        overflow="auto"
+        scrollbar
+        rounded="xl"
+        bordered
+        extraClassName="border-slate-200 dark:border-white/10"
+      >
         <table className="min-w-full bg-white dark:bg-slate-800">
           <thead className="bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white sticky top-0">
             <tr>
@@ -81,7 +93,7 @@ export function ModelsOpenrouterSearchInputView({
                   className="border-b border-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 dark:border-slate-600"
                   key={item.modelID}
                 >
-                  <td className="py-2 px-4">
+                  <PaddedCell>
                     <LabeledCheckbox
                       data-element-id="models-openrouter-model-checkbox"
                       checked={selectedOrModels.includes(item)}
@@ -95,13 +107,11 @@ export function ModelsOpenrouterSearchInputView({
                             );
                       }}
                     />
-                  </td>
-                  <td className="py-2 px-4">
-                    <div className="font-medium text-slate-900 dark:text-white">
-                      {item.title}
-                    </div>
+                  </PaddedCell>
+                  <PaddedCell>
+                    <MediumBodyText>{item.title}</MediumBodyText>
                     <MutedCaptionBlock>{item.modelID}</MutedCaptionBlock>
-                  </td>
+                  </PaddedCell>
                   <td className="py-2 px-4 text-sm text-slate-700 dark:text-slate-300">
                     <div>{(item.contextLength || 0).toLocaleString()}</div>
                   </td>
@@ -156,7 +166,7 @@ export function ModelsOpenrouterSearchInputView({
             )}
           </tbody>
         </table>
-      </div>
+      </Stack>
     </Stack>
   );
 }

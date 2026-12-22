@@ -90,6 +90,7 @@ function useCopyTable() {
   };
 }
 import { TableViewerDialogView } from "./TableViewerDialogParts/TableViewerDialogView.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 let text2 =
   "inline-flex h-7 w-7 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-200 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-white";
 let text3 = "h-3.5 w-3.5";
@@ -109,7 +110,14 @@ function TableViewerDialog({ className, children, ...rest }) {
     );
   return (
     <div data-element-id="table-block-panel" className="group/table">
-      <div className="flex h-[1.75em] items-end justify-end pb-1 print:invisible">
+      <Stack
+        layout="row"
+        className="h-[1.75em]"
+        align="end"
+        justify="end"
+        pb="1"
+        extraClassName="print:invisible"
+      >
         <div className="pointer-events-none flex items-center gap-0.5 opacity-0 transition-opacity group-hover/table:pointer-events-auto group-hover/table:opacity-100 group-focus-within/table:pointer-events-auto group-focus-within/table:opacity-100 [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:opacity-100">
           <button
             data-element-id="table-block-copy-button"
@@ -143,7 +151,7 @@ function TableViewerDialog({ className, children, ...rest }) {
             <ExpandDiagonalIcon className={text3} />
           </button>
         </div>
-      </div>
+      </Stack>
       <div className="overflow-auto tm-table">
         <table
           ref={tableRef}

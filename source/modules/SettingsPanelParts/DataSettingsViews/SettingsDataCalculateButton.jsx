@@ -25,10 +25,10 @@ import { format } from "date-fns";
 import * as ObjectSizeof from "object-sizeof";
 import * as FastJsonStableStringify from "fast-json-stable-stringify";
 import { Text } from "../../components/ui/Text.jsx";
-import { Button } from "../../components/ui/Button.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { TextLink } from "../../components/ui/TextLink.jsx";
-import { Field } from "../../components/ui/Field.jsx";
+import { PrimaryButtonCompact } from "../../components/common/PrimaryButtonCompact.jsx";
+import { RedBlock } from "../../components/common/RedBlock.jsx";
+import { TextInput } from "../../components/common/TextInput.jsx";
 export function SettingsDataCalculateButton({
   title,
   x: value,
@@ -69,13 +69,13 @@ export function SettingsDataCalculateButton({
   return (
     <div>
       {title ? (
-        <Text as="h3" scale="xl" weight="bold" className="mb-4">
+        <Text as="h3" scale="xl" weight="bold" mb="4">
           {title}
         </Text>
       ) : null}
       {value ? (
-        <div
-          className="mb-4"
+        <Stack
+          mb="4"
           dangerouslySetInnerHTML={{
             __html:
               CoreI18n._({
@@ -86,7 +86,7 @@ export function SettingsDataCalculateButton({
           }}
         />
       ) : (
-        <Button
+        <button
           data-element-id="settings-data-calculate-button"
           onClick={() => {
             callback(true);
@@ -94,41 +94,28 @@ export function SettingsDataCalculateButton({
               eD2();
             }, 500);
           }}
-          variant="link"
-          weight="semibold"
-          layout="inlineRow"
-          gap="2"
-          className="justify-start disabled:text-gray-500 disabled:hover:no-underline"
+          className="text-blue-500 font-semibold hover:underline inline-flex items-center justify-start gap-2 disabled:text-gray-500 disabled:hover:no-underline"
           disabled={value2}
         >
           {value2 ? <LoadingSpinner /> : <span>→</span>}
           <span>
             <Trans id="k4hw1m" />
           </span>
-        </Button>
+        </button>
       )}
-      <Stack layout="wrap" align="center" gap="2" className="my-4">
-        <Button
+      <Stack my="4" layout="row" align="center" wrapItems gap="2">
+        <PrimaryButtonCompact
           data-element-id="settings-data-export-button"
           onClick={() => eg2((value4) => !value4)}
           type="button"
-          variant="primary"
-          rounded="md"
-          weight="medium"
-          layout="inlineRow"
-          focusRing
-          transition="colors"
-          scale="sm"
-          padding="mini"
-          disabledCursor
           disabled={eC2}
         >
           <OpenInNewIcon className="w-4 h-4 me-2" />
           <span>
             <Trans id="GS-Mus" />
           </span>
-        </Button>
-        <Button
+        </PrimaryButtonCompact>
+        <PrimaryButtonCompact
           data-element-id="settings-data-import-button"
           type="button"
           onClick={() => {
@@ -213,46 +200,28 @@ export function SettingsDataCalculateButton({
             };
             element.click();
           }}
-          variant="primary"
-          rounded="md"
-          weight="medium"
-          layout="inlineRow"
-          focusRing
-          transition="colors"
-          scale="sm"
-          padding="mini"
-          disabledCursor
           disabled={eC2}
         >
           <ImportIcon className="w-4 h-4 me-2" />
           <span>
             <Trans id="l3s5ri" />
           </span>
-        </Button>
-        <Button
+        </PrimaryButtonCompact>
+        <button
           data-element-id="settings-data-delete-all-button"
           type="button"
           onClick={() => eu2(true)}
-          rounded="md"
-          weight="medium"
-          layout="inlineRow"
-          focusRing
-          transition="colors"
-          scale="sm"
-          padding="mini"
-          border
-          disabledCursor
-          className="border-transparent shadow-sm text-white bg-orange-600 hover:bg-orange-700 focus:ring-orange-500 disabled:bg-gray-400"
+          className="inline-flex items-center px-2 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-orange-600 hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 disabled:bg-gray-400 disabled:cursor-default transition-colors"
           disabled={eC2}
         >
           <ServerIcon className="w-4 h-4 me-2" />
           <span>
             <Trans id="mP_ptm" />
           </span>
-        </Button>
+        </button>
         {allowImportFromOpenAI ? (
-          <Stack layout="wrap" align="center" gap="2" fullWidth>
-            <Button
+          <Stack fullWidth layout="row" align="center" gap="2" wrapItems>
+            <button
               data-element-id="settings-data-import-openai-button"
               type="button"
               onClick={() => {
@@ -351,23 +320,14 @@ export function SettingsDataCalculateButton({
                 };
                 element.click();
               }}
-              variant="primary"
-              rounded="md"
-              weight="medium"
-              layout="inlineRow"
-              focusRing
-              transition="colors"
-              scale="sm"
-              padding="mini"
-              wrap="nowrap"
-              disabledCursor
+              className="inline-flex whitespace-nowrap items-center px-2 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors"
               disabled={eC2}
             >
               <ImportIcon className="w-4 h-4 me-2" />
               <span>
                 <Trans id="-wwQdk" />
               </span>
-            </Button>
+            </button>
             <button
               data-element-id="settings-data-openai-guide-button"
               onClick={() => ej2((value4) => !value4)}
@@ -379,26 +339,36 @@ export function SettingsDataCalculateButton({
         ) : null}
       </Stack>
       {eb2 && (
-        <div className="my-4">
+        <Stack my="4">
           <Text as="h3" weight="bold">
             <Trans id="7ONgDR" />
           </Text>
-          <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <Stack mt="2" layout="wrap" align="center" gapX="6" gapY="2">
             <img src="/assets/openai-guide/1.png" width={3136} height={1764} />
             <img src="/assets/openai-guide/2.png" width={3136} height={1764} />
             <img src="/assets/openai-guide/3.png" width={3136} height={1764} />
-          </div>
-        </div>
+          </Stack>
+        </Stack>
       )}
       {eC2 && eL2 ? (
-        <div className="my-2 text-sm text-blue-500">{eL2}</div>
+        <Stack my="2" textSize="sm" className="text-blue-500">
+          {eL2}
+        </Stack>
       ) : null}
       {ef2 && (
-        <div className="my-4">
+        <Stack my="4">
           <Text as="h3" weight="bold">
             <Trans id="iTDzyV" />
           </Text>
-          <div className="mt-2 w-full grid grid-cols-1 xs:grid-cols-2 gap-x-6 gap-y-2">
+          <Stack
+            mt="2"
+            fullWidth
+            layout="grid"
+            columns="1"
+            columnsXs="2"
+            gapX="6"
+            gapY="2"
+          >
             {exportSectionOptions.map((exportSectionOption) => (
               <label
                 className="flex items-center space-x-2"
@@ -423,8 +393,8 @@ export function SettingsDataCalculateButton({
                 <span>{exportSectionOption.label}</span>
               </label>
             ))}
-          </div>
-          <Button
+          </Stack>
+          <button
             data-element-id="settings-data-download-button"
             onClick={() => {
               eS2(true);
@@ -627,40 +597,22 @@ export function SettingsDataCalculateButton({
               }, 100);
             }}
             type="button"
-            variant="primary"
-            rounded="md"
-            weight="medium"
-            layout="inlineRow"
-            focusRing
-            transition="colors"
-            scale="sm"
-            padding="mini"
-            disabledCursor
-            className="mt-3"
+            className="mt-3 inline-flex items-center px-2 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors"
             disabled={eC2}
           >
             <SaveDownloadIcon className="w-4 h-4 me-2" />
             <span>
               <Trans id="IFNYKF" />
             </span>
-          </Button>
+          </button>
           {ev2 ? (
-            <div className="mt-4">
-              <div className="text-red-500">
+            <Stack mt="4">
+              <RedBlock>
                 <Trans id="oyye2v" />
-              </div>
-              <div className="mt-1">
-                <Button
+              </RedBlock>
+              <Stack mt="1">
+                <PrimaryButtonCompact
                   data-element-id="settings-data-copy-button"
-                  variant="primary"
-                  rounded="md"
-                  weight="medium"
-                  layout="inlineRow"
-                  focusRing
-                  transition="colors"
-                  scale="sm"
-                  padding="mini"
-                  disabledCursor
                   onClick={() => {
                     navigator.clipboard.writeText(
                       (0, FastJsonStableStringify.default)(ev2, {
@@ -679,27 +631,26 @@ export function SettingsDataCalculateButton({
                       <Trans id="CI0KMI" />
                     </span>
                   )}
-                </Button>
-              </div>
-            </div>
+                </PrimaryButtonCompact>
+              </Stack>
+            </Stack>
           ) : null}
-        </div>
+        </Stack>
       )}
       {e_2.length ? (
         <div>
           <Text as="h3" weight="bold" className="text-orange-500">
             <Trans id="MggrI5" />
           </Text>
-          <ul className="mt-2 space-y-2">
+          <Stack as="ul" mt="2" space="2">
             {e_2.map(({ url, fileName }, index) => (
               <li key={url}>
-                <TextLink
+                <a
                   data-element-id="settings-data-export-part-link"
                   data-element-key={fileName}
                   href={url}
                   download={fileName}
-                  variant="link"
-                  className="hover:text-blue-700"
+                  className="text-blue-500 hover:text-blue-700 hover:underline"
                 >
                   <Trans
                     id="Dr0LZI"
@@ -707,31 +658,26 @@ export function SettingsDataCalculateButton({
                       0: index + 1,
                     }}
                   />
-                </TextLink>
+                </a>
               </li>
             ))}
-          </ul>
+          </Stack>
         </div>
       ) : null}
       {ec2 ? (
-        <div className="my-4">
-          <div className="text-sm text-red-500 my-4">
+        <Stack my="4">
+          <Stack textSize="sm" className="text-red-500" my="4">
             <Trans
               id="GQvvxI"
               values={{
                 DELETE_ALL_CONFIRM_TEXT: e3,
               }}
             />
-          </div>
-          <div className="my-2">
-            <Field
-              as="input"
+          </Stack>
+          <Stack my="2">
+            <TextInput
               data-element-id="settings-data-delete-confirm-input"
               type="text"
-              variant="raisedLight"
-              scale="field"
-              rounded="md"
-              layout="none"
               placeholder={CoreI18n._({
                 id: "lK8-TC",
                 values: {
@@ -741,31 +687,23 @@ export function SettingsDataCalculateButton({
               value={ex2}
               onChange={(event) => em2(event.target.value)}
             />
-          </div>
-          <Button
+          </Stack>
+          <button
             data-element-id="settings-data-delete-confirm-button"
             type="button"
             onClick={async () => {
               await clearAllLocalData();
               window.location.reload();
             }}
-            variant="danger"
-            rounded="md"
-            weight="medium"
-            layout="inlineRow"
-            focusRing
-            transition="colors"
-            scale="sm"
-            padding="mini"
-            disabledCursor
+            className="inline-flex items-center px-2 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:bg-gray-400 disabled:cursor-default transition-colors"
             disabled={ex2 !== e3}
           >
             <ServerIcon className="w-4 h-4 me-2" />
             <span>
               <Trans id="lcqFCW" />
             </span>
-          </Button>
-        </div>
+          </button>
+        </Stack>
       ) : null}
       {eE2 && <div className="text-red-500 my-4">{eE2}</div>}
       {onViewArchivedChats ? (

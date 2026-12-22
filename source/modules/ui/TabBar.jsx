@@ -1,5 +1,6 @@
 import { JoinClassNames } from "./JoinClassNames.jsx";
 import "react/jsx-runtime";
+import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function TabBar({
   tabList,
@@ -39,7 +40,7 @@ export function TabBar({
       )}
     >
       {tabList.map((item) => (
-        <li className="flex justify-end" key={item.id}>
+        <Stack as="li" layout="row" justify="end" key={item.id}>
           <button
             type="button"
             data-element-id="tab-bar-tab"
@@ -56,7 +57,7 @@ export function TabBar({
             onClick={() => setSelectedTab(item)}
             disabled={disabled}
           >
-            <Text as="span" scale="sm" weight="semibold" nowrap>
+            <Text scale="sm" weight="semibold" nowrap>
               {item.label}
             </Text>
             {item.hasIndicator ? (
@@ -73,7 +74,7 @@ export function TabBar({
               )
             ) : null}
           </button>
-        </li>
+        </Stack>
       ))}
     </ul>
   );

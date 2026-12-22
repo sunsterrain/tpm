@@ -20,11 +20,12 @@ import ReactTextareaAutosizeReactTextareaAutosize from "react-textarea-autosize"
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Field } from "../components/ui/Field.jsx";
-import { AddNewPromptDescription } from "../components/common/AddNewPromptDescription.jsx";
+import { GreenStatusDot } from "../components/common/GreenStatusDot.jsx";
+import { GrayStatusDot } from "../components/common/GrayStatusDot.jsx";
 import { GrayCaptionBlock } from "../components/common/GrayCaptionBlock.jsx";
+import { InlineCode } from "../components/common/InlineCode.jsx";
+import { SpacedDisclosure } from "../components/common/SpacedDisclosure.jsx";
 export function PromptEditor({
   promptItem,
   onAdd,
@@ -161,7 +162,7 @@ export function PromptEditor({
       id: "I8e-C7",
     })}}}`;
   return (
-    <div className="@container">
+    <Stack container>
       <div
         data-element-id="prompt-editor-header"
         className={joinClassNames(
@@ -169,29 +170,28 @@ export function PromptEditor({
           "px-4 sm:px-6 bg-white dark:bg-[--main-dark-color] fixed @[640px]:sticky top-0 z-10 flex w-full items-center justify-between gap-2 @[640px]:gap-5 border-b dark:border-zinc-700 py-3",
         )}
       >
-        <Stack layout="column" minZero className="truncate">
+        <Stack layout="column" minZero truncate>
           <Stack
+            truncate
+            minZero
+            fullWidth
             layout="row"
             align="center"
             gap="1"
-            fullWidth
-            minZero
-            className="truncate font-medium dark:text-white"
+            weight="medium"
+            className="dark:text-white"
           >
-            <div className="truncate">
+            <Stack truncate>
               {value3 ||
                 _10({
                   id: "_bH4kC",
                 })}
-            </div>
+            </Stack>
             {showFavoriteAction ? (
-              <Button
+              <button
                 data-element-id="prompt-library-form-favorite-button"
                 onClick={() => setState3(!state3)}
-                variant="menu"
-                rounded="lg"
-                padding="iconMd"
-                className="md:p-1 md:rounded-md"
+                className="p-2 md:p-1 rounded-lg md:rounded-md dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 text-slate-900 hover:bg-slate-900/20 active:bg-slate-900/25"
                 aria-label={_10({
                   id: "6Ki4Pv",
                 })}
@@ -201,24 +201,24 @@ export function PromptEditor({
                 ) : (
                   <StarOutlineIcon className="w-5 h-5 md:w-4 md:h-4 shrink-0" />
                 )}
-              </Button>
+              </button>
             ) : null}
           </Stack>
           <Text
-            as="span"
-            scale="xs"
+            className="sm:mt-0 -mt-1"
             layout="row"
             gap="1"
-            className="sm:mt-0 -mt-1 text-gray-600 dark:text-gray-400"
+            scale="xs"
+            extraClassName="text-gray-600 dark:text-gray-400"
           >
             {isMissing ? (
               <ReactJsxRuntime.Fragment>
-                <span className="h-2 w-2 rounded-full bg-green-500" />
+                <GreenStatusDot />
                 <Trans id="Opr5hc" />
               </ReactJsxRuntime.Fragment>
             ) : (
               <ReactJsxRuntime.Fragment>
-                <span className="h-2 w-2 rounded-full bg-gray-400" />
+                <GrayStatusDot />
                 <Trans id="eneWvv" />
               </ReactJsxRuntime.Fragment>
             )}
@@ -227,9 +227,9 @@ export function PromptEditor({
         <Stack
           layout="row"
           align="center"
+          gapX="2"
           justify="end"
           textAlign="center"
-          className="gap-x-2"
         >
           {isMissing ? (
             <ThemedButton
@@ -238,10 +238,10 @@ export function PromptEditor({
               disabled={loading}
             >
               {loading && <LoadingSpinner />}
-              <span className="sm:block hidden">
+              <Text className="sm:block" hidden>
                 <Trans id="IUwGEM" />
-              </span>
-              <Text as="span" block className="sm:hidden">
+              </Text>
+              <Text block className="sm:hidden">
                 <Trans id="tfDRzk" />
               </Text>
             </ThemedButton>
@@ -276,25 +276,24 @@ export function PromptEditor({
         <Stack layout="column" gap="4">
           <Text
             as="p"
-            tone="captionGray"
-            scale="sm"
-            weight="semibold"
             layout="row"
             gap="2"
+            scale="sm"
             className="cursor-default"
+            tone="captionGray"
+            weight="semibold"
           >
             <PencilSparkleIcon className="w-5 h-5 md:w-4 md:h-4 shrink-0" />
             <Trans id="YChMiU" />
           </Text>
           <Stack space="2">
-            <div data-element-id="add-new-prompt-title" className="font-medium">
+            <Stack data-element-id="add-new-prompt-title" weight="medium">
               <Trans id="MHrjPM" />
-              <Text as="span" tone="error" scale="sm">
+              <Text tone="error" scale="sm">
                 *
               </Text>
-            </div>
-            <Field
-              as="input"
+            </Stack>
+            <input
               data-element-id="add-new-prompt-title-input"
               ref={inputRef}
               type="text"
@@ -305,17 +304,17 @@ export function PromptEditor({
               onChange={(event) => setValue3(event.target.value)}
               onKeyDown={handleKeyDown}
               disabled={loading}
-              scale="roomy"
-              rounded="md"
-              layout="animated"
-              className="block border border-gray-300 dark:border-gray-500 dark:focus:border-blue-600 focus:ring-blue-600 focus:border-blue-600 dark:bg-zinc-700 disabled:opacity-50"
+              className="block w-full border border-gray-300 dark:border-gray-500 dark:focus:border-blue-600 rounded-md py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-600 focus:border-blue-600 transition duration-150 ease-in-out dark:bg-zinc-700 disabled:opacity-50"
             />
           </Stack>
           <Stack space="2">
             <div>
-              <AddNewPromptDescription>
+              <Stack
+                data-element-id="add-new-prompt-description"
+                weight="medium"
+              >
                 <Trans id="Nu4oKW" />
-              </AddNewPromptDescription>
+              </Stack>
               <GrayCaptionBlock>
                 <Trans id="CfuxA4" />
               </GrayCaptionBlock>
@@ -335,12 +334,15 @@ export function PromptEditor({
           </Stack>
           <Stack space="2">
             <div>
-              <AddNewPromptDescription>
+              <Stack
+                data-element-id="add-new-prompt-description"
+                weight="medium"
+              >
                 <Trans id="W9uQXX" />
-                <Text as="span" tone="error" scale="sm">
+                <Text tone="error" scale="sm">
                   *
                 </Text>
-              </AddNewPromptDescription>
+              </Stack>
               <GrayCaptionBlock>
                 <Trans
                   id="nskWen"
@@ -350,15 +352,9 @@ export function PromptEditor({
                     otherVariable: text3,
                   }}
                   components={{
-                    0: (
-                      <code className="text-xs bg-gray-200 dark:bg-zinc-900 text-gray-700 dark:text-gray-200" />
-                    ),
-                    1: (
-                      <code className="text-xs bg-gray-200 dark:bg-zinc-900 text-gray-700 dark:text-gray-200" />
-                    ),
-                    2: (
-                      <code className="text-xs bg-gray-200 dark:bg-zinc-900 text-gray-700 dark:text-gray-200" />
-                    ),
+                    0: <InlineCode />,
+                    1: <InlineCode />,
+                    2: <InlineCode />,
                   }}
                 />
               </GrayCaptionBlock>
@@ -377,27 +373,24 @@ export function PromptEditor({
             />
           </Stack>
         </Stack>
-        <Stack layout="column" className="gap-y-4">
+        <Stack layout="column" gapY="4">
           <Text
             as="p"
-            tone="captionGray"
-            scale="sm"
-            weight="semibold"
             layout="row"
             gap="2"
+            scale="sm"
             className="cursor-default"
+            tone="captionGray"
+            weight="semibold"
           >
             <SettingsGearIcon className="w-5 h-5 md:w-4 md:h-4 shrink-0" />
             <Trans id="Ykx85n" />
           </Text>
           <Stack layout="column" gap="4">
             <Stack space="2">
-              <div
-                data-element-id="add-new-prompt-tags"
-                className="font-medium"
-              >
+              <Stack data-element-id="add-new-prompt-tags" weight="medium">
                 <Trans id="OYHzN1" />
-              </div>
+              </Stack>
               <PromptTagsInput
                 data-element-id="prompt-library-form-tags-input"
                 tags={tags}
@@ -408,16 +401,12 @@ export function PromptEditor({
             </Stack>
             {showUserGroups && (
               <Stack space="2">
-                <div className="font-medium">
+                <Stack weight="medium">
                   <Trans id="2q_Q7x" />
-                </div>
-                <Field
-                  as="select"
+                </Stack>
+                <select
                   data-element-id="prompt-library-form-visibility-select"
-                  scale="roomy"
-                  rounded="md"
-                  layout="animated"
-                  className="border border-gray-300 focus:ring-blue-600 focus:border-blue-600 dark:bg-zinc-700"
+                  className="w-full border border-gray-300 rounded-md py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-600 focus:border-blue-600 transition duration-150 ease-in-out dark:bg-zinc-700"
                   value={_ ? (state2 ? "exceptTags" : "onlyTags") : "all"}
                   onChange={(event) => {
                     let value = event.target.value;
@@ -443,14 +432,14 @@ export function PromptEditor({
                       id: "wZORIX",
                     })}
                   </option>
-                </Field>
+                </select>
               </Stack>
             )}
             {_ && (
               <Stack space="2">
-                <div className="font-medium">
+                <Stack weight="medium">
                   <Trans id="FLoqsu" />
-                </div>
+                </Stack>
                 <div>
                   <PromptTagsInput
                     data-element-id="prompt-library-form-user-groups-input"
@@ -469,7 +458,7 @@ export function PromptEditor({
               </Stack>
             )}
           </Stack>
-          <details open={true} className="group no-marker space-y-2">
+          <SpacedDisclosure open={true}>
             <summary
               className={
                 "cursor-default w-full rounded-md py-2 flex items-center gap-1 text-base font-medium [&[data-state=open]>svg]:rotate-90 transition-all"
@@ -479,7 +468,7 @@ export function PromptEditor({
               <Trans id="x4f8pZ" />
             </summary>
             <div className="ps-5 pe-2">
-              <Stack layout="column" className="gap-5">
+              <Stack layout="column" gap="5">
                 <Stack space="4">
                   {promptEditorExamples.map((promptEditorExample) => (
                     <details
@@ -506,9 +495,9 @@ export function PromptEditor({
                 </Stack>
               </Stack>
             </div>
-          </details>
+          </SpacedDisclosure>
         </Stack>
       </div>
-    </div>
+    </Stack>
   );
 }

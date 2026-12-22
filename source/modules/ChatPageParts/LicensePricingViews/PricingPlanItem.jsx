@@ -19,10 +19,9 @@ import { PricingSaleHeadlinePanelView } from "../PricingSaleHeadlinePanelView.js
 import { PromotionView } from "../PromotionView.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { PlansRenderBuyButtonView } from "../PlansRenderBuyButtonView.jsx";
-import { Text } from "../../components/ui/Text.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 import { MobileOnlyText } from "../../components/common/MobileOnlyText.jsx";
-import { DesktopOnlyText } from "../../components/common/DesktopOnlyText.jsx";
 export function PricingPlanItem({
   showBranding,
   n: callback,
@@ -37,7 +36,13 @@ export function PricingPlanItem({
 }) {
   return (
     <section>
-      <div className="relative isolate pb-6 flex flex-col gap-6">
+      <Stack
+        position="relative"
+        className="isolate"
+        pb="6"
+        layout="column"
+        gap="6"
+      >
         <div className="absolute -inset-x-4 sm:-inset-x-6 top-0 -z-10 block h-full rounded-t-3xl bg-gradient-to-r from-cyan-50 via-blue-200/70 to-yellow-100/60 dark:from-purple-400/25 dark:via-blue-500/25 dark:to-yellow-300/15" />
         <div className="absolute -inset-x-4 sm:-inset-x-6 top-0 -z-10 block h-56 rounded-t-3xl bg-[linear-gradient(to_bottom,rgba(255,255,255,1)_0%,rgba(255,255,255,0.92)_25%,rgba(255,255,255,0.7)_45%,rgba(255,255,255,0.4)_65%,rgba(255,255,255,0.15)_82%,rgba(255,255,255,0)_100%)] dark:bg-[linear-gradient(to_bottom,rgba(9,9,11,1)_0%,rgba(9,9,11,0.92)_25%,rgba(9,9,11,0.7)_45%,rgba(9,9,11,0.4)_65%,rgba(9,9,11,0.15)_82%,rgba(9,9,11,0)_100%)]" />
         <div className="absolute -inset-x-4 sm:-inset-x-6 bottom-0 -z-10 block h-40 bg-[linear-gradient(to_top,rgba(255,255,255,1)_0%,rgba(255,255,255,0.92)_25%,rgba(255,255,255,0.7)_45%,rgba(255,255,255,0.4)_65%,rgba(255,255,255,0.15)_82%,rgba(255,255,255,0)_100%)] dark:bg-[linear-gradient(to_top,rgba(9,9,11,1)_0%,rgba(9,9,11,0.92)_25%,rgba(9,9,11,0.7)_45%,rgba(9,9,11,0.4)_65%,rgba(9,9,11,0.15)_82%,rgba(9,9,11,0)_100%)]" />
@@ -48,7 +53,7 @@ export function PricingPlanItem({
           )}
         >
           {showBranding ? (
-            <div className="hidden sm:flex items-center gap-2">
+            <Stack hidden className="sm:flex" align="center" gap="2">
               <img
                 src="/logo.png"
                 alt="TypingMind"
@@ -56,11 +61,11 @@ export function PricingPlanItem({
                 height="100"
                 className="h-7 w-7 rounded-lg"
               />
-              <Text as="span" scale="lg" weight="bold">
+              <Text scale="lg" weight="bold">
                 Typing
                 <span className="text-blue-600 dark:text-blue-400">Mind</span>
               </Text>
-            </div>
+            </Stack>
           ) : null}
           <div className="flex w-fit max-w-full items-center gap-2 whitespace-nowrap rounded-full bg-green-500/10 dark:bg-green-500/20 px-3 py-1.5 text-xs">
             <img
@@ -76,11 +81,11 @@ export function PricingPlanItem({
               <Trans
                 id="a0cKW1"
                 components={{
-                  0: <Text as="span" weight="semibold" />,
+                  0: <Text weight="semibold" />,
                 }}
               />
             </span>
-            <Text as="span" layout="row" gap="1">
+            <Text layout="row" gap="1">
               <SpriteImage
                 src="/assets/landing-page/trustpilot-logo.svg"
                 alt={""}
@@ -89,7 +94,7 @@ export function PricingPlanItem({
                 height="761"
                 className="block h-3.5 w-3.5 shrink-0"
               />
-              <Text as="span" tone="strong" weight="semibold">
+              <Text weight="semibold" tone="strong">
                 Trustpilot
               </Text>
             </Text>
@@ -99,9 +104,9 @@ export function PricingPlanItem({
           <Text
             as="h2"
             scale="xl3"
+            className="sm:text-4xl"
             weight="semibold"
             layout="center"
-            className="sm:text-4xl"
           >
             <Trans id="Wc4YZZ" />
           </Text>
@@ -113,7 +118,15 @@ export function PricingPlanItem({
           </div>
         </Stack>
         <Stack space="2">
-          <div className="grid grid-cols-1 sm:grid-cols-3 sm:grid-rows-[auto_auto_1fr] gap-x-3 gap-y-3 sm:gap-y-3">
+          <Stack
+            layout="grid"
+            columns="1"
+            columnsSm="3"
+            className="sm:grid-rows-[auto_auto_1fr]"
+            gapX="3"
+            gapY="3"
+            gapYSm="3"
+          >
             {items.map((item) => (
               <div
                 data-element-id="pricing-plan-item"
@@ -142,8 +155,8 @@ export function PricingPlanItem({
                   <Stack
                     layout="row"
                     align="center"
-                    gap="2"
                     className="sm:justify-center"
+                    gap="2"
                   >
                     {item.icon}
                     <p className="text-slate-700 dark:text-slate-300 text-start sm:text-center text-lg sm:text-base font-semibold">
@@ -158,7 +171,15 @@ export function PricingPlanItem({
                   <Stack space="2">
                     {item?.originalPrice ? (
                       <Stack space="1">
-                        <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 sm:flex-nowrap sm:gap-x-2">
+                        <Stack
+                          layout="wrap"
+                          align="center"
+                          justify="center"
+                          gapX="1.5"
+                          gapY="1"
+                          className="sm:flex-nowrap"
+                          gapXSm="2"
+                        >
                           <div
                             className={joinClassNames(
                               formatPrice(item.price).length > 3
@@ -170,17 +191,17 @@ export function PricingPlanItem({
                             ${formatPrice(item.price)}
                           </div>
                           <Text
-                            as="span"
-                            scale="xl"
-                            weight="medium"
+                            position="relative"
                             noShrink
                             nowrap
-                            className="relative text-slate-600 dark:text-slate-300"
+                            scale="xl"
+                            weight="medium"
+                            className="text-slate-600 dark:text-slate-300"
                           >
                             ${item.originalPrice}
                             <span className="w-full h-px bg-slate-500 -rotate-[10deg] absolute inset-x-0 top-1/2 dark:bg-slate-200" />
                           </Text>
-                        </div>
+                        </Stack>
                       </Stack>
                     ) : (
                       <div className="text-center text-4xl font-extrabold">
@@ -191,8 +212,8 @@ export function PricingPlanItem({
                   {item?.subtitle ? (
                     <Text
                       as="p"
-                      scale="sm"
                       layout="center"
+                      scale="sm"
                       className="text-slate-600 dark:text-slate-300"
                     >
                       {i18n._(item.subtitle)}
@@ -218,16 +239,18 @@ export function PricingPlanItem({
                 <div className="col-start-2 row-start-1 sm:col-auto sm:row-auto sm:space-y-2 sm:mt-2">
                   <Text
                     as="p"
-                    tone="soft"
+                    className="sm:block"
+                    hidden
                     scale="xs"
                     weight="medium"
-                    className="sm:block hidden select-none"
+                    tone="soft"
+                    extraClassName="select-none"
                   >
                     {i18n._(item.featuresHeading)}
                   </Text>
-                  <ul className="space-y-1">
+                  <Stack as="ul" space="1">
                     {item.features.map((feature) => (
-                      <li className="cursor-default" key={feature.name.id}>
+                      <Stack as="li" cursor="default" key={feature.name.id}>
                         <div
                           data-tooltip-id={
                             feature?.tooltip ? PRICING_TOOLTIP_ID : void 0
@@ -249,9 +272,9 @@ export function PricingPlanItem({
                                 <MobileOnlyText>
                                   {i18n._(feature.shortName)}
                                 </MobileOnlyText>
-                                <DesktopOnlyText>
+                                <Text hidden className="sm:inline">
                                   {i18n._(feature.name)}
-                                </DesktopOnlyText>
+                                </Text>
                               </ReactJsxRuntime.Fragment>
                             ) : (
                               i18n._(feature.name)
@@ -263,7 +286,8 @@ export function PricingPlanItem({
                             layout="wrap"
                             align="center"
                             gap="1"
-                            className="ps-4 pt-1"
+                            className="ps-4"
+                            pt="1"
                           >
                             {feature.logos.map((logo, index) => (
                               <span
@@ -282,13 +306,13 @@ export function PricingPlanItem({
                             ))}
                           </Stack>
                         ) : null}
-                      </li>
+                      </Stack>
                     ))}
-                  </ul>
+                  </Stack>
                 </div>
               </div>
             ))}
-          </div>
+          </Stack>
           <div className="mx-auto flex items-center justify-center gap-x-1 flex-wrap text-xs text-slate-500 dark:text-slate-400 text-center max-w-xl mx-auto">
             <Trans id="6INKCX" /> <span>{" · "}</span>
             <div>
@@ -313,8 +337,8 @@ export function PricingPlanItem({
           </div>
         </Stack>
         <LicenseGuarantees />
-      </div>
-      <Stack space="4" fullWidth textAlign="center">
+      </Stack>
+      <Stack fullWidth textAlign="center" space="4">
         <Stack layout="wrap" align="center" justify="center" gap="2">
           {onChangeLicenseKey ? (
             <ThemedButton
@@ -359,7 +383,9 @@ export function PricingPlanItem({
                   onClick={() => N10(value4)}
                 >
                   <Trans id="jlui7X" />
-                  <DesktopOnlyText>{value4.name}</DesktopOnlyText>
+                  <Text hidden className="sm:inline">
+                    {value4.name}
+                  </Text>
                 </ThemedButton>
               );
             }}

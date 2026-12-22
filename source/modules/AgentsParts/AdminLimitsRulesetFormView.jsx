@@ -168,7 +168,7 @@ export const AdminLimitsRulesetFormView = ({
       </Stack>
       <Stack layout="wrap" align="center" justify="end" gap="2">
         {text ? (
-          <Text as="p" role="alert" tone="danger" scale="sm" className="w-full">
+          <Text as="p" role="alert" fullWidth scale="sm" tone="danger">
             {text}
           </Text>
         ) : null}

@@ -27,13 +27,7 @@ export function BlockTypeOnSelectView({ blockType, onSelect, disabled }) {
             })}: ${found.label}`}
             className="h-7 flex items-center gap-1 rounded-lg px-1.5 text-gray-900 dark:text-white enabled:hover:bg-gray-200 enabled:hover:dark:bg-zinc-700 data-[open]:bg-gray-200 dark:data-[open]:bg-zinc-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 disabled:opacity-50"
           >
-            <Text
-              as="span"
-              scale="sm"
-              weight="medium"
-              layout="center"
-              className="w-5"
-            >
+            <Text className="w-5" layout="center" scale="sm" weight="medium">
               {found.symbol}
             </Text>
             <ChevronDownIcon className="h-3 w-3 text-gray-500" />

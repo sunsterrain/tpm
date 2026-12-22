@@ -3,8 +3,8 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { OrangeDot } from "../components/common/OrangeDot.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { Field } from "../components/ui/Field.jsx";
+import { LinkButtonSmall } from "../components/common/LinkButtonSmall.jsx";
+import { RoundedSelect } from "../components/common/RoundedSelect.jsx";
 export function OutputWritingSettingContainerView({
   outputStyle,
   setOutputStyle,
@@ -13,17 +13,17 @@ export function OutputWritingSettingContainerView({
     <Stack
       data-element-id="output-writing-setting-container"
       layout="column"
-      className="gap-y-1"
+      gapY="1"
     >
       <FieldLabel
         data-element-id="output-writing-setting-title"
         htmlFor="name"
-        tone="strong"
+        className="text-slate-900 dark:text-white"
         scale="base"
         weight="semibold"
+        leading="normal"
         layout="rowStart"
         gap="2"
-        leading="normal"
       >
         <span>
           <Trans id="R2ZXpR" />
@@ -31,33 +31,23 @@ export function OutputWritingSettingContainerView({
         {"" !== outputStyle ? (
           <ReactJsxRuntime.Fragment>
             <OrangeDot />
-            <Button
+            <LinkButtonSmall
               data-element-id="output-writing-setting-reset-button"
               onClick={() => {
                 setOutputStyle("");
               }}
-              variant="link"
-              weight="semibold"
-              scale="sm"
             >
               <Trans id="OfhWJH" />
-            </Button>
+            </LinkButtonSmall>
           </ReactJsxRuntime.Fragment>
         ) : null}
       </FieldLabel>
-      <Field
-        as="select"
+      <RoundedSelect
         data-element-id="output-writing-setting-options"
         value={outputStyle}
         onChange={(event) => {
           setOutputStyle(event.target.value);
         }}
-        variant="dark"
-        rounded="xl"
-        layout="flat"
-        padding="y2"
-        text="base"
-        className="leading-normal ps-4 pe-2"
       >
         <option value={""}>
           <Trans id="ovBPCi" />
@@ -119,7 +109,7 @@ export function OutputWritingSettingContainerView({
         <option value="Technical">
           <Trans id="wanXT9" />
         </option>
-      </Field>
+      </RoundedSelect>
     </Stack>
   );
 }

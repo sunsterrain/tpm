@@ -12,8 +12,8 @@ import {
   hasActiveGenerations,
   ChatGenerationEvents__,
 } from "../chat/ChatGenerationEvents.jsx";
-import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 let StaleVersionReloadDialogApi;
 let callback = (text) =>
   "string" == typeof text && "" !== text && "DEV" !== text;
@@ -254,10 +254,13 @@ function StaleVersionReloadDialog() {
       showCloseButton={false}
       customZ="z-[400]"
     >
-      <div
+      <Stack
         ref={setState2}
         tabIndex={-1}
-        className="mb-5 space-y-0.5 text-center outline-none"
+        mb="5"
+        space="0.5"
+        textAlign="center"
+        className="outline-none"
       >
         <DialogTitle
           as="h2"
@@ -266,14 +269,14 @@ function StaleVersionReloadDialog() {
           <Trans id="zBrSTo" />
         </DialogTitle>
         <Description className="space-y-2 text-sm font-normal text-slate-600 dark:text-slate-400">
-          <Text as="span" block>
+          <Text block>
             <Trans id="dFIPb8" />
           </Text>
-          <Text as="span" block aria-live="polite">
+          <Text block aria-live="polite">
             {flag ? <Trans id="zdoxn9" /> : <Trans id="vBdqsN" />}
           </Text>
         </Description>
-      </div>
+      </Stack>
       <Stack layout="column">
         <ThemedButton
           ref={ref3}

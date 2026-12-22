@@ -1,3 +1,4 @@
+import { SvgIcon } from "../../components/ui/SvgIcon.jsx";
 export function ChipIcon({
   className = "",
   width = "18px",
@@ -5,12 +6,11 @@ export function ChipIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
@@ -172,6 +172,6 @@ export function ChipIcon({
           y2="5.75"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }

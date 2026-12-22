@@ -3,6 +3,7 @@ import { c$ } from "../ChatPage.jsx";
 import { PromptTagsInput } from "../agents/PromptTagsInput.jsx";
 import { AppDialog } from "../Dialog.jsx";
 import { Trans } from "@lingui/react";
+import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function ChatTagsDialogView({ chat, open, setOpen, onUpdateTags }) {
   let [tags, setTags] = React.useState(chat?.tags || []),
@@ -19,9 +20,17 @@ export function ChatTagsDialogView({ chat, open, setOpen, onUpdateTags }) {
       hideOverflow={false}
       wide={true}
     >
-      <div className="mt-6 text-start text-sm flex items-end space-x-2 sm:space-x-4">
+      <Stack
+        mt="6"
+        textAlign="start"
+        textSize="sm"
+        layout="row"
+        align="end"
+        spaceX="2"
+        className="sm:space-x-4"
+      >
         <div className="grow">
-          <Text as="p" weight="medium" className="mb-2">
+          <Text as="p" mb="2" weight="medium">
             <Trans id="n6bA7l" />
           </Text>
           {chat ? (
@@ -37,7 +46,7 @@ export function ChatTagsDialogView({ chat, open, setOpen, onUpdateTags }) {
             />
           ) : null}
         </div>
-      </div>
+      </Stack>
     </AppDialog>
   );
 }

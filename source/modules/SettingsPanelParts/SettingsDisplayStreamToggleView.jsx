@@ -10,7 +10,9 @@ import { DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD } from "../ChatUtilities.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Field } from "../components/ui/Field.jsx";
+import { IndentedColumn } from "../components/common/IndentedColumn.jsx";
+import { BodyText } from "../components/common/BodyText.jsx";
+import { FilledSelect } from "../components/common/FilledSelect.jsx";
 export function SettingsDisplayStreamToggleView() {
   let [streaming, setStreaming] = useStreaming(true),
     [enhancedRendering, setEnhancedRendering] = useEnhancedRendering(true),
@@ -74,25 +76,21 @@ export function SettingsDisplayStreamToggleView() {
           }}
         />
         {parseInt(customNumberMessagesToLoad) ? (
-          <div className="ps-12 ms-1 space-y-1">
-            <div className="text-sm text-slate-900 dark:text-white">
+          <IndentedColumn>
+            <BodyText>
               <Trans id="50-Rqx" />
-            </div>
-            <Field
-              as="input"
+            </BodyText>
+            <input
               data-element-id="settings-display-messages-to-load-input"
               type="number"
               min={1}
-              variant="insetSelect"
-              scale="selectTall"
-              rounded="lg"
-              layout="plain"
+              className="h-10 sm:text-sm disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 px-3 focus:ring-blue-600 focus:ring-2 grow w-full border-none rounded-lg"
               value={customNumberMessagesToLoad}
               onChange={(event) => {
                 setCustomNumberMessagesToLoad(event.target.value);
               }}
             />
-          </div>
+          </IndentedColumn>
         ) : null}
         <ConfigurableToggleSwitch
           data-element-id="settings-display-floating-toolbar-toggle"
@@ -111,17 +109,12 @@ export function SettingsDisplayStreamToggleView() {
           }}
         />
         {enableFloatingToolbar ? (
-          <div className="ps-12 ms-1 space-y-1">
-            <div className="text-sm text-slate-900 dark:text-white">
+          <IndentedColumn>
+            <BodyText>
               <Trans id="aVHK3q" />
-            </div>
-            <Field
-              as="select"
+            </BodyText>
+            <FilledSelect
               data-element-id="settings-display-floating-toolbar-position-select"
-              variant="insetSelect"
-              scale="selectTall"
-              rounded="lg"
-              layout="plain"
               value={floatingToolbarPosition}
               onChange={(event) => {
                 setFloatingToolbarPosition(event.target.value);
@@ -133,8 +126,8 @@ export function SettingsDisplayStreamToggleView() {
               <option value="bottom">
                 <Trans id="zsiX7I" />
               </option>
-            </Field>
-          </div>
+            </FilledSelect>
+          </IndentedColumn>
         ) : null}
       </Stack>
     </div>

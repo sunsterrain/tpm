@@ -1,4 +1,6 @@
 import "react/jsx-runtime";
+import { StrokePath } from "../components/ui/StrokePath.jsx";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function ReplyIcon({
   fill = "currentColor",
   secondaryfill,
@@ -8,21 +10,11 @@ export function ReplyIcon({
 }) {
   secondaryfill = secondaryfill || fill;
   return (
-    <svg
-      height={height}
-      width={width}
-      viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
-      {...rest}
-    >
+    <SvgIcon height={height} width={width} viewBox="0 0 18 18" {...rest}>
       <g fill={fill}>
-        <path
+        <StrokePath
           d="M2.75,8.25H13.25c1.105,0,2,.895,2,2v4"
-          fill="none"
           stroke={secondaryfill}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
         />
         <polyline
           fill="none"
@@ -33,6 +25,6 @@ export function ReplyIcon({
           strokeWidth="1.5"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }

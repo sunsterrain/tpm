@@ -35,6 +35,7 @@ import {
 import { Trans } from "@lingui/react";
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export const ChatFolder = ({
   onEdit,
   onDeleteFolder,
@@ -140,18 +141,25 @@ export const ChatFolder = ({
           onClick={() => {
             flag || setOpen(!open);
           }}
+          className="ps-2 py-2"
+          cursor="default"
           layout="rowStart"
+          extraClassName="space-x-2 min-w-0"
           fullWidth
           scale="sm"
-          cursor="default"
-          className="ps-2 py-2 space-x-2 min-w-0"
         >
           {open ? (
             <FolderOpenIcon className="text-slate-400 h-6 w-6 flex-shrink-0" />
           ) : (
             <FolderFilledIcon className="text-slate-400 h-6 w-6 flex-shrink-0" />
           )}
-          <span className="space-y-1 text-start w-full min-w-0 flex items-center justify-center">
+          <Text
+            className="space-y-1 text-start"
+            fullWidth
+            minZero
+            layout="row"
+            extraClassName="justify-center"
+          >
             {flag ? (
               <ReactTextareaAutosizeReactTextareaAutosize
                 data-element-id="chat-folder-title-textarea"
@@ -178,13 +186,7 @@ export const ChatFolder = ({
                 )}
               />
             ) : (
-              <Text
-                as="span"
-                scale="sm"
-                weight="medium"
-                layout="row"
-                className="w-full"
-              >
+              <Text scale="sm" weight="medium" fullWidth layout="row">
                 <span
                   ref={spanRef}
                   className="truncate min-w-0 [unicode-bidi:plaintext]"
@@ -218,7 +220,12 @@ export const ChatFolder = ({
                 model ||
                 folder.settings?.systemMessage?.length ||
                 folder.settings?.files?.length ? (
-                  <div className="flex items-center gap-0.5 ms-2 opacity-70">
+                  <Stack
+                    layout="row"
+                    align="center"
+                    gap="0.5"
+                    className="ms-2 opacity-70"
+                  >
                     {folder.settings?.assignedAgentID ? (
                       <ResolvedImageAndCharacterAvatar
                         character={getAgentByID(
@@ -246,15 +253,22 @@ export const ChatFolder = ({
                         })}
                       />
                     ) : null}
-                  </div>
+                  </Stack>
                 ) : null}
               </Text>
             )}
-          </span>
+          </Text>
         </Button>
         <div>
           {flag ? (
-            <div className="flex items-center justify-center gap-x-0 sm:gap-x-0.5 pe-2">
+            <Stack
+              layout="row"
+              align="center"
+              justify="center"
+              gapX="0"
+              gapXSm="0.5"
+              className="pe-2"
+            >
               <SidebarThemedIconButton
                 data-element-id="chat-folder-title-confirm-button"
                 onClick={handleClick}
@@ -273,7 +287,7 @@ export const ChatFolder = ({
                 })}
                 size="small"
               />
-            </div>
+            </Stack>
           ) : (
             <div className="flex items-center justify-center gap-x-0.5 pe-2 sm:opacity-0 group-hover:opacity-100 transition">
               <SidebarThemedIconButton

@@ -619,7 +619,7 @@ function AccountSecuritySection({
       ref={divRef}
       data-element-id="account-settings"
       layout="column"
-      className="gap-6"
+      gap="6"
     >
       <AccountProfileSection key={`profile-${id}`} />
       {showSecurity ? (

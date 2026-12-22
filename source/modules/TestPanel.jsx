@@ -1,13 +1,14 @@
 import "react/jsx-runtime";
 import { EmbeddedChat } from "./chat/EmbeddedChat.jsx";
+import { Stack } from "./components/ui/Stack.jsx";
 let TestPanelApi;
 function TestPanel({}) {
   return (
-    <div className="h-screen overflow-y-auto p-6">
-      <div className="max-w-xl mx-auto h-full">
+    <Stack className="h-screen" overflow="yAuto" padding="6">
+      <Stack className="max-w-xl" mx="auto" fullHeight>
         <EmbeddedChat />
-      </div>
-    </div>
+      </Stack>
+    </Stack>
   );
 }
 TestPanelApi = {

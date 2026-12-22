@@ -432,12 +432,11 @@ function WidthHeightView({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g
@@ -454,7 +453,7 @@ function WidthHeightView({
         <circle cx="3.75" cy="14.25" r="1.5" />
         <line x1="8.25" y1="14.25" x2="15.75" y2="14.25" />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 function BlockQuoteIcon(props) {
@@ -618,6 +617,8 @@ function logEditorError(value) {
   console.error(value);
 }
 import { MarkdownEditor } from "./CanvasParts/MarkdownEditor.jsx";
+import { Stack } from "./components/ui/Stack.jsx";
+import { SvgIcon } from "./components/ui/SvgIcon.jsx";
 let useCanvasPrompts = LocalState("useCanvasPrompts");
 const Canvas = ({
   onMessageContentUpdate,
@@ -649,7 +650,7 @@ const Canvas = ({
       throw Error("Failed to get AI response");
     };
   return (
-    <div className="relative h-full">
+    <Stack position="relative" fullHeight>
       <MarkdownEditor
         value={value}
         maxLength={maxLength}
@@ -660,7 +661,7 @@ const Canvas = ({
         }}
         className="h-full max-h-screen p-4 py-0 overflow-auto"
       />
-    </div>
+    </Stack>
   );
 };
 CanvasApi = {

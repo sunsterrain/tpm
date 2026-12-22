@@ -56,7 +56,7 @@ export function FolderDeleteDialogView({
       setOpen={setOpen}
     >
       <Stack layout="column" space="2">
-        <Text as="span" scale="base" layout="center">
+        <Text layout="center" scale="base">
           <Trans
             id="iByrXX"
             values={{
@@ -68,9 +68,14 @@ export function FolderDeleteDialogView({
             }}
           />
         </Text>
-        <div className="text-center text-sm text-gray-600 dark:text-gray-400 mb-4">
+        <Stack
+          textAlign="center"
+          textSize="sm"
+          className="text-gray-600 dark:text-gray-400"
+          mb="4"
+        >
           {value}
-        </div>
+        </Stack>
         <ThemedButton
           data-element-id="folder-delete-confirm-button"
           onClick={() => {

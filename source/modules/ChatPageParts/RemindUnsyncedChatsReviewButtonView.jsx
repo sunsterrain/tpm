@@ -4,6 +4,7 @@ import { useSession } from "../Session.jsx";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export function RemindUnsyncedChatsReviewButtonView({
   cloudTokenPayload,
@@ -24,43 +25,33 @@ export function RemindUnsyncedChatsReviewButtonView({
     <Stack padding="2" textSize="xs">
       <Stack layout="wrap" align="center" gap="2">
         <span>⚠️</span>
-        <p className="text-orange-500 min-w-0 flex-1">
+        <Text as="p" className="text-orange-500" minZero grow>
           <Trans
             id="vu7M43"
             values={{
               0: syncDetails.unsyncedChats.length,
             }}
           />{" "}
-        </p>
-        <Button
+        </Text>
+        <button
           data-element-id="remind-unsynced-chats-review-button"
           onClick={onReview}
-          variant="primary"
-          rounded="md"
-          weight="medium"
-          layout="inlineRow"
-          gap="2"
-          focusRing
-          transition="colors"
-          scale="xs"
-          padding="mini"
-          cursor="default"
-          className="ms-auto flex-shrink-0"
+          className="ms-auto flex-shrink-0 cursor-default inline-flex items-center px-2 py-1 border border-transparent text-xs font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2 transition-colors"
         >
           <span>
             <Trans id="qIFm9t" />
           </span>
-        </Button>
+        </button>
         <Button
           data-element-id="remind-unsynced-chats-dismiss-button"
           onClick={() => {
             setLastRemindedUnsyncedChats(Date.now());
           }}
-          layout="rowCenter"
-          transition="all"
           cursor="default"
-          noShrink
           className="text-white/50 hover:text-red-500"
+          transition="all"
+          layout="rowCenter"
+          noShrink
         >
           <CloseIcon className="w-4 h-4" />
         </Button>

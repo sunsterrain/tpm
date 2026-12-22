@@ -295,24 +295,26 @@ export function ExtraFormattingRewriteActionsView({
   return (
     <Stack
       ref={divRef}
-      layout="column"
-      gap="2"
+      className="@container/editor-toolbar"
+      layout="row"
       minZero
-      className="@container/editor-toolbar py-2"
+      extraClassName="flex-col"
+      gap="2"
+      py="2"
     >
       <Stack
         layout="row"
+        minZero
         align="center"
         gap="1"
-        minZero
         className="@[50rem]/editor-toolbar:gap-2"
       >
         <Stack
           layout="row"
+          minZero
+          grow
           align="center"
           gap="1"
-          grow
-          minZero
           className="@[50rem]/editor-toolbar:gap-2"
         >
           <MarkdownEditor$
@@ -350,21 +352,21 @@ export function ExtraFormattingRewriteActionsView({
               },
             ]}
           />
-          <div className="hidden shrink-0 @[50rem]/editor-toolbar:block">
+          <Stack hidden noShrink className="@[50rem]/editor-toolbar:block">
             <BlockTypeOnSelectView
               blockType={blockType}
               onSelect={handleSelect}
               disabled={disabled}
             />
-          </div>
+          </Stack>
           <Stack
             role="group"
             aria-label={i18n._({
               id: "maNyuq",
             })}
             layout="row"
-            align="center"
             noShrink
+            align="center"
           >
             {mapped2.map((item, index) => (
               <div
@@ -392,26 +394,37 @@ export function ExtraFormattingRewriteActionsView({
               </div>
             ))}
           </Stack>
-          <div
+          <Stack
             data-formatting-group="rewrite"
-            className="hidden shrink-0 @[50rem]/editor-toolbar:flex"
+            hidden
+            noShrink
+            className="@[50rem]/editor-toolbar:flex"
           >
             {extraFormatting}
-          </div>
+          </Stack>
         </Stack>
         <Stack
+          className="ms-auto"
           layout="row"
+          noShrink
           align="center"
           gap="1"
-          noShrink
-          className="ms-auto @[50rem]/editor-toolbar:gap-2"
+          extraClassName="@[50rem]/editor-toolbar:gap-2"
         >
           {children}
         </Stack>
       </Stack>
       {flag && !disabled ? (
-        <form
-          className="flex flex-wrap items-center gap-2 rounded-lg border border-gray-200 p-2 dark:border-zinc-700"
+        <Stack
+          as="form"
+          layout="wrap"
+          align="center"
+          gap="2"
+          rounded="lg"
+          bordered
+          className="border-gray-200"
+          padding="2"
+          extraClassName="dark:border-zinc-700"
           onSubmit={(event) => {
             event.preventDefault();
             let trimmed = value.trim();
@@ -444,11 +457,12 @@ export function ExtraFormattingRewriteActionsView({
           />
           <Button
             type="submit"
-            variant="primaryFlat"
             rounded="md"
-            weight="semibold"
-            scale="xs"
+            className="bg-blue-600"
             padding="cozy"
+            scale="xs"
+            weight="semibold"
+            extraClassName="text-white hover:bg-blue-700"
           >
             <Trans id="DB8zMK" />
           </Button>
@@ -472,17 +486,11 @@ export function ExtraFormattingRewriteActionsView({
             <Trans id="dEgA5A" />
           </button>
           {_ ? (
-            <Text
-              as="span"
-              role="alert"
-              tone="danger"
-              scale="xs"
-              className="w-full"
-            >
+            <Text role="alert" fullWidth scale="xs" tone="danger">
               {_}
             </Text>
           ) : null}
-        </form>
+        </Stack>
       ) : null}
     </Stack>
   );

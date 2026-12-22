@@ -43,22 +43,22 @@ export function EntityRuleView({ entity, rule, isFirstOfMetric }) {
         {isFirstOfMetric ? value : null}
       </td>
       <td className="p-3 text-sm text-slate-600 dark:text-slate-300">
-        <div className="mx-auto w-full max-w-2xl">
+        <Stack mx="auto" fullWidth className="max-w-2xl">
           <Stack
             layout="row"
+            className="items-baseline"
             justify="between"
             gap="3"
-            className="items-baseline"
           >
-            <div className="flex min-w-0 items-baseline gap-x-2">
-              <Text as="span" truncate className="min-w-0">
-                <Text as="span" tone="strong" weight="medium">
+            <Stack layout="row" minZero className="items-baseline" gapX="2">
+              <Text minZero truncate>
+                <Text weight="medium" tone="strong">
                   {rule.used.toLocaleString()}
                 </Text>{" "}
                 {"/ "}
                 {rule.quantity.toLocaleString()}
               </Text>
-              <Text as="span" tone="soft" noShrink nowrap>
+              <Text noShrink nowrap tone="soft">
                 {(({ rule: rule2, i18n: i18n2 }) => {
                   let NumberResult = Number(rule2.timeValue);
                   return rule2.timeUnit === LIMIT_TIME_UNIT.HOUR
@@ -86,7 +86,7 @@ export function EntityRuleView({ entity, rule, isFirstOfMetric }) {
                   i18n,
                 })}
               </Text>
-            </div>
+            </Stack>
             <span
               className={joinClassNames(
                 "shrink-0 font-medium",
@@ -125,7 +125,7 @@ export function EntityRuleView({ entity, rule, isFirstOfMetric }) {
               }}
             />
           </div>
-        </div>
+        </Stack>
       </td>
       <td className="p-3 text-start text-sm text-slate-600 dark:text-slate-300 whitespace-nowrap">
         {rule.resetAt

@@ -11,11 +11,12 @@ import { ChevronRightIcon } from "../icons/ReactIconsSevenGlyphPack.jsx";
 import { MODEL_CATALOG } from "../ProviderCatalog.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { PaddedColumn5 } from "../components/common/PaddedColumn5.jsx";
+import { SpacedDisclosure } from "../components/common/SpacedDisclosure.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+import { PreLineText } from "../components/common/PreLineText.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { ItalicGrayBlock } from "../components/common/ItalicGrayBlock.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
 import { OneTrainingExampleBlock } from "../components/common/OneTrainingExampleBlock.jsx";
 import { BorderedCard } from "../components/common/BorderedCard.jsx";
 export const TrainingExamples = ({
@@ -75,7 +76,7 @@ export const TrainingExamples = ({
     callback = ({ title, content }) => (
       <ReactJsxRuntime.Fragment>
         <div className="h-px bg-gray-200 dark:bg-gray-700 my-4 first:hidden" />
-        <details open={true} className="group no-marker space-y-2">
+        <SpacedDisclosure open={true}>
           <summary
             className={
               "cursor-default w-full hover:bg-gray-200 dark:hover:bg-gray-800 rounded-md px-2 py-2 flex items-center gap-1 text-lg font-bold [&[data-state=open]>svg]:rotate-90 transition-all"
@@ -85,7 +86,7 @@ export const TrainingExamples = ({
             <span>{title}</span>
           </summary>
           <div className="ps-7 pe-2">{content}</div>
-        </details>
+        </SpacedDisclosure>
       </ReactJsxRuntime.Fragment>
     );
   return (
@@ -95,68 +96,68 @@ export const TrainingExamples = ({
           id: "Mc4C-Q",
         }),
         content: (
-          <PaddedColumn5>
+          <Stack pb="5" layout="column" gap="5">
             <div>
               <FieldLabel scale="base" weight="semibold">
                 <Trans id="M8er_5" />
               </FieldLabel>
-              <div className="whitespace-pre-line">
+              <PreLineText>
                 {character?.title || (
-                  <Text as="span" tone="captionGray" italic>
+                  <Text tone="captionGray" italic>
                     <Trans id="EdQY6l" />
                   </Text>
                 )}
-              </div>
+              </PreLineText>
             </div>
             <div>
               <FieldLabel scale="base" weight="semibold">
                 <Trans id="Dvc8Qg" />
               </FieldLabel>
-              <div className="whitespace-pre-line">
+              <PreLineText>
                 {character?.description || (
-                  <Text as="span" tone="captionGray" italic>
+                  <Text tone="captionGray" italic>
                     <Trans id="EdQY6l" />
                   </Text>
                 )}
-              </div>
+              </PreLineText>
             </div>
             <div>
               <FieldLabel scale="base" weight="semibold">
                 <Trans id="U3s1Np" />
               </FieldLabel>
-              <div className="whitespace-pre-line">
+              <PreLineText>
                 {character?.categories?.join(", ") || (
-                  <Text as="span" tone="captionGray" italic>
+                  <Text tone="captionGray" italic>
                     <Trans id="EdQY6l" />
                   </Text>
                 )}
-              </div>
+              </PreLineText>
             </div>
             <div>
               <FieldLabel scale="base" weight="semibold">
                 <Trans id="xvRniw" />
               </FieldLabel>
-              <div className="whitespace-pre-line">
+              <PreLineText>
                 {character?.avatarURL || (
-                  <Text as="span" tone="captionGray" italic>
+                  <Text tone="captionGray" italic>
                     <Trans id="EdQY6l" />
                   </Text>
                 )}
-              </div>
+              </PreLineText>
             </div>
             <div>
               <FieldLabel scale="base" weight="semibold">
                 <Trans id="VKWKHR" />
               </FieldLabel>
-              <div className="whitespace-pre-line">
+              <PreLineText>
                 {character?.pinned ? (
                   <Trans id="l75CjT" />
                 ) : (
                   <Trans id="1UzENP" />
                 )}
-              </div>
+              </PreLineText>
             </div>
-          </PaddedColumn5>
+          </Stack>
         ),
       })}
       {callback({
@@ -164,32 +165,32 @@ export const TrainingExamples = ({
           id: "WUMeSt",
         }),
         content: (
-          <PaddedColumn5>
+          <Stack pb="5" layout="column" gap="5">
             <div>
               <FieldLabel scale="base" weight="semibold">
                 <Trans id="7RHUPf" />
               </FieldLabel>
-              <div className="whitespace-pre-line">
+              <PreLineText>
                 {character?.instruction || (
-                  <Text as="span" tone="captionGray" italic>
+                  <Text tone="captionGray" italic>
                     <Trans id="EdQY6l" />
                   </Text>
                 )}
-              </div>
+              </PreLineText>
             </div>
             <div>
               <FieldLabel scale="base" weight="semibold">
                 <Trans id="6lc3sN" />
               </FieldLabel>
-              <div className="whitespace-pre-line">
+              <PreLineText>
                 {character?.overrideSystemInstruction ? (
                   <Trans id="l75CjT" />
                 ) : (
                   <Trans id="1UzENP" />
                 )}
-              </div>
+              </PreLineText>
             </div>
-          </PaddedColumn5>
+          </Stack>
         ),
       })}
       {callback({
@@ -197,12 +198,12 @@ export const TrainingExamples = ({
           id: "2_J7Pw",
         }),
         content: (
-          <PaddedColumn5>
+          <Stack pb="5" layout="column" gap="5">
             <div>
               <FieldLabel scale="base" weight="semibold">
                 <Trans id="hDkkvu" />
               </FieldLabel>
-              <div className="whitespace-pre-line">
+              <PreLineText>
                 {character.isEnforceDefaultModel && character?.defaultModel ? (
                   allModels.find(
                     (allModel) => allModel.id === character.defaultModel,
@@ -211,11 +212,11 @@ export const TrainingExamples = ({
                     id: "hedKHR",
                   })
                 ) : (
-                  <Text as="span" tone="captionGray" italic>
+                  <Text tone="captionGray" italic>
                     <Trans id="EdQY6l" />
                   </Text>
                 )}
-              </div>
+              </PreLineText>
             </div>
             <div>
               <FieldLabel scale="base" weight="semibold">
@@ -237,7 +238,7 @@ export const TrainingExamples = ({
                 </div>
               )}
             </div>
-          </PaddedColumn5>
+          </Stack>
         ),
       })}
       {callback({
@@ -245,19 +246,23 @@ export const TrainingExamples = ({
           id: "ohUJJM",
         }),
         content: (
-          <PaddedColumn5>
+          <Stack pb="5" layout="column" gap="5">
             {Object.values(character?.assignedPlugins || {})?.length ? (
               <ol className="list-decimal space-y-2">
                 {Object.values(character?.assignedPlugins || {})?.map(
                   (item, index) => (
-                    <li
-                      className="whitespace-pre-line flex items-center gap-2"
+                    <Stack
+                      as="li"
+                      className="whitespace-pre-line"
+                      layout="row"
+                      align="center"
+                      gap="2"
                       key={index}
                     >
                       <span>{index + 1}.</span>
                       <PluginIcon plugin={item} />
                       <span>{item.title}</span>
-                    </li>
+                    </Stack>
                   ),
                 )}
               </ol>
@@ -266,7 +271,7 @@ export const TrainingExamples = ({
                 <Trans id="EdQY6l" />
               </ItalicGrayBlock>
             )}
-          </PaddedColumn5>
+          </Stack>
         ),
       })}
       {callback({
@@ -274,7 +279,7 @@ export const TrainingExamples = ({
           id: "TTBVi5",
         }),
         content: (
-          <PaddedColumn5>
+          <Stack pb="5" layout="column" gap="5">
             <div>
               <FieldLabel scale="base" weight="semibold">
                 <Trans id="GPIMoy" />
@@ -304,7 +309,7 @@ export const TrainingExamples = ({
                 </ItalicGrayBlock>
               )}
             </div>
-          </PaddedColumn5>
+          </Stack>
         ),
       })}
       {callback({
@@ -312,7 +317,7 @@ export const TrainingExamples = ({
           id: "cy9hKy",
         }),
         content: (
-          <Stack layout="wrap" gap="2" className="pb-5">
+          <Stack pb="5" layout="wrap" gap="2">
             {character?.trainingFiles?.length ? (
               character?.trainingFiles.map((item) => (
                 <AttachmentAndImageViewer attachmentFile={item} key={item.id} />
@@ -331,12 +336,12 @@ export const TrainingExamples = ({
               id: "P0InwF",
             }),
             content: (
-              <PaddedColumn5>
+              <Stack pb="5" layout="column" gap="5">
                 <div>
                   <FieldLabel scale="base" weight="semibold">
                     <Trans id="i192JR" />
                   </FieldLabel>
-                  <div className="whitespace-pre-line">
+                  <PreLineText>
                     {character.trainingDataAcessibility ===
                     TRAINING_DATA_ACCESSIBILITY.NONE ? (
                       <Trans id="F4BUzD" />
@@ -346,7 +351,7 @@ export const TrainingExamples = ({
                     ) : (
                       <Trans id="u6njmO" />
                     )}
-                  </div>
+                  </PreLineText>
                 </div>
                 {character.trainingDataAcessibility ===
                 TRAINING_DATA_ACCESSIBILITY.WITH_TAGS ? (
@@ -354,16 +359,16 @@ export const TrainingExamples = ({
                     <FieldLabel scale="base" weight="semibold">
                       <Trans id="CXbH0B" />
                     </FieldLabel>
-                    <div className="whitespace-pre-line">
+                    <PreLineText>
                       {character?.trainingDataTags?.join(", ") || (
-                        <Text as="span" tone="captionGray" italic>
+                        <Text tone="captionGray" italic>
                           <Trans id="EdQY6l" />
                         </Text>
                       )}
-                    </div>
+                    </PreLineText>
                   </div>
                 ) : null}
-              </PaddedColumn5>
+              </Stack>
             ),
           })
         : null}
@@ -372,7 +377,7 @@ export const TrainingExamples = ({
           id: "tonI3H",
         }),
         content: (
-          <PaddedColumn5>
+          <Stack pb="5" layout="column" gap="5">
             {character?.dynamicContextEndpoints?.length ? (
               <div>
                 <DynamicContextEndpointEditor
@@ -387,7 +392,7 @@ export const TrainingExamples = ({
                 <Trans id="EdQY6l" />
               </ItalicGrayBlock>
             )}
-          </PaddedColumn5>
+          </Stack>
         ),
       })}
       {callback({
@@ -395,7 +400,7 @@ export const TrainingExamples = ({
           id: "ZFQJCK",
         }),
         content: (
-          <PaddedColumn5>
+          <Stack pb="5" layout="column" gap="5">
             {character.trainingExamples?.length ? (
               <Stack space="4">
                 {character.trainingExamples.map((trainingExample, index) => (
@@ -410,18 +415,22 @@ export const TrainingExamples = ({
                         justify="between"
                         gap="2"
                       >
-                        <div className="font-semibold mb-1">
+                        <Stack weight="semibold" mb="1">
                           <Trans id="y9LVx0" />:
-                        </div>
+                        </Stack>
                       </Stack>
-                      <p className="mt-1">{trainingExample.userText}</p>
+                      <Text as="p" mt="1">
+                        {trainingExample.userText}
+                      </Text>
                     </div>
-                    <div className="mt-4">
+                    <Stack mt="4">
                       <Stack weight="semibold">
                         <Trans id="fyOcj3" />
                       </Stack>
-                      <p className="mt-1">{trainingExample.assistantText}</p>
-                    </div>
+                      <Text as="p" mt="1">
+                        {trainingExample.assistantText}
+                      </Text>
+                    </Stack>
                   </OneTrainingExampleBlock>
                 ))}
               </Stack>
@@ -430,7 +439,7 @@ export const TrainingExamples = ({
                 <Trans id="EdQY6l" />
               </ItalicGrayBlock>
             )}
-          </PaddedColumn5>
+          </Stack>
         ),
       })}
       {callback({
@@ -438,11 +447,13 @@ export const TrainingExamples = ({
           id: "_IAPcI",
         }),
         content: (
-          <PaddedColumn5>
+          <Stack pb="5" layout="column" gap="5">
             {character.welcomeMessage ? (
               <Stack space="4">
                 <BorderedCard>
-                  <p className="mt-1">{character.welcomeMessage}</p>
+                  <Text as="p" mt="1">
+                    {character.welcomeMessage}
+                  </Text>
                 </BorderedCard>
               </Stack>
             ) : (
@@ -450,7 +461,7 @@ export const TrainingExamples = ({
                 <Trans id="EdQY6l" />
               </ItalicGrayBlock>
             )}
-          </PaddedColumn5>
+          </Stack>
         ),
       })}
       {callback({
@@ -458,14 +469,16 @@ export const TrainingExamples = ({
           id: "sogJwa",
         }),
         content: (
-          <PaddedColumn5>
+          <Stack pb="5" layout="column" gap="5">
             {character.conversationStarters?.length ? (
               <Stack space="4">
                 {character.conversationStarters.map(
                   (conversationStarter, index) => (
                     <BorderedCard key={conversationStarter.id}>
                       <div>
-                        <p className="mt-1">{conversationStarter.text}</p>
+                        <Text as="p" mt="1">
+                          {conversationStarter.text}
+                        </Text>
                       </div>
                     </BorderedCard>
                   ),
@@ -476,7 +489,7 @@ export const TrainingExamples = ({
                 <Trans id="EdQY6l" />
               </ItalicGrayBlock>
             )}
-          </PaddedColumn5>
+          </Stack>
         ),
       })}
       {showUsageLimitsSection
@@ -485,7 +498,7 @@ export const TrainingExamples = ({
               id: "uFPO5Q",
             }),
             content: (
-              <PaddedColumn5>
+              <Stack pb="5" layout="column" gap="5">
                 {mapped?.length ? (
                   <Stack space="4">
                     {mapped.map((item, index) => (
@@ -500,7 +513,7 @@ export const TrainingExamples = ({
                             justify="between"
                             gap="2"
                           >
-                            <div className="font-semibold mb-1">
+                            <Stack weight="semibold" mb="1">
                               <Trans
                                 id="p1R7Bt"
                                 values={{
@@ -508,23 +521,29 @@ export const TrainingExamples = ({
                                 }}
                               />
                               :
-                            </div>
+                            </Stack>
                           </Stack>
-                          <p className="mt-1">{item.limitGroup}</p>
+                          <Text as="p" mt="1">
+                            {item.limitGroup}
+                          </Text>
                         </div>
-                        <div className="mt-4">
+                        <Stack mt="4">
                           <Stack weight="semibold">
                             <Trans id="LAoKgo" />
                           </Stack>
-                          <p className="mt-1">{item.applyForUsers}</p>
-                        </div>
+                          <Text as="p" mt="1">
+                            {item.applyForUsers}
+                          </Text>
+                        </Stack>
                         {"all" != item.appliedRule ? (
-                          <div className="mt-4">
+                          <Stack mt="4">
                             <Stack weight="semibold">
                               <Trans id="or5TTa" />
                             </Stack>
-                            <p className="mt-1">{item.userGroups}</p>
-                          </div>
+                            <Text as="p" mt="1">
+                              {item.userGroups}
+                            </Text>
+                          </Stack>
                         ) : null}
                       </OneTrainingExampleBlock>
                     ))}
@@ -534,7 +553,7 @@ export const TrainingExamples = ({
                     <Trans id="EdQY6l" />
                   </ItalicGrayBlock>
                 )}
-              </PaddedColumn5>
+              </Stack>
             ),
           })
         : null}

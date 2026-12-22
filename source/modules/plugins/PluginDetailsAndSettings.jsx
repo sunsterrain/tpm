@@ -128,7 +128,7 @@ function PluginDetailsAndSettings({ plugin }) {
     ),
     found = tabList.find((item) => item.id === text) || tabList[0];
   return (
-    <div className="flex flex-col h-full min-h-0">
+    <Stack layout="column" fullHeight minHeightZero>
       <Stack noShrink>
         {plugin.mcpHttpPlugin ? (
           <McpConnectorDialog connectionID={plugin.id} />
@@ -141,7 +141,7 @@ function PluginDetailsAndSettings({ plugin }) {
           indicatorClassname="absolute top-[20px] end-0.5 bg-red-600 dark:bg-red-400 w-2 h-2 rounded-full"
         />
       </Stack>
-      <div className="mt-4 flex-1 overflow-y-auto min-h-0 custom-scrollbar">
+      <Stack mt="4" grow overflow="yAuto" minHeightZero scrollbar>
         {"Overview" === text ? (
           <div>
             {plugin.overviewMarkdown ? (
@@ -149,20 +149,22 @@ function PluginDetailsAndSettings({ plugin }) {
             ) : plugin.mcpDetails?.generated ? (
               <Text
                 as="p"
-                tone="soft"
                 scale="sm"
+                tone="soft"
+                px="4"
+                py="10"
                 layout="center"
-                className="px-4 py-10"
               >
                 <Trans id="yZ96aI" />
               </Text>
             ) : (
               <Text
                 as="p"
-                tone="soft"
                 layout="row"
+                className="justify-center"
+                tone="soft"
+                padding="4"
                 italic
-                className="justify-center p-4"
               >
                 <Trans id="LQLgsn" />
               </Text>
@@ -210,41 +212,48 @@ function PluginDetailsAndSettings({ plugin }) {
           </ReactJsxRuntime.Fragment>
         ) : null}
         {"Functions" === text ? (
-          <div className="bg-slate-50 dark:bg-white/5 p-4 rounded-xl mt-2">
-            <div className="mb-4 text-sm">
+          <Stack
+            className="bg-slate-50 dark:bg-white/5"
+            padding="4"
+            rounded="xl"
+            mt="2"
+          >
+            <Stack mb="4" textSize="sm">
               <Trans
                 id="8fB6mm"
                 values={{
                   0: items2.length,
                 }}
               />
-            </div>
+            </Stack>
             {items2.map((item) => (
               <Stack
+                mt="2"
                 layout="row"
                 align="center"
                 justify="start"
                 gap="2"
-                className="mt-2"
                 key={item.id}
               >
                 {plugin.uuid === ToolboxSection6.f.uuid && options[item.id] ? (
                   <Stack
                     layout="row"
+                    className="h-8 w-8"
+                    noShrink
                     align="center"
                     justify="center"
-                    noShrink
-                    className="h-8 w-8"
                   >
                     <NameView name={options[item.id]} />
                   </Stack>
                 ) : (
                   <McpConnectorSettings type={item.implementationType} />
                 )}
-                <div className="font-medium text-sm">{item.name}</div>
+                <Stack weight="medium" textSize="sm">
+                  {item.name}
+                </Stack>
               </Stack>
             ))}
-          </div>
+          </Stack>
         ) : null}
         {"MCP Connector" === text ? (
           <div>
@@ -272,7 +281,7 @@ function PluginDetailsAndSettings({ plugin }) {
             {"AUTH_TYPE_OAUTH" !== plugin.authenticationType ||
             plugin.isServerPlugin ? null : (
               <ReactJsxRuntime.Fragment>
-                <Text as="p" tone="soft" scale="xs">
+                <Text as="p" scale="xs" tone="soft">
                   <Trans
                     id="18Bc3l"
                     components={{
@@ -302,8 +311,8 @@ function PluginDetailsAndSettings({ plugin }) {
             <PluginOAuthAuthentication plugin={plugin} />
           </Stack>
         ) : null}
-      </div>
-    </div>
+      </Stack>
+    </Stack>
   );
 }
 let remarkPlugins = [RemarkGfmRemarkGfm, RemarkBreaksRemarkBreaks];
@@ -328,7 +337,7 @@ function PluginSkillInstructions({ plugin }) {
       </MathRenderer>
     </div>
   ) : (
-    <Text as="p" tone="soft" scale="sm" layout="center" italic className="p-4">
+    <Text as="p" scale="sm" italic tone="soft" padding="4" layout="center">
       <Trans id="TqX6uB" />
     </Text>
   );
@@ -341,7 +350,7 @@ function PluginSkillOverview({ plugin }) {
         {skill.description ? (
           <p className="whitespace-pre-wrap">{skill.description}</p>
         ) : (
-          <Text as="p" tone="soft" italic>
+          <Text as="p" italic tone="soft">
             <Trans id="nsi5FV" />
           </Text>
         )}
@@ -357,7 +366,7 @@ function PluginSkillOverview({ plugin }) {
             </Stack>
           ) : null}
           {skill.sourceURL ? (
-            <Stack layout="row" gap="2" minZero className="sm:col-span-2">
+            <Stack layout="row" gap="2" className="sm:col-span-2" minZero>
               <dt className="font-semibold shrink-0">
                 <Trans id="wdxz7K" />
               </dt>

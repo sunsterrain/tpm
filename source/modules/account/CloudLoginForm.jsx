@@ -31,8 +31,7 @@ let LOGIN_EVENT_TOKEN_CHANGED = "tokenChanged";
 import "./CloudLoginFormParts/handleIsQueuedIsReady.jsx";
 import { handleIsReadyIsBusy } from "./CloudLoginFormParts/handleIsReadyIsBusy.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Field } from "../components/ui/Field.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { SpacedRule } from "../components/common/SpacedRule.jsx";
 let messageFWsBTs = {
   id: "fWsBTs",
 };
@@ -343,21 +342,21 @@ function CloudLoginForm({
     <div>
       {flag3 ? (
         <div>
-          <div className="text-xl font-semibold text-center my-4">
+          <Stack textSize="xl" weight="semibold" textAlign="center" my="4">
             <Trans id="zCP5Au" />
-          </div>
-          <div className="my-4">
+          </Stack>
+          <Stack my="4">
             <KeyVerticalIcon className="w-16 h-16 mx-auto text-green-600" />
-          </div>
+          </Stack>
           <div className="my-4 text-center text-gray-600 dark:text-gray-300">
             <Trans id="xSdr2m" />
           </div>
           <Stack
+            textAlign="center"
             layout="row"
             align="center"
             justify="center"
             gap="2"
-            textAlign="center"
           >
             <ThemedButton
               data-element-id="login-add-passkey-button"
@@ -381,29 +380,32 @@ function CloudLoginForm({
         </div>
       ) : flag ? (
         <div>
-          <div className="my-4">
+          <Stack my="4">
             <div>
               <Trans id="oVltH4" />
             </div>
-            <div className="font-semibold text-lg p-2 text-center bg-gray-100 my-2 rounded-md dark:bg-gray-700">
+            <Stack
+              weight="semibold"
+              textSize="lg"
+              padding="2"
+              textAlign="center"
+              className="bg-gray-100"
+              my="2"
+              rounded="md"
+              extraClassName="dark:bg-gray-700"
+            >
               {value}
-            </div>
-            <div className="my-1 font-semibold">
+            </Stack>
+            <Stack my="1" weight="semibold">
               <Trans id="B9mcRt" />
-            </div>
-            <Field
-              as="input"
+            </Stack>
+            <input
               data-element-id="login-code-input"
               ref={inputRef2}
               type="text"
               disabled={isDisabled}
               placeholder="XXXXXXXX"
-              variant="raisedLight"
-              rounded="md"
-              layout="none"
-              padding="y2"
-              fullWidth
-              className="px-3 text-xl text-center"
+              className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 dark:bg-zinc-700 text-xl text-center"
               value={value2}
               onChange={(event) => setValue2(event.target.value)}
               onKeyDown={(event) => {
@@ -413,17 +415,16 @@ function CloudLoginForm({
                 }
               }}
             />
-          </div>
+          </Stack>
           {flag2 ? null : (
             <Stack textSize="xs">
               <Trans
                 id="4-9ATe"
                 components={{
                   0: (
-                    <Button
+                    <button
                       data-element-id="login-alternative-method-button"
-                      variant="link"
-                      weight="medium"
+                      className="text-blue-500 font-medium hover:underline"
                       onClick={() => {
                         setFlag2(true);
                         setFlag(false);
@@ -436,57 +437,33 @@ function CloudLoginForm({
           )}
           {_ && (
             <Stack
-              textSize="sm"
               textAlign="center"
+              className="text-red-500"
+              textSize="sm"
               weight="semibold"
-              className="text-red-500 my-2"
+              my="2"
             >
               {_}
             </Stack>
           )}
-          <Stack
-            layout="row"
-            align="center"
-            justify="center"
-            gap="2"
-            className="my-4"
-          >
-            <Button
+          <Stack my="4" layout="row" align="center" justify="center" gap="2">
+            <button
               data-element-id="login-verify-code-button"
               onClick={handleClick3}
               disabled={isDisabled || !value2}
-              variant="primary"
-              rounded="md"
-              weight="medium"
-              layout="rowCenter"
-              gap="2"
-              focusRing
-              transition="colors"
-              scale="sm"
-              padding="cozy"
-              disabledCursor
+              className="flex items-center justify-center px-3 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors gap-2"
             >
               {isDisabled ? <LoadingSpinner /> : null}
               <Trans id="hQRttt" />
-            </Button>
-            <Button
+            </button>
+            <button
               data-element-id="login-cancel-code-button"
               onClick={() => setFlag(false)}
               disabled={isDisabled}
-              rounded="md"
-              weight="medium"
-              layout="rowCenter"
-              gap="2"
-              focusRing
-              transition="colors"
-              scale="sm"
-              padding="cozy"
-              border
-              disabledCursor
-              className="border-transparent text-black disabled:bg-gray-400 disabled:text-white dark:text-white"
+              className="flex items-center justify-center px-3 py-2 border border-transparent text-sm font-medium rounded-md text-black focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:bg-gray-400 disabled:cursor-default transition-colors gap-2 disabled:text-white dark:text-white"
             >
               <Trans id="dEgA5A" />
-            </Button>
+            </button>
           </Stack>
         </div>
       ) : (
@@ -501,29 +478,29 @@ function CloudLoginForm({
             )}
           >
             {flag2 ? (
-              <div className="text-orange-500 text-sm font-semibold my-2">
+              <Stack
+                className="text-orange-500"
+                textSize="sm"
+                weight="semibold"
+                my="2"
+              >
                 <Trans id="UQfGo_" />
-              </div>
+              </Stack>
             ) : null}
-            <div className="my-1 font-semibold">
+            <Stack my="1" weight="semibold">
               {customLabel || (
                 <span>
                   <Trans id="vUqMKV" />
                 </span>
               )}
-            </div>
-            <Field
-              as="input"
+            </Stack>
+            <input
               data-element-id="login-email-input"
               ref={inputRef}
               type="email"
               disabled={isDisabled || !allowChangeEmail}
               placeholder="example@gmail.com"
-              variant="raisedLight"
-              scale="field"
-              rounded="md"
-              layout="none"
-              className="disabled:text-gray-500 dark:border-zinc-500"
+              className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm dark:bg-zinc-700 disabled:text-gray-500 dark:border-zinc-500"
               value={value}
               onChange={(event) => {
                 setValue(event.target.value);
@@ -537,51 +514,42 @@ function CloudLoginForm({
               }}
             />
             {allowChangeEmail ? (
-              <div className="text-xs text-gray-500 mt-1">
+              <Stack textSize="xs" className="text-gray-500" mt="1">
                 <Trans id="sJ6OIn" />
-              </div>
+              </Stack>
             ) : null}
-            <div className="mt-2">
+            <Stack mt="2">
               <CloudLoginCaptchaView
                 onVerify={handleVerify}
                 onOff={handleOff}
                 onError={handleError}
                 refreshKey={refreshKey}
               />
-            </div>
+            </Stack>
             {_ && (
               <Stack
-                textSize="sm"
                 textAlign="center"
+                className="text-red-500"
+                textSize="sm"
                 weight="semibold"
-                className="text-red-500 my-2"
+                my="2"
               >
                 {_}
               </Stack>
             )}
             {isDisabled && "passkey" === text ? null : (
               <Stack
+                my="4"
                 layout="row"
                 align="center"
                 justify="center"
                 gap="2"
-                className="my-4"
               >
-                <Button
+                <button
                   data-element-id="login-send-email-button"
                   onClick={handleClick2}
                   disabled={isDisabled || isQueued || flag5 || !value}
-                  variant="primary"
-                  rounded="md"
-                  weight="medium"
-                  layout="rowCenter"
-                  gap="2"
-                  fullWidth
-                  focusRing
-                  transition="colors"
-                  scale="sm"
-                  padding="cozy"
-                  disabledCursor
+                  className="flex w-full items-center justify-center px-3 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors gap-2"
                 >
                   {isDisabled || isQueued ? (
                     <LoadingSpinner />
@@ -589,7 +557,7 @@ function CloudLoginForm({
                     <AccountLocaleAndAuthIcons />
                   )}
                   {isQueued ? <Trans id="QOq-NN" /> : <Trans id="7xHXyX" />}
-                </Button>
+                </button>
               </Stack>
             )}
           </div>
@@ -602,36 +570,26 @@ function CloudLoginForm({
                   : "",
               )}
             >
-              <hr className="my-4" />
+              <SpacedRule />
               <Stack
+                my="4"
                 layout="row"
                 align="center"
                 justify="center"
                 gap="2"
-                className="my-4"
               >
-                <Button
+                <button
                   data-element-id="login-passkey-button"
                   onClick={() => {
                     cancelQueuedSend();
                     callback4();
                   }}
                   disabled={isDisabled}
-                  variant="primary"
-                  rounded="md"
-                  weight="medium"
-                  layout="rowCenter"
-                  gap="2"
-                  fullWidth
-                  focusRing
-                  transition="colors"
-                  scale="sm"
-                  padding="cozy"
-                  disabledCursor
+                  className="flex w-full items-center justify-center px-3 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors gap-2"
                 >
                   {isDisabled ? <LoadingSpinner /> : <KeyVerticalIcon />}
                   <Trans id="91gK4_" />
-                </Button>
+                </button>
               </Stack>
             </div>
           ) : null}

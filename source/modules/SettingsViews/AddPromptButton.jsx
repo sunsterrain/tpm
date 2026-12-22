@@ -23,6 +23,7 @@ import { uuidv4 } from "../state/UuidUtilities.jsx";
 import { toast } from "react-hot-toast";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { BlueCheckbox } from "../components/common/BlueCheckbox.jsx";
 export function AddPromptButton({
   promptItem,
   show,
@@ -62,16 +63,18 @@ export function AddPromptButton({
   ey: ey2,
 }) {
   return (
-    <div className="@container h-screen overflow-y-auto">
+    <Stack container className="h-screen" overflow="yAuto">
       {promptItem || show ? null : (
-        <div className="p-6 space-y-4 sm:space-y-6">
-          <div className="flex flex-col gap-10 sm:gap-4">
+        <Stack padding="6" space="4" spaceSm="6">
+          <Stack layout="column" gap="10" gapSm="4">
             <Stack
-              layout="column"
+              layout="row"
+              responsiveRow
+              className="flex-col"
               align="start"
               justify="between"
               gap="4"
-              className="sm:flex-row sm:gap-2"
+              gapSm="2"
             >
               <Stack space="2" fullWidth>
                 <Text as="h2" scale="xl3" weight="bold">
@@ -114,16 +117,19 @@ export function AddPromptButton({
               </Stack>
             </Stack>
             {em2 && 0 !== ef2.length ? (
-              <div className="space-y-4 sm:space-y-6">
+              <Stack space="4" spaceSm="6">
                 <Stack
                   layout="row"
-                  align="center"
+                  className="sm:justify-normal"
                   justify="end"
+                  align="center"
                   gap="2"
+                  gapSm="4"
                   fullWidth
-                  className="sm:justify-normal sm:gap-4"
                 >
-                  <div className="sm:block hidden w-full">{eN2()}</div>
+                  <Stack className="sm:block" hidden fullWidth>
+                    {eN2()}
+                  </Stack>
                   <div
                     className={joinClassNames(
                       value ? "hidden sm:flex" : "flex",
@@ -139,12 +145,12 @@ export function AddPromptButton({
                         className="h-full flex items-center gap-1.5 truncate text-sm border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 dark:bg-zinc-800"
                       >
                         <TagIcon className="dark:text-gray-400 text-gray-600 h-4 w-4 shrink-0" />
-                        <Text as="span" block className="sm:hidden">
+                        <Text className="sm:hidden" block>
                           <Trans id="OYHzN1" />
                         </Text>
-                        <span className="hidden sm:block">
+                        <Text hidden className="sm:block">
                           <Trans id="ym_yoX" />
-                        </span>
+                        </Text>
                         <ChevronDownIcon
                           className="ms-2 -me-1 h-3 w-3 sm:h-4 sm:w-4 shrink-0 dark:text-gray-400 text-gray-700"
                           aria-hidden="true"
@@ -154,13 +160,20 @@ export function AddPromptButton({
                         data-element-id="prompt-library-tag-filter-menu"
                         className="absolute start-0 z-20 mt-2 w-56 max-h-[300px] overflow-auto origin-top-left rounded-md bg-white dark:bg-zinc-800 dark:ring-gray-700 shadow-lg ring-1 ring-gray-200 focus:outline-none"
                       >
-                        <div className="p-1">
+                        <Stack padding="1">
                           {eb2?.length > 0 ? (
                             eb2.map((item) => (
-                              <div
+                              <Stack
                                 data-element-id="prompt-library-tag-filter-menu-item"
                                 data-element-key={item.id}
-                                className="flex items-center px-3 py-2 text-sm dark:hover:bg-white/20 hover:bg-gray-100 rounded-md transition-all"
+                                layout="row"
+                                align="center"
+                                px="3"
+                                py="2"
+                                textSize="sm"
+                                className="dark:hover:bg-white/20 hover:bg-gray-100"
+                                rounded="md"
+                                extraClassName="transition-all"
                                 onClick={() => {
                                   eh2((items2) =>
                                     items2.some((item2) => item2.id === item.id)
@@ -172,30 +185,29 @@ export function AddPromptButton({
                                 }}
                                 key={item.id}
                               >
-                                <input
+                                <BlueCheckbox
                                   data-element-id="prompt-library-tag-filter-checkbox"
                                   data-element-key={item.id}
                                   type="checkbox"
-                                  className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-600 me-2"
                                   checked={ep2.some(
                                     (item2) => item2.id === item.id,
                                   )}
                                 />
                                 <span>{item.name}</span>
-                              </div>
+                              </Stack>
                             ))
                           ) : (
                             <Text
                               as="p"
-                              tone="grayMuted"
+                              py="2"
                               scale="sm"
+                              tone="grayMuted"
                               layout="center"
-                              className="py-2"
                             >
                               <Trans id="JD9x0S" />
                             </Text>
                           )}
-                        </div>
+                        </Stack>
                       </MenuItems>
                     </Menu>
                     <select
@@ -270,18 +282,20 @@ export function AddPromptButton({
                     ))}
                   </Stack>
                 ) : null}
-              </div>
+              </Stack>
             ) : null}
-          </div>
+          </Stack>
           {ex2 && !user && (
             <Stack
               layout="row"
               align="center"
               justify="center"
               gap="2"
-              fullWidth
+              className="text-red-500"
+              rounded="lg"
               padding="4"
-              className="text-red-500 rounded-lg bg-red-500/10"
+              extraClassName="bg-red-500/10"
+              fullWidth
             >
               <WarningTriangleIcon className="w-5 h-5" />
               <Trans id="m1DS6L" />
@@ -384,10 +398,10 @@ export function AddPromptButton({
                           >
                             <Text
                               as="h3"
-                              scale="lg"
-                              weight="semibold"
                               truncate
                               className="leading-5"
+                              scale="lg"
+                              weight="semibold"
                             >
                               {item.titleMsg
                                 ? i18n._(item.titleMsg)
@@ -404,7 +418,7 @@ export function AddPromptButton({
                                     layout="row"
                                     align="center"
                                     textSize="xs"
-                                    className="gap-x-1"
+                                    gapX="1"
                                   >
                                     <WidthHeightView2 className="w-3 h-3" />
                                     {numVars}{" "}
@@ -420,7 +434,7 @@ export function AddPromptButton({
                                     layout="row"
                                     align="center"
                                     textSize="xs"
-                                    className="gap-x-1"
+                                    gapX="1"
                                   >
                                     <ChatbotIcon className="w-3 h-3" />
                                     {numAgents}{" "}
@@ -436,7 +450,7 @@ export function AddPromptButton({
                                     layout="row"
                                     align="center"
                                     textSize="xs"
-                                    className="gap-x-1"
+                                    gapX="1"
                                   >
                                     <WidthHeightView3 className="w-3 h-3" />
                                     {numQueue} <Trans id="E3ezcL" />
@@ -530,7 +544,7 @@ export function AddPromptButton({
                                   </button>
                                 ))}
                                 {item.tags.length > 3 && (
-                                  <Text as="span" tone="grayMuted" scale="xs">
+                                  <Text scale="xs" tone="grayMuted">
                                     +{item.tags.length - 3}
                                   </Text>
                                 )}
@@ -593,7 +607,7 @@ export function AddPromptButton({
                 })}
             </div>
           )}
-        </div>
+        </Stack>
       )}
       {promptItem || show ? (
         <PromptEditor
@@ -670,6 +684,6 @@ export function AddPromptButton({
           }}
         />
       ) : null}
-    </div>
+    </Stack>
   );
 }

@@ -131,11 +131,12 @@ export function McpServersSetupConnectorButtonView({
     };
   return (
     <Stack
-      layout="column"
+      className="grow"
+      layout="row"
       align="start"
       justify="start"
+      extraClassName="flex-col"
       gap="4"
-      className="grow"
     >
       {flag ? (
         <Stack layout="row" align="center" justify="between" gap="2" fullWidth>
@@ -176,7 +177,7 @@ export function McpServersSetupConnectorButtonView({
         </Stack>
       ) : (
         <Stack layout="row" align="center" justify="between" gap="2" fullWidth>
-          <div className="flex-shrink-0">
+          <Stack shrinkNone>
             {text ? (
               <ThemedButton
                 data-element-id="mcp-servers-setup-connector-button"
@@ -188,7 +189,7 @@ export function McpServersSetupConnectorButtonView({
                 <Trans id="cJN_mG" />
               </ThemedButton>
             ) : null}
-          </div>
+          </Stack>
           <Stack layout="row" align="center" justify="end" gap="2" fullWidth>
             <ThemedButton
               data-element-id="mcp-servers-refresh-button"
@@ -219,24 +220,23 @@ export function McpServersSetupConnectorButtonView({
         </Stack>
       )}
       {!value && flag ? (
-        <Button
+        <button
           data-element-id="mcp-servers-example-button"
           onClick={() => {
             setDraftMCPServersJSON(mcpServersConfigExample);
           }}
-          variant="link"
-          weight="semibold"
+          className="text-blue-500 hover:underline font-semibold"
         >
           <Trans id="rBufMP" />
-        </Button>
+        </button>
       ) : null}
       {text ? (
-        <Stack fullWidth textSize="sm" className="text-red-500">
+        <Stack className="text-red-500" textSize="sm" fullWidth>
           {text}
         </Stack>
       ) : null}
       {flag ? (
-        <Stack fullWidth position="relative" className="h-full">
+        <Stack position="relative" fullWidth fullHeight>
           <button
             data-element-id="mcp-servers-format-json-button"
             data-tooltip-id="global"
@@ -294,7 +294,13 @@ export function McpServersSetupConnectorButtonView({
                 <Trans id="lVU8r2" />
               </div>
             ) : (
-              <Stack layout="wrap" align="center" justify="between" gap="2">
+              <Stack
+                layout="row"
+                align="center"
+                justify="between"
+                gap="2"
+                wrapItems
+              >
                 <Stack layout="row" align="center" justify="start" gap="2">
                   <div>
                     <Trans id="YRCl6R" />
@@ -302,14 +308,15 @@ export function McpServersSetupConnectorButtonView({
                   <Button
                     data-element-id="mcp-servers-plugins-shortcut-button"
                     onClick={onPluginShortcutClick}
-                    rounded="xl"
                     layout="inlineRow"
+                    className="justify-start"
                     gap="2"
                     padding="iconMd"
-                    className="justify-start hover:bg-slate-200 dark:hover:bg-white/10 active:bg-slate-300 dark:active:bg-white/20"
+                    rounded="xl"
+                    extraClassName="hover:bg-slate-200 dark:hover:bg-white/10 active:bg-slate-300 dark:active:bg-white/20"
                   >
                     <ModularGridIcon className="text-blue-500" />{" "}
-                    <Text as="span" scale="sm" weight="medium">
+                    <Text weight="medium" scale="sm">
                       <Trans id="ohUJJM" />
                     </Text>
                   </Button>

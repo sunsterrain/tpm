@@ -106,24 +106,38 @@ export function MarketingFooter({
       {showBuyCTA ? (
         <ReactJsxRuntime.Fragment>
           <LandingSpacer />
-          <section className="max-w-5xl px-4 sm:px-6 mx-auto">
-            <div className="overflow-hidden relative bg-neutral-900 p-6 sm:p-16 rounded-3xl">
-              <div className="z-10 relative grid grid-cols-1 md:grid-cols-5 gap-6">
+          <Stack as="section" className="max-w-5xl" px="4" pxSm="6" mx="auto">
+            <Stack
+              overflow="hidden"
+              position="relative"
+              className="bg-neutral-900"
+              padding="6"
+              paddingSm="16"
+              rounded="3xl"
+            >
+              <Stack
+                className="z-10"
+                position="relative"
+                layout="grid"
+                columns="1"
+                columnsMd="5"
+                gap="6"
+              >
                 <div className="md:col-span-3 space-y-5">
                   <h2 className="md:text-start text-4xl sm:text-5xl tracking-tight font-medium text-white">
                     <Trans
                       id="1q5uLv"
                       components={{
-                        0: <span className="inline-block" />,
+                        0: <Text inlineBlock />,
                       }}
                     />
                   </h2>
                   <Stack
+                    justify="center"
+                    className="md:justify-start"
                     layout="row"
                     align="center"
-                    justify="center"
                     gap="2"
-                    className="md:justify-start"
                   >
                     <ThemedButton
                       data-element-id="page-footer-buy-license-button"
@@ -148,22 +162,27 @@ export function MarketingFooter({
                   </Stack>
                 </div>
                 <Stack
+                  className="md:col-span-2"
                   layout="column"
                   gap="2"
-                  className="md:col-span-2 lg:gap-4"
+                  gapLg="4"
                 >
                   <Text
                     as="p"
-                    scale="sm"
                     layout="start"
+                    scale="sm"
                     className="text-slate-200"
                   >
                     <Trans id="1eJWrj" />
                   </Text>
-                  <form
+                  <Stack
+                    as="form"
                     data-element-id="page-footer-newsletter-form"
                     onSubmit={handleSubmit}
-                    className="flex flex-wrap gap-2 items-center w-full"
+                    layout="wrap"
+                    gap="2"
+                    align="center"
+                    fullWidth
                   >
                     <input
                       data-element-id="page-footer-newsletter-email-input"
@@ -199,9 +218,9 @@ export function MarketingFooter({
                         refreshKey={refreshKey}
                       />
                     ) : null}
-                  </form>
+                  </Stack>
                 </Stack>
-              </div>
+              </Stack>
               <div className="absolute top-0 -end-10 md:-top-10">
                 <img
                   loading="lazy"
@@ -210,18 +229,33 @@ export function MarketingFooter({
                   className="sm:w-32 sm:h-32 w-20 h-20"
                 />
               </div>
-            </div>
-          </section>
+            </Stack>
+          </Stack>
         </ReactJsxRuntime.Fragment>
       ) : null}
       <LandingSpacer />
       <footer className="bg-neutral-900 text-white pt-10 pb-10 sm:pt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
-          <div className="grid grid-cols-1 md:grid-cols-4 xl:grid-cols-5 gap-8">
-            <div className="col-span-1 gap-6 flex flex-col">
+        <Stack className="max-w-7xl" mx="auto" px="4" pxSm="6" space="12">
+          <Stack layout="grid" columns="1" columnsMd="4" columnsXl="5" gap="8">
+            <Stack className="col-span-1" gap="6" layout="column">
               <Stack layout="column" gap="2">
-                <div className="cursor-default flex items-center gap-2 px-2 py-1.5 text-xl font-semibold rounded-xl">
-                  <div className="w-10 h-10 shrink-0 rounded-xl overflow-hidden">
+                <Stack
+                  cursor="default"
+                  layout="row"
+                  align="center"
+                  gap="2"
+                  px="2"
+                  py="1.5"
+                  textSize="xl"
+                  weight="semibold"
+                  rounded="xl"
+                >
+                  <Stack
+                    className="w-10 h-10"
+                    noShrink
+                    rounded="xl"
+                    overflow="hidden"
+                  >
                     <img
                       loading="lazy"
                       decoding="async"
@@ -229,21 +263,28 @@ export function MarketingFooter({
                       alt="TypingMind"
                       className="w-10 h-10 shrink-0"
                     />
-                  </div>
+                  </Stack>
                   <span>
                     Typing<span className="text-blue-500">Mind</span>
                   </span>
-                </div>
+                </Stack>
                 <Text
                   as="p"
-                  scale="sm"
                   layout="start"
                   className="text-gray-300"
+                  scale="sm"
                 >
                   <Trans id="Y5Q-jJ" />
                 </Text>
               </Stack>
-              <ul className="relative z-10 flex flex-row items-center">
+              <Stack
+                as="ul"
+                position="relative"
+                className="z-10"
+                layout="row"
+                extraClassName="flex-row"
+                align="center"
+              >
                 {socialLinks.map((socialLink) => (
                   <li className="-ms-2" key={socialLink.name}>
                     <a
@@ -255,13 +296,11 @@ export function MarketingFooter({
                     >
                       <socialLink.icon className="h-5 w-5" />
                     </a>
-                    <Text as="span" srOnly>
-                      {socialLink.name}
-                    </Text>
+                    <Text srOnly>{socialLink.name}</Text>
                   </li>
                 ))}
-              </ul>
-              <ul className="flex items-center gap-2">
+              </Stack>
+              <Stack as="ul" layout="row" align="center" gap="2">
                 {COMPLIANCE_BADGES.map((item) => (
                   <li className="h-14 w-14 aspect-square" key={item.name}>
                     <SpriteImage
@@ -271,21 +310,26 @@ export function MarketingFooter({
                     />
                   </li>
                 ))}
-              </ul>
-              <ul className="flex flex-col gap-4">
+              </Stack>
+              <Stack as="ul" layout="column" gap="4">
                 <li>
-                  <Text as="span" layout="rowStart" className="text-yellow-400">
+                  <Text layout="rowStart" className="text-yellow-400">
                     {[...[, , , , ,].keys()].map((item) => (
                       <StarIcon className="h-4 w-4 shrink-0" key={item} />
                     ))}
                   </Text>
                 </li>
                 {REVIEW_SITE_BADGES.map(({ name, stars, smallLogo }) => (
-                  <li
-                    className="flex items-center gap-2 text-sm cursor-default"
+                  <Stack
+                    as="li"
+                    layout="row"
+                    align="center"
+                    gap="2"
+                    textSize="sm"
+                    cursor="default"
                     key={name}
                   >
-                    <Text as="span" noShrink block className="w-5">
+                    <Text block className="w-5" noShrink>
                       <SpriteImage
                         src={smallLogo}
                         className="block w-full h-full"
@@ -300,10 +344,10 @@ export function MarketingFooter({
                         }}
                       />
                     </p>
-                  </li>
+                  </Stack>
                 ))}
-              </ul>
-            </div>
+              </Stack>
+            </Stack>
             <div className="col-span-3 xl:col-span-4 columns-2 sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {PageFooterLinkView({
                 name: _({
@@ -385,10 +429,19 @@ export function MarketingFooter({
                 data: guideLinks,
               })}
             </div>
-          </div>
-          <div className="border-t border-gray-700 pt-8 gap-2 flex flex-col md:flex-row justify-between items-center">
+          </Stack>
+          <Stack
+            borderTop
+            className="border-gray-700"
+            pt="8"
+            gap="2"
+            layout="column"
+            extraClassName="md:flex-row"
+            justify="between"
+            align="center"
+          >
             <MarketingLanguageSwitcherView tone="dark" anchor="top start" />
-            <Text as="p" scale="sm" className="text-gray-300">
+            <Text as="p" className="text-gray-300" scale="sm">
               <Trans
                 id="M3uJX7"
                 values={{
@@ -402,16 +455,21 @@ export function MarketingFooter({
               href="https://status.typingmind.ai/"
               className="flex items-center gap-2"
             >
-              <span className="relative flex h-2 w-2">
+              <Text position="relative" flex className="h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
-              </span>
-              <Text as="span" scale="sm" className="text-gray-300">
+                <Text
+                  position="relative"
+                  layout="inlineFlex"
+                  rounded="full"
+                  className="h-2 w-2 bg-green-500"
+                />
+              </Text>
+              <Text className="text-gray-300" scale="sm">
                 <Trans id="UQbwrz" />
               </Text>
             </a>
-          </div>
-        </div>
+          </Stack>
+        </Stack>
       </footer>
     </ReactJsxRuntime.Fragment>
   );

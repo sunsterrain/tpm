@@ -1,3 +1,4 @@
+import { SvgIcon } from "../../components/ui/SvgIcon.jsx";
 import { joinClassNames } from "../../ChatUtilities.jsx";
 import { StarFilledIcon } from "../../icons/StarFilledIcon.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
@@ -8,12 +9,11 @@ function HalfStarIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
@@ -23,7 +23,7 @@ function HalfStarIcon({
         />
         <path d="M9.00001 1.03419C8.72711 1.03419 8.45409 1.1621 8.32709 1.418L6.2617 5.6035L1.6426 6.2749C1.3594 6.3159 1.125 6.5137 1.0371 6.7852C0.948201 7.0567 1.0225 7.355 1.2266 7.5542L4.5694 10.8125L3.77941 15.4131C3.73151 15.6943 3.84681 15.979 4.07731 16.147C4.30781 16.314 4.61442 16.3365 4.86732 16.2041L9.0001 14.0322L9.00001 1.03419Z" />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 export let RatingView = ({ rating, size = "h-4 w-4", ...rest }) => {
@@ -47,7 +47,7 @@ export let RatingView = ({ rating, size = "h-4 w-4", ...rest }) => {
         </span>,
       );
   return (
-    <Stack layout="row" align="center" className="gap-x-0.5">
+    <Stack layout="row" align="center" gapX="0.5">
       {items}
     </Stack>
   );

@@ -16,8 +16,9 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { OptionMenuButton } from "../components/common/OptionMenuButton.jsx";
+import { Text } from "../components/ui/Text.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export function ProjectInfo({
   folder,
@@ -84,18 +85,12 @@ export function ProjectInfo({
                   aria-hidden="true"
                 />
               )}
-              <Text
-                as="span"
-                tone="strong"
-                scale="sm"
-                truncate
-                className="max-w-[200px] [unicode-bidi:plaintext]"
-              >
+              <span className="dark:text-white text-slate-900 text-sm truncate max-w-[200px] [unicode-bidi:plaintext]">
                 {localizeExamplesFolderTitle(folder) ||
                   i18n._({
                     id: "-8C1tw",
                   })}
-              </Text>
+              </span>
             </PopoverButton>
             <PopoverPanel
               data-element-id="project-info-panel"
@@ -104,25 +99,8 @@ export function ProjectInfo({
             >
               <Stack layout="column" justify="center">
                 {showSettingsAndDetails ? (
-                  <Button
+                  <OptionMenuButton
                     data-element-id="project-info-settings-button"
-                    variant="menu"
-                    mutedWhenDisabled
-                    slateOutline
-                    menuFocus
-                    rounded="lg"
-                    weight="normal"
-                    layout="row"
-                    fullWidth
-                    scale="sm"
-                    padding="slim"
-                    align="start"
-                    cursor="pointer"
-                    truncate
-                    antialiased
-                    outlineOffset
-                    grow
-                    className="gap-x-2"
                     onClick={() => {
                       close();
                       onEditFolderName?.();
@@ -132,27 +110,10 @@ export function ProjectInfo({
                     <span>
                       <Trans id="jXsah0" />
                     </span>
-                  </Button>
+                  </OptionMenuButton>
                 ) : null}
-                <Button
+                <OptionMenuButton
                   data-element-id="project-info-new-chat-button"
-                  variant="menu"
-                  mutedWhenDisabled
-                  slateOutline
-                  menuFocus
-                  rounded="lg"
-                  weight="normal"
-                  layout="row"
-                  fullWidth
-                  scale="sm"
-                  padding="slim"
-                  align="start"
-                  cursor="pointer"
-                  truncate
-                  antialiased
-                  outlineOffset
-                  grow
-                  className="gap-x-2"
                   onClick={() => {
                     close();
                     onNewChatInFolder?.();
@@ -162,26 +123,25 @@ export function ProjectInfo({
                   <span>
                     <Trans id="j7PcTp" />
                   </span>
-                </Button>
+                </OptionMenuButton>
               </Stack>
               {showSettingsAndDetails ? (
                 <ReactJsxRuntime.Fragment>
-                  <span className="my-2 w-full h-px flex bg-slate-200 dark:bg-slate-700" />
                   <Text
-                    as="p"
-                    tone="soft"
-                    scale="xs"
-                    weight="medium"
-                    className="px-2 pt-2 tracking-tight"
-                  >
+                    my="2"
+                    fullWidth
+                    className="h-px"
+                    flex
+                    extraClassName="bg-slate-200 dark:bg-slate-700"
+                  />
+                  <p className="px-2 pt-2 dark:text-slate-400 text-xs text-slate-500 tracking-tight font-medium">
                     <Trans id="URmyfc" />
-                  </Text>
+                  </p>
                   {_ ? (
                     <Stack layout="column" gap="3" padding="2">
                       {systemMessage ? (
-                        <div className="cursor-default flex flex-col gap-1.5">
+                        <Stack cursor="default" layout="column" gap="1.5">
                           <Text
-                            as="span"
                             scale="xs"
                             weight="semibold"
                             className="text-slate-700 dark:text-slate-300"
@@ -193,12 +153,11 @@ export function ProjectInfo({
                               {systemMessage}
                             </span>
                           </div>
-                        </div>
+                        </Stack>
                       ) : null}
                       {model ? (
-                        <Stack layout="column" className="gap-1.5">
+                        <Stack layout="column" gap="1.5">
                           <Text
-                            as="span"
                             scale="xs"
                             weight="semibold"
                             className="text-slate-700 dark:text-slate-300"
@@ -209,20 +168,17 @@ export function ProjectInfo({
                             layout="row"
                             align="center"
                             gap="2"
-                            textSize="xs"
                             className="text-slate-700 dark:text-slate-300"
+                            textSize="xs"
                           >
                             <ModelAndProviderIcons model={model} size="size4" />
-                            <Text as="span" truncate>
-                              {value2?.title || model}
-                            </Text>
+                            <Text truncate>{value2?.title || model}</Text>
                           </Stack>
                         </Stack>
                       ) : null}
                       {character ? (
-                        <Stack layout="column" className="gap-1.5">
+                        <Stack layout="column" gap="1.5">
                           <Text
-                            as="span"
                             scale="xs"
                             weight="semibold"
                             className="text-slate-700 dark:text-slate-300"
@@ -233,14 +189,14 @@ export function ProjectInfo({
                             layout="row"
                             align="center"
                             gap="2"
-                            textSize="xs"
                             className="text-slate-700 dark:text-slate-300"
+                            textSize="xs"
                           >
                             <ResolvedImageAndCharacterAvatar
                               character={character}
                               size="size4"
                             />
-                            <Text as="span" truncate>
+                            <Text truncate>
                               {character.title ||
                                 character.name ||
                                 i18n._({
@@ -258,24 +214,30 @@ export function ProjectInfo({
                             gap="1"
                             textSize="xs"
                             weight="semibold"
-                            className="text-slate-700 dark:text-slate-300 mb-1.5"
+                            className="text-slate-700 dark:text-slate-300"
+                            mb="1.5"
                           >
                             <Text
-                              as="span"
                               scale="xs"
                               weight="semibold"
                               className="text-slate-700 dark:text-slate-300"
                             >
                               <Trans id="IK1rrU" />
                             </Text>
-                            <Text as="span" tone="faint">
-                              ({files.length})
-                            </Text>
+                            <Text tone="faint">({files.length})</Text>
                           </Stack>
                           <Stack layout="wrap" gap="1">
                             {files.slice(0, 3).map((item, index) => (
-                              <span
-                                className="inline-block px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/10 text-xs text-slate-600 dark:text-slate-400 truncate max-w-[285px]"
+                              <Text
+                                inlineBlock
+                                px="2"
+                                py="0.5"
+                                rounded="md"
+                                className="bg-slate-100 dark:bg-white/10"
+                                scale="xs"
+                                tone="body"
+                                truncate
+                                extraClassName="max-w-[285px]"
                                 key={item.id || index}
                               >
                                 {item.metadata?.name ||
@@ -283,12 +245,21 @@ export function ProjectInfo({
                                   i18n._({
                                     id: "9RmWt0",
                                   })}
-                              </span>
+                              </Text>
                             ))}
                             {files.length > 3 ? (
-                              <span className="inline-flex items-center px-1 py-0.5 rounded-md bg-slate-100 dark:bg-white/10 text-xs text-slate-500 dark:text-slate-400">
+                              <Text
+                                layout="inlineFlex"
+                                className="items-center"
+                                px="1"
+                                py="0.5"
+                                rounded="md"
+                                extraClassName="bg-slate-100 dark:bg-white/10"
+                                scale="xs"
+                                tone="soft"
+                              >
                                 +{files.length - 3}
-                              </span>
+                              </Text>
                             ) : null}
                           </Stack>
                         </div>
@@ -301,18 +272,20 @@ export function ProjectInfo({
                             gap="1"
                             textSize="xs"
                             weight="semibold"
-                            className="text-slate-700 dark:text-slate-300 mb-1.5"
+                            className="text-slate-700 dark:text-slate-300"
+                            mb="1.5"
                           >
                             <span>
                               <Trans id="QCEzof" />
                             </span>
-                            <Text as="span" tone="faint">
-                              ({items.length})
-                            </Text>
+                            <Text tone="faint">({items.length})</Text>
                           </Stack>
-                          <ul
+                          <Stack
+                            as="ul"
                             data-element-id="project-info-memory-list"
-                            className="custom-scrollbar max-h-[7.5rem] overflow-y-auto"
+                            scrollbar
+                            className="max-h-[7.5rem]"
+                            overflow="yAuto"
                           >
                             {items.map(({ memory: memory2, metadata }) => (
                               <li
@@ -325,20 +298,21 @@ export function ProjectInfo({
                                   type="button"
                                   title={metadata.title}
                                   onClick={() => setMemory(memory2)}
-                                  rounded="md"
+                                  className="block"
                                   fullWidth
-                                  scale="xs"
-                                  padding="mini"
-                                  align="start"
                                   cursor="pointer"
                                   truncate
-                                  className="block leading-4 text-slate-700 hover:bg-slate-900/10 dark:text-slate-300 dark:hover:bg-white/10"
+                                  rounded="md"
+                                  padding="mini"
+                                  align="start"
+                                  scale="xs"
+                                  extraClassName="leading-4 text-slate-700 hover:bg-slate-900/10 dark:text-slate-300 dark:hover:bg-white/10"
                                 >
                                   {metadata.title}
                                 </Button>
                               </li>
                             ))}
-                          </ul>
+                          </Stack>
                         </div>
                       ) : null}
                       {dynamicContextEndpoints.length > 0 ? (
@@ -349,17 +323,17 @@ export function ProjectInfo({
                             gap="1"
                             textSize="xs"
                             weight="semibold"
-                            className="text-slate-700 dark:text-slate-300 mb-1.5"
+                            className="text-slate-700 dark:text-slate-300"
+                            mb="1.5"
                           >
                             <Text
-                              as="span"
                               scale="xs"
                               weight="semibold"
                               className="text-slate-700 dark:text-slate-300"
                             >
                               <Trans id="tonI3H" />
                             </Text>
-                            <Text as="span" tone="faint">
+                            <Text tone="faint">
                               ({dynamicContextEndpoints.length})
                             </Text>
                           </Stack>
@@ -367,20 +341,37 @@ export function ProjectInfo({
                             {dynamicContextEndpoints
                               .slice(0, 3)
                               .map((item, index) => (
-                                <span
-                                  className="inline-block px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/10 text-xs text-slate-600 dark:text-slate-400 truncate max-w-[285px]"
+                                <Text
+                                  inlineBlock
+                                  px="2"
+                                  py="0.5"
+                                  rounded="md"
+                                  className="bg-slate-100 dark:bg-white/10"
+                                  scale="xs"
+                                  tone="body"
+                                  truncate
+                                  extraClassName="max-w-[285px]"
                                   key={item.id || index}
                                 >
                                   {item.name ||
                                     i18n._({
                                       id: "mz1DOd",
                                     })}
-                                </span>
+                                </Text>
                               ))}
                             {dynamicContextEndpoints.length > 3 ? (
-                              <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/10 text-xs text-slate-500 dark:text-slate-400">
+                              <Text
+                                layout="inlineFlex"
+                                className="items-center"
+                                px="2"
+                                py="0.5"
+                                rounded="md"
+                                extraClassName="bg-slate-100 dark:bg-white/10"
+                                scale="xs"
+                                tone="soft"
+                              >
                                 +{dynamicContextEndpoints.length - 3}
-                              </span>
+                              </Text>
                             ) : null}
                           </Stack>
                         </div>
@@ -389,11 +380,12 @@ export function ProjectInfo({
                   ) : (
                     <Text
                       as="p"
-                      tone="soft"
-                      scale="sm"
-                      layout="center"
                       italic
-                      className="px-2 py-6"
+                      px="2"
+                      py="6"
+                      scale="sm"
+                      tone="soft"
+                      layout="center"
                     >
                       <Trans id="notA-r" />
                     </Text>

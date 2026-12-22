@@ -32,7 +32,7 @@ export function ToggleKbButtonView({ enableKB, setEnableKB, onTrack }) {
         id: "UF1S-C",
       })}
     >
-      <Text as="span" srOnly>
+      <Text srOnly>
         {enableKB
           ? i18n._({
               id: "buY827",

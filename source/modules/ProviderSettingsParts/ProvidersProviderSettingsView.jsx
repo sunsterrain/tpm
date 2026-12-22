@@ -10,6 +10,7 @@ import { toast } from "react-hot-toast";
 import * as React from "react";
 import { handleI18nText } from "./handleI18nText.jsx";
 import { ProviderSettingsCardEditButtonView } from "./ProviderSettingsCardEditButtonView.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function ProvidersProviderSettingsView({
   providers,
   providerSettings,
@@ -175,7 +176,7 @@ export function ProvidersProviderSettingsView({
       }
     };
   return (
-    <div className="mt-6 space-y-3">
+    <Stack mt="6" space="3">
       {items.map((item) => {
         let draftSettings = record3[item.id] || {},
           draftSettings2 = normalizeDraftSettings({
@@ -253,6 +254,6 @@ export function ProvidersProviderSettingsView({
           />
         );
       })}
-    </div>
+    </Stack>
   );
 }

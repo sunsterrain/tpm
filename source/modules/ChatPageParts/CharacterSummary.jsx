@@ -18,7 +18,6 @@ import { ChatAvatarContainerView } from "./ChatAvatarContainerView.jsx";
 import { MultiResponseGroup } from "./MultiResponseGroup.jsx";
 import { ToolCallDetails } from "./ToolCallDetails.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
 export function CharacterSummary({
   chat,
   overrideUserAvatar,
@@ -133,19 +132,31 @@ export function CharacterSummary({
     <AttachmentViewerProvider attachmentRegistry={chat.attachmentRegistry}>
       <div>
         {character ? (
-          <div
+          <Stack
             data-element-id="current-character"
-            className="px-4 flex items-center justify-center mb-8 max-w-md mx-auto"
+            px="4"
+            layout="row"
+            align="center"
+            justify="center"
+            mb="8"
+            className="max-w-md"
+            mx="auto"
           >
-            <Stack layout="column" align="center" justify="center" gap="4">
+            <Stack
+              layout="row"
+              align="center"
+              justify="center"
+              gap="4"
+              className="flex-col"
+            >
               <ResolvedImageAndCharacterAvatar
                 character={character}
                 size="default"
               />
               <Stack textAlign="center">
-                <div className="text-lg font-semibold text-balance">
+                <Stack textSize="lg" weight="semibold" className="text-balance">
                   {character.title}
-                </div>{" "}
+                </Stack>{" "}
                 {character.description ? (
                   <div
                     data-element-id="current-character-description"
@@ -156,17 +167,20 @@ export function CharacterSummary({
                 ) : null}
               </Stack>
             </Stack>
-          </div>
+          </Stack>
         ) : null}
         {value > 0 && hideTrainingMessages ? (
           <Stack
+            px="2"
             layout="row"
             align="center"
             justify="center"
-            gap="2"
-            textSize="sm"
+            mt="8"
+            mb="2"
+            className="text-gray-500"
             weight="semibold"
-            className="px-2 mt-8 mb-2 text-gray-500"
+            textSize="sm"
+            gap="2"
           >
             <Trans
               id="fmLRjM"
@@ -174,17 +188,16 @@ export function CharacterSummary({
                 trainingMessagesCount: value,
               }}
             />
-            <Button
+            <button
               data-element-id="simple-chat-show-training-messages-button"
-              variant="link"
-              weight="semibold"
+              className="text-blue-500 hover:underline font-semibold"
               onClick={() => setHideTrainingMessages(false)}
             >
               <Trans id="fNqU0V" />
-            </Button>
+            </button>
           </Stack>
         ) : null}
-        <div className="chat-messages-container mx-auto w-full pb-10">
+        <Stack className="chat-messages-container" mx="auto" fullWidth pb="10">
           <ChatAvatarContainerView
             messages={chat.messages}
             showThinkingBlock={showThinkingBlock}
@@ -206,7 +219,7 @@ export function CharacterSummary({
                   modelInfo = found2?.modelInfo || getModelInfo(model),
                   isMissing = collapseArtifacts && !state.has(message2.uuid);
                 return (
-                  <div className="mb-2">
+                  <Stack mb="2">
                     <ConversationMessages
                       fontSize="small"
                       showSystemMessage={!character}
@@ -246,7 +259,7 @@ export function CharacterSummary({
                       showOpenInCodePen={showOpenInCodePen}
                       showThinkingBlock={showThinkingBlock}
                     />
-                  </div>
+                  </Stack>
                 );
               };
               return "tm_multi_responses" === message.type ? (
@@ -261,8 +274,11 @@ export function CharacterSummary({
                   key={message.uuid || index}
                 />
               ) : (
-                <div
-                  className="px-4 rounded-lg max-w-2xl mx-auto"
+                <Stack
+                  px="4"
+                  rounded="lg"
+                  className="max-w-2xl"
+                  mx="auto"
                   key={message.uuid || index}
                 >
                   {renderMessage({
@@ -270,14 +286,19 @@ export function CharacterSummary({
                     renderOnly,
                     suppressAvatar,
                   })}
-                </div>
+                </Stack>
               );
             }}
           />
-        </div>
-        <div className="py-10 text-center text-xs text-gray-500">
+        </Stack>
+        <Stack
+          py="10"
+          textAlign="center"
+          textSize="xs"
+          className="text-gray-500"
+        >
           <Trans id="oGPAOk" />
-        </div>
+        </Stack>
         <AppDialog
           data-element-id="simple-chat-tool-call-dialog"
           open={toolCall}

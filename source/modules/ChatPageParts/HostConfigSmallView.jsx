@@ -3,6 +3,7 @@ import "../ChatPage.jsx";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
 import { LoginButtonView } from "./LoginButtonView.jsx";
 import { AdminAccountMenuButtonView } from "./AdminAccountMenuButtonView.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function HostConfigSmallView({
   hostConfig,
   small,
@@ -27,11 +28,11 @@ export function HostConfigSmallView({
             />
           ) : null
         ) : small ? null : (
-          <div className="text-sm text-start pt-1 pb-1">
+          <Stack textSize="sm" textAlign="start" pt="1" pb="1">
             <AdminAccountMenuButtonView
               setOpenOrgUserProfilePopup={setOpenOrgUserProfilePopup}
             />
-          </div>
+          </Stack>
         )
       ) : (
         <LoginButtonView

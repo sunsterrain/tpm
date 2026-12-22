@@ -166,21 +166,33 @@ function EmbeddedChat({
         }}
       >
         {plugins.length || showModelPicker ? (
-          <Stack layout="wrap" align="center" justify="between" gap="4">
+          <Stack
+            layout="row"
+            align="center"
+            justify="between"
+            gap="4"
+            wrapItems
+          >
             {plugins.length ? (
               <Stack space="1">
                 <Stack textSize="xs" weight="semibold">
                   <Trans id="SQGxEV" />
                 </Stack>
-                <Stack layout="wrap" align="center" justify="start" gap="4">
+                <Stack
+                  layout="row"
+                  align="center"
+                  justify="start"
+                  gap="4"
+                  wrapItems
+                >
                   {plugins.map((plugin) => (
                     <Stack
+                      textSize="sm"
+                      className="text-slate-500"
                       layout="inline"
                       align="center"
                       justify="start"
                       gap="2"
-                      textSize="sm"
-                      className="text-slate-500"
                       key={plugin.uuid}
                     >
                       <PluginIcon plugin={plugin} />
@@ -236,20 +248,33 @@ function EmbeddedChat({
             ) : null}
           </Stack>
         ) : null}
-        <div
+        <Stack
           ref={divRef}
-          className="max-w-2xl mx-auto w-full flex-grow overflow-y-auto custom-scrollbar"
+          className="max-w-2xl"
+          mx="auto"
+          fullWidth
+          extraClassName="flex-grow"
+          overflow="yAuto"
+          scrollbar
         >
           {0 === items.length ? (
-            <div className="text-center text-slate-500 dark:text-slate-400 px-4 pb-4 pt-1 italic text-sm">
+            <Stack
+              textAlign="center"
+              className="text-slate-500 dark:text-slate-400"
+              px="4"
+              pb="4"
+              pt="1"
+              extraClassName="italic"
+              textSize="sm"
+            >
               {emptyPlaceholder ||
                 _({
                   id: "lOG7Xw",
                 })}
-            </div>
+            </Stack>
           ) : null}
           {items.map((item, index) => (
-            <div className="px-4 rounded-lg mb-2" key={index}>
+            <Stack px="4" rounded="lg" mb="2" key={index}>
               <ConversationMessages
                 fontSize="small"
                 message={item}
@@ -260,21 +285,27 @@ function EmbeddedChat({
                 getToolResultMessage={getToolResultMessage}
                 lookupPluginByCallParam={lookupPluginByCallParam}
               />
-            </div>
+            </Stack>
           ))}
           {state2 ? (
-            <div className="px-4 py-2 bg-red-100 text-red-800 rounded-lg mb-2">
+            <Stack
+              px="4"
+              py="2"
+              className="bg-red-100 text-red-800"
+              rounded="lg"
+              mb="2"
+            >
               <Text as="p" scale="sm">
                 {state2}
               </Text>
-            </div>
+            </Stack>
           ) : null}
           {isDisabled ? (
-            <div className="px-6 my-4">
+            <Stack px="6" my="4">
               <LoadingSpinner />
-            </div>
+            </Stack>
           ) : null}
-        </div>
+        </Stack>
         <div>
           <DocumentUploadAndTextInput
             ref={ref3}

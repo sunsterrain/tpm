@@ -15,6 +15,7 @@ import {
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredMutedText } from "../components/common/CenteredMutedText.jsx";
 export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
   let [text, setText] = React.useState(""),
     [value, callback] = UserCharactersHook(null),
@@ -103,11 +104,11 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
       }}
     >
       {({ activeOption }) => (
-        <Stack layout="column" gap="2" className="antialiased">
+        <Stack antialiased layout="column" gap="2">
           <Stack
+            fullWidth
             layout="inline"
             align="center"
-            fullWidth
             position="relative"
             className="h-[44px]"
           >
@@ -136,7 +137,7 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
               aria-hidden="true"
             />
           </Stack>
-          <div className="custom-scrollbar h-48 overflow-auto">
+          <Stack scrollbar className="h-48" overflow="auto">
             <ComboboxOptions
               data-element-id="agents-combobox-list"
               as="div"
@@ -165,40 +166,54 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
                       layout="row"
                       align="center"
                       justify="start"
+                      textAlign="start"
                       gap="2"
-                      className="text-start"
                     >
                       <ResolvedImageAndCharacterAvatar
                         size="rounded-small"
                         character={character}
                       />
-                      <div className="text-slate-900 dark:text-white text-base font-normal leading-normal flex-shrink-0 truncate w-fit">
+                      <Stack
+                        className="text-slate-900 dark:text-white"
+                        textSize="base"
+                        weight="normal"
+                        extraClassName="leading-normal"
+                        shrinkNone
+                        truncate
+                        fitWidth
+                      >
                         {character.title}
-                      </div>
-                      <div className="text-xs text-slate-600 dark:text-slate-400 font-normal truncate w-full">
+                      </Stack>
+                      <Stack
+                        textSize="xs"
+                        className="text-slate-600 dark:text-slate-400"
+                        weight="normal"
+                        truncate
+                        fullWidth
+                      >
                         {character.description}
-                      </div>
+                      </Stack>
                     </Stack>
                   </ComboboxOption>
                 ))}
                 {0 === items3.length ? (
-                  <div className="text-center text-slate-600 dark:text-slate-400">
+                  <CenteredMutedText>
                     <Trans id="2Pl7Xj" />
-                  </div>
+                  </CenteredMutedText>
                 ) : null}
                 {value2.hiddenCount > 0 ? (
-                  <div className="text-center text-slate-600 dark:text-slate-400">
+                  <CenteredMutedText>
                     {i18n._({
                       id: "yN4Oln",
                       values: {
                         0: value2.hiddenCount,
                       },
                     })}
-                  </div>
+                  </CenteredMutedText>
                 ) : null}
               </div>
             </ComboboxOptions>
-          </div>
+          </Stack>
         </Stack>
       )}
     </Combobox>

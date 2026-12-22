@@ -7,10 +7,10 @@ import { CopyContentButton } from "../../ui/CopyContentButton.jsx";
 import { Trans } from "@lingui/react";
 import { joinClassNames } from "../../ChatUtilities.jsx";
 import { Text } from "../../components/ui/Text.jsx";
-import { TextLink } from "../../components/ui/TextLink.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { TextLink } from "../../components/ui/TextLink.jsx";
 import { FieldLabel } from "../../components/ui/FieldLabel.jsx";
-import { Button } from "../../components/ui/Button.jsx";
+import { MonoBlock } from "../../components/common/MonoBlock.jsx";
 import { GrayCaptionBlock } from "../../components/common/GrayCaptionBlock.jsx";
 export function McpSetupLearnMoreLink({
   savedMCPConnectorDetails,
@@ -48,38 +48,56 @@ export function McpSetupLearnMoreLink({
       <Text as="h3" scale="xl" weight="semibold">
         <Trans id="8jseD1" />
       </Text>
-      <div className="my-2 text-sm">
+      <Stack my="2" textSize="sm">
         <Trans id="FrJa45" />{" "}
         <TextLink
           data-element-id="mcp-setup-learn-more-link"
-          variant="link"
+          className="text-blue-500"
+          variant="hoverUnderline"
           href="https://www.typingmind.com/mcp"
           target="_blank"
         >
           <Trans id="cer5ho" />
         </TextLink>
-      </div>
+      </Stack>
       {savedMCPConnectorDetails ? (
-        <div className="space-y-4 mt-4 border-t border-gray-200 pt-4 dark:border-slate-700">
+        <Stack
+          space="4"
+          mt="4"
+          borderTop
+          className="border-gray-200"
+          pt="4"
+          extraClassName="dark:border-slate-700"
+        >
           <Stack space="2">
-            <FieldLabel scale="sm" weight="semibold">
+            <FieldLabel weight="semibold" scale="sm">
               {"remote" === savedMCPConnectorDetails.lastSetupServerMode ? (
                 <Trans id="oDbxz7" />
               ) : (
                 <Trans id="vhvVOh" />
               )}
             </FieldLabel>
-            <div className="font-mono bg-gray-100 dark:bg-slate-700 p-2 rounded-md text-sm">
-              {savedMCPConnectorDetails.url}
-            </div>
+            <MonoBlock>{savedMCPConnectorDetails.url}</MonoBlock>
           </Stack>
           {"local" === savedMCPConnectorDetails.lastSetupServerMode ? (
             <Stack space="2">
-              <FieldLabel scale="sm" weight="semibold">
+              <FieldLabel weight="semibold" scale="sm">
                 <Trans id="s6wXWY" />
               </FieldLabel>
-              <div className="font-semibold font-mono text-sm bg-gray-200 dark:bg-slate-700 p-2 rounded-md my-2 flex items-center justify-between gap-2">
-                <Text as="span" truncate className="ps-2">
+              <Stack
+                weight="semibold"
+                className="font-mono"
+                textSize="sm"
+                extraClassName="bg-gray-200 dark:bg-slate-700"
+                padding="2"
+                rounded="md"
+                my="2"
+                layout="row"
+                align="center"
+                justify="between"
+                gap="2"
+              >
+                <Text truncate className="ps-2">
                   {handleConnectorURLAuthToken({
                     connectorURL: savedMCPConnectorDetails.url,
                     authToken: savedMCPConnectorDetails.token,
@@ -91,24 +109,22 @@ export function McpSetupLearnMoreLink({
                     authToken: savedMCPConnectorDetails.token,
                   })}
                 />
-              </div>
+              </Stack>
             </Stack>
           ) : "remote" === savedMCPConnectorDetails.lastSetupServerMode ? (
             <Stack space="2">
-              <FieldLabel scale="sm" weight="semibold">
+              <FieldLabel weight="semibold" scale="sm">
                 <Trans id="yNsVqk" />
               </FieldLabel>
-              <div className="font-mono bg-gray-100 dark:bg-slate-700 p-2 rounded-md text-sm">
-                {savedMCPConnectorDetails.token}
-              </div>
+              <MonoBlock>{savedMCPConnectorDetails.token}</MonoBlock>
             </Stack>
           ) : null}
           <div className={""}>
-            <FieldLabel scale="sm" weight="semibold" layout="rowStart" gap="2">
+            <FieldLabel weight="semibold" scale="sm" layout="rowStart" gap="2">
               <span>
                 <Trans id="uAQUqI" />
               </span>
-              <Button
+              <button
                 data-element-id="mcp-setup-status-check-button"
                 onClick={async () => {
                   N10 ||
@@ -117,12 +133,10 @@ export function McpSetupLearnMoreLink({
                       authToken: savedMCPConnectorDetails.token,
                     });
                 }}
-                variant="link"
-                weight="semibold"
-                padding="iconMd"
+                className="p-2 text-blue-500 hover:underline font-semibold"
               >
                 <Trans id="vVs0rW" />
-              </Button>
+              </button>
             </FieldLabel>
             <Stack layout="row" align="center" justify="start" gap="2">
               {N10 ? (
@@ -142,7 +156,6 @@ export function McpSetupLearnMoreLink({
                     <Trans id="ckH3fT" />{" "}
                     {lastConnectorChecked ? (
                       <Text
-                        as="span"
                         tone="captionGray"
                         scale="xs"
                         className="font-normal"
@@ -165,10 +178,9 @@ export function McpSetupLearnMoreLink({
               data-element-id="mcp-setup-reset-button"
               confirmText={() => (
                 <Text
-                  as="span"
                   tone="error"
-                  weight="semibold"
                   className="hover:underline"
+                  weight="semibold"
                 >
                   <Trans id="2LzVdb" />
                 </Text>
@@ -182,12 +194,7 @@ export function McpSetupLearnMoreLink({
                 I10();
               }}
             >
-              <Text
-                as="span"
-                tone="error"
-                weight="semibold"
-                className="hover:underline"
-              >
+              <Text tone="error" weight="semibold" className="hover:underline">
                 <Trans id="U_put-" />
               </Text>
             </ConfirmationButton>
@@ -199,20 +206,26 @@ export function McpSetupLearnMoreLink({
               <Trans id="DPfwMq" />
             </ThemedButton>
           </Stack>
-        </div>
+        </Stack>
       ) : (
         <div>
           <Stack
             layout="row"
+            className="items-baseline"
             justify="start"
             gap="2"
-            className="items-baseline"
           >
-            <Stack textSize="sm" weight="semibold" className="mb-2">
+            <Stack weight="semibold" textSize="sm" mb="2">
               <Trans id="Xg-9kK" />
             </Stack>
             {S10 ? (
-              <div className="bg-blue-500 px-3 py-1 rounded-lg text-white">
+              <Stack
+                className="bg-blue-500"
+                px="3"
+                py="1"
+                rounded="lg"
+                extraClassName="text-white"
+              >
                 {"local" === S10
                   ? callback({
                       id: "d5zxa4",
@@ -220,7 +233,7 @@ export function McpSetupLearnMoreLink({
                   : callback({
                       id: "qlAIQ1",
                     })}
-              </div>
+              </Stack>
             ) : null}
           </Stack>
           {"" === S10 ? (
@@ -286,7 +299,16 @@ export function McpSetupLearnMoreLink({
                   )}
                   key={item.label}
                 >
-                  <div className="border-b dark:border-zinc-400 border-gray-200 flex items-center justify-between gap-2 py-3 px-4">
+                  <Stack
+                    borderBottom
+                    className="dark:border-zinc-400 border-gray-200"
+                    layout="row"
+                    align="center"
+                    justify="between"
+                    gap="2"
+                    py="3"
+                    px="4"
+                  >
                     <Stack layout="row" align="center" justify="start" gap="2">
                       <input
                         data-element-id="mcp-setup-mode-radio-input"
@@ -300,33 +322,30 @@ export function McpSetupLearnMoreLink({
                       </Text>
                     </Stack>
                     <Stack
-                      layout="wrap"
+                      layout="row"
                       align="center"
                       justify="end"
-                      gap="2"
                       className="sm:justify-center"
+                      gap="2"
+                      wrapItems
                     >
                       {item.tags.map((tag) => (
                         <Text
-                          as="span"
-                          tone="captionGray"
                           scale="xs"
                           weight="semibold"
+                          tone="captionGray"
+                          className="bg-gray-200 dark:bg-slate-700"
                           rounded="full"
-                          className="bg-gray-200 dark:bg-slate-700 px-2 py-1"
+                          px="2"
+                          py="1"
                           key={tag}
                         >
                           {tag}
                         </Text>
                       ))}
                     </Stack>
-                  </div>
-                  <Stack
-                    space="2"
-                    padding="4"
-                    textSize="sm"
-                    className="font-normal"
-                  >
+                  </Stack>
+                  <Stack space="2" padding="4" textSize="sm" weight="normal">
                     {item.features.map((feature) => (
                       <div className={""} key={feature}>
                         <CheckIcon className="w-4 h-4 text-green-500 inline align-middle" />{" "}
@@ -351,40 +370,55 @@ export function McpSetupLearnMoreLink({
             </Stack>
           ) : null}
           {"remote" === S10 ? (
-            <form
+            <Stack
+              as="form"
               data-element-id="mcp-setup-remote-form"
               onSubmit={(event) => {
                 event.preventDefault();
                 H10();
               }}
-              className="mt-4 space-y-4"
+              mt="4"
+              space="4"
             >
               <div>
-                <FieldLabel scale="sm" weight="semibold">
+                <FieldLabel weight="semibold" scale="sm">
                   <span>
                     <Trans id="HcoErl" />
                   </span>{" "}
                   <TextLink
                     data-element-id="mcp-setup-remote-help-link"
-                    variant="link"
+                    className="text-blue-500"
+                    variant="hoverUnderline"
                     href="https://www.typingmind.com/mcp"
                     target="_blank"
                   >
                     <Trans id="iOB_aF" />
                   </TextLink>
                 </FieldLabel>
-                <div className="my-1 text-gray-500 text-sm">
+                <Stack my="1" className="text-gray-500" textSize="sm">
                   <Trans id="fH9oBd" />
-                </div>
-                <div className="font-semibold font-mono text-sm bg-gray-200 dark:bg-slate-700 p-2 rounded-md my-2 flex items-center justify-between gap-2">
-                  <Text as="span" truncate className="ps-2">
+                </Stack>
+                <Stack
+                  weight="semibold"
+                  className="font-mono"
+                  textSize="sm"
+                  extraClassName="bg-gray-200 dark:bg-slate-700"
+                  padding="2"
+                  rounded="md"
+                  my="2"
+                  layout="row"
+                  align="center"
+                  justify="between"
+                  gap="2"
+                >
+                  <Text truncate className="ps-2">
                     {Y10}
                   </Text>
                   <CopyContentButton content={Y10} />
-                </div>
+                </Stack>
               </div>
               <Stack space="1">
-                <FieldLabel scale="sm" weight="semibold">
+                <FieldLabel weight="semibold" scale="sm">
                   <Trans id="JzzUuP" />
                 </FieldLabel>
                 <div>
@@ -399,7 +433,7 @@ export function McpSetupLearnMoreLink({
                 </div>
               </Stack>
               <Stack space="1">
-                <FieldLabel scale="sm" weight="semibold">
+                <FieldLabel weight="semibold" scale="sm">
                   <Trans id="qh_ejJ" />
                 </FieldLabel>
                 <div>
@@ -454,15 +488,15 @@ export function McpSetupLearnMoreLink({
                     align="center"
                     justify="start"
                     gap="2"
+                    mt="4"
                     textSize="sm"
-                    className="mt-4"
                   >
                     <CheckIcon className="w-4 h-4 text-green-500" />{" "}
                     <span>
                       <Trans id="aW2EC2" />
                     </span>
                   </Stack>
-                  <div className="mt-4">
+                  <Stack mt="4">
                     <ThemedButton
                       data-element-id="mcp-setup-get-started-button"
                       onClick={J10}
@@ -473,7 +507,7 @@ export function McpSetupLearnMoreLink({
                         <Trans id="ZDIydz" />
                       </span>
                     </ThemedButton>
-                  </div>
+                  </Stack>
                 </div>
               )}
               {"error" === T10 && (
@@ -482,8 +516,9 @@ export function McpSetupLearnMoreLink({
                   align="center"
                   justify="start"
                   gap="2"
+                  mt="4"
                   textSize="sm"
-                  className="mt-4 text-red-500"
+                  className="text-red-500"
                 >
                   <span>
                     <Trans
@@ -495,31 +530,44 @@ export function McpSetupLearnMoreLink({
                   </span>
                 </Stack>
               )}
-            </form>
+            </Stack>
           ) : "local" === S10 ? (
-            <div className="mt-4">
-              <FieldLabel scale="sm" weight="semibold">
+            <Stack mt="4">
+              <FieldLabel weight="semibold" scale="sm">
                 <span>
                   <Trans id="jpbjlQ" />
                 </span>{" "}
                 <TextLink
                   data-element-id="mcp-setup-local-help-link"
-                  variant="link"
+                  className="text-blue-500"
+                  variant="hoverUnderline"
                   href="https://www.typingmind.com/mcp"
                   target="_blank"
                 >
                   <Trans id="iOB_aF" />
                 </TextLink>
               </FieldLabel>
-              <div className="my-1 text-gray-500 text-xs">
+              <Stack my="1" className="text-gray-500" textSize="xs">
                 <Trans id="JrVd8v" />
-              </div>
-              <div className="font-semibold font-mono text-sm bg-gray-200 dark:bg-slate-700 p-2 rounded-md my-2 flex items-center justify-between gap-2">
-                <Text as="span" truncate className="ps-2">
+              </Stack>
+              <Stack
+                weight="semibold"
+                className="font-mono"
+                textSize="sm"
+                extraClassName="bg-gray-200 dark:bg-slate-700"
+                padding="2"
+                rounded="md"
+                my="2"
+                layout="row"
+                align="center"
+                justify="between"
+                gap="2"
+              >
+                <Text truncate className="ps-2">
                   {K10}
                 </Text>
                 <CopyContentButton content={K10} />
-              </div>
+              </Stack>
               <GrayCaptionBlock>
                 <Trans id="oBPgv1" />
               </GrayCaptionBlock>
@@ -529,8 +577,8 @@ export function McpSetupLearnMoreLink({
                   align="center"
                   justify="start"
                   gap="2"
+                  mt="4"
                   textSize="sm"
-                  className="mt-4"
                 >
                   <LoadingSpinner />{" "}
                   <span className="text-orange-500">
@@ -539,17 +587,25 @@ export function McpSetupLearnMoreLink({
                 </Stack>
               ) : null}
               {"connected" === T10 ? (
-                <div className="my-4 space-y-1">
-                  <div className="flex items-center justify-start gap-2 text-base font-medium text-green-500">
+                <Stack my="4" space="1">
+                  <Stack
+                    layout="row"
+                    align="center"
+                    justify="start"
+                    gap="2"
+                    textSize="base"
+                    weight="medium"
+                    className="text-green-500"
+                  >
                     <CheckIcon className="w-4 h-4 text-green-500" />{" "}
                     <span>
                       <Trans id="fdmJ32" />
                     </span>
-                  </div>
+                  </Stack>
                   <div className="font-mono bg-gray-100 dark:bg-slate-700 p-2 rounded-md text-xs">
                     {value2}
                   </div>
-                </div>
+                </Stack>
               ) : null}
               {"error" === T10 ? (
                 <Stack
@@ -557,8 +613,9 @@ export function McpSetupLearnMoreLink({
                   align="center"
                   justify="start"
                   gap="2"
+                  mt="4"
                   textSize="sm"
-                  className="mt-4 text-red-500"
+                  className="text-red-500"
                 >
                   <span>
                     <Trans
@@ -570,15 +627,15 @@ export function McpSetupLearnMoreLink({
                   </span>
                 </Stack>
               ) : null}
-              <Stack textSize="sm" weight="semibold" className="mt-2">
+              <Stack textSize="sm" weight="semibold" mt="2">
                 <Trans id="XVvkuS" />
               </Stack>
               <Stack
+                mt="4"
                 layout="row"
                 align="center"
                 justify="between"
                 gap="2"
-                className="mt-4"
               >
                 {"" !== S10 ? (
                   <ThemedButton
@@ -604,7 +661,7 @@ export function McpSetupLearnMoreLink({
                   </ThemedButton>
                 ) : null}
               </Stack>
-            </div>
+            </Stack>
           ) : null}
         </div>
       )}

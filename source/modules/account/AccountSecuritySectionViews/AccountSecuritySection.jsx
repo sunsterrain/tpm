@@ -22,6 +22,8 @@ import { UserSecurityPasskeyNameFormView } from "../MfaProofForm.jsx";
 import { MfaProofCancelButtonView } from "../MfaProofForm.jsx";
 import { MfaRecoveryCodesPanel } from "../MfaRecoveryCodesPanel.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { TermLabel } from "../../components/common/TermLabel.jsx";
+import { TermValue } from "../../components/common/TermValue.jsx";
 export function AccountSecuritySectionView({
   sectionRef,
   divRef,
@@ -125,7 +127,7 @@ export function AccountSecuritySectionView({
                 )}
               >
                 <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
-                <Stack grow minZero>
+                <Stack minZero grow>
                   <div>{ep2}</div>
                   <ThemedButton
                     data-element-id="user-security-retry-button"
@@ -147,7 +149,7 @@ export function AccountSecuritySectionView({
               </p>
             ) : eh2 ? (
               <div>
-                <Stack layout="wrap" align="center" className="gap-x-3 gap-y-2">
+                <Stack layout="wrap" align="center" gapX="3" gapY="2">
                   <h4
                     data-step-heading={true}
                     tabIndex={-1}
@@ -162,15 +164,20 @@ export function AccountSecuritySectionView({
                 </Stack>
                 {eF2 ? (
                   <dl className="mt-4 divide-y divide-slate-200 dark:divide-white/10 text-sm">
-                    <div
+                    <Stack
                       data-element-id="user-security-authenticator-row"
-                      className="flex flex-col gap-1 pb-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+                      layout="column"
+                      gap="1"
+                      pb="3"
+                      responsiveRow
+                      className="sm:items-center sm:justify-between"
+                      gapSm="4"
                     >
-                      <Stack grow minZero>
-                        <dt className="font-medium text-slate-900 dark:text-white">
+                      <Stack minZero grow>
+                        <TermLabel>
                           <Trans id="H7qgYQ" />
-                        </dt>
-                        <dd className="text-slate-600 dark:text-slate-400">
+                        </TermLabel>
+                        <TermValue>
                           {eK2 && value3 ? (
                             <Trans
                               id="-4lEiN"
@@ -187,7 +194,7 @@ export function AccountSecuritySectionView({
                               <Trans id="riZcoL" />
                             </p>
                           ) : null}
-                        </dd>
+                        </TermValue>
                       </Stack>
                       {eK2 && eV2 ? (
                         <button
@@ -221,7 +228,7 @@ export function AccountSecuritySectionView({
                           <Trans id="ULm7Fz" />
                         </button>
                       )}
-                    </div>
+                    </Stack>
                     {eh2.passkeys ? (
                       <PasskeyManagement
                         passkeys={eh2.passkeys}
@@ -246,12 +253,19 @@ export function AccountSecuritySectionView({
                         }
                       />
                     ) : null}
-                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 pt-3">
+                    <Stack
+                      layout="wrap"
+                      align="center"
+                      justify="between"
+                      gapX="4"
+                      gapY="1"
+                      pt="3"
+                    >
                       <div>
-                        <dt className="font-medium text-slate-900 dark:text-white">
+                        <TermLabel>
                           <Trans id="x5rgeJ" />
-                        </dt>
-                        <dd className="text-slate-600 dark:text-slate-400">
+                        </TermLabel>
+                        <TermValue>
                           {value5 && 0 === value6 ? (
                             <Trans id="pHea0a" />
                           ) : null}
@@ -278,7 +292,7 @@ export function AccountSecuritySectionView({
                               }}
                             />
                           ) : null}
-                        </dd>
+                        </TermValue>
                       </div>
                       <button
                         type="button"
@@ -292,7 +306,7 @@ export function AccountSecuritySectionView({
                       >
                         <Trans id="xMp41t" />
                       </button>
-                    </div>
+                    </Stack>
                   </dl>
                 ) : (
                   <p className={joinClassNames(MUTED_TEXT_CLASS, "mt-1")}>
@@ -345,9 +359,9 @@ export function AccountSecuritySectionView({
                   id: "GMRbKz",
                 })}
                 layout="row"
+                className="min-h-[7.5rem]"
                 align="center"
                 justify="center"
-                className="min-h-[7.5rem]"
               >
                 <LoadingSpinner />
               </Stack>
@@ -446,11 +460,11 @@ export function AccountSecuritySectionView({
         ) : null}
         {"renamePasskey" === value && ev2 ? (
           <div data-element-id="user-security-rename-passkey-panel">
-            <div className="space-y-0.5 mb-4">
+            <Stack space="0.5" mb="4">
               <DialogSectionHeading>
                 <Trans id="0pUIUu" />
               </DialogSectionHeading>
-            </div>
+            </Stack>
             <UserSecurityPasskeyNameFormView
               initialName={ev2.name}
               submitLabel={I10({
@@ -468,7 +482,7 @@ export function AccountSecuritySectionView({
         ) : null}
         {"removePasskey" === value && ev2 ? (
           <div data-element-id="user-security-remove-passkey-panel">
-            <div className="space-y-0.5 mb-4">
+            <Stack space="0.5" mb="4">
               <DialogSectionHeading className="break-words">
                 <Trans
                   id="wQUy6Y"
@@ -480,7 +494,7 @@ export function AccountSecuritySectionView({
               <p className={MUTED_TEXT_CLASS}>
                 <Trans id="AqVzP6" />
               </p>
-            </div>
+            </Stack>
             {eN2 ? (
               <MfaProofCancelButtonView
                 data-element-id="user-security-remove-passkey-code-form"
@@ -507,12 +521,18 @@ export function AccountSecuritySectionView({
                     )}
                   >
                     <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
-                    <Stack grow minZero>
+                    <Stack minZero grow>
                       {error}
                     </Stack>
                   </div>
                 ) : null}
-                <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+                <Stack
+                  layout="row"
+                  className="flex-col-reverse"
+                  gap="2"
+                  responsiveRow
+                  extraClassName="sm:justify-end"
+                >
                   <ThemedButton
                     data-element-id="user-security-remove-passkey-cancel-button"
                     theme="light-slate"
@@ -530,21 +550,21 @@ export function AccountSecuritySectionView({
                     {loading ? <LoadingSpinner /> : null}
                     <Trans id="IGepJ3" />
                   </ThemedButton>
-                </div>
+                </Stack>
               </Stack>
             )}
           </div>
         ) : null}
         {"removeAuthenticator" === value ? (
           <div data-element-id="user-security-remove-authenticator-panel">
-            <div className="space-y-0.5 mb-4">
+            <Stack space="0.5" mb="4">
               <DialogSectionHeading>
                 <Trans id="6cnTsp" />
               </DialogSectionHeading>
               <p className={MUTED_TEXT_CLASS}>
                 <Trans id="hHcHgR" />
               </p>
-            </div>
+            </Stack>
             {eN2 ? (
               <MfaProofCancelButtonView
                 data-element-id="user-security-remove-authenticator-proof-form"
@@ -571,12 +591,18 @@ export function AccountSecuritySectionView({
                     )}
                   >
                     <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
-                    <Stack grow minZero>
+                    <Stack minZero grow>
                       {error}
                     </Stack>
                   </div>
                 ) : null}
-                <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+                <Stack
+                  layout="row"
+                  className="flex-col-reverse"
+                  gap="2"
+                  responsiveRow
+                  extraClassName="sm:justify-end"
+                >
                   <ThemedButton
                     data-element-id="user-security-remove-authenticator-cancel-button"
                     theme="light-slate"
@@ -594,7 +620,7 @@ export function AccountSecuritySectionView({
                     {loading ? <LoadingSpinner /> : null}
                     <Trans id="OH33zi" />
                   </ThemedButton>
-                </div>
+                </Stack>
               </Stack>
             )}
           </div>
@@ -609,7 +635,7 @@ export function AccountSecuritySectionView({
         ) : null}
         {"newCodes" === value || "disable" === value ? (
           <div data-element-id="user-security-verify-panel">
-            <div className="space-y-0.5 mb-4">
+            <Stack space="0.5" mb="4">
               <DialogSectionHeading>
                 {"newCodes" === value ? (
                   <Trans id="xMp41t" />
@@ -624,7 +650,7 @@ export function AccountSecuritySectionView({
                   <Trans id="eMF4JZ" />
                 )}
               </p>
-            </div>
+            </Stack>
             {"newCodes" === value && eh2?.canGetNewCodesWithoutCode ? (
               <Stack layout="wrap" justify="end" gap="3">
                 {error ? (

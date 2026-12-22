@@ -665,12 +665,14 @@ export function createConversationMessages() {
             props.type,
           ) ? (
           <Stack
-            layout="column"
+            mt="1"
+            layout="row"
             align="start"
             justify="start"
+            className="flex-col"
             gap="2"
+            mb="2"
             fullWidth
-            className="mt-1 mb-2"
           >
             <BlockAllowPreviewView block={props} />
           </Stack>

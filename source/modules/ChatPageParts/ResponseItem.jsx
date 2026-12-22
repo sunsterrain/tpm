@@ -20,6 +20,7 @@ import { ResponseDeltaMessageView } from "./ResponseDeltaMessageView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { RedCornerDot } from "../components/common/RedCornerDot.jsx";
 export function ResponseItem({
   className,
   isPrimary,
@@ -93,18 +94,19 @@ export function ResponseItem({
             : "sm:border-gray-200 sm:dark:border-gray-600",
         )}
       >
-        <Stack layout="row" align="center" justify="between" className="mb-2">
+        <Stack layout="row" align="center" justify="between" mb="2">
           <Button
             data-element-id="multi-response-title-button"
             onClick={onTitleClick}
-            rounded="lg"
             layout="row"
             gap="2"
-            transition="colors"
+            className="hover:bg-gray-100"
+            rounded="lg"
             padding="iconMd"
-            className="hover:bg-gray-100 active:bg-gray-200 dark:hover:bg-white/10"
+            transition="colors"
+            extraClassName="active:bg-gray-200 dark:hover:bg-white/10"
           >
-            <span className="relative">
+            <Text position="relative">
               {response.combined ? (
                 <span className="w-7 h-7 bg-gray-200 dark:bg-gray-700 rounded-full relative flex items-center justify-center">
                   <FillSecondaryfillView3 />
@@ -123,11 +125,9 @@ export function ResponseItem({
                   defaultURL={modelInfo?.iconUrl}
                 />
               )}
-              {response.error ? (
-                <span className="w-2 h-2 rounded-full absolute bg-red-500 bottom-0 end-0" />
-              ) : null}
-            </span>
-            <Text as="span" tone="captionGray" scale="xs" weight="semibold">
+              {response.error ? <RedCornerDot /> : null}
+            </Text>
+            <Text tone="captionGray" weight="semibold" scale="xs">
               {response.combined
                 ? _({
                     id: "C5ATQG",
@@ -187,11 +187,10 @@ export function ResponseItem({
                 onConfirmed={() => onDelete(response.id)}
                 confirmText={() => (
                   <Text
-                    as="span"
                     tone="error"
-                    scale="sm"
-                    weight="semibold"
                     className="hover:underline"
+                    weight="semibold"
+                    scale="sm"
                   >
                     <Trans id="go7MC4" />
                   </Text>
@@ -209,12 +208,13 @@ export function ResponseItem({
               <Button
                 data-element-id="multi-response-info-button"
                 onClick={onShowResponseInfo}
+                className="dark:hover:text-white/80 hover:bg-black/5 dark:hover:bg-white/20"
                 rounded="md"
-                layout="rowCenter"
-                transition="colors"
                 padding="iconLg"
+                transition="colors"
                 box="9"
-                className="dark:hover:text-white/80 hover:bg-black/5 dark:hover:bg-white/20 text-gray-400 hover:text-gray-500"
+                layout="rowCenter"
+                extraClassName="text-gray-400 hover:text-gray-500"
                 data-tooltip-id="global"
                 data-tooltip-content={_({
                   id: "ZCKc3z",
@@ -242,13 +242,18 @@ export function ResponseItem({
             lookupPluginByCallParam={lookupPluginByCallParam}
           />
           {response.error ? (
-            <div className="text-red-500 text-sm font-medium mt-2">
+            <Stack
+              className="text-red-500"
+              textSize="sm"
+              weight="medium"
+              mt="2"
+            >
               {response.error}
-            </div>
+            </Stack>
           ) : null}
         </div>
         {readOnly ? null : loading ? (
-          <div className="mt-2">
+          <Stack mt="2">
             <ThemedButton
               className="h-[36px]"
               theme="red"
@@ -257,7 +262,7 @@ export function ResponseItem({
             >
               <Trans id="ygCKqB" />
             </ThemedButton>
-          </div>
+          </Stack>
         ) : (
           <MultiResponseReplyButtonView onSend={onReply} />
         )}

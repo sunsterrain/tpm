@@ -11,7 +11,6 @@ import { VisibleView } from "./VisibleView.jsx";
 import { WorkspaceChangelogUpdateLinkView } from "./WorkspaceChangelogUpdateLinkView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Button } from "../components/ui/Button.jsx";
 export function WorkspaceUpdates({
   updates,
   homeURL,
@@ -40,19 +39,24 @@ export function WorkspaceUpdates({
       </a>
     );
   return (
-    <Stack layout="column" className="min-h-0">
-      <div className="shrink-0 px-4 pb-2 pt-3.5">
-        <Text as="h2" tone="strong" scale="sm" weight="semibold">
+    <Stack layout="row" minHeightZero className="flex-col">
+      <Stack noShrink px="4" pb="2" pt="3.5">
+        <Text as="h2" scale="sm" weight="semibold" tone="strong">
           <Trans id="3ePd3I" />
         </Text>
-      </div>
-      <div
+      </Stack>
+      <Stack
         ref={divRef}
         tabIndex={-1}
         aria-busy={isMissing}
-        className="custom-scrollbar min-h-0 overflow-y-auto px-1.5 pb-1.5 focus:outline-none"
+        scrollbar
+        minHeightZero
+        overflow="yAuto"
+        px="1.5"
+        pb="1.5"
+        className="focus:outline-none"
       >
-        <Stack layout="grid" position="relative" className="grid-cols-1">
+        <Stack position="relative" layout="grid" columns="1">
           <VisibleView
             visible={isMissing}
             className={
@@ -68,7 +72,7 @@ export function WorkspaceUpdates({
             )}
           >
             {isMissing ? (
-              <Text as="span" role="status" srOnly>
+              <Text role="status" srOnly>
                 <Trans id="Z3FXyt" />
               </Text>
             ) : matches ? (
@@ -88,80 +92,80 @@ export function WorkspaceUpdates({
               </ol>
             ) : error ? (
               <Stack
-                layout="column"
+                layout="row"
+                grow
+                className="flex-col"
                 align="center"
                 justify="center"
-                grow
+                px="6"
                 textAlign="center"
-                className="px-6"
               >
-                <Text
-                  as="span"
-                  tone="soft"
-                  layout="row"
-                  rounded="full"
-                  className="h-10 w-10 justify-center bg-slate-900/5 dark:bg-white/10"
-                >
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-900/5 text-slate-500 dark:bg-white/10 dark:text-slate-400">
                   <CloudOffIcon className="h-5 w-5" aria-hidden="true" />
-                </Text>
-                <p
+                </span>
+                <Text
+                  as="p"
                   role="alert"
-                  className="mt-3 text-sm text-slate-600 dark:text-slate-300"
+                  mt="3"
+                  scale="sm"
+                  className="text-slate-600 dark:text-slate-300"
                 >
                   <Trans id="V0dXB5" />
-                </p>
-                <Button
+                </Text>
+                <button
                   data-element-id="workspace-changelog-retry-button"
                   type="button"
                   onClick={() => {
                     divRef.current?.focus();
                     onRetry();
                   }}
-                  rounded="lg"
-                  weight="medium"
-                  transition="colors"
-                  scale="sm"
-                  padding="compact"
-                  cursor="default"
-                  className="mt-2 text-blue-600 hover:bg-blue-600/10 focus-visible:outline-blue-500 dark:text-blue-400 dark:hover:bg-blue-400/10"
+                  className="mt-2 cursor-default rounded-lg px-3 py-1.5 text-sm font-medium text-blue-600 transition-colors hover:bg-blue-600/10 focus-visible:outline-blue-500 dark:text-blue-400 dark:hover:bg-blue-400/10"
                 >
                   <Trans id="6gRgw8" />
-                </Button>
+                </button>
               </Stack>
             ) : (
               <Stack
-                layout="column"
+                layout="row"
+                grow
+                className="flex-col"
                 align="center"
                 justify="center"
-                grow
+                px="6"
                 textAlign="center"
-                className="px-6"
               >
-                <Text
-                  as="span"
-                  tone="soft"
-                  layout="row"
-                  rounded="full"
-                  className="h-10 w-10 justify-center bg-slate-900/5 dark:bg-white/10"
-                >
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-900/5 text-slate-500 dark:bg-white/10 dark:text-slate-400">
                   <NewspaperIcon className="h-5 w-5" aria-hidden="true" />
-                </Text>
-                <Text as="p" tone="soft" scale="sm" className="mt-3">
+                </span>
+                <Text as="p" mt="3" scale="sm" tone="soft">
                   <Trans id="xwh17S" />
                 </Text>
               </Stack>
             )}
           </div>
         </Stack>
-      </div>
+      </Stack>
       {newVersionAvailable ? (
-        <div className="shrink-0 border-t border-slate-200 p-1.5 dark:border-white/10">
+        <Stack
+          noShrink
+          borderTop
+          className="border-slate-200"
+          padding="1.5"
+          extraClassName="dark:border-white/10"
+        >
           <NewVersionAlertView>{value}</NewVersionAlertView>
-        </div>
+        </Stack>
       ) : (
-        <div className="shrink-0 border-t border-slate-200 px-4 py-3 dark:border-white/10">
+        <Stack
+          noShrink
+          borderTop
+          className="border-slate-200"
+          px="4"
+          py="3"
+          extraClassName="dark:border-white/10"
+        >
           {value}
-        </div>
+        </Stack>
       )}
     </Stack>
   );

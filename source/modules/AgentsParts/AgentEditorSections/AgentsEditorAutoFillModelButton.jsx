@@ -25,9 +25,8 @@ export function AgentsEditorAutoFillModelButton({ items2, value6 }) {
             key={item.id}
           >
             <Text
-              as="span"
-              truncate
               block
+              truncate
               className="font-normal group-data-[selected]:font-semibold"
             >
               {item.title}

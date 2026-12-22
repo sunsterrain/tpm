@@ -12,9 +12,8 @@ import ReactTextareaAutosizeReactTextareaAutosize from "react-textarea-autosize"
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
-import { Field } from "../../components/ui/Field.jsx";
-import { AiCharactersDescription } from "../../components/AiCharacters/AiCharactersDescription.jsx";
 import { GrayCaptionBlock } from "../../components/common/GrayCaptionBlock.jsx";
+import { OrangeNote } from "../../components/common/OrangeNote.jsx";
 export function AgentIdentity({
   se: se2,
   inputRef,
@@ -47,8 +46,8 @@ export function AgentIdentity({
   setEnabled,
 }) {
   return (
-    <section className="h-full py-3">
-      <div className="mx-3">
+    <Stack as="section" fullHeight py="3">
+      <Stack mx="3">
         {se2({
           sectionCode: "general-information",
           autoFocusedRef: inputRef,
@@ -59,17 +58,10 @@ export function AgentIdentity({
           children: (
             <ReactJsxRuntime.Fragment>
               <Stack space="2">
-                <div
-                  data-element-id="ai-characters-title"
-                  className="font-medium"
-                >
-                  <Trans id="6YtxFj" />{" "}
-                  <Text as="span" tone="error">
-                    *
-                  </Text>
-                </div>
-                <Field
-                  as="input"
+                <Stack data-element-id="ai-characters-title" weight="medium">
+                  <Trans id="6YtxFj" /> <Text tone="error">*</Text>
+                </Stack>
+                <input
                   data-element-id="ai-characters-title-input"
                   onKeyDown={tZ2}
                   ref={inputRef}
@@ -77,10 +69,7 @@ export function AgentIdentity({
                   placeholder={D10({
                     id: "TzYT6y",
                   })}
-                  scale="roomy"
-                  rounded="md"
-                  layout="animated"
-                  className="border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 focus:ring-blue-500 focus:border-blue-500 dark:bg-zinc-700"
+                  className="w-full border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-md py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"
                   value={F10}
                   onChange={(event) => U10(event.target.value)}
                   disabled={en2 || isUpdating}
@@ -89,9 +78,12 @@ export function AgentIdentity({
               <Stack space="2">
                 <Stack layout="row" align="center" justify="between" gap="4">
                   <div>
-                    <AiCharactersDescription>
+                    <Stack
+                      data-element-id="ai-characters-description"
+                      weight="medium"
+                    >
                       <Trans id="Nu4oKW" />
-                    </AiCharactersDescription>
+                    </Stack>
                     <GrayCaptionBlock>
                       <Trans id="w3qvqD" />
                     </GrayCaptionBlock>
@@ -112,9 +104,12 @@ export function AgentIdentity({
               </Stack>
               <Stack space="2">
                 <div>
-                  <AiCharactersDescription>
+                  <Stack
+                    data-element-id="ai-characters-description"
+                    weight="medium"
+                  >
                     <Trans id="vweTgW" />
-                  </AiCharactersDescription>
+                  </Stack>
                   <GrayCaptionBlock>
                     <Trans id="Hb1otQ" />
                   </GrayCaptionBlock>
@@ -188,14 +183,14 @@ export function AgentIdentity({
                     </MenuItems>
                   </Menu>
                 </div>
-                <Stack space="2" fullWidth>
+                <Stack fullWidth space="2">
                   <div>
-                    <div
+                    <Stack
                       data-element-id="ai-characters-pictureurl"
-                      className="font-medium"
+                      weight="medium"
                     >
                       <Trans id="Szskbr" />
-                    </div>
+                    </Stack>
                     <GrayCaptionBlock>
                       <Trans id="DLjqVh" />
                     </GrayCaptionBlock>
@@ -204,8 +199,8 @@ export function AgentIdentity({
                     layout="row"
                     align="center"
                     justify="center"
-                    gap="2"
                     fullWidth
+                    gap="2"
                   >
                     <input
                       dir="ltr"
@@ -259,31 +254,27 @@ export function AgentIdentity({
                 <Stack
                   layout="row"
                   align="center"
-                  justify="between"
+                  gap="5"
                   fullWidth
-                  className="gap-5"
+                  justify="between"
                 >
                   <Stack layout="wrap" gap="1">
                     <GrayCaptionBlock>
                       <Trans id="BHoBQr" />
                     </GrayCaptionBlock>
                     {showOrgUserVisibilityLabel ? (
-                      <div className="text-xs text-orange-500">
+                      <OrangeNote>
                         <Trans id="t03RMp" />
-                      </div>
+                      </OrangeNote>
                     ) : null}
                   </Stack>
                   {callback("system-instruction")}
                 </Stack>
-                <Field
-                  as="textarea"
+                <textarea
                   ref={textareaRef}
                   data-element-id="ai-characters-system-instruction-input"
                   disabled={en2 || isUpdating}
-                  scale="roomy"
-                  rounded="md"
-                  layout="animated"
-                  className="block border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 focus:ring-blue-500 focus:border-blue-500 dark:bg-zinc-700"
+                  className="block w-full border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-md py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"
                   rows={10}
                   placeholder={D10({
                     id: "mLbNlk",
@@ -293,14 +284,19 @@ export function AgentIdentity({
                   onKeyDown={tZ2}
                 />
                 {Y10 ? (
-                  <div className="text-xs text-gray-500 mt-1 text-end">
+                  <Stack
+                    textSize="xs"
+                    className="text-gray-500"
+                    mt="1"
+                    textAlign="end"
+                  >
                     <Trans
                       id="bVQ97w"
                       values={{
                         0: Y10.length?.toLocaleString(),
                       }}
                     />
-                  </div>
+                  </Stack>
                 ) : null}
               </Stack>
               <LabeledToggleSwitch
@@ -324,7 +320,7 @@ export function AgentIdentity({
             </Stack>
           ),
         })}
-      </div>
-    </section>
+      </Stack>
+    </Stack>
   );
 }

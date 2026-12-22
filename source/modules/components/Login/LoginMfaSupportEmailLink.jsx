@@ -1,11 +1,8 @@
-import { TextLink } from "../ui/TextLink.jsx";
 export function LoginMfaSupportEmailLink(props) {
   return (
-    <TextLink
+    <a
       data-element-id="login-mfa-support-email-link"
-      variant="linkSoft"
-      weight="medium"
-      className="break-words"
+      className="break-words font-medium text-blue-600 hover:underline dark:text-blue-400"
       {...props}
     />
   );

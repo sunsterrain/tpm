@@ -1,4 +1,6 @@
 import "react/jsx-runtime";
+import { StrokePath } from "../components/ui/StrokePath.jsx";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function ArchiveBoxIcon({
   className = "",
   width = "18px",
@@ -6,23 +8,15 @@ export function ArchiveBoxIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
-        <path
-          d="M14.75,6.25v7c0,1.105-.895,2-2,2H5.25c-1.105,0-2-.895-2-2V6.25"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
+        <StrokePath d="M14.75,6.25v7c0,1.105-.895,2-2,2H5.25c-1.105,0-2-.895-2-2V6.25" />
         <rect
           height="3.5"
           width="14.5"
@@ -48,6 +42,6 @@ export function ArchiveBoxIcon({
           y2="9.25"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }

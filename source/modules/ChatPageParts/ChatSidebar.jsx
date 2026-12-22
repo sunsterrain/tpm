@@ -833,12 +833,7 @@ export function createChatSidebar() {
         }}
         className="jsx-7078ffb922cb3c38 flex min-h-0 flex-1 flex-col bg-gray-800 max-w-[100vw] hide-when-print"
       >
-        <Stack
-          id="navbar"
-          layout="column"
-          grow
-          className="jsx-7078ffb922cb3c38"
-        >
+        <div id="navbar" className="jsx-7078ffb922cb3c38 flex flex-1 flex-col">
           <nav
             data-element-id="side-bar-background"
             className={
@@ -919,9 +914,15 @@ export function createChatSidebar() {
                 />
               )}
               {hostConfig.metadata?.isDemoInstance ? (
-                <div className="jsx-7078ffb922cb3c38 text-center text-xs text-gray-500 my-1">
+                <Stack
+                  className="jsx-7078ffb922cb3c38"
+                  textAlign="center"
+                  textSize="xs"
+                  extraClassName="text-gray-500"
+                  my="1"
+                >
                   <Trans id="SCsFmd" />
-                </div>
+                </Stack>
               ) : null}
               <ApiKeysUnlockButtonView setOpenDecrypt={setOpenDecrypt} />
               {isMissing3 && setOpenSecurityPopup ? (
@@ -939,7 +940,7 @@ export function createChatSidebar() {
               />
             </div>
           </nav>
-        </Stack>
+        </div>
         <StyledJsxStyle.default id="7078ffb922cb3c38">
           {
             "#navbar.jsx-7078ffb922cb3c38{--lightningcss-light: ;--lightningcss-dark:initial;--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}"

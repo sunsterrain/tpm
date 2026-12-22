@@ -1,7 +1,6 @@
 import { AppDialog } from "../../Dialog.jsx";
 import { i18n as CoreI18n } from "@lingui/core";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { Button } from "../../components/ui/Button.jsx";
 import { Trans } from "@lingui/react";
 export function ChatPromptPreviewDialog({
   callback42,
@@ -25,25 +24,14 @@ export function ChatPromptPreviewDialog({
       customZ="z-[80]"
       showCloseButton={false}
     >
-      <div className="mt-4 space-y-4">
+      <Stack mt="4" space="4">
         <div className="whitespace-pre-wrap break-words text-sm">
           {state10?.prompt || ""}
         </div>
         <Stack layout="row" align="center" justify="end" gap="2">
-          <Button
+          <button
             data-element-id="chat-prompt-preview-use-button"
-            variant="solid"
-            rounded="xl"
-            weight="semibold"
-            layout="inlineCenter"
-            gap="1.5"
-            transition="colors"
-            scale="sm"
-            padding="wide"
-            align="center"
-            antialiased
-            outlineOffset
-            className="py-2.5 sm:text-base leading-normal"
+            className="text-white bg-blue-600 hover:bg-blue-600/80 active:bg-blue-600/75 focus-visible:outline-blue-600 py-2.5 px-4 rounded-xl antialiased justify-center items-center gap-1.5 inline-flex text-center text-sm sm:text-base font-semibold leading-normal disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors"
             onClick={() => {
               setFlag6(false);
               callback42(state10);
@@ -51,29 +39,18 @@ export function ChatPromptPreviewDialog({
             }}
           >
             <Trans id="v5uSXR" />
-          </Button>
-          <Button
+          </button>
+          <button
             data-element-id="chat-prompt-preview-close-button"
             onClick={() => {
               setIsOpen6(false);
             }}
-            mutedWhenDisabled
-            rounded="xl"
-            weight="semibold"
-            layout="inlineCenter"
-            gap="1.5"
-            transition="colors"
-            scale="sm"
-            padding="wide"
-            align="center"
-            antialiased
-            outlineOffset
-            className="focus-visible:outline-white bg-white text-slate-800 hover:bg-slate-200 active:bg-slate-300 py-2.5 sm:text-base leading-normal disabled:bg-gray-200"
+            className="focus-visible:outline-white bg-white text-slate-800 hover:bg-slate-200 active:bg-slate-300 py-2.5 px-4 rounded-xl antialiased justify-center items-center gap-1.5 inline-flex text-center text-sm sm:text-base font-semibold leading-normal disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors"
           >
             <Trans id="yz7wBu" />
-          </Button>
+          </button>
         </Stack>
-      </div>
+      </Stack>
     </AppDialog>
   );
 }

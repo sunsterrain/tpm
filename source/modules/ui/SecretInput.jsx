@@ -34,7 +34,7 @@ export function SecretInput({
       data-element-id={rest["data-element-id"]}
       className={joinClassNames(className, "flex items-center gap-3")}
     >
-      <Text as="span" truncate className="grow">
+      <Text className="grow" truncate>
         ••••••••{(0, ToolboxApi.a)(value)}
       </Text>
       <button
@@ -74,8 +74,8 @@ export function SecretInput({
     <Stack
       data-element-id="secret-input-field-panel"
       data-element-key={rest["data-element-id"]}
-      fullWidth
       position="relative"
+      fullWidth
       dir="ltr"
     >
       <input
@@ -106,11 +106,11 @@ export function SecretInput({
         }
       />
       <Stack
+        position="absolute"
+        className="inset-y-0 end-4"
         layout="row"
         align="center"
         gap="2"
-        position="absolute"
-        className="inset-y-0 end-4"
       >
         {matches ? (
           <button

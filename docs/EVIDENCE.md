@@ -197,3 +197,12 @@ Round 2 (`ag`, `ah`): the pass was widened (returns from any sync function, `ref
 **Unverified.**
 - Logged-in app, sending chats, storage migrations, billing, licence flows and live services are not exercised. Behaviour of the moved `ChatComposer` and `ChatWorkspace` code beyond the landing and trial composer is covered only by the build, the fixtures and the parity run.
 
+## Addendum: merging repeated markup, with class order kept (regenerations `ap` and `aq`)
+
+Request: one component with different parameters for look-alike markup (for example the `@container` grid in `ModelSettingsDialog` and the `@[600px]` grid in `Memories`), across all files and any pattern, with class order kept.
+
+What changed (generator, not hand edits, so regeneration keeps it): `scripts/components.mjs` covers each element's class tokens only with option runs that are contiguous and in the option's own order, and checks the rendered string equals the original; `ui/ordered.js` joins props in call order; `Stack` and `Text` gained about 110 option groups (responsive container and grid, spacing, borders, sizing, text styles); `scripts/svg-icons.mjs` shares the svg and stroked-path boilerplate (`SvgIcon` 250, `StrokePath` 205); a tag plus class used 2 or more times becomes a named shared component that keeps each call's own `data-element-id` and props (150 files in `components/common`, names in `scripts/components.json`); `scripts/survey.mjs` repeats the counts.
+
+Results: the active tree is regeneration `ap`, digest `77d0bb8e6be8d6078c6a24466f807943c5e6364ad76eb5e522422fa791cb89b1`; a second run, `aq`, gave the same digest. Build, audit (0 issues), orphans (0), parity (49 33 296, landing controls matched), startup test and 175 unit tests pass. Rollbacks kept outside the project: `modules.pre-ap` and `recovery.pre-ap.json`.
+
+Deviations (full list and the hand-review list in `docs/COMPONENT-SURVEY.md`): elements whose option tokens are interleaved stay plain rather than being reordered (about 365 buttons); dynamic `className` (915), spread elements, plain `svg` and `path` with `fill="currentColor"` stay inline; 93 two-use shapes are not named yet. Not verified: pixel identity of licensed app screens.

@@ -5,7 +5,6 @@ import { AppDialog } from "../Dialog.jsx";
 import { Trans } from "@lingui/react";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
 export function MacAppDialogView() {
   let [flag, setFlag] = React.useState(false),
     [isOpen, setIsOpen] = React.useState(false);
@@ -25,28 +24,29 @@ export function MacAppDialogView() {
     >
       <Text
         as="h2"
+        className="text-center"
         scale="xl"
         weight="bold"
         layout="row"
-        className="text-center justify-center space-x-2"
+        extraClassName="justify-center space-x-2"
       >
         <span>
           <Trans id="ls6PRs" />
         </span>
       </Text>
-      <div className="my-2 text-start text-sm">
+      <Stack my="2" textAlign="start" textSize="sm">
         <Trans id="D7Tm8N" />
-      </div>
-      <div className="my-2 text-start text-sm">
+      </Stack>
+      <Stack my="2" textAlign="start" textSize="sm">
         <Trans id="Av1IfJ" />
-      </div>
+      </Stack>
       <Stack
+        mt="4"
+        textAlign="center"
+        gap="2"
         layout="row"
         align="center"
         justify="center"
-        gap="2"
-        textAlign="center"
-        className="mt-4"
       >
         <a
           data-element-id="mac-app-download-link"
@@ -58,26 +58,18 @@ export function MacAppDialogView() {
             <Trans id="mA9qRK" />
           </span>
         </a>
-        <Button
+        <button
           data-element-id="mac-app-dismiss-button"
           onClick={() => {
             setFlag(true);
             setIsOpen(false);
           }}
-          rounded="md"
-          weight="medium"
-          layout="inlineRow"
-          gap="space1"
-          focusRing
-          scale="sm"
-          padding="md"
-          border
-          className="border-transparent shadow-sm text-white bg-gray-600 hover:bg-gray-700 focus:ring-gray-500 disabled:bg-gray-500"
+          className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-gray-600 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 space-x-1 disabled:bg-gray-500"
         >
           <span>
             <Trans id="Dd7YLj" />
           </span>
-        </Button>
+        </button>
       </Stack>
     </AppDialog>
   );

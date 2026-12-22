@@ -52,12 +52,12 @@ export function OrgLoginSsoConnectionButtonView({ hostConfig }) {
             <LoadingSpinner />
           </Stack>
         ) : (
-          <div className="my-4 space-y-4">
+          <Stack my="4" space="4">
             <Stack textSize="sm" weight="semibold">
               <Trans id="AYyOBa" />
             </Stack>
             {items?.length > 0 ? (
-              <div className="max-w-md mx-auto space-y-4">
+              <Stack className="max-w-md" mx="auto" space="4">
                 {items.map((item) => (
                   <ThemedButton
                     data-element-id="org-login-sso-connection-button"
@@ -83,10 +83,11 @@ export function OrgLoginSsoConnectionButtonView({ hostConfig }) {
                   </ThemedButton>
                 ))}
                 <Stack
+                  my="2"
                   layout="row"
                   align="center"
                   justify="center"
-                  className="my-2 gap-1.5"
+                  gap="1.5"
                 >
                   <LabeledCheckbox
                     data-element-id="org-login-force-relogin-checkbox"
@@ -114,13 +115,13 @@ export function OrgLoginSsoConnectionButtonView({ hostConfig }) {
                     <InfoCircleIcon className="h-4 w-4" />
                   </button>
                 </Stack>
-              </div>
+              </Stack>
             ) : (
               <div className="text-sm text-slate-600 dark:text-slate-400 mt-2">
                 <Trans id="ksNPZj" />
               </div>
             )}
-          </div>
+          </Stack>
         )}
         {state ? <div className="text-red-500 text-center">{state}</div> : null}
       </div>

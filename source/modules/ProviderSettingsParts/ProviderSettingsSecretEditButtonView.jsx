@@ -24,14 +24,7 @@ export function ProviderSettingsSecretEditButtonView({
   }, [autoFocus]),
   savedValue && !matches) ? (
     <div className="flex items-center gap-2 rounded-xl h-11 px-3 text-neutral-400 bg-gray-200 dark:bg-gray-700 dark:text-neutral-500">
-      <Text
-        as="span"
-        dir="ltr"
-        tone="strong"
-        scale="sm"
-        truncate
-        className="min-w-0 flex-1"
-      >
+      <Text dir="ltr" minZero grow truncate scale="sm" tone="strong">
         {maskSecret(savedValue)}
       </Text>
       {showEditButton ? (

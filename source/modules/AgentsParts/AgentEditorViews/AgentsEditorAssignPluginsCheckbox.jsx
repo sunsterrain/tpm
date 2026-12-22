@@ -6,7 +6,6 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { SettingsCharacterSpeechSourceSelectView } from "../SettingsCharacterSpeechSourceSelectView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
-import { TextLink } from "../../components/ui/TextLink.jsx";
 export function AgentsEditorAssignPluginsCheckbox({
   se: se2,
   D: D10,
@@ -29,10 +28,11 @@ export function AgentsEditorAssignPluginsCheckbox({
     <Stack layout="column" gap="1">
       <Text
         as="p"
-        tone="captionGray"
+        px="2"
         scale="sm"
+        className="cursor-default"
+        tone="captionGray"
         weight="semibold"
-        className="px-2 cursor-default"
       >
         <Trans id="T7n9gH" />
       </Text>
@@ -160,18 +160,30 @@ export function AgentsEditorAssignPluginsCheckbox({
                     })}
                   </ReactJsxRuntime.Fragment>
                 ) : 0 === eC2.length ? (
-                  <div className="text-sm flex flex-wrap items-center justify-center gap-1.5 mx-auto text-center border border-dashed dark:border-zinc-700 p-3 rounded-md text-gray-500">
+                  <Stack
+                    textSize="sm"
+                    layout="wrap"
+                    align="center"
+                    justify="center"
+                    gap="1.5"
+                    mx="auto"
+                    textAlign="center"
+                    bordered
+                    className="border-dashed dark:border-zinc-700"
+                    padding="3"
+                    rounded="md"
+                    extraClassName="text-gray-500"
+                  >
                     <Trans id="wWk1sO" />
-                    <TextLink
+                    <a
                       data-element-id="agents-editor-add-tools-link"
                       target="_blank"
                       href="/admin/plugins"
-                      variant="linkPlain"
-                      className="flex"
+                      className="text-blue-600 flex hover:underline"
                     >
                       <Trans id="u6B27V" />
-                    </TextLink>
-                  </div>
+                    </a>
+                  </Stack>
                 ) : null}
               </div>
             ) : null}

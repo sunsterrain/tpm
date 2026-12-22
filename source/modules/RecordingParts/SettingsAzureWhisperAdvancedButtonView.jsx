@@ -10,11 +10,15 @@ import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { RedSmallBlock } from "../components/common/RedSmallBlock.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
-import { Field } from "../components/ui/Field.jsx";
+import { DarkTextInput } from "../components/common/DarkTextInput.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { PrimaryButtonNoShrink } from "../components/common/PrimaryButtonNoShrink.jsx";
+import { RedSmallNote } from "../components/common/RedSmallNote.jsx";
+import { GreenSmallBlock } from "../components/common/GreenSmallBlock.jsx";
+import { TrailingLinkButton } from "../components/common/TrailingLinkButton.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function SettingsAzureWhisperAdvancedButtonView() {
   let { i18n } = useLingui(),
@@ -92,9 +96,9 @@ export function SettingsAzureWhisperAdvancedButtonView() {
       {azureWhisperAPIKey2 ||
       azureWhisperEndpoint2 ||
       chatRuntimeContext.serverHostConfig?.hasAzureWhisperAPIKey ? null : (
-        <div className="text-sm text-red-500">
+        <RedSmallBlock>
           <Trans id="RHJKj9" />
-        </div>
+        </RedSmallBlock>
       )}
       {!chatRuntimeContext.serverHostConfig?.hasAzureWhisperAPIKey && (
         <ReactJsxRuntime.Fragment>
@@ -107,16 +111,11 @@ export function SettingsAzureWhisperAdvancedButtonView() {
                 :
               </FieldLabel>
               <Stack layout="row" align="center" justify="center" gap="2">
-                <Field
-                  as="input"
+                <DarkTextInput
                   data-element-id="settings-azure-whisper-endpoint-input"
                   type="text"
                   disabled={isDisabled}
                   placeholder="https://..."
-                  variant="raised"
-                  scale="field"
-                  rounded="md"
-                  layout="none"
                   autoComplete="off"
                   value={azureWhisperEndpoint2}
                   onChange={(event) =>
@@ -133,16 +132,11 @@ export function SettingsAzureWhisperAdvancedButtonView() {
                 :
               </FieldLabel>
               <Stack layout="row" align="center" justify="center" gap="2">
-                <Field
-                  as="input"
+                <DarkTextInput
                   data-element-id="settings-azure-whisper-api-key-input"
                   type="password"
                   disabled={isDisabled}
                   placeholder="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-                  variant="raised"
-                  scale="field"
-                  rounded="md"
-                  layout="none"
                   autoComplete="off"
                   value={azureWhisperAPIKey2}
                   onChange={(event) =>
@@ -151,7 +145,7 @@ export function SettingsAzureWhisperAdvancedButtonView() {
                 />
               </Stack>
             </Stack>
-            <Stack layout="row" align="start" justify="between">
+            <Stack layout="row" justify="between" align="start">
               <TextLink
                 data-element-id="settings-azure-whisper-key-guide-link"
                 target="_blank"
@@ -160,72 +154,58 @@ export function SettingsAzureWhisperAdvancedButtonView() {
                   links?.getAzureWhisperKeyAndEndpointGuide ||
                   "https://docs.typingmind.com/voice-input-(speech-to-text)#0af46adca59748d5928a9f0de6729a82"
                 }
-                variant="link"
+                className="text-blue-500"
+                variant="hoverUnderline"
                 weight="medium"
               >
                 <Trans id="PI4HzG" />
               </TextLink>
-              <Button
+              <PrimaryButtonNoShrink
                 data-element-id="settings-azure-whisper-check-key-button"
                 onClick={() => callback()}
                 type="submit"
                 disabled={isDisabled}
-                variant="primary"
-                rounded="md"
-                weight="medium"
-                layout="inlineRow"
-                gap="2"
-                focusRing
-                scale="sm"
-                padding="md"
-                className="flex-shrink-0"
               >
                 <span>
                   <Trans id="hlKjs_" />
                 </span>
-              </Button>
+              </PrimaryButtonNoShrink>
             </Stack>
-            {state ? <div className="text-red-500 text-sm">{state}</div> : null}
+            {state ? <RedSmallNote>{state}</RedSmallNote> : null}
             {state2 ? (
-              <div className="text-green-500 text-sm">
+              <GreenSmallBlock>
                 <Trans id="gMX609" />
-              </div>
+              </GreenSmallBlock>
             ) : null}
           </Stack>
-          <div className="text-xs text-gray-500 my-4">
+          <Stack textSize="xs" className="text-gray-500" my="4">
             <Trans id="743mE0" />
-          </div>
+          </Stack>
         </ReactJsxRuntime.Fragment>
       )}
-      <button
+      <TrailingLinkButton
         data-element-id="settings-azure-whisper-advanced-button"
-        className="text-blue-500 ms-auto block"
         onClick={() => setFlag(!flag)}
       >
         {flag ? <Trans id="9aHqty" /> : <Trans id="PUO6ed" />}
-      </button>
+      </TrailingLinkButton>
       {flag && (
         <ReactJsxRuntime.Fragment>
-          <div className="space-y-2 pb-2">
+          <Stack space="2" pb="2">
             <FieldLabel weight="semibold" fixed>
               <Trans id="FP3F7G" />
             </FieldLabel>
-            <Field
-              as="input"
+            <DarkTextInput
               data-element-id="settings-azure-whisper-prompt-input"
               type="text"
               placeholder={CoreI18n._({
                 id: "ZMHXQC",
               })}
-              variant="raised"
-              scale="field"
-              rounded="md"
-              layout="none"
               autoComplete="off"
               value={azureWhisperPrompt2}
               onChange={(event) => setAzureWhisperPrompt2(event.target.value)}
             />
-            <Text as="p" tone="captionGray" scale="xs">
+            <Text as="p" scale="xs" tone="captionGray">
               <Trans
                 id="PyaHIt"
                 components={{
@@ -233,14 +213,15 @@ export function SettingsAzureWhisperAdvancedButtonView() {
                     <TextLink
                       data-element-id="settings-azure-whisper-prompt-guide-link"
                       href="https://platform.openai.com/docs/guides/speech-to-text/prompting"
-                      variant="link"
+                      className="text-blue-500"
+                      variant="hoverUnderline"
                       target="_blank"
                     />
                   ),
                 }}
               />
             </Text>
-          </div>
+          </Stack>
         </ReactJsxRuntime.Fragment>
       )}
     </ReactJsxRuntime.Fragment>

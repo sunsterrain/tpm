@@ -23,7 +23,10 @@ import { SharedLinks } from "./SharedLinks.jsx";
 import { CloudFiles } from "./CloudFiles.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { RedBlock } from "../components/common/RedBlock.jsx";
+import { YellowNoticeColumn } from "../components/common/YellowNoticeColumn.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { SmallSlateCaption } from "../components/common/SmallSlateCaption.jsx";
 export function CloudSyncTabListView({
   licensePayload,
   allowCloudSubscription,
@@ -145,12 +148,13 @@ export function CloudSyncTabListView({
       {cloudTokenPayload ? (
         <div>
           {"MAIN" === text ? (
-            <Stack layout="column" gap="4">
+            <Stack gap="4" layout="column">
               <Text
                 as="h3"
+                className="md:block"
+                hidden
                 scale="xl"
                 weight="bold"
-                className="md:block hidden"
               >
                 <Trans id="UbVRmW" />
               </Text>
@@ -166,7 +170,7 @@ export function CloudSyncTabListView({
                   }}
                 />
               )}
-              {state ? <div className="text-red-500">{state}</div> : null}
+              {state ? <RedBlock>{state}</RedBlock> : null}
               {"cloud-data" === selectedTab.id ? (
                 <ReactJsxRuntime.Fragment>
                   {flag2 ? (
@@ -181,7 +185,7 @@ export function CloudSyncTabListView({
                           className="h-5 w-5 text-yellow-500 shrink-0"
                           aria-hidden="true"
                         />
-                        <div className="text-sm text-yellow-700 dark:text-yellow-300 space-y-3">
+                        <YellowNoticeColumn>
                           <p>
                             <Trans id="aS8e0y" />
                           </p>
@@ -209,21 +213,10 @@ export function CloudSyncTabListView({
                             />
                           </Stack>
                           <Stack layout="row" align="center" gap="2">
-                            <Button
+                            <button
                               data-element-id="cloud-sync-clear-all-confirm-button"
                               type="button"
-                              rounded="lg"
-                              weight="medium"
-                              layout="inlineCenter"
-                              transition="colors"
-                              scale="sm"
-                              padding="cozy"
-                              align="center"
-                              wrap="nowrap"
-                              position="relative"
-                              overflowHidden
-                              outlineOffset
-                              className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-red-600/80 active:bg-red-600/75 bg-red-600 text-white focus-visible:outline-red-600"
+                              className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-red-600/80 active:bg-red-600/75 transition-colors text-center text-sm font-medium px-3 py-2 whitespace-nowrap rounded-lg bg-red-600 text-white justify-center items-center inline-flex focus-visible:outline-red-600 focus-visible:outline-offset-2 overflow-hidden relative"
                               onClick={() => callback()}
                               disabled={
                                 loading ||
@@ -243,22 +236,11 @@ export function CloudSyncTabListView({
                                   <LoadingSpinner />
                                 </div>
                               )}
-                            </Button>
-                            <Button
+                            </button>
+                            <button
                               data-element-id="cloud-sync-clear-all-cancel-button"
                               type="button"
-                              rounded="lg"
-                              weight="medium"
-                              layout="inlineCenter"
-                              transition="colors"
-                              scale="sm"
-                              padding="cozy"
-                              align="center"
-                              wrap="nowrap"
-                              position="relative"
-                              overflowHidden
-                              outlineOffset
-                              className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 dark:bg-white dark:text-slate-900 dark:hover:bg-white/80 dark:active:bg-white/75 active:bg-slate-900/75 bg-slate-900 text-white focus-visible:outline-slate-900"
+                              className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 dark:bg-white dark:text-slate-900 dark:hover:bg-white/80 dark:active:bg-white/75 active:bg-slate-900/75 transition-colors text-center text-sm font-medium px-3 py-2 whitespace-nowrap rounded-lg bg-slate-900 text-white justify-center items-center inline-flex focus-visible:outline-slate-900 focus-visible:outline-offset-2 overflow-hidden relative"
                               onClick={() => {
                                 setFlag2(false);
                                 setValue2("");
@@ -266,9 +248,9 @@ export function CloudSyncTabListView({
                               disabled={loading || flag}
                             >
                               <Trans id="dEgA5A" />
-                            </Button>
+                            </button>
                           </Stack>
-                        </div>
+                        </YellowNoticeColumn>
                       </Stack>
                     </div>
                   ) : null}
@@ -308,18 +290,18 @@ export function CloudSyncTabListView({
             />
           ) : text === resourceTypes.KB ? (
             <Stack space="4">
-              <Stack layout="column" className="gap-y-4">
+              <Stack layout="column" gapY="4">
                 <Button
                   data-element-id="cloud-sync-kb-back-button"
                   onClick={() => {
                     setText("MAIN");
                   }}
-                  variant="linkHover"
                   weight="medium"
+                  className="hover:text-blue-700 dark:hover:text-blue-400"
                   layout="row"
                   gap="2"
                   scale="sm"
-                  className="dark:hover:text-blue-400"
+                  extraClassName="text-blue-600 dark:text-blue-400"
                 >
                   <ChevronLeftIcon className="w-3.5 h-3.5 shrink-0" />
                   <Trans id="h4ON-K" />
@@ -332,15 +314,15 @@ export function CloudSyncTabListView({
                 layout="column"
                 gap="4"
                 padding="4"
-                rounded="xl"
                 className="bg-slate-50 dark:bg-white/5"
+                rounded="xl"
               >
-                <Stack layout="row" align="center" gap="2" className="flex-row">
+                <Stack layout="row" className="flex-row" align="center" gap="2">
                   <Text
                     as="p"
+                    className="leading-none"
                     scale="base"
                     weight="medium"
-                    className="leading-none"
                   >
                     <Trans id="7FaY4u" />
                   </Text>
@@ -369,27 +351,15 @@ export function CloudSyncTabListView({
                     <Trans id="9PQi_F" />
                   </div>
                   <div>
-                    <Button
+                    <button
                       data-element-id="cloud-sync-open-kb-button"
                       onClick={() => {
                         onNavigateToKB();
                       }}
-                      rounded="lg"
-                      weight="medium"
-                      layout="inlineCenter"
-                      gap="2"
-                      transition="colors"
-                      scale="sm"
-                      padding="cozy"
-                      align="center"
-                      wrap="nowrap"
-                      position="relative"
-                      overflowHidden
-                      outlineOffset
-                      className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-blue-600/80 active:bg-blue-600/75 bg-blue-600 text-white focus-visible:outline-blue-600"
+                      className="gap-2 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-blue-600/80 active:bg-blue-600/75 transition-colors text-center text-sm font-medium px-3 py-2 whitespace-nowrap rounded-lg bg-blue-600 text-white justify-center items-center inline-flex focus-visible:outline-blue-600 focus-visible:outline-offset-2 overflow-hidden relative"
                     >
                       <Trans id="1zanHO" />
-                    </Button>
+                    </button>
                   </div>
                 </Stack>
               </Stack>
@@ -413,9 +383,9 @@ export function CloudSyncTabListView({
             serverHostConfig.externalAuthConfig?.type !== "setapp" &&
             !user) ||
           managed ? (
-            <div className="text-center text-red-500 py-4">
+            <Stack textAlign="center" className="text-red-500" py="4">
               <Trans id="49_2RF" />
-            </div>
+            </Stack>
           ) : (
             <Stack layout="column" gap="4">
               <Text as="h3" scale="xl" weight="bold">
@@ -430,7 +400,7 @@ export function CloudSyncTabListView({
                     scheduleSync();
                   }}
                 />
-                <div className="text-xs text-slate-600 dark:text-slate-400">
+                <SmallSlateCaption>
                   <Trans
                     id="sNAHE5"
                     components={{
@@ -454,7 +424,7 @@ export function CloudSyncTabListView({
                       ),
                     }}
                   />
-                </div>
+                </SmallSlateCaption>
               </div>
             </Stack>
           )}

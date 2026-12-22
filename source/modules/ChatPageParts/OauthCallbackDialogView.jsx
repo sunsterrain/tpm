@@ -6,7 +6,8 @@ import { getOAuthStorageKey } from "../ModelResponse.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { PrimaryButtonSmall } from "../components/common/PrimaryButtonSmall.jsx";
+import { RedBlock } from "../components/common/RedBlock.jsx";
 export function OauthCallbackDialogView() {
   let value = (0, NextRouter.useRouter)(),
     [isOpen, setIsOpen] = React.useState(false),
@@ -40,45 +41,38 @@ export function OauthCallbackDialogView() {
       showCloseButton={false}
     >
       <Stack
-        layout="column"
+        padding="4"
+        layout="row"
         align="center"
         justify="center"
+        className="flex-col"
         gap="2"
-        padding="4"
       >
         <Stack textAlign="center">
           {state ? (
-            <div className="text-xl font-semibold">
+            <Stack textSize="xl" weight="semibold">
               <Trans id="htuqBH" />
-            </div>
+            </Stack>
           ) : (
-            <div className="text-xl font-semibold">
+            <Stack textSize="xl" weight="semibold">
               <Trans id="EswTGJ" />
-            </div>
+            </Stack>
           )}
-          <div className="my-2">
+          <Stack my="2">
             <Trans id="acFGPW" />
-          </div>
-          <Button
+          </Stack>
+          <PrimaryButtonSmall
             data-element-id="oauth-callback-close-button"
             onClick={() => {
               window.close();
             }}
-            variant="primary"
-            rounded="md"
-            weight="medium"
-            layout="inlineRow"
-            gap="2"
-            focusRing
-            scale="sm"
-            padding="compact"
           >
             <span>
               <Trans id="aRI3Om" />
             </span>
-          </Button>
+          </PrimaryButtonSmall>
         </Stack>
-        {state ? <div className="text-red-500">{state}</div> : null}
+        {state ? <RedBlock>{state}</RedBlock> : null}
       </Stack>
     </AppDialog>
   );

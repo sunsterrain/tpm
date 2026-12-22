@@ -3,6 +3,7 @@ import { localizeExamplesFolderTitle } from "../chat/ExamplesFolderLocalization.
 import { AppDialog } from "../Dialog.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
+import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function FolderSelectDialogView({
@@ -23,21 +24,24 @@ export function FolderSelectDialogView({
       setOpen={setOpen}
       title={<Trans id="JCPOml" />}
     >
-      <div
+      <Stack
         data-element-id="folder-select-list"
-        className="mt-4 flex flex-col max-h-[calc(100vh-400px)] overflow-y-auto"
+        mt="4"
+        layout="column"
+        className="max-h-[calc(100vh-400px)]"
+        overflow="yAuto"
       >
         <Button
           data-element-id="folder-select-root-button"
-          rounded="md"
-          padding="iconMd"
-          align="start"
           className="hover:bg-gray-300 hover:dark:bg-gray-700 duration-300"
+          padding="iconMd"
+          rounded="md"
+          align="start"
           onClick={() => callback("ROOT")}
         >
-          <Text as="span" layout="row" className="w-full space-x-2">
+          <Text fullWidth layout="row" className="space-x-2">
             <FolderOptionIcon className="w-6 h-6 shrink-0" />
-            <Text as="span" truncate className="min-w-0">
+            <Text truncate minZero>
               <Trans id="8uJpao" />
             </Text>
           </Text>
@@ -73,9 +77,9 @@ export function FolderSelectDialogView({
                   paddingInlineStart: `calc(0.5rem + ${16 * folder.depth}px)`,
                 }}
               >
-                <Text as="span" layout="row" className="w-full space-x-2">
+                <Text fullWidth layout="row" className="space-x-2">
                   <FolderOptionIcon className="w-6 h-6 shrink-0" />
-                  <Text as="span" truncate className="min-w-0">
+                  <Text truncate minZero>
                     {localizeExamplesFolderTitle(folder) ||
                       i18n._({
                         id: "e43Ana",
@@ -86,7 +90,7 @@ export function FolderSelectDialogView({
             </div>
           );
         })}
-      </div>
+      </Stack>
     </AppDialog>
   );
 }

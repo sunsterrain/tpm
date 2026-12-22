@@ -15,14 +15,18 @@ import {
 import { LocalState } from "../LocalState.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
-import { Field } from "../components/ui/Field.jsx";
+import { UnderlineButton } from "../components/common/UnderlineButton.jsx";
+import { RangeInput } from "../components/common/RangeInput.jsx";
+import { InsetRingSelectLight } from "../components/common/InsetRingSelectLight.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { DarkTextInput } from "../components/common/DarkTextInput.jsx";
+import { StartBorderedBlock } from "../components/common/StartBorderedBlock.jsx";
 function SpeechVolumeSettingView() {
   let [value, callback] = useClampedSpeechVolume(),
     value2 = Math.round(100 * value);
   return (
     <Stack space="2" data-element-id="speech-volume-setting">
-      <FieldLabel weight="semibold" layout="rowBetween" gap="2" fixed>
+      <FieldLabel weight="semibold" fixed layout="rowBetween" gap="2">
         <div>
           <Trans
             id="gX-Tvp"
@@ -31,27 +35,21 @@ function SpeechVolumeSettingView() {
             }}
           />
         </div>
-        <button
+        <UnderlineButton
           data-element-id="settings-speech-volume-reset-button"
           type="button"
           onClick={() => callback(DEFAULT_SPEECH_VOLUME)}
-          className="text-blue-500 hover:underline"
         >
           <Trans id="qRsPIT" />
-        </button>
+        </UnderlineButton>
       </FieldLabel>
       <Stack fullWidth>
-        <Field
-          as="input"
+        <RangeInput
           data-element-id="settings-speech-volume-input"
           type="range"
           aria-label={i18n._({
             id: "tmbEZW",
           })}
-          variant="filled"
-          scale="slider"
-          rounded="lg"
-          className="transparent cursor-pointer appearance-none"
           min={0}
           max={1}
           step={0.05}
@@ -59,11 +57,11 @@ function SpeechVolumeSettingView() {
           onChange={(event) => callback(Number(event.target.value))}
         />
         <Stack
+          className="text-gray-500"
+          textSize="xs"
           layout="row"
           align="center"
           justify="between"
-          textSize="xs"
-          className="text-gray-500"
         >
           <div>
             <Trans id="Su3rKN" />
@@ -103,14 +101,9 @@ function SpeechVolumeSettings({ showOpenAI = true, showElevenLabs = true }) {
         <FieldLabel weight="semibold" fixed>
           <Trans id="GPIMoy" />
         </FieldLabel>
-        <Field
-          as="select"
+        <InsetRingSelectLight
           data-element-id="settings-speech-source-select"
           id="model"
-          variant="ringGray"
-          scale="selectCompact"
-          rounded="md"
-          layout="borderless"
           value={speechSource}
           onChange={(event) => setSpeechSource(event.target.value)}
         >
@@ -130,7 +123,7 @@ function SpeechVolumeSettings({ showOpenAI = true, showElevenLabs = true }) {
           <option value="disabled">
             <Trans id="E_QGRL" />
           </option>
-        </Field>
+        </InsetRingSelectLight>
       </Stack>
       <Text as="h3" scale="lg" weight="semibold">
         <Trans id="M7vN5_" />
@@ -160,17 +153,12 @@ function SpeechVolumeSettings({ showOpenAI = true, showElevenLabs = true }) {
           <FieldLabel weight="semibold" fixed>
             <Trans id="oRX7OJ" />
           </FieldLabel>
-          <Field
-            as="input"
+          <DarkTextInput
             data-element-id="settings-speech-test-input"
             type="text"
             placeholder={i18n._({
               id: "y8MW1k",
             })}
-            variant="raised"
-            scale="field"
-            rounded="md"
-            layout="none"
             autoComplete="off"
             value={content}
             onChange={(event) => setContent(event.target.value)}
@@ -190,7 +178,7 @@ function SpeechVolumeSettings({ showOpenAI = true, showElevenLabs = true }) {
         }}
       />
       {showPlayButton ? (
-        <div className="ps-4 border-s-2 dark:border-zinc-600">
+        <StartBorderedBlock>
           <LabeledToggleSwitch
             data-element-id="settings-speech-auto-play-toggle"
             label={i18n._({
@@ -199,7 +187,7 @@ function SpeechVolumeSettings({ showOpenAI = true, showElevenLabs = true }) {
             enabled={autoSpeech}
             setEnabled={setAutoSpeech}
           />
-        </div>
+        </StartBorderedBlock>
       ) : null}
     </Stack>
   );

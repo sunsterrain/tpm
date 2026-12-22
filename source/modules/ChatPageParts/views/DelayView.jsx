@@ -1,7 +1,12 @@
+import { Stack } from "../../components/ui/Stack.jsx";
 import * as React from "react";
 import { joinClassNames } from "../../ChatUtilities.jsx";
 function FadeScaleContainer({ children }) {
-  return <div className="mx-auto w-full fade-scale">{children}</div>;
+  return (
+    <Stack mx="auto" fullWidth className="fade-scale">
+      {children}
+    </Stack>
+  );
 }
 export function DelayView({ children, className, delay = 1e3, ...rest }) {
   let value = React.useMemo(() => React.Children.toArray(children), [children]),

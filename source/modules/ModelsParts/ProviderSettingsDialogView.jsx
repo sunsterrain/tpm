@@ -168,10 +168,10 @@ export const ProviderSettingsDialogView = ({
         <Text
           as="h2"
           scale="base"
-          weight="semibold"
           layout="center"
-          noShrink
           className="sm:text-xl"
+          weight="semibold"
+          noShrink
         >
           {provider?.title}{" "}
           {_({

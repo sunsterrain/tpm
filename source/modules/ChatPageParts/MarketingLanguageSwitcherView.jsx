@@ -14,6 +14,7 @@ import { SiteLocaleHook } from "../i18n/SiteLocaleHook.jsx";
 import { useLingui } from "@lingui/react";
 import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
 import * as NextRouter from "next/router";
+import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function MarketingLanguageSwitcherView({
   tone = "light",
@@ -62,11 +63,14 @@ export function MarketingLanguageSwitcherView({
           dropdownAnchorClasses[anchor],
         )}
       >
-        <ul
+        <Stack
+          as="ul"
           aria-label={_({
             id: "vXIe7J",
           })}
-          className="grid grid-cols-2 gap-1"
+          layout="grid"
+          columns="2"
+          gap="1"
         >
           {SiteLocaleAndPathUtilities.SITE_LANGUAGES.map((item) => {
             let matches = item.locale === pageLocale;
@@ -97,14 +101,12 @@ export function MarketingLanguageSwitcherView({
                       <CheckCircleFilledIcon className="absolute -bottom-1 -end-1 h-3.5 w-3.5 rounded-full bg-white text-blue-600" />
                     ) : null}
                   </span>
-                  <Text as="span" truncate>
-                    {item.nativeName}
-                  </Text>
+                  <Text truncate>{item.nativeName}</Text>
                 </a>
               </li>
             );
           })}
-        </ul>
+        </Stack>
       </PopoverPanel>
     </Popover>
   ) : null;

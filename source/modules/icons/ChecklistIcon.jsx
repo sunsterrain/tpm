@@ -1,4 +1,5 @@
 import "react/jsx-runtime";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function ChecklistIcon({
   className = "",
   width = "18px",
@@ -6,12 +7,11 @@ export function ChecklistIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g
@@ -26,6 +26,6 @@ export function ChecklistIcon({
         <line x1="9.75" y1="5.25" x2="16.25" y2="5.25" />
         <line x1="9.75" y1="12.75" x2="16.25" y2="12.75" />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }

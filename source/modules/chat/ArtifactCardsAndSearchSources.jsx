@@ -42,25 +42,24 @@ function ArtifactCardsAndSearchSources({ plugin, version, onClick }) {
           <ModularGridIcon className="h-6 w-6" />
         )}
       </span>
-      <span className="min-w-0 flex-1">
+      <Text minZero grow>
         <Text
-          as="span"
+          block
+          truncate
           scale="sm"
           weight="medium"
-          truncate
-          block
           className="leading-5"
           title={title}
         >
           {title}
         </Text>
         <Text
-          as="span"
-          tone="soft"
-          scale="xs"
-          truncate
+          mt="0.5"
           block
-          className="mt-0.5 leading-5"
+          truncate
+          scale="xs"
+          className="leading-5"
+          tone="soft"
         >
           {versionCount > 1 ? (
             <Trans
@@ -73,7 +72,7 @@ function ArtifactCardsAndSearchSources({ plugin, version, onClick }) {
             <Trans id="xKObok" />
           )}
         </Text>
-      </span>
+      </Text>
       <ChevronRightIcon className="h-4 w-4 shrink-0 text-slate-400 dark:text-slate-500" />
     </button>
   );
@@ -141,20 +140,20 @@ function ResponseTruncatedNotice({ message, reason = "answer" }) {
     ];
   }
   return (
-    <div className="text-yellow-600 text-xs my-4 text-start">
+    <Stack className="text-yellow-600" textSize="xs" my="4" textAlign="start">
       {message ? <div className="my-2 text-red-500">{message}</div> : null}
-      <div className="font-semibold my-2">
+      <Stack weight="semibold" my="2">
         <WarningIcon className="inline-block me-1 w-4 h-4" />
         {value}
-      </div>
+      </Stack>
       <div>{value2}</div>
       <div>
-        <div className="font-semibold my-2">
+        <Stack weight="semibold" my="2">
           <Trans id="PfQA36" />:
-        </div>
+        </Stack>
         <ul className="list-decimal ps-4">{items}</ul>
       </div>
-    </div>
+    </Stack>
   );
 }
 class ArtifactErrorBoundary extends React.default.Component {
@@ -196,8 +195,9 @@ function getHostname(text) {
 }
 import { WebSearchSourcesListView } from "./ArtifactCardsAndSearchSourcesParts/WebSearchSourcesListView.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Button } from "../components/ui/Button.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { IconTile } from "../components/common/IconTile.jsx";
 function SearchSourcesPopover({
   containerRef,
   webSearchSources,
@@ -392,7 +392,9 @@ function ArtifactCards({ cards, title }) {
   return (
     <div>
       {title && (
-        <div className="text-sm text-gray-500 font-semibold mb-2">{title}</div>
+        <Stack textSize="sm" className="text-gray-500" weight="semibold" mb="2">
+          {title}
+        </Stack>
       )}
       <div className="flex items-start justify-start max-w-full gap-2 w-full overflow-auto no-scrollbar fade-right-edge py-2 ps-[2px]">
         {filtered.map((item, index) => {
@@ -430,12 +432,14 @@ function ArtifactCards({ cards, title }) {
                 {item.icon ? (
                   <img src={item.icon} className="w-8 h-8 m-0 rounded-md" />
                 ) : null}
-                <div className=" truncate">
-                  <div className="font-semibold truncate">{item.title}</div>
-                  <div className="text-gray-500 text-xs truncate">
+                <Stack truncate>
+                  <Stack weight="semibold" truncate>
+                    {item.title}
+                  </Stack>
+                  <Stack className="text-gray-500" textSize="xs" truncate>
                     {item.description}
-                  </div>
-                </div>
+                  </Stack>
+                </Stack>
               </ReactJsxRuntime.Fragment>
             );
           text =
@@ -518,40 +522,43 @@ function ToolCodeBlock({ block, content }) {
         (item) => "PROVIDER_CODE_EXECUTION" === item.providerToolID,
       ) || null;
   return (
-    <div
+    <Stack
       data-element-id="provider-tool-call-block"
-      className="w-full mb-2"
+      fullWidth
+      mb="2"
       key={block?.id}
     >
       <Button
         data-element-id="provider-tool-call-toggle-button"
         type="button"
         onClick={() => setFlag(!flag)}
-        rounded="md"
         layout="rowStart"
         gap="2"
         fullWidth
-        transition="colors"
-        padding="icon"
         align="start"
-        className="hover:bg-gray-100 dark:hover:bg-gray-800 -ms-1"
+        className="hover:bg-gray-100 dark:hover:bg-gray-800"
+        rounded="md"
+        padding="icon"
+        extraClassName="-ms-1"
+        transition="colors"
       >
         <ChevronRightIcon
           className={`w-3 h-3 text-gray-400 transition-transform ${flag ? "rotate-90 rtl:-rotate-90" : ""}`}
         />
-        <div className="w-5 h-5 bg-gray-200 rounded-md flex-none flex items-center justify-center text-gray-500 transition-all group dark:bg-gray-700 overflow-hidden">
+        <IconTile>
           <PluginIcon size="extra-small" plugin={found2} />
-        </div>
+        </IconTile>
         <Stack
+          textSize="xs"
+          className="text-slate-600 dark:text-slate-400"
+          truncate
+          fullWidth
           layout="row"
           align="center"
           justify="start"
           gap="2"
-          fullWidth
-          textSize="xs"
-          className="text-slate-600 dark:text-slate-400 truncate"
         >
-          <Text as="span" weight="semibold" layout="row" gap="1">
+          <Text weight="semibold" layout="row" gap="1">
             {found2?.title || <Trans id="tyxkc0" />}
             <Component status={status} />
           </Text>
@@ -569,7 +576,7 @@ function ToolCodeBlock({ block, content }) {
         </Stack>
       </Button>
       {flag ? (
-        <div className="mt-2 ms-5 relative">
+        <Stack mt="2" className="ms-5" position="relative">
           <button
             data-element-id="provider-tool-call-copy-button"
             type="button"
@@ -594,28 +601,28 @@ function ToolCodeBlock({ block, content }) {
             <code>{code2}</code>
           </pre>
           {value?.output?.stdout ? (
-            <div className="mt-2">
+            <Stack mt="2">
               <div className="text-xs text-gray-500 dark:text-gray-400 mb-1">
                 <Trans id="xmmt-l" />
               </div>
               <pre className="text-xs bg-gray-50 dark:bg-gray-900 p-2 rounded-md overflow-x-auto whitespace-pre-wrap break-words text-gray-700 dark:text-gray-300">
                 {value.output.stdout}
               </pre>
-            </div>
+            </Stack>
           ) : null}
           {value?.output?.stderr ? (
-            <div className="mt-2">
-              <div className="text-xs text-red-500 mb-1">
+            <Stack mt="2">
+              <Stack textSize="xs" className="text-red-500" mb="1">
                 <Trans id="4BITzH" />
-              </div>
+              </Stack>
               <pre className="text-xs bg-red-50 dark:bg-red-900/20 p-2 rounded-md overflow-x-auto whitespace-pre-wrap break-words text-red-700 dark:text-red-300">
                 {value.output.stderr}
               </pre>
-            </div>
+            </Stack>
           ) : null}
-        </div>
+        </Stack>
       ) : null}
-    </div>
+    </Stack>
   );
 }
 export { u, getHostname };

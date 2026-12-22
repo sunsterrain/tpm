@@ -1,16 +1,17 @@
+import { Stack } from "../../components/ui/Stack.jsx";
 import { Trans } from "@lingui/react";
 export function ResultView({ result }) {
   return (
     <div>
-      <div className="text-lg font-bold text-center mb-4">
+      <Stack textSize="lg" weight="bold" textAlign="center" mb="4">
         {result.source.name}
-      </div>
+      </Stack>
       <div>
         {result.details.result ? (
           <div>
-            <div className="my-2 font-semibold">
+            <Stack my="2" weight="semibold">
               <Trans id="7RHUPf" />
-            </div>
+            </Stack>
             <div className="whitespace-pre-line font-mono bg-gray-100 dark:bg-gray-800 p-4 rounded-md max-h-[400px] overflow-auto">
               {result.details.result}
             </div>

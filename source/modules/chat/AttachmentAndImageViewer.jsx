@@ -22,6 +22,7 @@ import {
   isImageAttachment,
 } from "../attachments/FileFormatAndMimeUtilities.jsx";
 import { AttachmentRemoveButton } from "../components/Attachments/AttachmentRemoveButton.jsx";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 function ProgressNameView({ progress, name, borderRadius = 8 }) {
   let number = Math.min(100, Math.max(0, 100 * progress));
   return (
@@ -88,12 +89,11 @@ function CollapseDiagonalIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <path
@@ -104,7 +104,7 @@ function CollapseDiagonalIcon({
         d="M10.4629 10.0569C10.5513 10.0202 10.6483 10 10.75 10H15.25C15.6642 10 16 10.3358 16 10.75C16 11.1642 15.6642 11.5 15.25 11.5H12.5607L15.7803 14.7197C16.0732 15.0126 16.0732 15.4874 15.7803 15.7803C15.4874 16.0732 15.0126 16.0732 14.7197 15.7803L11.5 12.5607V15.25C11.5 15.6642 11.1642 16 10.75 16C10.3358 16 10 15.6642 10 15.25V10.75C10 10.5454 10.0819 10.3599 10.2148 10.2246C10.218 10.2213 10.2213 10.218 10.2246 10.2148C10.2953 10.1453 10.3765 10.0927 10.4629 10.0569Z"
         fill="currentColor"
       />
-    </svg>
+    </SvgIcon>
   );
 }
 let options = {

@@ -6,6 +6,8 @@ import { Menu, MenuButton, MenuItems } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { BlueCheckbox } from "../components/common/BlueCheckbox.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export function TagFilterMenuButtonView({
   allTags,
@@ -37,15 +39,14 @@ export function TagFilterMenuButtonView({
         data-element-id="tag-filter-menu-button"
         className="transition-all dark:hover:bg-white/20 dark:active:bg-white/25 hover:bg-slate-900/20 active:bg-slate-900/25 bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-400 rounded-xl h-full flex items-center gap-2 truncate text-base p-2"
       >
-        <Text as="span" layout="row" gap="1" className="px-2">
+        <Text px="2" layout="row" gap="1">
           <Trans id="oaz59c" />
           {tagsForFilter.length > 0 && (
             <Text
-              as="span"
-              scale="sm"
               weight="semibold"
-              rounded="full"
+              scale="sm"
               className="text-blue-600 dark:text-blue-500"
+              rounded="full"
             >
               ({tagsForFilter.length})
             </Text>
@@ -74,10 +75,16 @@ export function TagFilterMenuButtonView({
           />
           {items?.length > 0 ? (
             items.map((item) => (
-              <div
+              <Stack
                 data-element-id="tag-filter-tag-menu-item"
                 data-element-key={item.id}
-                className="relative cursor-default flex items-center p-2 rounded-lg transition-all hover:bg-slate-100 dark:hover:bg-white/20"
+                position="relative"
+                cursor="default"
+                layout="row"
+                align="center"
+                padding="2"
+                rounded="lg"
+                className="transition-all hover:bg-slate-100 dark:hover:bg-white/20"
                 onClick={() => {
                   setTagsForFilter((previousTagsForFilter) =>
                     value.has(item.id)
@@ -89,48 +96,48 @@ export function TagFilterMenuButtonView({
                 }}
                 key={item.id}
               >
-                <input
+                <BlueCheckbox
                   data-element-id="tag-filter-tag-checkbox"
                   type="checkbox"
-                  className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-600 me-2"
                   checked={value.has(item.id)}
                   readOnly={true}
                 />
-                <Text as="span" scale="sm" truncate>
+                <Text scale="sm" truncate>
                   {item.name}
                 </Text>
-              </div>
+              </Stack>
             ))
           ) : (
-            <Text
-              as="p"
-              tone="grayMuted"
-              scale="sm"
-              layout="center"
-              className="py-2"
-            >
+            <Text as="p" py="2" scale="sm" tone="grayMuted" layout="center">
               <Trans id="WRRjA9" />
             </Text>
           )}
         </div>
         {tagsForFilter.length > 0 &&
         ("" === value2.trim() || items.length > 0) ? (
-          <div className="px-2 py-1 border-t border-gray-200 dark:border-gray-700 w-full">
+          <Stack
+            px="2"
+            py="1"
+            borderTop
+            className="border-gray-200 dark:border-gray-700"
+            fullWidth
+          >
             <Button
               data-element-id="tag-filter-clear-button"
               onClick={() => {
                 setTagsForFilter([]);
               }}
-              rounded="lg"
               fullWidth
-              transition="colors"
-              scale="sm"
+              className="py-1.5"
               padding="chip"
-              className="py-1.5 text-red-600 dark:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20"
+              scale="sm"
+              extraClassName="text-red-600 dark:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20"
+              rounded="lg"
+              transition="colors"
             >
               <Trans id="Sje86b" />
             </Button>
-          </div>
+          </Stack>
         ) : null}
       </MenuItems>
     </Menu>

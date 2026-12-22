@@ -4,6 +4,7 @@ import { HelpCircleIcon } from "../../icons/ReactIconsMediumPack.jsx";
 import { providerToolDefinitions } from "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 export function CustomModelCapabilitiesAutoCheckCheckbox({
   enabled2,
   setEnabled2,
@@ -54,7 +55,7 @@ export function CustomModelCapabilitiesAutoCheckCheckbox({
           <h4 className={modelSectionHeadingClasses}>
             <Trans id="PpZkda" />
           </h4>
-          <div className="mt-3 space-y-3">
+          <Stack mt="3" space="3">
             {tD2({
               key: "systemMessageSupported",
               enabled: eR2,
@@ -151,18 +152,23 @@ export function CustomModelCapabilitiesAutoCheckCheckbox({
               }),
               checkValue: tu2.result?.features?.promptCachingSupported,
             })}
-          </div>
+          </Stack>
         </div>
-        <div className="pt-2">
+        <Stack pt="2">
           <Stack layout="row" align="center" justify="between">
             <h4 className={modelSectionHeadingClasses}>
               <Trans id="auvYlS" />
             </h4>
           </Stack>
-          <p className="mt-1 text-xs text-gray-600 dark:text-gray-400">
+          <Text
+            as="p"
+            mt="1"
+            scale="xs"
+            className="text-gray-600 dark:text-gray-400"
+          >
             <Trans id="Gb8AS4" />
-          </p>
-          <div className="mt-3 space-y-3">
+          </Text>
+          <Stack mt="3" space="3">
             {providerToolDefinitions.map((providerToolDefinition) =>
               tD2({
                 key: providerToolDefinition.id,
@@ -182,15 +188,22 @@ export function CustomModelCapabilitiesAutoCheckCheckbox({
                   tu2.result?.providerTools?.[providerToolDefinition.id],
               }),
             )}
-          </div>
-        </div>
-        <div className="pt-2">
+          </Stack>
+        </Stack>
+        <Stack pt="2">
           <Stack layout="row" align="center" gap="2">
             <h4 className={modelSectionHeadingClasses}>
               <Trans id="sl-bjT" />
             </h4>
           </Stack>
-          <div className="mt-3 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+          <Stack
+            mt="3"
+            layout="grid"
+            columns="1"
+            columnsMd="2"
+            columnsXl="3"
+            gap="3"
+          >
             {Q10.filter((item) => ti2(eg2).includes(item.id)).map((item) => (
               <Stack layout="row" align="center" gap="1" key={item.id}>
                 {tD2({
@@ -215,8 +228,8 @@ export function CustomModelCapabilitiesAutoCheckCheckbox({
                 </span>
               </Stack>
             ))}
-          </div>
-        </div>
+          </Stack>
+        </Stack>
       </Stack>
     </Stack>
   );

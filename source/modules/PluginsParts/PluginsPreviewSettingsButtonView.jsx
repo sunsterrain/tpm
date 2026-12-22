@@ -13,6 +13,9 @@ import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { SemiboldSmallText } from "../components/common/SemiboldSmallText.jsx";
+import { CodeOutput } from "../components/common/CodeOutput.jsx";
+import { RedSemiboldText } from "../components/common/RedSemiboldText.jsx";
 export function PluginsPreviewSettingsButtonView({ plugin }) {
   let { i18n, _: _ } = useLingui(),
     [cachedPluginPreviewSettings, setCachedPluginPreviewSettings] =
@@ -30,20 +33,25 @@ export function PluginsPreviewSettingsButtonView({ plugin }) {
     ),
     length = (plugin.userSettings || []).length;
   return (
-    <Stack layout="column" gap="4" className="h-full">
-      <div className="rounded-xl border border-slate-200 dark:border-white/10 p-2">
+    <Stack fullHeight layout="column" gap="4">
+      <Stack
+        rounded="xl"
+        bordered
+        className="border-slate-200 dark:border-white/10"
+        padding="2"
+      >
         <Stack layout="row" align="center" justify="between" gap="2">
           <Button
             data-element-id="plugins-preview-settings-button"
             onClick={() => setState2((previousState2) => !previousState2)}
-            rounded="md"
-            weight="semibold"
-            layout="row"
+            className="flex min-w-0 items-center"
             gap="1.5"
-            scale="base"
+            rounded="md"
             padding="slim"
             align="start"
-            className="min-w-0 text-slate-900 dark:text-white"
+            scale="base"
+            weight="semibold"
+            extraClassName="text-slate-900 dark:text-white"
           >
             {state2 ? (
               <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 rotate-90 rtl:-rotate-90" />
@@ -76,19 +84,18 @@ export function PluginsPreviewSettingsButtonView({ plugin }) {
           </Button>
           {hasRequiredPluginSettingsResult ? null : (
             <Text
-              as="span"
-              tone="danger"
-              scale="sm"
-              weight="semibold"
               noShrink
               className="pe-2"
+              scale="sm"
+              weight="semibold"
+              tone="danger"
             >
               <Trans id="lbiCCY" />
             </Text>
           )}
         </Stack>
         {state2 ? (
-          <div className="ps-7 pe-2 pt-2 pb-2 space-y-4">
+          <Stack className="ps-7 pe-2" pt="2" pb="2" space="4">
             <PluginUserSettingsForm
               userSettings={(plugin.userSettings || []).map((item) =>
                 PluginSettingTranslations({
@@ -148,23 +155,20 @@ export function PluginsPreviewSettingsButtonView({ plugin }) {
                 />
               </div>
             ) : null}
-          </div>
+          </Stack>
         ) : null}
-      </div>
+      </Stack>
       {hasRequiredPluginSettingsResult ? (
-        <div className="rounded-xl border border-slate-200 dark:border-white/10 p-2">
-          <Button
+        <Stack
+          rounded="xl"
+          bordered
+          className="border-slate-200 dark:border-white/10"
+          padding="2"
+        >
+          <button
             data-element-id="plugins-preview-debug-button"
             onClick={() => setFlag((previousFlag) => !previousFlag)}
-            rounded="md"
-            weight="semibold"
-            layout="row"
-            gap="1.5"
-            fullWidth
-            scale="base"
-            padding="slim"
-            align="start"
-            className="text-slate-900 dark:text-white"
+            className="flex w-full items-center gap-1.5 rounded-md px-2 py-2 text-start text-base font-semibold text-slate-900 dark:text-white"
           >
             {flag ? (
               <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 rotate-90 rtl:-rotate-90" />
@@ -174,27 +178,27 @@ export function PluginsPreviewSettingsButtonView({ plugin }) {
             <span>
               <Trans id="a5Zg1q" />
             </span>
-          </Button>
+          </button>
           {flag ? (
             state ? (
-              <div className="ps-7 pe-2 pt-2 pb-2 space-y-4">
+              <Stack className="ps-7 pe-2" pt="2" pb="2" space="4">
                 {state.functionArguments ? (
                   <Stack space="2">
-                    <div className="text-sm font-semibold text-slate-900 dark:text-white">
+                    <SemiboldSmallText>
                       <Trans id="lw9tGO" />
-                    </div>
-                    <pre className="text-xs whitespace-pre-wrap bg-slate-100 dark:bg-white/10 p-3 rounded-xl overflow-auto max-h-[400px]">
+                    </SemiboldSmallText>
+                    <CodeOutput>
                       <code>
                         {JSON.stringify(state.functionArguments, null, 2)}
                       </code>
-                    </pre>
+                    </CodeOutput>
                   </Stack>
                 ) : null}
                 {state.error ? (
                   <Stack space="2">
-                    <div className="text-sm font-semibold text-red-600 dark:text-red-400">
+                    <RedSemiboldText>
                       <Trans id="4BITzH" />
-                    </div>
+                    </RedSemiboldText>
                     <pre className="text-xs whitespace-pre-wrap break-words bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-400 p-3 rounded-xl overflow-auto max-h-[400px]">
                       <code>
                         {"string" == typeof state.error
@@ -206,26 +210,26 @@ export function PluginsPreviewSettingsButtonView({ plugin }) {
                 ) : null}
                 {state.toolResponse ? (
                   <Stack space="2">
-                    <div className="text-sm font-semibold text-slate-900 dark:text-white">
+                    <SemiboldSmallText>
                       <Trans id="xmmt-l" />
-                    </div>
-                    <pre className="text-xs whitespace-pre-wrap bg-slate-100 dark:bg-white/10 p-3 rounded-xl overflow-auto max-h-[400px]">
+                    </SemiboldSmallText>
+                    <CodeOutput>
                       <code>
                         {"string" == typeof state.toolResponse
                           ? state.toolResponse
                           : JSON.stringify(state.toolResponse, null, 2)}
                       </code>
-                    </pre>
+                    </CodeOutput>
                   </Stack>
                 ) : null}
-              </div>
+              </Stack>
             ) : (
               <div className="ps-7 pe-2 pt-2 pb-2 text-sm text-slate-500 dark:text-slate-400">
                 <Trans id="PLLAHC" />
               </div>
             )
           ) : null}
-        </div>
+        </Stack>
       ) : null}
       <div className="grow relative">
         {hasRequiredPluginSettingsResult ? null : (

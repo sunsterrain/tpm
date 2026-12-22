@@ -1,11 +1,12 @@
 import "react/jsx-runtime";
 import { TeamPromotionPanel } from "./marketing/TeamPromotionPanel.jsx";
+import { ScreenScroller } from "./components/common/ScreenScroller.jsx";
 let TeamsApi;
 function Teams({}) {
   return (
-    <div className="h-screen overflow-y-auto">
+    <ScreenScroller>
       <TeamPromotionPanel inApp={true} />
-    </div>
+    </ScreenScroller>
   );
 }
 TeamsApi = {

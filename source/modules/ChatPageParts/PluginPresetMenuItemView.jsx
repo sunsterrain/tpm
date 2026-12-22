@@ -7,6 +7,7 @@ import { joinClassNames } from "../ChatUtilities.jsx";
 import { i18n } from "@lingui/core";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { OverlapRow } from "../components/common/OverlapRow.jsx";
 export function PluginPresetMenuItemView({
   preset,
   members,
@@ -46,12 +47,10 @@ export function PluginPresetMenuItemView({
     >
       <Stack layout="row" align="center" gap="2" minZero>
         <ConnectedSquaresIcon className="w-6 h-6 p-0.5 flex-none text-slate-600 dark:text-slate-400" />
-        <Text as="span" truncate>
-          {preset.title}
-        </Text>
+        <Text truncate>{preset.title}</Text>
       </Stack>
       <Stack layout="row" align="center" gap="1" className="flex-none">
-        <div className="isolate flex -space-x-3">
+        <OverlapRow>
           {members.slice(0, 3).map((item) => (
             <div
               className="p-[3px] flex items-center justify-center rounded-full bg-slate-200 ring-1 ring-white dark:bg-slate-800 dark:ring-white/10 z-10"
@@ -60,9 +59,9 @@ export function PluginPresetMenuItemView({
               <PluginIcon plugin={item} size="extra-small" />
             </div>
           ))}
-        </div>
+        </OverlapRow>
         {members.length > 3 ? (
-          <Text as="span" tone="strong" scale="sm" className="leading-none">
+          <Text className="leading-none" scale="sm" tone="strong">
             +{members.length - 3}
           </Text>
         ) : null}

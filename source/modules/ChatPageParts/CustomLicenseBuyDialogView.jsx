@@ -6,7 +6,6 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
 export function CustomLicenseBuyDialogView({
   open,
   licensePayload,
@@ -35,8 +34,8 @@ export function CustomLicenseBuyDialogView({
       customZ="z-[110]"
     >
       {licenseKey3 && handleClick && !flag ? (
-        <div className="my-2 text-center">
-          <Stack textSize="sm" textAlign="center" className="my-2">
+        <Stack my="2" textAlign="center">
+          <Stack textSize="sm" textAlign="center" my="2">
             <div className="text-green-500 font-bold">
               <Trans id="nAl9s9" />
             </div>
@@ -74,27 +73,19 @@ export function CustomLicenseBuyDialogView({
               </div>
             ) : null}
           </Stack>
-          <div className="my-2 text-center">
-            <Button
+          <Stack my="2" textAlign="center">
+            <button
               data-element-id="custom-license-buy-another-button"
               onClick={() => setFlag(true)}
-              rounded="md"
-              weight="medium"
-              layout="inlineRow"
-              focusRing
-              transition="all"
-              scale="base"
-              padding="narrow"
-              border
-              className="py-3 border-transparent shadow-sm text-white bg-green-600 focus:ring-indigo-500 hover:bg-green-500 group"
+              className="inline-flex items-center px-3 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-green-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 hover:bg-green-500 transition-all group"
             >
               <span className="group-hover:scale-125 transition-all me-2">
                 →
               </span>{" "}
               <Trans id="lAkf2Q" />
-            </Button>
-          </div>
-        </div>
+            </button>
+          </Stack>
+        </Stack>
       ) : (
         <ReactJsxRuntime.Fragment>
           {chatRuntimeContext.serverHostConfig?.customPricingEmbedURL ? (

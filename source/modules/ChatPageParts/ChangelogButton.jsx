@@ -24,6 +24,8 @@ import {
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { WorkspaceUpdates } from "./WorkspaceUpdates.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function ChangelogButton({
   showChangelog,
   currentVersion,
@@ -174,7 +176,13 @@ export function ChangelogButton({
             {newVersionAvailable ? (
               <span className="absolute bottom-1.5 end-1.5 flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-500 opacity-75 motion-reduce:animate-none" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-blue-500" />
+                <Text
+                  position="relative"
+                  layout="inlineFlex"
+                  className="h-2 w-2"
+                  rounded="full"
+                  extraClassName="bg-blue-500"
+                />
               </span>
             ) : null}
           </PopoverButton>
@@ -206,9 +214,9 @@ export function ChangelogButton({
                   newVersionAvailable={newVersionAvailable}
                 />
               ) : (
-                <div className="p-1.5">
+                <Stack padding="1.5">
                   <NewVersionAlertView />
-                </div>
+                </Stack>
               )}
             </PopoverPanel>
           </Transition>

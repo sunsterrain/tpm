@@ -47,7 +47,7 @@ export function MobileAppTipDismissButtonView({ requestShowTip }) {
         )}
       >
         <div className={""}>
-          <Stack layout="row" align="center" justify="between" className="mb-2">
+          <Stack layout="row" align="center" justify="between" mb="2">
             <div className="font-semibold text-gray-800">
               <Trans id="eWFzVe" />
             </div>
@@ -76,10 +76,20 @@ export function MobileAppTipDismissButtonView({ requestShowTip }) {
               <div className="text-sm text-gray-800">
                 <Trans id="VIBRY9" />
               </div>
-              <div className="bg-gray-100 rounded-lg px-4 py-2 flex items-center justify-between gap-2 text-gray-800">
+              <Stack
+                className="bg-gray-100"
+                rounded="lg"
+                px="4"
+                py="2"
+                layout="row"
+                align="center"
+                justify="between"
+                gap="2"
+                extraClassName="text-gray-800"
+              >
                 <span>typingmind.com/mobile</span>
                 <CopyContentButton content="https://www.typingmind.com/mobile" />
-              </div>
+              </Stack>
             </Stack>
           </Stack>
         </div>

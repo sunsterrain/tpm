@@ -5,7 +5,6 @@ import { Trans } from "@lingui/react";
 import { HuePicker } from "react-color";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Button } from "../components/ui/Button.jsx";
 export function SidebarColorDialogView({ open, setOpen }) {
   let [sidebarColorHue2, setSidebarColorHue2] = useSidebarColorHue2(
     DEFAULT_SIDEBAR_COLOR_HUE,
@@ -17,13 +16,13 @@ export function SidebarColorDialogView({ open, setOpen }) {
       open={open}
       setOpen={setOpen}
     >
-      <Stack textAlign="center" weight="semibold">
+      <Stack weight="semibold" textAlign="center">
         <Trans id="nH-Dly" />
-        <Text as="p" tone="soft" scale="xs" className="font-normal">
+        <Text as="p" scale="xs" tone="soft" className="font-normal">
           <Trans id="Rve2BH" />
         </Text>
       </Stack>
-      <Stack layout="row" align="center" justify="center" className="my-4">
+      <Stack my="4" layout="row" align="center" justify="center">
         <HuePicker
           color={hueToColor({
             hue: sidebarColorHue2,
@@ -35,17 +34,16 @@ export function SidebarColorDialogView({ open, setOpen }) {
           }}
         />
       </Stack>
-      <Stack textAlign="center" weight="semibold">
-        <Button
+      <Stack weight="semibold" textAlign="center">
+        <button
           data-element-id="sidebar-color-reset-button"
           onClick={() => {
             setSidebarColorHue2(DEFAULT_SIDEBAR_COLOR_HUE);
           }}
-          variant="link"
-          weight="semibold"
+          className="font-semibold text-blue-500 hover:underline"
         >
           <Trans id="L-rMC9" />
-        </Button>
+        </button>
       </Stack>
     </AppDialog>
   );

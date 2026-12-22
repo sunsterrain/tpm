@@ -8,20 +8,22 @@ import { Trans } from "@lingui/react";
 import * as React from "react";
 import { McpServersSetupConnectorButtonView } from "./McpServersSetupConnectorButtonView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { GraySmallNote } from "../components/common/GraySmallNote.jsx";
 export function SettingsMcpSetupButtonView({ onPluginShortcutClick }) {
   let { savedMCPConnectorDetails } = useMcpConnector(),
     [isOpen, setIsOpen] = React.useState(false);
   return (
     <Stack
-      layout="column"
+      fullHeight
+      layout="row"
       align="start"
       justify="start"
+      className="flex-col"
       gap="4"
-      className="h-full"
     >
-      <div className="text-gray-500 text-sm">
+      <GraySmallNote>
         <Trans id="cBimSo" />
-      </div>
+      </GraySmallNote>
       {savedMCPConnectorDetails ? (
         <Stack fullWidth>
           <McpServersSetupConnectorButtonView
@@ -31,11 +33,12 @@ export function SettingsMcpSetupButtonView({ onPluginShortcutClick }) {
         </Stack>
       ) : (
         <Stack
+          className="grow"
           layout="row"
           align="center"
           justify="start"
           fullWidth
-          className="grow py-10"
+          py="10"
         >
           <ThemedButton
             data-element-id="settings-mcp-setup-button"

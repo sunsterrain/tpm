@@ -1,4 +1,5 @@
 import "react/jsx-runtime";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function ShuffleIcon({
   className = "",
   width = "18px",
@@ -6,12 +7,11 @@ export function ShuffleIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g
@@ -27,6 +27,6 @@ export function ShuffleIcon({
         <polyline points="13.5 2 16.25 4.75 13.5 7.5" />
         <path d="M1.75,13.25h1.306c.598,0,1.164-.267,1.544-.729l5.8-7.043c.38-.461,.946-.729,1.544-.729h4.056" />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }

@@ -3,6 +3,7 @@ import { Text } from "../../components/ui/Text.jsx";
 import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { LabeledToggleSwitch } from "../../ui/LabeledToggleSwitch.jsx";
+import { StartBorderedBlock } from "../../components/common/StartBorderedBlock.jsx";
 import { ModelParametersEditor } from "../../providers/ModelParametersEditor.jsx";
 import { parameterGroups } from "../../ChatUtilities.jsx";
 import { AgentsEditorAssignModelCheckbox } from "./AgentsEditorAssignModelCheckbox.jsx";
@@ -25,10 +26,11 @@ export function AgentEditorStack({
     <Stack layout="column" gap="1">
       <Text
         as="p"
-        tone="captionGray"
+        px="2"
         scale="sm"
+        className="cursor-default"
+        tone="captionGray"
         weight="semibold"
-        className="px-2 cursor-default"
       >
         <Trans id="MjtRXA" />
       </Text>
@@ -72,14 +74,14 @@ export function AgentEditorStack({
                   />
                 </div>
                 {enabled5 ? (
-                  <div className="ps-4 border-s-2 dark:border-zinc-600">
+                  <StartBorderedBlock>
                     <ModelParametersEditor
                       modelParameters={modelParameters}
                       onPatchModelParameters={setModelParameters}
                       supportedParameters={parameterGroups.global}
                       allowCustomParams={true}
                     />
-                  </div>
+                  </StartBorderedBlock>
                 ) : null}
               </Stack>
             ) : null}

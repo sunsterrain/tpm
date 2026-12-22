@@ -15,7 +15,10 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { MutedCaptionBlock } from "../../components/common/MutedCaptionBlock.jsx";
+import { SlateSpan } from "../../components/common/SlateSpan.jsx";
 import { Button } from "../../components/ui/Button.jsx";
+import { RedSmallBlock } from "../../components/common/RedSmallBlock.jsx";
+import { MediumSlateParagraph } from "../../components/common/MediumSlateParagraph.jsx";
 export function CloudSyncPaddleSubscriptionItem({
   subscription,
   Q: Q10,
@@ -61,24 +64,31 @@ export function CloudSyncPaddleSubscriptionItem({
   z: callback6,
 }) {
   return (
-    <div
+    <Stack
       data-element-id="cloud-sync-paddle-subscription-item"
       data-element-key={subscription.id}
-      className="rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-4 flex flex-col gap-4"
+      rounded="lg"
+      bordered
+      className="border-slate-200 dark:border-white/10 bg-white dark:bg-white/5"
+      padding="4"
+      layout="column"
+      gap="4"
     >
       <Stack
-        layout="wrap"
+        layout="row"
+        className="flex-row"
         align="start"
         justify="between"
         gap="3"
-        className="flex-row"
+        wrapItems
       >
         <Stack
-          layout="inline"
-          align="center"
           textSize="sm"
           weight="semibold"
-          className="flex-wrap gap-2.5"
+          layout="inline"
+          align="center"
+          wrapItems
+          gap="2.5"
         >
           {Q10 ? (
             <div className="text-[11px] font-semibold uppercase tracking-wide text-white px-2 py-0.5 bg-red-500 rounded inline-block">
@@ -100,13 +110,7 @@ export function CloudSyncPaddleSubscriptionItem({
             <Trans id="Ie5XDH" />
           </span>
         </Stack>
-        <Stack
-          layout="inline"
-          align="center"
-          gap="2"
-          noShrink
-          className="flex-wrap"
-        >
+        <Stack noShrink layout="inline" align="center" gap="2" wrapItems>
           {V10 ? (
             <ThemedButton
               data-element-id="cloud-sync-subscription-update-plan-button"
@@ -141,13 +145,19 @@ export function CloudSyncPaddleSubscriptionItem({
         <Stack layout="column" gap="2">
           <Text
             as="p"
-            tone="soft"
+            className="text-[10px]"
             weight="semibold"
-            className="text-[10px] uppercase tracking-wider"
+            extraClassName="uppercase tracking-wider"
+            tone="soft"
           >
             <Trans id="lWy5a1" />
           </Text>
-          <div className="flex flex-col gap-1.5 text-sm text-slate-700 dark:text-slate-200">
+          <Stack
+            layout="column"
+            gap="1.5"
+            textSize="sm"
+            className="text-slate-700 dark:text-slate-200"
+          >
             {W10.map((item, index) => (
               <Stack
                 layout="row"
@@ -156,17 +166,17 @@ export function CloudSyncPaddleSubscriptionItem({
                 gap="3"
                 key={item.product?.id || index}
               >
-                <span className="min-w-0 break-words">
+                <Text minZero className="break-words">
                   {item.product?.name || <Trans id="HX5SVx" />}
                   {item.quantity > 1 ? (
-                    <Text as="span" tone="soft">
+                    <Text tone="soft">
                       {" "}
                       {"× "}
                       {item.quantity}
                     </Text>
                   ) : null}
-                </span>
-                <Text as="span" noShrink className="tabular-nums">
+                </Text>
+                <Text noShrink className="tabular-nums">
                   {formatPaddleAmount(
                     Number(item.price?.unitPrice?.amount || 0) *
                       (item.quantity || 1),
@@ -175,42 +185,61 @@ export function CloudSyncPaddleSubscriptionItem({
                 </Text>
               </Stack>
             ))}
-            <div className="mt-1 pt-2 flex items-center justify-between gap-3 border-t border-slate-200 dark:border-white/10 text-sm font-semibold text-slate-900 dark:text-white">
+            <Stack
+              mt="1"
+              pt="2"
+              layout="row"
+              align="center"
+              justify="between"
+              gap="3"
+              borderTop
+              className="border-slate-200 dark:border-white/10"
+              textSize="sm"
+              weight="semibold"
+              extraClassName="text-slate-900 dark:text-white"
+            >
               <span>
                 <Trans id="72c5Qo" />
               </span>
               <span className="tabular-nums">
                 {formatPaddleAmount(ee2, es2)}
-                <Text as="span" tone="soft" className="font-normal">
+                <Text tone="soft" className="font-normal">
                   {X10}
                 </Text>
               </span>
-            </div>
-          </div>
+            </Stack>
+          </Stack>
         </Stack>
       ) : null}
       {Q10 && subscription?.currentBillingPeriod?.endsAt ? (
         <MutedCaptionBlock>
           <Trans id="FP9FYD" />
           {":"}{" "}
-          <span className="text-slate-700 dark:text-slate-200">
+          <SlateSpan>
             {new Date(subscription.currentBillingPeriod.endsAt).toLocaleString(
               value2,
             )}
-          </span>
+          </SlateSpan>
         </MutedCaptionBlock>
       ) : null}
       {!Q10 && subscription?.nextBilledAt ? (
         <MutedCaptionBlock>
           <Trans id="nusEoP" />
           {":"}{" "}
-          <span className="text-slate-700 dark:text-slate-200">
+          <SlateSpan>
             {new Date(subscription.nextBilledAt).toLocaleString(value2)}
-          </span>
+          </SlateSpan>
         </MutedCaptionBlock>
       ) : null}
       {value3 ? (
-        <div className="mt-1 flex flex-col gap-3 pt-3 border-t border-slate-200 dark:border-white/10">
+        <Stack
+          mt="1"
+          layout="column"
+          gap="3"
+          pt="3"
+          borderTop
+          className="border-slate-200 dark:border-white/10"
+        >
           {"select" === value4 ? (
             <Stack ref={divRef} layout="column" gap="3">
               <Text as="p" scale="sm" weight="medium">
@@ -256,18 +285,12 @@ export function CloudSyncPaddleSubscriptionItem({
                       />
                       <Stack
                         layout="row"
+                        grow
                         align="center"
                         justify="between"
                         gap="2"
-                        grow
                       >
-                        <Text
-                          as="span"
-                          scale="sm"
-                          weight="medium"
-                          layout="row"
-                          className="gap-1.5"
-                        >
+                        <Text scale="sm" weight="medium" layout="row" gap="1.5">
                           {(function ({ i18n: i18n2, plan }) {
                             let planIntervalLabel =
                               planIntervalLabels[plan?.interval];
@@ -286,7 +309,7 @@ export function CloudSyncPaddleSubscriptionItem({
                             </span>
                           ) : null}
                         </Text>
-                        <Text as="span" tone="soft" scale="sm">
+                        <Text scale="sm" tone="soft">
                           {item.allowQuantity &&
                           value5 === item.priceId &&
                           _ > 1
@@ -307,12 +330,19 @@ export function CloudSyncPaddleSubscriptionItem({
                       </Stack>
                     </Stack>
                     {item.allowQuantity && value5 === item.priceId ? (
-                      <div
+                      <Stack
                         data-element-id="cloud-sync-subscription-quantity-panel"
-                        className="flex items-center justify-between gap-2 ms-7 pt-1 border-t border-slate-200 dark:border-white/10"
+                        layout="row"
+                        align="center"
+                        justify="between"
+                        gap="2"
+                        className="ms-7"
+                        pt="1"
+                        borderTop
+                        extraClassName="border-slate-200 dark:border-white/10"
                         onClick={(event) => event.preventDefault()}
                       >
-                        <Text as="span" tone="soft" scale="xs">
+                        <Text scale="xs" tone="soft">
                           <Trans id="u9tf3r" />
                         </Text>
                         <Stack layout="row" align="center" gap="2">
@@ -322,22 +352,23 @@ export function CloudSyncPaddleSubscriptionItem({
                               type="button"
                               disabled={_ <= 1}
                               onClick={() => ei2(_ - 1)}
+                              className="w-7 h-7"
                               rounded="md"
-                              weight="medium"
                               layout="rowCenter"
-                              transition="colors"
                               scale="sm"
+                              weight="medium"
                               border
-                              className="w-7 h-7 border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed"
+                              extraClassName="border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed"
+                              transition="colors"
                             >
                               −
                             </Button>
                             <Text
-                              as="span"
+                              className="w-8"
+                              layout="center"
                               scale="sm"
                               weight="medium"
-                              layout="center"
-                              className="w-8 tabular-nums"
+                              extraClassName="tabular-nums"
                             >
                               {_}
                             </Text>
@@ -346,23 +377,24 @@ export function CloudSyncPaddleSubscriptionItem({
                               type="button"
                               disabled={_ >= 10}
                               onClick={() => ei2(_ + 1)}
+                              className="w-7 h-7"
                               rounded="md"
-                              weight="medium"
                               layout="rowCenter"
-                              transition="colors"
                               scale="sm"
+                              weight="medium"
                               border
-                              className="w-7 h-7 border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed"
+                              extraClassName="border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed"
+                              transition="colors"
                             >
                               +
                             </Button>
                           </Stack>
-                          <Text as="span" tone="soft" scale="xs">
+                          <Text scale="xs" tone="soft">
                             ({_ * (item.storageGB || 1)}
                             {" GB)"}
                           </Text>
                         </Stack>
-                      </div>
+                      </Stack>
                     ) : null}
                   </label>
                 ))}
@@ -403,11 +435,11 @@ export function CloudSyncPaddleSubscriptionItem({
               </Text>
               {value7 ? (
                 <Stack
+                  grow
                   layout="row"
                   align="center"
                   justify="center"
                   gap="2"
-                  grow
                   textSize="xs"
                   className="text-slate-500 dark:text-slate-400"
                 >
@@ -415,11 +447,16 @@ export function CloudSyncPaddleSubscriptionItem({
                   <Trans id="WdmJIX" />
                 </Stack>
               ) : null}
-              {value8 ? (
-                <div className="text-sm text-red-500">{value8}</div>
-              ) : null}
+              {value8 ? <RedSmallBlock>{value8}</RedSmallBlock> : null}
               {value9 ? (
-                <div className="flex flex-col gap-2 p-3 rounded-lg bg-slate-50 dark:bg-white/5 text-sm">
+                <Stack
+                  layout="column"
+                  gap="2"
+                  padding="3"
+                  rounded="lg"
+                  className="bg-slate-50 dark:bg-white/5"
+                  textSize="sm"
+                >
                   {value9.immediateTransaction ? (
                     <Stack
                       layout="column"
@@ -427,9 +464,9 @@ export function CloudSyncPaddleSubscriptionItem({
                       textSize="xs"
                       className="text-slate-600 dark:text-slate-300"
                     >
-                      <p className="font-medium text-slate-800 dark:text-slate-100">
+                      <MediumSlateParagraph>
                         <Trans id="2qsVHx" />
-                      </p>
+                      </MediumSlateParagraph>
                       {value9.immediateTransaction.lineItems?.map(
                         (lineItem, index) => (
                           <Stack layout="row" justify="between" key={index}>
@@ -439,7 +476,7 @@ export function CloudSyncPaddleSubscriptionItem({
                                 ? ` x ${lineItem.quantity}`
                                 : null}
                               {lineItem.proration ? (
-                                <Text as="span" tone="faint">
+                                <Text tone="faint">
                                   {" "}
                                   {"("}
                                   {lineItem.proration.billingPeriod ? (
@@ -463,10 +500,19 @@ export function CloudSyncPaddleSubscriptionItem({
                     </Stack>
                   ) : null}
                   {value9.recurringTransactionDetails ? (
-                    <div className="flex flex-col gap-1 text-xs text-slate-600 dark:text-slate-300 border-t border-slate-200 dark:border-white/10 pt-2 mt-1">
-                      <p className="font-medium text-slate-800 dark:text-slate-100">
+                    <Stack
+                      layout="column"
+                      gap="1"
+                      textSize="xs"
+                      className="text-slate-600 dark:text-slate-300"
+                      borderTop
+                      extraClassName="border-slate-200 dark:border-white/10"
+                      pt="2"
+                      mt="1"
+                    >
+                      <MediumSlateParagraph>
                         <Trans id="sgT9iy" />
-                      </p>
+                      </MediumSlateParagraph>
                       {value9.recurringTransactionDetails.lineItems?.map(
                         (lineItem, index) => (
                           <Stack layout="row" justify="between" key={index}>
@@ -487,7 +533,14 @@ export function CloudSyncPaddleSubscriptionItem({
                       )}
                       {value9.recurringTransactionDetails.totals ? (
                         <ReactJsxRuntime.Fragment>
-                          <div className="flex justify-between border-t border-slate-200 dark:border-white/10 pt-1 mt-1">
+                          <Stack
+                            layout="row"
+                            justify="between"
+                            borderTop
+                            className="border-slate-200 dark:border-white/10"
+                            pt="1"
+                            mt="1"
+                          >
                             <span>
                               <Trans id="JpohL9" />
                             </span>
@@ -498,12 +551,8 @@ export function CloudSyncPaddleSubscriptionItem({
                                   .currencyCode,
                               )}
                             </span>
-                          </div>
-                          <Stack
-                            layout="row"
-                            justify="between"
-                            className="font-medium"
-                          >
+                          </Stack>
+                          <Stack layout="row" justify="between" weight="medium">
                             <span>
                               <Trans id="aQchvP" />
                             </span>
@@ -517,7 +566,7 @@ export function CloudSyncPaddleSubscriptionItem({
                           </Stack>
                         </ReactJsxRuntime.Fragment>
                       ) : null}
-                    </div>
+                    </Stack>
                   ) : null}
                   {value9.updateSummary ? (
                     <div className="text-xs text-slate-600 dark:text-slate-300 border-t border-slate-200 dark:border-white/10 pt-2 mt-1 space-y-1">
@@ -580,7 +629,7 @@ export function CloudSyncPaddleSubscriptionItem({
                     align="center"
                     justify="end"
                     gap="2"
-                    className="mt-2"
+                    mt="2"
                   >
                     <ThemedButton
                       data-element-id="cloud-sync-subscription-plan-back-button"
@@ -603,17 +652,15 @@ export function CloudSyncPaddleSubscriptionItem({
                       <Trans id="7-Ik_w" />
                     </ThemedButton>
                   </Stack>
-                  {C10 ? (
-                    <div className="text-sm text-red-500">{C10}</div>
-                  ) : null}
-                </div>
+                  {C10 ? <RedSmallBlock>{C10}</RedSmallBlock> : null}
+                </Stack>
               ) : null}
             </Stack>
           )}
-        </div>
+        </Stack>
       ) : null}
       {value11 ? (
-        <Stack textSize="sm" textAlign="center" className="text-red-500">
+        <Stack textSize="sm" className="text-red-500" textAlign="center">
           {value11}
         </Stack>
       ) : null}
@@ -628,7 +675,7 @@ export function CloudSyncPaddleSubscriptionItem({
         })}
         wide={true}
       >
-        <div className="mt-3 space-y-4">
+        <Stack mt="3" space="4">
           <p className="text-sm text-gray-600 dark:text-gray-300">
             <Trans id="whph3w" />
           </p>
@@ -644,8 +691,8 @@ export function CloudSyncPaddleSubscriptionItem({
             </span>
             <ExternalLinkIcon className="h-4 w-4" />
           </a>
-        </div>
+        </Stack>
       </AppDialog>
-    </div>
+    </Stack>
   );
 }

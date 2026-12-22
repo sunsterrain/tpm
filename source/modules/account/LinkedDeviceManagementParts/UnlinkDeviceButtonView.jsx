@@ -9,6 +9,9 @@ import {
 import { getAppStorage } from "../../Storage.jsx";
 import { getIndividualAppBaseUrl } from "../../state/RuntimeEnvironment.jsx";
 import { useLingui, Trans } from "@lingui/react";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { SlateNote } from "../../components/common/SlateNote.jsx";
+import { RedFieldError } from "../../components/common/RedFieldError.jsx";
 export function UnlinkDeviceButtonView() {
   let [flag, setFlag] = React.useState(false),
     [isDisabled, setIsDisabled] = React.useState(false),
@@ -43,7 +46,7 @@ export function UnlinkDeviceButtonView() {
       setIsDisabled(false);
     };
   return licenseKey ? (
-    <div className="mt-4 text-center">
+    <Stack mt="4" textAlign="center">
       <div>
         <button
           data-element-id="unlink-device-button"
@@ -54,19 +57,18 @@ export function UnlinkDeviceButtonView() {
         </button>
       </div>
       {flag ? (
-        <div className="mt-2">
-          <div className="text-sm text-slate-600 dark:text-slate-400">
+        <Stack mt="2">
+          <SlateNote>
             <Trans id="qZyW8X" />
-          </div>
-          {flag2 ? (
-            <div
-              className="mt-1.5 text-sm text-red-600 dark:text-red-400"
-              role="alert"
-            >
-              {flag2}
-            </div>
-          ) : null}
-          <div className="mt-3 flex flex-col sm:flex-row sm:justify-center gap-2">
+          </SlateNote>
+          {flag2 ? <RedFieldError role="alert">{flag2}</RedFieldError> : null}
+          <Stack
+            mt="3"
+            layout="column"
+            responsiveRow
+            className="sm:justify-center"
+            gap="2"
+          >
             <button
               data-element-id="unlink-device-cancel-button"
               type="button"
@@ -86,9 +88,9 @@ export function UnlinkDeviceButtonView() {
               {isDisabled ? <LoadingSpinner className="w-4 h-4" /> : null}
               <Trans id="ghhuly" />
             </button>
-          </div>
-        </div>
+          </Stack>
+        </Stack>
       ) : null}
-    </div>
+    </Stack>
   ) : null;
 }

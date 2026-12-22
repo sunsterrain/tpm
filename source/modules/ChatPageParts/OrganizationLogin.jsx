@@ -28,6 +28,7 @@ import { MfaLogin } from "./MfaLogin.jsx";
 import "./OrgLoginSsoConnectionButtonView.jsx";
 import "./OrgLoginGoogleButtonView.jsx";
 import "react/jsx-runtime";
+import { Stack } from "../components/ui/Stack.jsx";
 export function OrganizationLogin({
   hostConfig,
   onLoggedIn,
@@ -478,7 +479,7 @@ export function OrganizationLogin({
     : allowPublicUse && (value7 = <Trans id="FK_gUg" />);
   let value8 = state || value4.error;
   return state4 ? (
-    <div className="mx-auto w-full max-w-md">
+    <Stack mx="auto" fullWidth className="max-w-md">
       <TrustConnection
         maskedEmail={state4.maskedEmail}
         connectionType={state4.connectionType}
@@ -489,9 +490,9 @@ export function OrganizationLogin({
           callback2();
         }}
       />
-    </div>
+    </Stack>
   ) : _ ? (
-    <div className="mx-auto w-full max-w-md">
+    <Stack mx="auto" fullWidth className="max-w-md">
       <MfaLogin
         workspaceName={hostConfig.name}
         adminContactEmail={_.adminContactEmail}
@@ -520,7 +521,7 @@ export function OrganizationLogin({
           callback5();
         }}
       />
-    </div>
+    </Stack>
   ) : (
     <OrgLoginPanel
       b={flag4}

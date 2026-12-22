@@ -98,11 +98,16 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
           >
             <Trans id="tRRJG0" />
           </DialogTitle>
-          <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">
+          <Text
+            as="p"
+            mt="2"
+            scale="sm"
+            className="text-gray-600 dark:text-gray-300"
+          >
             {syncError}
-          </p>
+          </Text>
           {failedHint ? (
-            <Text as="p" tone="grayMuted" scale="sm" className="mt-3">
+            <Text as="p" mt="3" scale="sm" tone="grayMuted">
               {failedHint}
             </Text>
           ) : null}
@@ -135,17 +140,17 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
             >
               <Trans id="5g8jp2" />
             </DialogTitle>
-            <Text as="p" tone="grayMuted" scale="sm" className="mt-2">
+            <Text as="p" mt="2" scale="sm" tone="grayMuted">
               <Trans id="f3iIx7" />
             </Text>
           </Stack>
-          <div className="mt-8">
+          <Stack mt="8">
             <Stack
               layout="row"
+              className="min-h-[30px]"
               align="end"
               justify="between"
               gap="4"
-              className="min-h-[30px]"
             >
               <span className="text-3xl font-semibold leading-none tabular-nums text-gray-900 dark:text-white">
                 {matches2
@@ -154,7 +159,7 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
                     })
                   : null}
               </span>
-              <Text as="span" tone="grayMuted" scale="sm" className="text-end">
+              <Text className="text-end" scale="sm" tone="grayMuted">
                 {(() => {
                   if (matches) return <Trans id="e8n_SQ" />;
                   if (!matches2) return <Trans id="JD3In6" />;
@@ -205,7 +210,7 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
                 <div className="indeterminate-progress absolute inset-y-0 start-0 w-1/3 rounded-full bg-blue-600" />
               )}
             </div>
-          </div>
+          </Stack>
           <ol data-element-id="first-sync-steps" className="mt-6 space-y-3">
             {visibleSyncPhases.map((visibleSyncPhase, index2) => {
               let value = (({ stepIndex, currentPhaseIndex }) =>
@@ -218,16 +223,15 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
                 currentPhaseIndex: index,
               });
               return (
-                <li
-                  className="flex items-center gap-3 text-sm"
+                <Stack
+                  as="li"
+                  layout="row"
+                  align="center"
+                  gap="3"
+                  textSize="sm"
                   key={visibleSyncPhase}
                 >
-                  <Text
-                    as="span"
-                    layout="row"
-                    noShrink
-                    className="h-5 w-5 justify-center"
-                  >
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center">
                     {"done" === value ? (
                       <CheckCircleFilledIcon
                         width="20px"
@@ -239,7 +243,7 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
                     ) : (
                       <span className="block h-[17px] w-[17px] rounded-full border-2 border-gray-200 dark:border-gray-700" />
                     )}
-                  </Text>
+                  </span>
                   <span
                     className={joinClassNames(
                       "flex-1",
@@ -258,7 +262,7 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
                     )}
                   </span>
                   {"active" === value ? (
-                    <Text as="span" tone="grayMuted" className="tabular-nums">
+                    <Text className="tabular-nums" tone="grayMuted">
                       {(() => {
                         let value3 = i18n.number(progress.completedChats);
                         if (progress.totalChats > 0) {
@@ -280,7 +284,7 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
                       })()}
                     </Text>
                   ) : null}
-                </li>
+                </Stack>
               );
             })}
           </ol>

@@ -85,6 +85,7 @@ step("tidy", "source/modules");
 step("statements", "source/modules");
 step("jsx-natural", "source/modules");
 step("components", "source/modules");
+step("svg-icons", "source/modules");
 // Local names: renamed only where the code names them; alpha-check proves nothing but names changed.
 fs.cpSync(path.join(cwd, "source/modules"), path.join(cwd, "pre-locals"), { recursive: true });
 step("locals", "source/modules");

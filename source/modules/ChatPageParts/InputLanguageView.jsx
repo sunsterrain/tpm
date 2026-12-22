@@ -19,7 +19,7 @@ export function InputLanguageView({ input: input2, language }) {
     text2 = "text-gray-500 dark:text-gray-400";
   return (
     <Stack minZero>
-      <div className="space-y-3 px-4 py-3 text-xs">
+      <Stack space="3" px="4" py="3" textSize="xs">
         {"string" == typeof input2.task_description &&
         input2.task_description.trim() ? (
           <p className="break-words text-sm leading-6 text-gray-900 dark:text-gray-100">
@@ -75,13 +75,22 @@ export function InputLanguageView({ input: input2, language }) {
             </ReactJsxRuntime.Fragment>
           ) : null}
         </dl>
-      </div>
-      <div className="flex items-center justify-between border-t border-gray-200 px-4 py-1 dark:border-gray-700">
-        <Text as="span" tone="grayMuted" scale="xs" weight="medium">
+      </Stack>
+      <Stack
+        layout="row"
+        align="center"
+        justify="between"
+        borderTop
+        className="border-gray-200"
+        px="4"
+        py="1"
+        extraClassName="dark:border-gray-700"
+      >
+        <Text scale="xs" weight="medium" tone="grayMuted">
           {"python" === language ? "Python" : "JavaScript"}
         </Text>
         <CopyContentButton content={input2.code} />
-      </div>
+      </Stack>
       <div
         className="max-h-96 overflow-auto bg-gray-50 dark:bg-gray-900/50"
         dir="ltr"

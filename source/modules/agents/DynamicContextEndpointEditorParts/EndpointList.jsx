@@ -26,6 +26,8 @@ import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { RedSemiboldText } from "../../components/common/RedSemiboldText.jsx";
+import { GreenSemiboldText } from "../../components/common/GreenSemiboldText.jsx";
 export function EndpointList({
   onDelete,
   onFieldChange,
@@ -104,7 +106,7 @@ export function EndpointList({
                 })
               : endpoint.method}
           </ThemedBadge>
-          <Text as="span" tone="strong" scale="sm" weight="semibold" truncate>
+          <Text scale="sm" weight="semibold" tone="strong" truncate>
             {endpoint.name}
           </Text>
         </Stack>
@@ -209,11 +211,12 @@ export function EndpointList({
         <Stack space="4">
           <Stack
             layout="column"
+            responsiveRow
             align="stretch"
+            className="sm:items-end"
             gap="3"
-            className="sm:flex-row sm:items-end"
           >
-            <Stack space="2" fullWidth noShrink className="sm:w-40">
+            <Stack noShrink fullWidth className="sm:w-40" space="2">
               <div className={FIELD_LABEL_CLASS}>
                 <Trans id="bHXYoC" />
               </div>
@@ -227,7 +230,7 @@ export function EndpointList({
                 options={endpointMethodOptions}
               />
             </Stack>
-            <Stack space="2" fullWidth minZero>
+            <Stack fullWidth minZero space="2">
               <div className={FIELD_LABEL_CLASS}>
                 <Trans id="T3juzf" />
               </div>
@@ -243,7 +246,7 @@ export function EndpointList({
             </Stack>
           </Stack>
           <Stack space="4">
-            <Stack layout="wrap" align="center" className="gap-x-6 gap-y-2">
+            <Stack layout="wrap" align="center" gapX="6" gapY="2">
               <LabeledCheckbox
                 data-element-id="dynamic-context-endpoint-cache-checkbox"
                 checked={!!endpoint.enableCache}
@@ -321,11 +324,12 @@ export function EndpointList({
           {endpoint.enableCache ? (
             <Stack
               layout="column"
+              responsiveRow
               align="stretch"
+              className="sm:items-end"
               gap="3"
-              className="sm:flex-row sm:items-end"
             >
-              <Stack space="2" fullWidth minZero>
+              <Stack fullWidth minZero space="2">
                 <div className={FIELD_LABEL_CLASS}>
                   <Trans id="uL2j1y" />
                 </div>
@@ -358,7 +362,7 @@ export function EndpointList({
                   ]}
                 />
               </Stack>
-              <Stack space="2" fullWidth noShrink className="sm:w-40">
+              <Stack noShrink fullWidth className="sm:w-40" space="2">
                 <div className={FIELD_LABEL_CLASS}>
                   <Trans id="KiUAH8" />
                 </div>
@@ -410,12 +414,12 @@ export function EndpointList({
           {state ? (
             <Stack space="2">
               {state.error ? (
-                <div className="text-sm font-semibold text-red-600 dark:text-red-400">
+                <RedSemiboldText>
                   <Trans id="sCG3Yu" />
-                </div>
+                </RedSemiboldText>
               ) : (
                 <ReactJsxRuntime.Fragment>
-                  <div className="text-sm font-semibold text-green-600 dark:text-green-400">
+                  <GreenSemiboldText>
                     <Trans id="Wagt7O" />
                     {" ("}
                     <Trans
@@ -425,7 +429,7 @@ export function EndpointList({
                       }}
                     />
                     )
-                  </div>
+                  </GreenSemiboldText>
                   <div className={MUTED_TEXT_CLASS}>
                     <Trans id="mIHRS_" />
                   </div>
@@ -469,14 +473,14 @@ export function EndpointList({
           >
             <Trans id="xeiujy" />
           </ThemedBadge>
-          <span className="min-w-0 flex-1 flex flex-col">
-            <Text as="span" tone="strong" scale="sm" weight="semibold" truncate>
+          <Text minZero grow flex className="flex-col">
+            <Text scale="sm" weight="semibold" tone="strong" truncate>
               {endpoint.name}
             </Text>
-            <Text as="span" tone="soft" scale="xs" truncate>
+            <Text scale="xs" tone="soft" truncate>
               {(endpoint.staticContent || "").substring(0, 100)}
             </Text>
-          </span>
+          </Text>
         </ReactJsxRuntime.Fragment>
       ) : (
         <ReactJsxRuntime.Fragment>
@@ -486,14 +490,14 @@ export function EndpointList({
           >
             {endpoint.method}
           </ThemedBadge>
-          <span className="min-w-0 flex-1 flex flex-col">
-            <Text as="span" tone="strong" scale="sm" weight="semibold" truncate>
+          <Text minZero grow flex className="flex-col">
+            <Text scale="sm" weight="semibold" tone="strong" truncate>
               {endpoint.name}
             </Text>
-            <Text as="span" tone="soft" scale="xs" truncate>
+            <Text scale="xs" tone="soft" truncate>
               {endpoint.url}
             </Text>
-          </span>
+          </Text>
         </ReactJsxRuntime.Fragment>
       )}
       <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400" />

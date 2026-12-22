@@ -7,6 +7,7 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { Trans } from "@lingui/react";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { UnderlineButton } from "../components/common/UnderlineButton.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
 export function StorageStatsReportToggleButtonView() {
   let [state, setState] = React.useState(null),
@@ -40,33 +41,40 @@ export function StorageStatsReportToggleButtonView() {
       <Text as="h3" scale="xl" weight="bold">
         <Trans id="RlyAC4" />
       </Text>
-      <div className="text-xs my-2">
+      <Stack textSize="xs" my="2">
         <Trans id="9jrTB-" />
-      </div>
+      </Stack>
       {state ? (
-        <div className="my-4 text-xs">
-          <Stack textSize="sm" weight="semibold">
+        <Stack my="4" textSize="xs">
+          <Stack weight="semibold" textSize="sm">
             <Trans id="0ivkbP" />{" "}
-            <button
+            <UnderlineButton
               data-element-id="storage-stats-report-toggle-button"
-              className="text-blue-500 hover:underline"
               onClick={() => {
                 setState3((previousState3) => !previousState3);
               }}
             >
               <Trans id="in4V91" />
-            </button>
+            </UnderlineButton>
           </Stack>
           {state3 ? <StorageDebug /> : null}
           <div>
-            <div className="my-2 h-4 w-full bg-green-500 rounded-lg overflow-hidden relative">
+            <Stack
+              my="2"
+              className="h-4"
+              fullWidth
+              extraClassName="bg-green-500"
+              rounded="lg"
+              overflow="hidden"
+              position="relative"
+            >
               <div
                 style={{
                   width: `${(state.usedSpace / state.totalSpace) * 100}%`,
                 }}
                 className="h-4 w-full bg-red-500 absolute top-0 start-0 bottom-0"
               />
-            </div>
+            </Stack>
             <Stack layout="row" align="center" justify="between">
               <div>
                 <Trans id="2iTmdZ" />{" "}
@@ -82,22 +90,30 @@ export function StorageStatsReportToggleButtonView() {
               </div>
             </Stack>
           </div>
-        </div>
+        </Stack>
       ) : null}
       {state2 ? (
-        <div className="my-4 text-xs">
-          <Stack textSize="sm" weight="semibold">
+        <Stack my="4" textSize="xs">
+          <Stack weight="semibold" textSize="sm">
             <Trans id="2tuzFd" />
           </Stack>
           <div>
-            <div className="my-2 h-4 w-full bg-green-500 rounded-lg overflow-hidden relative">
+            <Stack
+              my="2"
+              className="h-4"
+              fullWidth
+              extraClassName="bg-green-500"
+              rounded="lg"
+              overflow="hidden"
+              position="relative"
+            >
               <div
                 style={{
                   width: `${(state2.usage / state2.quota) * 100}%`,
                 }}
                 className="h-4 w-full bg-red-500 absolute top-0 start-0 bottom-0"
               />
-            </div>
+            </Stack>
             <Stack layout="row" align="center" justify="between">
               <div>
                 <Trans id="bV4ePT" />{" "}
@@ -113,10 +129,10 @@ export function StorageStatsReportToggleButtonView() {
               </div>
             </Stack>
           </div>
-        </div>
+        </Stack>
       ) : null}
       {chatRuntimeContext.serverHostConfig?.managed ? null : (
-        <div className="text-xs my-2 text-red-500">
+        <Stack textSize="xs" my="2" className="text-red-500">
           <Trans
             id="vbl882"
             components={{
@@ -124,15 +140,21 @@ export function StorageStatsReportToggleButtonView() {
                 <TextLink
                   data-element-id="storage-stats-data-loss-help-link"
                   target="_blank"
-                  variant="link"
+                  className="text-blue-500"
+                  variant="hoverUnderline"
                   href="https://docs.typingmind.com/troubleshooting/your-chat-data-is-lost-causes-and-solutions"
                 />
               ),
             }}
           />
-        </div>
+        </Stack>
       )}
-      <div className="mt-6 border-t border-gray-200 dark:border-zinc-700 pt-4">
+      <Stack
+        mt="6"
+        borderTop
+        className="border-gray-200 dark:border-zinc-700"
+        pt="4"
+      >
         <button
           data-element-id="storage-stats-debug-pages-button"
           type="button"
@@ -147,18 +169,19 @@ export function StorageStatsReportToggleButtonView() {
           <Trans id="7lIehl" />
         </button>
         {flag ? (
-          <div className="mt-2 ms-5 text-sm">
+          <Stack mt="2" className="ms-5" textSize="sm">
             <TextLink
               data-element-id="storage-stats-debug-storage-link"
               href="/debug/storage"
               target="_blank"
-              variant="link"
+              className="text-blue-500"
+              variant="hoverUnderline"
             >
               <Trans id="AAcIPu" />
             </TextLink>
-          </div>
+          </Stack>
         ) : null}
-      </div>
+      </Stack>
     </div>
   );
 }

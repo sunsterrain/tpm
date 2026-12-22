@@ -89,7 +89,6 @@ export function PluginOauthDisconnectButtonView({ plugin }) {
         className="text-red-500 italic enabled:hover:underline disabled:opacity-50 disabled:cursor-not-allowed"
         confirmText={() => (
           <Text
-            as="span"
             data-tooltip-id="global"
             data-tooltip-content={_({
               id: "GdhD7H",

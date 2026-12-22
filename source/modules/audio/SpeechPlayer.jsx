@@ -52,7 +52,7 @@ let useOpenAISpeechModel = LocalState("useOpenAISpeechModel");
 let useOpenAISpeechSpeed = LocalState("useOpenAISpeechSpeed");
 import { OpenAISpeechPlayer } from "./SpeechPlayerParts/OpenAISpeechPlayer.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { RedBlock } from "../components/common/RedBlock.jsx";
 import { Text } from "../components/ui/Text.jsx";
 let useSpeechSource = LocalState("useSpeechSource");
 let useElevenAPIKey2 = LocalState("useElevenAPIKey");
@@ -158,12 +158,13 @@ let SpeechPlayer = React.forwardRef(function (
   }));
   return (
     <Stack
-      layout="wrap"
+      layout="row"
       align="center"
       justify="start"
       gap="2"
+      wrapItems
       fullWidth
-      className="group"
+      group
     >
       {flag ? null : (
         <button
@@ -212,23 +213,18 @@ let SpeechPlayer = React.forwardRef(function (
           useOrgEndpoint={isOrgAdmin}
         />
       ) : null}
-      {state ? <div className="text-red-500">{state}</div> : null}
+      {state ? <RedBlock>{state}</RedBlock> : null}
       {onSettingClick ? (
-        <Button
+        <button
           data-element-id="audio-control-settings-button"
           onClick={onSettingClick}
-          variant="menu"
-          slateOutline
-          rounded="lg"
-          layout="inlineCenter"
-          box="9"
-          className="focus-visible:outline-offset-4 group-hover:inline-flex sm:hidden"
+          className="dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 hover:bg-slate-900/20 active:bg-slate-900/25 focus-visible:outline-offset-4 focus-visible:outline-slate-500 text-slate-900 w-9 h-9 rounded-lg inline-flex group-hover:inline-flex items-center justify-center sm:hidden"
         >
-          <Text as="span" srOnly>
+          <Text srOnly>
             <Trans id="Tz0i8g" />
           </Text>
           <SettingsGearIcon className="w-5 h-5" />
-        </Button>
+        </button>
       ) : null}
     </Stack>
   );

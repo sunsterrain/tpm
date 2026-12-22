@@ -115,7 +115,7 @@ function AttachmentBlobUrlHook({
           <WarningTriangleIcon className="w-5 h-5 text-red-500" />
         </div>
         <Stack layout="column">
-          <Stack layout="column" align="start" className="max-w-[300px]">
+          <div className="flex items-start flex-col max-w-[300px]">
             <div className="dark:text-white text-slate-900 text-sm font-medium leading-5 truncate">
               {attachment.metadata?.name ? (
                 <span>{attachment.metadata?.name}</span>
@@ -128,7 +128,7 @@ function AttachmentBlobUrlHook({
             <div className="dark:text-white text-slate-900 text-xs leading-tight">
               <Trans id="_p3htb" />
             </div>
-          </Stack>
+          </div>
         </Stack>
       </div>
     </div>

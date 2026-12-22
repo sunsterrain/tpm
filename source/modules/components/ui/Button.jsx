@@ -1,4 +1,4 @@
-import { cx } from "./cx.js";
+import { ordered } from "./ordered.js";
 const VARIANT = {
   card: "bg-white border border-gray-200 dark:bg-zinc-800 dark:border-zinc-600 dark:hover:text-white hover:shadow-md hover:text-black shadow-sm text-gray-500",
   danger:
@@ -99,72 +99,36 @@ const POSITION = {
   absolute: "absolute",
   relative: "relative",
 };
-export function Button({
-  variant,
-  mutedWhenDisabled,
-  slateOutline,
-  menuFocus,
-  rounded,
-  weight,
-  layout,
-  gap,
-  fullWidth,
-  focusRing,
-  transition,
-  scale,
-  padding,
-  box,
-  align,
-  cursor,
-  wrap,
-  truncate,
-  noShrink,
-  position,
-  antialiased,
-  border,
-  overflowHidden,
-  outlineOffset,
-  disabledCursor,
-  grow,
-  ring,
-  className,
-  ...props
-}) {
-  return (
-    <button
-      className={cx(
-        VARIANT[variant],
-        mutedWhenDisabled &&
-          "dark:disabled:text-neutral-500 disabled:text-neutral-400",
-        slateOutline && "focus-visible:outline-slate-500",
-        menuFocus &&
-          "data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20",
-        ROUNDED[rounded],
-        WEIGHT[weight],
-        LAYOUT[layout],
-        GAP[gap],
-        fullWidth && "w-full",
-        focusRing && "focus:outline-none focus:ring-2 focus:ring-offset-2",
-        TRANSITION[transition],
-        SCALE[scale],
-        PADDING[padding],
-        BOX[box],
-        ALIGN[align],
-        CURSOR[cursor],
-        WRAP[wrap],
-        truncate && "truncate",
-        noShrink && "shrink-0",
-        POSITION[position],
-        antialiased && "antialiased",
-        border && "border",
-        overflowHidden && "overflow-hidden",
-        outlineOffset && "focus-visible:outline-offset-2",
-        disabledCursor && "disabled:cursor-default",
-        grow && "flex-1",
-        ring && "focus-visible:outline",
-        className,
-      )}
-      {...props}
-    />
-  );
+const AXES = {
+  variant: VARIANT,
+  mutedWhenDisabled: "dark:disabled:text-neutral-500 disabled:text-neutral-400",
+  slateOutline: "focus-visible:outline-slate-500",
+  menuFocus: "data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20",
+  rounded: ROUNDED,
+  weight: WEIGHT,
+  layout: LAYOUT,
+  gap: GAP,
+  fullWidth: "w-full",
+  focusRing: "focus:outline-none focus:ring-2 focus:ring-offset-2",
+  transition: TRANSITION,
+  scale: SCALE,
+  padding: PADDING,
+  box: BOX,
+  align: ALIGN,
+  cursor: CURSOR,
+  wrap: WRAP,
+  truncate: "truncate",
+  noShrink: "shrink-0",
+  position: POSITION,
+  antialiased: "antialiased",
+  border: "border",
+  overflowHidden: "overflow-hidden",
+  outlineOffset: "focus-visible:outline-offset-2",
+  disabledCursor: "disabled:cursor-default",
+  grow: "flex-1",
+  ring: "focus-visible:outline",
+};
+export function Button({ ...props }) {
+  const { className, rest } = ordered(props, AXES);
+  return <button className={className} {...rest} />;
 }

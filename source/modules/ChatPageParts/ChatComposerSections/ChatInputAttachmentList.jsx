@@ -81,9 +81,9 @@ export function ChatInputAttachmentList({
                 (<Trans id="cO9-2L" />)
               </button>
             </Stack>
-            <div className="text-sm font-normal leading-5">
+            <Stack textSize="sm" weight="normal" className="leading-5">
               <Trans id="7fH3I5" />
-            </div>
+            </Stack>
           </Stack>
         </div>
       ) : null}

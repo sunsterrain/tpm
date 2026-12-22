@@ -26,7 +26,7 @@ export function ThinkingBlockView({
         }}
         className="text-sm text-gray-500 italic inline-flex items-center gap-1 cursor-pointer"
       >
-        <Text as="span" layout="rowStart" gap="2" className="hover:underline">
+        <Text className="hover:underline" layout="rowStart" gap="2">
           {durationSeconds ? (
             <span>
               <Trans

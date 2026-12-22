@@ -59,16 +59,16 @@ export function ChatLimitsDialog({
       setOpen={setOpen}
       showCloseButton={true}
     >
-      <Text as="h2" scale="xl" weight="bold" layout="center">
+      <Text as="h2" layout="center" scale="xl" weight="bold">
         <Trans id="6BDqha" />
       </Text>
-      <div className="space-y-8 mt-4">
+      <Stack space="8" mt="4">
         {flag ? (
           <Stack layout="row" justify="center">
             <LoadingSpinner />
           </Stack>
         ) : flag2 ? (
-          <Text as="p" tone="error" layout="center">
+          <Text as="p" layout="center" tone="error">
             {flag2}
           </Text>
         ) : 0 === items.length ? (
@@ -77,7 +77,7 @@ export function ChatLimitsDialog({
           </Text>
         ) : (
           <div>
-            <ul className="list-disc space-y-2 px-4 mt-4">
+            <Stack as="ul" className="list-disc" space="2" px="4" mt="4">
               {items.map((item, index) =>
                 item.limitBy === LIMIT_RULE_TYPE.MESSAGES_BY_TIME ? (
                   <li key={index}>
@@ -229,10 +229,10 @@ export function ChatLimitsDialog({
                   </li>
                 ) : null,
               )}
-            </ul>
+            </Stack>
           </div>
         )}
-      </div>
+      </Stack>
     </AppDialog>
   );
 }

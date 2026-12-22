@@ -37,8 +37,8 @@ import { SettingsShortcutsKeySelectView } from "./SettingsShortcutsKeySelectView
 import { SettingsMcpSetupButtonView } from "./SettingsMcpSetupButtonView.jsx";
 import { SettingsPanelView } from "./SettingsPanelView.jsx";
 import { SettingsExtensionsLearnMoreLinkView } from "./SettingsExtensionsLearnMoreLinkView.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Button } from "../components/ui/Button.jsx";
 export function UserDataStoreRefOnStartChangeApparanceSettingsView({
   userDataStoreRef,
   onStartChangeApparanceSettings,
@@ -93,23 +93,14 @@ export function UserDataStoreRefOnStartChangeApparanceSettingsView({
                   onViewArchivedChats={onViewArchivedChats}
                 />
                 {showManageSharedLinks ? (
-                  <div className="my-4">
+                  <Stack my="4">
                     <Text as="h3" scale="xl" weight="bold">
                       <Trans id="xMp08Q" />
                     </Text>
-                    <Button
+                    <button
                       data-element-id="settings-data-manage-shared-links-button"
                       type="button"
-                      variant="primary"
-                      rounded="md"
-                      weight="medium"
-                      layout="inlineRow"
-                      focusRing
-                      transition="colors"
-                      scale="sm"
-                      padding="mini"
-                      disabledCursor
-                      className="mt-2"
+                      className="mt-2 inline-flex items-center px-2 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors"
                       onClick={onOpenManageSharedLinks}
                     >
                       <ShareOutlineIcon
@@ -119,8 +110,8 @@ export function UserDataStoreRefOnStartChangeApparanceSettingsView({
                       <span>
                         <Trans id="2Q43sq" />
                       </span>
-                    </Button>
-                  </div>
+                    </button>
+                  </Stack>
                 ) : null}
                 <StorageStatsReportToggleButtonView />
               </div>

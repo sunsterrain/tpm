@@ -1,3 +1,4 @@
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function ChatBubbleIcon({
   className = "",
   width = "18px",
@@ -5,14 +6,13 @@ export function ChatBubbleIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       {...rest}
       viewBox="0 0 18 18"
       fill="none"
-      xmlns="http://www.w3.org/2000/svg"
     >
       <path
         fillRule="evenodd"
@@ -32,6 +32,6 @@ export function ChatBubbleIcon({
         d="M12.5 9.99686C11.948 9.99686 11.5 9.54802 11.5 8.99721C11.5 8.4464 11.948 7.99756 12.5 7.99756C13.052 7.99756 13.5 8.4464 13.5 8.99721C13.5 9.54802 13.052 9.99686 12.5 9.99686Z"
         fill="currentColor"
       />
-    </svg>
+    </SvgIcon>
   );
 }

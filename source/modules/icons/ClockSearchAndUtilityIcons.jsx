@@ -1,5 +1,7 @@
 import "react/jsx-runtime";
 import "react";
+import { StrokePath } from "../components/ui/StrokePath.jsx";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function ClockSearchAndUtilityIcons({
   fill = "currentColor",
   secondaryfill,
@@ -9,13 +11,7 @@ export function ClockSearchAndUtilityIcons({
 }) {
   secondaryfill = secondaryfill || fill;
   return (
-    <svg
-      height={height}
-      width={width}
-      viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
-      {...rest}
-    >
+    <SvgIcon height={height} width={width} viewBox="0 0 18 18" {...rest}>
       <g fill={fill}>
         <polyline
           fill="none"
@@ -25,13 +21,9 @@ export function ClockSearchAndUtilityIcons({
           strokeLinejoin="round"
           strokeWidth="1.5"
         />
-        <path
+        <StrokePath
           d="M9,1.75c4.004,0,7.25,3.246,7.25,7.25s-3.246,7.25-7.25,7.25"
-          fill="none"
           stroke={fill}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
         />
         <circle cx="3.873" cy="14.127" fill={fill} r=".75" stroke="none" />
         <circle cx="1.75" cy="9" fill={fill} r=".75" stroke="none" />
@@ -41,7 +33,7 @@ export function ClockSearchAndUtilityIcons({
         <circle cx="2.302" cy="6.226" fill={fill} r=".75" stroke="none" />
         <circle cx="6.226" cy="2.302" fill={fill} r=".75" stroke="none" />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 function ShareIcon({
@@ -51,12 +43,11 @@ function ShareIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
@@ -113,7 +104,7 @@ function ShareIcon({
           strokeWidth="1.5"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 function EraserIcon({
@@ -123,12 +114,11 @@ function EraserIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g
@@ -142,16 +132,15 @@ function EraserIcon({
         <path d="M5.876,15.25l-3.402-3.402c-.586-.586-.586-1.536,0-2.121L9.692,2.51c.586-.586,1.536-.586,2.121,0l3.712,3.712c.586,.586,.586,1.536,0,2.121l-6.906,6.907h-2.744Z" />
         <line x1="6.083" y1="6.118" x2="11.917" y2="11.952" />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 function StackedCopyIcon(props) {
   return (
-    <svg
+    <SvgIcon
       height="24"
       width="24"
       viewBox="0 0 24 24"
-      xmlns="http://www.w3.org/2000/svg"
       className={props.className}
     >
       <g fill="currentColor" strokeLinecap="round" strokeLinejoin="round">
@@ -174,7 +163,7 @@ function StackedCopyIcon(props) {
           strokeWidth="2"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 function LightbulbIcon(props) {
@@ -183,12 +172,11 @@ function LightbulbIcon(props) {
     width = props.width || "1em",
     height = props.height || "1em";
   return (
-    <svg
+    <SvgIcon
       className={props.className}
       height={height}
       width={width}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
     >
       <g fill={fill}>
         <line
@@ -202,16 +190,12 @@ function LightbulbIcon(props) {
           y1="13.25"
           y2="13.25"
         />
-        <path
+        <StrokePath
           d="M14,6.75c0-3.113-2.846-5.562-6.078-4.887-1.932,.403-3.475,1.993-3.834,3.933-.434,2.344,.771,4.459,2.662,5.415v3.039c0,1.105,.895,2,2,2h.5c1.105,0,2-.895,2-2v-3.039c1.63-.824,2.75-2.51,2.75-4.461Z"
-          fill="none"
           stroke={fill}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 function ChecklistIcon({
@@ -221,12 +205,11 @@ function ChecklistIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
@@ -235,7 +218,7 @@ function ChecklistIcon({
         <path d="M6.406,2.126l-2.877,3.74-.755-.755c-.293-.293-.768-.293-1.061,0s-.293,.768,0,1.061l1.359,1.359c.141,.141,.332,.22,.53,.22,.016,0,.032,0,.049-.001,.215-.014,.414-.12,.545-.291L7.594,3.041c.253-.329,.191-.799-.137-1.052-.33-.253-.799-.191-1.052,.137Z" />
         <rect x="1.5" y={10} width={6} height={6} rx="1.75" ry="1.75" />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 function SearchIcon({
@@ -245,12 +228,11 @@ function SearchIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
@@ -276,7 +258,7 @@ function SearchIcon({
           strokeWidth="1.5"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 export { ShareIcon };

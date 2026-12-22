@@ -19,7 +19,6 @@ import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Button } from "../components/ui/Button.jsx";
 export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
   let callback = OrganizationUsageMetricsHook(),
     [items, callback2] = SyncResponseParser(null),
@@ -103,21 +102,26 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
         }
       }}
     >
-      <Stack layout="column" gap="2" className="antialiased">
+      <Stack antialiased layout="column" gap="2">
         {matches ? (
-          <p className="text-center text-red-600 dark:text-red-500 py-4">
+          <Text
+            as="p"
+            layout="center"
+            className="text-red-600 dark:text-red-500"
+            py="4"
+          >
             <Trans id="m1DS6L" />
-          </p>
+          </Text>
         ) : items2?.length < 1 ? (
-          <Text as="p" tone="body" scale="sm" layout="center" className="p-4">
+          <Text as="p" scale="sm" layout="center" tone="body" padding="4">
             <Trans id="10ZdnN" />
           </Text>
         ) : (
           <ReactJsxRuntime.Fragment>
             <Stack
+              fullWidth
               layout="inline"
               align="center"
-              fullWidth
               position="relative"
               className="h-[44px]"
             >
@@ -147,7 +151,7 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
                 aria-hidden="true"
               />
             </Stack>
-            <div className="custom-scrollbar h-48 overflow-auto">
+            <Stack scrollbar className="h-48" overflow="auto">
               <ComboboxOptions
                 data-element-id="prompt-library-combobox-list"
                 as="div"
@@ -181,29 +185,44 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
                         key={item.id}
                       >
                         <Stack
+                          group
                           layout="row"
                           align="center"
                           justify="between"
                           gap="2"
-                          className="group"
                         >
                           <Stack
+                            padding="2"
+                            truncate
                             layout="row"
                             align="center"
                             justify="start"
+                            textAlign="start"
                             gap="2"
-                            padding="2"
-                            className="truncate text-start"
                           >
-                            <div className="text-slate-900 dark:text-white text-base font-normal leading-normal flex-shrink-0 truncate w-fit">
+                            <Stack
+                              className="text-slate-900 dark:text-white"
+                              textSize="base"
+                              weight="normal"
+                              extraClassName="leading-normal"
+                              shrinkNone
+                              truncate
+                              fitWidth
+                            >
                               {item.title}
-                            </div>
-                            <div className="text-xs text-slate-600 dark:text-slate-400 font-normal truncate w-full">
+                            </Stack>
+                            <Stack
+                              textSize="xs"
+                              className="text-slate-600 dark:text-slate-400"
+                              weight="normal"
+                              truncate
+                              fullWidth
+                            >
                               {item.description}
-                            </div>
+                            </Stack>
                           </Stack>
                           <div className="group-hover:opacity-100 opacity-100 sm:opacity-0 p-1">
-                            <Button
+                            <button
                               data-element-id="prompt-library-combobox-preview-button"
                               data-element-key={item.id}
                               onClick={(event) => {
@@ -213,22 +232,11 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
                               onPointerDown={(event) => {
                                 event.preventDefault();
                               }}
-                              variant="menu"
-                              mutedWhenDisabled
-                              slateOutline
-                              rounded="lg"
-                              layout="inlineCenter"
-                              gap="1.5"
-                              transition="colors"
-                              scale="xs"
-                              padding="iconMd"
-                              align="center"
-                              antialiased
-                              outlineOffset
+                              className="text-xs antialiased p-2 gap-1.5 text-center transition-colors dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 text-slate-900 dark:text-white rounded-lg inline-flex justify-center items-center"
                             >
                               <EyeIcon className="w-4 h-4 shrink-0" />
                               <Trans id="rdUucN" />
-                            </Button>
+                            </button>
                           </div>
                         </Stack>
                       </ComboboxOption>
@@ -236,7 +244,7 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
                   </div>
                 )}
               </ComboboxOptions>
-            </div>
+            </Stack>
           </ReactJsxRuntime.Fragment>
         )}
       </Stack>

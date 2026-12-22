@@ -59,20 +59,32 @@ export function createStorageErrorNotice() {
       return this.state.hasError ? (
         this.state.storageQuotaExceeded ? (
           <Stack
-            layout="column"
-            align="center"
-            gap="4"
             padding="4"
-            className="min-h-screen max-w-4xl mx-auto"
+            className="min-h-screen max-w-4xl"
+            mx="auto"
+            layout="row"
+            align="center"
+            extraClassName="flex-col"
+            gap="4"
           >
             <div className="text-5xl">📦</div>
-            <div className="text-xl text-center font-semibold text-red-600">
+            <Stack
+              textSize="xl"
+              textAlign="center"
+              weight="semibold"
+              className="text-red-600"
+            >
               {i18n._({
                 id: "I95uOr",
               })}
-            </div>
+            </Stack>
             <div className="text-start w-full bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded p-3 text-sm text-yellow-900 dark:text-yellow-100">
-              <div className="mt-1 text-xs text-yellow-800 dark:text-yellow-200 space-y-2">
+              <Stack
+                mt="1"
+                textSize="xs"
+                className="text-yellow-800 dark:text-yellow-200"
+                space="2"
+              >
                 <p>
                   {i18n._({
                     id: "nIDxP7",
@@ -95,7 +107,7 @@ export function createStorageErrorNotice() {
                     })}
                   </li>
                 </ol>
-              </div>
+              </Stack>
             </div>
             <Stack fullWidth>
               <StorageDebug />
@@ -103,11 +115,12 @@ export function createStorageErrorNotice() {
           </Stack>
         ) : (
           <Stack
-            layout="column"
-            align="center"
-            justify="center"
             padding="4"
             className="min-h-screen"
+            layout="row"
+            align="center"
+            justify="center"
+            extraClassName="flex-col"
           >
             <div className="text-7xl">💥</div>
             <div className="text-red-500 font-semibold ">

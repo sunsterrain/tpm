@@ -55,11 +55,16 @@ export function ModelsTabContent({
   customModel,
 }) {
   return (
-    <div
+    <Stack
       data-element-id="models-tab-content"
-      className="@container pt-6 pb-4 px-4 h-[calc(100svh-var(--workspace-height))] sm:h-[100svh] overflow-auto"
+      container
+      pt="6"
+      pb="4"
+      px="4"
+      className="h-[calc(100svh-var(--workspace-height))] sm:h-[100svh]"
+      overflow="auto"
     >
-      <Stack layout="column" gap="4" className="sm:h-full">
+      <Stack gap="4" layout="column" className="sm:h-full">
         <Stack space="2">
           <div>
             <Stack
@@ -100,7 +105,13 @@ export function ModelsTabContent({
           />
         </Stack>
         {selectedTab?.id === "model-list" ? (
-          <div className="flex flex-col lg:flex-row flex-grow gap-6 min-h-0 w-full">
+          <Stack
+            layout="column"
+            className="lg:flex-row flex-grow"
+            gap="6"
+            minHeightZero
+            fullWidth
+          >
             {selectedModelID ? (
               <ThemedButton
                 data-element-id="models-back-button"
@@ -138,7 +149,13 @@ export function ModelsTabContent({
                 />
               </aside>
             )}
-            <div className="flex gap-6 flex-grow min-h-0 w-full">
+            <Stack
+              layout="row"
+              gap="6"
+              className="flex-grow"
+              minHeightZero
+              fullWidth
+            >
               <div
                 className={joinClassNames(
                   selectedModelID ? "@[780px]:flex hidden" : "",
@@ -325,17 +342,31 @@ export function ModelsTabContent({
                   key={selectedModelID}
                 />
               ) : (
-                <div className="hidden @[780px]:flex flex-col items-center justify-center gap-2 w-full mx-auto">
+                <Stack
+                  hidden
+                  className="@[780px]:flex flex-col"
+                  align="center"
+                  justify="center"
+                  gap="2"
+                  fullWidth
+                  mx="auto"
+                >
                   <div className="w-20 aspect-square dark:opacity-80">
                     <img src="/assets/modellist-icon.webp" />
                   </div>
-                  <Text as="p" tone="soft" scale="xs" className="antialiased">
+                  <Text
+                    as="p"
+                    className="text-slate-500"
+                    scale="xs"
+                    antialiased
+                    extraClassName="dark:text-slate-400"
+                  >
                     <Trans id="yJwuqX" />
                   </Text>
-                </div>
+                </Stack>
               )}
-            </div>
-          </div>
+            </Stack>
+          </Stack>
         ) : null}
         {selectedTab?.id !== "api-keys" || value2 ? null : (
           <div className="max-w-3xl">
@@ -401,6 +432,6 @@ export function ModelsTabContent({
           </div>
         ) : null}
       </AppDialog>
-    </div>
+    </Stack>
   );
 }

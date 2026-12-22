@@ -13,8 +13,8 @@ import { i18n } from "@lingui/core";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { Button } from "../../components/ui/Button.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 export function SendControls({
   loading,
   edittingIndex,
@@ -51,26 +51,20 @@ export function SendControls({
         </ThemedButton>
       ) : null}
       {inert ? (
-        <Stack layout="inline" align="stretch" className="rounded-md">
-          <Button
+        <Stack layout="inline" rounded="md" align="stretch">
+          <button
             type="button"
             disabled={true}
             data-element-id="send-button"
-            weight="medium"
-            layout="inlineCenter"
-            gap="1.5"
-            scale="sm"
-            padding="narrow"
-            antialiased
-            className="h-9 rounded-s-lg leading-5 text-slate-600 dark:text-slate-300 sm:px-3.5"
+            className="antialiased inline-flex h-9 items-center justify-center gap-1.5 rounded-s-lg px-3 text-sm font-medium leading-5 text-slate-600 dark:text-slate-300 sm:px-3.5"
           >
             <LoadingSpinner aria-hidden="true" className="h-4 w-4 shrink-0" />
             <span role="status">
               <Trans id="GxkJXS" />
               <span className="ms-1 tabular-nums">{aD2}%</span>
             </span>
-          </Button>
-          <Button
+          </button>
+          <button
             type="button"
             aria-label={i18n._({
               id: "dEgA5A",
@@ -84,21 +78,10 @@ export function SendControls({
               aF2();
               requestAnimationFrame(() => rL2(true));
             }}
-            slateOutline
-            rounded="lg"
-            weight="semibold"
-            layout="inlineCenter"
-            gap="1.5"
-            transition="colors"
-            scale="sm"
-            box="9"
-            align="center"
-            antialiased
-            outlineOffset
-            className="leading-5 rounded-s-none !px-0 aspect-square border-s border-slate-300 text-slate-600 hover:bg-black/5 active:bg-black/10 dark:border-neutral-700 dark:text-slate-300 dark:hover:bg-white/10 dark:active:bg-white/15 dark:focus-visible:outline-slate-400"
+            className="antialiased h-9 rounded-lg justify-center items-center gap-1.5 inline-flex text-center text-sm font-semibold leading-5 focus-visible:outline-offset-2 transition-colors rounded-s-none !px-0 w-9 aspect-square border-s border-slate-300 text-slate-600 hover:bg-black/5 active:bg-black/10 focus-visible:outline-slate-500 dark:border-neutral-700 dark:text-slate-300 dark:hover:bg-white/10 dark:active:bg-white/15 dark:focus-visible:outline-slate-400"
           >
             <CloseIcon aria-hidden="true" className="h-4 w-4" />
-          </Button>
+          </button>
         </Stack>
       ) : loading ? (
         dF2 && -1 === edittingIndex && lF2 ? (
@@ -115,7 +98,7 @@ export function SendControls({
         ) : null
       ) : edittingIndex > -1 || dF2 ? (
         <div>
-          <Stack layout="inline" align="stretch" className="rounded-md">
+          <Stack layout="inline" rounded="md" align="stretch">
             <ThemedButton
               size="compact"
               onClick={value}
@@ -155,7 +138,7 @@ export function SendControls({
                   disabled={!dF2 || inert}
                   className="data-[open]:bg-blue-800 rounded-s-none !px-0 w-9 aspect-square border-s border-black/40 disabled:border-black/5"
                 >
-                  <Text as="span" srOnly>
+                  <Text srOnly>
                     <Trans id="aR3Jrq" />
                   </Text>
                   <ChevronUpIcon aria-hidden="true" className="h-5 w-5" />
@@ -195,15 +178,16 @@ export function SendControls({
                             return list;
                           });
                         }}
+                        antialiased
+                        padding="iconMd"
+                        className="text-slate-900 dark:text-white"
                         rounded="lg"
+                        scale="sm"
                         weight="normal"
+                        extraClassName="leading-5 data-[focus]:bg-slate-100 dark:data-[focus]:bg-white/20 dark:active:bg-white/25"
+                        fullWidth
                         layout="rowStart"
                         gap="2"
-                        fullWidth
-                        scale="sm"
-                        padding="iconMd"
-                        antialiased
-                        className="text-slate-900 dark:text-white leading-5 data-[focus]:bg-slate-100 dark:data-[focus]:bg-white/20 dark:active:bg-white/25"
                       >
                         <span>
                           <Trans id="RQWuCs" />

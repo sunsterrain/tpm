@@ -63,14 +63,14 @@ export function ProviderSettingsCardEditButtonView({
       ) : null,
     value2 =
       loading && !editing ? (
-        <Stack layout="row" align="center" justify="center" className="h-9 w-9">
+        <Stack layout="row" className="h-9 w-9" align="center" justify="center">
           <LoadingSpinner width={20} height={20} />
         </Stack>
       ) : (
         value
       ),
     value3 = (
-      <Stack space="2" grow minZero>
+      <Stack minZero grow space="2">
         {requiredSettings.map((requiredSetting, index) => (
           <ProviderSettingsSecretEditButtonView
             provider={provider}
@@ -90,7 +90,7 @@ export function ProviderSettingsCardEditButtonView({
     ),
     value4 =
       matches || value ? (
-        <Stack layout="row" align="center" gap="1" noShrink>
+        <Stack layout="row" noShrink align="center" gap="1">
           {matches ? (
             <button
               data-element-id="provider-settings-card-edit-button"
@@ -141,16 +141,16 @@ export function ProviderSettingsCardEditButtonView({
           {"popup" === variant ? (
             <FieldLabel
               htmlFor={htmlFor}
+              className="min-w-0"
+              truncate
               scale="sm"
               weight="semibold"
-              truncate
-              className="min-w-0"
             >
               {handleI18nText({
                 i18n,
                 text: requiredSettings[0]?.label,
               })}{" "}
-              <Text as="span" tone="error" aria-hidden="true">
+              <Text tone="error" aria-hidden="true">
                 *
               </Text>
             </FieldLabel>
@@ -162,10 +162,10 @@ export function ProviderSettingsCardEditButtonView({
               />
               <FieldLabel
                 htmlFor={htmlFor}
+                className="min-w-0"
+                truncate
                 scale="sm"
                 weight="semibold"
-                truncate
-                className="min-w-0"
               >
                 {provider.title}
               </FieldLabel>
@@ -193,7 +193,7 @@ export function ProviderSettingsCardEditButtonView({
             <div className="ms-auto shrink-0 md:hidden">{value2}</div>
           ) : null}
         </div>
-        <Stack layout="row" align="center" gap="2" grow minZero>
+        <Stack layout="row" minZero grow align="center" gap="2">
           {value3}
           {value4}
         </Stack>

@@ -138,13 +138,7 @@ export function ModelDetails({
       .filter(Boolean);
   if (flag3)
     return (
-      <Stack
-        layout="row"
-        align="center"
-        justify="center"
-        fullWidth
-        className="h-full"
-      >
+      <Stack fullWidth layout="row" align="center" justify="center" fullHeight>
         <LoadingSpinner />
       </Stack>
     );

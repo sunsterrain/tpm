@@ -1,6 +1,7 @@
 import { AppDialog } from "../../Dialog.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { Trans } from "@lingui/react";
+import { Stack } from "../../components/ui/Stack.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
 export function KbWelcomeDialogView({ open, setOpen, onGotoKBClicked }) {
   return (
@@ -11,13 +12,7 @@ export function KbWelcomeDialogView({ open, setOpen, onGotoKBClicked }) {
       showCloseButton={false}
       wide={true}
     >
-      <Text
-        as="h2"
-        scale="xl"
-        weight="semibold"
-        layout="center"
-        className="mb-4"
-      >
+      <Text as="h2" layout="center" scale="xl" weight="semibold" mb="4">
         <Trans id="hFjdEL" />
       </Text>
       <img
@@ -28,12 +23,12 @@ export function KbWelcomeDialogView({ open, setOpen, onGotoKBClicked }) {
         src="/assets/search-kb-demo-dark.png"
         className="hidden dark:block w-full aspect-[1623/690]"
       />
-      <div className="max-w-xl mx-auto text-center text-sm">
-        <div className="my-4 text-gray-500 space-y-2">
+      <Stack className="max-w-xl" mx="auto" textAlign="center" textSize="sm">
+        <Stack my="4" className="text-gray-500" space="2">
           <div>
             <Trans id="WKTsgj" />
           </div>
-        </div>
+        </Stack>
         <ThemedButton
           data-element-id="kb-welcome-open-kb-button"
           onClick={() => {
@@ -46,7 +41,7 @@ export function KbWelcomeDialogView({ open, setOpen, onGotoKBClicked }) {
             <Trans id="KblLWf" />
           </span>
         </ThemedButton>
-      </div>
+      </Stack>
     </AppDialog>
   );
 }

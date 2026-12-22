@@ -1,7 +1,7 @@
 import { Trans } from "@lingui/react";
 import { PencilFilledIcon, joinClassNames4 } from "../../ChatPage.jsx";
-import { CaretDownIcon } from "../../icons/ReactIconsMediumPack.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { CaretDownIcon } from "../../icons/ReactIconsMediumPack.jsx";
 import { isChatFeatureEnabled } from "../../ChatUtilities.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { InputRow } from "./InputRow.jsx";
@@ -129,12 +129,23 @@ export function ChatSpaceEndPart({
         )}
       >
         {isDragActive ? (
-          <div className="border-dashed border-2 border-gray-500 rounded-lg p-4 text-center text-gray-500 font-medium flex items-center justify-center gap-2">
+          <Stack
+            className="border-dashed border-2 border-gray-500"
+            rounded="lg"
+            padding="4"
+            textAlign="center"
+            extraClassName="text-gray-500"
+            weight="medium"
+            layout="row"
+            align="center"
+            justify="center"
+            gap="2"
+          >
             <CaretDownIcon className="w-6 h-6 animate-bounce" />
             <span>
               <Trans id="jZbL7w" />
             </span>
-          </div>
+          </Stack>
         ) : null}
         <Stack data-element-id="message-input" fullWidth>
           <InputRow
@@ -243,7 +254,7 @@ export function ChatSpaceEndPart({
           let match = text7.match(/{{(.*?)}}/g);
           return !!match && !!(match.length > 1);
         })(content) ? (
-          <Stack padding="2" textSize="xs">
+          <Stack textSize="xs" padding="2">
             {"💡"} <Trans id="PeRQRx" />
           </Stack>
         ) : null}
@@ -252,11 +263,14 @@ export function ChatSpaceEndPart({
       footerMessage ||
       isChatFeatureEnabled("showUsageLimitsMessage", chatFeatures) ? (
         <Stack
-          layout="wrap"
+          layout="row"
           align="center"
           justify="center"
+          wrapItems
+          className="text-gray-500"
           gap="2"
-          className="text-gray-500 px-4 pb-2"
+          px="4"
+          pb="2"
         >
           {isMissing10 && value22 ? (
             <Stack textSize="xs" textAlign="center">
@@ -269,7 +283,7 @@ export function ChatSpaceEndPart({
             </Stack>
           ) : isChatFeatureEnabled("showUsageLimitsMessage", chatFeatures) &&
             hasUsageLimits ? (
-            <Text as="span" scale="xs" layout="center">
+            <Text scale="xs" layout="center">
               <Trans
                 id="SaOL3y"
                 components={{

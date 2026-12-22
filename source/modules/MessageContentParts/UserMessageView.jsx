@@ -23,15 +23,17 @@ export function UserMessageView({ content, isEditting, fontSize }) {
       ? content.find((item) => "text" === item.type)?.text
       : content.trim() || "";
   return (
-    <Stack layout="column" align="start" fullWidth className="min-h-8">
+    <Stack layout="row" align="start" className="min-h-8 flex-col" fullWidth>
       {items.length ? (
         <Stack
-          layout="column"
+          mt="1"
+          layout="row"
           align="start"
           justify="start"
+          className="flex-col"
           gap="2"
+          mb="2"
           fullWidth
-          className="mt-1 mb-2"
         >
           {items.map((item, index) => (
             <BlockAllowPreviewView

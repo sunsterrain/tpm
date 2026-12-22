@@ -42,7 +42,7 @@ function PluginOAuthCredentialsForm({
         {getCallbackURL ? (
           <Stack layout="column" gap="2">
             <div>
-              <FieldLabel scale="sm" weight="medium" layout="block" leading="6">
+              <FieldLabel layout="block" scale="sm" weight="medium" leading="6">
                 <Trans id="cPsPnt" />
               </FieldLabel>
               <MutedCaptionBlock>
@@ -60,7 +60,7 @@ function PluginOAuthCredentialsForm({
         ) : null}
         <Stack layout="column" gap="2">
           <div>
-            <FieldLabel scale="sm" weight="medium" layout="block" leading="6">
+            <FieldLabel layout="block" scale="sm" weight="medium" leading="6">
               <Trans id="FHJMtd" />
             </FieldLabel>
             <MutedCaptionBlock>
@@ -83,7 +83,7 @@ function PluginOAuthCredentialsForm({
         </Stack>
         <Stack layout="column" gap="2">
           <div>
-            <FieldLabel scale="sm" weight="medium" layout="block" leading="6">
+            <FieldLabel layout="block" scale="sm" weight="medium" leading="6">
               <Trans id="EAEmSC" />
             </FieldLabel>
             <MutedCaptionBlock>
@@ -204,12 +204,11 @@ let documentFormatFeatures = [
       ...rest
     }) {
       return (
-        <svg
+        <SvgIcon
           className={className}
           width={width}
           height={height}
           viewBox="0 0 18 18"
-          xmlns="http://www.w3.org/2000/svg"
           {...rest}
         >
           <g fill="currentColor">
@@ -272,7 +271,7 @@ let documentFormatFeatures = [
               y2="8.75"
             />
           </g>
-        </svg>
+        </SvgIcon>
       );
     },
     badges: ["pandas", "NumPy", "Matplotlib", "SQLite"],
@@ -296,6 +295,8 @@ import { PluginOAuthCredentialsFormView } from "./PluginOAuthCredentialsFormPart
 import { Stack } from "../components/ui/Stack.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { MutedCaptionBlock } from "../components/common/MutedCaptionBlock.jsx";
+import { ProseBlock } from "../components/common/ProseBlock.jsx";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 var ToolboxSection6 = ToolboxSection6Import;
 function PluginOverview({ plugin }) {
   let matches = plugin.uuid === ToolboxSection6.f.uuid,
@@ -306,11 +307,11 @@ function PluginOverview({ plugin }) {
     components = React.useMemo(
       () => ({
         table: ({ node, inline, className, children, ...rest }) => (
-          <div className="overflow-auto">
+          <Stack overflow="auto">
             <table className={className} {...rest}>
               {children}
             </table>
-          </div>
+          </Stack>
         ),
         a: ({ node, inline, className, children, ...rest }) => (
           <a
@@ -345,11 +346,11 @@ function PluginOverview({ plugin }) {
       {matches ? (
         <PluginOAuthCredentialsFormView />
       ) : (
-        <div className="prose prose-sm dark:prose-invert">
+        <ProseBlock>
           <MathRenderer remarkPlugins={remarkPlugins} components={components}>
             {plugin.overviewMarkdown}
           </MathRenderer>
-        </div>
+        </ProseBlock>
       )}
     </div>
   );

@@ -75,7 +75,7 @@ export function PluginsJsonDocsLinkView({
           />
         </div>
       </div>
-      <div className="mt-4">
+      <Stack mt="4">
         <ThemedButton
           data-element-id="plugins-json-github-import-button"
           theme="light-slate"
@@ -95,8 +95,8 @@ export function PluginsJsonDocsLinkView({
             }}
           />
         ) : null}
-      </div>
-      <div className="mt-4">
+      </Stack>
+      <Stack mt="4">
         <StyledTextarea
           dir="ltr"
           data-element-id="plugins-json-textarea"
@@ -110,9 +110,9 @@ export function PluginsJsonDocsLinkView({
           })}
           rows={10}
         />
-      </div>
+      </Stack>
       {value2 ? (
-        <div className="mt-4">
+        <Stack mt="4">
           <LabeledCheckbox
             data-element-id="plugins-json-test-http-action-checkbox"
             label={_({
@@ -129,10 +129,10 @@ export function PluginsJsonDocsLinkView({
               setIsChecked(checked);
             }}
           />
-        </div>
+        </Stack>
       ) : null}
       {value2 && isChecked && httpAction && !error ? (
-        <div className="mt-4">
+        <Stack mt="4">
           <PluginsActionVariablesDocsLinkView
             hideDetails={true}
             readOnly={true}
@@ -141,7 +141,7 @@ export function PluginsJsonDocsLinkView({
             testFunction={testFunction}
             variables={variables}
           />
-        </div>
+        </Stack>
       ) : null}
     </Stack>
   );

@@ -40,7 +40,7 @@ export const LandingSaleBannerButtonView = ({ onClick }) => {
         )}
       >
         {campaign ? (
-          <Text as="span" nowrap>
+          <Text nowrap>
             <span aria-hidden="true">{"🎉 "}</span>
             <SaleCouponButton campaign={campaign} />
             {" ·"}{" "}
@@ -50,7 +50,7 @@ export const LandingSaleBannerButtonView = ({ onClick }) => {
                 percentOff,
               }}
             />
-            <span className="hidden font-semibold text-white/90 sm:inline">
+            <Text hidden weight="semibold" className="text-white/90 sm:inline">
               {" "}
               <span aria-hidden="true">·</span>{" "}
               <Trans
@@ -59,7 +59,7 @@ export const LandingSaleBannerButtonView = ({ onClick }) => {
                   endDate,
                 }}
               />
-            </span>
+            </Text>
           </Text>
         ) : (
           <span>
@@ -70,7 +70,7 @@ export const LandingSaleBannerButtonView = ({ onClick }) => {
                 1: (
                   <span className="mx-1 text-white px-1 py-0.5 bg-red-600/90 rounded-lg" />
                 ),
-                2: <span className="inline-block" />,
+                2: <Text inlineBlock />,
               }}
             />
           </span>

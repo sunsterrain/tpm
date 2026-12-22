@@ -19,7 +19,7 @@ import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { RefreshIcon } from "../ChatStorage.jsx";
 import * as React from "react";
-import { Button } from "../components/ui/Button.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function ResponseTimestampButton({
   J: J10,
   showTimestamp,
@@ -65,7 +65,7 @@ export function ResponseTimestampButton({
                   zIndex: 1e3,
                 }}
               >
-                <div className="text-xs text-start">
+                <Stack textSize="xs" textAlign="start">
                   {message.createdAt && (
                     <div>
                       <Trans
@@ -86,7 +86,7 @@ export function ResponseTimestampButton({
                       />
                     </div>
                   )}
-                </div>
+                </Stack>
               </Tooltip>
               <button
                 data-element-id="response-timestamp-button"
@@ -108,7 +108,7 @@ export function ResponseTimestampButton({
           {isChatFeatureEnabled("actionButtons.regenerate", chatFeatures) &&
           showRegenerate &&
           onlyShowActions.includes("regenerate") ? (
-            <Button
+            <button
               type="button"
               aria-label={J10({
                 id: "MGQhyW",
@@ -122,21 +122,15 @@ export function ResponseTimestampButton({
               onClick={() => {
                 onRegenerateMessage?.(message);
               }}
-              rounded="lg"
-              layout="rowCenter"
-              transition="all"
-              box="9"
-              position="relative"
-              overflowHidden
-              className="group/canvas-btn text-slate-900 dark:text-white enabled:hover:bg-slate-900/20 enabled:active:bg-slate-900/25 dark:enabled:hover:bg-white/20 dark:enabled:active:bg-white/25 disabled:opacity-30"
+              className="group/canvas-btn relative w-9 h-9 rounded-lg text-slate-900 dark:text-white enabled:hover:bg-slate-900/20 enabled:active:bg-slate-900/25 dark:enabled:hover:bg-white/20 dark:enabled:active:bg-white/25 transition-all flex overflow-hidden items-center justify-center disabled:opacity-30"
             >
               <RefreshIcon className="w-5 h-5 shrink-0" />
-            </Button>
+            </button>
           ) : null}
           {isChatFeatureEnabled("messageActions.edit", chatFeatures) &&
           showEdit &&
           onlyShowActions.includes("edit") ? (
-            <Button
+            <button
               aria-label={J10({
                 id: "QjH-ZX",
               })}
@@ -154,15 +148,10 @@ export function ResponseTimestampButton({
               data-tooltip-place="top"
               onClick={() => onEditMessage(index)}
               disabled={editDisabled}
-              rounded="lg"
-              layout="rowCenter"
-              transition="all"
-              box="9"
-              overflowHidden
-              className="text-slate-900 dark:text-white enabled:hover:bg-slate-900/20 enabled:active:bg-slate-900/25 dark:enabled:hover:bg-white/20 dark:enabled:active:bg-white/25 disabled:opacity-30"
+              className="w-9 h-9 rounded-lg text-slate-900 dark:text-white enabled:hover:bg-slate-900/20  enabled:active:bg-slate-900/25 dark:enabled:hover:bg-white/20 dark:enabled:active:bg-white/25 transition-all flex overflow-hidden items-center justify-center disabled:opacity-30"
             >
               <EditPencilIcon className="w-5 h-5 shrink-0" />
-            </Button>
+            </button>
           ) : null}
           {isChatFeatureEnabled("messageActions.copy", chatFeatures) &&
           showCopy &&

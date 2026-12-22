@@ -5,7 +5,7 @@ import { useAttachmentViewer } from "../chat/AttachmentAndImageViewer.jsx";
 import { i18n } from "@lingui/core";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { GrayDot } from "../components/common/GrayDot.jsx";
 export function SideChat({
   question,
   position,
@@ -102,32 +102,27 @@ export function SideChat({
         className="cursor-move select-none px-4 py-4 bg-gray-50 border-b border-gray-200 rounded-t-xl flex items-center justify-center relative shrink-0 w-full dark:bg-gray-900 dark:border-gray-700"
       >
         <Stack layout="row" gap="1">
-          <div className="w-1 h-1 rounded-full bg-gray-400" />
-          <div className="w-1 h-1 rounded-full bg-gray-400" />
-          <div className="w-1 h-1 rounded-full bg-gray-400" />
+          <GrayDot />
+          <GrayDot />
+          <GrayDot />
         </Stack>
         {onClose && (
-          <Button
+          <button
             data-element-id="side-chat-close-button"
             onClick={(event) => {
               event.stopPropagation();
               onClose();
             }}
-            rounded="full"
-            transition="colors"
-            padding="icon"
-            cursor="pointer"
-            position="absolute"
-            className="end-2 top-1/2 -translate-y-1/2 hover:bg-gray-200 dark:hover:bg-gray-700"
+            className="absolute end-2 top-1/2 -translate-y-1/2 p-1 hover:bg-gray-200 rounded-full transition-colors cursor-pointer dark:hover:bg-gray-700"
             aria-label={i18n._({
               id: "yz7wBu",
             })}
           >
             <CloseIcon />
-          </Button>
+          </button>
         )}
       </div>
-      <Stack fullWidth textSize="sm" className="grow">
+      <Stack textSize="sm" className="grow" fullWidth>
         <EmbeddedChat
           maxHeight={`${record.height - 40}px`}
           defaultModel={modelID}

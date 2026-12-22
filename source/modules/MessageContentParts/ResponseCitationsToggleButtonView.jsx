@@ -3,6 +3,7 @@ import "../MessageContent.jsx";
 import { IsHttpUrl } from "../state/IsHttpUrl.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { GrayBodyBlock } from "../components/common/GrayBodyBlock.jsx";
 export function ResponseCitationsToggleButtonView({ citations }) {
   let [isOpen, setIsOpen] = React.useState(false);
   return (
@@ -27,13 +28,16 @@ export function ResponseCitationsToggleButtonView({ citations }) {
           ▼
         </span>
       </summary>
-      <div
+      <Stack
         data-element-id="response-citations-list"
-        className="mt-1 border-s-2 ps-4 pt-2 space-y-1"
+        mt="1"
+        className="border-s-2 ps-4"
+        pt="2"
+        space="1"
       >
         {citations.map((citation, index) => (
-          <Stack layout="row" align="center" className="space-x-2" key={index}>
-            <div className="text-gray-700 dark:text-gray-300">{index + 1}:</div>
+          <Stack layout="row" align="center" spaceX="2" key={index}>
+            <GrayBodyBlock>{index + 1}:</GrayBodyBlock>
             <a
               data-element-id="response-citations-link"
               data-element-key={citation.url}
@@ -46,7 +50,7 @@ export function ResponseCitationsToggleButtonView({ citations }) {
             </a>
           </Stack>
         ))}
-      </div>
+      </Stack>
     </details>
   );
 }

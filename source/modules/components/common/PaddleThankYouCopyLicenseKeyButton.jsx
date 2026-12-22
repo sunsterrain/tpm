@@ -1,8 +1,15 @@
+import { Stack } from "../ui/Stack.jsx";
 export function PaddleThankYouCopyLicenseKeyButton(props) {
   return (
-    <div
+    <Stack
       data-element-id="paddle-thank-you-copy-license-key-button"
-      className="text-center text-lg font-bold bg-gray-100 p-2 rounded-md dark:bg-gray-700"
+      textAlign="center"
+      textSize="lg"
+      weight="bold"
+      className="bg-gray-100"
+      padding="2"
+      rounded="md"
+      extraClassName="dark:bg-gray-700"
       {...props}
     />
   );

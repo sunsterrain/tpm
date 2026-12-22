@@ -8,6 +8,7 @@ import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export function AgentMemoriesPopoverView({ memories = [], showCount = false }) {
   let [memory, setMemory] = React.useState(null),
@@ -62,37 +63,42 @@ export function AgentMemoriesPopoverView({ memories = [], showCount = false }) {
         >
           <Text
             as="p"
-            tone="soft"
-            scale="xs"
-            weight="medium"
             layout="row"
             gap="1"
-            className="px-2 pt-1 tracking-tight"
+            px="2"
+            className="pt-1"
+            scale="xs"
+            weight="medium"
+            extraClassName="tracking-tight"
+            tone="soft"
           >
             <span>
               <Trans id="QCEzof" />
             </span>
             {items.length > 0 ? (
-              <Text as="span" tone="faint">
-                ({items.length})
-              </Text>
+              <Text tone="faint">({items.length})</Text>
             ) : null}
           </Text>
           {0 === items.length ? (
             <Text
               as="p"
-              tone="soft"
-              scale="sm"
+              px="2"
+              py="6"
               layout="center"
+              scale="sm"
               italic
-              className="px-2 py-6"
+              tone="soft"
             >
               <Trans id="bzsFGp" />
             </Text>
           ) : (
-            <ul
+            <Stack
+              as="ul"
               data-element-id="agent-memories-list"
-              className="custom-scrollbar mt-2 max-h-[7.5rem] overflow-y-auto"
+              scrollbar
+              mt="2"
+              className="max-h-[7.5rem]"
+              overflow="yAuto"
             >
               {items.map(({ memory: memory2, metadata }) => (
                 <li
@@ -105,20 +111,21 @@ export function AgentMemoriesPopoverView({ memories = [], showCount = false }) {
                     type="button"
                     title={metadata.title}
                     onClick={() => setMemory(memory2)}
-                    rounded="md"
+                    className="block"
                     fullWidth
-                    scale="xs"
-                    padding="mini"
-                    align="start"
                     cursor="pointer"
                     truncate
-                    className="block leading-4 text-slate-700 hover:bg-slate-900/10 dark:text-slate-300 dark:hover:bg-white/10"
+                    rounded="md"
+                    padding="mini"
+                    align="start"
+                    scale="xs"
+                    extraClassName="leading-4 text-slate-700 hover:bg-slate-900/10 dark:text-slate-300 dark:hover:bg-white/10"
                   >
                     {metadata.title}
                   </Button>
                 </li>
               ))}
-            </ul>
+            </Stack>
           )}
         </PopoverPanel>
       </Popover>

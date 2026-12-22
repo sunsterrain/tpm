@@ -10,6 +10,8 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { ProviderSettingsDialogView } from "./ProviderSettingsDialogView.jsx";
 import { ProviderSettingsProviderSelectButton } from "../components/Models/ProviderSettingsProviderSelectButton.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { SmallFaintSpan } from "../components/common/SmallFaintSpan.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export const ProviderSettingsProviderListView = ({
   providers,
@@ -61,15 +63,22 @@ export const ProviderSettingsProviderListView = ({
             <span className="bg-slate-900/10 dark:bg-white/10 rounded-full w-8 h-8 flex items-center justify-center">
               <AppsIcon className="w-[18px] h-[18px]" />
             </span>
-            <span className="flex-1 gap-0.5 flex flex-col truncate items-start">
-              <Text as="span" scale="sm" weight="medium">
+            <Text
+              grow
+              gap="0.5"
+              flex
+              className="flex-col"
+              truncate
+              extraClassName="items-start"
+            >
+              <Text scale="sm" weight="medium">
                 <Trans id="f87SjU" />
               </Text>
-              <span className="text-xs text-slate-500 dark:text-slate-300">
+              <SmallFaintSpan>
                 {installedModelsCountByProviderID.all || 0}
                 {" /"} {modelsCountByProviderID.all || 0} <Trans id="ZsLF7e" />
-              </span>
-            </span>
+              </SmallFaintSpan>
+            </Text>
           </ProviderSettingsProviderSelectButton>
         </div>
         {providers.map((provider) => {
@@ -90,29 +99,42 @@ export const ProviderSettingsProviderListView = ({
               <ProviderSettingsProviderSelectButton
                 onClick={(event) => callback(provider.id, event)}
               >
-                <Text as="span" layout="row" gap="2">
+                <Text layout="row" gap="2">
                   <ModelAndProviderIcons
                     defaultURL={provider.iconURL}
                     size="rounded-medium"
                   />
-                  <span className="flex-1 gap-0.5 flex flex-col truncate items-start">
-                    <Text as="span" scale="sm" weight="medium">
+                  <Text
+                    grow
+                    gap="0.5"
+                    flex
+                    className="flex-col"
+                    truncate
+                    extraClassName="items-start"
+                  >
+                    <Text scale="sm" weight="medium">
                       {provider.title}
                     </Text>
-                    <span className="text-xs text-slate-500 dark:text-slate-300">
+                    <SmallFaintSpan>
                       <ReactJsxRuntime.Fragment>
                         {installedModelsCountByProviderID[provider.id] || 0}
                         {" /"} {modelsCountByProviderID[provider.id] || 0}{" "}
                         <Trans id="ZsLF7e" />
                       </ReactJsxRuntime.Fragment>
-                    </span>
-                  </span>
+                    </SmallFaintSpan>
+                  </Text>
                 </Text>
               </ProviderSettingsProviderSelectButton>
-              <div className="pe-2 py-2 ms-auto flex items-center">
+              <Stack
+                className="pe-2"
+                py="2"
+                extraClassName="ms-auto"
+                layout="row"
+                align="center"
+              >
                 {provider.id !== CUSTOM_PROVIDER.id ? (
-                  <span
-                    className="p-1"
+                  <Text
+                    padding="1"
                     data-tooltip-id="global"
                     data-tooltip-content={
                       checkProviderConfigured(provider.id)
@@ -132,16 +154,15 @@ export const ProviderSettingsProviderListView = ({
                       <span className="block w-2 h-2 bg-green-600 dark:bg-green-500 rounded-full shrink-0" />
                     ) : installedModelsCountByProviderID[provider.id] >= 1 ? (
                       <Text
-                        as="span"
-                        noShrink
                         block
-                        rounded="full"
                         className="w-2 h-2 bg-orange-500"
+                        rounded="full"
+                        noShrink
                       />
                     ) : (
                       <span className="block w-2 h-2 bg-gray-400 dark:bg-gray-500 rounded-full shrink-0" />
                     )}
-                  </span>
+                  </Text>
                 ) : null}
                 {provider.id !== CUSTOM_PROVIDER.id && showConfig ? (
                   <Button
@@ -151,11 +172,12 @@ export const ProviderSettingsProviderListView = ({
                       event.stopPropagation();
                       setState(provider.id);
                     }}
-                    rounded="lg"
-                    layout="rowCenter"
-                    transition="colors"
+                    className="h-9"
                     box="square"
-                    className="h-9 hover:bg-slate-900/10 dark:hover:bg-white/10"
+                    layout="rowCenter"
+                    rounded="lg"
+                    extraClassName="hover:bg-slate-900/10 dark:hover:bg-white/10"
+                    transition="colors"
                     data-tooltip-id="global"
                     data-tooltip-content={_({
                       id: "ywFj2D",
@@ -164,7 +186,7 @@ export const ProviderSettingsProviderListView = ({
                     <SettingsGearIcon className="w-[18px] h-[18px]" />
                   </Button>
                 ) : null}
-              </div>
+              </Stack>
             </div>
           );
         })}

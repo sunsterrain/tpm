@@ -88,24 +88,24 @@ export function UnsyncedChatsDialog({
       setOpen={setOpen}
       showCloseButton={false}
     >
-      <Text as="h2" scale="xl" weight="semibold" layout="center">
+      <Text as="h2" layout="center" scale="xl" weight="semibold">
         <Trans id="VhCKOJ" />
       </Text>
-      <div className="mt-4">
+      <Stack mt="4">
         <Trans
           id="vu7M43"
           values={{
             0: list?.length || 0,
           }}
         />
-      </div>
+      </Stack>
       {text ? (
-        <Text as="p" tone="error" className="mt-2">
+        <Text as="p" mt="2" tone="error">
           {text}
         </Text>
       ) : null}
       {list?.length ? (
-        <div className="mt-2">
+        <Stack mt="2">
           {flag ? (
             <Stack layout="row" justify="center">
               <LoadingSpinner />
@@ -135,13 +135,8 @@ export function UnsyncedChatsDialog({
                       />
                     </div>
                   </span>
-                  <span className="flex flex-col w-full min-w-0">
-                    <Text
-                      as="span"
-                      weight="semibold"
-                      truncate
-                      className="max-w-full"
-                    >
+                  <Text flex className="flex-col" fullWidth minZero>
+                    <Text weight="semibold" truncate className="max-w-full">
                       {item.chatTitle || (
                         <i>
                           <Trans id="q2-WzE" />
@@ -155,14 +150,22 @@ export function UnsyncedChatsDialog({
                         <Trans id="sS9ydK" />
                       )}
                     </span>
-                  </span>
+                  </Text>
                 </button>
               ))}
             </div>
           )}
-        </div>
+        </Stack>
       ) : null}
-      <div className="mt-5 sm:mt-6 flex flex-col-reverse sm:flex-row sm:justify-end gap-2">
+      <Stack
+        mt="5"
+        mtSm="6"
+        layout="row"
+        className="flex-col-reverse"
+        responsiveRow
+        extraClassName="sm:justify-end"
+        gap="2"
+      >
         <ThemedButton
           data-element-id="close-modal-button"
           theme="light-slate"
@@ -182,7 +185,7 @@ export function UnsyncedChatsDialog({
             </span>
           </ThemedButton>
         ) : null}
-      </div>
+      </Stack>
     </AppDialog>
   );
 }

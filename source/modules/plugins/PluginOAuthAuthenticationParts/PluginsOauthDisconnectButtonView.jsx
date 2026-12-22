@@ -23,16 +23,17 @@ export function PluginsOauthDisconnectButtonView({
           align="center"
           justify="between"
           gap="4"
+          className="bg-slate-50 dark:bg-white/5"
           padding="4"
           rounded="xl"
-          className="bg-slate-50 dark:bg-white/5"
         >
           <Text
             as="p"
-            scale="sm"
+            grow
             layout="row"
             gap="1"
-            className="flex-1 text-slate-700 dark:text-slate-200"
+            scale="sm"
+            className="text-slate-700 dark:text-slate-200"
           >
             <SidebarIconButton className="w-4 h-4 shrink-0 text-green-600 dark:text-green-400" />
             <Trans id="v6qdxF" />
@@ -51,13 +52,18 @@ export function PluginsOauthDisconnectButtonView({
           align="center"
           justify="between"
           gap="4"
+          className="bg-blue-50 dark:bg-blue-400/20"
           padding="4"
           rounded="xl"
-          className="bg-blue-50 dark:bg-blue-400/20"
         >
-          <p className="flex-1 text-sm text-slate-700 dark:text-slate-200">
+          <Text
+            as="p"
+            grow
+            scale="sm"
+            className="text-slate-700 dark:text-slate-200"
+          >
             <Trans id="ABRN9T" />
-          </p>
+          </Text>
           <ThemedButton
             data-element-id="plugins-oauth-authenticate-button"
             onClick={onAuthenticate}
@@ -70,7 +76,7 @@ export function PluginsOauthDisconnectButtonView({
         </Stack>
       )}
       {error ? (
-        <Text as="p" tone="danger" scale="sm">
+        <Text as="p" scale="sm" tone="danger">
           {error}
         </Text>
       ) : null}

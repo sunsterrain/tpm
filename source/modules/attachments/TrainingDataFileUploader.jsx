@@ -10,6 +10,8 @@ import { filesToAttachments } from "./AttachmentContentBuilders.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { useFileUploader } from "../ModelResponse.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
+import { HiddenInput } from "../components/common/HiddenInput.jsx";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 let TrainingDataFileUploader = React.memo(function ({
   onAttachmentsParsed,
   disabled,
@@ -139,13 +141,12 @@ let TrainingDataFileUploader = React.memo(function ({
           <Trans id="Vhdpu5" />
         </span>
       </button>
-      <input
+      <HiddenInput
         data-element-id="admin-training-data-file-input"
         ref={inputRef}
         id="file-upload"
         name="file-upload"
         type="file"
-        className="hidden"
         disabled={isDisabled}
         onChange={handleChange}
         multiple={true}
@@ -160,12 +161,11 @@ function GearIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
@@ -174,7 +174,7 @@ function GearIcon({
           fill="currentColor"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 export { TrainingDataFileUploader };

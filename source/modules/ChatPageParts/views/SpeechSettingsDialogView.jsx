@@ -2,9 +2,11 @@ import { useChatRuntimeContext } from "../../chat/ChatRuntimeContext.jsx";
 import { AppDialog } from "../../Dialog.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { Trans } from "@lingui/react";
+import { SpacedRule } from "../../components/common/SpacedRule.jsx";
 import { SpeechVolumeSettings } from "../../audio/SpeechVolumeSettings.jsx";
 import { isChatFeatureEnabled } from "../../ChatUtilities.jsx";
-import { Button } from "../../components/ui/Button.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { PrimaryButtonLarge } from "../../components/common/PrimaryButtonLarge.jsx";
 export function SpeechSettingsDialogView({ open, setOpen }) {
   let chatRuntimeContext = useChatRuntimeContext();
   return (
@@ -16,10 +18,10 @@ export function SpeechSettingsDialogView({ open, setOpen }) {
       showCloseButton={false}
       delayMount={true}
     >
-      <Text as="h2" scale="xl" weight="bold" layout="center">
+      <Text as="h2" layout="center" scale="xl" weight="bold">
         <Trans id="CZer2q" />
       </Text>
-      <hr className="my-4" />
+      <SpacedRule />
       <SpeechVolumeSettings
         showOpenAI={
           !chatRuntimeContext.serverHostConfig?.managed ||
@@ -36,25 +38,17 @@ export function SpeechSettingsDialogView({ open, setOpen }) {
           )
         }
       />
-      <div className="text-center mt-4">
-        <Button
+      <Stack textAlign="center" mt="4">
+        <PrimaryButtonLarge
           data-element-id="speech-settings-done-button"
           onClick={() => setOpen(false)}
           type="submit"
-          variant="primary"
-          rounded="md"
-          weight="medium"
-          layout="inlineRow"
-          gap="2"
-          focusRing
-          scale="base"
-          padding="md"
         >
           <span>
             <Trans id="DPfwMq" />
           </span>
-        </Button>
-      </div>
+        </PrimaryButtonLarge>
+      </Stack>
     </AppDialog>
   );
 }

@@ -97,11 +97,12 @@ export function CurrentCharacter({
     return (
       <Stack
         data-element-id="current-character"
+        mx="auto"
+        mb="4"
         layout="row"
+        fullWidth
         align="center"
         gap="1"
-        fullWidth
-        className="mx-auto mb-4"
         style={{
           maxWidth: contentWidth,
         }}
@@ -125,38 +126,30 @@ export function CurrentCharacter({
             character={character}
             size="size10"
           />
-          <span className="min-w-0">
-            <Text
-              as="span"
-              tone="strong"
-              scale="base"
-              weight="semibold"
-              truncate
-              block
-            >
+          <Text minZero>
+            <Text block truncate scale="base" weight="semibold" tone="strong">
               {character.title}
             </Text>
             {character.description ? (
               <Text
-                as="span"
                 data-element-id="current-character-description"
-                tone="body"
-                scale="sm"
-                truncate
                 block
+                truncate
+                scale="sm"
+                tone="body"
               >
                 {character.description}
               </Text>
             ) : null}
-          </span>
+          </Text>
           {value ? (
             <Text
-              as="span"
               role="img"
               aria-label={value2}
-              tone="danger"
+              className="ms-auto"
               noShrink
-              className="ms-auto p-1"
+              padding="1"
+              tone="danger"
             >
               <Account_WidthHeightView5
                 className="h-4 w-4"
@@ -242,10 +235,9 @@ export function CurrentCharacter({
             id: "scu3wk",
           }),
           value: (
-            <span className="inline-flex items-center gap-1.5">
+            <Text layout="inlineFlex" className="items-center" gap="1.5">
               <span>{modelTitle}</span>
               <Text
-                as="span"
                 data-tooltip-id="global"
                 data-tooltip-content={i18n._({
                   id: "hNBYQY",
@@ -254,7 +246,7 @@ export function CurrentCharacter({
               >
                 <LockIcon className="h-3.5 w-3.5" />
               </Text>
-            </span>
+            </Text>
           ),
         },
         {
@@ -266,7 +258,9 @@ export function CurrentCharacter({
           }),
           value: (
             <Stack layout="column" gap="1">
-              <div className="flex flex-wrap gap-x-3 gap-y-1">{mapped}</div>
+              <Stack layout="wrap" gapX="3" gapY="1">
+                {mapped}
+              </Stack>
               {items
                 .filter(({ available }) => !available)
                 .map(({ unsupportedModelNames, label: label2, key }) => (
@@ -394,7 +388,7 @@ export function CurrentCharacter({
           </Stack>
         </Stack>
         {filtered.length ? (
-          <Stack layout="column" className="mt-4">
+          <Stack mt="4" layout="column">
             {filtered.map((item) => {
               let _Viewt2 = item.icon;
               return (
@@ -402,8 +396,8 @@ export function CurrentCharacter({
                   layout="row"
                   align="start"
                   gap="3"
+                  py="1.5"
                   textSize="sm"
-                  className="py-1.5"
                   key={item.id}
                 >
                   <div className="flex min-h-6 w-36 shrink-0 items-center gap-2 text-slate-600 dark:text-slate-400">
@@ -422,24 +416,31 @@ export function CurrentCharacter({
     );
   }
   return (
-    <div
+    <Stack
       data-element-id="current-character"
-      className="p-4 flex items-center justify-center mb-8 max-w-lg mx-auto"
+      padding="4"
+      layout="row"
+      align="center"
+      justify="center"
+      mb="8"
+      className="max-w-lg"
+      mx="auto"
     >
       <Stack
-        layout="column"
+        antialiased
+        layout="row"
         align="center"
         justify="center"
         gap="4"
-        className="antialiased"
+        className="flex-col"
       >
         <ResolvedImageAndCharacterAvatar character={character} size="default" />
         <Stack textAlign="center">
           <div className={showResetButtons ? "md:px-20" : ""}>
             <div className="relative inline-block">
-              <div className="text-lg font-semibold text-balance">
+              <Stack textSize="lg" weight="semibold" className="text-balance">
                 {character.title}
-              </div>
+              </Stack>
               {showResetButtons ? (
                 <div className="mt-1 flex items-center justify-center md:absolute md:start-full md:top-1/2 md:mt-0 md:ms-1.5 md:-translate-y-1/2">
                   {allowChange ? (
@@ -486,7 +487,17 @@ export function CurrentCharacter({
               {character.description}
             </div>
           ) : null}
-          <div className="mt-3 flex items-center justify-center gap-x-4 gap-y-1.5 flex-wrap empty:hidden cursor-default">
+          <Stack
+            mt="3"
+            layout="row"
+            align="center"
+            justify="center"
+            gapX="4"
+            gapY="1.5"
+            wrapItems
+            className="empty:hidden"
+            cursor="default"
+          >
             {mapped}
             {isMissing ? (
               <div
@@ -508,9 +519,9 @@ export function CurrentCharacter({
             {length > 0 ? (
               <AgentMemoriesPopoverView memories={memories} showCount={true} />
             ) : null}
-          </div>
+          </Stack>
         </Stack>
       </Stack>
-    </div>
+    </Stack>
   );
 }

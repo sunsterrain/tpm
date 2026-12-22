@@ -1,12 +1,12 @@
 import "react/jsx-runtime";
 import "react";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function StackedDocumentsIcon(props) {
   return (
-    <svg
+    <SvgIcon
       height="24"
       width="24"
       viewBox="0 0 24 24"
-      xmlns="http://www.w3.org/2000/svg"
       className={props.className}
     >
       <g fill="currentColor">
@@ -23,6 +23,6 @@ export function StackedDocumentsIcon(props) {
           fill="currentColor"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }

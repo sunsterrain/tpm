@@ -1,4 +1,6 @@
 import "react/jsx-runtime";
+import { StrokePath } from "../components/ui/StrokePath.jsx";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function WifiIcon({
   fill = "currentColor",
   secondaryfill,
@@ -8,13 +10,7 @@ export function WifiIcon({
 }) {
   secondaryfill = secondaryfill || fill;
   return (
-    <svg
-      height={height}
-      width={width}
-      viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
-      {...rest}
-    >
+    <SvgIcon height={height} width={width} viewBox="0 0 18 18" {...rest}>
       <g fill={fill}>
         <circle
           cx="9"
@@ -26,23 +22,15 @@ export function WifiIcon({
           strokeLinejoin="round"
           strokeWidth="1.5"
         />
-        <path
+        <StrokePath
           d="M5.111,9.361c2.148-2.148,5.63-2.148,7.778,0"
-          fill="none"
           stroke={secondaryfill}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
         />
-        <path
+        <StrokePath
           d="M2.282,6.532c3.71-3.71,9.725-3.71,13.435,0"
-          fill="none"
           stroke={fill}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }

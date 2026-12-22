@@ -1,5 +1,6 @@
 import "react/jsx-runtime";
 import "react";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function GlobeIcon({
   fill = "currentColor",
   secondaryfill,
@@ -9,13 +10,7 @@ export function GlobeIcon({
 }) {
   secondaryfill = secondaryfill || fill;
   return (
-    <svg
-      height={height}
-      width={width}
-      viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
-      {...rest}
-    >
+    <SvgIcon height={height} width={width} viewBox="0 0 18 18" {...rest}>
       <g fill={fill}>
         <ellipse
           cx="9"
@@ -61,6 +56,6 @@ export function GlobeIcon({
           strokeWidth="1.5"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }

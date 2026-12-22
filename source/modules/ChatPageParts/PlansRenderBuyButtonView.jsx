@@ -43,8 +43,8 @@ export function PlansRenderBuyButtonView({ plans, renderBuyButton }) {
                 <Stack space="2">
                   <Stack
                     textSize="sm"
-                    weight="semibold"
                     className="sm:text-base"
+                    weight="semibold"
                   >
                     {plan.name}
                   </Stack>

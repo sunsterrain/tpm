@@ -22,15 +22,21 @@ export function TestimonialShowSourceView({ testimonial, showSource = true }) {
           />
         </div>
         <Stack minZero>
-          <Text as="p" weight="semibold" truncate>
+          <Text as="p" truncate weight="semibold">
             {testimonial.author.name}
           </Text>
-          <Text as="p" tone="body" scale="xs" truncate>
+          <Text as="p" truncate tone="body" scale="xs">
             {testimonial.author.title}
           </Text>
         </Stack>
         {showSource ? (
-          <div className="fade-in ms-auto flex flex-col shrink-0 items-end gap-1.5">
+          <Stack
+            className="fade-in ms-auto"
+            layout="column"
+            noShrink
+            align="end"
+            gap="1.5"
+          >
             <RatingView
               size="h-3 w-3"
               rating={5}
@@ -51,12 +57,16 @@ export function TestimonialShowSourceView({ testimonial, showSource = true }) {
                 alt={testimonial.source}
               />
             </span>
-          </div>
+          </Stack>
         ) : null}
       </Stack>
-      <div className="flex flex-col gap-1.5 text-slate-700 dark:text-slate-300">
+      <Stack
+        layout="column"
+        gap="1.5"
+        className="text-slate-700 dark:text-slate-300"
+      >
         {testimonial.body}
-      </div>
+      </Stack>
     </div>
   );
 }

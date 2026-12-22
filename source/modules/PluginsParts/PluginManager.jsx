@@ -231,10 +231,11 @@ export function PluginManager({
                   onSignInRequired2();
                 }}
                 rounded="lg"
-                weight="semibold"
-                scale="sm"
+                className="bg-white/95"
                 padding="cozy"
-                className="bg-white/95 text-red-700 hover:bg-white"
+                scale="sm"
+                weight="semibold"
+                extraClassName="text-red-700 hover:bg-white"
               >
                 <Trans id="ODLze2" />
               </Button>
@@ -365,7 +366,15 @@ export function PluginManager({
       },
     ];
   return (
-    <div className="flex items-start justify-start gap-6 flex-col sm:flex-row sm:flex-1 sm:min-h-0">
+    <Stack
+      layout="row"
+      align="start"
+      justify="start"
+      gap="6"
+      className="flex-col"
+      responsiveRow
+      extraClassName="sm:flex-1 sm:min-h-0"
+    >
       <PluginsManagerStoreTab
         selectedUUID={selectedUUID}
         preSelectedPlugin={preSelectedPlugin}
@@ -430,6 +439,6 @@ export function PluginManager({
         setOpen={setIsOpen}
         onInstalled={(event) => setSelectedUUID(event.uuid)}
       />
-    </div>
+    </Stack>
   );
 }

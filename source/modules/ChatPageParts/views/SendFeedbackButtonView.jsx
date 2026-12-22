@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Button } from "../../components/ui/Button.jsx";
+import { SidebarMenuButton } from "../../components/Sidebar/SidebarMenuButton.jsx";
 import { FeedbackIcon, AppDialog } from "../../Dialog.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
@@ -11,25 +11,16 @@ export function SendFeedbackButtonView({
   let [isOpen, setIsOpen] = React.useState(false);
   return (
     <div>
-      <Button
+      <SidebarMenuButton
         data-element-id="send-feedback-button"
         onClick={() => setIsOpen(true)}
         type="button"
-        variant="glass"
-        rounded="md"
-        layout="rowStart"
-        gap="2"
-        fullWidth
-        transition="colors"
-        padding="md"
-        align="start"
-        cursor="default"
       >
         <FeedbackIcon className="h-4 w-4" aria-hidden="true" />
         <span>
           <Trans id="PDCXEl" />
         </span>
-      </Button>
+      </SidebarMenuButton>
       <AppDialog
         data-element-id="feedback-dialog"
         open={isOpen}
@@ -39,20 +30,21 @@ export function SendFeedbackButtonView({
           <Text as="h2" scale="xl" weight="semibold" layout="center">
             <Trans id="PDCXEl" />
           </Text>
-          <p className="my-4">
+          <Text as="p" my="4">
             <Trans id="OZbbiL" />
-          </p>
-          <p className="my-4">
+          </Text>
+          <Text as="p" my="4">
             <TextLink
               data-element-id="feedback-link"
               href={link2}
-              variant="linkPlain"
+              className="text-blue-600"
+              variant="hoverUnderline"
               target="_blank"
               rel="noreferrer noopener"
             >
               {link2.startsWith("mailto:") ? link2.slice(7) : link2}
             </TextLink>
-          </p>
+          </Text>
         </Stack>
       </AppDialog>
     </div>

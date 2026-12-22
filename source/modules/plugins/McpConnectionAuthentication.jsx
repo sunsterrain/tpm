@@ -17,7 +17,6 @@ import { joinClassNames } from "../ChatUtilities.jsx";
 import { ExpirationInfoView } from "./McpConnectionAuthenticationParts/ExpirationInfoView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Button } from "../components/ui/Button.jsx";
 function McpConnectionAuthentication({
   connection,
   isConnected,
@@ -173,9 +172,14 @@ function McpConnectionAuthentication({
                 <p className="text-yellow-900 dark:text-yellow-200 font-medium">
                   <Trans id="TOWTDS" />
                 </p>
-                <p className="text-yellow-800 dark:text-yellow-200 text-xs mt-1">
+                <Text
+                  as="p"
+                  className="text-yellow-800 dark:text-yellow-200"
+                  scale="xs"
+                  mt="1"
+                >
                   <Trans id="zoFe7D" />
-                </p>
+                </Text>
               </Stack>
             ) : isConnected ? null : (
               <Stack textSize="sm">
@@ -212,9 +216,14 @@ function McpConnectionAuthentication({
                     <Trans id="uy_Hat" />
                   )}
                 </p>
-                <p className="text-slate-700 dark:text-slate-200 text-xs mt-1">
+                <Text
+                  as="p"
+                  className="text-slate-700 dark:text-slate-200"
+                  scale="xs"
+                  mt="1"
+                >
                   <Trans id="iF3hpY" />
-                </p>
+                </Text>
               </Stack>
             )}
           </Stack>
@@ -267,11 +276,11 @@ function McpConnectionAuthentication({
           align="center"
           justify="between"
           gap="4"
+          className="bg-slate-50 dark:bg-white/5"
           padding="4"
           rounded="xl"
-          className="bg-slate-50 dark:bg-white/5"
         >
-          <Stack layout="row" align="start" gap="3" grow>
+          <Stack grow layout="row" align="start" gap="3">
             {connection.openID?.picture ? (
               <img
                 src={connection.openID.picture}
@@ -299,12 +308,10 @@ function McpConnectionAuthentication({
                       }}
                       components={{
                         0: (
-                          <Button
+                          <button
                             data-element-id="mcp-connection-connector-button"
                             onClick={onViaTextClicked}
-                            variant="linkSoft"
-                            weight="medium"
-                            cursor="pointer"
+                            className="text-blue-600 dark:text-blue-400 hover:underline font-medium cursor-pointer"
                           />
                         ),
                       }}
@@ -327,7 +334,7 @@ function McpConnectionAuthentication({
                 )}
               </Text>
               {connection.openID ? (
-                <Text as="p" scale="xs" className="mt-1">
+                <Text as="p" scale="xs" mt="1">
                   {[
                     connection.openID.name && (
                       <span key="name">
@@ -337,7 +344,7 @@ function McpConnectionAuthentication({
                             openIDName: name,
                           }}
                           components={{
-                            0: <Text as="span" weight="medium" />,
+                            0: <Text weight="medium" />,
                           }}
                         />
                       </span>
@@ -360,7 +367,7 @@ function McpConnectionAuthentication({
                             openIDUsername: preferred_username,
                           }}
                           components={{
-                            0: <Text as="span" weight="medium" />,
+                            0: <Text weight="medium" />,
                           }}
                         />
                       </span>
@@ -373,7 +380,7 @@ function McpConnectionAuthentication({
                             openIDSub: sub,
                           }}
                           components={{
-                            0: <Text as="span" weight="medium" />,
+                            0: <Text weight="medium" />,
                           }}
                         />
                       </span>
@@ -389,7 +396,7 @@ function McpConnectionAuthentication({
                   <ExpirationInfoView expirationInfo={expirationInfo} />
                 </Text>
               ) : connection.connectedAccountName ? (
-                <Text as="p" scale="xs" className="mt-1">
+                <Text as="p" scale="xs" mt="1">
                   <Trans
                     id="HWWO9J"
                     values={{
@@ -432,7 +439,7 @@ function McpConnectionAuthentication({
                     anchor="bottom end"
                     className="z-[60] mt-2 bg-white dark:bg-slate-800 shadow-lg rounded-lg border border-slate-200 dark:border-slate-700 py-1 min-w-[180px]"
                   >
-                    <div className="px-1">
+                    <Stack px="1">
                       <ConfirmationButton
                         data-element-id="mcp-connection-disconnect-button"
                         onConfirmed={() => {
@@ -459,7 +466,7 @@ function McpConnectionAuthentication({
                           </span>
                         )}
                       </ConfirmationButton>
-                    </div>
+                    </Stack>
                   </PopoverPanel>
                 </ReactJsxRuntime.Fragment>
               )}

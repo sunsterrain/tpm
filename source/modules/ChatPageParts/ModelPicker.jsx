@@ -27,7 +27,8 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { ModelSettingsPresetNameInputView } from "./ModelSettingsPresetNameInputView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { MenuSectionLabel } from "../components/common/MenuSectionLabel.jsx";
+import { DividerBlock } from "../components/common/DividerBlock.jsx";
 export function createModelPicker() {
   return React.memo(function ({
     fallbackModelIcon,
@@ -136,28 +137,17 @@ export function createModelPicker() {
                   {value2.title}
                 </Text>
                 {value2.new && showNewBadge ? (
-                  <Text
-                    as="span"
-                    scale="xs"
-                    weight="semibold"
-                    className="text-green-500"
-                  >
+                  <Text scale="xs" weight="semibold" className="text-green-500">
                     <Trans id="p6NueD" />
                   </Text>
                 ) : null}
               </Stack>
             </Stack>
-            <Stack
-              layout="row"
-              align="center"
-              justify="center"
-              gap="3"
-              className="group"
-            >
+            <Stack group layout="row" align="center" justify="center" gap="3">
               {showDismiss ? (
                 <Stack
-                  layout="row"
                   position="relative"
+                  layout="row"
                   data-tooltip-id="global"
                   data-tooltip-content={i18n._({
                     id: "oGCy-V",
@@ -204,7 +194,7 @@ export function createModelPicker() {
                 <ModelCapabilityIndicators modelInfo={value2} />
               )}
               {showMultiModelSelection ? (
-                <Button
+                <button
                   data-element-id="model-picker-add-to-selection-button"
                   aria-label={i18n._({
                     id: "idM8Hu",
@@ -220,20 +210,14 @@ export function createModelPicker() {
                           id: "PGA9Wi",
                         })
                   }
-                  variant="menu"
-                  rounded="lg"
-                  layout="inlineCenter"
-                  transition="colors"
-                  padding="iconMd"
-                  box="square"
-                  className="ring-1 ring-slate-400 dark:ring-slate-600 focus-visible:outline-blue-600 md:p-1 md:rounded-md"
+                  className="ring-1 ring-slate-400 dark:ring-slate-600 justify-center items-center inline-flex focus-visible:outline-blue-600 aspect-square transition-colors p-2 md:p-1 rounded-lg md:rounded-md active:bg-slate-900/25 hover:bg-slate-900/20  text-slate-900 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25"
                   onClick={(event) => {
                     event.stopPropagation();
                     onModelsSelected?.([...selectedMultimodelIDs, value2.id]);
                   }}
                 >
                   <PlusIcon className="w-4 h-4" />
-                </Button>
+                </button>
               ) : null}
             </Stack>
           </div>
@@ -274,7 +258,8 @@ export function createModelPicker() {
                   layout="row"
                   align="center"
                   justify="center"
-                  className="ps-4 gap-x-1.5"
+                  className="ps-4"
+                  gapX="1.5"
                 >
                   {items5.slice(0, 3).map((item) => (
                     <div className="-ms-4" key={item.id}>
@@ -286,7 +271,7 @@ export function createModelPicker() {
                     </div>
                   ))}
                   {items5.length > 3 ? (
-                    <Text as="span" scale="sm" className="font-normal">
+                    <Text className="font-normal" scale="sm">
                       +{items5.length - 3}
                     </Text>
                   ) : null}
@@ -314,11 +299,26 @@ export function createModelPicker() {
                   "[--anchor-padding:1rem] [--anchor-max-height:450px] sm:[--anchor-max-height:600px] mx-0 p-2 ring-1 ring-slate-200 dark:ring-white/[15%] [--anchor-gap:4px] dark:bg-[--main-dark-popup-color] start-0 sm:start-auto absolute top-full z-50 w-[calc(100vw-2rem)] sm:w-[380px] rounded-xl bg-white shadow-lg focus:outline-none",
                 )}
               >
-                <div className="text-slate-900 dark:text-white h-full flex flex-col gap-2">
+                <Stack
+                  className="text-slate-900 dark:text-white"
+                  fullHeight
+                  layout="column"
+                  gap="2"
+                >
                   {items5?.length > 0 ? (
-                    <div className="pt-2 pb-3 border-b border-slate-200 dark:border-slate-700 custom-scrollbar overflow-y-auto max-h-[150px] flex-none flex flex-col gap-2.5">
+                    <Stack
+                      pt="2"
+                      pb="3"
+                      borderBottom
+                      className="border-slate-200 dark:border-slate-700"
+                      scrollbar
+                      overflow="yAuto"
+                      extraClassName="max-h-[150px] flex-none"
+                      layout="column"
+                      gap="2.5"
+                    >
                       {selectedMultimodelIDs.length > 1 ? (
-                        <div className="px-2">
+                        <Stack px="2">
                           <ModelSettingsPresetNameInputView
                             existingPreset={existingPreset}
                             onSave={handleSave}
@@ -344,7 +344,7 @@ export function createModelPicker() {
                               }
                             }}
                           />
-                        </div>
+                        </Stack>
                       ) : null}
                       {items5.map((item) => (
                         <Stack
@@ -356,12 +356,13 @@ export function createModelPicker() {
                         >
                           <Stack
                             title={item.title}
+                            className="ps-2"
                             layout="row"
                             align="center"
                             justify="start"
                             gap="2"
                             minZero
-                            className="ps-2 cursor-default"
+                            cursor="default"
                             data-tooltip-id="global"
                             data-tooltip-content={item.title}
                           >
@@ -374,30 +375,25 @@ export function createModelPicker() {
                               as="p"
                               title={item.title}
                               scale="base"
-                              weight="semibold"
                               truncate
+                              weight="semibold"
                               className="leading-tight"
                             >
                               {item.title}
                             </Text>
                           </Stack>
                           <Stack
+                            className="pe-2"
                             layout="row"
                             align="center"
                             gap="3"
-                            className="pe-2"
                           >
                             <ModelCapabilityIndicators modelInfo={item} />
                             {items5.length > 1 ? (
-                              <Button
+                              <button
                                 data-element-id="model-picker-selected-model-remove-button"
                                 data-element-key={item.id}
-                                variant="menu"
-                                rounded="lg"
-                                transition="colors"
-                                padding="iconMd"
-                                box="square"
-                                className="ring-1 ring-slate-400 dark:ring-slate-600 justify-center items-center focus-visible:outline-blue-600 md:p-1 md:rounded-md"
+                                className="ring-1 ring-slate-400 dark:ring-slate-600 justify-center items-center focus-visible:outline-blue-600 aspect-square transition-colors p-2 md:p-1 rounded-lg md:rounded-md active:bg-slate-900/25 hover:bg-slate-900/20  text-slate-900 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25"
                                 onClick={() => {
                                   onModelsSelected?.(
                                     selectedMultimodelIDs.filter(
@@ -414,15 +410,23 @@ export function createModelPicker() {
                                 })}
                               >
                                 <MinusIcon className="w-4 h-4" />
-                              </Button>
+                              </button>
                             ) : null}
                           </Stack>
                         </Stack>
                       ))}
-                    </div>
+                    </Stack>
                   ) : null}
                   {allowChangeModel ? (
-                    <div className="pb-2 border-b border-slate-200 dark:border-slate-700 flex flex-col gap-2 flex-1 min-h-0">
+                    <Stack
+                      pb="2"
+                      borderBottom
+                      className="border-slate-200 dark:border-slate-700"
+                      layout="column"
+                      gap="2"
+                      grow
+                      minHeightZero
+                    >
                       {list?.length > 7 ? (
                         <div className="flex-none">
                           <ModelPickerSearchInputView
@@ -431,12 +435,12 @@ export function createModelPicker() {
                           />
                         </div>
                       ) : null}
-                      <div className="overflow-y-auto custom-scrollbar flex-1">
+                      <Stack overflow="yAuto" scrollbar grow>
                         {!value && items2.length > 0 ? (
                           <div>
-                            <div className="px-2 py-2 text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wide">
+                            <MenuSectionLabel>
                               <Trans id="cE194A" />
-                            </div>
+                            </MenuSectionLabel>
                             {items2.map((item) => (
                               <MenuItem key={item.id}>
                                 {({ close }) => (
@@ -454,9 +458,9 @@ export function createModelPicker() {
                                       align="center"
                                       justify="start"
                                       gap="2"
-                                      grow
                                       minZero
-                                      className="text-start"
+                                      textAlign="start"
+                                      grow
                                     >
                                       <Stack
                                         layout="row"
@@ -490,29 +494,22 @@ export function createModelPicker() {
                                           ))}
                                         {item.modelIDs?.length > 8 ? (
                                           <Text
-                                            as="span"
-                                            tone="body"
                                             scale="xs"
+                                            tone="body"
                                             className="ms-1"
                                           >
                                             +{item.modelIDs.length - 8}
                                           </Text>
                                         ) : null}
                                       </Stack>
-                                      <Text as="span" layout="start" truncate>
+                                      <Text truncate layout="start">
                                         {item.name}
                                       </Text>
                                     </Stack>
-                                    <Button
+                                    <button
                                       data-element-id="model-picker-preset-remove-button"
                                       type="button"
-                                      variant="menu"
-                                      rounded="lg"
-                                      layout="rowCenter"
-                                      transition="colors"
-                                      padding="iconMd"
-                                      box="square"
-                                      className="focus-visible:outline-blue-600 md:p-1 md:rounded-md"
+                                      className="flex justify-center items-center focus-visible:outline-blue-600 aspect-square transition-colors p-2 md:p-1 rounded-lg md:rounded-md active:bg-slate-900/25 hover:bg-slate-900/20 text-slate-900 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25"
                                       data-tooltip-id="global"
                                       data-tooltip-content={i18n._({
                                         id: "BcUx6b",
@@ -536,26 +533,26 @@ export function createModelPicker() {
                                       })}
                                     >
                                       <CloseIcon className="w-4 h-4" />
-                                    </Button>
+                                    </button>
                                   </div>
                                 )}
                               </MenuItem>
                             ))}
-                            <div className="my-2 border-t border-slate-200 dark:border-slate-700" />
+                            <DividerBlock />
                           </div>
                         ) : null}
                         {items.length > 0 && !value && (
                           <div>
-                            <div className="px-2 py-2 text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wide">
+                            <MenuSectionLabel>
                               <Trans id="LxJO-r" />
-                            </div>
+                            </MenuSectionLabel>
                             {items.map((item) =>
                               _(item, {
                                 showNewBadge: true,
                                 showDismiss: true,
                               }),
                             )}
-                            <div className="my-2 border-t border-slate-200 dark:border-slate-700" />
+                            <DividerBlock />
                           </div>
                         )}
                         {items4
@@ -564,47 +561,50 @@ export function createModelPicker() {
                           )
                           .map((item) => _(item))}
                         {value && 0 === items4.length ? (
-                          <div className="text-sm text-center text-slate-600 dark:text-slate-400 py-4">
+                          <Stack
+                            textSize="sm"
+                            textAlign="center"
+                            className="text-slate-600 dark:text-slate-400"
+                            py="4"
+                          >
                             <Trans
                               id="Yntv37"
                               values={{
                                 searchKeyword: value,
                               }}
                             />
-                          </div>
+                          </Stack>
                         ) : null}
                         {0 === list.length ? (
                           <MenuItem disabled={true} key="no-models">
-                            <div
+                            <Stack
                               data-element-id="model-picker-no-models-item"
-                              className="text-sm text-center text-slate-600 dark:text-slate-400 py-2"
+                              textSize="sm"
+                              textAlign="center"
+                              className="text-slate-600 dark:text-slate-400"
+                              py="2"
                               onClick={() => {}}
                             >
                               <Trans id="6mBsKp" />
-                            </div>
+                            </Stack>
                           </MenuItem>
                         ) : items5?.length === list?.length ? (
-                          <div className="text-sm text-center text-slate-600 dark:text-slate-400 py-2">
+                          <Stack
+                            textSize="sm"
+                            textAlign="center"
+                            className="text-slate-600 dark:text-slate-400"
+                            py="2"
+                          >
                             <Trans id="5oRr4Y" />
-                          </div>
+                          </Stack>
                         ) : null}
-                      </div>
-                    </div>
+                      </Stack>
+                    </Stack>
                   ) : null}
                   <MenuItem>
-                    <Button
+                    <button
                       data-element-id="model-picker-model-settings-button"
-                      menuFocus
-                      rounded="tenPx"
-                      layout="row"
-                      gap="2"
-                      fullWidth
-                      scale="base"
-                      padding="chip"
-                      cursor="pointer"
-                      truncate
-                      antialiased
-                      className="flex-none sm:text-sm py-2.5 hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25"
+                      className="data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 w-full rounded-[10px] antialiased flex-none text-base sm:text-sm flex items-center gap-2 truncate px-2 py-2.5 cursor-pointer hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25"
                       onClick={() => {
                         isNewChat
                           ? onGlobalModelSettingsClick()
@@ -615,17 +615,17 @@ export function createModelPicker() {
                         <SettingsGearIcon className="w-5 h-5" />
                       </span>
                       {isNewChat ? (
-                        <div className="truncate">
+                        <Stack truncate>
                           <Trans id="ILNnQb" />
-                        </div>
+                        </Stack>
                       ) : (
-                        <div className="truncate">
+                        <Stack truncate>
                           <Trans id="JIuCwL" />
-                        </div>
+                        </Stack>
                       )}
-                    </Button>
+                    </button>
                   </MenuItem>
-                </div>
+                </Stack>
               </MenuItems>
             </Transition>
           </ReactJsxRuntime.Fragment>

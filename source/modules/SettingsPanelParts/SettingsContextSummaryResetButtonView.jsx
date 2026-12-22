@@ -2,9 +2,9 @@ import "../SettingsPanel.jsx";
 import { CONTEXT_LIMIT_SUMMARY_PROMPT } from "../state/ApplicationConstants.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
+import { BlueSummary } from "../components/common/BlueSummary.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { Field } from "../components/ui/Field.jsx";
+import { UnderlineButtonXs } from "../components/common/UnderlineButtonXs.jsx";
 export function SettingsContextSummaryResetButtonView({
   initialValues,
   onUpdate,
@@ -15,38 +15,30 @@ export function SettingsContextSummaryResetButtonView({
     );
   return (
     <details>
-      <summary className="cursor-pointer text-sm text-blue-500 hover:underline">
+      <BlueSummary>
         <Trans id="JiIKww" />
-      </summary>
-      <Stack space="1" fullWidth className="mt-2">
-        <div className="text-sm space-x-1">
+      </BlueSummary>
+      <Stack mt="2" fullWidth space="1">
+        <Stack textSize="sm" spaceX="1">
           <span>
             <Trans id="p7xApR" />
           </span>
           {value !== CONTEXT_LIMIT_SUMMARY_PROMPT ? (
-            <Button
+            <UnderlineButtonXs
               data-element-id="settings-context-summary-reset-button"
               onClick={() => {
                 setValue(CONTEXT_LIMIT_SUMMARY_PROMPT);
                 onUpdate("prompt", CONTEXT_LIMIT_SUMMARY_PROMPT);
               }}
-              variant="link"
-              scale="xs"
             >
               (<Trans id="L-rMC9" />)
-            </Button>
+            </UnderlineButtonXs>
           ) : null}
-        </div>
-        <Field
-          as="textarea"
+        </Stack>
+        <textarea
           data-element-id="settings-context-summary-prompt-textarea"
           type="text"
-          variant="insetSelect"
-          rounded="xl"
-          layout="plain"
-          fullWidth
-          text="base"
-          className="p-3 h-full"
+          className="disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 p-3 focus:ring-blue-600 focus:ring-2 grow w-full h-full border-none rounded-xl"
           value={value}
           onChange={(event) => {
             setValue(event.target.value);

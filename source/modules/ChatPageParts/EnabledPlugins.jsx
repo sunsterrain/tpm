@@ -21,7 +21,7 @@ import { PluginsNavPluginMenuItemView } from "./PluginsNavPluginMenuItemView.jsx
 import "react/jsx-runtime";
 import "./PluginPresetDialog.jsx";
 import "./PluginPresetMenuItemView.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { OverlapRow } from "../components/common/OverlapRow.jsx";
 export function EnabledPlugins({
   onOpenPluginSettings,
   allowModifyPlugins,
@@ -267,7 +267,7 @@ export function EnabledPlugins({
             inactive ? "grayscale" : "",
           )}
         >
-          <div className="isolate flex -space-x-3">
+          <OverlapRow>
             {reversed.map((item) => {
               let matches =
                 "PLUGIN_TYPE_PROVIDER_TOOL" === item.pluginType &&
@@ -287,17 +287,14 @@ export function EnabledPlugins({
                 </div>
               );
             })}
-          </div>
+          </OverlapRow>
           {props.length > 3 && (
-            <Text
-              as="span"
+            <span
               data-element-id="enabled-plugins-count"
-              tone="strong"
-              scale="sm"
-              className="leading-none"
+              className="leading-none dark:text-white text-slate-900 text-sm"
             >
               +{props.length - 3}
-            </Text>
+            </span>
           )}
         </div>
       );

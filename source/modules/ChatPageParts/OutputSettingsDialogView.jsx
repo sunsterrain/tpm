@@ -9,6 +9,8 @@ import { OutputToneSettingContainerView } from "./OutputToneSettingContainerView
 import { OutputWritingSettingContainerView } from "./OutputWritingSettingContainerView.jsx";
 import { OutputLanguageSettings } from "./OutputLanguageSettings.jsx";
 import { OutputCustomInstructionsSettingContainerView } from "./OutputCustomInstructionsSettingContainerView.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { GraySmallNote } from "../components/common/GraySmallNote.jsx";
 export function OutputSettingsDialogView({
   open,
   setOpen,
@@ -43,15 +45,15 @@ export function OutputSettingsDialogView({
       })}
       showCloseButton={false}
     >
-      <div className="space-y-4 my-4">
-        <div className="text-gray-500 text-sm">
+      <Stack space="4" my="4">
+        <GraySmallNote>
           <Trans
             id="Ns55mB"
             components={{
               0: <b />,
             }}
           />
-        </div>
+        </GraySmallNote>
         <OutputFormatSettings
           outputFormat={outputFormat}
           setOutputFormat={setOutputFormat}
@@ -87,7 +89,7 @@ export function OutputSettingsDialogView({
         >
           <Trans id="DPfwMq" />
         </ThemedButton>
-      </div>
+      </Stack>
     </AppDialog>
   );
 }

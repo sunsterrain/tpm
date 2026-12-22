@@ -1,4 +1,5 @@
 import "react/jsx-runtime";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function UserGroupSettingsIcon({
   className = "",
   width = "18px",
@@ -6,12 +7,11 @@ export function UserGroupSettingsIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g
@@ -34,6 +34,6 @@ export function UserGroupSettingsIcon({
         <circle cx={14} cy="13.25" r="1.75" />
         <path d="M9.385,10.052c-.722-.349-1.528-.552-2.385-.552-2.145,0-4,1.229-4.906,3.02-.4,.791,.028,1.757,.866,2.048,1.031,.358,2.408,.683,4.04,.683,.749,0,1.437-.074,2.069-.182" />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }

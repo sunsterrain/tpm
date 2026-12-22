@@ -270,7 +270,8 @@ function MfaCodeForm({
     }
   }, [error]);
   return (
-    <form
+    <Stack
+      as="form"
       data-element-id={value4}
       onSubmit={(event) => {
         event.preventDefault();
@@ -283,7 +284,8 @@ function MfaCodeForm({
           });
       }}
       noValidate={true}
-      className="flex flex-col gap-2"
+      layout="column"
+      gap="2"
     >
       <label htmlFor={value7} className={FIELD_LABEL_CLASS}>
         {matches ? <Trans id="K-6_le" /> : <Trans id="6fd56r" />}
@@ -352,9 +354,9 @@ function MfaCodeForm({
             )}
           >
             <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
-            <Stack grow minZero>
+            <Stack minZero grow>
               <div>{error}</div>
-              {errorAction ? <div className="mt-2">{errorAction}</div> : null}
+              {errorAction ? <Stack mt="2">{errorAction}</Stack> : null}
             </Stack>
           </div>
         ) : null}
@@ -405,7 +407,7 @@ function MfaCodeForm({
           </ThemedButton>
         ) : null}
       </div>
-    </form>
+    </Stack>
   );
 }
 export {

@@ -18,7 +18,6 @@ import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
 export function CloudStorageTitleButtonView({ showExpandControl = true }) {
   let { i18n } = useLingui(),
     [text, setText] = React.useState("YEARLY"),
@@ -116,11 +115,12 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
               window.__DEBUG_COUNTER = (window.__DEBUG_COUNTER || 0) + 1;
               window.__DEBUG_COUNTER >= 5 && setFlag2(false);
             }}
+            antialiased
             scale="xl"
             weight="semibold"
+            className="tracking-tight"
             layout="rowStart"
             gap="2"
-            className="antialiased tracking-tight"
           >
             <CloudFilledIcon className="w-8 h-8" />
             <span>TypingMind Cloud</span>
@@ -146,7 +146,7 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
             </Stack>
           </Stack>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <Stack layout="grid" columns="1" columnsSm="2" gap="4">
           {[
             {
               label: "YEARLY",
@@ -256,9 +256,18 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
                 key={item.label}
               >
                 {item?.isRecommended ? (
-                  <span className="bg-blue-600 text-white px-2 py-0.5 rounded-md absolute -translate-x-1/2 left-1/2 -top-2.5 text-xs font-medium">
+                  <Text
+                    className="bg-blue-600 text-white"
+                    px="2"
+                    py="0.5"
+                    rounded="md"
+                    position="absolute"
+                    extraClassName="-translate-x-1/2 left-1/2 -top-2.5"
+                    scale="xs"
+                    weight="medium"
+                  >
                     <Trans id="WEYdDv" />
-                  </span>
+                  </Text>
                 ) : null}
                 <span
                   className={joinClassNames(
@@ -284,21 +293,19 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
                   className="absolute top-0 start-0 w-full h-full opacity-0"
                 />
                 <Text
-                  as="span"
+                  className="ms-7"
                   layout="row"
+                  extraClassName="justify-between"
                   gap="2"
-                  className="ms-7 justify-between"
                 >
-                  <Text as="span" weight="semibold">
-                    {item.description}
-                  </Text>
-                  <Text as="span" tone="body" className="ms-auto">
+                  <Text weight="semibold">{item.description}</Text>
+                  <Text className="ms-auto" tone="body">
                     {item.price}
                   </Text>
                 </Text>
-                <span className="flex flex-col gap-2">
+                <Text flex className="flex-col" gap="2">
                   {item.features.map((feature) => (
-                    <Text as="span" layout="row" gap="2" key={feature.name}>
+                    <Text layout="row" gap="2" key={feature.name}>
                       <CheckIcon className="dark:text-green-400 w-4 h-4 text-green-600 inline align-middle" />
                       <span
                         className={joinClassNames(
@@ -311,45 +318,30 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
                       </span>
                     </Text>
                   ))}
-                </span>
+                </Text>
               </label>
             ))}
-        </div>
+        </Stack>
         <Stack
           layout="row"
+          className="flex-row"
           align="center"
           justify="between"
           gap="2"
-          className="flex-row"
         >
           {flag ? null : (
-            <Button
+            <button
               data-element-id="cloud-storage-show-more-button"
               onClick={() => setFlag(true)}
-              variant="linkSoft"
-              layout="rowCenter"
-              gap="1"
-              className="w-fit"
+              className="w-fit flex items-center gap-1 justify-center text-blue-600 dark:text-blue-400 hover:underline"
             >
               <Trans id="i5gfd6" />
-            </Button>
+            </button>
           )}
-          <Button
+          <button
             data-element-id="cloud-storage-buy-button"
             type="button"
-            rounded="lg"
-            weight="medium"
-            layout="inlineCenter"
-            gap="2"
-            transition="colors"
-            scale="sm"
-            padding="cozy"
-            align="center"
-            wrap="nowrap"
-            position="relative"
-            overflowHidden
-            outlineOffset
-            className="ms-auto disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-blue-600/80 active:bg-blue-600/75 bg-blue-600 text-white focus-visible:outline-blue-600"
+            className="ms-auto gap-2 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-blue-600/80 active:bg-blue-600/75 transition-colors text-center text-sm font-medium px-3 py-2 whitespace-nowrap rounded-lg bg-blue-600 text-white justify-center items-center inline-flex focus-visible:outline-blue-600 focus-visible:outline-offset-2 overflow-hidden relative"
             onClick={handleClick}
             disabled={isDisabled}
           >
@@ -361,7 +353,7 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
             <span>
               <Trans id="IURrEe" />
             </span>
-          </Button>
+          </button>
         </Stack>
         {text2 ? (
           <div
@@ -404,7 +396,7 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
       className="no-marker group scroll-mt-20 gap-5 bg-slate-50 dark:bg-white/5 flex flex-col rounded-xl w-full"
     >
       <summary className="cursor-pointer -mb-4 px-4 py-4 flex flex-row items-center justify-between gap-2">
-        <Text as="span" scale="base" weight="medium" className="leading-none">
+        <Text className="leading-none" scale="base" weight="medium">
           <Trans id="ZuDIxL" />
         </Text>
         <ChevronRightIcon className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-open:rotate-90 rtl:group-open:-rotate-90" />

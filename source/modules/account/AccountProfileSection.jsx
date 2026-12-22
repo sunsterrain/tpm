@@ -124,7 +124,7 @@ function AccountProfileSection() {
           )}
         >
           <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
-          <Stack grow minZero>
+          <Stack minZero grow>
             <div>
               <Trans id="Soan3g" />
             </div>
@@ -142,16 +142,19 @@ function AccountProfileSection() {
           </Stack>
         </div>
       ) : null}
-      <form
+      <Stack
+        as="form"
         data-element-id="account-profile-form"
-        className="mt-3 flex flex-col gap-5"
+        mt="3"
+        layout="column"
+        gap="5"
         onSubmit={handleSubmit}
       >
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <Stack layout="grid" columns="1" gap="4" columnsSm="2">
           <FieldLabel layout="column" gap="2">
             <span className={FIELD_LABEL_CLASS}>
               <Trans id="V1EGGU" />
-              <Text as="span" aria-hidden="true" tone="danger">
+              <Text aria-hidden="true" tone="danger">
                 {" "}
                 {"*"}
               </Text>
@@ -173,11 +176,10 @@ function AccountProfileSection() {
             />
             {flag2 && !state.firstName.trim() ? (
               <Text
-                as="span"
                 id="account-profile-first-name-error"
                 role="alert"
-                tone="danger"
                 scale="sm"
+                tone="danger"
               >
                 <Trans id="z6E_9b" />
               </Text>
@@ -186,7 +188,7 @@ function AccountProfileSection() {
           <FieldLabel layout="column" gap="2">
             <span className={FIELD_LABEL_CLASS}>
               <Trans id="1ZaQUH" />
-              <Text as="span" aria-hidden="true" tone="danger">
+              <Text aria-hidden="true" tone="danger">
                 {" "}
                 {"*"}
               </Text>
@@ -208,17 +210,16 @@ function AccountProfileSection() {
             />
             {flag2 && !state.lastName.trim() ? (
               <Text
-                as="span"
                 id="account-profile-last-name-error"
                 role="alert"
-                tone="danger"
                 scale="sm"
+                tone="danger"
               >
                 <Trans id="CTmwwP" />
               </Text>
             ) : null}
           </FieldLabel>
-        </div>
+        </Stack>
         <FieldLabel layout="column" gap="2">
           <span className={FIELD_LABEL_CLASS}>
             <Trans id="IJbwnu" />
@@ -265,7 +266,7 @@ function AccountProfileSection() {
             <Trans id="j2PX0f" />
           </ThemedButton>
         </Stack>
-      </form>
+      </Stack>
     </section>
   );
 }

@@ -12,6 +12,7 @@ import { Transition } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { SemiboldSlateSpan } from "../components/common/SemiboldSlateSpan.jsx";
 export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
   let encodeURIComponentResult,
     encodeURIComponentResult2,
@@ -68,7 +69,7 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
         role="dialog"
         aria-labelledby="referral-tip-title"
       >
-        <div className="p-4 sm:p-5">
+        <Stack padding="4" paddingSm="5">
           <Stack layout="row" align="start" gap="3">
             <div className="w-10 h-10 flex-shrink-0 rounded-xl bg-blue-50 dark:bg-blue-500/10 flex items-center justify-center text-blue-600 dark:text-blue-400">
               <GiftIcon width="20px" height="20px" />
@@ -78,10 +79,11 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
                 <Text
                   as="h3"
                   id="referral-tip-title"
-                  tone="strong"
                   scale="base"
                   weight="bold"
-                  className="tracking-tight leading-tight"
+                  className="tracking-tight"
+                  tone="strong"
+                  extraClassName="leading-tight"
                 >
                   <Trans id="LZs-zg" />
                 </Text>
@@ -105,13 +107,13 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
                 <Trans
                   id="coArP_"
                   components={{
-                    0: <Text as="span" tone="strong" weight="semibold" />,
+                    0: <Text weight="semibold" tone="strong" />,
                   }}
                 />
               </p>
             </Stack>
           </Stack>
-          <div className="mt-4 relative">
+          <Stack mt="4" position="relative">
             <input
               data-element-id="referral-popup-link-input"
               ref={inputRef}
@@ -128,7 +130,7 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
               className="absolute end-1 top-1 bottom-1 px-2.5 inline-flex items-center justify-center rounded-md text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/10 active:bg-slate-300 dark:active:bg-white/15 transition-colors focus-visible:outline-blue-600"
             >
               <CopyIcon className="w-3.5 h-3.5" />
-              <Text as="span" scale="xs" weight="semibold" className="ms-1.5">
+              <Text className="ms-1.5" scale="xs" weight="semibold">
                 {flag
                   ? i18n._({
                       id: "PiH3UR",
@@ -138,8 +140,8 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
                     })}
               </Text>
             </button>
-          </div>
-          <div className="mt-3 grid grid-cols-3 gap-2">
+          </Stack>
+          <Stack mt="3" layout="grid" columns="3" gap="2">
             <button
               data-element-id="referral-popup-share-email-button"
               type="button"
@@ -188,8 +190,17 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
                 <Trans id="gggTBm" />
               </span>
             </button>
-          </div>
-          <div className="mt-3 pt-3 border-t border-slate-200 dark:border-white/10 flex items-center justify-between text-xs">
+          </Stack>
+          <Stack
+            mt="3"
+            pt="3"
+            borderTop
+            className="border-slate-200 dark:border-white/10"
+            layout="row"
+            align="center"
+            justify="between"
+            textSize="xs"
+          >
             <div className="text-slate-500 dark:text-slate-400">
               <Trans
                 id="_bZKOT"
@@ -198,12 +209,8 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
                   friendsPurchased,
                 }}
                 components={{
-                  0: (
-                    <span className="font-semibold text-slate-700 dark:text-slate-200" />
-                  ),
-                  1: (
-                    <span className="font-semibold text-slate-700 dark:text-slate-200" />
-                  ),
+                  0: <SemiboldSlateSpan />,
+                  1: <SemiboldSlateSpan />,
                 }}
               />
             </div>
@@ -215,8 +222,8 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
             >
               <Trans id="VbN7mk" />
             </button>
-          </div>
-        </div>
+          </Stack>
+        </Stack>
       </div>
     </Transition>
   );

@@ -12,7 +12,6 @@ import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Button } from "../components/ui/Button.jsx";
 export function DeleteCloudSyncAccountDialogView({ open, setOpen, cloudUser }) {
   let { i18n } = useLingui(),
     [isDisabled, setIsDisabled] = React.useState(false),
@@ -81,13 +80,31 @@ export function DeleteCloudSyncAccountDialogView({ open, setOpen, cloudUser }) {
       setOpen={setOpen}
       showCloseButton={false}
     >
-      <div className="mx-auto flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full bg-red-100 text-center">
+      <Stack
+        mx="auto"
+        layout="row"
+        className="h-16 w-16"
+        shrinkNone
+        align="center"
+        justify="center"
+        rounded="full"
+        extraClassName="bg-red-100"
+        textAlign="center"
+      >
         <AccountView aria-hidden="true" className="h-8 w-8 text-red-600" />
-      </div>
-      <h2 className="mt-3 mb-6 text-lg font-bold leading-6 text-red-600 text-center">
+      </Stack>
+      <Text
+        as="h2"
+        mt="3"
+        mb="6"
+        scale="lg"
+        weight="bold"
+        className="leading-6 text-red-600"
+        layout="center"
+      >
         <Trans id="jNPtQ7" />
-      </h2>
-      <Stack space="3" textAlign="center" className="text-base">
+      </Text>
+      <Stack space="3" textSize="base" textAlign="center">
         <p>
           <Trans id="ac6fgS" />
         </p>
@@ -98,7 +115,7 @@ export function DeleteCloudSyncAccountDialogView({ open, setOpen, cloudUser }) {
           <Trans id="2xOCJW" />
         </p>
       </Stack>
-      <Stack space="2" textAlign="center" className="mt-6">
+      <Stack mt="6" space="2" textAlign="center">
         <p>
           <Trans
             id="uFBYYg"
@@ -119,18 +136,19 @@ export function DeleteCloudSyncAccountDialogView({ open, setOpen, cloudUser }) {
         />
       </Stack>
       {state ? (
-        <Text as="p" tone="error" scale="sm" layout="center" className="my-6">
+        <Text as="p" my="6" scale="sm" tone="error" layout="center">
           {" "}
           {state}
         </Text>
       ) : null}
       <Stack
-        layout="column"
+        mt="8"
+        textAlign="center"
+        gap="2"
+        layout="row"
         align="center"
         justify="center"
-        gap="2"
-        textAlign="center"
-        className="mt-8"
+        className="flex-col"
       >
         <button
           data-element-id="delete-cloud-sync-account-confirm-button"
@@ -154,25 +172,14 @@ export function DeleteCloudSyncAccountDialogView({ open, setOpen, cloudUser }) {
             </span>
           )}
         </button>
-        <Button
+        <button
           data-element-id="delete-cloud-sync-account-cancel-button"
           onClick={() => setOpen(false)}
           disabled={isDisabled}
-          rounded="md"
-          weight="medium"
-          layout="inlineRow"
-          gap="space1"
-          focusRing
-          transition="colors"
-          scale="sm"
-          padding="md"
-          wrap="nowrap"
-          border
-          disabledCursor
-          className="border-transparent text-gray-800 focus:ring-blue-500 disabled:bg-gray-400 dark:text-gray-200 disabled:text-white"
+          className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors whitespace-nowrap space-x-1 dark:text-gray-200 disabled:text-white"
         >
           <Trans id="dEgA5A" />
-        </Button>
+        </button>
       </Stack>
     </AppDialog>
   );

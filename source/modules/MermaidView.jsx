@@ -9,7 +9,7 @@ import { ImageViewerDialog } from "./chat/AttachmentAndImageViewer.jsx";
 import { Theme } from "./Theme.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { Text } from "./components/ui/Text.jsx";
-import { Button } from "./components/ui/Button.jsx";
+import { SvgIcon } from "./components/ui/SvgIcon.jsx";
 let options = {
   js: "js",
   javascript: "js",
@@ -38,11 +38,11 @@ function MermaidView({
         className={`sticky top-0 flex items-center bg-gray-200 dark:bg-gray-900 ps-[12px] pe-1 ${language ? "justify-between" : "justify-end"}`}
       >
         {language ? (
-          <Text as="span" scale="xs" className="font-light">
+          <Text scale="xs" className="font-light">
             {language}
           </Text>
         ) : null}
-        <Button
+        <button
           data-element-id="response-code-block-copy-button"
           onClick={() => {
             navigator.clipboard.writeText(code2);
@@ -51,12 +51,7 @@ function MermaidView({
               setFlag(false);
             }, 2e3);
           }}
-          rounded="full"
-          layout="row"
-          gap="1"
-          scale="xs"
-          padding="tight"
-          className="dark:bg-gray-900 dark:text-white font-light text-gray-900 font-sans select-none"
+          className="rounded-full flex items-center gap-1 dark:bg-gray-900 dark:text-white py-1 px-2.5 text-xs font-light text-gray-900 font-sans select-none"
         >
           {flag ? (
             <CheckIcon className="w-3 h-3" />
@@ -72,10 +67,10 @@ function MermaidView({
                   id: "NmPNJJ",
                 },
           )}
-        </Button>
+        </button>
       </div>
       <div>{children}</div>
-      <div className="text-center space-x-2">
+      <Stack textAlign="center" spaceX="2">
         {showOpenInCodePen && language && options.hasOwnProperty(language) ? (
           <form
             data-element-id="response-code-block-codepen-form"
@@ -92,24 +87,17 @@ function MermaidView({
                 [options[language]]: code2,
               })}
             />
-            <Button
+            <button
               data-element-id="response-code-block-codepen-button"
               type="submit"
-              variant="menu"
-              rounded="full"
-              weight="semibold"
-              layout="rowCenter"
-              transition="all"
-              scale="sm"
-              padding="tight"
-              className="mb-2 sm:mb-0 ring-1 ring-inset ring-slate-400 dark:ring-slate-600 font-sans"
+              className="mb-2 sm:mb-0 flex items-center justify-center rounded-full py-1 px-2.5 text-sm font-semibold text-slate-900 dark:text-white ring-1 ring-inset ring-slate-400 dark:ring-slate-600 hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25 font-sans transition-all"
             >
               <Trans id="jZlMgr" />{" "}
               <OpenInSquareIcon className="h-3 w-3 inline-block" />
-            </Button>
+            </button>
           </form>
         ) : null}
-      </div>
+      </Stack>
     </Stack>
   );
 }
@@ -120,12 +108,11 @@ function ExpandDiagonalIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <path
@@ -133,7 +120,7 @@ function ExpandDiagonalIcon({
         d="M2.21967 2.21967C2.29158 2.14776 2.37445 2.09351 2.46291 2.05691C2.55134 2.02024 2.64831 2 2.75 2H7.25C7.66421 2 8 2.33579 8 2.75C8 3.16421 7.66421 3.5 7.25 3.5H4.56066L14.5 13.4393V10.75C14.5 10.3358 14.8358 10 15.25 10C15.6642 10 16 10.3358 16 10.75V15.25C16 15.3517 15.9798 15.4487 15.9431 15.5371C15.9073 15.6235 15.8547 15.7047 15.7852 15.7754C15.782 15.7787 15.7787 15.782 15.7754 15.7852C15.7047 15.8547 15.6235 15.9073 15.5371 15.9431C15.4487 15.9798 15.3517 16 15.25 16H10.75C10.3358 16 10 15.6642 10 15.25C10 14.8358 10.3358 14.5 10.75 14.5H13.4393L3.5 4.56066V7.25C3.5 7.66421 3.16421 8 2.75 8C2.33579 8 2 7.66421 2 7.25V2.75C2 2.55806 2.07322 2.36612 2.21967 2.21967Z"
         fill="currentColor"
       />
-    </svg>
+    </SvgIcon>
   );
 }
 let promise = Promise.resolve();
@@ -290,19 +277,22 @@ function MermaidDiagram({ code: code2 }) {
         ) : null}
       </div>
       {isMissing ? (
-        <div
+        <Stack
           role="status"
-          className="px-3 pt-10 text-sm text-amber-700 dark:text-amber-300"
+          px="3"
+          pt="10"
+          textSize="sm"
+          className="text-amber-700 dark:text-amber-300"
         >
           <Trans id="wZpq0v" />
-        </div>
+        </Stack>
       ) : null}
       {isMissing ? (
         <pre className="m-0 max-h-96 overflow-auto whitespace-pre rounded-lg bg-slate-50 p-4 pt-12 text-xs leading-relaxed text-slate-800 dark:bg-slate-900/50 dark:text-slate-200">
           <code>{code2}</code>
         </pre>
       ) : value?.url ? (
-        <div className="overflow-auto py-2 [@media(hover:none)]:pt-10">
+        <Stack overflow="auto" py="2" className="[@media(hover:none)]:pt-10">
           <img
             src={value.url}
             alt={_({
@@ -317,7 +307,7 @@ function MermaidDiagram({ code: code2 }) {
               })
             }
           />
-        </div>
+        </Stack>
       ) : (
         <Stack
           role="status"
@@ -325,9 +315,10 @@ function MermaidDiagram({ code: code2 }) {
             id: "Q7XuGe",
           })}
           layout="row"
+          className="min-h-32"
           align="center"
           justify="center"
-          className="min-h-32 text-slate-400"
+          extraClassName="text-slate-400"
         >
           <LoadingSpinner />
         </Stack>

@@ -27,7 +27,10 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { TinyCaption } from "../components/common/TinyCaption.jsx";
 import { DividedColumn } from "../components/common/DividedColumn.jsx";
+import { HoverRowButton } from "../components/common/HoverRowButton.jsx";
+import { DarkIconBadge } from "../components/common/DarkIconBadge.jsx";
 export function CloudSyncSettings({
   showKBTab,
   handleChangeType,
@@ -52,67 +55,68 @@ export function CloudSyncSettings({
     { sync, reSyncEverything, syncError, syncDetails, syncLoading, syncStats } =
       useSession();
   return (
-    <Stack layout="column" className="gap-5">
-      <div className="gap-5 p-4 bg-slate-50 dark:bg-white/5 flex flex-col rounded-xl">
+    <Stack layout="column" gap="5">
+      <Stack
+        gap="5"
+        padding="4"
+        className="bg-slate-50 dark:bg-white/5"
+        layout="column"
+        rounded="xl"
+      >
         <div className="flex flex-row sm:items-center sm:justify-between gap-4">
           <Stack layout="column" gap="2">
-            <Text as="p" scale="base" weight="medium" className="leading-none">
+            <Text as="p" className="leading-none" scale="base" weight="medium">
               <Trans id="moZ0VP" />
             </Text>
             {syncStats ? (
               <Text
                 as="p"
-                scale="xs"
-                layout="row"
+                flex
+                className="flex-wrap items-center"
                 gap="1"
-                className="flex-wrap text-slate-600 dark:text-slate-300 text-start"
+                scale="xs"
+                extraClassName="text-slate-600 dark:text-slate-300"
+                layout="start"
               >
                 <SidebarIconButton className="w-3.5 h-3.5 text-green-600 dark:text-green-400" />
-                <span className="hidden sm:inline-block">
+                <Text hidden className="sm:inline-block">
                   <Trans id="uWx2ZP" />:
-                </span>{" "}
+                </Text>{" "}
                 <span>
                   <span>
                     {new Date(syncStats.lastSyncAt).toLocaleString(i18nLocale)}
                   </span>{" "}
-                  <span className="hidden sm:inline-block">
+                  <Text hidden className="sm:inline-block">
                     (
                     {DateTimeFormatting(new Date(syncStats.lastSyncAt), {
                       locale: i18n.locale,
                     })}
                     )
-                  </span>
+                  </Text>
                 </span>
               </Text>
             ) : (
               <Text
                 as="p"
                 scale="xs"
-                layout="start"
                 className="text-slate-600 dark:text-slate-300"
+                layout="start"
               >
                 <Trans id="JtXkID" />
               </Text>
             )}
           </Stack>
-          <div className="ms-auto inline-flex rounded-md items-stretch">
-            <Button
+          <Stack
+            className="ms-auto"
+            layout="inline"
+            rounded="md"
+            align="stretch"
+          >
+            <button
               data-element-id="settings-cloud-sync-button"
               onClick={sync}
               disabled={loading || syncLoading}
-              variant="solid"
-              rounded="lg"
-              weight="semibold"
-              layout="inlineCenter"
-              gap="1.5"
-              transition="colors"
-              scale="sm"
-              padding="narrow"
-              align="center"
-              truncate
-              antialiased
-              outlineOffset
-              className="h-9 sm:px-3.5 leading-5 rounded-e-none"
+              className="antialiased h-9 px-3 sm:px-3.5 rounded-lg justify-center items-center gap-1.5 inline-flex text-center text-sm font-semibold leading-5 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors text-white bg-blue-600 hover:bg-blue-600/80 active:bg-blue-600/75 focus-visible:outline-blue-600 rounded-e-none  truncate"
             >
               <RefreshIcon
                 className={JoinClassNames(
@@ -121,7 +125,7 @@ export function CloudSyncSettings({
                 )}
               />
               <Trans id="lb_UU4" />
-            </Button>
+            </button>
             <Menu as="div" className="relative">
               <MenuButton
                 data-element-id="settings-cloud-sync-menu-button"
@@ -140,45 +144,35 @@ export function CloudSyncSettings({
                     data-element-id="settings-cloud-sync-resync-menu-item"
                     onClick={reSyncEverything}
                     menuFocus
+                    fullWidth
                     rounded="tenPx"
+                    antialiased
+                    className="flex-none"
+                    scale="sm"
                     layout="row"
                     gap="2"
-                    fullWidth
-                    scale="sm"
+                    truncate
                     padding="slim"
                     cursor="pointer"
-                    truncate
-                    antialiased
-                    className="flex-none hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25"
+                    extraClassName="hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25"
                   >
                     <ShuffleIcon aria-hidden="true" className="w-4 h-4" />
                     <Trans id="Mchxz_" />
                   </Button>
                 </MenuItem>
                 <MenuItem>
-                  <Button
+                  <button
                     data-element-id="settings-cloud-sync-clear-menu-item"
                     onClick={() => setShowClearAllWarning(true)}
-                    variant="menuDanger"
-                    menuFocus
-                    rounded="tenPx"
-                    layout="row"
-                    gap="2"
-                    fullWidth
-                    scale="sm"
-                    padding="slim"
-                    cursor="pointer"
-                    truncate
-                    antialiased
-                    className="flex-none"
+                    className="text-red-600 dark:text-red-400 data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 w-full rounded-[10px] antialiased flex-none text-sm flex items-center gap-2 truncate px-2 py-2 cursor-pointer hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25"
                   >
                     <TrashIcon className="w-4 h-4" />
                     <Trans id="k_1j8x" />
-                  </Button>
+                  </button>
                 </MenuItem>
               </MenuItems>
             </Menu>
-          </div>
+          </Stack>
         </div>
         {syncStats && showSyncStorageStats ? (
           <Stack layout="column" gap="2">
@@ -208,7 +202,7 @@ export function CloudSyncSettings({
                   </span>
                   {syncStats.limitUsageBytes !== Number.MAX_SAFE_INTEGER &&
                   syncStats.limitUsageBytes > 0 ? (
-                    <Text as="span" tone="soft">
+                    <Text tone="soft">
                       (
                       {value.format(
                         syncStats.totalUsageBytes / syncStats.limitUsageBytes,
@@ -219,7 +213,7 @@ export function CloudSyncSettings({
                 </span>
               </Stack>
               {syncStats?.isPaid || cloudUser?.orgID ? null : (
-                <Button
+                <button
                   data-element-id="settings-cloud-sync-account-settings-button"
                   onClick={() => {
                     if (onSwitchToAccountSettings) {
@@ -238,13 +232,11 @@ export function CloudSyncSettings({
                       }, 500);
                     }
                   }}
-                  variant="linkHover"
-                  weight="semibold"
-                  scale="xs"
+                  className="text-blue-600 dark:text-blue-400 text-xs font-semibold hover:text-blue-700"
                 >
                   {"→ "}
                   <Trans id="ENL1AG" />
-                </Button>
+                </button>
               )}
             </div>
             <Stack layout="row" align="center" justify="between" gap="2">
@@ -267,7 +259,17 @@ export function CloudSyncSettings({
               </Text>
             ) : null}
             {syncDetails.unsyncedChats?.length ? (
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-red-200 bg-red-50 p-3 dark:border-red-500/30 dark:bg-red-500/10">
+              <Stack
+                layout="wrap"
+                align="center"
+                gapX="3"
+                gapY="2"
+                rounded="xl"
+                bordered
+                className="border-red-200 bg-red-50"
+                padding="3"
+                extraClassName="dark:border-red-500/30 dark:bg-red-500/10"
+              >
                 <WarningTriangleIcon className="w-5 h-5 shrink-0 text-red-500" />
                 <div className="flex-1 min-w-[12rem]">
                   <Text
@@ -287,7 +289,7 @@ export function CloudSyncSettings({
                     <Trans id="b2Rfvo" />
                   </p>
                 </div>
-                <Button
+                <button
                   data-element-id="settings-cloud-sync-review-unsynced-button"
                   type="button"
                   onClick={() => {
@@ -295,19 +297,11 @@ export function CloudSyncSettings({
                       new CustomEvent("open-unsynced-chats"),
                     );
                   }}
-                  rounded="lg"
-                  weight="semibold"
-                  transition="colors"
-                  scale="xs"
-                  padding="compact"
-                  noShrink
-                  outlineOffset
-                  ring
-                  className="bg-red-600 text-white hover:bg-red-600/80 active:bg-red-600/75 focus-visible:outline-2 focus-visible:outline-red-600"
+                  className="shrink-0 rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-600/80 active:bg-red-600/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 transition-colors"
                 >
                   <Trans id="5k0NLb" />
-                </Button>
-              </div>
+                </button>
+              </Stack>
             ) : null}
             {!syncLoading && syncError && syncDetails.pendingChangesCount ? (
               <button
@@ -325,10 +319,11 @@ export function CloudSyncSettings({
         ) : null}
         {syncDetails.blobUploadStatus?.pending ? (
           <Stack
+            className="text-orange-500"
+            textSize="xs"
+            textAlign="start"
             layout="column"
             gap="2"
-            textSize="xs"
-            className="text-orange-500 text-start"
           >
             <span>
               <Trans
@@ -351,27 +346,29 @@ export function CloudSyncSettings({
             ) : null}
           </Stack>
         ) : null}
-      </div>
+      </Stack>
       {syncStats ? (
-        <div className="gap-5 px-4 py-2 bg-slate-50 dark:bg-white/5 flex flex-col rounded-xl">
+        <Stack
+          gap="5"
+          px="4"
+          py="2"
+          className="bg-slate-50 dark:bg-white/5"
+          layout="column"
+          rounded="xl"
+        >
           <Text
             as="p"
+            className="pt-2 leading-none"
             scale="base"
             weight="medium"
-            className="pt-2 leading-none"
           >
             <Trans id="e8D3h2" />
           </Text>
           <Stack layout="column" gap="4">
             <div>
-              <Text
-                as="p"
-                tone="soft"
-                weight="medium"
-                className="text-[10px] tracking-tight"
-              >
+              <TinyCaption>
                 <Trans id="a8bOgs" />
-              </Text>
+              </TinyCaption>
               <DividedColumn>
                 {[
                   {
@@ -416,23 +413,17 @@ export function CloudSyncSettings({
                     storageBreakdown =
                       syncStats?.storageBreakdown && !syncError && value3 > 0;
                   return (
-                    <Button
+                    <HoverRowButton
                       data-element-id="settings-cloud-sync-data-type-button"
                       data-element-key={item.value}
                       disabled={loading}
                       onClick={() => handleChangeType(item.value)}
-                      variant="ghost"
-                      layout="rowBetween"
-                      gap="2"
-                      transition="all"
-                      padding="slim"
-                      className="-mx-2 hover:rounded-lg"
                       key={item.value}
                     >
-                      <Text as="span" layout="row" gap="2">
-                        <span className="bg-gradient-to-b bg-slate-900/50 text-white p-1.5 rounded-lg">
+                      <Text layout="row" gap="2">
+                        <DarkIconBadge>
                           <_Views className="w-3.5 h-3.5" />
-                        </span>
+                        </DarkIconBadge>
                         <span>
                           {i18n._(DATA_TYPE_LABEL_MESSAGES[item.value])}
                         </span>
@@ -447,91 +438,79 @@ export function CloudSyncSettings({
                           <ReactJsxRuntime.Fragment>
                             <span>{LocalizedFileSizeFormatter(value3)}</span>
                             {cloudUser?.orgID ? null : (
-                              <span className="text-xs bg-slate-900/10 dark:bg-white/10 rounded-md px-1.5 py-0.5 text-slate-600 dark:text-slate-300">
+                              <Text
+                                scale="xs"
+                                className="bg-slate-900/10 dark:bg-white/10"
+                                rounded="md"
+                                px="1.5"
+                                py="0.5"
+                                extraClassName="text-slate-600 dark:text-slate-300"
+                              >
                                 {syncStats.limitUsageBytes > 0
                                   ? value.format(
                                       value3 / syncStats.limitUsageBytes,
                                     )
                                   : value2.format(0)}
-                              </span>
+                              </Text>
                             )}
                           </ReactJsxRuntime.Fragment>
                         ) : null}
                         <ChevronRightIcon className="w-3.5 h-3.5 shrink-0" />
                       </span>
-                    </Button>
+                    </HoverRowButton>
                   );
                 })}
               </DividedColumn>
             </div>
             <div>
-              <Text
-                as="p"
-                tone="soft"
-                weight="medium"
-                className="text-[10px] tracking-tight"
-              >
+              <TinyCaption>
                 <Trans id="lM3ekR" />
-              </Text>
+              </TinyCaption>
               <DividedColumn>
-                <Button
+                <HoverRowButton
                   data-element-id="settings-cloud-sync-shared-links-button"
                   onClick={() => setShowSharedLinksManagement(true)}
-                  variant="ghost"
-                  layout="rowBetween"
-                  gap="2"
-                  transition="all"
-                  padding="slim"
-                  className="-mx-2 hover:rounded-lg"
                 >
-                  <Text as="span" layout="row" gap="2">
-                    <span className="bg-gradient-to-b bg-slate-900/50 text-white p-1.5 rounded-lg">
+                  <Text layout="row" gap="2">
+                    <DarkIconBadge>
                       <ShareIcon className="w-3.5 h-3.5" />
-                    </span>
+                    </DarkIconBadge>
                     <span>
                       <Trans id="4-XAJf" />
                     </span>
                   </Text>
                   <Text
-                    as="span"
+                    className="text-slate-600 dark:text-slate-300"
                     layout="row"
                     gap="2"
-                    className="text-slate-600 dark:text-slate-300"
                   >
                     <ChevronRightIcon className="w-3.5 h-3.5 shrink-0" />
                   </Text>
-                </Button>
-                <Button
+                </HoverRowButton>
+                <HoverRowButton
                   data-element-id="settings-cloud-sync-recently-deleted-button"
                   onClick={() => setShowRecentlyDeleted(true)}
-                  variant="ghost"
-                  layout="rowBetween"
-                  gap="2"
-                  transition="all"
-                  padding="slim"
-                  className="-mx-2 hover:rounded-lg"
                 >
-                  <Text as="span" layout="row" gap="2">
-                    <span className="bg-gradient-to-b bg-slate-900/50 text-white p-1.5 rounded-lg">
+                  <Text layout="row" gap="2">
+                    <DarkIconBadge>
                       <TrashIcon className="w-3.5 h-3.5" />
-                    </span>
+                    </DarkIconBadge>
                     <span>
                       <Trans id="0TGy7N" />
                     </span>
                   </Text>
                   <Text
-                    as="span"
+                    className="text-slate-600 dark:text-slate-300"
                     layout="row"
                     gap="2"
-                    className="text-slate-600 dark:text-slate-300"
                   >
                     <ChevronRightIcon className="w-3.5 h-3.5 shrink-0" />
                   </Text>
-                </Button>
+                </HoverRowButton>
               </DividedColumn>
             </div>
           </Stack>
-        </div>
+        </Stack>
       ) : null}
     </Stack>
   );

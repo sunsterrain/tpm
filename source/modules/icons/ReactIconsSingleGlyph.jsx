@@ -1,5 +1,6 @@
 import { GenIcon } from "react-icons";
 import "react/jsx-runtime";
+import { Stack } from "../components/ui/Stack.jsx";
 export function ReactIconsSingleGlyph(props) {
   return GenIcon({
     tag: "svg",
@@ -27,14 +28,14 @@ export function ReactIconsSingleGlyph(props) {
 }
 function RawContentPreview({ rawContent, style }) {
   return (
-    <div className="pb-6">
+    <Stack pb="6">
       <pre
         style={style}
         className="mb-2 overflow-auto text-sm border border-gray-200 rounded bg-gray-100 p-4 dark:bg-zinc-800 dark:border-zinc-700"
       >
         {rawContent}
       </pre>
-    </div>
+    </Stack>
   );
 }
 export { RawContentPreview };

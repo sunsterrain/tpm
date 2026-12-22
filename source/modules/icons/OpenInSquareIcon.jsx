@@ -1,4 +1,5 @@
 import "react/jsx-runtime";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function OpenInSquareIcon({
   className = "",
   width = "18px",
@@ -6,12 +7,11 @@ export function OpenInSquareIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g
@@ -25,6 +25,6 @@ export function OpenInSquareIcon({
         <polyline points="8.25 6.25 11.75 6.25 11.75 9.75" />
         <line x1="11.75" y1="6.25" x2="6.25" y2="11.75" />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }

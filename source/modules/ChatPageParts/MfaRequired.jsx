@@ -199,7 +199,7 @@ export function MfaRequired({
             >
               <Trans id="TqD3H5" />
             </ThemedButton>
-            <Stack layout="row" justify="end" className="mt-4">
+            <Stack mt="4" layout="row" justify="end">
               {value6}
             </Stack>
           </div>
@@ -297,9 +297,9 @@ export function MfaRequired({
                   id: "yQE2r9",
                 })}
                 layout="row"
+                className="min-h-[8rem]"
                 align="center"
                 justify="center"
-                className="min-h-[8rem]"
               >
                 <LoadingSpinner />
               </Stack>
@@ -341,7 +341,7 @@ export function MfaRequired({
                 />
               </p>
             ) : null}
-            <Stack layout="row" justify="end" className="mt-4">
+            <Stack mt="4" layout="row" justify="end">
               {value6}
             </Stack>
           </div>

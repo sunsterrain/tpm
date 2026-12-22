@@ -1,4 +1,6 @@
 import "react/jsx-runtime";
+import { StrokePath } from "../components/ui/StrokePath.jsx";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function SunIcon({
   className = "",
   width = "18px",
@@ -6,12 +8,11 @@ export function SunIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
@@ -80,23 +81,9 @@ export function SunIcon({
           strokeLinejoin="round"
           strokeWidth="1.5"
         />
-        <path
-          d="M6,3.398c.914-.416,1.93-.648,3-.648,4.004,0,7.25,3.246,7.25,7.25,0,2.002-.811,3.815-2.123,5.127h0s-1.414-1.414-1.414-1.414"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
-        <path
-          d="M5.288,13.712l-1.414,1.414h0c-1.312-1.312-2.124-3.124-2.124-5.127,0-1.07,.232-2.086,.648-3"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
+        <StrokePath d="M6,3.398c.914-.416,1.93-.648,3-.648,4.004,0,7.25,3.246,7.25,7.25,0,2.002-.811,3.815-2.123,5.127h0s-1.414-1.414-1.414-1.414" />
+        <StrokePath d="M5.288,13.712l-1.414,1.414h0c-1.312-1.312-2.124-3.124-2.124-5.127,0-1.07,.232-2.086,.648-3" />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }

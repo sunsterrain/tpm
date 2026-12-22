@@ -11,7 +11,7 @@ import {
   getSaleBannerDismissedKey,
   BUY_PATH,
 } from "../i18n/MarketingRouteCatalog.jsx";
-import { DesktopOnlyText } from "../components/common/DesktopOnlyText.jsx";
+import { Text } from "../components/ui/Text.jsx";
 let SaleBannerApi;
 let text = "--sale-banner-height";
 function SaleBanner() {
@@ -59,10 +59,10 @@ function SaleBanner() {
           className="font-bold hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
         >
           <span aria-hidden="true">{"🎉 "}</span>
-          <DesktopOnlyText>
+          <Text hidden className="sm:inline">
             <SaleCouponButton campaign={campaign} />
             {" ·"}{" "}
-          </DesktopOnlyText>
+          </Text>
           <Trans
             id="h6P_DK"
             values={{
@@ -71,22 +71,22 @@ function SaleBanner() {
           />
         </a>
         <span aria-hidden="true">·</span>
-        <span className="inline-flex items-center gap-1.5">
-          <span className="hidden lg:inline">
+        <Text layout="inlineFlex" className="items-center" gap="1.5">
+          <Text hidden className="lg:inline">
             <Trans id="G5u0JQ" />
-          </span>
+          </Text>
           <CouponCodeCopyButton code={code} />
-        </span>
+        </Text>
         <span className="hidden text-white/90 md:inline">
           <span aria-hidden="true">{"· "}</span>
-          <span className="hidden lg:inline">
+          <Text hidden className="lg:inline">
             <Trans
               id="Q-niJN"
               values={{
                 endDate,
               }}
             />
-          </span>
+          </Text>
           <span className="lg:hidden">
             <Trans
               id="Z2PtAw"

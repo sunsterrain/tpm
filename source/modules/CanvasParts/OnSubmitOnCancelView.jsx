@@ -4,7 +4,6 @@ import { joinClassNames } from "../ChatUtilities.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
 export const OnSubmitOnCancelView = ({ onSubmit, onCancel }) => {
   let [value, setValue] = React.useState(""),
     [lexicalComposerContext] = useLexicalComposerContext(),
@@ -19,12 +18,17 @@ export const OnSubmitOnCancelView = ({ onSubmit, onCancel }) => {
     });
   }, [lexicalComposerContext]);
   return (
-    <form
+    <Stack
+      as="form"
       onSubmit={(event) => {
         event.preventDefault();
         onSubmit(value);
       }}
-      className="flex h-9 w-full min-w-0 gap-2"
+      layout="row"
+      className="h-9"
+      fullWidth
+      minZero
+      gap="2"
     >
       <input
         ref={inputRef}
@@ -39,20 +43,9 @@ export const OnSubmitOnCancelView = ({ onSubmit, onCancel }) => {
         })}
       />
       <Stack layout="row" justify="end" gap="2" noShrink>
-        <Button
-          variant="primaryFlat"
-          rounded="md"
-          weight="semibold"
-          layout="row"
-          gap="1"
-          scale="sm"
-          padding="tight"
-          wrap="nowrap"
-          position="relative"
-          className="focus:z-10 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-blue-500 dark:focus-visible:ring-offset-gray-900"
-        >
+        <button className="whitespace-nowrap text-sm font-semibold relative flex gap-1 items-center rounded-md bg-blue-600 px-2.5 py-1 text-white hover:bg-blue-700 focus:z-10 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-blue-500 dark:focus-visible:ring-offset-gray-900">
           <Trans id="p1BFMF" />
-        </Button>
+        </button>
         <button
           type="button"
           onClick={onCancel}
@@ -61,6 +54,6 @@ export const OnSubmitOnCancelView = ({ onSubmit, onCancel }) => {
           <Trans id="dEgA5A" />
         </button>
       </Stack>
-    </form>
+    </Stack>
   );
 };

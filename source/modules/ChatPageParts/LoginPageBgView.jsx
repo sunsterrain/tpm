@@ -8,7 +8,9 @@ import { MathRenderer } from "../MathRenderer.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { Tooltip } from "react-tooltip";
 import { OrganizationLogin } from "./OrganizationLogin.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { ProseBlock } from "../components/common/ProseBlock.jsx";
 export function LoginPageBgView({ hostConfig }) {
   let loginMessage = hostConfig?.metadata?.loginMessage,
     matches = loginMessage?.trim()?.length > 0;
@@ -24,19 +26,19 @@ export function LoginPageBgView({ hostConfig }) {
         data-element-id="login-container"
         className="antialiased w-full max-w-md m-auto bg-white dark:bg-white/5 p-6 sm:p-8 rounded-2xl"
       >
-        <div className="text-center mb-6">
-          <div className="mb-4 inline-flex items-center gap-x-2 rounded-lg">
+        <Stack textAlign="center" mb="6">
+          <Stack mb="4" layout="inline" align="center" gapX="2" rounded="lg">
             <img
               className="w-10 rounded-lg"
               src={hostConfig.logoURL || "/logo.png"}
               alt={hostConfig.name}
             />
-          </div>
-          <Text as="h2" scale="xl" weight="semibold" layout="center">
+          </Stack>
+          <Text as="h2" scale="xl" layout="center" weight="semibold">
             {"Login to "}
             {hostConfig.name}
           </Text>
-        </div>
+        </Stack>
         <OrganizationLogin
           hostConfig={hostConfig}
           onLoggedIn={() => {
@@ -61,7 +63,7 @@ export function LoginPageBgView({ hostConfig }) {
             WebkitOverflowScrolling: "touch",
           }}
         >
-          <div className="prose prose-sm dark:prose-invert">
+          <ProseBlock>
             <MathRenderer
               remarkPlugins={REMARK_PLUGINS}
               rehypePlugins={REHYPE_PLUGINS}
@@ -69,7 +71,7 @@ export function LoginPageBgView({ hostConfig }) {
             >
               {loginMessage}
             </MathRenderer>
-          </div>
+          </ProseBlock>
         </div>
       ) : null}
     </div>

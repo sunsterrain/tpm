@@ -5,7 +5,9 @@ import { LocalState } from "../LocalState.jsx";
 import { OPENAI_SPEECH_VOICES } from "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
-import { Field } from "../components/ui/Field.jsx";
+import { LinkIconButton } from "../components/common/LinkIconButton.jsx";
+import { UnderlineButton } from "../components/common/UnderlineButton.jsx";
+import { RangeInput } from "../components/common/RangeInput.jsx";
 let useOpenAISpeechVoice = LocalState("useOpenAISpeechVoice"),
   useOpenAISpeechModel = LocalState("useOpenAISpeechModel"),
   useOpenAISpeechSpeed = LocalState("useOpenAISpeechSpeed");
@@ -24,14 +26,10 @@ function OpenAISpeechSettings({
         <FieldLabel weight="semibold" fixed>
           <Trans id="cKuv8v" />
         </FieldLabel>
-        <Field
-          as="select"
+        <select
           data-element-id="settings-openai-speech-voice-select"
           id="model"
-          variant="ringGrayPlain"
-          scale="selectCompact"
-          rounded="md"
-          layout="borderless"
+          className="block w-full rounded-md border-0 py-1.5 ps-3 pe-10 text-gray-900 dark:text-white dark:bg-zinc-700 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-blue-600 sm:text-sm sm:leading-6"
           value={speechSettings?.openAISpeechVoice ?? openAISpeechVoice}
           onChange={(event) =>
             handleChangeSpeechSetting
@@ -46,23 +44,21 @@ function OpenAISpeechSettings({
               {(0, LodashCapitalize.default)(item)}
             </option>
           ))}
-        </Field>
+        </select>
         {showAdvanced ? (
-          <button
+          <LinkIconButton
             data-element-id="settings-openai-speech-hide-advanced-button"
-            className="text-blue-500 flex-shrink-0"
             onClick={() => setShowAdvanced(false)}
           >
             <Trans id="A-GCyx" />
-          </button>
+          </LinkIconButton>
         ) : (
-          <button
+          <LinkIconButton
             data-element-id="settings-openai-speech-show-advanced-button"
-            className="text-blue-500 flex-shrink-0"
             onClick={() => setShowAdvanced(true)}
           >
             <Trans id="NFIOKv" />
-          </button>
+          </LinkIconButton>
         )}
       </Stack>
       {showAdvanced ? (
@@ -71,14 +67,10 @@ function OpenAISpeechSettings({
             <FieldLabel weight="semibold" fixed>
               <Trans id="hDkkvu" />
             </FieldLabel>
-            <Field
-              as="select"
+            <select
               data-element-id="settings-openai-speech-model-select"
               id="model"
-              variant="ringGrayPlain"
-              scale="selectCompact"
-              rounded="md"
-              layout="borderless"
+              className="block w-full rounded-md border-0 py-1.5 ps-3 pe-10 text-gray-900 dark:text-white dark:bg-zinc-700 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-blue-600 sm:text-sm sm:leading-6"
               value={speechSettings?.openAISpeechModel ?? openAISpeechModel}
               onChange={(event) =>
                 handleChangeSpeechSetting
@@ -90,10 +82,10 @@ function OpenAISpeechSettings({
             >
               <option value="tts-1">TTS</option>
               <option value="tts-1-hd">{"TTS HD "}</option>
-            </Field>
+            </select>
           </Stack>
           <Stack space="2">
-            <FieldLabel weight="semibold" layout="rowBetween" gap="2" fixed>
+            <FieldLabel weight="semibold" fixed layout="rowBetween" gap="2">
               <div>
                 <Trans
                   id="UHgcpG"
@@ -102,7 +94,7 @@ function OpenAISpeechSettings({
                   }}
                 />
               </div>
-              <button
+              <UnderlineButton
                 data-element-id="settings-openai-speech-speed-reset-button"
                 onClick={() =>
                   handleChangeSpeechSetting
@@ -111,20 +103,14 @@ function OpenAISpeechSettings({
                       })
                     : setOpenAISpeechSpeed(1)
                 }
-                className="text-blue-500 hover:underline"
               >
                 <Trans id="qRsPIT" />
-              </button>
+              </UnderlineButton>
             </FieldLabel>
             <Stack fullWidth>
-              <Field
-                as="input"
+              <RangeInput
                 data-element-id="settings-openai-speech-speed-input"
                 type="range"
-                variant="filled"
-                scale="slider"
-                rounded="lg"
-                className="transparent cursor-pointer appearance-none"
                 min={0.25}
                 max={4}
                 step={0.05}
@@ -138,11 +124,11 @@ function OpenAISpeechSettings({
                 }
               />
               <Stack
+                className="text-gray-500"
+                textSize="xs"
                 layout="row"
                 align="center"
                 justify="between"
-                textSize="xs"
-                className="text-gray-500"
               >
                 <div>
                   <Trans id="w625t8" />

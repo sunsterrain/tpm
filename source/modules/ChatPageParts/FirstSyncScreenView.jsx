@@ -12,7 +12,6 @@ import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { InitialSync } from "./InitialSync.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
 export function FirstSyncScreenView({ open }) {
   let { user, logout } = useHostedUser(),
     { syncStatus } = useSession(),
@@ -58,10 +57,11 @@ export function FirstSyncScreenView({ open }) {
           <div className="fixed inset-0 overflow-y-auto">
             <Stack
               layout="row"
+              className="min-h-full"
               align="center"
               justify="center"
               padding="4"
-              className="min-h-full sm:p-6"
+              paddingSm="6"
             >
               <TransitionChild
                 as={React.Fragment}
@@ -92,15 +92,14 @@ export function FirstSyncScreenView({ open }) {
                           ) : null}
                           {email && matches ? " · " : null}
                           {matches ? (
-                            <Button
+                            <button
                               data-element-id="org-first-sync-logout-button"
                               type="button"
                               onClick={logout}
-                              variant="linkSoft"
-                              weight="medium"
+                              className="font-medium text-blue-600 hover:underline dark:text-blue-400"
                             >
                               <Trans id="FgAxTj" />
-                            </Button>
+                            </button>
                           ) : null}
                         </div>
                       ) : null

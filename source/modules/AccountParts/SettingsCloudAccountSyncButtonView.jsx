@@ -24,6 +24,7 @@ import { DeleteCloudSyncAccountDialogView } from "./DeleteCloudSyncAccountDialog
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { RedSmallBlock } from "../components/common/RedSmallBlock.jsx";
 import { DisclosureGroup } from "../components/common/DisclosureGroup.jsx";
 export function SettingsCloudAccountSyncButtonView({
   cloudUser,
@@ -208,17 +209,17 @@ export function SettingsCloudAccountSyncButtonView({
   return (
     <Stack space="5">
       <Stack
-        layout="column"
         gap="4"
         padding="4"
-        rounded="xl"
         className="bg-slate-50 dark:bg-white/5"
+        layout="column"
+        rounded="xl"
       >
         <Stack layout="row" align="center" justify="between" gap="2">
-          <Text as="p" scale="base" weight="medium" className="leading-none">
+          <Text as="p" className="leading-none" scale="base" weight="medium">
             <Trans id="AeXO77" />
           </Text>
-          <Button
+          <button
             data-element-id="settings-cloud-account-sync-button"
             type="button"
             onClick={() => {
@@ -231,29 +232,20 @@ export function SettingsCloudAccountSyncButtonView({
               id: "lCF0wC",
             })}
             data-tooltip-place="top"
-            variant="ghost"
-            mutedWhenDisabled
-            rounded="lg"
-            layout="inlineCenter"
-            transition="colors"
-            padding="iconMd"
-            box="square"
-            antialiased
-            outlineOffset
-            className="text-slate-900 dark:text-white focus-visible:outline-slate-600"
+            className="text-slate-900 dark:text-white hover:bg-slate-900/10 active:bg-slate-900/20 dark:hover:bg-white/10 dark:active:bg-white/20 antialiased p-2 rounded-lg justify-center items-center inline-flex disabled:text-neutral-400 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors focus-visible:outline-slate-600 aspect-square"
           >
             <RefreshIcon
               className={`w-4 h-4 ${syncLoading || loading ? "animate-spin" : ""}`}
             />
-          </Button>
+          </button>
         </Stack>
-        <Stack layout="row" align="center" gap="2" className="text-start w-fit">
+        <Stack layout="row" align="center" textAlign="start" gap="2" fitWidth>
           <UserOutlineIcon className="w-4 h-4 shrink-0 text-slate-600 dark:text-slate-300" />
-          <span className="flex flex-col flex-1">
-            <Text as="span" tone="strong" className="break-all">
+          <Text flex className="flex-col" grow>
+            <Text tone="strong" className="break-all">
               {cloudUser?.email || cloudUser?.externalUserID}
             </Text>
-          </span>
+          </Text>
           <Menu as="div" className="relative">
             <MenuButton
               data-element-id="settings-cloud-account-menu-button"
@@ -272,17 +264,18 @@ export function SettingsCloudAccountSyncButtonView({
                   data-element-id="settings-cloud-account-add-passkey-menu-item"
                   onClick={handleClick}
                   disabled={isDisabled}
+                  scale="sm"
                   menuFocus
+                  fullWidth
                   rounded="tenPx"
+                  antialiased
+                  className="flex-none"
                   layout="row"
                   gap="2"
-                  fullWidth
-                  scale="sm"
+                  truncate
                   padding="slim"
                   cursor="pointer"
-                  truncate
-                  antialiased
-                  className="flex-none hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25"
+                  extraClassName="hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25"
                 >
                   {isDisabled ? (
                     <LoadingSpinner />
@@ -293,22 +286,11 @@ export function SettingsCloudAccountSyncButtonView({
                 </Button>
               </MenuItem>
               <MenuItem>
-                <Button
+                <button
                   data-element-id="settings-cloud-account-logout-others-menu-item"
                   onClick={handleClick2}
                   disabled={isDisabled}
-                  variant="menuDanger"
-                  menuFocus
-                  rounded="tenPx"
-                  layout="row"
-                  gap="2"
-                  fullWidth
-                  scale="sm"
-                  padding="slim"
-                  cursor="pointer"
-                  truncate
-                  antialiased
-                  className="flex-none"
+                  className="text-sm text-red-600 dark:text-red-400 data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 w-full rounded-[10px] antialiased flex-none flex items-center gap-2 truncate px-2 py-2 cursor-pointer hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25"
                 >
                   {isDisabled ? (
                     <LoadingSpinner />
@@ -316,41 +298,30 @@ export function SettingsCloudAccountSyncButtonView({
                     <SignOutIcon className="w-4 h-4 shrink-0" />
                   )}
                   <Trans id="8EbbNt" />
-                </Button>
+                </button>
               </MenuItem>
               {isMissing ? (
                 <MenuItem>
-                  <Button
+                  <button
                     data-element-id="settings-cloud-account-delete-menu-item"
                     onClick={() => setIsOpen(true)}
                     disabled={isDisabled}
-                    variant="menuDanger"
-                    menuFocus
-                    rounded="tenPx"
-                    layout="row"
-                    gap="2"
-                    fullWidth
-                    scale="sm"
-                    padding="slim"
-                    cursor="pointer"
-                    truncate
-                    antialiased
-                    className="flex-none"
+                    className="text-sm text-red-600 dark:text-red-400 data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 w-full rounded-[10px] antialiased flex-none flex items-center gap-2 truncate px-2 py-2 cursor-pointer hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25"
                   >
                     <TrashIcon className="w-4 h-4 shrink-0" />
                     <Trans id="ZDGm40" />
-                  </Button>
+                  </button>
                 </MenuItem>
               ) : null}
             </MenuItems>
           </Menu>
         </Stack>
         {loading && !loaded ? (
-          <Stack layout="row" align="center" justify="center" className="py-2">
+          <Stack layout="row" align="center" justify="center" py="2">
             <LoadingSpinner />
           </Stack>
         ) : error ? (
-          <div className="text-sm text-red-500">{error}</div>
+          <RedSmallBlock>{error}</RedSmallBlock>
         ) : stripeSubscriptions.length || paddleSubscriptions.length ? (
           <Stack space="5">
             {filtered3.map((item, index) => (
@@ -368,7 +339,7 @@ export function SettingsCloudAccountSyncButtonView({
                   <ChevronRightIcon className="w-3 h-3 shrink-0 transition-transform duration-200 group-open:rotate-90 rtl:group-open:-rotate-90" />
                   <Trans id="WaWtCC" />
                 </summary>
-                <div className="mt-3 space-y-5">
+                <Stack mt="3" space="5">
                   {_.map((item, index) => (
                     <CloudSubscription
                       subscription={item}
@@ -381,7 +352,7 @@ export function SettingsCloudAccountSyncButtonView({
                       key={item.id}
                     />
                   ))}
-                </div>
+                </Stack>
               </DisclosureGroup>
             ) : null}
           </Stack>

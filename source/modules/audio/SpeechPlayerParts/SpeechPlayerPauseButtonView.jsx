@@ -13,7 +13,7 @@ import {
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { Button } from "../../components/ui/Button.jsx";
+import { OutlinePillButton } from "../../components/common/OutlinePillButton.jsx";
 export function SpeechPlayerPauseButtonView({
   content,
   onStopped,
@@ -83,75 +83,51 @@ export function SpeechPlayerPauseButtonView({
       });
     };
   return (
-    <Stack layout="wrap" align="center" justify="center" gap="2">
+    <Stack layout="row" align="center" justify="center" gap="2" wrapItems>
       {record.speaking && !record.paused && (
-        <Button
+        <OutlinePillButton
           data-element-id="speech-player-pause-button"
           onClick={() => {
             window.speechSynthesis.pause();
             callback2();
           }}
           type="submit"
-          variant="card"
-          rounded="full"
-          weight="semibold"
-          layout="rowCenter"
-          gap="2"
-          transition="all"
-          scale="sm"
-          padding="md"
         >
           <PauseIcon className="w-4 h-4" />
           <span>
             <Trans id="IgrLD_" />
           </span>
-        </Button>
+        </OutlinePillButton>
       )}
       {record.paused && (
-        <Button
+        <OutlinePillButton
           data-element-id="speech-player-resume-button"
           onClick={() => {
             window.speechSynthesis.resume();
             callback2();
           }}
           type="submit"
-          variant="card"
-          rounded="full"
-          weight="semibold"
-          layout="rowCenter"
-          gap="2"
-          transition="all"
-          scale="sm"
-          padding="md"
         >
           <PlayIcon className="w-4 h-4" />
           <span>
             <Trans id="v39wLo" />
           </span>
-        </Button>
+        </OutlinePillButton>
       )}
       {record.speaking && (
-        <Button
+        <OutlinePillButton
           data-element-id="speech-player-stop-button"
           onClick={() => {
             window.speechSynthesis.cancel();
             callback2();
           }}
           type="submit"
-          variant="card"
-          rounded="full"
-          weight="semibold"
-          layout="rowCenter"
-          gap="2"
-          transition="all"
-          scale="sm"
-          padding="md"
         >
           <SquareSolidIcon className="w-4 h-4" />
           <span>
             <Trans id="ygCKqB" />
           </span>
-        </Button>
+        </OutlinePillButton>
       )}
     </Stack>
   );

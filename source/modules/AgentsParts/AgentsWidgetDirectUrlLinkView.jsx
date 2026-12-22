@@ -50,9 +50,9 @@ export function AgentsWidgetDirectUrlLinkView({
       }),
     };
   return (
-    <div className="flex flex-col gap-6 pt-2">
+    <Stack layout="column" gap="6" pt="2">
       <Stack layout="column" gap="1">
-        <Text as="p" weight="semibold" layout="row" gap="2">
+        <Text as="p" layout="row" gap="2" weight="semibold">
           <LinkIcon className="h-5 w-5" />
           <Trans id="jgVkKn" />
         </Text>
@@ -67,7 +67,7 @@ export function AgentsWidgetDirectUrlLinkView({
       </Stack>
       {isOrgAdmin ? (
         <Stack layout="column" gap="1">
-          <Text as="p" weight="semibold" layout="row" gap="2">
+          <Text as="p" layout="row" gap="2" weight="semibold">
             <CodeBracketsIcon className="h-5 w-5" />
             <Trans id="fr9vN2" />
           </Text>
@@ -77,8 +77,8 @@ export function AgentsWidgetDirectUrlLinkView({
               data-element-id="agents-widget-api-docs-link"
               href="/admin/integration-api-keys"
               target="_blank"
-              variant="underline"
               className="text-blue-500"
+              variant="underline"
             >
               <Trans id="cfRkDx" />
             </TextLink>
@@ -88,23 +88,35 @@ export function AgentsWidgetDirectUrlLinkView({
               <code className="w-fit text-sm">{text}</code>
             </pre>
           </div>
-          <div className="flex items-center justify-center mt-2 rounded-xl px-2 py-1 border border-gray-300 shadow-sm w-fit ms-7">
+          <Stack
+            layout="row"
+            align="center"
+            justify="center"
+            mt="2"
+            rounded="xl"
+            px="2"
+            py="1"
+            bordered
+            className="border-gray-300 shadow-sm"
+            fitWidth
+            extraClassName="ms-7"
+          >
             <Button
               data-element-id="agents-widget-api-copy-button"
-              weight="semibold"
-              layout="row"
-              gap="1"
               scale="sm"
               align="center"
-              className="w-24"
+              weight="semibold"
+              className="w-24 items-center"
+              gap="1"
+              extraClassName="flex"
               onClick={() => callback(text)}
             >
               <CodeBracketsIcon className="size-4" />
               {options[text2]}
             </Button>
-          </div>
+          </Stack>
         </Stack>
       ) : null}
-    </div>
+    </Stack>
   );
 }

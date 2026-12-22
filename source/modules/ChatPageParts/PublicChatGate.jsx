@@ -78,9 +78,17 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
   flag || flag2) ? (
     children
   ) : (
-    <main
+    <Stack
+      as="main"
       data-element-id="public-chat-session-gate"
-      className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-white px-6 text-center"
+      layout="row"
+      className="min-h-dvh flex-col"
+      align="center"
+      justify="center"
+      gap="4"
+      extraClassName="bg-white"
+      px="6"
+      textAlign="center"
     >
       {text ? (
         <ReactJsxRuntime.Fragment>
@@ -132,6 +140,6 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
           key={count}
         />
       ) : null}
-    </main>
+    </Stack>
   );
 }

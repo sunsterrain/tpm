@@ -10,8 +10,12 @@ import JsCookieJsCookie from "js-cookie";
 import { toast } from "react-hot-toast";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
-import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { RelativePaddedHeaderCell } from "../components/common/RelativePaddedHeaderCell.jsx";
+import { RelativeHeaderCell } from "../components/common/RelativeHeaderCell.jsx";
+import { RelativePaddedCell } from "../components/common/RelativePaddedCell.jsx";
+import { NarrowTableCell } from "../components/common/NarrowTableCell.jsx";
 export function ManageSharedLinks({ open, setOpen, initialType }) {
   let { i18n } = useLingui(),
     chatRuntimeContext = useChatRuntimeContext(),
@@ -179,8 +183,17 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
           flag ? "opacity-70" : "",
         )}
       >
-        <div className="mx-auto overflow-hidden">
-          <div className="flex items-start justify-start gap-2 overflow-auto whitespace-nowrap pt-1 pb-3">
+        <Stack mx="auto" overflow="hidden">
+          <Stack
+            layout="row"
+            align="start"
+            justify="start"
+            gap="2"
+            overflow="auto"
+            className="whitespace-nowrap"
+            pt="1"
+            pb="3"
+          >
             {[
               {
                 label: <Trans id="8Q-lLG" />,
@@ -213,29 +226,31 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                 disabled={isDisabled}
                 key={item.value}
               >
-                <Text as="span" layout="row" gap="2" className="justify-center">
+                <Text layout="row" className="justify-center" gap="2">
                   {item.label}
                 </Text>
               </button>
             ))}
-          </div>
-        </div>
+          </Stack>
+        </Stack>
       </div>
       {state && (
-        <div className="text-sm text-center text-red-500 my-4">{state}</div>
+        <Stack textSize="sm" textAlign="center" className="text-red-500" my="4">
+          {state}
+        </Stack>
       )}
       {items.length > 0 ? (
         <div className={joinClassNames(flag ? "opacity-70" : "")}>
           <Stack layout="row" align="center" justify="between">
-            <Stack layout="row" align="center" position="relative">
+            <Stack layout="row" position="relative" align="center">
               <div
                 className={joinClassNames(
                   "absolute top-0 start-0 h-full flex items-center",
                   length > 0 ? "opacity-0 -z-10" : "",
                 )}
               >
-                <Stack layout="row" align="center" className="space-x-1">
-                  <Text as="span" weight="semibold">
+                <Stack layout="row" align="center" spaceX="1">
+                  <Text weight="semibold">
                     <Trans id="Dil_yn" />
                   </Text>{" "}
                   {isDisabled ? (
@@ -271,9 +286,9 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                   :
                 </Text>
                 {flag && !state2 ? (
-                  <div className="mx-4 text-gray-500 font-semibold">
+                  <Stack mx="4" className="text-gray-500" weight="semibold">
                     <LoadingSpinner />
-                  </div>
+                  </Stack>
                 ) : (
                   <ConfirmationButton
                     data-element-id="manage-shared-links-delete-selected-button"
@@ -305,11 +320,11 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
               </ConfirmationButton>
             </Stack>
           </Stack>
-          <div className="overflow-auto mt-3">
+          <Stack overflow="auto" mt="3">
             <table className="w-full min-w-[540px] divide-y divide-gray-300 dark:divide-gray-600">
               <thead>
                 <tr>
-                  <th scope="col" className="relative px-7">
+                  <RelativePaddedHeaderCell scope="col">
                     <input
                       data-element-id="manage-shared-links-select-all-checkbox"
                       type="checkbox"
@@ -319,7 +334,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                         callback2(event.target.checked);
                       }}
                     />
-                  </th>
+                  </RelativePaddedHeaderCell>
                   <th
                     scope="col"
                     className="px-3 py-3.5 text-start text-sm font-semibold text-gray-900 dark:text-white"
@@ -374,7 +389,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                       </span>
                     </button>
                   </th>
-                  <th scope="col" className="relative py-3.5 ps-3 pe-0" />
+                  <RelativeHeaderCell scope="col" />
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200 dark:divide-gray-800">
@@ -391,7 +406,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                     onClick={() => callback3(item.id)}
                     key={item.id}
                   >
-                    <td className="relative px-7">
+                    <RelativePaddedCell>
                       <input
                         data-element-id="manage-shared-links-item-checkbox"
                         type="checkbox"
@@ -402,7 +417,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                           callback3(item.id);
                         }}
                       />
-                    </td>
+                    </RelativePaddedCell>
                     <td
                       className={joinClassNames(
                         "px-3 py-4 text-sm text-gray-500",
@@ -415,12 +430,12 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                     <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                       {new Date(item.createdAt).toLocaleString()}
                     </td>
-                    <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500 w-[80px]">
+                    <NarrowTableCell>
                       <Stack
                         layout="row"
-                        align="center"
                         justify="end"
-                        className="space-x-4"
+                        align="center"
+                        spaceX="4"
                       >
                         <div>
                           <a
@@ -469,28 +484,23 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                           </ConfirmationButton>
                         </Stack>
                       </Stack>
-                    </td>
+                    </NarrowTableCell>
                   </tr>
                 ))}
               </tbody>
             </table>
-          </div>
+          </Stack>
         </div>
       ) : isDisabled || state ? (
         state ? null : (
-          <Stack
-            layout="row"
-            align="center"
-            justify="center"
-            className="pt-8 pb-8"
-          >
+          <Stack pt="8" pb="8" layout="row" align="center" justify="center">
             <LoadingSpinner />
           </Stack>
         )
       ) : (
-        <div className="pb-8 pt-8 text-center">
+        <Stack pb="8" pt="8" textAlign="center">
           <Trans id="1dhpFr" />
-        </div>
+        </Stack>
       )}
     </AppDialog>
   );

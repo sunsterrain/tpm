@@ -115,12 +115,22 @@ const PromptTagsInput = ({
     <div data-element-id="add-new-prompt-tags-input" className={className}>
       <Stack fullWidth>
         {tags.length ? (
-          <Stack layout="wrap" gap="2" fullWidth className="mb-2">
+          <Stack layout="wrap" gap="2" fullWidth mb="2">
             {tags.map((tag, index) => (
-              <div
+              <Stack
                 data-element-id="tag-input-tag-item"
                 data-element-key={tag.id}
-                className="border border-gray-300 dark:border-gray-500 rounded-md px-2 py-0.5 flex items-center gap-2 hover:border-blue-500 dark:hover:border-blue-500 group cursor-pointer"
+                bordered
+                className="border-gray-300 dark:border-gray-500"
+                rounded="md"
+                px="2"
+                py="0.5"
+                layout="row"
+                align="center"
+                gap="2"
+                extraClassName="hover:border-blue-500 dark:hover:border-blue-500"
+                group
+                cursor="pointer"
                 onClick={() => {
                   setValue5(tag.name);
                   callback3(index);
@@ -149,11 +159,11 @@ const PromptTagsInput = ({
                 >
                   ✕
                 </button>
-              </div>
+              </Stack>
             ))}
           </Stack>
         ) : null}
-        <Stack fullWidth position="relative">
+        <Stack position="relative" fullWidth>
           <input
             data-element-id={value2}
             ref={inputRef}

@@ -6,6 +6,8 @@ import { FolderFilledIcon } from "../agents/MemoryDetailDialog.jsx";
 import { DEFAULT_MEMORY_SETTINGS } from "../agents/MemoryCommandRuntime.jsx";
 import { i18n } from "@lingui/core";
 import { Stack } from "../components/ui/Stack.jsx";
+import { ShrinkableStartBox } from "../components/common/ShrinkableStartBox.jsx";
+import { ContainedImage } from "../components/common/ContainedImage.jsx";
 export function SettingsMemoryGlobalToggleView() {
   let [memorySettings, setMemorySettings] = useMemorySettings({
       ...DEFAULT_MEMORY_SETTINGS,
@@ -23,9 +25,22 @@ export function SettingsMemoryGlobalToggleView() {
     };
   return (
     <Stack space="4">
-      <div className="rounded-2xl border border-slate-200 p-4 dark:border-slate-700 sm:p-5">
-        <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-x-4 sm:grid-cols-[minmax(0,1fr),20rem]">
-          <div className="min-w-0 self-start">
+      <Stack
+        rounded="2xl"
+        bordered
+        className="border-slate-200"
+        padding="4"
+        extraClassName="dark:border-slate-700"
+        paddingSm="5"
+      >
+        <Stack
+          layout="grid"
+          fullWidth
+          className="grid-cols-[minmax(0,1fr)]"
+          gapX="4"
+          extraClassName="sm:grid-cols-[minmax(0,1fr),20rem]"
+        >
+          <ShrinkableStartBox>
             <ConfigurableToggleSwitch
               data-element-id="settings-memory-global-toggle"
               className="w-fit"
@@ -33,7 +48,7 @@ export function SettingsMemoryGlobalToggleView() {
               size="small"
               labelClassName="text-base font-semibold min-w-[220px]"
               label={
-                <div className="flex items-center gap-x-2 pe-2">
+                <Stack layout="row" align="center" gapX="2" className="pe-2">
                   <GlobeIcon
                     className="h-6 w-6 shrink-0 text-green-500"
                     aria-hidden="true"
@@ -43,7 +58,7 @@ export function SettingsMemoryGlobalToggleView() {
                       id: "MqHdML",
                     })}
                   </div>
-                </div>
+                </Stack>
               }
               enabled={options.enableGlobal}
               setEnabled={(value) =>
@@ -52,25 +67,42 @@ export function SettingsMemoryGlobalToggleView() {
                 })
               }
             />
-            <div className="mt-2 text-sm font-normal text-slate-600 dark:text-slate-400">
+            <Stack
+              mt="2"
+              textSize="sm"
+              weight="normal"
+              className="text-slate-600 dark:text-slate-400"
+            >
               {i18n._({
                 id: "Rx6gcY",
               })}
-            </div>
-          </div>
+            </Stack>
+          </ShrinkableStartBox>
           <div className="mt-4 sm:mt-0 flex h-36 w-full sm:w-[20rem] shrink-0 items-center justify-center rounded-xl bg-blue-50/70 px-2 dark:bg-blue-500/10">
-            <img
+            <ContainedImage
               src="/assets/memory/global-memory.svg"
               alt={""}
-              className="h-full w-full object-contain"
               aria-hidden="true"
             />
           </div>
-        </div>
-      </div>
-      <div className="rounded-2xl border border-slate-200 p-4 dark:border-slate-700 sm:p-5">
-        <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-x-4 sm:grid-cols-[minmax(0,1fr),20rem]">
-          <div className="min-w-0 self-start">
+        </Stack>
+      </Stack>
+      <Stack
+        rounded="2xl"
+        bordered
+        className="border-slate-200"
+        padding="4"
+        extraClassName="dark:border-slate-700"
+        paddingSm="5"
+      >
+        <Stack
+          layout="grid"
+          fullWidth
+          className="grid-cols-[minmax(0,1fr)]"
+          gapX="4"
+          extraClassName="sm:grid-cols-[minmax(0,1fr),20rem]"
+        >
+          <ShrinkableStartBox>
             <ConfigurableToggleSwitch
               data-element-id="settings-memory-agent-toggle"
               className="w-fit"
@@ -78,7 +110,7 @@ export function SettingsMemoryGlobalToggleView() {
               size="small"
               labelClassName="text-base font-semibold min-w-[220px]"
               label={
-                <div className="flex items-center gap-x-2 pe-2">
+                <Stack layout="row" align="center" gapX="2" className="pe-2">
                   <ChatbotIcon
                     className="h-6 w-6 shrink-0 text-purple-600 dark:text-purple-400"
                     aria-hidden="true"
@@ -88,7 +120,7 @@ export function SettingsMemoryGlobalToggleView() {
                       id: "Ly46Ke",
                     })}
                   </div>
-                </div>
+                </Stack>
               }
               enabled={options.enableAgent}
               setEnabled={(value) =>
@@ -97,25 +129,42 @@ export function SettingsMemoryGlobalToggleView() {
                 })
               }
             />
-            <div className="mt-2 text-sm font-normal text-slate-600 dark:text-slate-400">
+            <Stack
+              mt="2"
+              textSize="sm"
+              weight="normal"
+              className="text-slate-600 dark:text-slate-400"
+            >
               {i18n._({
                 id: "Ha1Lvj",
               })}
-            </div>
-          </div>
+            </Stack>
+          </ShrinkableStartBox>
           <div className="mt-4 sm:mt-0 flex h-36 w-full sm:w-[20rem] shrink-0 items-center justify-center rounded-xl bg-purple-50/70 px-2 dark:bg-purple-500/10">
-            <img
+            <ContainedImage
               src="/assets/memory/agent-memory.svg"
               alt={""}
-              className="h-full w-full object-contain"
               aria-hidden="true"
             />
           </div>
-        </div>
-      </div>
-      <div className="rounded-2xl border border-slate-200 p-4 dark:border-slate-700 sm:p-5">
-        <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-x-4 sm:grid-cols-[minmax(0,1fr),20rem]">
-          <div className="min-w-0 self-start">
+        </Stack>
+      </Stack>
+      <Stack
+        rounded="2xl"
+        bordered
+        className="border-slate-200"
+        padding="4"
+        extraClassName="dark:border-slate-700"
+        paddingSm="5"
+      >
+        <Stack
+          layout="grid"
+          fullWidth
+          className="grid-cols-[minmax(0,1fr)]"
+          gapX="4"
+          extraClassName="sm:grid-cols-[minmax(0,1fr),20rem]"
+        >
+          <ShrinkableStartBox>
             <ConfigurableToggleSwitch
               data-element-id="settings-memory-project-toggle"
               className="w-fit"
@@ -123,7 +172,7 @@ export function SettingsMemoryGlobalToggleView() {
               size="small"
               labelClassName="text-base font-semibold min-w-[220px]"
               label={
-                <div className="flex items-center gap-x-2 pe-2">
+                <Stack layout="row" align="center" gapX="2" className="pe-2">
                   <FolderFilledIcon
                     className="h-6 w-6 shrink-0 text-amber-600 dark:text-amber-400"
                     aria-hidden="true"
@@ -133,7 +182,7 @@ export function SettingsMemoryGlobalToggleView() {
                       id: "S57Hbx",
                     })}
                   </div>
-                </div>
+                </Stack>
               }
               enabled={options.enableProject}
               setEnabled={(value) =>
@@ -142,22 +191,26 @@ export function SettingsMemoryGlobalToggleView() {
                 })
               }
             />
-            <div className="mt-2 text-sm font-normal text-slate-600 dark:text-slate-400">
+            <Stack
+              mt="2"
+              textSize="sm"
+              weight="normal"
+              className="text-slate-600 dark:text-slate-400"
+            >
               {i18n._({
                 id: "EN3KdA",
               })}
-            </div>
-          </div>
+            </Stack>
+          </ShrinkableStartBox>
           <div className="mt-4 sm:mt-0 flex h-36 w-full sm:w-[20rem] shrink-0 items-center justify-center rounded-xl bg-amber-50/70 px-2 dark:bg-amber-500/10">
-            <img
+            <ContainedImage
               src="/assets/memory/project-memory.svg"
               alt={""}
-              className="h-full w-full object-contain"
               aria-hidden="true"
             />
           </div>
-        </div>
-      </div>
+        </Stack>
+      </Stack>
     </Stack>
   );
 }

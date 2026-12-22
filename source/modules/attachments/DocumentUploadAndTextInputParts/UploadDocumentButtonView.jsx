@@ -8,6 +8,7 @@ import { saveBlob as ChatStorage_y } from "../../ChatStorage.jsx";
 import { filesToAttachments } from "../AttachmentContentBuilders.jsx";
 import { useLingui } from "@lingui/react";
 import { toast } from "react-hot-toast";
+import { HiddenInput } from "../../components/common/HiddenInput.jsx";
 export function createUploadDocumentButtonView() {
   return React.memo(
     React.forwardRef(function (
@@ -91,14 +92,13 @@ export function createUploadDocumentButtonView() {
           ) : (
             <PaperclipIcon className="w-5 h-5" />
           )}
-          <input
+          <HiddenInput
             data-element-id="upload-document-file-input"
             ref={inputRef}
             id="file-upload"
             name="file-upload"
             type="file"
             tabIndex={-1}
-            className="hidden"
             disabled={isDisabled}
             onChange={handleChange}
             multiple={true}

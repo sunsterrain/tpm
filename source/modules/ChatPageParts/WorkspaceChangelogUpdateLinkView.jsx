@@ -41,10 +41,12 @@ export function WorkspaceChangelogUpdateLinkView({ update }) {
       {value || update.summary ? (
         <Text
           as="p"
-          tone="soft"
-          scale="xs"
+          mt="0.5"
           layout="row"
-          className="mt-0.5 gap-1.5 leading-[18px]"
+          gap="1.5"
+          scale="xs"
+          className="leading-[18px]"
+          tone="soft"
         >
           {value ? (
             <span
@@ -57,9 +59,7 @@ export function WorkspaceChangelogUpdateLinkView({ update }) {
               {value3}
             </span>
           ) : null}
-          <Text as="span" truncate>
-            {update.summary}
-          </Text>
+          <Text truncate>{update.summary}</Text>
         </Text>
       ) : null}
     </a>

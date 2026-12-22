@@ -2,8 +2,8 @@ import "../ChatPage.jsx";
 import { CouponCodeCopyButton } from "../marketing/SaleCouponButton.jsx";
 import { SaleCouponButton } from "../marketing/SaleCouponButton.jsx";
 import { Trans } from "@lingui/react";
-import { DesktopOnlyText } from "../components/common/DesktopOnlyText.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 import { MobileOnlyText } from "../components/common/MobileOnlyText.jsx";
 export function PricingSaleHeadlinePanelView({ campaign }) {
   let { percentOff, code: code2, endDate, endDateShort } = campaign;
@@ -16,9 +16,9 @@ export function PricingSaleHeadlinePanelView({ campaign }) {
         dir="auto"
         className="whitespace-nowrap text-xs font-bold leading-6 min-[360px]:text-sm sm:text-lg"
       >
-        <span className="hidden min-[360px]:inline" aria-hidden="true">
+        <Text hidden className="min-[360px]:inline" aria-hidden="true">
           {"🎉"}{" "}
-        </span>
+        </Text>
         <SaleCouponButton campaign={campaign} />
         {" ·"}{" "}
         <Trans
@@ -28,26 +28,35 @@ export function PricingSaleHeadlinePanelView({ campaign }) {
           }}
         />
       </div>
-      <div className="mt-1 flex items-center justify-center gap-x-1.5 whitespace-nowrap text-xs text-white/90 sm:text-sm">
-        <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-          <DesktopOnlyText>
+      <Stack
+        mt="1"
+        layout="row"
+        align="center"
+        justify="center"
+        gapX="1.5"
+        className="whitespace-nowrap"
+        textSize="xs"
+        extraClassName="text-white/90 sm:text-sm"
+      >
+        <Text layout="inlineFlex" className="items-center" gap="1.5" nowrap>
+          <Text hidden className="sm:inline">
             <Trans id="G5u0JQ" />
-          </DesktopOnlyText>
+          </Text>
           <span className="hidden min-[360px]:inline sm:hidden">
             <Trans id="n1gUug" />
           </span>
           <CouponCodeCopyButton code={code2} />
-        </span>
+        </Text>
         <span aria-hidden="true">·</span>
-        <Text as="span" nowrap>
-          <DesktopOnlyText>
+        <Text nowrap>
+          <Text hidden className="sm:inline">
             <Trans
               id="Q-niJN"
               values={{
                 endDate,
               }}
             />
-          </DesktopOnlyText>
+          </Text>
           <MobileOnlyText>
             <Trans
               id="Z2PtAw"
@@ -57,7 +66,7 @@ export function PricingSaleHeadlinePanelView({ campaign }) {
             />
           </MobileOnlyText>
         </Text>
-      </div>
+      </Stack>
     </div>
   );
 }

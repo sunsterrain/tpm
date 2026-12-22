@@ -30,6 +30,7 @@ import { ChatStorageSection2 as ChatStorageSection2Import } from "../ChatStorage
 import { IS_TYPINGMIND_MAC_APP, joinClassNames } from "../ChatUtilities.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 let callback = async (items) => {
   let filtered = items.filter(
       (item) => item.sync?.url && !item.sync.url.includes("presign_token="),
@@ -76,12 +77,11 @@ function WidthHeightView({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
@@ -111,7 +111,7 @@ function WidthHeightView({
           y2="12.25"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 function WidthHeightView2({
@@ -121,12 +121,11 @@ function WidthHeightView2({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
@@ -155,7 +154,7 @@ function WidthHeightView2({
           y="2.75"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 let items3 = [
@@ -510,7 +509,7 @@ function ArtifactPreviewAndToolbar({
                   onClick={item.onClick}
                 >
                   {item.icon}
-                  <Text as="span" layout="start" className="flex-1">
+                  <Text grow layout="start">
                     {item.label}
                   </Text>
                   {item.selected ? (
@@ -531,7 +530,7 @@ function ArtifactPreviewAndToolbar({
                   onClick={item.onClick}
                 >
                   {item.icon}
-                  <Text as="span" layout="start" className="flex-1">
+                  <Text grow layout="start">
                     {item.label}
                   </Text>
                 </button>

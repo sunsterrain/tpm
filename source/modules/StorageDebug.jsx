@@ -10,6 +10,7 @@ import { LocalizedFileSizeFormatter } from "./attachments/LocalizedFileSizeForma
 import { Stack } from "./components/ui/Stack.jsx";
 import { Text } from "./components/ui/Text.jsx";
 import { CompactTableHeaderCell } from "./components/common/CompactTableHeaderCell.jsx";
+import { PaddedCellCompact } from "./components/common/PaddedCellCompact.jsx";
 LoadingSpinnerApiImport;
 const StorageDebug = () => {
   let [state, setState] = React.useState(null),
@@ -183,11 +184,11 @@ const StorageDebug = () => {
     ),
     length = state.localItems.length;
   return (
-    <div className="max-w-4xl mx-auto p-2 space-y-4">
+    <Stack className="max-w-4xl" mx="auto" padding="2" space="4">
       {state2 ? (
         <div className="bg-gray-100 dark:bg-gray-800 rounded px-3 py-2 text-xs text-gray-600 dark:text-gray-300 flex flex-wrap gap-x-4 gap-y-1">
           <span>
-            <Text as="span" tone="faintGray">
+            <Text tone="faintGray">
               {i18n._({
                 id: "jCqIvz",
               })}
@@ -195,7 +196,7 @@ const StorageDebug = () => {
             {state2.browser}
           </span>
           <span>
-            <Text as="span" tone="faintGray">
+            <Text tone="faintGray">
               {i18n._({
                 id: "Ub5E2C",
               })}
@@ -203,7 +204,7 @@ const StorageDebug = () => {
             {state2.platform}
           </span>
           <span>
-            <Text as="span" tone="faintGray">
+            <Text tone="faintGray">
               {i18n._({
                 id: "zwE9Td",
               })}
@@ -212,7 +213,7 @@ const StorageDebug = () => {
             {state2.port ? `:${state2.port}` : ""}
           </span>
           <span>
-            <Text as="span" tone="faintGray">
+            <Text tone="faintGray">
               {i18n._({
                 id: "eOtMnD",
               })}
@@ -228,7 +229,7 @@ const StorageDebug = () => {
             </span>
           </span>
           <span>
-            <Text as="span" tone="faintGray">
+            <Text tone="faintGray">
               {i18n._({
                 id: "bV4ePT",
               })}
@@ -246,7 +247,16 @@ const StorageDebug = () => {
         </div>
       ) : null}
       <div className="bg-white dark:bg-gray-900 rounded shadow-sm">
-        <div className="flex justify-between items-center px-3 py-2 bg-gray-50 dark:bg-gray-800 border-b dark:border-gray-700">
+        <Stack
+          layout="row"
+          justify="between"
+          align="center"
+          px="3"
+          py="2"
+          className="bg-gray-50 dark:bg-gray-800"
+          borderBottom
+          extraClassName="dark:border-gray-700"
+        >
           <div>
             <Text
               as="h2"
@@ -258,7 +268,7 @@ const StorageDebug = () => {
                 id: "E1NZ-o",
               })}
             </Text>
-            <Text as="p" tone="grayMuted" scale="xs">
+            <Text as="p" scale="xs" tone="grayMuted">
               {i18n._({
                 id: "AJZP4o",
                 values: {
@@ -275,8 +285,8 @@ const StorageDebug = () => {
               },
             })}
           </div>
-        </div>
-        <div className="overflow-x-auto">
+        </Stack>
+        <Stack overflow="xAuto">
           <table className="w-full text-xs">
             <thead>
               <tr className="bg-gray-50 dark:bg-gray-800 text-gray-500 dark:text-gray-400">
@@ -312,7 +322,7 @@ const StorageDebug = () => {
                   <td className="px-3 py-2 text-gray-500 dark:text-gray-400">
                     {index + 1}
                   </td>
-                  <td className="px-3 py-2">
+                  <PaddedCellCompact>
                     <div
                       className="font-medium text-gray-700 dark:text-gray-200 truncate max-w-[220px]"
                       title={localItem.key}
@@ -322,11 +332,11 @@ const StorageDebug = () => {
                     <div className="text-[11px] text-gray-400 truncate max-w-[220px]">
                       {localItem.label}
                     </div>
-                  </td>
+                  </PaddedCellCompact>
                   <td className="px-3 py-2 text-gray-600 dark:text-gray-300">
                     {LocalizedFileSizeFormatter(localItem.sizeInBytes)}
                   </td>
-                  <td className="px-3 py-2">
+                  <PaddedCellCompact>
                     {localItem.isChatKey || localItem.isBlobKey ? (
                       <Stack layout="wrap" gap="2">
                         {localItem.isChatKey ? (
@@ -356,14 +366,14 @@ const StorageDebug = () => {
                     ) : (
                       <span className="text-gray-400">—</span>
                     )}
-                  </td>
+                  </PaddedCellCompact>
                 </tr>
               ))}
             </tbody>
           </table>
-        </div>
+        </Stack>
       </div>
-    </div>
+    </Stack>
   );
 };
 export { StorageDebug };

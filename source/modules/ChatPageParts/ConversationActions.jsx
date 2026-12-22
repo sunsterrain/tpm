@@ -15,6 +15,7 @@ import {
 import { useLingui } from "@lingui/react";
 import { useKeyboardShortcut } from "./useKeyboardShortcut.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function createConversationActions() {
   return React.memo(function ({
     messages,
@@ -111,12 +112,12 @@ export function createConversationActions() {
       messages.length <= 1 ? null : (
       <Stack
         id="elements-in-action-buttons"
+        textAlign="center"
+        fullWidth
         layout="row"
         align="center"
         justify="end"
         gap="1"
-        fullWidth
-        textAlign="center"
       >
         {sorted.map((item) => (
           <button
@@ -145,9 +146,17 @@ export function createConversationActions() {
             </span>
             <span className="ps-2.5 pe-3.5 w-auto aspect-auto hidden @[640px]/chat-composer:flex items-center justify-center">
               <item.icon className="w-[18px] h-[18px] transition-all" />
-              <span className="inline-block antialiased ms-1.5 text-center text-sm font-semibold leading-5">
+              <Text
+                inlineBlock
+                antialiased
+                className="ms-1.5"
+                layout="center"
+                scale="sm"
+                weight="semibold"
+                extraClassName="leading-5"
+              >
                 {i18n._(messageActionLabels[item.label])}
-              </span>
+              </Text>
             </span>
           </button>
         ))}

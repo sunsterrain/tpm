@@ -29,7 +29,7 @@ export function SplitButtonMenuButtonView({
           disabled={disabled}
           className="h-10 px-2 rounded-xl rounded-s-none border-s border-black/40 inline-flex justify-center items-center text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 disabled:cursor-default disabled:opacity-50 focus-visible:outline-blue-600 focus-visible:outline-offset-2 transition-colors"
         >
-          <Text as="span" srOnly>
+          <Text srOnly>
             <Trans id="aR3Jrq" />
           </Text>
           <ChevronDownIcon className="w-5 h-5" aria-hidden="true" />
@@ -45,14 +45,15 @@ export function SplitButtonMenuButtonView({
                   type="button"
                   data-element-id="split-button-menu-item"
                   data-element-key={id}
-                  variant="menu"
+                  fullWidth
                   rounded="lg"
+                  className="text-slate-900"
+                  padding="slim"
+                  scale="base"
                   layout="rowStart"
                   gap="2"
-                  fullWidth
-                  scale="base"
-                  padding="slim"
                   wrap="nowrap"
+                  extraClassName="hover:bg-slate-900/20 active:bg-slate-900/25 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25"
                   onClick={onClick2}
                   disabled={disabled}
                 >

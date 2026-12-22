@@ -25,6 +25,8 @@ import { ChatAvatarContainerView } from "./ChatAvatarContainerView.jsx";
 import { MultiResponseGroup } from "./MultiResponseGroup.jsx";
 import { LoadingIsAssistantTypingView } from "./LoadingIsAssistantTypingView.jsx";
 import { ForceRenderView } from "./ForceRenderView.jsx";
+import { RuleLine } from "../components/common/RuleLine.jsx";
+import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 export function createMessageHistory() {
   return React.forwardRef(function (
@@ -231,24 +233,32 @@ export function createMessageHistory() {
               maxWidth: contentWidth2,
             }}
           >
-            <div className="border-t flex-grow border-slate-200 dark:border-slate-700" />
-            <span className="antialiased min-w-none sm:min-w-[240px] text-xs text-center px-2 leading-[18px] text-slate-600 dark:text-slate-400">
+            <RuleLine />
+            <Text
+              antialiased
+              className="min-w-none sm:min-w-[240px]"
+              scale="xs"
+              layout="center"
+              px="2"
+              extraClassName="leading-[18px]"
+              tone="body"
+            >
               {messages[0].createdAt
                 ? formatLocalizedDate(
                     new Date(messages[0].createdAt),
                     "dd MMM yyyy",
                   )
                 : null}
-            </span>
-            <div className="border-t flex-grow border-slate-200 dark:border-slate-700" />
+            </Text>
+            <RuleLine />
           </div>
         ) : null}
         {visibleRange.start > 0 ? (
           <Stack
             layout="row"
-            align="center"
             justify="center"
-            className="mx-auto"
+            align="center"
+            mx="auto"
             style={{
               maxWidth: contentWidth2,
             }}
@@ -477,8 +487,9 @@ export function createMessageHistory() {
                           value2?.tool_calls?.length || value2?.function_call
                         )),
                         loading && hasTextContent(value2) && !isMissing ? (
-                          <div
-                            className="mx-auto mt-4"
+                          <Stack
+                            mx="auto"
+                            mt="4"
                             style={{
                               maxWidth: contentWidth2,
                             }}
@@ -488,7 +499,7 @@ export function createMessageHistory() {
                               isAssistantTyping={true}
                               assistantTitle={assistantTitle}
                             />
-                          </div>
+                          </Stack>
                         ) : null)
                       : null}
                   </div>
@@ -517,9 +528,9 @@ export function createMessageHistory() {
         {visibleRange.end < messages.length - 1 ? (
           <Stack
             layout="row"
-            align="center"
             justify="center"
-            className="mx-auto"
+            align="center"
+            mx="auto"
             style={{
               maxWidth: contentWidth2,
             }}

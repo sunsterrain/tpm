@@ -4,6 +4,7 @@ import { AppDialog } from "../Dialog.jsx";
 import { useSession } from "../Session.jsx";
 import { Trans } from "@lingui/react";
 import { InitialSync } from "./InitialSync.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function FirstSyncDialogView({ open, onClose, onPutToBackground }) {
   let { syncStatus } = useSession();
@@ -16,9 +17,12 @@ export function FirstSyncDialogView({ open, onClose, onPutToBackground }) {
       showCloseButton={false}
       padding={false}
     >
-      <div
+      <Stack
         data-element-id="first-sync-popup"
-        className="px-6 py-8 sm:px-8 sm:py-10"
+        px="6"
+        py="8"
+        pxSm="8"
+        pySm="10"
       >
         <InitialSync
           active={open}
@@ -33,7 +37,14 @@ export function FirstSyncDialogView({ open, onClose, onPutToBackground }) {
                 <Trans id="yz7wBu" />
               </ThemedButton>
             ) : (
-              <div className="mt-8 border-t border-gray-100 pt-5 text-center dark:border-gray-800">
+              <Stack
+                mt="8"
+                borderTop
+                className="border-gray-100"
+                pt="5"
+                textAlign="center"
+                extraClassName="dark:border-gray-800"
+              >
                 <ThemedButton
                   data-element-id="first-sync-background-button"
                   theme="light-slate"
@@ -45,14 +56,14 @@ export function FirstSyncDialogView({ open, onClose, onPutToBackground }) {
                     <Trans id="4bZkAM" />
                   </span>
                 </ThemedButton>
-                <Text as="p" tone="grayMuted" scale="xs" className="mt-2">
+                <Text as="p" mt="2" scale="xs" tone="grayMuted">
                   <Trans id="OafbM3" />
                 </Text>
-              </div>
+              </Stack>
             )
           }
         />
-      </div>
+      </Stack>
     </AppDialog>
   );
 }

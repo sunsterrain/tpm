@@ -52,7 +52,7 @@ export function UserIDView({ userID }) {
     <Stack space="2">
       {error ? <InlineErrorMessage message={error} /> : null}
       {loading && !data ? (
-        <Stack layout="row" align="center" justify="center" className="my-10">
+        <Stack my="10" layout="row" align="center" justify="center">
           <LoadingSpinner />
         </Stack>
       ) : null}
@@ -64,9 +64,14 @@ export function UserIDView({ userID }) {
         />
       ) : null}
       {data && !matches ? (
-        <div className="py-8 text-center text-sm text-slate-600 dark:text-slate-300">
+        <Stack
+          py="8"
+          textAlign="center"
+          textSize="sm"
+          className="text-slate-600 dark:text-slate-300"
+        >
           {userID ? <Trans id="2DlS4f" /> : <Trans id="4ciclj" />}
-        </div>
+        </Stack>
       ) : null}
     </Stack>
   );

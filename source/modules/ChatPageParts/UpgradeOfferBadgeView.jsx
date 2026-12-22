@@ -57,11 +57,11 @@ export function UpgradeOfferBadgeView({
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/15 ring-1 ring-white/25">
           <GemIcon className="h-5 w-5" aria-hidden="true" />
         </span>
-        <span className="min-w-0" dir="auto">
-          <Text as="span" weight="semibold" block>
+        <Text minZero dir="auto">
+          <Text block weight="semibold">
             <Trans id="XZFk-E" />
           </Text>
-          <Text as="span" scale="xs" block className="text-white">
+          <Text block scale="xs" className="text-white">
             {ActivePromotionHookResult.isCyberMonday ? (
               <Trans
                 id="i0NUMm"
@@ -78,7 +78,7 @@ export function UpgradeOfferBadgeView({
               />
             )}
           </Text>
-        </span>
+        </Text>
       </button>
       <button
         type="button"

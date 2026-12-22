@@ -1,4 +1,5 @@
 import "react/jsx-runtime";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function ChevronLeftIcon({
   className = "",
   mirrorInRtl = true,
@@ -7,12 +8,11 @@ export function ChevronLeftIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={mirrorInRtl ? `rtl:-scale-x-100 ${className}` : className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
@@ -25,6 +25,6 @@ export function ChevronLeftIcon({
           strokeWidth="1.5"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }

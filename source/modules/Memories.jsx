@@ -78,8 +78,10 @@ let getMemoryScopeLabel = (value) =>
           })
         : value;
 import { MemorySearchInputView } from "./MemoriesParts/MemorySearchInputView.jsx";
+import { ScreenScroller } from "./components/common/ScreenScroller.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { Text } from "./components/ui/Text.jsx";
+import { ContainedCardImage } from "./components/common/ContainedCardImage.jsx";
 let useMemorySettings2 = LocalState("useMemorySettings");
 function Memories() {
   let tabList = React.useMemo(
@@ -124,15 +126,23 @@ function Memories() {
       setSelectedTab(tabList.find((item) => "settings" === item.id));
     };
   return (
-    <div className="h-screen overflow-y-auto">
-      <div className="w-full min-h-full flex flex-col px-6 pt-6 pb-6">
+    <ScreenScroller>
+      <Stack
+        fullWidth
+        className="min-h-full"
+        layout="column"
+        px="6"
+        pt="6"
+        pb="6"
+      >
         <Stack
-          layout="column"
+          layout="row"
+          responsiveRow
+          className="flex-col"
           align="start"
           justify="between"
           gap="2"
           fullWidth
-          className="sm:flex-row"
         >
           <div>
             <Text as="h2" scale="xl3" weight="bold">
@@ -173,20 +183,22 @@ function Memories() {
             <SettingsMemoryGlobalToggleView />
           ) : isMissing ? (
             <Stack
+              fullWidth
+              className="flex-grow"
               layout="column"
               align="center"
               justify="center"
-              fullWidth
               textAlign="center"
-              className="flex-grow px-4 py-10"
+              px="4"
+              py="10"
             >
               <div className="w-20 h-20 rounded-3xl bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
                 <BookmarkRibbonIcon className="w-10 h-10" />
               </div>
-              <Text as="h3" scale="xl" weight="semibold" className="mt-5">
+              <Text as="h3" mt="5" scale="xl" weight="semibold">
                 <LinguiReact.O id="xxjzWm" />
               </Text>
-              <Text as="p" tone="body" scale="sm" className="mt-2 max-w-lg">
+              <Text as="p" mt="2" className="max-w-lg" scale="sm" tone="body">
                 <LinguiReact.O id="PCtX1b" />
               </Text>
               <ThemedButton
@@ -201,7 +213,7 @@ function Memories() {
             <MemorySearchInputView />
           )}
         </div>
-      </div>
+      </Stack>
       <AppDialog
         data-element-id="memory-guide-dialog"
         open={isOpen}
@@ -209,95 +221,141 @@ function Memories() {
         showCloseButton={false}
         max2={true}
       >
-        <div className="@container space-y-6 antialiased @[600px]:space-y-8">
+        <Stack container space="6" antialiased spaceAt600="8">
           <Stack textAlign="center" weight="semibold" className="text-2xl">
             <LinguiReact.O id="WB5-dc" />
           </Stack>
-          <div className="rounded-2xl bg-slate-50 p-4 text-base dark:bg-white/5 @[600px]:p-5">
+          <Stack
+            rounded="2xl"
+            className="bg-slate-50"
+            padding="4"
+            textSize="base"
+            extraClassName="dark:bg-white/5"
+            paddingAt600="5"
+          >
             <Stack layout="row" align="start" gap="3">
-              <div className="mt-0.5 shrink-0 rounded-full bg-blue-600 p-1.5 text-white">
+              <Stack
+                mt="0.5"
+                noShrink
+                rounded="full"
+                className="bg-blue-600"
+                padding="1.5"
+                extraClassName="text-white"
+              >
                 <BookmarkRibbonIcon className="w-4 h-4" />
-              </div>
-              <div className="min-w-0 space-y-1.5">
+              </Stack>
+              <Stack minZero space="1.5">
                 <Text as="p" scale="lg" weight="semibold">
                   <LinguiReact.O id="mtJyb2" />
                 </Text>
-                <Text as="p" tone="body" className="max-w-4xl">
+                <Text as="p" className="max-w-4xl" tone="body">
                   <LinguiReact.O id="bBae9-" />
                 </Text>
-              </div>
+              </Stack>
             </Stack>
-          </div>
-          <div className="space-y-3 text-base @[600px]:space-y-4">
+          </Stack>
+          <Stack space="3" textSize="base" spaceAt600="4">
             <Text as="p" scale="lg" weight="semibold">
               <LinguiReact.O id="lVnbh6" />
             </Text>
-            <div className="grid grid-cols-1 gap-3 @[600px]:grid-cols-3 @[600px]:gap-4">
+            <Stack
+              layout="grid"
+              columns="1"
+              gap="3"
+              columnsAt600="3"
+              gapAt600="4"
+            >
               <div className="rounded-xl border border-slate-200 p-4 @[380px]:grid @[380px]:grid-cols-[minmax(0,1fr)_10rem] @[380px]:items-center @[380px]:gap-4 dark:border-slate-700 @[600px]:block @[600px]:p-5">
-                <img
+                <ContainedCardImage
                   src="/assets/memory/global-memory.svg"
                   alt={""}
-                  className="w-full object-contain @[380px]:order-2"
                   aria-hidden="true"
                 />
                 <Stack minZero>
-                  <p className="mt-3 font-semibold @[380px]:mt-0 @[600px]:mt-3">
+                  <Text
+                    as="p"
+                    mt="3"
+                    weight="semibold"
+                    className="@[380px]:mt-0 @[600px]:mt-3"
+                  >
                     <LinguiReact.O id="MqHdML" />
-                  </p>
-                  <Text as="p" tone="body" scale="sm" className="mt-1">
+                  </Text>
+                  <Text as="p" mt="1" scale="sm" tone="body">
                     <LinguiReact.O id="XrtzXD" />
                   </Text>
                 </Stack>
               </div>
               <div className="rounded-xl border border-slate-200 p-4 @[380px]:grid @[380px]:grid-cols-[minmax(0,1fr)_10rem] @[380px]:items-center @[380px]:gap-4 dark:border-slate-700 @[600px]:block @[600px]:p-5">
-                <img
+                <ContainedCardImage
                   src="/assets/memory/agent-memory.svg"
                   alt={""}
-                  className="w-full object-contain @[380px]:order-2"
                   aria-hidden="true"
                 />
                 <Stack minZero>
-                  <p className="mt-3 font-semibold @[380px]:mt-0 @[600px]:mt-3">
+                  <Text
+                    as="p"
+                    mt="3"
+                    weight="semibold"
+                    className="@[380px]:mt-0 @[600px]:mt-3"
+                  >
                     <LinguiReact.O id="Ly46Ke" />
-                  </p>
-                  <Text as="p" tone="body" scale="sm" className="mt-1">
+                  </Text>
+                  <Text as="p" mt="1" scale="sm" tone="body">
                     <LinguiReact.O id="5YWVdq" />
                   </Text>
                 </Stack>
               </div>
               <div className="rounded-xl border border-slate-200 p-4 @[380px]:grid @[380px]:grid-cols-[minmax(0,1fr)_10rem] @[380px]:items-center @[380px]:gap-4 dark:border-slate-700 @[600px]:block @[600px]:p-5">
-                <img
+                <ContainedCardImage
                   src="/assets/memory/project-memory.svg"
                   alt={""}
-                  className="w-full object-contain @[380px]:order-2"
                   aria-hidden="true"
                 />
                 <Stack minZero>
-                  <p className="mt-3 font-semibold @[380px]:mt-0 @[600px]:mt-3">
+                  <Text
+                    as="p"
+                    mt="3"
+                    weight="semibold"
+                    className="@[380px]:mt-0 @[600px]:mt-3"
+                  >
                     <LinguiReact.O id="S57Hbx" />
-                  </p>
-                  <Text as="p" tone="body" scale="sm" className="mt-1">
+                  </Text>
+                  <Text as="p" mt="1" scale="sm" tone="body">
                     <LinguiReact.O id="K9eg3N" />
                   </Text>
                 </Stack>
               </div>
-            </div>
-          </div>
-          <div className="rounded-2xl bg-slate-50 p-4 text-base dark:bg-white/5 @[600px]:p-5">
+            </Stack>
+          </Stack>
+          <Stack
+            rounded="2xl"
+            className="bg-slate-50"
+            padding="4"
+            textSize="base"
+            extraClassName="dark:bg-white/5"
+            paddingAt600="5"
+          >
             <Stack layout="row" align="start" gap="3">
-              <div className="mt-0.5 shrink-0 rounded-full bg-emerald-600 p-1.5 text-white">
+              <Stack
+                mt="0.5"
+                noShrink
+                rounded="full"
+                className="bg-emerald-600"
+                padding="1.5"
+                extraClassName="text-white"
+              >
                 <UserFilledIcon className="h-4 w-4" aria-hidden="true" />
-              </div>
-              <div className="min-w-0 space-y-1.5">
+              </Stack>
+              <Stack minZero space="1.5">
                 <Text as="p" scale="lg" weight="semibold">
                   <LinguiReact.O id="i2Hs-t" />
                 </Text>
                 <Text as="p" tone="body">
                   <LinguiReact.O id="vn-1xP" />
                 </Text>
-              </div>
+              </Stack>
             </Stack>
-          </div>
+          </Stack>
           {enableGlobal ? null : (
             <div className="border-t border-slate-200 pt-5 text-center dark:border-slate-700 @[600px]:pt-6">
               <ThemedButton
@@ -311,9 +369,9 @@ function Memories() {
               </ThemedButton>
             </div>
           )}
-        </div>
+        </Stack>
       </AppDialog>
-    </div>
+    </ScreenScroller>
   );
 }
 MemoriesApi = {

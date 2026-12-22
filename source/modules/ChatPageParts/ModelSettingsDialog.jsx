@@ -15,10 +15,11 @@ import { InstalledModelsHook } from "../providers/InstalledModelsHook.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { YellowNoticeColumn } from "../components/common/YellowNoticeColumn.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { UnderlineButtonXs } from "../components/common/UnderlineButtonXs.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
 export function ModelSettingsDialog({
   open,
@@ -73,27 +74,40 @@ export function ModelSettingsDialog({
       setOpen={setOpen}
       showCloseButton={false}
     >
-      <div className="@container w-full">
-        <div className="grid grid-cols-1 @[1000px]:grid-cols-2 gap-6">
+      <Stack container fullWidth>
+        <Stack layout="grid" columns="1" columnsAt1000="2" gap="6">
           {showHeader ? (
             <div>
               <Text
                 as="h2"
                 data-element-id="model-settings-modal-title"
+                layout="center"
                 scale="xl"
                 weight="semibold"
-                layout="center"
               >
                 <span>
                   <Trans id="VdtyvK" />
                 </span>
               </Text>
-              <div className="flex items-center justify-center mx-auto px-3 py-1 bg-yellow-300 rounded-full text-xs w-fit text-yellow-900 mt-2">
+              <Stack
+                layout="row"
+                align="center"
+                justify="center"
+                mx="auto"
+                px="3"
+                py="1"
+                className="bg-yellow-300"
+                rounded="full"
+                textSize="xs"
+                fitWidth
+                extraClassName="text-yellow-900"
+                mt="2"
+              >
                 <Trans id="P-2e0U" />
-              </div>
+              </Stack>
             </div>
           ) : null}
-          <div className="space-y-4 mt-4">
+          <Stack space="4" mt="4">
             {isMultiModelMode ? (
               <div className="border border-yellow-400 dark:border-yellow-400/60 bg-yellow-50 dark:bg-yellow-900/30 p-4 rounded-xl">
                 <Stack layout="row" align="center" gap="2">
@@ -101,11 +115,11 @@ export function ModelSettingsDialog({
                     className="h-5 w-5 text-yellow-500 shrink-0"
                     aria-hidden="true"
                   />
-                  <div className="text-sm text-yellow-700 dark:text-yellow-300 space-y-3">
+                  <YellowNoticeColumn>
                     <p>
                       <Trans id="5qctn8" />
                     </p>
-                  </div>
+                  </YellowNoticeColumn>
                 </Stack>
               </div>
             ) : null}
@@ -113,9 +127,9 @@ export function ModelSettingsDialog({
               <Stack space="2">
                 <Stack layout="row" align="center" justify="between">
                   <FieldLabel
+                    layout="block"
                     scale="sm"
                     weight="medium"
-                    layout="block"
                     leading="6"
                   >
                     <Trans id="scu3wk" />
@@ -134,19 +148,17 @@ export function ModelSettingsDialog({
                 <Stack layout="row" align="center" justify="between">
                   <div className="block text-sm font-medium leading-6">
                     <Trans id="MfdckZ" />{" "}
-                    <Button
+                    <UnderlineButtonXs
                       data-element-id="model-settings-system-instruction-reset-button"
                       onClick={() => setValue(defaultSystemPrompt)}
-                      variant="link"
-                      scale="xs"
                     >
                       (<Trans id="L-rMC9" />)
-                    </Button>
+                    </UnderlineButtonXs>
                   </div>
                   <TextLink
                     data-element-id="model-settings-system-instruction-help-link"
-                    variant="link"
                     className="text-xs"
+                    variant="link"
                     target="_blank"
                     rel="noreferrer noopener"
                     href={
@@ -192,17 +204,15 @@ export function ModelSettingsDialog({
             />
             {isChatFeatureEnabledResult ? (
               <div>
-                <Button
+                <button
                   data-element-id="model-settings-advanced-toggle-button"
                   onClick={() => setFlag((previousFlag) => !previousFlag)}
-                  variant="link"
-                  weight="semibold"
-                  cursor="pointer"
+                  className="text-blue-500 font-semibold cursor-pointer hover:underline"
                 >
                   {flag ? "⏷" : "⏵"} <Trans id="mGLgVd" />
-                </Button>
+                </button>
                 {flag ? (
-                  <div className="mt-2">
+                  <Stack mt="2">
                     <ModelParametersEditor
                       modelParameters={modelParameters2}
                       onPatchModelParameters={(event) =>
@@ -215,43 +225,37 @@ export function ModelSettingsDialog({
                         modelInfo?.supportedParameters || parameterGroups.global
                       }
                     />
-                  </div>
+                  </Stack>
                 ) : null}
               </div>
             ) : null}
-          </div>
-          {_ ? <div className="text-red-500 text-sm mt-2">{_}</div> : null}
+          </Stack>
+          {_ ? (
+            <Stack className="text-red-500" textSize="sm" mt="2">
+              {_}
+            </Stack>
+          ) : null}
           <Stack
+            textAlign="center"
             layout="row"
             align="center"
             justify="center"
             gap="2"
-            textAlign="center"
           >
-            <Button
+            <button
               data-element-id="save-model-settings-button"
               onClick={() => {
                 callback2();
                 setOpen(false);
               }}
-              variant="primary"
-              rounded="md"
-              weight="medium"
-              layout="inlineRow"
-              gap="space1"
-              focusRing
-              transition="colors"
-              scale="sm"
-              padding="md"
-              wrap="nowrap"
-              disabledCursor
+              className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors whitespace-nowrap space-x-1"
             >
               <CheckIcon className="w-4 h-4" />
               <span>
                 <Trans id="5zTU9p" />
               </span>
-            </Button>
-            <Button
+            </button>
+            <button
               data-element-id="model-settings-cancel-button"
               onClick={() => {
                 setModel2(model2);
@@ -260,24 +264,13 @@ export function ModelSettingsDialog({
                 setEnabled(streaming);
                 setOpen(false);
               }}
-              rounded="md"
-              weight="medium"
-              layout="inlineRow"
-              gap="space1"
-              focusRing
-              transition="colors"
-              scale="sm"
-              padding="md"
-              wrap="nowrap"
-              border
-              disabledCursor
-              className="border-transparent text-gray-800 focus:ring-blue-500 disabled:bg-gray-400 dark:text-gray-200"
+              className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors whitespace-nowrap space-x-1 dark:text-gray-200"
             >
               <Trans id="dEgA5A" />
-            </Button>
+            </button>
           </Stack>
-        </div>
-      </div>
+        </Stack>
+      </Stack>
     </AppDialog>
   );
 }

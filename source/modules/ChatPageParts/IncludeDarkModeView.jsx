@@ -1,13 +1,14 @@
 import "../ChatPage.jsx";
 import { joinClassNames, REVIEW_SITE_BADGES } from "../ChatUtilities.jsx";
 import { useLingui } from "@lingui/react";
+import { Stack } from "../components/ui/Stack.jsx";
 export function IncludeDarkModeView({
   size = "medium",
   includeDarkMode = false,
 }) {
   let { _: _ } = useLingui();
   return (
-    <div className="@container">
+    <Stack container>
       <div
         className={joinClassNames(
           "medium" === size ? "@[650px]:grid-cols-4" : "@[465px]:grid-cols-4",
@@ -50,6 +51,6 @@ export function IncludeDarkModeView({
           </div>
         ))}
       </div>
-    </div>
+    </Stack>
   );
 }

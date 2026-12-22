@@ -1,4 +1,5 @@
 import "react/jsx-runtime";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function ArrowUpRightIcon({
   className = "",
   width = "18px",
@@ -6,12 +7,11 @@ export function ArrowUpRightIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g
@@ -24,6 +24,6 @@ export function ArrowUpRightIcon({
         <line x1="14.25" y1="3.75" x2="3.75" y2="14.25" />
         <polyline points="8.24 3.75 14.25 3.75 14.25 9.76" />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }

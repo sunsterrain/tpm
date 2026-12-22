@@ -35,16 +35,10 @@ function SkillResourcesDirItemView({ name, node, depth, expanded, onToggle }) {
           )}
         />
         <FolderIcon className="w-5 h-5 shrink-0 text-slate-500 dark:text-slate-400" />
-        <Text as="span" layout="start" truncate className="flex-1">
+        <Text truncate grow layout="start">
           {name}
         </Text>
-        <Text
-          as="span"
-          tone="faint"
-          scale="xs"
-          noShrink
-          className="tabular-nums"
-        >
+        <Text noShrink scale="xs" tone="faint" className="tabular-nums">
           {callbackResult}
         </Text>
       </button>
@@ -54,20 +48,21 @@ function SkillResourcesDirItemView({ name, node, depth, expanded, onToggle }) {
 function FileDepthView({ file, depth }) {
   return (
     <li>
-      <div
-        className="w-full flex items-center gap-2.5 text-sm font-mono py-1.5 rounded text-slate-700 dark:text-slate-300"
+      <Stack
+        fullWidth
+        layout="row"
+        align="center"
+        gap="2.5"
+        textSize="sm"
+        className="font-mono"
+        py="1.5"
+        extraClassName="rounded text-slate-700 dark:text-slate-300"
         style={{
           paddingInlineStart: `${20 * depth + 10}px`,
         }}
       >
         <DocumentIcon className="w-4 h-4 shrink-0 text-slate-400 dark:text-slate-500" />
-        <Text
-          as="span"
-          layout="start"
-          truncate
-          className="flex-1"
-          title={file.path}
-        >
+        <Text truncate grow layout="start" title={file.path}>
           {file.name}
         </Text>
         {"number" == typeof file.size ? (
@@ -75,7 +70,7 @@ function FileDepthView({ file, depth }) {
             {formatBytes(file.size)}
           </span>
         ) : null}
-      </div>
+      </Stack>
     </li>
   );
 }
@@ -159,7 +154,16 @@ function PluginView({ plugin }) {
     ),
     [expandedPaths, setExpandedPaths] = React.useState(() => new Set());
   return Array.isArray(resourcesIndex) && 0 !== resourcesIndex.length ? (
-    <ul className="bg-slate-50 dark:bg-white/5 p-3 rounded-xl overflow-y-auto custom-scrollbar min-h-0 h-full">
+    <Stack
+      as="ul"
+      className="bg-slate-50 dark:bg-white/5"
+      padding="3"
+      rounded="xl"
+      overflow="yAuto"
+      scrollbar
+      minHeightZero
+      fullHeight
+    >
       <NodeDepthView
         node={node}
         depth={0}
@@ -172,9 +176,9 @@ function PluginView({ plugin }) {
           });
         }}
       />
-    </ul>
+    </Stack>
   ) : (
-    <Text as="p" tone="soft" scale="sm" layout="center" italic className="p-4">
+    <Text as="p" scale="sm" italic tone="soft" padding="4" layout="center">
       <Trans id="bYVlQk" />
     </Text>
   );
@@ -212,7 +216,7 @@ function SkillResourcesTree({ plugin }) {
     [text, setText] = React.useState("Overview"),
     found = tabList.find((item) => item.id === text) || tabList[0];
   return (
-    <div className="flex flex-col h-full min-h-0">
+    <Stack layout="column" fullHeight minHeightZero>
       <Stack noShrink>
         <TabBar
           data-element-id="skills-detail-tab"
@@ -221,7 +225,7 @@ function SkillResourcesTree({ plugin }) {
           setSelectedTab={(value) => setText(value.id)}
         />
       </Stack>
-      <div className="mt-4 flex-1 min-h-0 overflow-y-auto custom-scrollbar">
+      <Stack mt="4" grow minHeightZero overflow="yAuto" scrollbar>
         {"Overview" === found.id ? (
           <PluginSkillOverview plugin={plugin} />
         ) : null}
@@ -229,8 +233,8 @@ function SkillResourcesTree({ plugin }) {
           <PluginSkillInstructions plugin={plugin} />
         ) : null}
         {"Resources" === found.id ? <PluginView plugin={plugin} /> : null}
-      </div>
-    </div>
+      </Stack>
+    </Stack>
   );
 }
 export { SkillResourcesTree };

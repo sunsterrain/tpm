@@ -23,6 +23,8 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
+import { RedSemiboldText } from "../components/common/RedSemiboldText.jsx";
+import { GreenSemiboldText } from "../components/common/GreenSemiboldText.jsx";
 export function PluginsActionVariablesDocsLinkView({
   onDelete,
   onFieldChange,
@@ -115,11 +117,12 @@ export function PluginsActionVariablesDocsLinkView({
         <ReactJsxRuntime.Fragment>
           <Stack
             layout="column"
+            responsiveRow
             align="stretch"
+            className="sm:items-end"
             gap="3"
-            className="sm:flex-row sm:items-end"
           >
-            <Stack space="2" fullWidth noShrink className="sm:w-40">
+            <Stack noShrink fullWidth className="sm:w-40" space="2">
               <div className={FIELD_LABEL_CLASS}>
                 <Trans id="bHXYoC" />
               </div>
@@ -136,7 +139,7 @@ export function PluginsActionVariablesDocsLinkView({
                 options={httpMethodOptions}
               />
             </Stack>
-            <Stack space="2" fullWidth minZero>
+            <Stack fullWidth minZero space="2">
               <div className={FIELD_LABEL_CLASS}>
                 <Trans id="T3juzf" />
               </div>
@@ -153,7 +156,7 @@ export function PluginsActionVariablesDocsLinkView({
             </Stack>
           </Stack>
           <Stack space="4">
-            <Stack layout="wrap" align="center" className="gap-x-6 gap-y-2">
+            <Stack layout="wrap" align="center" gapX="6" gapY="2">
               <LabeledCheckbox
                 data-element-id="plugins-action-headers-checkbox"
                 checked={!!httpAction.hasHeaders}
@@ -272,11 +275,12 @@ export function PluginsActionVariablesDocsLinkView({
                 </div>
                 <Stack
                   layout="column"
+                  responsiveRow
                   align="stretch"
+                  className="sm:items-start"
                   gap="3"
-                  className="sm:flex-row sm:items-start"
                 >
-                  <Stack space="2" fullWidth noShrink className="sm:w-64">
+                  <Stack noShrink fullWidth className="sm:w-64" space="2">
                     <div className={FIELD_LABEL_CLASS}>
                       <Trans id="k-M-xc" />
                     </div>
@@ -299,7 +303,7 @@ export function PluginsActionVariablesDocsLinkView({
                     />
                   </Stack>
                   {httpAction.resultTransform?.engine === "jmes" ? (
-                    <Stack space="2" fullWidth minZero>
+                    <Stack fullWidth minZero space="2">
                       <label className={FIELD_LABEL_CLASS}>
                         <Trans id="JToDwi" />
                       </label>
@@ -317,7 +321,7 @@ export function PluginsActionVariablesDocsLinkView({
                       />
                     </Stack>
                   ) : httpAction.resultTransform?.engine === "handlebars" ? (
-                    <Stack space="2" fullWidth minZero>
+                    <Stack fullWidth minZero space="2">
                       <label className={FIELD_LABEL_CLASS}>
                         <Trans id="lHk6rb" />
                       </label>
@@ -361,7 +365,7 @@ export function PluginsActionVariablesDocsLinkView({
           />
         </Stack>
       ) : null}
-      <Stack layout="wrap" align="center" className="gap-x-4 gap-y-2">
+      <Stack layout="wrap" align="center" gapX="4" gapY="2">
         <ThemedButton
           data-element-id="plugins-action-test-button"
           onClick={() => {
@@ -406,12 +410,12 @@ export function PluginsActionVariablesDocsLinkView({
       {state ? (
         <Stack space="2">
           {state.error ? (
-            <div className="text-sm font-semibold text-red-600 dark:text-red-400">
+            <RedSemiboldText>
               <Trans id="sCG3Yu" />
-            </div>
+            </RedSemiboldText>
           ) : (
             <ReactJsxRuntime.Fragment>
-              <div className="text-sm font-semibold text-green-600 dark:text-green-400">
+              <GreenSemiboldText>
                 <Trans id="Wagt7O" />
                 {" ("}
                 <Trans
@@ -421,7 +425,7 @@ export function PluginsActionVariablesDocsLinkView({
                   }}
                 />
                 )
-              </div>
+              </GreenSemiboldText>
             </ReactJsxRuntime.Fragment>
           )}
           {state.error ? (

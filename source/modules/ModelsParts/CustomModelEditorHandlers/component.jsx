@@ -81,8 +81,8 @@ export function component(
         layout="inline"
         align="center"
         justify="start"
+        shrinkNone
         fullWidth
-        className="flex-shrink-0"
       >
         <span
           className={joinClassNames(

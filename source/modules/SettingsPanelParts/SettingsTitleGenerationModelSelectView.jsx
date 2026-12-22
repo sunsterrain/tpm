@@ -2,9 +2,10 @@ import "../SettingsPanel.jsx";
 import { chatTitlePrompt } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import { Field } from "../components/ui/Field.jsx";
+import { BlueSummary } from "../components/common/BlueSummary.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { BodyText } from "../components/common/BodyText.jsx";
+import { UnderlineButtonXs } from "../components/common/UnderlineButtonXs.jsx";
 export function SettingsTitleGenerationModelSelectView({
   modelOptions,
   initialValues,
@@ -24,25 +25,25 @@ export function SettingsTitleGenerationModelSelectView({
     );
   return (
     <details>
-      <summary className="cursor-pointer text-sm text-blue-500 hover:underline">
+      <BlueSummary>
         <Trans id="JiIKww" />
-      </summary>
+      </BlueSummary>
       <div>
-        <div className="mt-2">
-          <div className="text-sm text-slate-900 dark:text-white">
+        <Stack mt="2">
+          <BodyText>
             <Trans id="IYfgnQ" />
-          </div>
-          <div className="mt-1 text-slate-500 dark:text-slate-400 text-xs w-full">
+          </BodyText>
+          <Stack
+            mt="1"
+            className="text-slate-500 dark:text-slate-400"
+            textSize="xs"
+            fullWidth
+          >
             <Trans id="_WLkpC" />
-          </div>
-          <Field
-            as="select"
+          </Stack>
+          <select
             data-element-id="settings-title-generation-model-select"
-            variant="insetSelect"
-            scale="selectTall"
-            rounded="lg"
-            layout="plain"
-            className="mt-1"
+            className="mt-1 h-10 sm:text-sm disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 px-3 focus:ring-blue-600 focus:ring-2 grow w-full border-none rounded-lg"
             value={value2[state] ? state : ""}
             onChange={(event) => {
               setState(event.target.value);
@@ -57,37 +58,29 @@ export function SettingsTitleGenerationModelSelectView({
                 {modelOption.title}
               </option>
             ))}
-          </Field>
-        </div>
-        <Stack space="1" fullWidth className="mt-4">
-          <div className="text-sm space-x-1">
+          </select>
+        </Stack>
+        <Stack mt="4" fullWidth space="1">
+          <Stack textSize="sm" spaceX="1">
             <span>
               <Trans id="p7xApR" />
             </span>
             {value !== chatTitlePrompt ? (
-              <Button
+              <UnderlineButtonXs
                 data-element-id="settings-title-generation-reset-button"
                 onClick={() => {
                   setValue(chatTitlePrompt);
                   onUpdate("prompt", chatTitlePrompt);
                 }}
-                variant="link"
-                scale="xs"
               >
                 (<Trans id="L-rMC9" />)
-              </Button>
+              </UnderlineButtonXs>
             ) : null}
-          </div>
-          <Field
-            as="textarea"
+          </Stack>
+          <textarea
             data-element-id="settings-title-generation-prompt-textarea"
             type="text"
-            variant="insetSelect"
-            rounded="xl"
-            layout="plain"
-            fullWidth
-            text="base"
-            className="p-3 h-full"
+            className="disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 p-3 focus:ring-blue-600 focus:ring-2 grow w-full h-full border-none rounded-xl"
             value={value}
             onChange={(event) => {
               setValue(event.target.value);

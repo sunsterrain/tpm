@@ -53,13 +53,13 @@ export function ChatModelInfoDialog({
                       />
                     </div>
                     <div>
-                      <div className="text-base font-semibold">
+                      <Stack textSize="base" weight="semibold">
                         {value5.title}
-                      </div>
+                      </Stack>
                       <GrayCaption>{value5.modelID}</GrayCaption>
                     </div>
                   </Stack>
-                  <div className="mt-4">{value5?.details}</div>
+                  <Stack mt="4">{value5?.details}</Stack>
                 </div>
               ) : (
                 <div>

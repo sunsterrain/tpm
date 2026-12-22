@@ -20,6 +20,8 @@ import { SettingsContextSummaryResetButtonView } from "./SettingsContextSummaryR
 import { SettingsFinalizeResponseResetButtonView } from "./SettingsFinalizeResponseResetButtonView.jsx";
 import { SettingsInternalPromptsSideChatModelSelectView } from "./SettingsInternalPromptsSideChatModelSelectView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { SmallSlateCaptionLight } from "../components/common/SmallSlateCaptionLight.jsx";
+import { NestedNote } from "../components/common/NestedNote.jsx";
 import { DisclosureGroup } from "../components/common/DisclosureGroup.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function SettingsPanelView() {
@@ -45,11 +47,11 @@ export function SettingsPanelView() {
     chatRuntimeContext = useChatRuntimeContext();
   return (
     <Stack space="4">
-      <div className="text-xs text-slate-600 dark:text-slate-300">
+      <SmallSlateCaptionLight>
         {i18n._({
           id: "lO8gYi",
         })}
-      </div>
+      </SmallSlateCaptionLight>
       {isChatFeatureEnabled(
         "useAutoGenerateChatTitle",
         chatRuntimeContext.serverHostConfig?.chatFeatures,
@@ -72,7 +74,7 @@ export function SettingsPanelView() {
             }}
           />
           {automaticTitle && !chatRuntimeContext.serverHostConfig?.managed ? (
-            <div className="!mt-2 ps-1 ms-12">
+            <NestedNote>
               <SettingsTitleGenerationModelSelectView
                 modelOptions={installedModels}
                 initialValues={titleGenerationSettings}
@@ -85,7 +87,7 @@ export function SettingsPanelView() {
                   )
                 }
               />
-            </div>
+            </NestedNote>
           ) : null}
         </div>
       ) : null}
@@ -113,7 +115,7 @@ export function SettingsPanelView() {
             }}
           />
           {contextSummarySettings?.enabled ? (
-            <div className="!mt-2 ps-1 ms-12">
+            <NestedNote>
               <SettingsContextSummaryResetButtonView
                 initialValues={contextSummarySettings}
                 onUpdate={(event, value) =>
@@ -128,7 +130,7 @@ export function SettingsPanelView() {
                   )
                 }
               />
-            </div>
+            </NestedNote>
           ) : null}
         </div>
       )}
@@ -138,21 +140,27 @@ export function SettingsPanelView() {
       ) ? (
         <DisclosureGroup>
           <summary className="cursor-pointer">
-            <Stack layout="row" align="center" className="gap-x-2">
-              <div className="flex h-6 w-10 flex-shrink-0 items-center justify-center">
+            <Stack layout="row" align="center" gapX="2">
+              <Stack
+                layout="row"
+                className="h-6 w-10"
+                shrinkNone
+                align="center"
+                justify="center"
+              >
                 <ChevronRightIcon
                   className="h-4 w-4 text-slate-500 transition-transform group-open:rotate-90 rtl:group-open:-rotate-90 dark:text-slate-400"
                   width="16px"
                   height="16px"
                 />
-              </div>
+              </Stack>
               <div className="flex w-full flex-col gap-0.5 text-slate-900 leading-5 dark:text-white">
-                <Text as="span" scale="sm" weight="medium">
+                <Text scale="sm" weight="medium">
                   {i18n._({
                     id: "59gGH5",
                   })}
                 </Text>
-                <Text as="span" tone="body" scale="sm" className="font-normal">
+                <Text scale="sm" className="font-normal" tone="body">
                   {i18n._({
                     id: "AYaPRG",
                   })}
@@ -160,7 +168,7 @@ export function SettingsPanelView() {
               </div>
             </Stack>
           </summary>
-          <div className="!mt-2 ps-1 ms-12">
+          <NestedNote>
             <SettingsFinalizeResponseResetButtonView
               initialValues={finalizeResponseSettings}
               onUpdate={(event, value) =>
@@ -174,7 +182,7 @@ export function SettingsPanelView() {
                 )
               }
             />
-          </div>
+          </NestedNote>
         </DisclosureGroup>
       ) : null}
       <SettingsInternalPromptsSideChatModelSelectView

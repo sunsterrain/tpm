@@ -1,3 +1,4 @@
+import { Stack } from "../../components/ui/Stack.jsx";
 import { isChatFeatureEnabled } from "../../ChatUtilities.jsx";
 import { ModelSettingsDialog } from "../ModelSettingsDialog.jsx";
 import { AppDialog } from "../../Dialog.jsx";
@@ -22,8 +23,8 @@ import { ShareArtifact } from "../ShareArtifact.jsx";
 import { ResponseStatsDialog } from "../ResponseStatsDialog.jsx";
 import { ImageViewerDialog } from "../../chat/AttachmentAndImageViewer.jsx";
 import { ChatComposerChatRightPanelView } from "./ChatComposerChatRightPanelView.jsx";
-import { ChatComposerSection3 } from "./ChatComposerSection3.jsx";
 import { ChatComposerStack } from "./ChatComposerStack.jsx";
+import { ChatComposerStack2 } from "./ChatComposerStack2.jsx";
 import { ChatModelInfoDialog } from "./ChatModelInfoDialog.jsx";
 import { ChatPromptPreviewDialog } from "./ChatPromptPreviewDialog.jsx";
 export function ChatSpaceBackground({
@@ -341,8 +342,15 @@ export function ChatSpaceBackground({
 }) {
   let value3, value4;
   return (
-    <div
-      className="resize-container relative @container dark:bg-[--main-dark-color] flex h-full min-h-0 flex-1"
+    <Stack
+      className="resize-container"
+      position="relative"
+      container
+      extraClassName="dark:bg-[--main-dark-color]"
+      layout="row"
+      fullHeight
+      minHeightZero
+      grow
       data-element-id="chat-space-background"
     >
       <ChatComposerStack
@@ -669,7 +677,7 @@ export function ChatSpaceBackground({
         <Text as="h3" scale="lg" weight="semibold" layout="center">
           <Trans id="AURbCJ" />
         </Text>
-        <ChatComposerSection3
+        <ChatComposerStack2
           allPlugins={allPlugins}
           callback46={callback46}
           callback48={callback48}
@@ -887,6 +895,6 @@ export function ChatSpaceBackground({
       {state8 ? (
         <ImageViewerDialog {...state8} onClose={() => setState8(null)} />
       ) : null}
-    </div>
+    </Stack>
   );
 }

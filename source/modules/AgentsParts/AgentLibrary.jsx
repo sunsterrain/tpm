@@ -49,7 +49,6 @@ import { AgentsMobileCategoryItemView } from "./AgentsMobileCategoryItemView.jsx
 import "./AgentsEmptyCreateButtonView.jsx";
 import { TrainingExamples } from "./TrainingExamples.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Button } from "../components/ui/Button.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { SaveAiCharacterChangesButton } from "../components/common/SaveAiCharacterChangesButton.jsx";
 export function AgentLibrary({
@@ -442,7 +441,7 @@ export function AgentLibrary({
           className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors p-2.5 rounded-xl rounded-s-none border-s border-black border-opacity-40 inline-flex justify-center items-center gap-2 overflow-hidden text-white bg-blue-600 hover:bg-blue-600/80 active:bg-blue-600/75 focus-visible:outline-blue-600 h-10"
           disabled={isDisabled}
         >
-          <Text as="span" srOnly>
+          <Text srOnly>
             <Trans id="aR3Jrq" />
           </Text>
           <ChevronDownIcon className="w-6 h-6" aria-hidden="true" />
@@ -452,16 +451,11 @@ export function AgentLibrary({
           modal={false}
           className="absolute end-0 z-20 -me-1 mt-2 origin-top-right rounded-lg bg-white ring-1 shadow-md ring-black ring-opacity-5 dark:ring-white/[15%] focus:outline-none dark:bg-[--main-dark-popup-color]"
         >
-          <div className="p-1">
+          <Stack padding="1">
             <MenuItem>
-              <Button
+              <button
                 data-element-id="agents-import-json-menu-item"
-                layout="row"
-                gap="2"
-                scale="sm"
-                padding="md"
-                wrap="nowrap"
-                className="rounded-[5px] text-slate-900 justify-end hover:bg-slate-100 dark:text-white dark:hover:bg-white/20"
+                className="rounded-[5px] text-slate-900 px-4 py-2 text-sm flex items-center justify-end gap-2 whitespace-nowrap hover:bg-slate-100 dark:text-white dark:hover:bg-white/20"
                 onClick={handleClick2}
                 disabled={isDisabled}
               >
@@ -472,9 +466,9 @@ export function AgentLibrary({
                 ) : (
                   <Trans id="Owtkdq" />
                 )}
-              </Button>
+              </button>
             </MenuItem>
-          </div>
+          </Stack>
         </MenuItems>
       </Menu>
     ),
@@ -490,7 +484,7 @@ export function AgentLibrary({
   return (
     <ReactJsxRuntime.Fragment>
       {showAddCharacter || editingCharacter ? (
-        <div className="h-full">
+        <Stack fullHeight>
           <AgentEditor
             userCategories={userCategories}
             showHeaderButtons={true}
@@ -545,7 +539,7 @@ export function AgentLibrary({
             }}
             showUpdateHistory={true}
           />
-        </div>
+        </Stack>
       ) : (
         <div>
           <div
@@ -561,30 +555,19 @@ export function AgentLibrary({
               })}
               {isChatFeatureEnabledResult ? (
                 <Stack
-                  layout="row"
-                  align="center"
-                  justify="start"
+                  antialiased
                   rounded="xl"
-                  className="antialiased"
+                  layout="row"
+                  justify="start"
+                  align="center"
                 >
-                  <Button
+                  <button
                     data-element-id="create-chatacter"
                     onClick={() => setShowAddCharacter(true)}
-                    variant="solid"
-                    rounded="xl"
-                    weight="semibold"
-                    layout="inlineCenter"
-                    gap="2"
-                    transition="colors"
-                    scale="sm"
-                    padding="wide"
-                    align="center"
-                    wrap="nowrap"
-                    outlineOffset
-                    className="py-2.5 sm:text-base leading-normal rounded-e-none h-10"
+                    className="text-white bg-blue-600 hover:bg-blue-600/80 active:bg-blue-600/75 focus-visible:outline-blue-600 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors py-2.5 text-center justify-center text-sm sm:text-base font-semibold leading-normal rounded-e-none inline-flex items-center gap-2 whitespace-nowrap h-10 px-4 rounded-xl"
                   >
                     <Trans id="1DAtaq" />
-                  </Button>
+                  </button>
                   {callback6()}
                 </Stack>
               ) : null}
@@ -595,7 +578,7 @@ export function AgentLibrary({
                   type="button"
                   theme="slate"
                 >
-                  <Text as="span" nowrap>
+                  <Text nowrap>
                     <Trans id="kxIENU" />
                   </Text>
                 </ThemedButton>
@@ -609,42 +592,31 @@ export function AgentLibrary({
             data-element-id="sticky-agent-header-mobile"
             className="block lg:hidden px-6 pt-4 pb-1.5 lg:py-4 bg-white dark:bg-[--main-dark-color] sticky top-0 w-full z-10 space-y-2"
           >
-            <Stack layout="wrap" justify="between" gap="2">
+            <Stack justify="between" layout="row" gap="2" wrapItems>
               {callback4({
                 className: "relative grow w-full",
               })}
               {isChatFeatureEnabledResult || isChatFeatureEnabledResult2 ? (
-                <Stack layout="row" justify="end" gap="2" grow>
+                <Stack justify="end" layout="row" gap="2" grow>
                   {isChatFeatureEnabledResult ? (
                     <Stack
-                      layout="row"
-                      align="center"
-                      justify="start"
-                      fullWidth
+                      antialiased
                       rounded="xl"
-                      className="antialiased sm:w-fit"
+                      layout="row"
+                      justify="start"
+                      align="center"
+                      fullWidth
+                      className="sm:w-fit"
                     >
-                      <Button
+                      <button
                         data-element-id="create-chatacter"
                         onClick={() => setShowAddCharacter(true)}
-                        variant="solid"
-                        rounded="xl"
-                        weight="semibold"
-                        layout="inlineCenter"
-                        gap="2"
-                        fullWidth
-                        transition="colors"
-                        scale="sm"
-                        padding="wide"
-                        align="center"
-                        wrap="nowrap"
-                        outlineOffset
-                        className="py-2.5 sm:text-base leading-normal rounded-e-none flex-grow self-stretch h-10"
+                        className="text-white bg-blue-600 hover:bg-blue-600/80 active:bg-blue-600/75 focus-visible:outline-blue-600 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors py-2.5 text-center justify-center text-sm sm:text-base font-semibold leading-normal px-4 rounded-xl rounded-e-none inline-flex items-center gap-2 w-full flex-grow self-stretch whitespace-nowrap h-10"
                       >
                         <span>
                           <Trans id="1DAtaq" />
                         </span>
-                      </Button>
+                      </button>
                       {callback6()}
                     </Stack>
                   ) : null}
@@ -655,7 +627,7 @@ export function AgentLibrary({
                       type="button"
                       theme="slate"
                     >
-                      <Text as="span" nowrap>
+                      <Text nowrap>
                         <Trans id="kxIENU" />
                       </Text>
                     </ThemedButton>
@@ -762,7 +734,7 @@ export function AgentLibrary({
                 showKnowledgeBaseSection={true}
                 allModels={allModels}
               />
-              <Stack layout="row" justify="center" gap="2">
+              <Stack layout="row" gap="2" justify="center">
                 {state.id === historyVersions[0]?.id ? (
                   <SaveAiCharacterChangesButton
                     onClick={() => {

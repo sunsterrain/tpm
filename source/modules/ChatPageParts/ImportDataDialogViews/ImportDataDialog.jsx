@@ -46,19 +46,19 @@ export function ImportDataDialogView({
           <UploadIcon className="w-5 h-5" aria-hidden="true" />
         </div>
         <Stack minZero>
-          <Text as="h2" tone="strong" scale="lg" weight="semibold">
+          <Text as="h2" scale="lg" weight="semibold" tone="strong">
             <Trans id="FhMhTR" />
           </Text>
           {ev2 ? (
-            <Text as="p" tone="soft" scale="sm">
+            <Text as="p" scale="sm" tone="soft">
               <Trans id="AmBtT_" />
             </Text>
           ) : null}
         </Stack>
       </Stack>
-      <div className="mt-5 space-y-5">
+      <Stack mt="5" space="5">
         {ec2 === IMPORT_STEP_PREPARING && ex2 ? (
-          <Stack layout="row" justify="center" className="py-6">
+          <Stack layout="row" justify="center" py="6">
             <LoadingSpinner />
           </Stack>
         ) : null}
@@ -81,17 +81,27 @@ export function ImportDataDialogView({
                   aria-hidden="true"
                 />
               ) : null}
-              <p className="min-w-0 break-words">{er2}</p>
+              <Text as="p" minZero className="break-words">
+                {er2}
+              </Text>
             </div>
           );
         })()}
         {ev2 ? (
-          <ul className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <Stack as="ul" layout="grid" columns="2" columnsSm="3" gap="2">
             {eo2.map((item) => {
               let _Viewt4 = item.icon;
               return (
-                <li
-                  className="flex items-center gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-white/5 p-3 min-w-0"
+                <Stack
+                  as="li"
+                  layout="row"
+                  align="center"
+                  gap="3"
+                  rounded="xl"
+                  bordered
+                  className="border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-white/5"
+                  padding="3"
+                  minZero
                   key={item.key}
                 >
                   <_Viewt4
@@ -106,15 +116,22 @@ export function ImportDataDialogView({
                       {item.label}
                     </div>
                   </Stack>
-                </li>
+                </Stack>
               );
             })}
-          </ul>
+          </Stack>
         ) : null}
         {ev2 ? (
-          <div
+          <Stack
             role="note"
-            className="flex items-center gap-2 rounded-xl bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-500/10 dark:text-amber-200"
+            layout="row"
+            align="center"
+            gap="2"
+            rounded="xl"
+            className="bg-amber-50"
+            padding="3"
+            textSize="sm"
+            extraClassName="text-amber-900 dark:bg-amber-500/10 dark:text-amber-200"
           >
             <WarningTriangleIcon
               className="w-4 h-4 flex-shrink-0"
@@ -123,7 +140,7 @@ export function ImportDataDialogView({
             <p>
               <Trans id="t6puwr" />
             </p>
-          </div>
+          </Stack>
         ) : null}
         {data?.fail?.length > 0 && em2 && (
           <details
@@ -141,7 +158,7 @@ export function ImportDataDialogView({
                 }}
               />
             </summary>
-            <Stack space="4" fullWidth className="mt-4">
+            <Stack mt="4" space="4" fullWidth>
               {data?.fail.map((item, index) => (
                 <details
                   data-element-id="import-data-skipped-chat-item"
@@ -239,7 +256,7 @@ export function ImportDataDialogView({
               return null;
           }
         })()}
-      </div>
+      </Stack>
     </AppDialog>
   );
 }

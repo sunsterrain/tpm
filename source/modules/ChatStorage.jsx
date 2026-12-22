@@ -8,6 +8,8 @@ import {
 import * as Lodash from "lodash";
 import { uuidv4 } from "./state/UuidUtilities.jsx";
 import { fetchUrl } from "./state/PublicNetworkAddressValidation.jsx";
+import { StrokePath } from "./components/ui/StrokePath.jsx";
+import { SvgIcon } from "./components/ui/SvgIcon.jsx";
 import { searchChats } from "./ChatStorageMembers/searchChats.jsx";
 import { scanAllLocalBlobs } from "./ChatStorageMembers/scanAllLocalBlobs.jsx";
 import { MagicWandIconSection } from "./ChatStorageSections/MagicWandIconSection.jsx";
@@ -23,12 +25,11 @@ function BookmarkBookIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g
@@ -47,7 +48,7 @@ function BookmarkBookIcon({
         <line x1="6.25" y1="1.75" x2="6.25" y2="16.25" />
         <rect x="3.25" y="1.75" width="11.5" height="14.5" rx={2} ry={2} />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 function PaperclipIcon({
@@ -57,12 +58,11 @@ function PaperclipIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
@@ -71,7 +71,7 @@ function PaperclipIcon({
           fill="currentColor"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 function PencilLineIcon({
@@ -81,33 +81,18 @@ function PencilLineIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
-        <path
-          d="M2.75 15.25C2.75 15.25 6.34901 14.682 7.29601 13.735C8.24301 12.788 14.623 6.40799 14.623 6.40799C15.46 5.57099 15.46 4.21399 14.623 3.37799C13.786 2.54099 12.429 2.54099 11.593 3.37799C11.593 3.37799 5.21301 9.75799 4.26601 10.705C3.31901 11.652 2.75101 15.251 2.75101 15.251L2.75 15.25Z"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
-        <path
-          d="M10 15.25H15.25"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
+        <StrokePath d="M2.75 15.25C2.75 15.25 6.34901 14.682 7.29601 13.735C8.24301 12.788 14.623 6.40799 14.623 6.40799C15.46 5.57099 15.46 4.21399 14.623 3.37799C13.786 2.54099 12.429 2.54099 11.593 3.37799C11.593 3.37799 5.21301 9.75799 4.26601 10.705C3.31901 11.652 2.75101 15.251 2.75101 15.251L2.75 15.25Z" />
+        <StrokePath d="M10 15.25H15.25" />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 function PlusIcon({
@@ -117,12 +102,11 @@ function PlusIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
@@ -135,7 +119,7 @@ function PlusIcon({
           fill="currentColor"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 function RefreshIcon({
@@ -145,31 +129,16 @@ function RefreshIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
-        <path
-          d="M16.25,9c0,4.004-3.246,7.25-7.25,7.25-3.031,0-5.627-1.86-6.71-4.5"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
-        <path
-          d="M1.75,9c0-4.004,3.246-7.25,7.25-7.25,3.031,0,5.627,1.86,6.71,4.5"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
+        <StrokePath d="M16.25,9c0,4.004-3.246,7.25-7.25,7.25-3.031,0-5.627-1.86-6.71-4.5" />
+        <StrokePath d="M1.75,9c0-4.004,3.246-7.25,7.25-7.25,3.031,0,5.627,1.86,6.71,4.5" />
         <polyline
           fill="none"
           points="1.88 14.695 2.288 11.75 5.232 12.157"
@@ -187,7 +156,7 @@ function RefreshIcon({
           strokeWidth="1.5"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 function EqualsIcon({
@@ -197,12 +166,11 @@ function EqualsIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g
@@ -217,7 +185,7 @@ function EqualsIcon({
         <line x1="8.75" y1="5.25" x2="16.25" y2="5.25" />
         <line x1="8.75" y1="12.75" x2="16.25" y2="12.75" />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 function MagicWandIcon({
@@ -227,16 +195,15 @@ function MagicWandIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <MagicWandIconSection />
-    </svg>
+    </SvgIcon>
   );
 }
 const APP_VERSION = "";

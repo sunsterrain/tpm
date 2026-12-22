@@ -32,6 +32,7 @@ import { ResponseCitationsToggleButtonView } from "../ResponseCitationsToggleBut
 import { WebsearchSourcesButtonView } from "../WebsearchSourcesButtonView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { GrayCaptionBlock } from "../../components/common/GrayCaptionBlock.jsx";
+import { GrayItalicNote } from "../../components/common/GrayItalicNote.jsx";
 export function ResponseBlock({
   message,
   showAvatar,
@@ -219,12 +220,12 @@ export function ResponseBlock({
               {"attachment" === message.type ? (
                 <div>
                   <Stack
+                    textSize="sm"
+                    className="text-gray-500"
                     layout="row"
                     align="start"
                     justify="start"
                     gap="2"
-                    textSize="sm"
-                    className="text-gray-500"
                   >
                     <div className="w-9 h-9 bg-gray-200 dark:bg-gray-700 rounded-md flex items-center justify-center flex-shrink-0">
                       <PaperclipIcon className="w-4 h-4" />
@@ -269,9 +270,14 @@ export function ResponseBlock({
               )}
               {isEditting ? (
                 <ReactJsxRuntime.Fragment>
-                  <div className="my-2 text-slate-600 dark:text-slate-400 text-xs font-normal">
+                  <Stack
+                    my="2"
+                    className="text-slate-600 dark:text-slate-400"
+                    textSize="xs"
+                    weight="normal"
+                  >
                     <Trans id="1w2Cpf" />
-                  </div>
+                  </Stack>
                   <button
                     data-element-id="fork-chat-button"
                     onClick={() =>
@@ -296,15 +302,15 @@ export function ResponseBlock({
             <div>
               {null !== message.content ? (
                 <ReactJsxRuntime.Fragment>
-                  <div className="text-gray-500 text-xs mb-1">
+                  <Stack className="text-gray-500" textSize="xs" mb="1">
                     <Trans id="Fi2lyo" />
-                  </div>
+                  </Stack>
                   <RawContentPreview rawContent={tn2} />
                 </ReactJsxRuntime.Fragment>
               ) : null}
               {eV2 && message.function_call ? (
                 <ReactJsxRuntime.Fragment>
-                  <div className="text-gray-500 text-xs mb-1">
+                  <Stack className="text-gray-500" textSize="xs" mb="1">
                     <Trans
                       id="to1iY8"
                       values={{
@@ -314,7 +320,7 @@ export function ResponseBlock({
                         0: <code className="font-semibold" />,
                       }}
                     />
-                  </div>
+                  </Stack>
                   <RawContentPreview
                     rawContent={message.function_call?.arguments}
                   />
@@ -322,9 +328,9 @@ export function ResponseBlock({
               ) : null}
               {eV2 && message.tool_calls ? (
                 <ReactJsxRuntime.Fragment>
-                  <div className="text-gray-500 text-xs mb-1">
+                  <Stack className="text-gray-500" textSize="xs" mb="1">
                     <Trans id="d8cGhk" />
-                  </div>
+                  </Stack>
                   <RawContentPreview
                     rawContent={JSON.stringify(message.tool_calls, null, 2)}
                   />
@@ -412,18 +418,24 @@ export function ResponseBlock({
                       <span>
                         <Trans id="RD6AE9" />
                       </span>
-                      <div className="truncate italic text-xs w-full font-normal">
+                      <Stack
+                        truncate
+                        className="italic"
+                        textSize="xs"
+                        fullWidth
+                        weight="normal"
+                      >
                         {"string" == typeof message.content
                           ? message.content
                           : JSON.stringify(message.content)}
-                      </div>
+                      </Stack>
                     </summary>
                     {Array.isArray(message.content) ? (
-                      <div className="my-4 space-y-2">
+                      <Stack my="4" space="2">
                         {message.content.map((item, index2) => (
                           <BlockView block={item} key={index2} />
                         ))}
-                      </div>
+                      </Stack>
                     ) : (
                       <RawContentPreview
                         rawContent={tn2.replace("<<<<<<\n", "").trim()}
@@ -443,15 +455,11 @@ export function ResponseBlock({
                       tu2(tn2)
                     ) : null
                   ) : message.function_call || message.tool_calls ? null : (
-                    <i className="text-gray-500 text-xs"> </i>
+                    <GrayItalicNote> </GrayItalicNote>
                   )}
-                  <Stack
+                  <div
                     data-element-id="additional-actions-of-response-container"
-                    layout="column"
-                    align="start"
-                    justify="center"
-                    gap="4"
-                    className="empty:min-h-0 min-h-8"
+                    className="flex items-start empty:min-h-0 min-h-8 justify-center flex-col gap-4"
                   >
                     {eV2 && message.function_call ? (
                       <Stack
@@ -464,7 +472,12 @@ export function ResponseBlock({
                         <div className="w-9 h-9 bg-gray-200 rounded-md  flex-none flex items-center justify-center text-gray-500 transition-all group active:bg-gray-200 dark:bg-gray-700 overflow-hidden">
                           <PluginIcon size="regular" plugin={functionInfo} />
                         </div>
-                        <div className="text-xs text-slate-600 dark:text-slate-400 truncate w-full">
+                        <Stack
+                          textSize="xs"
+                          className="text-slate-600 dark:text-slate-400"
+                          truncate
+                          fullWidth
+                        >
                           <div>
                             <Trans
                               id="fgipLP"
@@ -476,10 +489,10 @@ export function ResponseBlock({
                               }}
                             />
                           </div>
-                          <div className="w-full truncate">
+                          <Stack fullWidth truncate>
                             <i>{ta2}</i>
-                          </div>
-                        </div>
+                          </Stack>
+                        </Stack>
                       </Stack>
                     ) : null}
                     {eV2 &&
@@ -518,15 +531,15 @@ export function ResponseBlock({
                         speechSettings={speechSettings}
                       />
                     ) : null}
-                  </Stack>
+                  </div>
                 </ReactJsxRuntime.Fragment>
               )}
               {ez2 && message.citations?.length ? (
-                <div data-element-id="citations-block" className="mt-2">
+                <Stack data-element-id="citations-block" mt="2">
                   <ResponseCitationsToggleButtonView
                     citations={message.citations}
                   />
-                </div>
+                </Stack>
               ) : null}
               {ez2 && list.length && showActions ? (
                 <WebsearchSourcesButtonView

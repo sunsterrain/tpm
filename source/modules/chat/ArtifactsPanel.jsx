@@ -32,7 +32,6 @@ import { MathRenderer } from "../MathRenderer.jsx";
 import { ArtifactPreviewAndToolbar } from "./ArtifactPreviewAndToolbar.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
 let ArtifactsPanelApi;
 let items = ["image_generation_via_dalle_3"];
 let joinClassNamesResult = joinClassNames(
@@ -152,14 +151,7 @@ function ArtifactsPanel({
             "w-full px-2.5 data-[open]:bg-slate-900/20 dark:data-[open]:bg-white/20",
           )}
         >
-          <Text
-            as="span"
-            scale="sm"
-            weight="semibold"
-            truncate
-            block
-            className="min-w-0"
-          >
+          <Text block weight="semibold" scale="sm" truncate minZero>
             {callback(value3, selectedArtifact)}
           </Text>
           <ChevronDownIcon className="dark:text-slate-400 text-slate-500 h-4 w-4 flex-shrink-0" />
@@ -195,13 +187,7 @@ function ArtifactsPanel({
                       matches || selectArtifact(item.latestArtifactUUID);
                     }}
                   >
-                    <Text
-                      as="span"
-                      layout="start"
-                      block
-                      nowrap
-                      className="flex-1"
-                    >
+                    <Text block grow nowrap layout="start">
                       {item.label}
                     </Text>
                     {matches ? (
@@ -227,8 +213,8 @@ function ArtifactsPanel({
             id: "IYNSdp",
           })}
           layout="row"
-          align="center"
           noShrink
+          align="center"
         >
           <button
             data-element-id="artifacts-panel-previous-version-button"
@@ -245,18 +231,17 @@ function ArtifactsPanel({
             <ChevronLeftIcon className="w-4 h-4 shrink-0" />
           </button>
           <Text
-            as="span"
             aria-hidden="true"
-            tone="soft"
-            scale="sm"
             nowrap
+            scale="sm"
             className="tabular-nums"
+            tone="soft"
           >
             {amount}
             {" / "}
             {length}
           </Text>
-          <Text as="span" srOnly aria-live="polite">
+          <Text srOnly aria-live="polite">
             {i18n._({
               id: "CnkKw1",
               values: {
@@ -283,7 +268,7 @@ function ArtifactsPanel({
       ) : null,
     navbarItem =
       value5 || value6 ? (
-        <Stack layout="row" align="center" gap="1" minZero>
+        <Stack layout="row" minZero align="center" gap="1">
           {value5}
           {value6}
         </Stack>
@@ -307,7 +292,15 @@ function ArtifactsPanel({
       </button>
     );
   return (
-    <div className="flex flex-col h-full max-h-screen px-4 max-lg:pt-4 max-lg:[--artifact-panel-top-padding:1rem] overflow-auto relative">
+    <Stack
+      layout="column"
+      fullHeight
+      className="max-h-screen"
+      px="4"
+      extraClassName="max-lg:pt-4 max-lg:[--artifact-panel-top-padding:1rem]"
+      overflow="auto"
+      position="relative"
+    >
       <div className="isolate">
         {"html" === selectedArtifact.format ||
         selectedArtifact.pluginResponse?.type === "render_html" ||
@@ -353,23 +346,16 @@ function ArtifactsPanel({
           <div className="max-w-lg">
             <FeatureUpgradeNotice />
           </div>
-          <Button
+          <button
             data-element-id="artifacts-panel-view-in-chat-button"
-            variant="primaryFlat"
-            rounded="md"
-            weight="medium"
-            focusRing
-            scale="sm"
-            padding="mini"
-            border
-            className="inline-flex justify-center border-transparent shadow-sm focus:ring-blue-500 sm:text-sm"
+            className="inline-flex justify-center rounded-md border border-transparent shadow-sm px-2 py-1 bg-blue-600 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 sm:text-sm"
             onClick={onUnpinArtifacts}
           >
             <Trans id="xZykeZ" />
-          </Button>
+          </button>
         </div>
       ) : null}
-    </div>
+    </Stack>
   );
 }
 ArtifactsPanelApi = {

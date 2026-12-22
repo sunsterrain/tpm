@@ -15,10 +15,9 @@ import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { ProjectInfo } from "../ProjectInfo.jsx";
 import { ChatTitleMenuContainerView } from "../ChatTitleMenuContainerView.jsx";
-import { Stack } from "../../components/ui/Stack.jsx";
-import { Field } from "../../components/ui/Field.jsx";
-import { Button } from "../../components/ui/Button.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 export function ChatHeader({
   chatFeatures,
   onSidebarMenuClick,
@@ -116,9 +115,13 @@ export function ChatHeader({
                 onCreateNewChatInFolder(value);
               }}
             />
-            <span className="px-1 text-base text-slate-400 dark:text-slate-600">
+            <Text
+              px="1"
+              scale="base"
+              className="text-slate-400 dark:text-slate-600"
+            >
               /
-            </span>
+            </Text>
           </ReactJsxRuntime.Fragment>
         ) : null}
         {isWideViewport() && (!value3 || persisted) ? (
@@ -155,18 +158,20 @@ export function ChatHeader({
               })}
               showCloseButton={false}
             >
-              <form
+              <Stack
+                as="form"
                 data-element-id="chat-edit-title-form"
                 onSubmit={(event) => {
                   event.preventDefault();
                   eQ2(false);
                   onEditChatTitle?.(chatID, chatTitle);
                 }}
-                className="mt-4 flex flex-col gap-4"
+                mt="4"
+                layout="column"
+                gap="4"
               >
                 <Stack layout="row" align="center" gap="2">
-                  <Field
-                    as="input"
+                  <input
                     data-element-id="chat-edit-title-input"
                     dir="auto"
                     autoFocus={true}
@@ -174,13 +179,7 @@ export function ChatHeader({
                     value={chatTitle}
                     onChange={(event) => setChatTitle(event.target.value)}
                     disabled={value4}
-                    variant="insetSelect"
-                    rounded="xl"
-                    layout="plain"
-                    padding="x3"
-                    fullWidth
-                    text="base"
-                    className="dark:disabled:bg-white/5 h-full py-3"
+                    className="disabled:cursor-default disabled:bg-gray-200 dark:disabled:bg-white/5 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 px-3 focus:ring-blue-600 focus:ring-2 grow w-full h-full border-none rounded-xl py-3"
                   />
                   <Button
                     data-element-id="chat-edit-title-regenerate-button"
@@ -210,18 +209,19 @@ export function ChatHeader({
                     data-tooltip-content={i18n._({
                       id: "X6WaFo",
                     })}
-                    rounded="lg"
-                    layout="rowCenter"
-                    gap="1.5"
-                    transition="colors"
+                    className="disabled:bg-transparent disabled:animate-spin disabled:opacity-50 disabled:cursor-not-allowed"
                     padding="iconMd"
                     box="square"
-                    className="disabled:bg-transparent disabled:animate-spin disabled:opacity-50 disabled:cursor-not-allowed hover:bg-slate-900/10 dark:hover:bg-white/10 active:bg-slate-900/15 dark:active:bg-white/15"
+                    rounded="lg"
+                    extraClassName="hover:bg-slate-900/10 dark:hover:bg-white/10 active:bg-slate-900/15 dark:active:bg-white/15"
+                    transition="colors"
+                    layout="rowCenter"
+                    gap="1.5"
                   >
                     <RefreshIcon className="w-5 h-5" />
                   </Button>
                 </Stack>
-                <Stack layout="row" align="center" justify="center" gap="2">
+                <Stack gap="2" layout="row" align="center" justify="center">
                   <ThemedButton
                     data-element-id="chat-edit-title-save-button"
                     type="submit"
@@ -244,7 +244,7 @@ export function ChatHeader({
                     <Trans id="dEgA5A" />
                   </ThemedButton>
                 </Stack>
-              </form>
+              </Stack>
             </AppDialog>
           </ReactJsxRuntime.Fragment>
         ) : null}
@@ -282,15 +282,22 @@ export function ChatHeader({
             {eS2 ? (
               <span className="relative flex flex-col items-start justify-center text-start leading-none">
                 <Text
-                  as="span"
-                  scale="xs"
-                  weight="bold"
                   nowrap
-                  className="sm:text-sm leading-3 sm:leading-4"
+                  scale="xs"
+                  className="sm:text-sm"
+                  weight="bold"
+                  extraClassName="leading-3 sm:leading-4"
                 >
                   <SaleCouponButton campaign={eS2} />
                 </Text>
-                <span className="mt-0.5 hidden whitespace-nowrap text-[11px] font-semibold uppercase text-white/85 sm:block">
+                <Text
+                  mt="0.5"
+                  hidden
+                  nowrap
+                  className="text-[11px]"
+                  weight="semibold"
+                  extraClassName="uppercase text-white/85 sm:block"
+                >
                   <Trans
                     id="rhBYAY"
                     values={{
@@ -298,7 +305,7 @@ export function ChatHeader({
                       endDateShort,
                     }}
                   />
-                </span>
+                </Text>
                 <span className="mt-0.5 whitespace-nowrap text-[10px] font-semibold uppercase text-white/85 sm:hidden">
                   <Trans
                     id="Z2PtAw"
@@ -310,15 +317,16 @@ export function ChatHeader({
               </span>
             ) : (
               <span className="relative flex flex-col items-start justify-center text-start leading-none">
-                <span className="hidden sm:block text-sm font-bold leading-4">
-                  <Trans id="kVsn23" />
-                </span>
                 <Text
-                  as="span"
-                  scale="xs"
+                  hidden
+                  className="sm:block"
+                  scale="sm"
                   weight="bold"
-                  className="leading-3 sm:hidden"
+                  extraClassName="leading-4"
                 >
+                  <Trans id="kVsn23" />
+                </Text>
+                <Text scale="xs" weight="bold" className="leading-3 sm:hidden">
                   <Trans id="bKEbYm" />
                 </Text>
                 <span className="mt-0.5 hidden text-[11px] font-semibold uppercase text-white/85 sm:block">

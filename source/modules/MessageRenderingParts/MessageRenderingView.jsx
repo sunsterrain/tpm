@@ -10,6 +10,7 @@ import {
 } from "../state/ApplicationConstants.jsx";
 import { AdminDomainCheck } from "../account/AdminDomainCheck.jsx";
 import { TableViewerDialog } from "../chat/TableViewerDialog.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export const MessageRenderingView = ({
   showTableActions,
   showOpenInCodePen,
@@ -167,9 +168,9 @@ export const MessageRenderingView = ({
         attachmentID = found ? trimmed.slice(found.length) : "";
       if (/^[A-Za-z0-9_-]+$/.test(attachmentID))
         return (
-          <div className="my-4">
+          <Stack my="4">
             <ImageContentBlock attachmentID={attachmentID} renderVideo={true} />
-          </div>
+          </Stack>
         );
     }
     return (

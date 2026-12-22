@@ -19,7 +19,7 @@ export function WebsearchSourcesButtonView({ sources, onClick }) {
         onClick?.(event);
       }}
     >
-      <Text as="span" layout="row">
+      <Text layout="row">
         {sliced.map((item, index) => {
           var url;
           let faviconDomain,
@@ -55,11 +55,11 @@ export function WebsearchSourcesButtonView({ sources, onClick }) {
           );
         })}
       </Text>
-      <Text as="span" truncate>
+      <Text truncate>
         <Trans id="sBJ5MF" />
       </Text>
       {length > sliced.length ? (
-        <Text as="span" tone="grayMuted" scale="xs" weight="bold">
+        <Text scale="xs" weight="bold" tone="grayMuted">
           +{length - sliced.length}
         </Text>
       ) : null}

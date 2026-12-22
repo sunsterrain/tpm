@@ -115,7 +115,7 @@ export function PluginsOauthDocsLinkView({
       ) : null}
       <Stack space="4">
         <FieldLabel layout="block" spaceY="2">
-          <Text as="span" block>
+          <Text block>
             <span className={FIELD_LABEL_CLASS}>
               <Trans id="WyzrCD" />
             </span>
@@ -132,7 +132,7 @@ export function PluginsOauthDocsLinkView({
           />
         </FieldLabel>
         <FieldLabel layout="block" spaceY="2">
-          <Text as="span" block>
+          <Text block>
             <span className={FIELD_LABEL_CLASS}>
               <Trans id="vWNv6D" />
             </span>
@@ -140,7 +140,12 @@ export function PluginsOauthDocsLinkView({
               <Trans id="GSIi_s" />
             </span>
             {isAdmin ? (
-              <span className="block mt-1 text-sm text-amber-700 dark:text-amber-400">
+              <Text
+                block
+                mt="1"
+                scale="sm"
+                className="text-amber-700 dark:text-amber-400"
+              >
                 <Trans
                   id="b0Xwjp"
                   components={{
@@ -154,7 +159,7 @@ export function PluginsOauthDocsLinkView({
                     ),
                   }}
                 />
-              </span>
+              </Text>
             ) : null}
           </Text>
           <StyledTextInput
@@ -166,7 +171,7 @@ export function PluginsOauthDocsLinkView({
           />
         </FieldLabel>
         <FieldLabel layout="block" spaceY="2">
-          <Text as="span" block>
+          <Text block>
             <span className={FIELD_LABEL_CLASS}>
               <Trans id="IbYr_u" />
             </span>
@@ -186,7 +191,7 @@ export function PluginsOauthDocsLinkView({
           />
         </FieldLabel>
         <FieldLabel layout="block" spaceY="2">
-          <Text as="span" block>
+          <Text block>
             <span className={FIELD_LABEL_CLASS}>
               <Trans id="N_rFzD" />
             </span>
@@ -203,7 +208,7 @@ export function PluginsOauthDocsLinkView({
           />
         </FieldLabel>
         <FieldLabel layout="block" spaceY="2">
-          <Text as="span" block>
+          <Text block>
             <span className={FIELD_LABEL_CLASS}>
               <Trans id="eF9mAH" />
             </span>
@@ -220,7 +225,7 @@ export function PluginsOauthDocsLinkView({
           />
         </FieldLabel>
         <FieldLabel layout="block" spaceY="2">
-          <Text as="span" block>
+          <Text block>
             <span className={FIELD_LABEL_CLASS}>
               <Trans id="W9uQXX" />
             </span>

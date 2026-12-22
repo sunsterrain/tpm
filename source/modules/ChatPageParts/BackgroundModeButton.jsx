@@ -41,7 +41,7 @@ export function BackgroundModeButton({
         id: "nP2rcq",
       })}
     >
-      <Text as="span" srOnly>
+      <Text srOnly>
         {enableBackgroundMode
           ? i18n._({
               id: "ouEPKC",

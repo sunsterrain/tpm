@@ -43,7 +43,7 @@ function SkillInstallationDialog({
           theme="blue"
           onClick={onSignIn}
         >
-          <Text as="span" nowrap>
+          <Text nowrap>
             <Trans id="5lWFkC" />
           </Text>
         </ThemedButton>
@@ -60,7 +60,7 @@ function SkillInstallationDialog({
           ) : (
             <PlusIcon className="w-4 h-4 shrink-0" />
           )}
-          <Text as="span" nowrap>
+          <Text nowrap>
             {installing ? (
               matches ? (
                 <Trans
@@ -93,7 +93,7 @@ function SkillInstallationDialog({
           disabled={!canSubmit}
         >
           {validating ? <LoadingSpinner className="text-white" /> : null}
-          <Text as="span" nowrap>
+          <Text nowrap>
             <Trans id="xGVfLh" />
           </Text>
         </ThemedButton>
@@ -111,7 +111,7 @@ function SkillInstallationDialogView({ children }) {
 function SkillUrlInput({ url, setUrl, disabled }) {
   let { _: _ } = useLingui();
   return (
-    <Stack layout="column" className="gap-1.5">
+    <Stack layout="column" gap="1.5">
       <FieldLabel
         htmlFor="add-skill-github-url"
         scale="sm"
@@ -134,7 +134,7 @@ function SkillUrlInput({ url, setUrl, disabled }) {
         autoComplete="off"
         autoFocus={true}
       />
-      <Text as="p" tone="soft" scale="xs">
+      <Text as="p" scale="xs" tone="soft">
         <Trans
           id="6KNVO8"
           components={{
@@ -150,7 +150,9 @@ import { SkillsSourceLinkView } from "./SkillInstallationDialogParts/SkillsSourc
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { GreenCard } from "../components/common/GreenCard.jsx";
+import { StrokePath } from "../components/ui/StrokePath.jsx";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 function SkillPreview({ preview }) {
   let { catalogueEntry, repackagedBlob, resourceZipSize } = preview,
     skill = catalogueEntry?.skill || {},
@@ -158,20 +160,28 @@ function SkillPreview({ preview }) {
       ? resourceZipSize
       : repackagedBlob?.size;
   return (
-    <div className="rounded-xl border border-green-200 dark:border-green-700/50 bg-green-50/60 dark:bg-green-900/15 p-3 sm:p-4">
-      <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-green-700 dark:text-green-400 mb-3">
+    <GreenCard>
+      <Stack
+        layout="row"
+        align="center"
+        gap="1.5"
+        textSize="xs"
+        weight="semibold"
+        className="uppercase tracking-wide text-green-700 dark:text-green-400"
+        mb="3"
+      >
         <SidebarIconButton className="w-4 h-4" />
         <Trans id="33bEjA" />
-      </div>
+      </Stack>
       <Stack layout="row" gap="3">
         <SparkleHexagonIcon className="w-9 h-9 shrink-0 text-slate-600 dark:text-slate-300 mt-0.5" />
-        <Stack grow minZero className="space-y-1.5">
-          <Stack layout="wrap" gap="2" className="items-baseline">
-            <Text as="span" tone="strong" weight="semibold" truncate>
+        <Stack minZero grow space="1.5">
+          <Stack layout="row" className="items-baseline" gap="2" wrapItems>
+            <Text weight="semibold" tone="strong" truncate>
               {catalogueEntry.title}
             </Text>
             {skill.name ? (
-              <Text as="span" tone="soft" scale="xs" className="font-mono">
+              <Text scale="xs" tone="soft" className="font-mono">
                 {skill.name}
               </Text>
             ) : null}
@@ -182,20 +192,20 @@ function SkillPreview({ preview }) {
             </p>
           ) : null}
           {size ? (
-            <div className="flex flex-wrap gap-1.5 pt-1">
+            <Stack layout="wrap" gap="1.5" pt="1">
               <SkillInstallationDialogView>
                 <Trans id="7zcrGU" /> {formatBytes(size)}
               </SkillInstallationDialogView>
-            </div>
+            </Stack>
           ) : null}
           {skill.sourceURL ? (
-            <div className="pt-0.5 text-xs">
+            <Stack pt="0.5" textSize="xs">
               <SkillsSourceLinkView sourceURL={skill.sourceURL} />
-            </div>
+            </Stack>
           ) : null}
         </Stack>
       </Stack>
-    </div>
+    </GreenCard>
   );
 }
 function SkillPreviewList({
@@ -216,14 +226,8 @@ function SkillPreviewList({
       filtered.length > 0 && filtered.every((item) => selectedNames.has(item)),
     value2 = filtered.every((item) => !selectedNames.has(item));
   return (
-    <div className="rounded-xl border border-green-200 dark:border-green-700/50 bg-green-50/60 dark:bg-green-900/15 p-3 sm:p-4">
-      <Stack
-        layout="row"
-        align="center"
-        justify="between"
-        gap="3"
-        className="mb-3"
-      >
+    <GreenCard>
+      <Stack layout="row" align="center" justify="between" gap="3" mb="3">
         <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-green-700 dark:text-green-400">
           <SidebarIconButton className="w-4 h-4" />
           <Trans
@@ -233,7 +237,7 @@ function SkillPreviewList({
             }}
           />
         </div>
-        <Button
+        <button
           data-element-id="skills-selection-toggle-all-button"
           type="button"
           onClick={() => {
@@ -242,16 +246,12 @@ function SkillPreviewList({
               : setSelectedNames(new Set(filtered));
           }}
           disabled={disabled}
-          variant="linkSoft"
-          weight="medium"
-          scale="xs"
-          noShrink
-          className="disabled:opacity-50"
+          className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline disabled:opacity-50 shrink-0"
         >
           {matches ? <Trans id="U-R4tW" /> : <Trans id="wgNoIs" />}
-        </Button>
+        </button>
       </Stack>
-      <ul className="flex flex-col gap-2">
+      <Stack as="ul" layout="column" gap="2">
         {previews.map((preview) => {
           let { catalogueEntry, repackagedBlob, resourceZipSize } = preview,
             skill = catalogueEntry?.skill || {},
@@ -263,13 +263,27 @@ function SkillPreviewList({
             _ = skill.name && value.has(skill.name),
             name2 = skill.name && failedName === skill.name;
           return (
-            <li
+            <Stack
+              as="li"
               data-element-id="skills-selection-item"
               data-element-key={skill.name}
-              className="rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.04] p-3 flex items-start gap-3"
+              rounded="lg"
+              bordered
+              className="border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.04]"
+              padding="3"
+              layout="row"
+              align="start"
+              gap="3"
               key={skill.name || catalogueEntry.id}
             >
-              <div className="pt-0.5 w-6 h-6 flex items-center justify-center shrink-0">
+              <Stack
+                pt="0.5"
+                className="w-6 h-6"
+                layout="row"
+                align="center"
+                justify="center"
+                noShrink
+              >
                 {_ ? (
                   <SidebarIconButton
                     className="w-5 h-5 text-green-600 dark:text-green-400"
@@ -304,26 +318,20 @@ function SkillPreviewList({
                     disabled={disabled}
                   />
                 )}
-              </div>
+              </Stack>
               <SparkleHexagonIcon className="w-7 h-7 shrink-0 text-slate-600 dark:text-slate-300 mt-0.5" />
-              <Stack space="1" grow minZero>
-                <Stack layout="wrap" gap="2" className="items-baseline">
-                  <Text
-                    as="span"
-                    tone="strong"
-                    scale="sm"
-                    weight="semibold"
-                    truncate
-                  >
+              <Stack minZero grow space="1">
+                <Stack
+                  layout="row"
+                  className="items-baseline"
+                  gap="2"
+                  wrapItems
+                >
+                  <Text weight="semibold" scale="sm" tone="strong" truncate>
                     {catalogueEntry.title}
                   </Text>
                   {skill.name ? (
-                    <Text
-                      as="span"
-                      tone="soft"
-                      scale="xs"
-                      className="font-mono"
-                    >
+                    <Text scale="xs" tone="soft" className="font-mono">
                       {skill.name}
                     </Text>
                   ) : null}
@@ -331,31 +339,31 @@ function SkillPreviewList({
                 {skill.description ? (
                   <Text
                     as="p"
-                    tone="body"
                     scale="xs"
+                    tone="body"
                     className="line-clamp-2 break-words"
                   >
                     {skill.description}
                   </Text>
                 ) : null}
                 {size ? (
-                  <div className="flex flex-wrap gap-1.5 pt-0.5">
+                  <Stack layout="wrap" gap="1.5" pt="0.5">
                     <SkillInstallationDialogView>
                       <Trans id="7zcrGU" /> {formatBytes(size)}
                     </SkillInstallationDialogView>
-                  </div>
+                  </Stack>
                 ) : null}
               </Stack>
-            </li>
+            </Stack>
           );
         })}
-      </ul>
+      </Stack>
       {value2 ? (
-        <Text as="p" tone="soft" scale="xs" italic className="mt-3">
+        <Text as="p" mt="3" scale="xs" tone="soft" italic>
           <Trans id="Ff_C9G" />
         </Text>
       ) : null}
-    </div>
+    </GreenCard>
   );
 }
 function ArchiveDownloadIcon({
@@ -365,23 +373,15 @@ function ArchiveDownloadIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
-        <path
-          d="m14.75,6.75v6.5c0,1.105-.895,2-2,2h-7.5c-1.105,0-2-.895-2-2v-7"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
+        <StrokePath d="m14.75,6.75v6.5c0,1.105-.895,2-2,2h-7.5c-1.105,0-2-.895-2-2v-7" />
         <rect
           height="3.5"
           width="14.5"
@@ -416,7 +416,7 @@ function ArchiveDownloadIcon({
           y2="7.75"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 export { SkillInstallationDialog };

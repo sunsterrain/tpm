@@ -33,10 +33,8 @@ import { ChatBubbleIcon } from "../ChatBubbleIcon.jsx";
 import { UserProfileImageView } from "../UserProfileImageView.jsx";
 import { ChatFilterSort } from "../ChatFilterSort.jsx";
 import * as React from "react";
-import { Text } from "../../components/ui/Text.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { Button } from "../../components/ui/Button.jsx";
-import { Field } from "../../components/ui/Field.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 export function SidebarBeginningPart({
   eb: eb2,
   eJ: eJ2,
@@ -84,7 +82,14 @@ export function SidebarBeginningPart({
           ) || "")
         }
       >
-        <div className="jsx-7078ffb922cb3c38 flex items-center justify-center gap-x-2 @container">
+        <Stack
+          className="jsx-7078ffb922cb3c38"
+          layout="row"
+          align="center"
+          justify="center"
+          gapX="2"
+          container
+        >
           <IconIconPositionView
             onClick={eJ2}
             data-element-id="new-chat-button-in-side-bar"
@@ -117,7 +122,7 @@ export function SidebarBeginningPart({
               }
             >
               <UserProfileImageView className="w-11 h-11 rounded-xl" />
-              <Text as="span" srOnly className="jsx-7078ffb922cb3c38">
+              <Text className="jsx-7078ffb922cb3c38" srOnly>
                 <Trans id="lO1Uso" />
               </Text>
             </button>
@@ -133,14 +138,14 @@ export function SidebarBeginningPart({
               size="extra-medium"
             />
           )}
-        </div>
+        </Stack>
         <Stack
-          layout="inline"
-          align="center"
-          justify="start"
-          gap="2"
-          fullWidth
           className="jsx-7078ffb922cb3c38 h-11"
+          justify="start"
+          align="center"
+          gap="2"
+          layout="inline"
+          fullWidth
         >
           <div
             className={
@@ -257,13 +262,13 @@ export function SidebarBeginningPart({
         </Stack>
         {tags.length > 0 || selectedModelIDs.length > 0 ? (
           <Stack
+            className="jsx-7078ffb922cb3c38"
+            gap="2"
             layout="wrap"
             align="center"
-            gap="2"
-            className="jsx-7078ffb922cb3c38"
           >
             {tags.map((tag, index) => (
-              <Button
+              <button
                 data-element-id="sidebar-tag-filter-button"
                 data-element-key={tag.id}
                 onClick={(event) => {
@@ -276,17 +281,12 @@ export function SidebarBeginningPart({
                 style={{
                   backgroundColor: nameToHexColor(tag.name),
                 }}
-                layout="row"
-                gap="space1"
-                scale="xs"
-                cursor="default"
-                wrap="nowrap"
-                className="jsx-7078ffb922cb3c38 text-white px-1 py-[2px] rounded-sm hover:opacity-70"
+                className="jsx-7078ffb922cb3c38 cursor-default text-white text-xs space-x-1 flex items-center px-1 py-[2px] rounded-sm whitespace-nowrap hover:opacity-70"
                 key={tag.id}
               >
                 <span className="jsx-7078ffb922cb3c38">{tag.name}</span>
                 <CloseThinIcon />
-              </Button>
+              </button>
             ))}
             {selectedModelIDs.map((selectedModelID) => {
               let found = eU2.find((item) => item.id === selectedModelID);
@@ -305,7 +305,7 @@ export function SidebarBeginningPart({
                   className="jsx-7078ffb922cb3c38 cursor-default bg-slate-500 text-white text-xs space-x-1 flex items-center px-1 py-[2px] rounded-sm whitespace-nowrap max-w-full hover:opacity-70"
                   key={selectedModelID}
                 >
-                  <Text as="span" truncate className="jsx-7078ffb922cb3c38">
+                  <Text className="jsx-7078ffb922cb3c38" truncate>
                     {found?.title || selectedModelID}
                   </Text>
                   <CloseIcon className="w-3 h-3 shrink-0" />
@@ -316,13 +316,13 @@ export function SidebarBeginningPart({
         ) : null}
         {eF2 && (
           <Stack
+            className="jsx-7078ffb922cb3c38"
             layout="row"
-            align="center"
             fullWidth
-            className="jsx-7078ffb922cb3c38 gap-x-2"
+            gapX="2"
+            align="center"
           >
-            <Field
-              as="input"
+            <input
               data-element-id="sidebar-select-all-checkbox"
               type="checkbox"
               checked={eq2.length > 0 && eq2.length === filteredChats.length}
@@ -331,11 +331,7 @@ export function SidebarBeginningPart({
                   ? eW2(filteredChats.map((filteredChat) => filteredChat.id))
                   : eW2([]);
               }}
-              variant="soft"
-              scale="box"
-              rounded="lg"
-              layout="none"
-              className="jsx-7078ffb922cb3c38 appearance-none focus:ring-0 focus:ring-offset-0 focus-visible:outline-none focus-visible:ring-0"
+              className="jsx-7078ffb922cb3c38 w-6 h-6 bg-slate-100 rounded-lg border border-slate-400 appearance-none focus:outline-none focus:ring-0 focus:ring-offset-0 focus-visible:outline-none focus-visible:ring-0"
             />
             <Menu as="div" className="relative w-full grow">
               <MenuButton
@@ -348,11 +344,7 @@ export function SidebarBeginningPart({
                     : "text-slate-900 border-slate-400 hover:bg-slate-900/10 active:bg-slate-900/15 disabled:text-neutral-400 disabled:border-neutral-300 dark:disabled:border-neutral-600 dark:disabled:text-neutral-500 dark:border-slate-600 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25",
                 )}
               >
-                <Text
-                  as="span"
-                  layout="row"
-                  className="jsx-7078ffb922cb3c38 gap-0.5"
-                >
+                <Text className="jsx-7078ffb922cb3c38" layout="row" gap="0.5">
                   <Trans id="s68EDj" />
                   <span
                     className={
@@ -387,7 +379,7 @@ export function SidebarBeginningPart({
                   modal={false}
                   className="absolute z-40 end-0 start-0 top-full mt-2 origin-top-right divide-y divide-gray-100 rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none"
                 >
-                  <div className="jsx-7078ffb922cb3c38 px-1 py-1 ">
+                  <Stack className="jsx-7078ffb922cb3c38" px="1" py="1">
                     <MenuItem>
                       <button
                         data-element-id="sidebar-bulk-move-menu-item"
@@ -520,7 +512,7 @@ export function SidebarBeginningPart({
                         </span>
                       </button>
                     </MenuItem>
-                  </div>
+                  </Stack>
                 </MenuItems>
               </Transition>
             </Menu>

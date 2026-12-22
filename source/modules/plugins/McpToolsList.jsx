@@ -4,6 +4,7 @@ import { Trans } from "@lingui/react";
 import * as React from "react";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 function McpToolsList({
   tools,
   disabledToolNames = [],
@@ -32,17 +33,19 @@ function McpToolsList({
             <Stack
               data-element-id="mcp-tools-item"
               data-element-key={tool.name}
+              grow
+              minZero
               layout="row"
               align="start"
               gap="2"
-              grow
-              minZero
+              className="bg-slate-50 dark:bg-white/5"
+              padding="3"
               rounded="xl"
-              className="bg-slate-50 dark:bg-white/5 p-3 overflow-hidden"
+              overflow="hidden"
               key={tool.name || index}
             >
               <Stack grow minZero>
-                <Stack layout="wrap" align="center" gap="2" className="mb-2">
+                <Stack layout="row" align="center" gap="2" wrapItems mb="2">
                   <ConfigurableToggleSwitch
                     data-element-id="mcp-tools-item-toggle"
                     enabled={enabled}
@@ -58,17 +61,29 @@ function McpToolsList({
                     }}
                     locked={disabled}
                     label={
-                      <Stack layout="wrap" align="center" gap="2">
+                      <Stack layout="row" align="center" gap="2" wrapItems>
                         <span>{tool.annotations?.title || tool.name}</span>
                         {tool.annotations?.readOnlyHint && (
-                          <span className="text-xs px-2 py-0.5 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded-md">
+                          <Text
+                            scale="xs"
+                            px="2"
+                            py="0.5"
+                            className="bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300"
+                            rounded="md"
+                          >
                             <Trans id="6pSHJ5" />
-                          </span>
+                          </Text>
                         )}
                         {tool.annotations?.destructiveHint && (
-                          <span className="text-xs px-2 py-0.5 bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300 rounded-md">
+                          <Text
+                            scale="xs"
+                            px="2"
+                            py="0.5"
+                            className="bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300"
+                            rounded="md"
+                          >
                             <Trans id="MmvxuN" />
-                          </span>
+                          </Text>
                         )}
                       </Stack>
                     }
@@ -77,7 +92,7 @@ function McpToolsList({
                   />
                 </Stack>
                 {tool.description && (
-                  <div className="mt-1">
+                  <Stack mt="1">
                     {tool.description.length > 100 && !value ? (
                       <Stack position="relative">
                         <p
@@ -128,7 +143,7 @@ function McpToolsList({
                         )}
                       </ReactJsxRuntime.Fragment>
                     )}
-                  </div>
+                  </Stack>
                 )}
               </Stack>
             </Stack>

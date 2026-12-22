@@ -12,7 +12,6 @@ import { Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Button } from "../components/ui/Button.jsx";
 export function CloudStorageLimitDialog({
   data,
   setData,
@@ -62,10 +61,10 @@ export function CloudStorageLimitDialog({
               <WarningTriangleIcon className="w-5 h-5 text-orange-600 dark:text-orange-400" />
             </div>
             <div>
-              <Text as="h2" tone="strong" scale="base" weight="semibold">
+              <Text as="h2" scale="base" weight="semibold" tone="strong">
                 <Trans id="V85c42" />
               </Text>
-              <Text as="p" tone="soft" scale="sm">
+              <Text as="p" scale="sm" tone="soft">
                 <Trans
                   id="y-ZPDQ"
                   values={{
@@ -94,16 +93,16 @@ export function CloudStorageLimitDialog({
                         })
                       : formatBytes(syncStats.limitUsageBytes)}
                   </span>
-                  <Button
+                  <button
                     data-element-id="cloud-storage-limit-review-usage-button"
                     onClick={() => {
                       setOpen();
                       onReviewStorage?.();
                     }}
-                    variant="linkSoft"
+                    className="text-blue-600 dark:text-blue-400 hover:underline"
                   >
                     <Trans id="Mpk0a0" />
-                  </Button>
+                  </button>
                 </Stack>
                 {syncStats.storageBreakdown ? (
                   <StorageBreakdownLimitUsageBytesView
@@ -115,7 +114,7 @@ export function CloudStorageLimitDialog({
               </Stack>
             </div>
           ) : null}
-          <Text as="p" tone="soft" scale="xs">
+          <Text as="p" scale="xs" tone="soft">
             <Trans id="nUMYma" />
           </Text>
           <Stack layout="column" gap="2">

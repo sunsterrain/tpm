@@ -20,7 +20,7 @@ import { CurrentCharacter } from "./CurrentCharacter.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { PrimaryButtonLarge } from "../components/common/PrimaryButtonLarge.jsx";
 export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
   let [value, callback] = UserCharactersHook(null),
     [flag, setFlag] = React.useState(false),
@@ -153,9 +153,11 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
           <Text
             as="h2"
             scale="lg"
+            className="text-center"
+            my="10"
             layout="row"
+            extraClassName="justify-center"
             gap="2"
-            className="text-center my-10 justify-center"
           >
             <LoadingSpinner />
             <span>
@@ -164,18 +166,12 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
           </Text>
         ) : null}
         {state2 ? (
-          <Text
-            as="h2"
-            tone="error"
-            scale="lg"
-            layout="center"
-            className="my-10"
-          >
+          <Text as="h2" scale="lg" tone="error" layout="center" my="10">
             {state2}
           </Text>
         ) : null}
         {state ? (
-          <div className="text-lg text-center">
+          <Stack textSize="lg" textAlign="center">
             <CurrentCharacter
               character={state?.data}
               showResetButtons={false}
@@ -186,10 +182,11 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
                 chatRuntimeContext.serverHostConfig?.chatFeatures,
               )}
             />
-            <Stack textSize="sm" textAlign="center" className="my-4">
+            <Stack my="4" textSize="sm" textAlign="center">
               <TextLink
                 data-element-id="agents-import-view-link"
-                variant="link"
+                className="text-blue-500"
+                variant="hoverUnderline"
                 href={
                   getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
                   `/characters/${state?.id}`
@@ -200,55 +197,41 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
               </TextLink>
             </Stack>
             <Stack
-              layout="wrap"
+              textAlign="center"
+              layout="row"
               align="center"
               justify="center"
+              wrapItems
               gap="2"
-              textAlign="center"
             >
-              <Button
+              <button
                 data-element-id="agents-import-use-button"
                 onClick={() =>
                   callback4({
                     saveForLater: false,
                   })
                 }
-                variant="success"
-                rounded="md"
-                weight="medium"
-                layout="inlineRow"
-                gap="2"
-                focusRing
-                scale="base"
-                padding="md"
+                className="inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 disabled:bg-gray-400 gap-2"
                 disabled={flag || flag2}
               >
                 <Trans id="a_CfFR" />
-              </Button>
-              <Button
+              </button>
+              <PrimaryButtonLarge
                 data-element-id="agents-import-save-button"
                 onClick={() =>
                   callback4({
                     saveForLater: true,
                   })
                 }
-                variant="primary"
-                rounded="md"
-                weight="medium"
-                layout="inlineRow"
-                gap="2"
-                focusRing
-                scale="base"
-                padding="md"
                 disabled={flag || flag2}
               >
                 <SaveIcon className="w-4 h-4" />
                 <span>
                   <Trans id="n89h5a" />
                 </span>
-              </Button>
+              </PrimaryButtonLarge>
             </Stack>
-          </div>
+          </Stack>
         ) : null}
       </Stack>
     </AppDialog>

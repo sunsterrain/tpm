@@ -37,13 +37,10 @@ export function CustomModelIdInput({
         src={src}
         uploadIconAsPublic={uploadIconAsPublic}
       />
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <Stack layout="grid" columns="1" columnsMd="2" gap="3">
         <div>
           <label className={formLabelClasses}>
-            <Trans id="IzB3v0" />{" "}
-            <Text as="span" tone="error">
-              *
-            </Text>
+            <Trans id="IzB3v0" /> <Text tone="error">*</Text>
           </label>
           <input
             data-element-id="custom-model-id-input"
@@ -60,10 +57,7 @@ export function CustomModelIdInput({
         </div>
         <div>
           <label className={formLabelClasses}>
-            <Trans id="wmnTZp" />{" "}
-            <Text as="span" tone="error">
-              *
-            </Text>
+            <Trans id="wmnTZp" /> <Text tone="error">*</Text>
           </label>
           <input
             data-element-id="custom-model-context-length-input"
@@ -77,7 +71,7 @@ export function CustomModelIdInput({
             required={true}
           />
         </div>
-      </div>
+      </Stack>
       {showDescriptionInput ? (
         <div>
           <label className={formLabelClasses}>

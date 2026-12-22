@@ -4,13 +4,12 @@ import * as React from "react";
 import { ReactIconsPair } from "../icons/ReactIconsPair.jsx";
 import { IsHttpUrl } from "../state/IsHttpUrl.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Button } from "../components/ui/Button.jsx";
 function ImageAltTextToggle({ ...rest }) {
   let [flag, setFlag] = React.useState(false),
     imgRef = React.useRef(null),
     [flag2, setFlag2] = React.useState(false);
   return (
-    <Text as="span" block className="relative">
+    <Text block position="relative">
       {rest.alt ? (
         <ReactJsxRuntime.Fragment>
           {flag ? (
@@ -18,19 +17,13 @@ function ImageAltTextToggle({ ...rest }) {
               {rest.alt}
             </span>
           ) : null}
-          <Button
+          <button
             data-element-id="image-alt-text-toggle-button"
             onClick={() => setFlag(!flag)}
-            rounded="md"
-            weight="semibold"
-            transition="colors"
-            scale="xs"
-            padding="mini"
-            position="absolute"
-            className="bg-gray-500/50 text-white start-2 bottom-2 hover:bg-gray-500 active:bg-gray-600 z-20"
+            className="bg-gray-500/50 text-white font-semibold text-xs px-2 py-1 rounded-md absolute start-2 bottom-2 hover:bg-gray-500 active:bg-gray-600 transition-colors z-20"
           >
             <Trans id="u2HO_d" />
-          </Button>
+          </button>
         </ReactJsxRuntime.Fragment>
       ) : null}
       {flag2 ? (

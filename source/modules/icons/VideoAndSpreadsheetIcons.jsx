@@ -1,4 +1,6 @@
 import "react/jsx-runtime";
+import { StrokePath } from "../components/ui/StrokePath.jsx";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 function VideoCameraIcon({
   className = "",
   width = "18px",
@@ -6,23 +8,15 @@ function VideoCameraIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
-        <path
-          d="M12.25,8l4.259-2.342c.333-.183,.741,.058,.741,.438v5.809c0,.38-.408,.621-.741,.438l-4.259-2.342"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
+        <StrokePath d="M12.25,8l4.259-2.342c.333-.183,.741,.058,.741,.438v5.809c0,.38-.408,.621-.741,.438l-4.259-2.342" />
         <rect
           height="10.5"
           width="10.5"
@@ -38,7 +32,7 @@ function VideoCameraIcon({
         />
         <circle cx="4.75" cy="6.75" fill="currentColor" r=".75" stroke="none" />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 export { VideoCameraIcon };
@@ -49,12 +43,11 @@ function TableIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g
@@ -69,7 +62,7 @@ function TableIcon({
         <line x1="2.75" y1="11.125" x2="15.25" y2="11.125" />
         <line x1="7.25" y1="7" x2="7.25" y2="15.25" />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 export { TableIcon };

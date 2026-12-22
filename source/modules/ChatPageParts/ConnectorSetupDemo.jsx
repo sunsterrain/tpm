@@ -7,12 +7,14 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export const ConnectorSetupDemo = () => (
   <Stack
+    position="relative"
+    cursor="default"
+    padding="6"
+    textSize="sm"
     layout="row"
     align="center"
     justify="center"
-    position="relative"
-    textSize="sm"
-    className="cursor-default p-6 h-full"
+    fullHeight
   >
     {[
       {
@@ -78,11 +80,11 @@ export const ConnectorSetupDemo = () => (
         key={item.name}
       >
         <Text
-          as="span"
+          className="w-8 h-8"
+          rounded="md"
+          extraClassName="overflow-hidden"
           noShrink
           block
-          rounded="md"
-          className="w-8 h-8 overflow-hidden"
         >
           <SpriteImage
             src={item.logo}
@@ -90,18 +92,17 @@ export const ConnectorSetupDemo = () => (
             className="block w-full h-full object-cover"
           />
         </Text>
-        <span className="flex items-start flex-col gap-0.5">
+        <Text flex className="items-start flex-col" gap="0.5">
           <Text
-            as="span"
-            scale="xs"
-            weight="medium"
             layout="start"
             nowrap
+            scale="xs"
+            weight="medium"
             className="text-slate-500 leading-tight"
           >
             {item.name}
           </Text>
-        </span>
+        </Text>
       </div>
     ))}
     <span className="absolute bg-transparent border-[1px] border-dashed rounded-full border-slate-200 left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-[240px] shrink-0 aspect-square" />

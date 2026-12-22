@@ -340,11 +340,11 @@ function BlockView({ block }) {
     <ImageContentBlock attachmentID={block.id} />
   ) : block.type === SKILL_RESOURCE_TYPE ? (
     <Text
-      as="span"
+      layout="inlineFlex"
+      className="items-center"
+      gap="1"
       tone="grayMuted"
       scale="xs"
-      gap="1"
-      className="inline-flex items-center"
     >
       <PaperclipIcon className="w-3 h-3 flex-shrink-0" />
       <span className="break-all">
@@ -354,9 +354,9 @@ function BlockView({ block }) {
   ) : ATTACHMENT_BLOCK_TYPES.includes(block.type) ? (
     <BlockAllowPreviewView block={block} />
   ) : (
-    <i className="text-gray-500 text-xs">
+    <GrayItalicNote>
       <Trans id="Orqrxx" />
-    </i>
+    </GrayItalicNote>
   );
 }
 var MemoryCommandRuntimeSection5 = MemoryCommandRuntimeSection5Import;
@@ -630,15 +630,15 @@ function callback5(text) {
 import "./MessageContentParts/ResponseCitationsToggleButtonView.jsx";
 function MessageContentView() {
   return (
-    <div className="text-yellow-600 text-xs text-start">
-      <Stack layout="row" align="center" weight="semibold" className="mb-1">
+    <Stack className="text-yellow-600" textSize="xs" textAlign="start">
+      <Stack weight="semibold" layout="row" align="center" mb="1">
         <WarningIcon className="inline-block me-1 w-4 h-4" />
         <Trans id="0OOM9Q" />
       </Stack>
       <div>
         <Trans id="5s_HP0" />
       </div>
-    </div>
+    </Stack>
   );
 }
 let usePluginOAuthTokens = LocalState("usePluginOAuthTokens");
@@ -728,6 +728,7 @@ ${json}
 }
 import { createConversationMessages } from "./MessageContentParts/ConversationMessages.jsx";
 import { Text } from "./components/ui/Text.jsx";
+import { GrayItalicNote } from "./components/common/GrayItalicNote.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 let ConversationMessages = createConversationMessages();
 export {

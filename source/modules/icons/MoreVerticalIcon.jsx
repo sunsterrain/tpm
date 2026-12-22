@@ -1,4 +1,5 @@
 import "react/jsx-runtime";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function MoreVerticalIcon({
   className = "",
   width = "18px",
@@ -6,12 +7,11 @@ export function MoreVerticalIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
@@ -19,6 +19,6 @@ export function MoreVerticalIcon({
         <circle cx="9" cy="3.25" fill="currentColor" r="1.25" />
         <circle cx="9" cy="14.75" fill="currentColor" r="1.25" />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }

@@ -8,6 +8,7 @@ import {
 import { MathRenderer } from "../MathRenderer.jsx";
 import { formatBytes } from "../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
+import { Stack } from "../components/ui/Stack.jsx";
 export function BlobIsMarkdownView({
   blob,
   isMarkdown,
@@ -45,7 +46,12 @@ export function BlobIsMarkdownView({
     length = state.split("\n").length,
     text = `${0.6 * String(length).length + 1.5}em`;
   return (
-    <div className="min-h-0 flex-1 overflow-auto bg-white dark:bg-zinc-900">
+    <Stack
+      minHeightZero
+      grow
+      overflow="auto"
+      className="bg-white dark:bg-zinc-900"
+    >
       {matches ? (
         <p className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-xs text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
           <Trans
@@ -98,6 +104,6 @@ export function BlobIsMarkdownView({
           {state}
         </pre>
       )}
-    </div>
+    </Stack>
   );
 }

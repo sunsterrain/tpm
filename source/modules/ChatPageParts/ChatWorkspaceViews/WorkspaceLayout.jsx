@@ -50,6 +50,7 @@ import { ProfileSettings } from "../ProfileSettings.jsx";
 import { SidebarColorDialogView } from "../SidebarColorDialogView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { GrayNote } from "../../components/common/GrayNote.jsx";
 import { TextLink } from "../../components/ui/TextLink.jsx";
 export function WorkspaceLayout({
   hostConfig,
@@ -659,7 +660,7 @@ export function WorkspaceLayout({
               />
             </div>
             <Stack padding="4">
-              <div className="space-y-0.5 text-center">
+              <Stack space="0.5" textAlign="center">
                 <Text
                   as="h4"
                   scale="lg"
@@ -671,13 +672,14 @@ export function WorkspaceLayout({
                 <Text as="p" scale="sm" className="text-slate-600">
                   <Trans id="KwEfQq" />
                 </Text>
-              </div>
+              </Stack>
               <Stack
+                mt="5"
                 layout="grid"
+                columns="1"
                 align="center"
                 justify="center"
                 gap="2"
-                className="mt-5 grid-cols-1"
               >
                 <ThemedButton
                   data-element-id="first-message-continue-setup-button"
@@ -748,7 +750,7 @@ export function WorkspaceLayout({
         showCloseButton={false}
         customZ="z-[110]"
       >
-        <Text as="h2" tone="strong" scale="xl" weight="semibold">
+        <Text as="h2" scale="xl" weight="semibold" tone="strong">
           <Trans id="x2eJEV" />
         </Text>
         {B10 ? (
@@ -868,25 +870,31 @@ export function WorkspaceLayout({
         open={eT2}
         setOpen={eU2}
       >
-        <div className="mb-4 text-center">
-          <div className="text-2xl font-semibold mb-2 text-center">
+        <Stack mb="4" textAlign="center">
+          <Stack
+            className="text-2xl"
+            weight="semibold"
+            mb="2"
+            textAlign="center"
+          >
             <Trans id="CWe7wB" />
-          </div>
-          <div className="text-sm text-gray-500">
+          </Stack>
+          <GrayNote>
             <Trans id="5sQUqJ" />
-          </div>
-        </div>
-        <div className="text-end mb-2">
+          </GrayNote>
+        </Stack>
+        <Stack textAlign="end" mb="2">
           <TextLink
             data-element-id="changelog-full-page-link"
             target="_blank"
             rel="noreferrer"
             href="https://www.typingmind.com/changelog"
-            variant="link"
+            className="text-blue-500"
+            variant="hoverUnderline"
           >
             <Trans id="wc9o2P" />
           </TextLink>
-        </div>
+        </Stack>
         {eT2 ? (
           <iframe
             src="https://www.typingmind.com/changelog"

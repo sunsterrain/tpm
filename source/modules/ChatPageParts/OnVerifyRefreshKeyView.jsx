@@ -66,13 +66,13 @@ export function OnVerifyRefreshKeyView({ onVerify, refreshKey = 0 }) {
       />
       <div ref={divRef} />
       {text ? (
-        <Text as="p" role="alert" tone="error" scale="sm" className="mt-2">
+        <Text as="p" role="alert" mt="2" scale="sm" tone="error">
           {"load" === text ? <Trans id="cPEOrV" /> : <Trans id="22Z-iM" />}
         </Text>
       ) : null}
     </Stack>
   ) : (
-    <Text as="p" role="alert" tone="error" scale="sm">
+    <Text as="p" role="alert" scale="sm" tone="error">
       <Trans id="jzSaYE" />
     </Text>
   );

@@ -16,7 +16,6 @@ import { joinClassNames } from "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { Button } from "../../components/ui/Button.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 export function ModelHeaders({
   ek: ek2,
@@ -39,15 +38,15 @@ export function ModelHeaders({
             <Trans id="GnfGTT" />
           </h4>
         </Stack>
-        <div className="mt-3 space-y-2">
+        <Stack mt="3" space="2">
           {ek2.map((item, index) => (
             <Stack
               data-element-id="custom-model-header-item"
               data-element-key={item.id}
               layout="grid"
+              className="grid-cols-[1fr_1fr_auto]"
               align="center"
               gap="2"
-              className="grid-cols-[1fr_1fr_auto]"
               key={item.id || index}
             >
               <input
@@ -100,7 +99,7 @@ export function ModelHeaders({
               </ConfirmationButton>
             </Stack>
           ))}
-          <Button
+          <button
             data-element-id="custom-model-header-add-button"
             type="button"
             onClick={() =>
@@ -113,33 +112,26 @@ export function ModelHeaders({
                 },
               ])
             }
-            variant="linkHover"
-            rounded="md"
-            weight="medium"
-            layout="inlineRow"
-            gap="1.5"
-            transition="colors"
-            scale="sm"
-            className="px-2.5 py-1.5 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/20"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-md transition-colors"
           >
             <PlusIcon className="h-3 w-3" />
             <Trans id="IFU7Nm" />
-          </Button>
-        </div>
+          </button>
+        </Stack>
       </section>
       <section>
         <h4 className={modelSectionHeadingClasses}>
           <Trans id="pC7150" />
         </h4>
-        <div className="mt-3 space-y-2">
+        <Stack mt="3" space="2">
           {eS2.map((item, index) => (
             <Stack
               data-element-id="custom-model-body-param-item"
               data-element-key={item.id}
               layout="grid"
+              className="grid-cols-[1fr_1fr_auto]"
               align="center"
               gap="2"
-              className="grid-cols-[1fr_1fr_auto]"
               key={item.id}
             >
               <div className="grid grid-cols-[120px_1fr] col-span-2 sm:col-span-1 gap-2">
@@ -213,7 +205,7 @@ export function ModelHeaders({
               </ConfirmationButton>
             </Stack>
           ))}
-          <Button
+          <button
             data-element-id="custom-model-body-param-add-button"
             type="button"
             onClick={() =>
@@ -227,29 +219,22 @@ export function ModelHeaders({
                 },
               ])
             }
-            variant="linkHover"
-            rounded="md"
-            weight="medium"
-            layout="inlineRow"
-            gap="1.5"
-            transition="colors"
-            scale="sm"
-            className="px-2.5 py-1.5 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/20"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-md transition-colors"
           >
             <PlusIcon className="h-3 w-3" />
             <Trans id="2tuwGz" />
-          </Button>
-        </div>
+          </button>
+        </Stack>
       </section>
       {showProxyOptions ? (
         <section>
           <h4 className={modelSectionHeadingClasses}>
             <Trans id="JXMFn1" />
           </h4>
-          <Text as="p" tone="soft" scale="xs" className="mt-0.5">
+          <Text as="p" mt="0.5" scale="xs" tone="soft">
             <Trans id="4iAz2V" />
           </Text>
-          <div className="mt-3 space-y-3">
+          <Stack mt="3" space="3">
             <LabeledToggleSwitch
               data-element-id="custom-model-proxy-checkbox"
               enabled={enabled}
@@ -263,7 +248,7 @@ export function ModelHeaders({
                 <label className={formLabelClasses}>
                   <Trans id="1x1o1C" />
                 </label>
-                <Stack layout="wrap" align="center" gap="2">
+                <Stack layout="row" align="center" gap="2" wrapItems>
                   <select
                     data-element-id="custom-model-proxy-expiration-select"
                     className={joinClassNames(
@@ -306,18 +291,18 @@ export function ModelHeaders({
                         }
                         disabled={locked}
                       />
-                      <Text as="span" tone="body" scale="sm">
+                      <Text scale="sm" tone="body">
                         <Trans id="Wdy_AY" />
                       </Text>
                     </ReactJsxRuntime.Fragment>
                   ) : null}
                 </Stack>
-                <Text as="p" tone="soft" scale="xs">
+                <Text as="p" scale="xs" tone="soft">
                   {null !== eQ2 ? <Trans id="YRSh_F" /> : <Trans id="XwEYI2" />}
                 </Text>
               </div>
             ) : null}
-          </div>
+          </Stack>
         </section>
       ) : null}
     </Stack>

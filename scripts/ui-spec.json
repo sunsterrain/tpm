@@ -114,8 +114,8 @@
         },
         "gap": {
           "1": "gap-1",
-          "1.5": "gap-1.5",
           "2": "gap-2",
+          "1.5": "gap-1.5",
           "space1": "space-x-1"
         },
         "fullWidth": {
@@ -331,9 +331,9 @@
           "2": "space-y-2"
         },
         "leading": {
-          "normal": "leading-normal",
+          "5": "leading-5",
           "6": "leading-6",
-          "5": "leading-5"
+          "normal": "leading-normal"
         },
         "noShrink": {
           "true": "shrink-0"
@@ -347,7 +347,16 @@
     {
       "name": "Stack",
       "tags": [
-        "div"
+        "div",
+        "section",
+        "ul",
+        "li",
+        "nav",
+        "header",
+        "footer",
+        "main",
+        "aside",
+        "form"
       ],
       "minCovered": 1,
       "axes": {
@@ -374,10 +383,19 @@
           "end": "justify-end"
         },
         "gap": {
+          "0": "gap-0",
           "1": "gap-1",
           "2": "gap-2",
           "3": "gap-3",
-          "4": "gap-4"
+          "4": "gap-4",
+          "5": "gap-5",
+          "6": "gap-6",
+          "8": "gap-8",
+          "10": "gap-10",
+          "0.5": "gap-0.5",
+          "1.5": "gap-1.5",
+          "2.5": "gap-2.5",
+          "px": "gap-px"
         },
         "space": {
           "1": "space-y-1",
@@ -385,7 +403,12 @@
           "3": "space-y-3",
           "4": "space-y-4",
           "5": "space-y-5",
-          "6": "space-y-6"
+          "6": "space-y-6",
+          "8": "space-y-8",
+          "10": "space-y-10",
+          "12": "space-y-12",
+          "0.5": "space-y-0.5",
+          "1.5": "space-y-1.5"
         },
         "fullWidth": {
           "true": "w-full"
@@ -404,22 +427,403 @@
           "absolute": "absolute"
         },
         "padding": {
+          "0": "p-0",
+          "1": "p-1",
           "2": "p-2",
-          "4": "p-4"
+          "3": "p-3",
+          "4": "p-4",
+          "6": "p-6",
+          "8": "p-8",
+          "0.5": "p-0.5",
+          "1.5": "p-1.5",
+          "2.5": "p-2.5"
         },
         "rounded": {
           "xl": "rounded-xl",
-          "full": "rounded-full"
+          "full": "rounded-full",
+          "2xl": "rounded-2xl",
+          "3xl": "rounded-3xl",
+          "lg": "rounded-lg",
+          "md": "rounded-md",
+          "sm": "rounded-sm"
         },
         "textSize": {
           "xs": "text-xs",
-          "sm": "text-sm"
+          "sm": "text-sm",
+          "base": "text-base",
+          "lg": "text-lg",
+          "xl": "text-xl"
         },
         "textAlign": {
-          "center": "text-center"
+          "center": "text-center",
+          "start": "text-start",
+          "end": "text-end"
         },
         "weight": {
-          "semibold": "font-semibold"
+          "semibold": "font-semibold",
+          "normal": "font-normal",
+          "medium": "font-medium",
+          "bold": "font-bold"
+        },
+        "columnsAt1000": {
+          "2": "@[1000px]:grid-cols-2",
+          "3": "@[1000px]:grid-cols-3"
+        },
+        "columnsAt1500": {
+          "4": "@[1500px]:grid-cols-4"
+        },
+        "columnsAt288": {
+          "2": "@[288px]:grid-cols-2"
+        },
+        "gapAt380": {
+          "4": "@[380px]:gap-4"
+        },
+        "gapAt400": {
+          "2": "@[400px]:gap-2"
+        },
+        "columnsAt512": {
+          "3": "@[512px]:grid-cols-3"
+        },
+        "columnsAt540": {
+          "5": "@[540px]:grid-cols-5"
+        },
+        "columnsAt550": {
+          "3": "@[550px]:grid-cols-3"
+        },
+        "gapAt600": {
+          "4": "@[600px]:gap-4"
+        },
+        "columnsAt600": {
+          "3": "@[600px]:grid-cols-3"
+        },
+        "paddingAt600": {
+          "5": "@[600px]:p-5"
+        },
+        "spaceAt600": {
+          "4": "@[600px]:space-y-4",
+          "8": "@[600px]:space-y-8"
+        },
+        "columnsAt700": {
+          "2": "@[700px]:grid-cols-2"
+        },
+        "columnsAt750": {
+          "2": "@[750px]:grid-cols-2"
+        },
+        "pxAt750": {
+          "2": "@[750px]:px-2"
+        },
+        "columnsAt860": {
+          "2": "@[860px]:grid-cols-2"
+        },
+        "mtAt860": {
+          "16": "@[860px]:mt-16"
+        },
+        "gapX": {
+          "0": "gap-x-0",
+          "1": "gap-x-1",
+          "2": "gap-x-2",
+          "3": "gap-x-3",
+          "4": "gap-x-4",
+          "5": "gap-x-5",
+          "6": "gap-x-6",
+          "10": "gap-x-10",
+          "0.5": "gap-x-0.5",
+          "1.5": "gap-x-1.5"
+        },
+        "gapY": {
+          "1": "gap-y-1",
+          "2": "gap-y-2",
+          "3": "gap-y-3",
+          "4": "gap-y-4",
+          "6": "gap-y-6",
+          "1.5": "gap-y-1.5"
+        },
+        "columns": {
+          "1": "grid-cols-1",
+          "2": "grid-cols-2",
+          "3": "grid-cols-3",
+          "6": "grid-cols-6",
+          "12": "grid-cols-12"
+        },
+        "gapLg": {
+          "1": "lg:gap-1",
+          "4": "lg:gap-4",
+          "6": "lg:gap-6"
+        },
+        "columnsLg": {
+          "2": "lg:grid-cols-2",
+          "4": "lg:grid-cols-4"
+        },
+        "pxLg": {
+          "8": "lg:px-8"
+        },
+        "pyLg": {
+          "4": "lg:py-4"
+        },
+        "mb": {
+          "1": "mb-1",
+          "2": "mb-2",
+          "3": "mb-3",
+          "4": "mb-4",
+          "5": "mb-5",
+          "6": "mb-6",
+          "8": "mb-8",
+          "10": "mb-10",
+          "20": "mb-20",
+          "0.5": "mb-0.5",
+          "1.5": "mb-1.5"
+        },
+        "gapMd": {
+          "10": "md:gap-10"
+        },
+        "gapXMd": {
+          "2": "md:gap-x-2",
+          "4": "md:gap-x-4"
+        },
+        "columnsMd": {
+          "2": "md:grid-cols-2",
+          "3": "md:grid-cols-3",
+          "4": "md:grid-cols-4",
+          "5": "md:grid-cols-5"
+        },
+        "mtMd": {
+          "0": "md:mt-0"
+        },
+        "paddingMd": {
+          "2.5": "md:p-2.5"
+        },
+        "pxMd": {
+          "8": "md:px-8",
+          "10": "md:px-10"
+        },
+        "pyMd": {
+          "10": "md:py-10"
+        },
+        "spaceMd": {
+          "12": "md:space-y-12"
+        },
+        "mt": {
+          "1": "mt-1",
+          "2": "mt-2",
+          "3": "mt-3",
+          "4": "mt-4",
+          "5": "mt-5",
+          "6": "mt-6",
+          "8": "mt-8",
+          "10": "mt-10",
+          "12": "mt-12",
+          "14": "mt-14",
+          "20": "mt-20",
+          "24": "mt-24",
+          "0.5": "mt-0.5",
+          "1.5": "mt-1.5"
+        },
+        "mx": {
+          "0": "mx-0",
+          "2": "mx-2",
+          "3": "mx-3",
+          "4": "mx-4",
+          "auto": "mx-auto"
+        },
+        "my": {
+          "1": "my-1",
+          "2": "my-2",
+          "3": "my-3",
+          "4": "my-4",
+          "5": "my-5",
+          "8": "my-8",
+          "10": "my-10"
+        },
+        "pb": {
+          "1": "pb-1",
+          "2": "pb-2",
+          "3": "pb-3",
+          "4": "pb-4",
+          "5": "pb-5",
+          "6": "pb-6",
+          "8": "pb-8",
+          "10": "pb-10",
+          "12": "pb-12",
+          "20": "pb-20",
+          "24": "pb-24",
+          "0.5": "pb-0.5",
+          "1.5": "pb-1.5"
+        },
+        "pt": {
+          "1": "pt-1",
+          "2": "pt-2",
+          "3": "pt-3",
+          "4": "pt-4",
+          "5": "pt-5",
+          "6": "pt-6",
+          "8": "pt-8",
+          "10": "pt-10",
+          "16": "pt-16",
+          "28": "pt-28",
+          "0.5": "pt-0.5",
+          "2.5": "pt-2.5",
+          "3.5": "pt-3.5"
+        },
+        "px": {
+          "1": "px-1",
+          "2": "px-2",
+          "3": "px-3",
+          "4": "px-4",
+          "5": "px-5",
+          "6": "px-6",
+          "10": "px-10",
+          "0.5": "px-0.5",
+          "1.5": "px-1.5",
+          "2.5": "px-2.5",
+          "3.5": "px-3.5"
+        },
+        "py": {
+          "1": "py-1",
+          "2": "py-2",
+          "3": "py-3",
+          "4": "py-4",
+          "6": "py-6",
+          "8": "py-8",
+          "10": "py-10",
+          "14": "py-14",
+          "16": "py-16",
+          "32": "py-32",
+          "0.5": "py-0.5",
+          "1.5": "py-1.5",
+          "2.5": "py-2.5"
+        },
+        "gapSm": {
+          "1": "sm:gap-1",
+          "2": "sm:gap-2",
+          "3": "sm:gap-3",
+          "4": "sm:gap-4",
+          "5": "sm:gap-5",
+          "6": "sm:gap-6",
+          "8": "sm:gap-8",
+          "16": "sm:gap-16"
+        },
+        "gapXSm": {
+          "2": "sm:gap-x-2",
+          "0.5": "sm:gap-x-0.5",
+          "2.5": "sm:gap-x-2.5"
+        },
+        "gapYSm": {
+          "3": "sm:gap-y-3",
+          "10": "sm:gap-y-10"
+        },
+        "columnsSm": {
+          "2": "sm:grid-cols-2",
+          "3": "sm:grid-cols-3",
+          "4": "sm:grid-cols-4"
+        },
+        "mbSm": {
+          "6": "sm:mb-6",
+          "12": "sm:mb-12"
+        },
+        "mtSm": {
+          "0": "sm:mt-0",
+          "2": "sm:mt-2",
+          "6": "sm:mt-6",
+          "10": "sm:mt-10",
+          "16": "sm:mt-16",
+          "24": "sm:mt-24"
+        },
+        "paddingSm": {
+          "0": "sm:p-0",
+          "2": "sm:p-2",
+          "4": "sm:p-4",
+          "5": "sm:p-5",
+          "6": "sm:p-6",
+          "8": "sm:p-8",
+          "10": "sm:p-10",
+          "16": "sm:p-16"
+        },
+        "pxSm": {
+          "4": "sm:px-4",
+          "6": "sm:px-6",
+          "8": "sm:px-8"
+        },
+        "pySm": {
+          "10": "sm:py-10",
+          "16": "sm:py-16",
+          "20": "sm:py-20"
+        },
+        "spaceSm": {
+          "2": "sm:space-y-2",
+          "6": "sm:space-y-6",
+          "7": "sm:space-y-7",
+          "16": "sm:space-y-16"
+        },
+        "spaceX": {
+          "1": "space-x-1",
+          "2": "space-x-2",
+          "3": "space-x-3",
+          "4": "space-x-4"
+        },
+        "columnsXl": {
+          "3": "xl:grid-cols-3",
+          "5": "xl:grid-cols-5"
+        },
+        "columnsXs": {
+          "2": "xs:grid-cols-2"
+        },
+        "container": {
+          "true": "@container"
+        },
+        "overflow": {
+          "hidden": "overflow-hidden",
+          "auto": "overflow-auto",
+          "yAuto": "overflow-y-auto",
+          "xAuto": "overflow-x-auto"
+        },
+        "bordered": {
+          "true": "border"
+        },
+        "borderTop": {
+          "true": "border-t"
+        },
+        "borderBottom": {
+          "true": "border-b"
+        },
+        "fullHeight": {
+          "true": "h-full"
+        },
+        "minHeightZero": {
+          "true": "min-h-0"
+        },
+        "shrinkNone": {
+          "true": "flex-shrink-0"
+        },
+        "wrapItems": {
+          "true": "flex-wrap"
+        },
+        "truncate": {
+          "true": "truncate"
+        },
+        "antialiased": {
+          "true": "antialiased"
+        },
+        "squareAspect": {
+          "true": "aspect-square"
+        },
+        "fitWidth": {
+          "true": "w-fit"
+        },
+        "hidden": {
+          "true": "hidden"
+        },
+        "group": {
+          "true": "group"
+        },
+        "scrollbar": {
+          "true": "custom-scrollbar"
+        },
+        "cursor": {
+          "pointer": "cursor-pointer",
+          "default": "cursor-default"
+        },
+        "responsiveRow": {
+          "true": "sm:flex-row"
         }
       },
       "minRatio": 0.6
@@ -466,11 +870,15 @@
           "row": "flex items-center",
           "rowStart": "flex items-center justify-start",
           "center": "text-center",
-          "start": "text-start"
+          "start": "text-start",
+          "inlineFlex": "inline-flex"
         },
         "gap": {
           "1": "gap-1",
-          "2": "gap-2"
+          "2": "gap-2",
+          "3": "gap-3",
+          "0.5": "gap-0.5",
+          "1.5": "gap-1.5"
         },
         "truncate": {
           "true": "truncate"
@@ -493,6 +901,82 @@
         },
         "italic": {
           "true": "italic"
+        },
+        "mb": {
+          "1": "mb-1",
+          "2": "mb-2",
+          "3": "mb-3",
+          "4": "mb-4",
+          "6": "mb-6",
+          "10": "mb-10",
+          "2.5": "mb-2.5"
+        },
+        "mt": {
+          "1": "mt-1",
+          "2": "mt-2",
+          "3": "mt-3",
+          "4": "mt-4",
+          "5": "mt-5",
+          "6": "mt-6",
+          "0.5": "mt-0.5",
+          "1.5": "mt-1.5"
+        },
+        "my": {
+          "2": "my-2",
+          "4": "my-4",
+          "6": "my-6",
+          "10": "my-10"
+        },
+        "padding": {
+          "1": "p-1",
+          "3": "p-3",
+          "4": "p-4",
+          "0.5": "p-0.5",
+          "1.5": "p-1.5"
+        },
+        "px": {
+          "1": "px-1",
+          "2": "px-2",
+          "3": "px-3",
+          "4": "px-4",
+          "1.5": "px-1.5",
+          "2.5": "px-2.5"
+        },
+        "py": {
+          "1": "py-1",
+          "2": "py-2",
+          "3": "py-3",
+          "4": "py-4",
+          "6": "py-6",
+          "10": "py-10",
+          "0.5": "py-0.5",
+          "1.5": "py-1.5",
+          "2.5": "py-2.5"
+        },
+        "flex": {
+          "true": "flex"
+        },
+        "position": {
+          "absolute": "absolute",
+          "relative": "relative"
+        },
+        "hidden": {
+          "true": "hidden"
+        },
+        "minZero": {
+          "true": "min-w-0"
+        },
+        "fullWidth": {
+          "true": "w-full"
+        },
+        "grow": {
+          "true": "flex-1"
+        },
+        "inlineBlock": {
+          "true": "inline-block"
+        },
+        "antialiased": {
+          "true": "antialiased"
         }
       },
       "minRatio": 0.5

@@ -13,8 +13,9 @@ import { toast } from "react-hot-toast";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { AmberNotice } from "../../components/common/AmberNotice.jsx";
 import { GrayCaptionBlock } from "../../components/common/GrayCaptionBlock.jsx";
-import { Field } from "../../components/ui/Field.jsx";
+import { OrangeNote } from "../../components/common/OrangeNote.jsx";
 import { OneTrainingExampleBlock } from "../../components/common/OneTrainingExampleBlock.jsx";
 import { Button } from "../../components/ui/Button.jsx";
 export function AgentMemory({
@@ -54,10 +55,11 @@ export function AgentMemory({
     <Stack layout="column" gap="1">
       <Text
         as="p"
-        tone="captionGray"
+        px="2"
         scale="sm"
+        className="cursor-default"
+        tone="captionGray"
         weight="semibold"
-        className="px-2 cursor-default"
       >
         <Trans id="Ev5qq2" />
       </Text>
@@ -90,9 +92,9 @@ export function AgentMemory({
                   setEnabled={setEnabled6}
                 />
                 {showMemoryDisabledWarning ? (
-                  <div className="rounded-lg bg-amber-50 dark:bg-amber-500/10 px-3 py-2 text-sm text-amber-700 dark:text-amber-400">
+                  <AmberNotice>
                     <Trans id="WPsZPS" />
-                  </div>
+                  </AmberNotice>
                 ) : null}
               </Stack>
             ),
@@ -113,16 +115,16 @@ export function AgentMemory({
                   <Trans id="-H4f9W" />{" "}
                 </GrayCaptionBlock>
                 {showOrgUserVisibilityLabel ? (
-                  <div className="text-xs text-orange-500">
+                  <OrangeNote>
                     <Trans id="QOj7An" />
-                  </div>
+                  </OrangeNote>
                 ) : null}
                 {eb2 && enabled2 ? null : (
-                  <div className="text-xs text-red-500 my-2">
+                  <Stack textSize="xs" className="text-red-500" my="2">
                     <Trans id="9MA8Qv" />
-                  </div>
+                  </Stack>
                 )}
-                <div className="flex justify-between text-start mt-2">
+                <Stack layout="row" justify="between" textAlign="start" mt="2">
                   <TrainingDataFileUploader
                     forceUploadFile={shouldSyncTrainingFiles}
                     storeAsMemoryBlob={!shouldSyncTrainingFiles}
@@ -165,14 +167,15 @@ export function AgentMemory({
                       <Trans id="yYxB17" />
                     </ConfirmationButton>
                   )}
-                </div>
+                </Stack>
                 {es2.length > 0 ? (
                   <Stack
-                    layout="wrap"
+                    layout="row"
                     align="center"
                     justify="start"
                     gap="2"
-                    className="mt-2"
+                    wrapItems
+                    mt="2"
                   >
                     {es2.map((item, index) => (
                       <AttachmentAndImageViewer
@@ -217,13 +220,9 @@ export function AgentMemory({
               ),
             children: (
               <Stack space="5">
-                <Field
-                  as="select"
+                <select
                   data-element-id="agents-editor-training-data-access-select"
-                  scale="selectLoose"
-                  rounded="md"
-                  layout="animated"
-                  className="border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-zinc-700"
+                  className="w-full border border-gray-300 rounded-md py-2 ps-3 pe-10 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"
                   value={void 0 === tg2 ? "ALL" : tg2}
                   onChange={(event) => {
                     tf2(event.target.value);
@@ -240,7 +239,7 @@ export function AgentMemory({
                   <option value={TRAINING_DATA_ACCESSIBILITY.WITH_TAGS}>
                     <Trans id="TnJB0v" />
                   </option>
-                </Field>
+                </select>
                 {tg2 === TRAINING_DATA_ACCESSIBILITY.WITH_TAGS ? (
                   <Stack space="3">
                     <Stack weight="semibold">
@@ -269,11 +268,11 @@ export function AgentMemory({
                         }
                       />
                       {knowledgeBaseTags?.error ? (
-                        <Text as="p" tone="error" scale="sm" className="mt-1">
+                        <Text as="p" tone="error" scale="sm" mt="1">
                           <Trans id="zDlgr8" />
                         </Text>
                       ) : knowledgeBaseTags?.data?.length ? null : (
-                        <Text as="p" tone="error" scale="sm" className="mt-1">
+                        <Text as="p" tone="error" scale="sm" mt="1">
                           <Trans id="Qb8eR8" />
                         </Text>
                       )}
@@ -298,9 +297,9 @@ export function AgentMemory({
               <ReactJsxRuntime.Fragment>
                 <div>
                   {showOrgUserVisibilityLabel ? (
-                    <div className="text-xs text-orange-500">
+                    <OrangeNote>
                       <Trans id="38yscL" />
-                    </div>
+                    </OrangeNote>
                   ) : null}
                 </div>
                 <DynamicContextEndpointEditor
@@ -326,9 +325,9 @@ export function AgentMemory({
             <GrayCaptionBlock>
               <Trans id="o_o9PY" />
               {showOrgUserVisibilityLabel ? (
-                <div className="text-xs text-orange-500">
+                <OrangeNote>
                   <Trans id="81-Izy" />
-                </div>
+                </OrangeNote>
               ) : null}
             </GrayCaptionBlock>
             {J10.length > 0 ? (
@@ -345,11 +344,11 @@ export function AgentMemory({
                           align="center"
                           justify="between"
                           gap="2"
-                          className="mb-2"
+                          mb="2"
                         >
-                          <div className="font-semibold mb-1">
+                          <Stack weight="semibold" mb="1">
                             <Trans id="y9LVx0" />:
-                          </div>
+                          </Stack>
                           <ConfirmationButton
                             data-element-id="agents-editor-training-example-delete-button"
                             data-element-key={item.id}
@@ -365,16 +364,11 @@ export function AgentMemory({
                             <Trans id="t_YqKh" />
                           </ConfirmationButton>
                         </Stack>
-                        <Field
-                          as="textarea"
+                        <textarea
                           data-element-id="agents-editor-training-example-user-textarea"
                           data-element-key={item.id}
                           disabled={en2 || isUpdating}
-                          variant="raisedLight"
-                          scale="roomy"
-                          rounded="md"
-                          layout="animated"
-                          className="dark:border-gray-500 dark:focus:border-blue-500"
+                          className="w-full border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-md shadow-sm py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"
                           rows={3}
                           placeholder={D10({
                             id: "QOqjv5",
@@ -391,19 +385,14 @@ export function AgentMemory({
                         />
                       </div>
                       <div>
-                        <div className="font-semibold my-2">
+                        <Stack weight="semibold" my="2">
                           <Trans id="fyOcj3" />
-                        </div>
-                        <Field
-                          as="textarea"
+                        </Stack>
+                        <textarea
                           data-element-id="agents-editor-training-example-assistant-textarea"
                           data-element-key={item.id}
                           disabled={en2 || isUpdating}
-                          variant="raisedLight"
-                          scale="roomy"
-                          rounded="md"
-                          layout="animated"
-                          className="dark:border-gray-600"
+                          className="w-full border border-gray-300 dark:border-gray-600 rounded-md shadow-sm py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"
                           rows={3}
                           placeholder={D10({
                             id: "4rpXj6",
@@ -437,10 +426,11 @@ export function AgentMemory({
                     },
                   ]);
                 }}
-                variant="link"
+                className="text-blue-500"
                 weight="semibold"
                 layout="rowCenter"
                 gap="1"
+                extraClassName="hover:underline"
               >
                 <PlusIcon className="w-4 h-4" />
                 <span>

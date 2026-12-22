@@ -145,7 +145,7 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
             height="18px"
             className="shrink-0 text-slate-500 dark:text-slate-400"
           />
-          <Text as="span" scale="sm" nowrap>
+          <Text scale="sm" nowrap>
             <Trans id="ZhhOwV" />
           </Text>
         </button>
@@ -162,7 +162,7 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
           }}
         >
           <ChatSparkleIcon className="shrink-0 text-slate-500 dark:text-slate-400" />
-          <Text as="span" scale="sm" nowrap>
+          <Text scale="sm" nowrap>
             <Trans id="EaH0Xm" />
           </Text>
         </button>

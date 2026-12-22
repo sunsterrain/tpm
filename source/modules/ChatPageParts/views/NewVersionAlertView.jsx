@@ -15,8 +15,8 @@ export function NewVersionAlertView({ children }) {
       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white">
         <RefreshIcon className="h-4 w-4" aria-hidden="true" />
       </span>
-      <Stack grow minZero>
-        <Text as="p" tone="strong" scale="sm" weight="semibold">
+      <Stack minZero grow>
+        <Text as="p" scale="sm" weight="semibold" tone="strong">
           <Trans id="XXMPw3" />
         </Text>
         {children}

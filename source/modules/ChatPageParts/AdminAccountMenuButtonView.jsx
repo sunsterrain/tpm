@@ -17,41 +17,49 @@ import {
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { CapitalizedText } from "../components/common/CapitalizedText.jsx";
 export function AdminAccountMenuButtonView({ setOpenOrgUserProfilePopup }) {
   let { user, logout } = useHostedUser();
   return (
     <Stack layout="row" align="start" fullWidth>
       <div className="self-center me-2">
-        <div className="w-8 h-8 bg-white/20 flex items-center justify-center flex-shrink-0 rounded-full">
+        <Stack
+          className="w-8 h-8 bg-white/20"
+          layout="row"
+          align="center"
+          justify="center"
+          shrinkNone
+          rounded="full"
+        >
           <AccountIcon className="h-4 w-4 text-white" />
-        </div>
+        </Stack>
       </div>
-      <div className="truncate">
-        <div className="block font-semibold mb-0.5">
+      <Stack truncate>
+        <Stack className="block" weight="semibold" mb="0.5">
           {user.profile?.firstName && user.profile?.lastName ? (
             `${[user.profile?.firstName, user.profile?.lastName].join(" ")}`
           ) : (
             <Trans id="qhwV2C" />
           )}
-        </div>
-        <div className="break-all text-sm truncate">
+        </Stack>
+        <Stack className="break-all" textSize="sm" truncate>
           {user?.externalUserData?.provider ? (
-            <Text as="span" scale="sm">
+            <Text scale="sm">
               <Trans
                 id="twilsj"
                 values={{
                   0: user.externalUserData?.provider,
                 }}
                 components={{
-                  0: <span className="capitalize" />,
+                  0: <CapitalizedText />,
                 }}
               />
             </Text>
           ) : (
             user.email || user.externalUserID
           )}
-        </div>
-      </div>
+        </Stack>
+      </Stack>
       <Menu as="div" className="relative flex text-start ms-auto">
         <MenuButton
           data-element-id="admin-account-menu-button"
@@ -76,7 +84,7 @@ export function AdminAccountMenuButtonView({ setOpenOrgUserProfilePopup }) {
             modal={false}
             className="absolute z-40 end-0 mt-2 origin-top-right -top-1/2 divide-y divide-gray-100 rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none"
           >
-            <div className="px-1 py-1 ">
+            <Stack px="1" py="1">
               <MenuItem>
                 {({ focus }) => (
                   <button
@@ -112,7 +120,7 @@ export function AdminAccountMenuButtonView({ setOpenOrgUserProfilePopup }) {
                   </button>
                 )}
               </MenuItem>
-            </div>
+            </Stack>
           </MenuItems>
         </Transition>
       </Menu>

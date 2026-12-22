@@ -1,3 +1,4 @@
+import { SvgIcon } from "../../components/ui/SvgIcon.jsx";
 import { joinClassNames } from "../../ChatUtilities.jsx";
 import { ERROR_NOTICE_CLASS } from "../../ui/AccountFormStyles.jsx";
 import { Trans } from "@lingui/react";
@@ -9,12 +10,11 @@ export function ExclamationIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g
@@ -32,7 +32,7 @@ export function ExclamationIcon({
           stroke="none"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 function ForAdminView({ forAdmin = false }) {

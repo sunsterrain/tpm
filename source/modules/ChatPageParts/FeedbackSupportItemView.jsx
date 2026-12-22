@@ -6,7 +6,7 @@ export function FeedbackSupportItemView({ showContact = !0 }) {
   let { i18n } = useLingui();
   return (
     <div>
-      <Stack layout="grid" gap="4" className="grid-cols-1">
+      <Stack layout="grid" columns="1" gap="4">
         {feedbackSupportItems.map((feedbackSupportItem, index) =>
           showContact || "Contact us" !== feedbackSupportItem.title ? (
             <a
@@ -17,15 +17,13 @@ export function FeedbackSupportItemView({ showContact = !0 }) {
               target="_blank"
               key={index}
             >
-              <Stack layout="row" align="center" className="space-x-2">
-                <Text as="span" scale="xl2">
-                  {feedbackSupportItem.emoji}
-                </Text>
+              <Stack layout="row" align="center" spaceX="2">
+                <Text scale="xl2">{feedbackSupportItem.emoji}</Text>
                 <div>
                   <Text as="h2" scale="lg" weight="semibold">
                     {i18n._(feedbackSupportItem.title)}
                   </Text>
-                  <Text as="p" tone="captionGray" scale="sm">
+                  <Text as="p" scale="sm" tone="captionGray">
                     {i18n._(feedbackSupportItem.subtitle)}
                   </Text>
                 </div>

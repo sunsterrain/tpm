@@ -2,7 +2,7 @@ import { Highlight } from "../Plugins.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { PillButton } from "../components/common/PillButton.jsx";
 export function PluginsShareJsonCopyButtonView({ plugin }) {
   let { _: _ } = useLingui(),
     [state, setState] = React.useState(!1),
@@ -13,11 +13,11 @@ export function PluginsShareJsonCopyButtonView({ plugin }) {
     };
   return plugin ? (
     <div>
-      <Stack textAlign="center" weight="semibold" className="my-5">
+      <Stack textAlign="center" weight="semibold" my="5">
         <Trans id="zTGSja" />
       </Stack>
-      <div className="text-center space-x-2">
-        <Button
+      <Stack textAlign="center" spaceX="2">
+        <PillButton
           data-element-id="plugins-share-json-copy-button"
           onClick={() => {
             navigator.clipboard.writeText(callback());
@@ -26,11 +26,6 @@ export function PluginsShareJsonCopyButtonView({ plugin }) {
               setState(!1);
             }, 2e3);
           }}
-          variant="outline"
-          rounded="full"
-          weight="semibold"
-          scale="sm"
-          padding="tight"
         >
           {_(
             state
@@ -41,8 +36,8 @@ export function PluginsShareJsonCopyButtonView({ plugin }) {
                   id: "EXTouI",
                 },
           )}
-        </Button>
-        <Button
+        </PillButton>
+        <PillButton
           data-element-id="plugins-share-json-download-button"
           onClick={() => {
             let element = window.document.createElement("a");
@@ -54,15 +49,10 @@ export function PluginsShareJsonCopyButtonView({ plugin }) {
             element.setAttribute("download", `plugin-${plugin.uuid}.json`);
             element.click();
           }}
-          variant="outline"
-          rounded="full"
-          weight="semibold"
-          scale="sm"
-          padding="tight"
         >
           <Trans id="egdeNe" />
-        </Button>
-      </div>
+        </PillButton>
+      </Stack>
       <Highlight.U language="json">{callback()}</Highlight.U>
     </div>
   ) : null;

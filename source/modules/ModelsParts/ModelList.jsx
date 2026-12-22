@@ -34,7 +34,7 @@ import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { MenuRowButton } from "../components/common/MenuRowButton.jsx";
 export function ModelList({
   allModels,
   onToggleModelInstalled,
@@ -117,7 +117,7 @@ export function ModelList({
       [defaultModel],
     );
   return (
-    <Stack layout="column" gap="4" fullWidth className="h-full max-h-full">
+    <Stack fullWidth layout="column" fullHeight className="max-h-full" gap="4">
       {flag ? (
         <Stack layout="row" align="stretch" justify="end" gap="2">
           <ThemedButton
@@ -143,7 +143,7 @@ export function ModelList({
             className="me-auto"
           >
             <SortDescendingIcon className="w-5 h-5 shrink-0" />
-            <Text as="span" nowrap>
+            <Text nowrap>
               <Trans id="1_ytlt" />
             </Text>
           </ThemedButton>
@@ -211,7 +211,7 @@ export function ModelList({
                       )}
                       disabled={updateModelSettingLoading}
                     >
-                      <Text as="span" srOnly>
+                      <Text srOnly>
                         <Trans id="aR3Jrq" />
                       </Text>
                       <MoreVerticalIcon className="w-5 h-5 shrink-0" />
@@ -222,51 +222,33 @@ export function ModelList({
                       className="rounded-xl bg-white shadow-lg p-2 ring-1 ring-slate-200 focus:outline-none absolute end-0 z-20 mt-1 dark:ring-white/[15%] dark:bg-[--main-dark-popup-color]"
                     >
                       <MenuItem>
-                        <Button
+                        <MenuRowButton
                           data-element-id="models-list-reorder-menu-item"
                           onClick={() => {
                             setFlag(true);
                             setValue("");
                           }}
-                          variant="menu"
-                          mutedWhenDisabled
-                          rounded="lg"
-                          layout="rowStart"
-                          gap="2"
-                          fullWidth
-                          scale="base"
-                          padding="md"
-                          className="disabled:hover:bg-transparent"
                         >
                           <SortDescendingIcon className="w-5 h-5" />
-                          <Text as="span" nowrap>
+                          <Text nowrap>
                             <Trans id="toJdZA" />
                           </Text>
-                        </Button>
+                        </MenuRowButton>
                       </MenuItem>
                       <MenuItem>
-                        <Button
+                        <MenuRowButton
                           data-element-id="models-list-bulk-select-menu-item"
                           onClick={() => {
                             setFlag2(true);
                             setState(new Set());
                           }}
-                          variant="menu"
-                          mutedWhenDisabled
-                          rounded="lg"
-                          layout="rowStart"
-                          gap="2"
-                          fullWidth
-                          scale="base"
-                          padding="md"
-                          className="disabled:hover:bg-transparent"
                           disabled={!filtered.length}
                         >
                           <ListLayoutIcon className="w-5 h-5" />
-                          <Text as="span" nowrap>
+                          <Text nowrap>
                             <Trans id="knMzjB" />
                           </Text>
-                        </Button>
+                        </MenuRowButton>
                       </MenuItem>
                     </MenuItems>
                   </ReactJsxRuntime.Fragment>
@@ -297,17 +279,17 @@ export function ModelList({
                   disabled={!size || _}
                   className="group focus-visible:outline-blue-600 w-full truncate rounded-xl bg-slate-100 text-slate-900 whitespace-nowrap py-2.5 p-2 gap-2 inline-flex justify-between items-center disabled:cursor-default disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 dark:bg-white/20 dark:text-white"
                 >
-                  <Text as="span" layout="row" gap="2" className="px-2 min-w-0">
-                    <Text as="span" truncate>
+                  <Text layout="row" gap="2" px="2" minZero>
+                    <Text truncate>
                       <Trans id="knMzjB" />
                     </Text>
                     <span className="flex items-center justify-center px-1.5 min-w-5 shrink-0 group-disabled:text-neutral-200 h-5 bg-slate-900/20 dark:bg-white/20 dark:group-disabled:text-neutral-400 rounded-full text-sm">
                       <span>{size}</span>
                     </span>
                   </Text>
-                  <span className="p-0.5">
+                  <Text padding="0.5">
                     <ChevronDownIcon className="w-5 h-5" />
-                  </span>
+                  </Text>
                 </MenuButton>
                 <MenuItems
                   data-element-id="models-list-bulk-action-menu-items"
@@ -361,14 +343,20 @@ export function ModelList({
         </Stack>
       )}
       {value && 0 === items.length ? (
-        <div className="text-sm my-4 antialiased text-center text-slate-600 dark:text-slate-400">
+        <Stack
+          textSize="sm"
+          my="4"
+          antialiased
+          textAlign="center"
+          className="text-slate-600 dark:text-slate-400"
+        >
           <Trans id="N89cp7" />
           {' "'}
           {value}"
-        </div>
+        </Stack>
       ) : null}
       {items.length > 0 ? (
-        <Text as="p" tone="body" scale="xs" className="antialiased -mb-1">
+        <Text as="p" tone="body" scale="xs" antialiased className="-mb-1">
           <Trans id="g7jwTg" /> {items.length} <Trans id="BwJKBw" />{" "}
           {allModels.length} <Trans id="1SZ1vp" />
         </Text>
@@ -455,13 +443,19 @@ export function ModelList({
                                 }}
                               />
                             ) : null}
-                            <div
+                            <Stack
                               data-element-id="models-list-model-select-button"
                               role="button"
                               onClick={() => {
                                 isMissing && !flag2 && onModelSelected(item);
                               }}
-                              className="antialiased py-2 -my-1 relative z-10 min-w-0 w-full"
+                              antialiased
+                              py="2"
+                              className="-my-1"
+                              position="relative"
+                              extraClassName="z-10"
+                              minZero
+                              fullWidth
                             >
                               <Stack layout="row" align="center" gap="2">
                                 <ModelAndProviderIcons
@@ -476,36 +470,43 @@ export function ModelList({
                                 >
                                   <Stack layout="row" align="start" gap="1">
                                     <Text
-                                      as="span"
                                       title={item.title}
-                                      tone="strong"
+                                      minZero
+                                      className="line-clamp-2 break-words"
                                       scale="sm"
                                       weight="semibold"
-                                      className="min-w-0 line-clamp-2 break-words transition-colors"
+                                      tone="strong"
+                                      extraClassName="transition-colors"
                                     >
                                       {item.title}
                                     </Text>
                                     {matches ? (
                                       <Text
-                                        as="span"
+                                        noShrink
+                                        className="leading-5"
                                         scale="xs"
                                         weight="semibold"
-                                        noShrink
-                                        className="leading-5 text-green-500"
+                                        extraClassName="text-green-500"
                                       >
                                         <Trans id="p6NueD" />
                                       </Text>
                                     ) : null}
                                     {value3.includes(item.id) ? (
-                                      <span
-                                        className="mt-0.5 shrink-0 p-0.5 text-white bg-green-600 dark:bg-green-500 rounded-full flex items-center justify-center"
+                                      <Text
+                                        mt="0.5"
+                                        noShrink
+                                        padding="0.5"
+                                        className="text-white bg-green-600 dark:bg-green-500"
+                                        rounded="full"
+                                        layout="row"
+                                        extraClassName="justify-center"
                                         data-tooltip-id="global"
                                         data-tooltip-content={_10({
                                           id: "OtTlfU",
                                         })}
                                       >
                                         <CheckIcon className="w-2.5 h-2.5" />
-                                      </span>
+                                      </Text>
                                     ) : null}
                                   </Stack>
                                   <Stack layout="row" align="center" gap="2">
@@ -525,7 +526,7 @@ export function ModelList({
                                   </Stack>
                                 </div>
                               </Stack>
-                            </div>
+                            </Stack>
                             <div
                               className={joinClassNames(
                                 "ms-auto flex items-center space-x-2 relative",

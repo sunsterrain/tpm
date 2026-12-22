@@ -20,21 +20,32 @@ export function LandingTrustpilotReviewLink({
   ctaText,
 }) {
   return (
-    <section className="space-y-10">
-      <div
+    <Stack as="section" space="10">
+      <Stack
         style={{
           background:
             "linear-gradient(180deg, #ffffff 0%, #e6f4ff 20%, #cce7ff 30%, #99d1ff 50%, #66baff 70%, #339cff 90%, #0080ff 100%)",
         }}
-        className="p-4 sm:p-8 rounded-[30px] space-y-10"
+        padding="4"
+        paddingSm="8"
+        className="rounded-[30px]"
+        space="10"
       >
-        <div className="grid grid-cols-1 @[700px]:grid-cols-2 justify-between gap-10 max-w-6xl mx-auto">
+        <Stack
+          layout="grid"
+          columns="1"
+          columnsAt700="2"
+          justify="between"
+          gap="10"
+          className="max-w-6xl"
+          mx="auto"
+        >
           <Stack layout="column" gap="4">
             <Text
               as="h2"
-              weight="semibold"
               layout="start"
               className="text-5xl sm:text-6xl"
+              weight="semibold"
             >
               <Trans
                 id="4IY4DM"
@@ -54,8 +65,8 @@ export function LandingTrustpilotReviewLink({
               />
             </Text>
           </Stack>
-          <Stack layout="column" gap="2" className="cursor-default text-start">
-            <Text as="span" noShrink block className="w-24">
+          <Stack cursor="default" textAlign="start" layout="column" gap="2">
+            <Text className="w-24" block noShrink>
               <img
                 loading="lazy"
                 decoding="async"
@@ -68,14 +79,14 @@ export function LandingTrustpilotReviewLink({
               }{" "}
               <b>has powerful features for advanced users.</b>
             </blockquote>
-            <Text as="span" scale="sm" layout="row" gap="2">
+            <Text layout="row" gap="2" scale="sm">
               <cite className="text-slate-600 not-italic">— Brad Nickel</cite>
               <a
                 data-element-id="landing-trustpilot-review-link"
                 href="https://www.trustpilot.com/reviews/65da3b4692c1f432e0f9f207"
                 target="_blank"
               >
-                <Text as="span" block className="w-20">
+                <Text className="w-20" block>
                   <img
                     loading="lazy"
                     decoding="async"
@@ -85,7 +96,7 @@ export function LandingTrustpilotReviewLink({
               </a>
             </Text>
           </Stack>
-        </div>
+        </Stack>
         <FeatureGrid className="grid-cols-1 @[600px]:grid-cols-2 @[1000px]:grid-cols-6 auto-rows-[23rem]">
           <ContentSectionClassNameTitleSectionClassNameView
             title={callback({
@@ -172,14 +183,8 @@ export function LandingTrustpilotReviewLink({
             <DeepResearchDemo />
           </ContentSectionClassNameTitleSectionClassNameView>
         </FeatureGrid>
-      </div>
-      <Stack
-        layout="row"
-        align="center"
-        justify="center"
-        fullWidth
-        className="mx-auto"
-      >
+      </Stack>
+      <Stack layout="row" align="center" justify="center" mx="auto" fullWidth>
         <ThemedButton
           data-element-id="landing-buy-license-button"
           data-element-key="deep-research"
@@ -193,6 +198,6 @@ export function LandingTrustpilotReviewLink({
           <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
         </ThemedButton>
       </Stack>
-    </section>
+    </Stack>
   );
 }

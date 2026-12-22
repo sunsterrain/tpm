@@ -27,7 +27,6 @@ import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { LoginMfaSupportEmailLink } from "../components/Login/LoginMfaSupportEmailLink.jsx";
-import { TextLink } from "../components/ui/TextLink.jsx";
 export function MfaLogin({
   workspaceName,
   adminContactEmail,
@@ -182,7 +181,7 @@ export function MfaLogin({
     let recoveryCodesRemaining = state2.recoveryCodesRemaining,
       matches2 = recoveryCodesRemaining <= LOW_RECOVERY_CODES_THRESHOLD;
     return (
-      <div data-element-id="login-mfa-low-codes-panel" className="my-4">
+      <Stack data-element-id="login-mfa-low-codes-panel" my="4">
         <h3 className={FIELD_TITLE_CLASS}>
           {0 === recoveryCodesRemaining ? (
             <Trans id="DKqNKj" />
@@ -203,7 +202,7 @@ export function MfaLogin({
           </p>
         ) : null}
         {matches2 ? (
-          <Stack layout="column" gap="2" className="mt-4">
+          <Stack mt="4" layout="column" gap="2">
             <ThemedButton
               data-element-id="login-mfa-get-new-codes-button"
               className="!h-11 w-full !text-sm"
@@ -248,12 +247,12 @@ export function MfaLogin({
             <Trans id="xGVfLh" />
           </ThemedButton>
         )}
-      </div>
+      </Stack>
     );
   }
   return (
-    <div data-element-id="login-mfa-panel" className="my-4">
-      <Stack layout="row" align="start" gap="3" className="mb-4">
+    <Stack data-element-id="login-mfa-panel" my="4">
+      <Stack mb="4" layout="row" align="start" gap="3">
         <ShieldIcon
           className="mt-0.5 h-5 w-5 shrink-0 text-slate-500 dark:text-slate-400"
           aria-hidden="true"
@@ -321,12 +320,12 @@ export function MfaLogin({
                 )}
               >
                 <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
-                <Stack grow minZero>
+                <Stack minZero grow>
                   {state5}
                 </Stack>
               </div>
             ) : null}
-            <Stack layout="column" gap="2" className="mt-2">
+            <Stack mt="2" layout="column" gap="2">
               <ThemedButton
                 data-element-id="login-mfa-passkey-button"
                 theme="slate"
@@ -442,15 +441,13 @@ export function MfaLogin({
               );
             let value = adminContactEmail ? (
               isMissing5 ? (
-                <TextLink
+                <a
                   data-element-id="login-mfa-admin-email-link"
-                  variant="linkSoft"
-                  weight="medium"
-                  className="break-words"
+                  className="break-words font-medium text-blue-600 hover:underline dark:text-blue-400"
                   href={`mailto:${adminContactEmail}`}
                 >
                   {adminContactEmail}
-                </TextLink>
+                </a>
               ) : (
                 <span className="break-words">{adminContactEmail}</span>
               )
@@ -495,6 +492,6 @@ export function MfaLogin({
           })()}
         </p>
       ) : null}
-    </div>
+    </Stack>
   );
 }

@@ -6,39 +6,47 @@ import {
 } from "../ChatPage.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function LicenseCostComparison() {
   let { i18n, _: _ } = useLingui(),
     value = (
-      <span className="inline-flex shrink-0 items-center justify-center">
+      <Text
+        layout="inlineFlex"
+        noShrink
+        className="items-center justify-center"
+      >
         <CheckCircleFilledIcon className="w-4 h-4 text-blue-600 dark:text-blue-500" />
-      </span>
+      </Text>
     ),
     value2 = (
-      <span className="inline-flex shrink-0 items-center justify-center">
+      <Text
+        layout="inlineFlex"
+        noShrink
+        className="items-center justify-center"
+      >
         <WidthHeightView2 className="w-4 h-4 text-orange-400 dark:text-orange-300" />
-      </span>
+      </Text>
     ),
     text = "border-t border-slate-900/10 dark:border-white/10";
   return (
-    <section className="mt-20 text-start space-y-8">
-      <Stack space="2" textAlign="center">
-        <Text as="h2" scale="xl2" weight="semibold" className="sm:text-3xl">
+    <Stack as="section" mt="20" textAlign="start" space="8">
+      <Stack textAlign="center" space="2">
+        <Text as="h2" scale="xl2" className="sm:text-3xl" weight="semibold">
           <Trans id="6nIz3E" />
         </Text>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
           <Trans
             id="vzMeTv"
             components={{
-              0: <span className="inline-block" />,
+              0: <Text inlineBlock />,
             }}
           />
         </p>
       </Stack>
       <div className="bg-white dark:bg-[#09090b]">
-        <div className="relative hidden sm:block">
-          <div className="grid grid-cols-12">
+        <Stack position="relative" hidden className="sm:block">
+          <Stack layout="grid" columns="12">
             <div className="col-span-3 px-5 py-4 text-sm font-semibold text-slate-600 dark:text-slate-300" />
             <div
               className={joinClassNames(
@@ -51,18 +59,31 @@ export function LicenseCostComparison() {
                 aria-hidden="true"
                 className="h-6 w-6 shrink-0 rounded-md"
               />
-              <Text as="span" scale="base" weight="semibold">
+              <Text scale="base" weight="semibold">
                 TypingMind
               </Text>
             </div>
-            <div className="mx-auto col-span-4 px-5 py-4 text-base font-semibold">
+            <Stack
+              mx="auto"
+              className="col-span-4"
+              px="5"
+              py="4"
+              textSize="base"
+              weight="semibold"
+            >
               <Trans id="8bo68k" />
-            </div>
-          </div>
-          <div className="overflow-hidden rounded-2xl border border-slate-900/10 dark:border-white/10">
+            </Stack>
+          </Stack>
+          <Stack
+            overflow="hidden"
+            rounded="2xl"
+            bordered
+            className="border-slate-900/10 dark:border-white/10"
+          >
             {licenseComparisonRows.map((licenseComparisonRow, index) => (
-              <div
-                className="grid grid-cols-12"
+              <Stack
+                layout="grid"
+                columns="12"
                 key={licenseComparisonRow.label.id}
               >
                 <div
@@ -101,17 +122,22 @@ export function LicenseCostComparison() {
                     />
                   </span>
                 </div>
-              </div>
+              </Stack>
             ))}
-          </div>
+          </Stack>
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-0 start-[25%] w-[41.6667%] rounded-2xl border-2 border-blue-500"
           />
-        </div>
+        </Stack>
         <ul className="sm:hidden overflow-hidden rounded-2xl border border-slate-900/10 dark:border-white/10">
           {licenseComparisonRows.map((licenseComparisonRow) => (
-            <li className="p-4 space-y-3" key={licenseComparisonRow.label.id}>
+            <Stack
+              as="li"
+              padding="4"
+              space="3"
+              key={licenseComparisonRow.label.id}
+            >
               <Text
                 as="p"
                 scale="sm"
@@ -124,11 +150,12 @@ export function LicenseCostComparison() {
                 <Stack
                   layout="row"
                   align="center"
+                  gap="1.5"
+                  textSize="base"
                   weight="semibold"
-                  className="gap-1.5 text-base"
                 >
                   {value}
-                  <Text as="span" layout="row" gap="1">
+                  <Text layout="row" gap="1">
                     <img
                       src="/logo.png"
                       alt={""}
@@ -145,11 +172,18 @@ export function LicenseCostComparison() {
                   />
                 </p>
               </div>
-              <Stack space="2" rounded="xl" className="px-3">
-                <div className="flex items-center gap-1.5 text-base font-semibold text-slate-700 dark:text-slate-300">
+              <Stack space="2" rounded="xl" px="3">
+                <Stack
+                  layout="row"
+                  align="center"
+                  gap="1.5"
+                  textSize="base"
+                  weight="semibold"
+                  className="text-slate-700 dark:text-slate-300"
+                >
                   {value2}
                   <span>ChatGPT Plus / Claude Pro</span>
-                </div>
+                </Stack>
                 <p className="ps-6 text-sm text-slate-800 dark:text-slate-200">
                   <FeatureDescription
                     features={licenseComparisonRow.subs}
@@ -157,10 +191,10 @@ export function LicenseCostComparison() {
                   />
                 </p>
               </Stack>
-            </li>
+            </Stack>
           ))}
         </ul>
       </div>
-    </section>
+    </Stack>
   );
 }

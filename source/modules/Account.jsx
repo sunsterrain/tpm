@@ -97,12 +97,11 @@ function RobotChatIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
@@ -121,7 +120,7 @@ function RobotChatIcon({
         <circle cx="5.5" cy="11" fill="currentColor" r="1" />
         <circle cx="11.5" cy="11" fill="currentColor" r="1" />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 function StackedDocumentsIcon({
@@ -131,12 +130,11 @@ function StackedDocumentsIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
@@ -149,7 +147,7 @@ function StackedDocumentsIcon({
           fill="currentColor"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 function ChatBubbleDotsIcon({
@@ -159,20 +157,19 @@ function ChatBubbleDotsIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       {...rest}
       viewBox="0 0 18 18"
       fill="none"
-      xmlns="http://www.w3.org/2000/svg"
     >
       <path
         d="M9 1C4.589 1 1 4.589 1 9C1 10.396 1.371 11.776 2.062 12.971C2.3 13.417 1.967 14.973 1.22 15.72C1.011 15.929 0.944 16.242 1.05 16.518C1.156 16.794 1.415 16.983 1.71 16.999C1.789 17.003 1.87 17.005 1.951 17.005C3.096 17.005 4.486 16.598 5.391 16.134C6.066 16.477 6.781 16.721 7.522 16.862C8.006 16.954 8.504 17 9 17C13.411 17 17 13.411 17 9C17 4.589 13.411 1 9 1ZM5.5 10C4.948 10 4.5 9.551 4.5 9C4.5 8.449 4.948 8 5.5 8C6.052 8 6.5 8.449 6.5 9C6.5 9.551 6.052 10 5.5 10ZM9 10C8.448 10 8 9.551 8 9C8 8.449 8.448 8 9 8C9.552 8 10 8.449 10 9C10 9.551 9.552 10 9 10ZM12.5 10C11.948 10 11.5 9.551 11.5 9C11.5 8.449 11.948 8 12.5 8C13.052 8 13.5 8.449 13.5 9C13.5 9.551 13.052 10 12.5 10Z"
         fill="currentColor"
       />
-    </svg>
+    </SvgIcon>
   );
 }
 function BookmarkBookIcon({
@@ -182,19 +179,18 @@ function BookmarkBookIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <path
         d="M12.75 1H5.25C3.733 1 2.5 2.233 2.5 3.75V14.25C2.5 15.767 3.733 17 5.25 17H12.75C14.267 17 15.5 15.767 15.5 14.25V3.75C15.5 2.233 14.267 1 12.75 1ZM6 15.5H5.25C4.561 15.5 4 14.939 4 14.25V3.75C4 3.061 4.561 2.5 5.25 2.5H6V15.5ZM13 6.5C13 6.702 12.878 6.885 12.691 6.962C12.629 6.988 12.564 7 12.5 7C12.37 7 12.242 6.949 12.146 6.854L11 5.708L9.854 6.854C9.71 6.997 9.496 7.041 9.309 6.962C9.122 6.885 9 6.702 9 6.5V2.5H13V6.5Z"
         fill="currentColor"
       />
-    </svg>
+    </SvgIcon>
   );
 }
 function WarningTriangleIcon({
@@ -204,12 +200,11 @@ function WarningTriangleIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
@@ -218,7 +213,7 @@ function WarningTriangleIcon({
           fill="currentColor"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
@@ -323,33 +318,18 @@ function DoubleChevronLeftIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={mirrorInRtl ? `rtl:-scale-x-100 ${className}` : className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
-        <path
-          d="M8.25 13.25L4 9L8.25 4.75"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
-        <path
-          d="M13 13.25L8.75 9L13 4.75"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
+        <StrokePath d="M8.25 13.25L4 9L8.25 4.75" />
+        <StrokePath d="M13 13.25L8.75 9L13 4.75" />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 function DoubleChevronRightIcon({
@@ -360,12 +340,11 @@ function DoubleChevronRightIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={mirrorInRtl ? `rtl:-scale-x-100 ${className}` : className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
@@ -378,7 +357,7 @@ function DoubleChevronRightIcon({
           fill="currentColor"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 let FillSecondaryfillView = function ({
@@ -390,21 +369,11 @@ let FillSecondaryfillView = function ({
 }) {
   secondaryfill = secondaryfill || fill;
   return (
-    <svg
-      height={height}
-      width={width}
-      viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
-      {...rest}
-    >
+    <SvgIcon height={height} width={width} viewBox="0 0 18 18" {...rest}>
       <g fill={fill}>
-        <path
+        <StrokePath
           d="M2.25,6.25H12c2.071,0,3.75,1.679,3.75,3.75h0c0,2.071-1.679,3.75-3.75,3.75h-3.75"
-          fill="none"
           stroke={secondaryfill}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
         />
         <polyline
           fill="none"
@@ -415,7 +384,7 @@ let FillSecondaryfillView = function ({
           strokeWidth="1.5"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 };
 var LoadingSpinnerApi = LoadingSpinnerApiImport;
@@ -431,23 +400,15 @@ function SignOutIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
-        <path
-          d="M6.25,5.75v-1.5c0-1.105,.895-2,2-2h5.5c1.105,0,2,.895,2,2V13.75c0,1.105-.895,2-2,2h-5.5c-1.105,0-2-.895-2-2v-1.5"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
+        <StrokePath d="M6.25,5.75v-1.5c0-1.105,.895-2,2-2h5.5c1.105,0,2,.895,2,2V13.75c0,1.105-.895,2-2,2h-5.5c-1.105,0-2-.895-2-2v-1.5" />
         <polyline
           fill="none"
           points="3.5 11.75 .75 9 3.5 6.25"
@@ -468,7 +429,7 @@ function SignOutIcon({
           y2="9"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 function RocketIcon({
@@ -478,23 +439,15 @@ function RocketIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
-        <path
-          d="M13.035,10.418c3.655-3.835,3.208-8.305,3.17-8.623-.319-.038-4.788-.485-8.623,3.17-2.323,2.214-3.105,4.686-3.332,5.513l3.272,3.272c.827-.227,3.299-1.009,5.513-3.332Z"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
+        <StrokePath d="M13.035,10.418c3.655-3.835,3.208-8.305,3.17-8.623-.319-.038-4.788-.485-8.623,3.17-2.323,2.214-3.105,4.686-3.332,5.513l3.272,3.272c.827-.227,3.299-1.009,5.513-3.332Z" />
         <circle
           cx="11.25"
           cy="6.75"
@@ -503,32 +456,11 @@ function RocketIcon({
           data-stroke="none"
           stroke="none"
         />
-        <path
-          d="M5.104,15.218c-.275,.608-.888,1.032-1.599,1.032H1.75v-1.754c0-.711,.423-1.324,1.032-1.599"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
-        <path
-          d="M12.972,10.484l.246,1.377c.224,1.253-.296,2.523-1.334,3.258l-2.654,1.881s.643-1.681,.279-4.005"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
-        <path
-          d="M7.516,5.028l-1.374-.246c-1.255-.225-2.527,.296-3.264,1.337l-1.878,2.651s1.681-.643,4.005-.279"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
+        <StrokePath d="M5.104,15.218c-.275,.608-.888,1.032-1.599,1.032H1.75v-1.754c0-.711,.423-1.324,1.032-1.599" />
+        <StrokePath d="M12.972,10.484l.246,1.377c.224,1.253-.296,2.523-1.334,3.258l-2.654,1.881s.643-1.681,.279-4.005" />
+        <StrokePath d="M7.516,5.028l-1.374-.246c-1.255-.225-2.527,.296-3.264,1.337l-1.878,2.651s1.681-.643,4.005-.279" />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 let messageFWsBTs2 = {
@@ -757,23 +689,15 @@ function MailIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
-        <path
-          d="M1.75,5.75l6.767,3.733c.301,.166,.665,.166,.966,0l6.767-3.733"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
+        <StrokePath d="M1.75,5.75l6.767,3.733c.301,.166,.665,.166,.966,0l6.767-3.733" />
         <rect
           height="11.5"
           width="14.5"
@@ -789,7 +713,7 @@ function MailIcon({
           y="3.25"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 function GiftIcon({
@@ -799,12 +723,11 @@ function GiftIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <path
@@ -821,7 +744,7 @@ function GiftIcon({
         d="M9.75 9.5V17H12.25C13.767 17 15 15.767 15 14.25V9.5H9.75Z"
         fill="currentColor"
       />
-    </svg>
+    </SvgIcon>
   );
 }
 function callback() {
@@ -1030,28 +953,33 @@ let trackVercelEvent = (value, value2) => {
 let referralBonusHardCapGB = roundToBillions(UsageLimitUtilities_w);
 function AccountView4() {
   return (
-    <Stack layout="row" align="start" gap="4" className="mb-6">
+    <Stack layout="row" align="start" gap="4" mb="6">
       <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-500/10 flex items-center justify-center text-blue-600 dark:text-blue-400 flex-shrink-0">
         <GiftIcon width="24px" height="24px" />
       </div>
       <Stack grow>
         <Text
           as="h3"
-          tone="strong"
           scale="xl"
           weight="bold"
           className="tracking-tight"
+          tone="strong"
         >
           <Trans id="LZs-zg" />
         </Text>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+        <Text
+          as="p"
+          mt="1"
+          scale="sm"
+          className="text-slate-600 dark:text-slate-300"
+        >
           <Trans
             id="MKp0K0"
             components={{
-              0: <Text as="span" tone="strong" weight="semibold" />,
+              0: <Text weight="semibold" tone="strong" />,
             }}
           />
-        </p>
+        </Text>
       </Stack>
     </Stack>
   );
@@ -1079,6 +1007,8 @@ let messageFWsBTs7 = {
 import { CloudSyncTabListView } from "./AccountParts/CloudSyncTabListView.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { Text } from "./components/ui/Text.jsx";
+import { StrokePath } from "./components/ui/StrokePath.jsx";
+import { SvgIcon } from "./components/ui/SvgIcon.jsx";
 function Account({ licensePayload, allowCloudSubscription, onNavigateToKB }) {
   return (
     <CloudSyncTabListView

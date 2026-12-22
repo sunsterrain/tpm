@@ -8,9 +8,9 @@ import { joinClassNames, formatBytes } from "../../ChatUtilities.jsx";
 import { AttachmentTypeIcon } from "../../attachments/AttachmentTypeIcon.jsx";
 import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { Button } from "../../components/ui/Button.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 import { AttachmentRemoveButton } from "../../components/Attachments/AttachmentRemoveButton.jsx";
 export function AttachmentItem({
   attachmentFile,
@@ -66,7 +66,7 @@ export function AttachmentItem({
         />
       ) : null}
       {C10 ? (
-        <Button
+        <button
           data-element-id="attachment-view-button"
           type="button"
           aria-label={R10({
@@ -80,11 +80,7 @@ export function AttachmentItem({
               attachment: attachmentFile,
             })
           }
-          rounded="xl"
-          position="absolute"
-          outlineOffset
-          ring
-          className="inset-0 z-10 focus-visible:outline-2 focus-visible:outline-blue-500"
+          className="absolute inset-0 z-10 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
         />
       ) : null}
       <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-slate-400">
@@ -105,8 +101,8 @@ export function AttachmentItem({
           <AttachmentTypeIcon attachment={attachmentFile} className="h-6 w-6" />
         )}
       </div>
-      <Stack grow minZero>
-        <Stack layout="row" align="center" gap="1" minZero>
+      <Stack minZero grow>
+        <Stack layout="row" minZero align="center" gap="1">
           {D10 ? (
             <input
               data-element-id="attachment-name-input"
@@ -123,10 +119,9 @@ export function AttachmentItem({
             />
           ) : (
             <Text
-              as="span"
+              truncate
               scale="sm"
               weight="medium"
-              truncate
               className="leading-5"
               title={V10}
             >
@@ -179,13 +174,13 @@ export function AttachmentItem({
               data-element-id="attachment-paste-as-text-button"
               type="button"
               onClick={onPasteAsText}
-              variant="linkSoft"
-              weight="medium"
-              scale="xs"
-              wrap="nowrap"
-              noShrink
               position="relative"
               className="z-20"
+              noShrink
+              wrap="nowrap"
+              scale="xs"
+              weight="medium"
+              extraClassName="text-blue-600 hover:underline dark:text-blue-400"
             >
               <Trans id="U42vrt" />
             </Button>
@@ -258,15 +253,18 @@ export function AttachmentItem({
         </div>
       </Stack>
       {showError ? (
-        <span
-          className="relative z-20 shrink-0 text-amber-500"
+        <Text
+          position="relative"
+          className="z-20"
+          noShrink
+          extraClassName="text-amber-500"
           data-tooltip-id="global"
           data-tooltip-content={R10({
             id: "YAbrGo",
           })}
         >
           <WarningTriangleIcon className="h-4 w-4" />
-        </span>
+        </Text>
       ) : C10 ? (
         <ChevronRightIcon className="h-4 w-4 shrink-0 text-slate-400 dark:text-slate-500" />
       ) : null}

@@ -85,6 +85,7 @@ let trustedBrandLogos = [
 ];
 import { TeamPromotionPanelView } from "./TeamPromotionPanelParts/TeamPromotionPanelView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 let items = [
   {
     icon: UserGroupIcon,
@@ -167,7 +168,7 @@ function TeamPromotionPanel({ inApp = false }) {
         "antialiased overflow-hidden relative space-y-10 sm:space-y-16",
       )}
     >
-      <div className="px-4 sm:px-6 flex flex-col items-center gap-5 mx-auto">
+      <Stack px="4" pxSm="6" layout="column" align="center" gap="5" mx="auto">
         <div className="text-white leading-none w-fit flex items-center rounded-xl font-semibold bg-gradient-to-br from-blue-500 to-cyan-500 whitespace-nowrap text-sm px-3 py-1.5">
           <Trans id="CUhBpp" />
         </div>
@@ -175,8 +176,8 @@ function TeamPromotionPanel({ inApp = false }) {
           <Trans
             id="UOJwwX"
             components={{
-              0: <span className="inline-block" />,
-              1: <span className="inline-block" />,
+              0: <Text inlineBlock />,
+              1: <Text inlineBlock />,
             }}
           />
         </h2>
@@ -189,7 +190,7 @@ function TeamPromotionPanel({ inApp = false }) {
           <Trans
             id="dgEL9C"
             components={{
-              0: <span className="inline-block" />,
+              0: <Text inlineBlock />,
             }}
           />
         </p>
@@ -202,9 +203,10 @@ function TeamPromotionPanel({ inApp = false }) {
           <Trans id="zwWKhA" />
           <ArrowRightIcon className="h-4 w-4 shrink-0" />
         </ThemedButton>
-      </div>
-      <div className="w-full overflow-hidden">
-        <ul
+      </Stack>
+      <Stack fullWidth overflow="hidden">
+        <Stack
+          as="ul"
           data-element-id="team-ad-tab-list"
           style={{
             msOverflowStyle: "none",
@@ -212,15 +214,33 @@ function TeamPromotionPanel({ inApp = false }) {
             WebkitOverflowScrolling: "touch",
           }}
           role="tablist"
-          className="mb-8 sm:mb-12 flex overflow-x-auto gap-2 sm:gap-4 lg:gap-6 px-4 w-full max-w-full xl:justify-center"
+          mb="8"
+          mbSm="12"
+          layout="row"
+          overflow="xAuto"
+          gap="2"
+          gapSm="4"
+          gapLg="6"
+          px="4"
+          fullWidth
+          className="max-w-full xl:justify-center"
         >
           {items.map((item) => {
             let matches = state.name === item.name;
             return (
-              <li
+              <Stack
+                as="li"
                 data-element-id="team-ad-tab"
                 data-element-key={item.image}
-                className="relative flex flex-col items-center px-2 py-3 gap-[1.125rem] transition cursor-pointer min-w-[6rem] shrink-0"
+                position="relative"
+                layout="column"
+                align="center"
+                px="2"
+                py="3"
+                className="gap-[1.125rem] transition"
+                cursor="pointer"
+                extraClassName="min-w-[6rem]"
+                noShrink
                 onClick={() => setState(item)}
                 key={item.name}
               >
@@ -251,16 +271,24 @@ function TeamPromotionPanel({ inApp = false }) {
                 </span>
                 {matches ? (
                   <div className="absolute top-[0.4rem] overflow-hidden flex justify-center items-center w-[3.5rem] h-[3.5rem] rounded-[18px] p-[1px] bg-gradient-to-b from-white to-blue-600 shadow-sm z-10">
-                    <div className="bg-blue-600 w-full h-full rounded-[18px] flex items-center justify-center">
+                    <Stack
+                      className="bg-blue-600"
+                      fullWidth
+                      fullHeight
+                      extraClassName="rounded-[18px]"
+                      layout="row"
+                      align="center"
+                      justify="center"
+                    >
                       <item.icon className="h-[1.6rem] w-[1.6rem] shrink-0 text-white" />
-                    </div>
+                    </Stack>
                   </div>
                 ) : null}
-              </li>
+              </Stack>
             );
           })}
-        </ul>
-        <div className="w-full px-4 sm:px-6 relative">
+        </Stack>
+        <Stack fullWidth px="4" pxSm="6" position="relative">
           <div
             className={joinClassNames(
               inApp ? "sm:w-3/4" : "max-w-[58rem]",
@@ -269,7 +297,7 @@ function TeamPromotionPanel({ inApp = false }) {
           >
             <div className="p-1.5 md:p-2.5 rounded-xl md:rounded-3xl  bg-white/30 backdrop-blur border border-white shadow-xl">
               <div className="hidden md:flex items-center gap-2.5 px-3.5 py-1.5 bg-gray-50/80 backdrop-blur-xl rounded-t-2xl border-b border-gray-100">
-                <Stack layout="row" align="center" className="gap-1.5">
+                <Stack layout="row" align="center" gap="1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
                   <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
                   <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
@@ -304,7 +332,12 @@ function TeamPromotionPanel({ inApp = false }) {
                     />
                   </svg>
                 </Stack>
-                <div className="flex items-center gap-2.5 ms-0.5 text-gray-300/70">
+                <Stack
+                  layout="row"
+                  align="center"
+                  gap="2.5"
+                  className="ms-0.5 text-gray-300/70"
+                >
                   <svg
                     className="w-3.5 h-3.5"
                     fill="none"
@@ -331,8 +364,8 @@ function TeamPromotionPanel({ inApp = false }) {
                       d="M9 5l7 7-7 7"
                     />
                   </svg>
-                </div>
-                <Stack layout="row" justify="center" grow>
+                </Stack>
+                <Stack grow layout="row" justify="center">
                   <div className="flex items-center gap-1.5 bg-white/70 backdrop-blur rounded-md px-3 py-0.5 text-xs text-gray-500 min-w-[220px] justify-center border border-gray-200/60">
                     <svg
                       className="w-2.5 h-2.5 text-gray-400/80 shrink-0"
@@ -376,9 +409,9 @@ function TeamPromotionPanel({ inApp = false }) {
               </div>
             </div>
           </div>
-        </div>
+        </Stack>
         <TeamPromotionPanelView />
-      </div>
+      </Stack>
     </section>
   );
 }

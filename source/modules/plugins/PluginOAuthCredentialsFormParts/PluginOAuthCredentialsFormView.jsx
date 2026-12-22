@@ -22,16 +22,31 @@ export function PluginOAuthCredentialsFormView() {
           <h3 className="m-0 text-lg font-semibold text-slate-900 dark:text-slate-100">
             <Trans id="F-LOPH" />
           </h3>
-          <Text as="p" tone="soft" scale="sm" className="m-0 mt-1">
+          <Text as="p" className="m-0" mt="1" scale="sm" tone="soft">
             <Trans id="-IKaP2" />
           </Text>
         </div>
       </div>
-      <Text as="p" tone="body" scale="sm" className="m-0 leading-6">
+      <Text
+        as="p"
+        className="m-0"
+        scale="sm"
+        extraClassName="leading-6"
+        tone="body"
+      >
         <Trans id="XUSmtV" />{" "}
         {managed ? <Trans id="Srp5ck" /> : <Trans id="-p1zA3" />}
       </Text>
-      <ul className="m-0 grid list-none grid-cols-1 gap-2.5 p-0 sm:grid-cols-2">
+      <Stack
+        as="ul"
+        className="m-0"
+        layout="grid"
+        extraClassName="list-none"
+        columns="1"
+        gap="2.5"
+        padding="0"
+        columnsSm="2"
+      >
         {documentFormatFeatures.map(({ title, icon: _Viewa, badges }) => (
           <li
             className="flex items-center gap-3 rounded-lg border border-slate-200/80 bg-white p-3 text-sm text-slate-700 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300"
@@ -45,24 +60,38 @@ export function PluginOAuthCredentialsFormView() {
             </span>
             <Stack minZero>
               <span>{i18n._(title)}</span>
-              <div className="mt-2 flex flex-wrap gap-1.5">
+              <Stack mt="2" layout="wrap" gap="1.5">
                 {badges.map((badge) => (
                   <NameView name={badge} key={badge} />
                 ))}
-              </div>
+              </Stack>
             </Stack>
           </li>
         ))}
-      </ul>
-      <div className="flex items-start gap-3 border-t border-slate-200 pt-4 dark:border-white/10">
+      </Stack>
+      <Stack
+        layout="row"
+        align="start"
+        gap="3"
+        borderTop
+        className="border-slate-200"
+        pt="4"
+        extraClassName="dark:border-white/10"
+      >
         <ShieldIcon
           aria-hidden="true"
           className="mt-0.5 h-5 w-5 shrink-0 text-blue-600 dark:text-blue-400"
         />
-        <Text as="p" tone="soft" scale="xs" className="m-0 leading-6">
+        <Text
+          as="p"
+          className="m-0"
+          scale="xs"
+          extraClassName="leading-6"
+          tone="soft"
+        >
           <Trans id="2t4RT4" />
         </Text>
-      </div>
+      </Stack>
     </Stack>
   );
 }

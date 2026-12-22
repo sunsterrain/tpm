@@ -6,9 +6,7 @@ export function createTestimonials() {
         <blockquote>
           <p>My go-to ChatGPT client.</p>
           <p>
-            <Text as="span" tone="highlight">
-              I have entirely switched to TypingMind
-            </Text>{" "}
+            <Text tone="highlight">I have entirely switched to TypingMind</Text>{" "}
             {"from the normal ChatGPT client."}
           </p>
           <p>
@@ -35,7 +33,7 @@ export function createTestimonials() {
       quote: (
         <blockquote>
           <p>
-            <Text as="span" tone="highlight">
+            <Text tone="highlight">
               This is the best ChatGPT client and I tested so many!
             </Text>
           </p>
@@ -64,7 +62,7 @@ export function createTestimonials() {
           </p>
           <p>
             {"The"}{" "}
-            <Text as="span" tone="highlight">
+            <Text tone="highlight">
               intutuive and polished interface makes it easy to use
             </Text>{" "}
             {"and apply. This gives a prompt response and smoother experience."}
@@ -88,9 +86,7 @@ export function createTestimonials() {
           <p>Typingmind is Life</p>
           <p>
             {"I am the early adopter of the app and"}{" "}
-            <Text as="span" tone="highlight">
-              I use it every day
-            </Text>
+            <Text tone="highlight">I use it every day</Text>
             {" way more often than I use ChatGPT."}{" "}
           </p>
           <p>
@@ -113,11 +109,9 @@ export function createTestimonials() {
       quote: (
         <blockquote>
           <p>
-            <Text as="span" tone="highlight">
-              It's incredibly powerful and flexible
-            </Text>
-            . It's like an AI Swiss Army Knife. It allows me to centralize all
-            my interactions with the different models. [...]
+            <Text tone="highlight">It's incredibly powerful and flexible</Text>.
+            It's like an AI Swiss Army Knife. It allows me to centralize all my
+            interactions with the different models. [...]
           </p>
           <p>
             I recommend it enthusiastically to anyone working with all the
@@ -141,7 +135,7 @@ export function createTestimonials() {
         <blockquote>
           <p>So much better than the regular ChatGPT UI!</p>
           <p>
-            <Text as="span" tone="highlight">
+            <Text tone="highlight">
               TypingMind is a fantastic product, and I use it almost every day!
             </Text>
           </p>
@@ -165,7 +159,7 @@ export function createTestimonials() {
             I already made boring things (like writing performance reviews) fun
             by rewriting them as one of the ”characters”.
             <p>
-              <Text as="span" tone="highlight">
+              <Text tone="highlight">
                 Adding it to my home screen is perfect.
               </Text>
             </p>
@@ -191,7 +185,7 @@ export function createTestimonials() {
             taking.
           </p>
           <p>
-            <Text as="span" tone="highlight">
+            <Text tone="highlight">
               The interface is user friendly and clean
             </Text>{" "}
             {
@@ -215,11 +209,8 @@ export function createTestimonials() {
         <blockquote>
           <p>Excellent product</p>
           <p>
-            <Text as="span" tone="highlight">
-              Continuously updated
-            </Text>
-            , with search, folders, prompts, and agents to make using GPT-4 much
-            easier.
+            <Text tone="highlight">Continuously updated</Text>, with search,
+            folders, prompts, and agents to make using GPT-4 much easier.
           </p>
         </blockquote>
       ),
@@ -241,9 +232,7 @@ export function createTestimonials() {
             {
               "TypingMind is a state of the art user interface for generative AI."
             }{" "}
-            <Text as="span" tone="highlight">
-              I have been using it every day
-            </Text>{" "}
+            <Text tone="highlight">I have been using it every day</Text>{" "}
             {"since I stumbled upon it a year ago."}
           </p>
           <p>
@@ -268,7 +257,7 @@ export function createTestimonials() {
             {
               "Typing Mind is a no-code interface that has many valuable features which"
             }{" "}
-            <Text as="span" tone="highlight">
+            <Text tone="highlight">
               I've used extensively for internal team
             </Text>{" "}
             {"members and clients [...]."}
@@ -289,13 +278,10 @@ export function createTestimonials() {
       quote: (
         <blockquote>
           <p>
-            <Text as="span" tone="highlight">
-              TypingMind is a versatile tool
-            </Text>
-            , which is easy to interact and communicate. It helps in making
-            initutive and interact designs. The versatility of tool helps in
-            making text, image, voice. User feedback enhances my performance
-            [...].
+            <Text tone="highlight">TypingMind is a versatile tool</Text>, which
+            is easy to interact and communicate. It helps in making initutive
+            and interact designs. The versatility of tool helps in making text,
+            image, voice. User feedback enhances my performance [...].
           </p>
         </blockquote>
       ),
@@ -314,11 +300,9 @@ export function createTestimonials() {
         <blockquote>
           <p>
             {"This tool is "}
-            <Text as="span" tone="highlight">
-              absolutely amazing
-            </Text>
-            ! Ever since I snagged it during the early bird phase, it has been
-            my absolute favorite.
+            <Text tone="highlight">absolutely amazing</Text>! Ever since I
+            snagged it during the early bird phase, it has been my absolute
+            favorite.
           </p>
           <p>
             And let me tell you, it just keeps getting better with all those
@@ -342,10 +326,7 @@ export function createTestimonials() {
       quote: (
         <blockquote>
           <p>
-            <Text as="span" tone="highlight">
-              10/10 would recommend to anyone
-            </Text>
-            .
+            <Text tone="highlight">10/10 would recommend to anyone</Text>.
           </p>
           <p>
             We started using TypingMind when it was giving out team licenses and
@@ -370,7 +351,7 @@ export function createTestimonials() {
       quote: (
         <blockquote>
           <p>
-            <Text as="span" tone="highlight">
+            <Text tone="highlight">
               I can’t overstate how valuable TypingMind is
             </Text>{" "}
             {
@@ -399,15 +380,15 @@ export function createTestimonials() {
             {
               "I'm extremely happy with TypingMind and have recommended it to several people."
             }{" "}
-            <Text as="span" tone="highlight">
+            <Text tone="highlight">
               They care about their users and deliver great support
             </Text>
             {"."}{" "}
-            <Text as="span" tone="highlight">
+            <Text tone="highlight">
               They ship features fast and are responsive to suggestions
             </Text>
             {"."}{" "}
-            <Text as="span" tone="highlight">
+            <Text tone="highlight">
               This is an essential product at our company
             </Text>{" "}
             {"[...]"}
@@ -441,9 +422,7 @@ export function createTestimonials() {
           </p>
           <p>
             {"Also, it "}
-            <Text as="span" tone="highlight">
-              helps me save my costs
-            </Text>{" "}
+            <Text tone="highlight">helps me save my costs</Text>{" "}
             {
               "- it's much cheaper to use OpenAI API then use GPT subscription. And TypingMind license is lifetime."
             }
@@ -469,10 +448,7 @@ export function createTestimonials() {
           <p>Truly impressive!</p>
           <p>
             {"With many excellent features that provide a"}{" "}
-            <Text as="span" tone="highlight">
-              superior user experience
-            </Text>
-            .
+            <Text tone="highlight">superior user experience</Text>.
           </p>
         </blockquote>
       ),
@@ -491,10 +467,8 @@ export function createTestimonials() {
         <blockquote>
           <p>Awesome software!</p>
           <p>
-            <Text as="span" tone="highlight">
-              I use it every day
-            </Text>
-            , much better than the native ChatGPT interface.
+            <Text tone="highlight">I use it every day</Text>, much better than
+            the native ChatGPT interface.
           </p>
         </blockquote>
       ),
@@ -513,9 +487,7 @@ export function createTestimonials() {
         <blockquote>
           <p>
             {"I am "}
-            <Text as="span" tone="highlight">
-              very satisfied!
-            </Text>
+            <Text tone="highlight">very satisfied!</Text>
           </p>
           <p>It makes the chatgpt interface very functional.</p>
         </blockquote>
@@ -537,10 +509,8 @@ export function createTestimonials() {
           <p>I discovered TypingMind on Setapp and am really impressed.</p>
           <p>
             {"It makes using ChatGPT so much more"}{" "}
-            <Text as="span" tone="highlight">
-              user-friendly and flexible
-            </Text>
-            . Thank you for a terrific app.
+            <Text tone="highlight">user-friendly and flexible</Text>. Thank you
+            for a terrific app.
           </p>
         </blockquote>
       ),
@@ -558,7 +528,7 @@ export function createTestimonials() {
       quote: (
         <blockquote>
           <p>
-            <Text as="span" tone="highlight">
+            <Text tone="highlight">
               The support and communications has been excellent. They routinely
               update software and release updated models.
             </Text>
@@ -585,9 +555,7 @@ export function createTestimonials() {
       quote: (
         <blockquote>
           <p>
-            <Text as="span" tone="highlight">
-              Just terrific!
-            </Text>
+            <Text tone="highlight">Just terrific!</Text>
           </p>
           <p>
             There's integration with Codepen, Google Search and others. Some of
@@ -619,7 +587,7 @@ export function createTestimonials() {
       quote: (
         <blockquote>
           <p>
-            <Text as="span" tone="highlight">
+            <Text tone="highlight">
               Outstanding front-end for chat-based AI systems
             </Text>
           </p>
@@ -627,18 +595,14 @@ export function createTestimonials() {
             {
               "I've been a user and evangelist from very early on. TypingMind's features, implementation,"
             }{" "}
-            <Text as="span" tone="highlight">
-              speed of development
-            </Text>
-            , attention to the community, etc. is top notch.
+            <Text tone="highlight">speed of development</Text>, attention to the
+            community, etc. is top notch.
           </p>
           <p>
             {
               "Reasons for Switching from ChatGPT to TypingMind: TypingMind allows you to access various provider models (e.g. OpenAI's gpt-4-turbo or Anthropic's Claude 3 Opus) directly via API. This can"
             }{" "}
-            <Text as="span" tone="highlight">
-              save you money
-            </Text>
+            <Text tone="highlight">save you money</Text>
             {
               " but also gives more features and a consistent interface across all supported platforms."
             }
@@ -669,7 +633,7 @@ export function createTestimonials() {
           </p>
           <p>
             {"The chat search feature"}{" "}
-            <Text as="span" tone="highlight">
+            <Text tone="highlight">
               saves valuable time and enhances productivity
             </Text>
             .
@@ -691,9 +655,7 @@ export function createTestimonials() {
         <blockquote>
           <p>
             {"Grab it for your"}{" "}
-            <Text as="span" tone="highlight">
-              productivity boost!
-            </Text>
+            <Text tone="highlight">productivity boost!</Text>
           </p>
           <p>Get rid typing word by word of ChatGPT, clean UI.</p>
           <p>It just does what it say, grab it for your productivity boost.</p>
@@ -714,9 +676,7 @@ export function createTestimonials() {
       quote: (
         <blockquote>
           <p>
-            <Text as="span" tone="highlight">
-              Wow!! Very clean and sleek UI!
-            </Text>
+            <Text tone="highlight">Wow!! Very clean and sleek UI!</Text>
           </p>
           <p>
             Myself a software engineer working primarily on the frontend side,
@@ -743,9 +703,7 @@ export function createTestimonials() {
             {
               "I was lucky to get API access to GPT-4 early on and the author of this app had it updated right away to add support and is"
             }{" "}
-            <Text as="span" tone="highlight">
-              always adding amazing updates
-            </Text>{" "}
+            <Text tone="highlight">always adding amazing updates</Text>{" "}
             {"to it."}
           </p>
           <p>So worth it.</p>
@@ -765,15 +723,11 @@ export function createTestimonials() {
         <blockquote>
           <p>
             {"It's been very"}{" "}
-            <Text as="span" tone="highlight">
-              cost effective to pay by token
-            </Text>{" "}
+            <Text tone="highlight">cost effective to pay by token</Text>{" "}
             {"rather than a monthly subscription fee for the different models."}
           </p>
           <p>
-            <Text as="span" tone="highlight">
-              I use TypingMind every single day
-            </Text>{" "}
+            <Text tone="highlight">I use TypingMind every single day</Text>{" "}
             {
               "to interact with a variety of different models, e.g. GPT-4-Turbo, Claud3 Opus and Gemini. It's very easy to set up."
             }
@@ -806,9 +760,7 @@ export function createTestimonials() {
             {
               "Using API keys for each of the language models initially allowed me access to models that, for example, OpenAI did not allow without a subscription, and importantly, does so without coding."
             }{" "}
-            <Text as="span" tone="highlight">
-              Constant updates from the developer
-            </Text>{" "}
+            <Text tone="highlight">Constant updates from the developer</Text>{" "}
             {"is a big plus too."}
           </p>
         </blockquote>
@@ -830,17 +782,14 @@ export function createTestimonials() {
             {
               "Been using it for ages and it is my go to tool to manage my agency and everything I do."
             }{" "}
-            <Text as="span" tone="highlight">
+            <Text tone="highlight">
               The best and most comprehensive LLM management tool on the market
             </Text>
             .
           </p>
           <p>
             {"Dope features, crazy integrations,"}{" "}
-            <Text as="span" tone="highlight">
-              constantly updated with new features
-            </Text>
-            .
+            <Text tone="highlight">constantly updated with new features</Text>.
           </p>
           <p>Not using it? You are NGMI clearly...</p>
         </blockquote>
@@ -858,7 +807,7 @@ export function createTestimonials() {
       quote: (
         <blockquote>
           <b>
-            <Text as="span" tone="highlight">
+            <Text tone="highlight">
               Powerful, convenient and easy to use LLM interface
             </Text>
           </b>
@@ -866,7 +815,7 @@ export function createTestimonials() {
             {
               "Typing Mind is easy to use and brings together a powerful feature set, enabling you to leverage multiple different LLMs (via there APIs) all in one place. The ability to save prompts is a real time saver for repetitive tasks. The knowledge base is a real gem, enabling you to create a broad, persistent context for your chats. I am loving the experience and appreciate the"
             }{" "}
-            <Text as="span" tone="highlight">
+            <Text tone="highlight">
               new features that are constantly being rolled out.
             </Text>{" "}
             {
@@ -887,18 +836,13 @@ export function createTestimonials() {
       quote: (
         <blockquote>
           <b>
-            <Text as="span" tone="highlight">
-              Best multi-LLM tool on the market
-            </Text>
+            <Text tone="highlight">Best multi-LLM tool on the market</Text>
           </b>
           <p>
             {
               "Migrated from ChatGPT Teams, to TeamAI before discovering TypingMind. It's lightyears above those options."
             }{" "}
-            <Text as="span" tone="highlight">
-              I highly recommend it
-            </Text>
-            .
+            <Text tone="highlight">I highly recommend it</Text>.
           </p>
         </blockquote>
       ),
@@ -918,10 +862,7 @@ export function createTestimonials() {
             {
               "Typing Mind has always kept at the forefront of helping my business use AI."
             }{" "}
-            <Text as="span" tone="highlight">
-              I love that the payment is one off
-            </Text>
-            .
+            <Text tone="highlight">I love that the payment is one off</Text>.
           </p>
         </blockquote>
       ),
@@ -942,7 +883,7 @@ export function createTestimonials() {
             {
               "What makes this app so great is not only does it possibly get updated and things added but the fact that"
             }{" "}
-            <Text as="span" tone="highlight">
+            <Text tone="highlight">
               I can use all the large language models and just pay API prices
             </Text>
             . My usage is huge but it cost me 10 or $15 a month tops to do what
@@ -964,7 +905,7 @@ export function createTestimonials() {
       quote: (
         <blockquote>
           <p>
-            <Text as="span" tone="highlight">
+            <Text tone="highlight">
               I've been a TypingMind customer ever since it originally launched
             </Text>
             , [...] The product you see today. A lot of the features Tony built
@@ -986,9 +927,7 @@ export function createTestimonials() {
       quote: (
         <blockquote>
           <p>
-            <Text as="span" tone="highlight">
-              Remarkably capable and flexible
-            </Text>{" "}
+            <Text tone="highlight">Remarkably capable and flexible</Text>{" "}
             {
               "system of agents, prompts, context and tools that is still approachable and useable without having to get too deep in technical details."
             }
@@ -1008,11 +947,9 @@ export function createTestimonials() {
       quote: (
         <blockquote>
           <p>
-            <Text as="span" tone="highlight">
-              Typing Mind is awesome
-            </Text>
-            . Thanks to Tyler Fisk and Sara Davison for recommending. When the
-            best in the business recommend it you don't ask. You just do it.
+            <Text tone="highlight">Typing Mind is awesome</Text>. Thanks to
+            Tyler Fisk and Sara Davison for recommending. When the best in the
+            business recommend it you don't ask. You just do it.
           </p>
         </blockquote>
       ),
@@ -1031,7 +968,7 @@ export function createTestimonials() {
             {
               "Really nice chat UI! Over the years, there were so many new features so"
             }{" "}
-            <Text as="span" tone="highlight">
+            <Text tone="highlight">
               TypingMind is always up to date with the latest and greatest stuff
               in the AI sphere
             </Text>
@@ -1060,7 +997,7 @@ export function createTestimonials() {
             {
               "Typingmind is what made my AI Journey the best; why, you may ask. All the other software is constantly changing and not part of the workflow. You need always to open a webpage to get and use it - that doesn't add up. With Typing Mind as a PWA, it's always available—on mobile, desktop apps, and the web. The good part is that"
             }{" "}
-            <Text as="span" tone="highlight">
+            <Text tone="highlight">
               every workflow is just there with the proper UX
             </Text>{" "}
             {"and the ability to work with multiple LLMS, outputs, and agents."}
@@ -1081,9 +1018,7 @@ export function createTestimonials() {
           <p>An impeccable AI tool!</p>
           <p>
             {"TypingMind is the most useful and"}{" "}
-            <Text as="span" tone="highlight">
-              my goto AI tool
-            </Text>
+            <Text tone="highlight">my goto AI tool</Text>
             {
               " because it is so user- friendly and provides access to all AI Large Language Models (LLMs) under a single interface. It is constantly being updated, enhanced, and refined to upgrade the user experience of the software and whenever newer LLMs are being rolled out. I can't recommend this fantastic AI software enough! Keep up the great work!"
             }

@@ -48,7 +48,7 @@ export function PromotionView({ className, promotion = null }) {
       )}
     >
       <Trans id="NuXUDA" />{" "}
-      <Text as="span" weight="semibold" className="tabular-nums">
+      <Text weight="semibold" className="tabular-nums">
         {_({
           id: "88vBQO",
           values: {

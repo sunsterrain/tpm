@@ -9,8 +9,9 @@ import { RadioGroup, Radio } from "@headlessui/react";
 import * as React from "react";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { BulletList } from "../components/common/BulletList.jsx";
+import { RedStrong } from "../components/common/RedStrong.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
-import { Button } from "../components/ui/Button.jsx";
 export function DataModeSelection({
   licensePayload,
   savedLicenseKey,
@@ -82,34 +83,27 @@ export function DataModeSelection({
               className="group relative flex cursor-pointer rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 shadow-sm focus:outline-none data-[focus]:border-blue-600 data-[focus]:ring-2 data-[focus]:ring-blue-600"
               key={item.id}
             >
-              <span className="flex flex-1">
-                <span className="flex flex-col">
+              <Text flex grow>
+                <Text flex className="flex-col">
                   <Text
-                    as="span"
-                    scale="sm"
-                    weight="medium"
                     layout="rowStart"
                     gap="2"
+                    scale="sm"
+                    weight="medium"
                     className="text-gray-900 dark:text-white"
                   >
                     {item.icon()}
                     <span>{item.title}</span>
                   </Text>
-                  <Text
-                    as="span"
-                    tone="captionGray"
-                    scale="sm"
-                    layout="row"
-                    className="mt-1"
-                  >
+                  <Text mt="1" layout="row" scale="sm" tone="captionGray">
                     {item.description}
                   </Text>
                   {item.recommended ? (
                     <Text
-                      as="span"
                       scale="xs"
                       weight="semibold"
-                      className="mt-1 text-blue-500"
+                      mt="1"
+                      className="text-blue-500"
                     >
                       <Trans id="WEYdDv" />
                       {" ⋅ "}
@@ -118,10 +112,10 @@ export function DataModeSelection({
                   ) : null}
                   {"local" === item.id && null !== state ? (
                     <Text
-                      as="span"
                       scale="xs"
                       weight="semibold"
-                      className="mt-1 text-orange-500"
+                      mt="1"
+                      className="text-orange-500"
                     >
                       {(function (value2) {
                         if (0 === value2) return "0 B";
@@ -139,8 +133,8 @@ export function DataModeSelection({
                       <Trans id="4jM5os" />
                     </Text>
                   ) : null}
-                </span>
-              </span>
+                </Text>
+              </Text>
               <DataModeSelectionIcon
                 aria-hidden="true"
                 className={
@@ -156,7 +150,7 @@ export function DataModeSelection({
         </RadioGroup>
       </fieldset>
       {value?.id === "cloud" ? (
-        <div className="py-4 ">
+        <Stack py="4">
           <CloudLoginForm
             showPasskeyOption={false}
             defaultEmail={licensePayload?.payload?.email}
@@ -169,7 +163,7 @@ export function DataModeSelection({
             }}
           />
           <hr className="my-4 border-gray-200 dark:border-gray-700" />
-          <ul className="ps-4 list-disc space-y-2">
+          <BulletList>
             <li>
               <Trans
                 id="6wedmD"
@@ -194,14 +188,14 @@ export function DataModeSelection({
                 }}
               />
             </li>
-          </ul>
-        </div>
+          </BulletList>
+        </Stack>
       ) : value?.id === "local" ? (
         <Stack padding="4">
-          <div className="font-semibold my-2">
+          <Stack weight="semibold" my="2">
             <Trans id="rXS98F" />
-          </div>
-          <ul className="ps-4 list-disc space-y-2">
+          </Stack>
+          <BulletList>
             <li>
               <Trans
                 id="ib3_yS"
@@ -230,38 +224,44 @@ export function DataModeSelection({
               <Trans
                 id="Wk4fQl"
                 components={{
-                  0: <b className="text-red-500" />,
+                  0: <RedStrong />,
                 }}
               />
             </li>
-          </ul>
+          </BulletList>
           <div>
-            <div className="my-2">
+            <Stack my="2">
               <Trans
                 id="LFGDRf"
                 components={{
                   0: <b />,
-                  1: <b className="text-red-500" />,
+                  1: <RedStrong />,
                 }}
               />
-            </div>
-            <div
+            </Stack>
+            <Stack
               data-element-id="data-mode-copy-license-key-button"
-              className="text-center text-lg font-bold bg-gray-100 p-2 rounded-md dark:bg-gray-700"
+              textAlign="center"
+              textSize="lg"
+              weight="bold"
+              className="bg-gray-100"
+              padding="2"
+              rounded="md"
+              extraClassName="dark:bg-gray-700"
               onClick={() => navigator.clipboard.writeText(savedLicenseKey)}
             >
               {savedLicenseKey}
-            </div>
-            <div className="my-2">
+            </Stack>
+            <Stack my="2">
               <Trans
                 id="d_uOLs"
                 components={{
                   0: <b />,
                 }}
               />
-            </div>
+            </Stack>
           </div>
-          <div className="my-4">
+          <Stack my="4">
             <FieldLabel layout="rowStart" gap="1" className="text-red-500">
               <input
                 data-element-id="data-mode-understood-checkbox"
@@ -272,35 +272,28 @@ export function DataModeSelection({
                   setIsChecked(event.target.checked);
                 }}
               />
-              <Text as="span" scale="sm">
+              <Text scale="sm">
                 <Trans id="24Fs8p" />
               </Text>
             </FieldLabel>
-          </div>
-          <div className="my-2 text-center">
-            <Button
+          </Stack>
+          <Stack my="2" textAlign="center">
+            <button
               data-element-id="data-mode-local-confirm-button"
               onClick={() => {
                 callback();
                 onLocalOnlyModeConfirmed();
               }}
               type="submit"
-              variant="primary"
-              rounded="md"
-              weight="medium"
-              layout="inlineRow"
-              gap="2"
-              focusRing
-              scale="sm"
-              padding="md"
+              className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
               disabled={!isChecked}
             >
               {flag ? <LoadingSpinner /> : "→"}
               <span>
                 <Trans id="xGVfLh" />
               </span>
-            </Button>
-          </div>
+            </button>
+          </Stack>
         </Stack>
       ) : (
         <Stack padding="4" textAlign="center" className="text-gray-500">

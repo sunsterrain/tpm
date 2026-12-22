@@ -35,6 +35,7 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { OnSubmitOnCancelView } from "./OnSubmitOnCancelView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { VerticalRule } from "../components/common/VerticalRule.jsx";
 export function EditorToolbar({
   onClose,
   onRewrite,
@@ -225,7 +226,7 @@ export function EditorToolbar({
               ) : null
             }
           >
-            <Stack layout="row" align="center" noShrink>
+            <Stack layout="row" noShrink align="center">
               <LabelActiveView
                 label={i18n._({
                   id: "hgNOt7",
@@ -258,15 +259,16 @@ export function EditorToolbar({
                 type="button"
                 onClick={onToggleEditor}
                 disabled={loading}
-                weight="semibold"
-                scale="xs"
                 padding="chip"
+                scale="xs"
                 wrap="nowrap"
-                className="enabled:hover:bg-gray-100 dark:enabled:hover:bg-zinc-700 disabled:opacity-50"
+                className="enabled:hover:bg-gray-100 dark:enabled:hover:bg-zinc-700"
+                weight="semibold"
+                extraClassName="disabled:opacity-50"
               >
                 {isRaw ? <Trans id="31U9gv" /> : <Trans id="-VGsS5" />}
               </Button>
-              <div className="w-[1px] self-stretch bg-gray-300 dark:bg-gray-500" />
+              <VerticalRule />
               <Menu as="div" className="relative flex text-start ms-auto z-10">
                 <MenuButton
                   disabled={loading}
@@ -400,19 +402,19 @@ export function EditorToolbar({
                   </MenuItems>
                 </Transition>
               </Menu>
-              <div className="w-[1px] self-stretch bg-gray-300 dark:bg-gray-500" />
+              <VerticalRule />
               {loading ? (
-                <Stack layout="row" align="center" className="px-2">
+                <Stack px="2" layout="row" align="center">
                   <LoadingSpinner />
                 </Stack>
               ) : (
                 <Button
                   type="button"
                   onClick={onClose}
-                  variant="primaryFlat"
-                  weight="semibold"
-                  scale="xs"
                   padding="narrow"
+                  scale="xs"
+                  weight="semibold"
+                  className="bg-blue-600 text-white hover:bg-blue-700"
                 >
                   <Trans id="DPfwMq" />
                 </Button>
@@ -422,10 +424,11 @@ export function EditorToolbar({
         </div>
         {state ? (
           <Stack
+            position="absolute"
+            className="inset-0"
             layout="row"
             align="center"
-            position="absolute"
-            className="inset-0 py-2"
+            py="2"
           >
             <OnSubmitOnCancelView
               onSubmit={(event) => {

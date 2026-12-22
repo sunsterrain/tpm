@@ -1,4 +1,4 @@
-import { NewspaperIcon } from "../icons/NewspaperIcon.jsx";
+import { NewspaperIcon } from "../views/NewspaperIcon.jsx";
 import { ScrollIcon } from "../../icons/ScrollIcon.jsx";
 import { DocumentIcon } from "../../icons/DocumentIcon.jsx";
 import { DisconnectedPlugIcon } from "../../icons/DisconnectedPlugIcon.jsx";

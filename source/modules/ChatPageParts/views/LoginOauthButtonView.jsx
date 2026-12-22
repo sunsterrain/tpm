@@ -1,8 +1,9 @@
+import { Stack } from "../../components/ui/Stack.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
 import { Trans } from "@lingui/react";
 export function LoginOauthButtonView({ connection }) {
   return (
-    <div className="mt-4 text-center mx-auto">
+    <Stack mt="4" textAlign="center" mx="auto">
       <ThemedButton
         data-element-id="login-oauth-button"
         data-element-key={connection.id}
@@ -30,6 +31,6 @@ export function LoginOauthButtonView({ connection }) {
           />
         </span>
       </ThemedButton>
-    </div>
+    </Stack>
   );
 }

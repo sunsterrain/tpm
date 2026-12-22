@@ -126,7 +126,7 @@ function ImageContentBlock({
             })
         : void 0,
       children: [
-        <Text as="span" aria-hidden="true" layout="row" noShrink>
+        <Text aria-hidden="true" flex noShrink className="items-center">
           {attachment ? (
             <AttachmentTypeIcon
               attachment={attachment}
@@ -136,7 +136,7 @@ function ImageContentBlock({
             <PaperclipIcon className="h-3.5 w-3.5" />
           )}
         </Text>,
-        <Text as="span" truncate className="min-w-0">
+        <Text minZero truncate>
           {name}
         </Text>,
       ],
@@ -174,12 +174,7 @@ function ImageContentBlock({
       />
     )
   ) : (
-    <Text
-      as="span"
-      tone="grayMuted"
-      gap="1"
-      className="inline-flex items-center"
-    >
+    <Text layout="inlineFlex" className="items-center" gap="1" tone="grayMuted">
       <PaperclipIcon className="w-3 h-3 flex-shrink-0" />
       <span>{children || alt || attachmentID}</span>
     </Text>

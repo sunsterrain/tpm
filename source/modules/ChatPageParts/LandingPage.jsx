@@ -50,9 +50,8 @@ import { TestimonialsCarousel } from "./TestimonialsCarousel.jsx";
 import { MarketingFooter } from "./MarketingFooter.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { PillBadge } from "../components/common/PillBadge.jsx";
 import { GradientDot } from "../components/common/GradientDot.jsx";
+import { BottomBannerImage } from "../components/common/BottomBannerImage.jsx";
 export function LandingPage({
   open,
   setOpen,
@@ -76,7 +75,7 @@ export function LandingPage({
   function _Viewf({ title: title2, items, className, showImageFirst = false }) {
     let [count, setCount] = React.useState(0);
     return (
-      <div className="space-y-10 max-w-6xl mx-auto">
+      <Stack space="10" className="max-w-6xl" mx="auto">
         <h2 className="mx-auto text-center text-5xl sm:text-6xl font-semibold">
           {title2}
         </h2>
@@ -93,7 +92,7 @@ export function LandingPage({
             )}
           >
             {items.map((item, index) => (
-              <div className="relative group" key={index}>
+              <Stack position="relative" group key={index}>
                 <details
                   open={count === index}
                   className={joinClassNames("group no-marker")}
@@ -135,13 +134,21 @@ export function LandingPage({
                       )}
                     >
                       <Stack
-                        fullWidth
                         position="relative"
+                        fullWidth
+                        fullHeight
                         padding="2"
-                        className="h-full"
                       >
                         <div className="bg-white/20 inset-0 w-full h-full absolute -z-0 aspect-[1420/1080]" />
-                        <div className="overflow-hidden shrink-0 z-10 relative aspect-[1420/1080] w-full p-2">
+                        <Stack
+                          overflow="hidden"
+                          noShrink
+                          className="z-10"
+                          position="relative"
+                          extraClassName="aspect-[1420/1080]"
+                          fullWidth
+                          padding="2"
+                        >
                           <img
                             loading="lazy"
                             decoding="async"
@@ -149,7 +156,7 @@ export function LandingPage({
                             alt={item.text}
                             className="w-full aspect-[1420/1080]"
                           />
-                        </div>
+                        </Stack>
                       </Stack>
                     </div>
                   </div>
@@ -159,7 +166,7 @@ export function LandingPage({
                     <div className="w-full h-full bg-slate-900 -translate-x-full group-hover:translate-x-0 rtl:translate-x-full transition-transform duration-300 ease-out" />
                   </div>
                 )}
-              </div>
+              </Stack>
             ))}
           </div>
           <div
@@ -178,18 +185,14 @@ export function LandingPage({
                 )}
                 key={index}
               >
-                <Stack
-                  fullWidth
-                  position="relative"
-                  padding="2"
-                  className="h-full"
-                >
+                <Stack position="relative" fullWidth fullHeight padding="2">
                   <div className="bg-white/20 inset-0 w-full h-full absolute -z-0 aspect-[1420/1080]" />
                   <Stack
-                    fullWidth
+                    className="z-10"
                     position="relative"
+                    extraClassName="aspect-[1420/1080]"
+                    fullWidth
                     padding="2"
-                    className="z-10 aspect-[1420/1080]"
                   >
                     <img
                       loading="lazy"
@@ -204,13 +207,7 @@ export function LandingPage({
             ))}
           </div>
         </div>
-        <Stack
-          layout="row"
-          align="center"
-          justify="center"
-          fullWidth
-          className="mx-auto"
-        >
+        <Stack layout="row" align="center" justify="center" mx="auto" fullWidth>
           <ThemedButton
             data-element-id="landing-buy-license-button"
             data-element-key="feature-showcase"
@@ -224,28 +221,43 @@ export function LandingPage({
             <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
           </ThemedButton>
         </Stack>
-      </div>
+      </Stack>
     );
   }
   function _Viewb() {
     let { i18n, _: _10 } = useLingui();
     return (
-      <section className="relative bg-neutral-900 px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-10 sm:space-y-16 text-white overflow-hidden">
+      <Stack
+        as="section"
+        position="relative"
+        className="bg-neutral-900"
+        px="4"
+        pxSm="6"
+        pxLg="8"
+        py="14"
+        pySm="20"
+        space="10"
+        spaceSm="16"
+        extraClassName="text-white"
+        overflow="hidden"
+      >
         <Text
           as="h2"
-          weight="semibold"
           layout="center"
           className="text-4xl sm:text-5xl"
+          weight="semibold"
         >
           <Trans id="hN9FU1" />
         </Text>
-        <div
+        <Stack
           style={{
             scrollbarWidth: "thin",
             msOverflowStyle: "thin",
             scrollbarColor: "#4b5563 #1a1c1f",
           }}
-          className="max-w-6xl mx-auto overflow-x-auto"
+          className="max-w-6xl"
+          mx="auto"
+          overflow="xAuto"
         >
           <ul className="mx-auto w-[1600px] @[970px]:max-w-[950px] columns-6 @[970px]:columns-3 cursor-default">
             {featureGroups.map((featureGroup, index) => (
@@ -267,7 +279,7 @@ export function LandingPage({
               </li>
             ))}
           </ul>
-        </div>
+        </Stack>
         <ThemedButton
           data-element-id="landing-buy-license-button"
           data-element-key="all-features"
@@ -280,7 +292,7 @@ export function LandingPage({
             })}
           <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
         </ThemedButton>
-      </section>
+      </Stack>
     );
   }
   let callback = () => (
@@ -294,12 +306,13 @@ export function LandingPage({
               withPopup ? "rounded-t-2xl sm:rounded-t-[45px] " : "",
             )}
           />
-          <div className="px-4 z-[60] mt-12 sm:mt-24">
+          <Stack px="4" className="z-[60]" mt="12" mtSm="24">
             <Stack
-              layout="inline"
-              align="center"
               justify="start"
-              className="gap-x-2 md:gap-x-2"
+              align="center"
+              gapX="2"
+              gapXMd="2"
+              layout="inline"
             >
               <img
                 decoding="async"
@@ -335,10 +348,19 @@ export function LandingPage({
                 </ReactJsxRuntime.Fragment>
               ) : null}
             </Stack>
-          </div>
+          </Stack>
           <div className="relative sm:mx-auto rounded-t-2xl sm:rounded-t-[45px]">
-            <div className="px-4 sm:px-6 lg:px-8 pt-4 mx-auto flex flex-col gap-y-6 sm:gap-y-10">
-              <div className="space-y-3 mx-auto sm:max-w-none">
+            <Stack
+              px="4"
+              pxSm="6"
+              pxLg="8"
+              pt="4"
+              mx="auto"
+              layout="column"
+              gapY="6"
+              gapYSm="10"
+            >
+              <Stack space="3" mx="auto" className="sm:max-w-none">
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold">
                   <Trans
                     id="JkIU05"
@@ -360,8 +382,16 @@ export function LandingPage({
                 <p className="text-slate-800 text-lg sm:text-xl md:whitespace-nowrap">
                   <Trans id="ppDL3t" />
                 </p>
-              </div>
-              <div className="mx-auto max-w-sm gap-2 grid grid-cols-1 items-center justify-center">
+              </Stack>
+              <Stack
+                mx="auto"
+                className="max-w-sm"
+                gap="2"
+                layout="grid"
+                columns="1"
+                align="center"
+                justify="center"
+              >
                 <ThemedButton
                   data-element-id="landing-buy-license-button"
                   data-element-key="hero"
@@ -375,7 +405,7 @@ export function LandingPage({
                   <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
                 </ThemedButton>
                 {showTryFreeButton ? (
-                  <Button
+                  <button
                     data-element-id="landing-try-free-button"
                     style={{
                       color: "#000",
@@ -385,28 +415,20 @@ export function LandingPage({
                       onTryNow();
                     }}
                     theme="transparent"
-                    rounded="xl"
-                    weight="semibold"
-                    layout="inlineCenter"
-                    gap="1.5"
-                    transition="colors"
-                    scale="sm"
-                    padding="wide"
-                    align="center"
-                    antialiased
-                    outlineOffset
-                    className="text-black/80 hover:text-black hover:bg-slate-200 focus-visible:outline-slate-900 sm:text-base leading-normal disabled:text-neutral-400 disabled:bg-gray-200 h-10"
+                    className="text-black/80 hover:text-black hover:bg-slate-200 focus-visible:outline-slate-900 antialiased justify-center items-center gap-1.5 inline-flex text-center text-sm sm:text-base font-semibold leading-normal disabled:text-neutral-400 disabled:bg-gray-200 focus-visible:outline-offset-2 transition-colors h-10 px-4 rounded-xl"
                   >
                     <Trans id="XjMylT" />
-                  </Button>
+                  </button>
                 ) : null}
-              </div>
+              </Stack>
               <Stack
-                layout="column"
+                layout="row"
                 align="center"
                 justify="center"
+                mx="auto"
                 gap="2"
-                className="mx-auto sm:flex-row"
+                className="flex-col"
+                responsiveRow
               >
                 <div className="w-[200px] aspect-[628/143]">
                   <img
@@ -421,8 +443,8 @@ export function LandingPage({
                 <Text
                   as="p"
                   scale="sm"
-                  layout="start"
                   className="text-slate-600"
+                  layout="start"
                 >
                   <Trans
                     id="POlfVr"
@@ -434,21 +456,38 @@ export function LandingPage({
               </Stack>
               <IncludeDarkModeView />
               <GradientBackdrop />
-            </div>
+            </Stack>
           </div>
           <LandingSectionSpacer />
         </ReactJsxRuntime.Fragment>
       ) : null}
       <LandingBuyLicenseButton p={helper} ctaText={ctaText} m={_} />
       <LandingSectionSpacer />
-      <section className="bg-neutral-900 px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-10 sm:space-y-16 text-white">
-        <Stack layout="column" gap="1" space="3" className="mx-auto max-w-2xl">
+      <Stack
+        as="section"
+        className="bg-neutral-900"
+        px="4"
+        pxSm="6"
+        pxLg="8"
+        py="10"
+        pySm="16"
+        space="10"
+        spaceSm="16"
+        extraClassName="text-white"
+      >
+        <Stack
+          space="3"
+          mx="auto"
+          className="max-w-2xl"
+          layout="column"
+          gap="1"
+        >
           <Text
             as="h3"
             scale="xl2"
+            className="sm:text-3xl"
             weight="semibold"
             layout="center"
-            className="sm:text-3xl"
           >
             <Trans id="EWYcuO" />
           </Text>
@@ -456,7 +495,14 @@ export function LandingPage({
             <Trans id="qjExl5" />
           </Text>
         </Stack>
-        <div className="grid grid-cols-2 @[540px]:grid-cols-5 items-center justify-center mx-auto">
+        <Stack
+          layout="grid"
+          columns="2"
+          columnsAt540="5"
+          align="center"
+          justify="center"
+          mx="auto"
+        >
           {landingCustomerLogos.map((landingCustomerLogo, index) => (
             <Stack
               layout="row"
@@ -474,7 +520,7 @@ export function LandingPage({
               </div>
             </Stack>
           ))}
-        </div>
+        </Stack>
         <ThemedButton
           data-element-id="landing-buy-license-button"
           data-element-key="trusted-organizations"
@@ -487,13 +533,34 @@ export function LandingPage({
             })}
           <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
         </ThemedButton>
-      </section>
-      <div className="py-32 bg-slate-50 px-4 sm:px-6 lg:px-8 mx-auto space-y-10 sm:space-y-16">
-        <Stack layout="column" align="center" justify="center" gap="4">
-          <PillBadge>
+      </Stack>
+      <Stack
+        py="32"
+        className="bg-slate-50"
+        px="4"
+        pxSm="6"
+        pxLg="8"
+        mx="auto"
+        space="10"
+        spaceSm="16"
+      >
+        <Stack gap="4" layout="column" align="center" justify="center">
+          <Stack
+            fitWidth
+            layout="row"
+            align="center"
+            justify="center"
+            gap="2"
+            px="3"
+            py="1"
+            rounded="full"
+            className="ring-1 ring-slate-300"
+            textSize="sm"
+            weight="medium"
+          >
             <GradientDot />
             <Trans id="I-dkiT" />
-          </PillBadge>
+          </Stack>
           <h2 className="text-4xl sm:text-6xl font-semibold">
             <Trans
               id="z2hWhS"
@@ -512,7 +579,7 @@ export function LandingPage({
               }}
             />
           </h2>
-          <Text as="p" scale="base" className="text-slate-700">
+          <Text as="p" className="text-slate-700" scale="base">
             <Trans id="CtE3I_" />
           </Text>
         </Stack>
@@ -528,7 +595,7 @@ export function LandingPage({
             className="group relative col-span-1 flex flex-col justify-between overflow-hidden rounded border bg-white transform-gpu @[1000px]:col-start-1 @[1000px]:col-end-2 @[1000px]:row-start-1 @[1000px]:row-end-4"
             contentSectionClassName="flex justify-center mx-auto w-full relative overflow-hidden h-fit"
           >
-            <div className="h-full aspect-square">
+            <Stack fullHeight squareAspect>
               <img
                 loading="lazy"
                 decoding="async"
@@ -537,11 +604,10 @@ export function LandingPage({
                   id: "j6cF6m",
                 })}
               />
-            </div>
-            <img
+            </Stack>
+            <BottomBannerImage
               loading="lazy"
               decoding="async"
-              className="w-full overflow-hidden h-36 inset-x-0 absolute z-10 bottom-0"
               src="/assets/landing-page/NCMncncHusmc.webp"
             />
           </ContentSectionClassNameTitleSectionClassNameView>
@@ -556,7 +622,13 @@ export function LandingPage({
             className="group relative col-span-1 flex flex-col justify-between overflow-hidden rounded border bg-white transform-gpu @[1000px]:col-start-1 @[1000px]:col-end-2 @[1000px]:row-start-4 @[1000px]:row-end-7"
             contentSectionClassName="flex justify-center mx-auto w-full relative overflow-hidden h-fit"
           >
-            <div className="max-w-[450px] w-full mx-auto aspect-square shrink-0">
+            <Stack
+              className="max-w-[450px]"
+              fullWidth
+              mx="auto"
+              squareAspect
+              noShrink
+            >
               <img
                 loading="lazy"
                 decoding="async"
@@ -565,11 +637,10 @@ export function LandingPage({
                 })}
                 src="/assets/landing-page/project-settings-claude-anthropic.webp"
               />
-            </div>
-            <img
+            </Stack>
+            <BottomBannerImage
               loading="lazy"
               decoding="async"
-              className="w-full overflow-hidden h-36 inset-x-0 absolute z-10 bottom-0"
               src="/assets/landing-page/NCMncncHusmc.webp"
             />
           </ContentSectionClassNameTitleSectionClassNameView>
@@ -584,7 +655,13 @@ export function LandingPage({
             className="group relative col-span-1 flex flex-col justify-between overflow-hidden rounded border bg-white transform-gpu @[1000px]:col-start-2 @[1000px]:col-end-2 @[1000px]:row-start-1 @[1000px]:row-end-3"
             contentSectionClassName="flex justify-center mx-auto w-full relative overflow-hidden h-fit"
           >
-            <div className="max-w-[450px] w-full mx-auto aspect-square shrink-0">
+            <Stack
+              className="max-w-[450px]"
+              fullWidth
+              mx="auto"
+              squareAspect
+              noShrink
+            >
               <img
                 loading="lazy"
                 decoding="async"
@@ -593,11 +670,10 @@ export function LandingPage({
                   id: "2cucmB",
                 })}
               />
-            </div>
-            <img
+            </Stack>
+            <BottomBannerImage
               loading="lazy"
               decoding="async"
-              className="w-full overflow-hidden h-36 inset-x-0 absolute z-10 bottom-0"
               src="/assets/landing-page/NCMncncHusmc.webp"
             />
           </ContentSectionClassNameTitleSectionClassNameView>
@@ -612,7 +688,7 @@ export function LandingPage({
             className="group relative col-span-1 flex flex-col justify-between overflow-hidden rounded border bg-white transform-gpu @[1000px]:col-start-2 @[1000px]:col-end-2 @[1000px]:row-start-3 @[1000px]:row-end-5"
             contentSectionClassName="relative p-4 flex items-center justify-center overflow-hidden h-fit"
           >
-            <div className="w-full mx-auto aspect-square shrink-0">
+            <Stack fullWidth mx="auto" squareAspect noShrink>
               <img
                 loading="lazy"
                 decoding="async"
@@ -621,11 +697,10 @@ export function LandingPage({
                 })}
                 src="/assets/landing-page/voice-input-and-text-to-speech.webp"
               />
-            </div>
-            <img
+            </Stack>
+            <BottomBannerImage
               loading="lazy"
               decoding="async"
-              className="w-full overflow-hidden h-36 inset-x-0 absolute z-10 bottom-0"
               src="/assets/landing-page/NCMncncHusmc.webp"
             />
           </ContentSectionClassNameTitleSectionClassNameView>
@@ -640,13 +715,19 @@ export function LandingPage({
             className="group @[600px]:col-span-2 flex flex-col justify-between overflow-hidden rounded border bg-white transform-gpu @[1000px]:col-start-3 @[1000px]:col-end-3 @[1000px]:row-start-1 @[1000px]:row-end-4"
             contentSectionClassName="flex justify-center mx-auto w-full relative overflow-hidden h-fit"
           >
-            <div className="max-w-[450px] w-full mx-auto aspect-square shrink-0">
+            <Stack
+              className="max-w-[450px]"
+              fullWidth
+              mx="auto"
+              squareAspect
+              noShrink
+            >
               <img
                 loading="lazy"
                 decoding="async"
                 src="/assets/landing-page/interactive-canvas-editor-chatgpt.webp"
               />
-            </div>
+            </Stack>
             <TextColorsView
               text={_({
                 id: "Zty_IJ",
@@ -671,7 +752,13 @@ export function LandingPage({
             className="group relative col-span-1 flex flex-col justify-between overflow-hidden rounded border bg-white transform-gpu @[1000px]:col-start-3 @[1000px]:col-end-3 @[1000px]:row-start-4 @[1000px]:row-end-7"
             contentSectionClassName="flex justify-center mx-auto w-full relative overflow-hidden h-fit"
           >
-            <div className="max-w-[450px] w-full mx-auto aspect-square shrink-0">
+            <Stack
+              className="max-w-[450px]"
+              fullWidth
+              mx="auto"
+              squareAspect
+              noShrink
+            >
               <img
                 loading="lazy"
                 decoding="async"
@@ -680,11 +767,10 @@ export function LandingPage({
                 })}
                 src="/assets/landing-page/chat-with-documents.webp"
               />
-            </div>
-            <img
+            </Stack>
+            <BottomBannerImage
               loading="lazy"
               decoding="async"
-              className="w-full overflow-hidden h-36 inset-x-0 absolute z-10 bottom-0"
               src="/assets/landing-page/NCMncncHusmc.webp"
             />
           </ContentSectionClassNameTitleSectionClassNameView>
@@ -699,7 +785,13 @@ export function LandingPage({
             className="group relative col-span-1 flex flex-col justify-between overflow-hidden rounded border bg-white transform-gpu @[1000px]:col-start-2 @[1000px]:col-end-2 @[1000px]:row-start-5 @[1000px]:row-end-7"
             contentSectionClassName="flex justify-center mx-auto w-full relative overflow-hidden h-fit"
           >
-            <div className="max-w-[450px] w-full mx-auto aspect-square shrink-0">
+            <Stack
+              className="max-w-[450px]"
+              fullWidth
+              mx="auto"
+              squareAspect
+              noShrink
+            >
               <img
                 loading="lazy"
                 decoding="async"
@@ -708,11 +800,10 @@ export function LandingPage({
                 })}
                 src="/assets/landing-page/easily-manage-chats.webp"
               />
-            </div>
-            <img
+            </Stack>
+            <BottomBannerImage
               loading="lazy"
               decoding="async"
-              className="w-full overflow-hidden h-36 inset-x-0 absolute z-10 bottom-0"
               src="/assets/landing-page/NCMncncHusmc.webp"
             />
           </ContentSectionClassNameTitleSectionClassNameView>
@@ -729,22 +820,35 @@ export function LandingPage({
             })}
           <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
         </ThemedButton>
-      </div>
+      </Stack>
       <LandingSectionSpacer />
       <LandingTrustpilotReviewLink m={_} p={helper} ctaText={ctaText} />
       <LandingSectionSpacer />
-      <div className="px-4 sm:px-6 lg:px-8 mx-auto space-y-8">
-        <div className="mx-auto w-fit flex items-center justify-center gap-2 px-3 py-1 rounded-full ring-1 ring-slate-300 text-sm font-medium">
+      <Stack px="4" pxSm="6" pxLg="8" mx="auto" space="8">
+        <Stack
+          mx="auto"
+          fitWidth
+          layout="row"
+          align="center"
+          justify="center"
+          gap="2"
+          px="3"
+          py="1"
+          rounded="full"
+          className="ring-1 ring-slate-300"
+          textSize="sm"
+          weight="medium"
+        >
           <GradientDot />
           <Trans id="qbgW-C" />
-        </div>
+        </Stack>
         <_Viewf
           title={
             <ReactJsxRuntime.Fragment>
               <Trans
                 id="2GPk5C"
                 components={{
-                  0: <span className="inline-block" />,
+                  0: <Text inlineBlock />,
                 }}
               />
             </ReactJsxRuntime.Fragment>
@@ -817,19 +921,38 @@ export function LandingPage({
             },
           ]}
         />
-      </div>
+      </Stack>
       <LandingSectionSpacer />
-      <div className="space-y-10 mx-auto">
+      <Stack space="10" mx="auto">
         <h2 className="px-4 sm:px-6 lg:px-8 mx-auto text-center text-5xl sm:text-6xl font-semibold">
           <Trans
             id="s_zDAe"
             components={{
-              0: <span className="inline-block" />,
+              0: <Text inlineBlock />,
             }}
           />
         </h2>
-        <div className="px-4 sm:px-6 lg:px-8 w-full max-w-none xl:max-w-5xl mx-auto flex items-center justify-center">
-          <ul className="mx-auto w-fit sm:mx-0 sm:w-full grid grid-cols-2 md:grid-cols-4 gap-4">
+        <Stack
+          px="4"
+          pxSm="6"
+          pxLg="8"
+          fullWidth
+          className="max-w-none xl:max-w-5xl"
+          mx="auto"
+          layout="row"
+          align="center"
+          justify="center"
+        >
+          <Stack
+            as="ul"
+            mx="auto"
+            fitWidth
+            className="sm:mx-0 sm:w-full"
+            layout="grid"
+            columns="2"
+            columnsMd="4"
+            gap="4"
+          >
             {[
               {
                 text: _({
@@ -868,19 +991,28 @@ export function LandingPage({
                 icon: ShareIcon,
               },
             ].map((item, index) => (
-              <li
-                className="text-start md:text-center flex md:items-center md:justify-center gap-2 text-sm font-medium"
+              <Stack
+                as="li"
+                textAlign="start"
+                className="md:text-center"
+                layout="row"
+                extraClassName="md:items-center md:justify-center"
+                gap="2"
+                textSize="sm"
+                weight="medium"
                 key={index}
               >
                 <item.icon className="text-blue-600 w-4 h-4 shrink-0 md:w-5 md:h-5" />
-                <span className="sm:block hidden">{item.text}</span>
-                <Text as="span" block className="sm:hidden">
+                <Text className="sm:block" hidden>
+                  {item.text}
+                </Text>
+                <Text block className="sm:hidden">
                   {item.shorterText}
                 </Text>
-              </li>
+              </Stack>
             ))}
-          </ul>
-        </div>
+          </Stack>
+        </Stack>
         <WebSearchDemo />
         <ThemedButton
           data-element-id="landing-buy-license-button"
@@ -894,25 +1026,44 @@ export function LandingPage({
             })}
           <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
         </ThemedButton>
-      </div>
+      </Stack>
       <LandingSectionSpacer />
-      <div className="px-4 sm:px-6 lg:px-8 mx-auto space-y-10 max-w-6xl">
-        <div className="grid grid-cols-1 @[860px]:grid-cols-2 gap-10 sm:gap-16">
-          <Stack layout="column" gap="4">
-            <PillBadge>
+      <Stack
+        px="4"
+        pxSm="6"
+        pxLg="8"
+        mx="auto"
+        space="10"
+        className="max-w-6xl"
+      >
+        <Stack layout="grid" columns="1" columnsAt860="2" gap="10" gapSm="16">
+          <Stack gap="4" layout="column">
+            <Stack
+              fitWidth
+              layout="row"
+              align="center"
+              justify="center"
+              gap="2"
+              px="3"
+              py="1"
+              rounded="full"
+              className="ring-1 ring-slate-300"
+              textSize="sm"
+              weight="medium"
+            >
               <GradientDot />
               <Trans id="nKiOIS" />
-            </PillBadge>
+            </Stack>
             <Text
               as="h2"
-              weight="semibold"
               layout="start"
               className="text-5xl sm:text-6xl"
+              weight="semibold"
             >
               <Trans
                 id="WydMIq"
                 components={{
-                  0: <span className="inline-block" />,
+                  0: <Text inlineBlock />,
                 }}
               />
             </Text>
@@ -924,7 +1075,7 @@ export function LandingPage({
               />
             </div>
           </Stack>
-          <div className="flex flex-col gap-8 @[860px]:mt-16">
+          <Stack layout="column" gap="8" mtAt860="16">
             {[
               {
                 title: _({
@@ -954,7 +1105,7 @@ export function LandingPage({
                 }),
               },
             ].map((item, index) => (
-              <Stack layout="column" gap="1" className="text-start" key={index}>
+              <Stack textAlign="start" layout="column" gap="1" key={index}>
                 <item.icon className="text-slate-500 w-5 h-5 shrink-0" />
                 <h5 className="text-2xl sm:text-3xl font-medium">
                   {item.title}
@@ -962,8 +1113,8 @@ export function LandingPage({
                 <p className="text-slate-600">{item.description}</p>
               </Stack>
             ))}
-          </div>
-        </div>
+          </Stack>
+        </Stack>
         <ThemedButton
           data-element-id="landing-buy-license-button"
           data-element-key="security"
@@ -976,28 +1127,53 @@ export function LandingPage({
             })}
           <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
         </ThemedButton>
-      </div>
+      </Stack>
       <LandingSectionSpacer />
-      <div
+      <Stack
         id="home-customers-reviews"
-        className="px-4 sm:px-6 lg:px-8 mx-auto space-y-10 max-w-6xl"
+        px="4"
+        pxSm="6"
+        pxLg="8"
+        mx="auto"
+        space="10"
+        className="max-w-6xl"
       >
-        <Stack layout="column" gap="4" className="text-start">
-          <PillBadge>
+        <Stack textAlign="start" gap="4" layout="column">
+          <Stack
+            fitWidth
+            layout="row"
+            align="center"
+            justify="center"
+            gap="2"
+            px="3"
+            py="1"
+            rounded="full"
+            className="ring-1 ring-slate-300"
+            textSize="sm"
+            weight="medium"
+          >
             <GradientDot />
             <Trans id="VUZDlr" />
-          </PillBadge>
-          <div className="grid grid-cols-1 md:grid-cols-2 items-center justify-between gap-5 md:gap-10">
+          </Stack>
+          <Stack
+            layout="grid"
+            columns="1"
+            columnsMd="2"
+            align="center"
+            justify="between"
+            gap="5"
+            gapMd="10"
+          >
             <Stack space="2">
               <h2 className="text-5xl sm:text-6xl font-semibold">
                 <Trans id="43OfE5" />
               </h2>
-              <Text as="p" scale="base" className="text-slate-700">
+              <Text as="p" className="text-slate-700" scale="base">
                 <Trans id="xigP7E" />
               </Text>
             </Stack>
             <IncludeDarkModeView size="small" />
-          </div>
+          </Stack>
         </Stack>
         <TestimonialsCarousel />
         <ThemedButton
@@ -1012,7 +1188,7 @@ export function LandingPage({
             })}
           <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
         </ThemedButton>
-      </div>
+      </Stack>
       <LandingSectionSpacer />
       <_Viewb />
       {showFooter ? (
@@ -1044,7 +1220,15 @@ export function LandingPage({
             <div className="fixed inset-0 bg-black bg-opacity-60 transition-opacity" />
           </TransitionChild>
           <div className="@container antialiased fixed inset-0">
-            <div className="text-slate-900 flex items-end justify-center text-center sm:items-center sm:p-0">
+            <Stack
+              className="text-slate-900"
+              layout="row"
+              align="end"
+              justify="center"
+              textAlign="center"
+              extraClassName="sm:items-center"
+              paddingSm="0"
+            >
               <TransitionChild
                 as={React.Fragment}
                 enter="ease-out duration-700"
@@ -1078,7 +1262,7 @@ export function LandingPage({
                   </ScrollAreaScrollbar>
                 </Root>
               </TransitionChild>
-            </div>
+            </Stack>
           </div>
         </Dialog>
       </Transition>

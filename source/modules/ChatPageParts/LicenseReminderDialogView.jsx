@@ -6,7 +6,6 @@ import { Trans } from "@lingui/react";
 import { LicensePricing } from "./LicensePricing.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
 export function LicenseReminderDialogView({
   open,
   setOpen,
@@ -38,47 +37,33 @@ export function LicenseReminderDialogView({
         <Text as="h2" scale="xl" weight="bold">
           <Trans id="SXr4Up" />
         </Text>
-        <p className=" my-2">
+        <Text as="p" my="2">
           <Trans
             id="Ny0rdk"
             components={{
-              0: <Text as="span" tone="error" />,
+              0: <Text tone="error" />,
               1: <b />,
             }}
           />
-        </p>
-        <Text as="p" scale="sm" className="my-4">
+        </Text>
+        <Text as="p" my="4" scale="sm">
           <b>
             <Trans
               id="iUALO0"
               components={{
-                0: <Text as="span" tone="error" />,
+                0: <Text tone="error" />,
               }}
             />
           </b>
         </Text>
-        <Stack
-          layout="row"
-          align="center"
-          justify="center"
-          className="mt-4 space-x-2"
-        >
-          <Button
+        <Stack mt="4" layout="row" align="center" justify="center" spaceX="2">
+          <button
             data-element-id="license-reminder-later-button"
             onClick={() => {
               setOpen(false);
             }}
             disabled={count > 0}
-            variant="field"
-            rounded="md"
-            weight="medium"
-            layout="inlineRow"
-            gap="space1"
-            focusRing
-            scale="sm"
-            padding="md"
-            border
-            className="shadow border-gray-200 dark:border-gray-700"
+            className="inline-flex items-center px-4 py-2 text-sm font-medium rounded-md text-gray-800 dark:text-zinc-100 dark:disabled:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:text-gray-400 border shadow border-gray-200 dark:border-gray-700"
           >
             <span>
               <Trans
@@ -88,7 +73,7 @@ export function LicenseReminderDialogView({
                 }}
               />
             </span>
-          </Button>
+          </button>
         </Stack>
       </div>
       <LicensePricing

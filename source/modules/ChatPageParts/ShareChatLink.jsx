@@ -19,7 +19,7 @@ import { ShareFineTuneCopyButtonView } from "./ShareFineTuneCopyButtonView.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { PrimaryButton } from "../components/common/PrimaryButton.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
 export function ShareChatLink({
   chatID,
@@ -154,81 +154,57 @@ export function ShareChatLink({
       ) : (
         <div>
           {isDisabled ? (
-            <div className="mt-2">
+            <Stack mt="2">
               <FeatureUpgradeNotice />
-            </div>
+            </Stack>
           ) : (
-            <Stack textAlign="center" weight="semibold" className="text-lg">
+            <Stack textSize="lg" weight="semibold" textAlign="center">
               <Trans id="D0hPsf" />
             </Stack>
           )}
-          <div className="my-4">
-            <Stack layout="grid" align="center" gap="4" className="grid-cols-2">
+          <Stack my="4">
+            <Stack layout="grid" columns="2" gap="4" align="center">
               <Stack layout="row" align="center" justify="end">
-                <Button
+                <PrimaryButton
                   data-element-id="share-chat-secret-link-button"
                   disabled={isDisabled}
                   onClick={() => setText("typingmind")}
-                  variant="primary"
-                  rounded="md"
-                  weight="medium"
-                  layout="inlineRow"
-                  gap="space1"
-                  focusRing
-                  scale="sm"
-                  padding="md"
                 >
                   <CloudIcon className="h-5 w-5" />
                   <span>
                     <Trans id="WNypG5" />
                   </span>
-                </Button>
+                </PrimaryButton>
               </Stack>
               <div>
                 <Trans id="qedMtm" />
               </div>
               <Stack layout="row" align="center" justify="end">
-                <Button
+                <PrimaryButton
                   data-element-id="share-chat-markdown-button"
                   disabled={isDisabled}
                   onClick={() => setText("text")}
-                  variant="primary"
-                  rounded="md"
-                  weight="medium"
-                  layout="inlineRow"
-                  gap="space1"
-                  focusRing
-                  scale="sm"
-                  padding="md"
                 >
                   <DocumentTextIcon className="h-5 w-5" />
                   <span>
                     <Trans id="yJvxHg" />
                   </span>
-                </Button>
+                </PrimaryButton>
               </Stack>
               <div>
                 <Trans id="TwWdwu" />
               </div>
               <Stack layout="row" align="center" justify="end">
-                <Button
+                <PrimaryButton
                   data-element-id="share-chat-json-button"
                   disabled={isDisabled}
                   onClick={() => setText("json-fine-tune")}
-                  variant="primary"
-                  rounded="md"
-                  weight="medium"
-                  layout="inlineRow"
-                  gap="space1"
-                  focusRing
-                  scale="sm"
-                  padding="md"
                 >
                   <JsonFileIcon className="h-5 w-5" />
                   <span>
                     <Trans id="B2Zb_F" />
                   </span>
-                </Button>
+                </PrimaryButton>
               </Stack>
               <div>
                 <Trans
@@ -240,32 +216,25 @@ export function ShareChatLink({
                         href="https://platform.openai.com/docs/guides/fine-tuning/fine-tuning-examples"
                         target="_blank"
                         rel="noopener noreferrer"
-                        variant="link"
                         weight="semibold"
+                        className="text-blue-500"
+                        variant="hoverUnderline"
                       />
                     ),
                   }}
                 />
               </div>
               <Stack layout="row" align="center" justify="end">
-                <Button
+                <PrimaryButton
                   data-element-id="share-chat-html-button"
                   disabled={isDisabled}
                   onClick={() => setText("html")}
-                  variant="primary"
-                  rounded="md"
-                  weight="medium"
-                  layout="inlineRow"
-                  gap="space1"
-                  focusRing
-                  scale="sm"
-                  padding="md"
                 >
                   <DocumentTextIcon className="h-5 w-5" />
                   <span>
                     <Trans id="94nlq2" />
                   </span>
-                </Button>
+                </PrimaryButton>
               </Stack>
               <div>
                 <Trans id="5zYChD" />
@@ -273,24 +242,16 @@ export function ShareChatLink({
               {!IS_TYPINGMIND_MAC_APP && (
                 <ReactJsxRuntime.Fragment>
                   <Stack layout="row" align="center" justify="end">
-                    <Button
+                    <PrimaryButton
                       data-element-id="share-chat-print-button"
                       disabled={isDisabled}
                       onClick={onPrint}
-                      variant="primary"
-                      rounded="md"
-                      weight="medium"
-                      layout="inlineRow"
-                      gap="space1"
-                      focusRing
-                      scale="sm"
-                      padding="md"
                     >
                       <PdfFileIcon className="h-5 w-5" />
                       <span>
                         <Trans id="R3vQ4L" />
                       </span>
-                    </Button>
+                    </PrimaryButton>
                   </Stack>
                   <div>
                     <Trans id="8AUk5H" />
@@ -298,7 +259,7 @@ export function ShareChatLink({
                 </ReactJsxRuntime.Fragment>
               )}
             </Stack>
-          </div>
+          </Stack>
         </div>
       )}
     </div>

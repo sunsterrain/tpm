@@ -33,12 +33,14 @@ export const PluginsGithubImportFormView = ({ onSuccess }) => {
       }
     };
   return (
-    <form
+    <Stack
+      as="form"
       data-element-id="plugins-github-import-form"
       onSubmit={handleSubmit}
-      className="mt-2 space-y-2"
+      mt="2"
+      space="2"
     >
-      <Stack layout="column" gap="2" className="sm:flex-row sm:items-center">
+      <Stack layout="column" responsiveRow className="sm:items-center" gap="2">
         <StyledTextInput
           data-element-id="plugin-url-input"
           name="url"
@@ -64,6 +66,6 @@ export const PluginsGithubImportFormView = ({ onSuccess }) => {
         </ThemedButton>
       </Stack>
       {text ? <div className={ERROR_NOTICE_CLASS}>{text}</div> : null}
-    </form>
+    </Stack>
   );
 };

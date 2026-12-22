@@ -12,9 +12,12 @@ import JsCookieJsCookie from "js-cookie";
 import * as React from "react";
 import { SEARCH_KB_PLUGIN_ID } from "./state/ApplicationConstants.jsx";
 import { resolveApiOrigin } from "./ChatUtilities.jsx";
+import { ScreenScroller } from "./components/common/ScreenScroller.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { Text } from "./components/ui/Text.jsx";
+import { RedBlock } from "./components/common/RedBlock.jsx";
 import { TextLink } from "./components/ui/TextLink.jsx";
+import { IndentedStack } from "./components/common/IndentedStack.jsx";
 let FilesApi;
 let messageFWsBTs = {
   id: "fWsBTs",
@@ -60,15 +63,17 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
     }
   };
   return (
-    <div className="h-screen overflow-y-auto">
-      <Stack layout="column" fullWidth className="h-full">
+    <ScreenScroller>
+      <Stack fullWidth fullHeight layout="column">
         <Stack
-          layout="column"
+          padding="6"
+          layout="row"
+          responsiveRow
+          className="flex-col"
           align="start"
           justify="between"
           gap="2"
           fullWidth
-          className="p-6 sm:flex-row"
         >
           <div>
             <Text as="h2" scale="xl3" weight="bold" layout="rowStart" gap="2">
@@ -76,9 +81,9 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                 <Trans id="yWH3P0" />{" "}
               </span>
             </Text>
-            <div className="text-gray-500 text-sm mt-2">
+            <Stack className="text-gray-500" textSize="sm" mt="2">
               <Trans id="qgyLhK" />
-            </div>
+            </Stack>
           </div>
           <ThemedButton
             data-element-id="kb-files-guide-button"
@@ -100,37 +105,42 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
               />
             ) : (
               <Stack
+                fullWidth
+                fullHeight
                 layout="row"
                 align="center"
                 justify="center"
-                fullWidth
-                className="h-full"
               >
                 {flag ? <LoadingSpinner /> : null}
-                {state ? <div className="text-red-500">{state}</div> : null}
+                {state ? <RedBlock>{state}</RedBlock> : null}
               </Stack>
             )}
           </ReactJsxRuntime.Fragment>
         ) : (
           <Stack
-            layout="column"
+            layout="row"
             align="center"
             justify="center"
-            className="flex-grow"
+            className="flex-grow flex-col"
           >
             <img
               src="/assets/kb-connections-small.png"
               className="w-full max-w-[467px] aspect-[895/467]"
             />
-            <div className="max-w-xl mx-auto text-center text-sm">
-              <div className="my-4 text-gray-500 space-y-2">
+            <Stack
+              className="max-w-xl"
+              mx="auto"
+              textAlign="center"
+              textSize="sm"
+            >
+              <Stack my="4" className="text-gray-500" space="2">
                 <div>
                   <Trans id="XviHNU" />
                 </div>
-              </div>
-              <div className="my-4 mb-2 text-sm font-medium">
+              </Stack>
+              <Stack my="4" mb="2" textSize="sm" weight="medium">
                 <Trans id="Oal4RA" />
-              </div>
+              </Stack>
               <ThemedButton
                 data-element-id="kb-files-enable-cloud-button"
                 onClick={onLoginCloudSync}
@@ -140,11 +150,12 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                   <Trans id="CYhTmg" />
                 </span>
               </ThemedButton>
-              <div className="text-sm text-gray-500 my-4">
+              <Stack textSize="sm" className="text-gray-500" my="4">
                 <TextLink
                   data-element-id="kb-files-docs-link"
                   href="https://docs.typingmind.com/knowledge-base-(rag)"
-                  variant="link"
+                  className="text-blue-500"
+                  variant="hoverUnderline"
                   weight="semibold"
                   target="_blank"
                 >
@@ -152,8 +163,8 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                   {"→ "}
                   <Trans id="BpKSYw" />
                 </TextLink>
-              </div>
-            </div>
+              </Stack>
+            </Stack>
           </Stack>
         )}
       </Stack>
@@ -164,11 +175,11 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
         showCloseButton={false}
         wide={true}
       >
-        <div className="@container antialiased space-y-5 sm:space-y-7">
+        <Stack container antialiased space="5" spaceSm="7">
           <Stack textAlign="center" weight="semibold" className="text-2xl">
             <Trans id="8AULTO" />
           </Stack>
-          <div className="text-base space-y-2">
+          <Stack textSize="base" space="2">
             <Stack layout="row" align="center" gap="2">
               <div className="h-fit bg-blue-600 text-white p-1.5 rounded-full">
                 <OpenBookIcon className="w-4 h-4" />
@@ -177,7 +188,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                 <Trans id="QTYFtz" />
               </Text>
             </Stack>
-            <div className="ms-9 space-y-2">
+            <IndentedStack>
               <p>
                 <Trans id="FPqUH0" />
               </p>
@@ -190,9 +201,9 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                   })}
                 />
               </div>
-            </div>
-          </div>
-          <div className="text-base space-y-2">
+            </IndentedStack>
+          </Stack>
+          <Stack textSize="base" space="2">
             <Stack layout="row" align="center" gap="2">
               <div className="h-fit bg-blue-600 text-white p-1.5 rounded-full">
                 <ChatbotIcon className="w-4 h-4" />
@@ -201,7 +212,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                 <Trans id="QP1jA8" />
               </Text>
             </Stack>
-            <div className="ms-9 space-y-2">
+            <IndentedStack>
               <ul className="list-disc space-y-2 ms-4">
                 {[
                   i18n._({
@@ -217,9 +228,20 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-            </div>
-          </div>
-          <div className="border-t border-slate-200 dark:border-slate-700 pt-5 sm:pt-7 text-center flex flex-col items-center justify-center gap-2 sm:gap-4">
+            </IndentedStack>
+          </Stack>
+          <Stack
+            borderTop
+            className="border-slate-200 dark:border-slate-700"
+            pt="5"
+            extraClassName="sm:pt-7"
+            textAlign="center"
+            layout="column"
+            align="center"
+            justify="center"
+            gap="2"
+            gapSm="4"
+          >
             <ThemedButton
               data-element-id="kb-files-guide-agents-button"
               onClick={goToAgentPage}
@@ -228,19 +250,19 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                 <Trans id="ItbKtc" />
               </span>
             </ThemedButton>
-            <TextLink
+            <a
               data-element-id="kb-files-guide-docs-link"
               href="https://docs.typingmind.com/knowledge-base-(rag)"
-              variant="linkAuto"
+              className="text-blue-600 hover:underline dark:text-blue-500"
               target="_blank"
             >
               <Trans id="BpKSYw" />
               {" →"}
-            </TextLink>
-          </div>
-        </div>
+            </a>
+          </Stack>
+        </Stack>
       </AppDialog>
-    </div>
+    </ScreenScroller>
   );
 }
 FilesApi = {

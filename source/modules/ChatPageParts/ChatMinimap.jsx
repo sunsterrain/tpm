@@ -16,7 +16,6 @@ import { Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Field } from "../components/ui/Field.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function ChatMinimap({
@@ -124,14 +123,10 @@ export function ChatMinimap({
             onRegenerateTitleClicked={onRegenerateTitleClicked}
           />
         </Stack>
-        <div className="px-2 py-1">
-          <Field
-            as="input"
+        <Stack px="2" py="1">
+          <input
             data-element-id="search-input"
-            variant="outlined"
-            scale="wide"
-            rounded="lg"
-            layout="none"
+            className="w-full border border-gray-300 dark:border-gray-700 rounded-lg px-2 py-2 focus:outline-none focus:border-blue-500 dark:focus:border-blue-500 dark:bg-zinc-800 text-base md:text-sm"
             type="search"
             placeholder={i18n._({
               id: "BWF1kC",
@@ -148,18 +143,29 @@ export function ChatMinimap({
             }}
             autoFocus={true}
           />
-        </div>
-        <div
+        </Stack>
+        <Stack
           data-element-id="chat-minimap-content"
-          className="py-1 -mb-1 overflow-auto custom-scrollbar"
+          py="1"
+          className="-mb-1"
+          overflow="auto"
+          scrollbar
           style={{
             maxHeight: "400px",
           }}
         >
           {0 === items.length ? (
-            <div className="text-center text-slate-500 dark:text-slate-400 px-4 pb-4 pt-1 italic text-sm">
+            <Stack
+              textAlign="center"
+              className="text-slate-500 dark:text-slate-400"
+              px="4"
+              pb="4"
+              pt="1"
+              extraClassName="italic"
+              textSize="sm"
+            >
               <Trans id="NaaEPI" />{" "}
-            </div>
+            </Stack>
           ) : (
             items.map((item) => (
               <LazyRenderContainer
@@ -170,15 +176,16 @@ export function ChatMinimap({
                 <Button
                   data-element-id="chat-minimap-message-button"
                   data-element-key={item.uuid}
+                  className="text-slate-700 dark:text-slate-100 hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/20 dark:hover:bg-white/20 active:bg-slate-900/25 dark:active:bg-white/25"
                   rounded="tenPx"
-                  layout="row"
+                  extraClassName="gap-x-2"
                   fullWidth
-                  scale="sm"
-                  padding="iconMd"
                   align="start"
+                  layout="row"
+                  padding="iconMd"
+                  scale="sm"
                   cursor="pointer"
                   truncate
-                  className="text-slate-700 dark:text-slate-100 hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/20 dark:hover:bg-white/20 active:bg-slate-900/25 dark:active:bg-white/25 gap-x-2"
                   onClick={() => {
                     onMessageSelected(item.uuid);
                     window.matchMedia("(max-width: 640px)").matches &&
@@ -186,7 +193,15 @@ export function ChatMinimap({
                   }}
                   type="button"
                 >
-                  <div className="flex items-center justify-center rounded-full overflow-hidden shrink-0 w-6 h-6 bg-slate-200 text-slate-500">
+                  <Stack
+                    layout="row"
+                    align="center"
+                    justify="center"
+                    rounded="full"
+                    overflow="hidden"
+                    noShrink
+                    className="w-6 h-6 bg-slate-200 text-slate-500"
+                  >
                     {"user" === item.role ? (
                       userProfilePicURL ? (
                         <img
@@ -213,17 +228,17 @@ export function ChatMinimap({
                         }
                       />
                     )}
-                  </div>
-                  <p className="min-w-0 truncate grow">
+                  </Stack>
+                  <Text as="p" minZero truncate className="grow">
                     {item.highlightedContent}
-                  </p>
+                  </Text>
                   {item.updatedAt || item.createdAt ? (
                     <Text
-                      as="span"
-                      scale="xs"
-                      layout="row"
                       noShrink
-                      className="self-stretch justify-center"
+                      scale="xs"
+                      className="self-stretch"
+                      layout="row"
+                      extraClassName="justify-center"
                       data-tooltip-id="global"
                       data-tooltip-content={formatLocalizedDate(
                         new Date(item.updatedAt || item.createdAt),
@@ -240,7 +255,7 @@ export function ChatMinimap({
               </LazyRenderContainer>
             ))
           )}
-        </div>
+        </Stack>
       </div>
     </div>
   );

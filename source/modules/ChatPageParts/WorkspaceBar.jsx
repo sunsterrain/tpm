@@ -32,6 +32,7 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { ChatBubbleIcon } from "./ChatBubbleIcon.jsx";
 import { ChangelogButton } from "./ChangelogButton.jsx";
 import { WorkspaceProfileButtonView } from "./WorkspaceProfileButtonView.jsx";
+import { CoverImage } from "../components/common/CoverImage.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 export function WorkspaceBar({
   onNewChatRequested,
@@ -175,7 +176,7 @@ export function WorkspaceBar({
               {"chat" === currentTab ? (
                 <span className="rounded-lg overflow-hidden w-7 h-7 flex-shrink-0 group-hover:hidden">
                   {hostConfig.logoURL ? (
-                    <img
+                    <CoverImage
                       src={
                         (isDarkMode && hostConfig.darkLogoURL) ||
                         hostConfig.logoURL ||
@@ -183,14 +184,9 @@ export function WorkspaceBar({
                       }
                       alt={hostConfig.brand}
                       data-element-id="brand-icon"
-                      className="w-full h-full object-cover"
                     />
                   ) : (
-                    <img
-                      src="/logo.png"
-                      alt="TypingMind"
-                      className="w-full h-full object-cover"
-                    />
+                    <CoverImage src="/logo.png" alt="TypingMind" />
                   )}
                 </span>
               ) : null}
@@ -344,9 +340,9 @@ export function WorkspaceBar({
       </div>
       <Stack
         layout="row"
+        noShrink
         align="center"
         gap="1"
-        noShrink
         className="md:flex-col"
       >
         <ChangelogButton

@@ -19,11 +19,11 @@ export function ProviderSettingsFieldToggleView({
     value = (
       <FieldLabel
         htmlFor={amount}
-        tone="strong"
+        className="antialiased"
         scale="sm"
         weight="semibold"
         leading="5"
-        className="antialiased"
+        extraClassName="text-slate-900 dark:text-white"
       >
         {handleI18nText({
           i18n,
@@ -32,7 +32,7 @@ export function ProviderSettingsFieldToggleView({
       </FieldLabel>
     ),
     value2 = setting.description ? (
-      <Text as="p" tone="body" scale="xs" className="leading-5">
+      <Text as="p" scale="xs" className="leading-5" tone="body">
         {handleI18nText({
           i18n,
           text: setting.description,
@@ -44,7 +44,7 @@ export function ProviderSettingsFieldToggleView({
       "boolean" == typeof savedValue ? savedValue : !!setting.defaultValue;
     return (
       <Stack layout="row" align="center" gap="3">
-        <Stack layout="column" grow>
+        <Stack layout="row" grow className="flex-col">
           {value}
           {value2}
         </Stack>

@@ -8,6 +8,8 @@ import {
 } from "../ui/AccountFormStyles.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { TermLabel } from "../components/common/TermLabel.jsx";
+import { TermValue } from "../components/common/TermValue.jsx";
 let options = {
   year: "numeric",
   month: "short",
@@ -43,11 +45,11 @@ function PasskeyManagement({
         id: "YjvhJv",
       }));
   return (
-    <div data-element-id="user-security-passkeys" className="py-3">
-      <dt className="font-medium text-slate-900 dark:text-white">
+    <Stack data-element-id="user-security-passkeys" py="3">
+      <TermLabel>
         <Trans id="UZKLEA" />
-      </dt>
-      <dd className="text-slate-600 dark:text-slate-400">
+      </TermLabel>
+      <TermValue>
         {matches2 ? (
           <p>
             <Trans id="tEyAdG" />
@@ -59,13 +61,19 @@ function PasskeyManagement({
             className="divide-y divide-slate-200 dark:divide-white/10"
           >
             {items.map((item) => (
-              <li
+              <Stack
+                as="li"
                 data-element-id="user-security-passkey-item"
                 data-element-key={item.id}
-                className="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+                layout="column"
+                gap="1"
+                py="2.5"
+                responsiveRow
+                className="sm:items-center sm:justify-between"
+                gapSm="4"
                 key={item.id}
               >
-                <Stack grow minZero>
+                <Stack minZero grow>
                   <div
                     title={item.name}
                     className="line-clamp-2 break-words text-slate-900 dark:text-white"
@@ -110,7 +118,7 @@ function PasskeyManagement({
                     </div>
                   )}
                 </Stack>
-                <Stack layout="row" align="center" gap="4" noShrink>
+                <Stack layout="row" noShrink align="center" gap="4">
                   <button
                     type="button"
                     data-element-id="user-security-passkey-rename-button"
@@ -150,7 +158,7 @@ function PasskeyManagement({
                     </button>
                   ) : null}
                 </Stack>
-              </li>
+              </Stack>
             ))}
           </ul>
         ) : null}
@@ -175,8 +183,8 @@ function PasskeyManagement({
             <Trans id="Oa4IM-" />
           </button>
         )}
-      </dd>
-    </div>
+      </TermValue>
+    </Stack>
   );
 }
 export { PasskeyManagement };

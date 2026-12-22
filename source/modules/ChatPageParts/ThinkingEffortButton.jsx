@@ -14,6 +14,7 @@ import {
 import { EffortView } from "./EffortView.jsx";
 import * as React from "react";
 import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function ThinkingEffortButton({
   thinkingOptions,
   supportedReasoningEfforts,
@@ -48,7 +49,7 @@ export function ThinkingEffortButton({
         id: "aXYSXE",
       })}
     >
-      <Text as="span" srOnly>
+      <Text srOnly>
         <Trans id="mQepIa" />
       </Text>
       <RadialIndicatorIcon className="w-5 h-5 flex-shrink-0" />
@@ -71,7 +72,7 @@ export function ThinkingEffortButton({
           id: "aXYSXE",
         })}
       >
-        <Text as="span" srOnly>
+        <Text srOnly>
           <Trans id="9B5tBr" />
         </Text>
         <LightbulbIcon className="w-5 h-5 flex-shrink-0" />
@@ -90,17 +91,16 @@ export function ThinkingEffortButton({
           anchor="bottom start"
           className="z-[70] rounded-xl bg-white dark:bg-[--main-dark-popup-color] shadow-lg ring-1 ring-slate-200 dark:ring-white/[15%] p-2 focus:outline-none"
         >
-          <div className="px-2 py-1.5 mb-1">
+          <Stack px="2" py="1.5" mb="1">
             <Text
-              as="span"
+              weight="semibold"
               tone="soft"
               scale="xs"
-              weight="semibold"
               className="uppercase tracking-wide"
             >
               <Trans id="UTt_Ta" />
             </Text>
-          </div>
+          </Stack>
           {items.map((item) => (
             <MenuItem key={item.value}>
               <button

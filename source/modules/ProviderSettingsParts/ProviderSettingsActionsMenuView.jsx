@@ -39,7 +39,7 @@ export function ProviderSettingsActionsMenuView({
         className={secretEditButtonClasses}
         disabled={disabled}
       >
-        <Text as="span" srOnly>
+        <Text srOnly>
           <Trans id="cMq8Ah" />
         </Text>
         <MoreVerticalIcon className="w-5 h-5" />

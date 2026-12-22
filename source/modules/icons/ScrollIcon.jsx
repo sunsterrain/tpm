@@ -1,4 +1,5 @@
 import "react/jsx-runtime";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function ScrollIcon({
   className = "",
   width = "18px",
@@ -6,12 +7,11 @@ export function ScrollIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g
@@ -27,6 +27,6 @@ export function ScrollIcon({
         <line x1="7.5" y1="5.75" x2="11.5" y2="5.75" />
         <line x1="7.5" y1="8.75" x2="11.5" y2="8.75" />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }

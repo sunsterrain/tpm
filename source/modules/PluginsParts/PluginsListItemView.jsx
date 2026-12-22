@@ -3,6 +3,7 @@ import "../Plugins.jsx";
 import { hasRequiredPluginSettings } from "../ChatUtilities.jsx";
 import { PluginIcon } from "../plugins/PluginIcon.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { GreenBulletDot } from "../components/common/GreenBulletDot.jsx";
 export function PluginsListItemView({
   plugin,
   isEditMode,
@@ -49,21 +50,16 @@ export function PluginsListItemView({
         </span>
       ) : null}
       <Text
-        as="span"
-        layout="rowStart"
+        flex
+        className="flex-row items-center justify-start"
         gap="2"
-        className="flex-row min-w-0 flex-1"
+        minZero
+        grow
       >
         <span className="flex items-center justify-center w-4 h-4 text-base flex-shrink-0">
           <PluginIcon plugin={plugin} />
         </span>
-        <Text
-          as="span"
-          tone="strong"
-          scale="sm"
-          truncate
-          className="transition-colors"
-        >
+        <Text scale="sm" tone="strong" className="transition-colors" truncate>
           {plugin.title}
         </Text>
       </Text>
@@ -71,7 +67,7 @@ export function PluginsListItemView({
         plugin.mcpHttpPlugin ? (
           getMCPConnectionByPluginID(plugin.id)?.status === "MCP_CONNECTED" ||
           "PLUGIN_TYPE_PROVIDER_TOOL" === plugin.pluginType ? (
-            <span className="w-2 h-2 bg-green-600 dark:bg-green-500 rounded-full shrink-0" />
+            <GreenBulletDot />
           ) : (
             <span className="w-2 h-2 bg-orange-500 rounded-full shrink-0" />
           )
@@ -79,7 +75,7 @@ export function PluginsListItemView({
           hasRequiredPluginSettings(plugin, {
             userPluginSettings,
           }) ? (
-          <span className="w-2 h-2 bg-green-600 dark:bg-green-500 rounded-full shrink-0" />
+          <GreenBulletDot />
         ) : (
           <span className="w-2 h-2 bg-red-500 rounded-full shrink-0" />
         )

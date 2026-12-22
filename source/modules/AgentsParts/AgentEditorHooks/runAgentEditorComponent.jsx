@@ -2,8 +2,8 @@ import { LabeledToggleSwitch } from "../../ui/LabeledToggleSwitch.jsx";
 import { PluginIcon } from "../../plugins/PluginIcon.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { SpacedDisclosure } from "../../components/common/SpacedDisclosure.jsx";
 import { AgentsView2 } from "../../Agents.jsx";
-import { PaddedColumn5 } from "../../components/common/PaddedColumn5.jsx";
 export function runAgentEditorComponent({ setState12, state12 }) {
   let Component = (props) => {
     let state12Entry = state12[props.id],
@@ -52,10 +52,10 @@ export function runAgentEditorComponent({ setState12, state12 }) {
         <div className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
           {title}
           <Text
-            as="span"
-            tone="faintGray"
+            className="ms-1"
             weight="medium"
-            className="ms-1 normal-case tracking-normal"
+            extraClassName="normal-case tracking-normal"
+            tone="faintGray"
           >
             ({plugins.length})
           </Text>
@@ -72,11 +72,10 @@ export function runAgentEditorComponent({ setState12, state12 }) {
     isOpenByDefault = false,
     indicator = () => null,
   }) => (
-    <details
+    <SpacedDisclosure
       data-element-id="agents-editor-section-item"
       data-element-key={sectionCode}
       open={isOpenByDefault}
-      className="group no-marker space-y-2"
     >
       <summary
         data-element-id="agents-editor-section-button"
@@ -88,16 +87,18 @@ export function runAgentEditorComponent({ setState12, state12 }) {
         <AgentsView2 className="h-4 w-4 text-gray-700 dark:text-gray-200 transition-all group-open:rotate-90 rtl:-scale-x-100 rtl:group-open:-rotate-90" />
         {title}
         {isRequiredSection ? (
-          <Text as="span" tone="error" scale="sm">
+          <Text tone="error" scale="sm">
             *
           </Text>
         ) : null}
         {indicator ? indicator() : null}
       </summary>
       <div className="ps-7 pe-2">
-        <PaddedColumn5>{children}</PaddedColumn5>
+        <Stack pb="5" layout="column" gap="5">
+          {children}
+        </Stack>
       </div>
-    </details>
+    </SpacedDisclosure>
   );
   return {
     Component2,

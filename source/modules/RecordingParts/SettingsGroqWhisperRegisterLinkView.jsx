@@ -9,11 +9,15 @@ import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { RedSmallBlock } from "../components/common/RedSmallBlock.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
-import { Field } from "../components/ui/Field.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { DarkTextInput } from "../components/common/DarkTextInput.jsx";
+import { PrimaryButtonNoShrink } from "../components/common/PrimaryButtonNoShrink.jsx";
+import { RedSmallNote } from "../components/common/RedSmallNote.jsx";
+import { GreenSmallBlock } from "../components/common/GreenSmallBlock.jsx";
+import { TrailingLinkButton } from "../components/common/TrailingLinkButton.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function SettingsGroqWhisperRegisterLinkView() {
   let { i18n } = useLingui(),
@@ -64,9 +68,9 @@ export function SettingsGroqWhisperRegisterLinkView() {
     <ReactJsxRuntime.Fragment>
       {groqAPIKey2 ||
       chatRuntimeContext.serverHostConfig?.hasGroqAPIKey ? null : (
-        <div className="text-sm text-red-500">
+        <RedSmallBlock>
           <Trans id="ve-NlK" />
-        </div>
+        </RedSmallBlock>
       )}
       {!chatRuntimeContext.serverHostConfig?.hasGroqAPIKey && (
         <Stack space="2">
@@ -80,80 +84,61 @@ export function SettingsGroqWhisperRegisterLinkView() {
               href="https://console.groq.com/keys"
               target="_blank"
               rel="noopener noreferrer"
-              variant="link"
+              className="text-blue-500"
+              variant="hoverUnderline"
             >
               <Trans id="JhXfkQ" />
             </TextLink>
             )
           </FieldLabel>
           <Stack layout="row" align="center" justify="center" gap="2">
-            <Field
-              as="input"
+            <DarkTextInput
               data-element-id="settings-groq-whisper-api-key-input"
               type="password"
               disabled={isDisabled}
               placeholder="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-              variant="raised"
-              scale="field"
-              rounded="md"
-              layout="none"
               autoComplete="off"
               value={groqAPIKey2}
               onChange={(event) => setGroqAPIKey2(event.target.value)}
             />
-            <Button
+            <PrimaryButtonNoShrink
               data-element-id="settings-groq-whisper-check-key-button"
               onClick={() => callback()}
               type="submit"
               disabled={isDisabled}
-              variant="primary"
-              rounded="md"
-              weight="medium"
-              layout="inlineRow"
-              gap="2"
-              focusRing
-              scale="sm"
-              padding="md"
-              className="flex-shrink-0"
             >
               <span>
                 <Trans id="hlKjs_" />
               </span>
-            </Button>
+            </PrimaryButtonNoShrink>
           </Stack>
-          {state ? <div className="text-red-500 text-sm">{state}</div> : null}
+          {state ? <RedSmallNote>{state}</RedSmallNote> : null}
           {state2 ? (
-            <div className="text-green-500 text-sm">
+            <GreenSmallBlock>
               <Trans id="eDPfNj" />
-            </div>
+            </GreenSmallBlock>
           ) : null}
-          <div className="text-xs text-gray-500 my-4">
+          <Stack textSize="xs" className="text-gray-500" my="4">
             <Trans id="YCZmv6" />
-          </div>
+          </Stack>
         </Stack>
       )}
-      <button
+      <TrailingLinkButton
         data-element-id="settings-groq-whisper-advanced-button"
-        className="text-blue-500 ms-auto block"
         onClick={() => setFlag(!flag)}
       >
         {flag ? <Trans id="9aHqty" /> : <Trans id="PUO6ed" />}
-      </button>
+      </TrailingLinkButton>
       {flag && (
         <ReactJsxRuntime.Fragment>
           <Stack space="2">
             <FieldLabel weight="semibold" fixed>
               <Trans id="-bBKUL" />
             </FieldLabel>
-            <Field
-              as="select"
+            <select
               data-element-id="settings-groq-whisper-model-select"
               id="groq-whisper-models"
-              variant="ringGray"
-              scale="selectCompact"
-              rounded="md"
-              layout="borderless"
-              className="border-gray-300"
+              className="block w-full rounded-md border-0 border-gray-300 py-1.5 ps-3 pe-10 text-gray-900 dark:text-white dark:bg-zinc-700 ring-1 ring-inset ring-gray-300 dark:ring-gray-500 dark:focus:ring-blue-600 focus:ring-2 focus:ring-blue-600 sm:text-sm sm:leading-6"
               value={groqWhisperModel2}
               onChange={(event) => setGroqWhisperModel2(event.target.value)}
             >
@@ -161,28 +146,23 @@ export function SettingsGroqWhisperRegisterLinkView() {
               <option value="distil-whisper-large-v3-en">
                 Distil-Whisper English
               </option>
-            </Field>
+            </select>
           </Stack>
-          <div className="space-y-2 pb-2">
+          <Stack space="2" pb="2">
             <FieldLabel weight="semibold" fixed>
               <Trans id="YlQFre" />
             </FieldLabel>
-            <Field
-              as="input"
+            <DarkTextInput
               data-element-id="settings-groq-whisper-prompt-input"
               type="text"
               placeholder={CoreI18n._({
                 id: "ZMHXQC",
               })}
-              variant="raised"
-              scale="field"
-              rounded="md"
-              layout="none"
               autoComplete="off"
               value={groqWhisperPrompt2}
               onChange={(event) => setGroqWhisperPrompt2(event.target.value)}
             />
-            <Text as="p" tone="captionGray" scale="xs">
+            <Text as="p" scale="xs" tone="captionGray">
               <Trans
                 id="PyaHIt"
                 components={{
@@ -190,14 +170,15 @@ export function SettingsGroqWhisperRegisterLinkView() {
                     <TextLink
                       data-element-id="settings-groq-whisper-prompt-guide-link"
                       href="https://console.groq.com/docs/speech-text#prompting-guidelines"
-                      variant="link"
+                      className="text-blue-500"
+                      variant="hoverUnderline"
                       target="_blank"
                     />
                   ),
                 }}
               />
             </Text>
-          </div>
+          </Stack>
         </ReactJsxRuntime.Fragment>
       )}
     </ReactJsxRuntime.Fragment>

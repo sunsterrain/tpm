@@ -121,14 +121,16 @@ const MathRenderer = (props) => {
       [contentHeight, children],
     );
   return showNavbar ? (
-    <div className="mt-4">
+    <Stack mt="4">
       <Stack
-        layout="column"
+        textAlign="center"
+        layout="row"
         align="end"
         justify="end"
         gap="2"
-        textAlign="center"
-        className="sm:flex-row mb-2"
+        className="flex-col"
+        responsiveRow
+        mb="2"
       >
         {navbarItem}
         <div className="ms-auto isolate inline-flex rounded-md shadow-sm p-0.5 bg-gray-200 dark:bg-gray-800 gap-1">
@@ -232,7 +234,7 @@ const MathRenderer = (props) => {
       <div>
         {flag3 ? value6 : <div className={markdownClassName}>{value5}</div>}
       </div>
-    </div>
+    </Stack>
   ) : (
     value5
   );

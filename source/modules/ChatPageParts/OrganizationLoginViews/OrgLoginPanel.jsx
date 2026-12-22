@@ -67,37 +67,56 @@ export function OrgLoginPanel({
   ed: ed2,
 }) {
   return (
-    <div data-element-id="org-login-panel" className="mx-auto w-full max-w-md">
+    <Stack
+      data-element-id="org-login-panel"
+      mx="auto"
+      fullWidth
+      className="max-w-md"
+    >
       {value ? (
         <OrgLoginSsoConnectionButtonView hostConfig={hostConfig} />
       ) : (
         <div>
           {hostConfig.allowGoogleLogin && eo2 ? (
-            <div className="mt-4">
+            <Stack mt="4">
               <OrgLoginGoogleButtonView />
               {hostConfig.allowLoginWithEmail ? (
-                <Stack layout="row" align="center" gap="4" className="my-4">
+                <Stack my="4" layout="row" align="center" gap="4">
                   <DividerLine />
-                  <Text as="span" tone="faint" scale="sm">
+                  <Text scale="sm" tone="faint">
                     <Trans id="BzEFor" />
                   </Text>
                   <DividerLine />
                 </Stack>
               ) : null}
-            </div>
+            </Stack>
           ) : null}
           {el ? (
             <ReactJsxRuntime.Fragment>
               {value2 ? (
                 <div data-element-id="org-login-code-panel">
-                  <div className="my-4">
+                  <Stack my="4">
                     <div className={MUTED_TEXT_CLASS}>
                       <Trans id="PmlOY8" />
                     </div>
-                    <div className="my-3 flex items-center justify-center gap-2 rounded-xl bg-slate-100 px-4 py-2.5 font-semibold text-slate-900 dark:bg-white/10 dark:text-white">
+                    <Stack
+                      my="3"
+                      layout="row"
+                      align="center"
+                      justify="center"
+                      gap="2"
+                      rounded="xl"
+                      className="bg-slate-100"
+                      px="4"
+                      py="2.5"
+                      weight="semibold"
+                      extraClassName="text-slate-900 dark:bg-white/10 dark:text-white"
+                    >
                       <Account_WidthHeightView8 className="h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400" />
-                      <span className="min-w-0 break-all">{value3}</span>
-                    </div>
+                      <Text minZero className="break-all">
+                        {value3}
+                      </Text>
+                    </Stack>
                     <div className={joinClassNames(FIELD_LABEL_CLASS, "mb-2")}>
                       <Trans id="qF0AL2" />
                     </div>
@@ -116,7 +135,7 @@ export function OrgLoginPanel({
                         }
                       }}
                     />
-                  </div>
+                  </Stack>
                   {!hostConfig.alternativeLoginSupported || value6 ? null : (
                     <div className={MUTED_TEXT_CLASS}>
                       <Trans
@@ -148,7 +167,7 @@ export function OrgLoginPanel({
                       {value7}
                     </div>
                   ) : null}
-                  <Stack layout="row" align="center" gap="2" className="mt-4">
+                  <Stack mt="4" layout="row" align="center" gap="2">
                     <ThemedButton
                       data-element-id="org-login-verify-code-button"
                       className="!h-11 grow !text-sm"
@@ -185,7 +204,7 @@ export function OrgLoginPanel({
                       </span>
                     </div>
                   ) : null}
-                  <div className="my-4">
+                  <Stack my="4">
                     <div className={joinClassNames(FIELD_LABEL_CLASS, "mb-2")}>
                       <Trans id="C3nD_1" />
                     </div>
@@ -210,16 +229,16 @@ export function OrgLoginPanel({
                         }
                       }}
                     />
-                  </div>
+                  </Stack>
                   {D10 ? (
-                    <div className="my-3">
+                    <Stack my="3">
                       <CloudLoginCaptchaView
                         onVerify={V10}
                         onOff={K10}
                         onError={ef2}
                         refreshKey={refreshKey}
                       />
-                    </div>
+                    </Stack>
                   ) : null}
                   {value8 ? (
                     <div
@@ -230,7 +249,7 @@ export function OrgLoginPanel({
                       )}
                     >
                       <Account_WidthHeightView8 className="mt-0.5 h-4 w-4 shrink-0" />
-                      <Stack grow minZero>
+                      <Stack minZero grow>
                         {value8.verificationEmailSent ? (
                           <Trans
                             id="A1e7aR"
@@ -252,7 +271,7 @@ export function OrgLoginPanel({
                                 0: <strong className="break-words" />,
                               }}
                             />
-                            <div className="mt-2">
+                            <Stack mt="2">
                               <ThemedButton
                                 data-element-id="org-login-resend-verification-button"
                                 className="!h-10 !text-sm"
@@ -262,7 +281,7 @@ export function OrgLoginPanel({
                                 {N10 ? <LoadingSpinner /> : null}
                                 <Trans id="IN-NvY" />
                               </ThemedButton>
-                            </div>
+                            </Stack>
                           </ReactJsxRuntime.Fragment>
                         )}
                       </Stack>
@@ -280,7 +299,7 @@ export function OrgLoginPanel({
                       {ev2}
                     </div>
                   ) : null}
-                  <div className="mt-4">
+                  <Stack mt="4">
                     <ThemedButton
                       data-element-id="org-login-send-email-button"
                       className="!h-11 w-full !text-sm"
@@ -291,9 +310,9 @@ export function OrgLoginPanel({
                       {value4 || isQueued ? <LoadingSpinner /> : null}
                       <span>{ej2}</span>
                     </ThemedButton>
-                  </div>
+                  </Stack>
                   {ec2.available ? (
-                    <div className="mt-3">
+                    <Stack mt="3">
                       <ThemedButton
                         data-element-id="org-login-passkey-button"
                         className="!h-11 w-full !text-sm"
@@ -313,10 +332,10 @@ export function OrgLoginPanel({
                           <Trans id="WaqaCM" />
                         </span>
                       </ThemedButton>
-                    </div>
+                    </Stack>
                   ) : null}
                   {value9 ? (
-                    <div className="mt-3">
+                    <Stack mt="3">
                       <ThemedButton
                         data-element-id="org-login-owner-email-back-button"
                         className="!h-11 w-full !text-sm"
@@ -333,7 +352,7 @@ export function OrgLoginPanel({
                           <Trans id="tF5RPI" />
                         </span>
                       </ThemedButton>
-                    </div>
+                    </Stack>
                   ) : null}
                 </div>
               )}
@@ -342,9 +361,9 @@ export function OrgLoginPanel({
           {hostConfig.oauthConnections?.length && eo2 ? (
             <div className={hostConfig.allowLoginWithEmail ? "" : "mt-4"}>
               {hostConfig.allowLoginWithEmail ? (
-                <Stack layout="row" align="center" gap="4" className="my-4">
+                <Stack my="4" layout="row" align="center" gap="4">
                   <DividerLine />
-                  <Text as="span" tone="faint" scale="sm">
+                  <Text scale="sm" tone="faint">
                     <Trans id="BzEFor" />
                   </Text>
                   <DividerLine />
@@ -364,9 +383,9 @@ export function OrgLoginPanel({
         value ? (
           <div className={hostConfig.allowLoginWithEmail ? "" : "mt-8"}>
             {hostConfig.allowLoginWithEmail ? (
-              <Stack layout="row" align="center" gap="4" className="my-4">
+              <Stack my="4" layout="row" align="center" gap="4">
                 <DividerLine />
-                <Text as="span" tone="faint" scale="sm">
+                <Text scale="sm" tone="faint">
                   <Trans id="BzEFor" />
                 </Text>
                 <DividerLine />
@@ -395,7 +414,7 @@ export function OrgLoginPanel({
             </ThemedButton>
           </div>
         ) : (
-          <div className="mt-4">
+          <Stack mt="4">
             <ThemedButton
               data-element-id="org-login-use-sso-button"
               className="!h-11 w-full !text-sm"
@@ -406,7 +425,7 @@ export function OrgLoginPanel({
                 <Trans id="8E8Xaa" />
               </span>
             </ThemedButton>
-          </div>
+          </Stack>
         )
       ) : null}
       {ed2 ? (
@@ -436,6 +455,6 @@ export function OrgLoginPanel({
           <Trans id="_6BsWs" />
         </div>
       )}
-    </div>
+    </Stack>
   );
 }

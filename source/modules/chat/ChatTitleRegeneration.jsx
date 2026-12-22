@@ -53,13 +53,14 @@ function ChatTitleRegeneration({
         onClick={handleClick}
         disabled={flag}
         aria-busy={flag}
-        rounded="lg"
-        layout="rowCenter"
-        gap="1.5"
-        transition="colors"
+        className="disabled:bg-transparent disabled:opacity-50 disabled:cursor-not-allowed"
         padding="iconMd"
         box="square"
-        className="disabled:bg-transparent disabled:opacity-50 disabled:cursor-not-allowed hover:bg-slate-900/10 dark:hover:bg-white/10 active:bg-slate-900/15 dark:active:bg-white/15"
+        rounded="lg"
+        extraClassName="hover:bg-slate-900/10 dark:hover:bg-white/10 active:bg-slate-900/15 dark:active:bg-white/15"
+        transition="colors"
+        layout="rowCenter"
+        gap="1.5"
       >
         {flag ? (
           <LoadingSpinner className="w-4 h-4" />

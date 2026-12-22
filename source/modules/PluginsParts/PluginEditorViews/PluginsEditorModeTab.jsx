@@ -32,6 +32,8 @@ import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { PluginsEditorSectionItem } from "../../components/Plugins/PluginsEditorSectionItem.jsx";
 import { PluginsEditorSectionToggleButton } from "../../components/Plugins/PluginsEditorSectionToggleButton.jsx";
+import { CoverImage } from "../../components/common/CoverImage.jsx";
+import { HairlineSpan } from "../../components/common/HairlineSpan.jsx";
 export function PluginsEditorModeTab({
   isSystemPlugin,
   plugin,
@@ -95,12 +97,13 @@ export function PluginsEditorModeTab({
       )}
       {"manually" === value ? (
         <Stack space="4">
-          <Stack layout="column" gap="1" className="antialiased">
+          <Stack antialiased layout="column" gap="1">
             <Text
               as="p"
+              px="2"
               scale="sm"
               weight="semibold"
-              className="px-2 text-slate-500"
+              className="text-slate-500"
             >
               <Trans id="a-arkZ" />
             </Text>
@@ -114,9 +117,9 @@ export function PluginsEditorModeTab({
                   <Trans id="vDh3Tu" />
                 </span>
               </PluginsEditorSectionToggleButton>
-              <div className="ps-7 pe-2 pt-2 pb-2 space-y-4">
+              <Stack className="ps-7 pe-2" pt="2" pb="2" space="4">
                 <Stack space="2">
-                  <div className="flex flex-wrap items-baseline gap-x-2">
+                  <Stack layout="wrap" className="items-baseline" gapX="2">
                     <label htmlFor="plugin-name" className={FIELD_LABEL_CLASS}>
                       <Trans id="OQiR6L" />
                       {" *"}
@@ -124,7 +127,7 @@ export function PluginsEditorModeTab({
                     <span className={MUTED_TEXT_CLASS}>
                       (<Trans id="Cq1WP6" />)
                     </span>
-                  </div>
+                  </Stack>
                   <StyledTextInput
                     data-element-id="plugins-editor-name-input"
                     id="plugin-name"
@@ -140,19 +143,18 @@ export function PluginsEditorModeTab({
                 <Stack layout="row" align="start" gap="4">
                   <div className="w-[72px] h-[72px] shrink-0 rounded-xl bg-slate-100 dark:bg-white/10 overflow-hidden flex items-center justify-center text-slate-400">
                     {eh2 ? (
-                      <img
+                      <CoverImage
                         src={eh2}
                         alt={U10({
                           id: "yWuxBW",
                         })}
-                        className="w-full h-full object-cover"
                       />
                     ) : (
                       <PluginIcon size="medium" />
                     )}
                   </div>
-                  <Stack space="2" grow minZero>
-                    <div className="flex flex-wrap items-baseline gap-x-2">
+                  <Stack minZero grow space="2">
+                    <Stack layout="wrap" className="items-baseline" gapX="2">
                       <label
                         htmlFor="plugin-icon-url"
                         className={FIELD_LABEL_CLASS}
@@ -162,11 +164,12 @@ export function PluginsEditorModeTab({
                       <span className={MUTED_TEXT_CLASS}>
                         <Trans id="aBx50I" />
                       </span>
-                    </div>
+                    </Stack>
                     <Stack
                       layout="column"
+                      responsiveRow
+                      className="sm:items-center"
                       gap="2"
-                      className="sm:flex-row sm:items-center"
                     >
                       <StyledTextInput
                         data-element-id="plugins-editor-icon-url-input"
@@ -188,7 +191,7 @@ export function PluginsEditorModeTab({
                 </Stack>
                 <Stack space="2">
                   <div>
-                    <div className="flex flex-wrap items-baseline gap-x-2">
+                    <Stack layout="wrap" className="items-baseline" gapX="2">
                       <label
                         htmlFor="plugin-overview"
                         className={FIELD_LABEL_CLASS}
@@ -198,7 +201,7 @@ export function PluginsEditorModeTab({
                       <span className={MUTED_TEXT_CLASS}>
                         <Trans id="qz2cv8" />
                       </span>
-                    </div>
+                    </Stack>
                     <div className={joinClassNames(MUTED_TEXT_CLASS, "mt-1")}>
                       <Trans id="i5udnt" />
                     </div>
@@ -216,16 +219,17 @@ export function PluginsEditorModeTab({
                     rows={5}
                   />
                 </Stack>
-              </div>
+              </Stack>
             </PluginsEditorSectionItem>
           </Stack>
-          <span className="block h-px w-full bg-slate-200 dark:bg-white/10" />
-          <Stack layout="column" gap="1" className="antialiased">
+          <HairlineSpan />
+          <Stack antialiased layout="column" gap="1">
             <Text
               as="p"
+              px="2"
               scale="sm"
               weight="semibold"
-              className="px-2 text-slate-500"
+              className="text-slate-500"
             >
               <Trans id="tEYN0-" />
             </Text>
@@ -253,7 +257,7 @@ export function PluginsEditorModeTab({
                   )}
                 </ThemedBadge>
               </PluginsEditorSectionToggleButton>
-              <div className="ps-7 pe-2 pt-2 pb-2 space-y-4">
+              <Stack className="ps-7 pe-2" pt="2" pb="2" space="4">
                 <div className={MUTED_TEXT_CLASS}>
                   <Trans
                     id="ikLQLQ"
@@ -308,7 +312,7 @@ export function PluginsEditorModeTab({
                     parser={(json) => validateUserSettings(JSON.parse(json))}
                   />
                 </div>
-              </div>
+              </Stack>
             </PluginsEditorSectionItem>
             <PluginsEditorSectionItem data-element-key="authentication">
               <PluginsEditorSectionToggleButton>
@@ -326,7 +330,7 @@ export function PluginsEditorModeTab({
                     })}
                 </ThemedBadge>
               </PluginsEditorSectionToggleButton>
-              <div className="ps-7 pe-2 pt-2 pb-2 space-y-4">
+              <Stack className="ps-7 pe-2" pt="2" pb="2" space="4">
                 <PrefixedSelect
                   data-element-id="plugins-editor-auth-type-select"
                   value={ey2}
@@ -416,7 +420,7 @@ export function PluginsEditorModeTab({
                     ) : null}
                   </div>
                 )}
-              </div>
+              </Stack>
             </PluginsEditorSectionItem>
             <PluginsEditorSectionItem data-element-key="permissions">
               <PluginsEditorSectionToggleButton>
@@ -442,7 +446,7 @@ export function PluginsEditorModeTab({
                   )}
                 </ThemedBadge>
               </PluginsEditorSectionToggleButton>
-              <div className="ps-7 pe-2 pt-2 pb-2 space-y-4">
+              <Stack className="ps-7 pe-2" pt="2" pb="2" space="4">
                 <div className={MUTED_TEXT_CLASS}>
                   <Trans id="iYKV2o" />
                 </div>
@@ -451,16 +455,17 @@ export function PluginsEditorModeTab({
                   setPermissions={setPermissions}
                   disabled={loading || readOnly}
                 />
-              </div>
+              </Stack>
             </PluginsEditorSectionItem>
           </Stack>
-          <span className="block h-px w-full bg-slate-200 dark:bg-white/10" />
-          <Stack layout="column" gap="1" className="antialiased">
+          <HairlineSpan />
+          <Stack antialiased layout="column" gap="1">
             <Text
               as="p"
+              px="2"
               scale="sm"
               weight="semibold"
-              className="px-2 text-slate-500"
+              className="text-slate-500"
             >
               <Trans id="TwnPwd" />
             </Text>
@@ -488,7 +493,7 @@ export function PluginsEditorModeTab({
                   )}
                 </ThemedBadge>
               </PluginsEditorSectionToggleButton>
-              <div className="ps-7 pe-2 pt-2 pb-2 space-y-4">
+              <Stack className="ps-7 pe-2" pt="2" pb="2" space="4">
                 <div className={MUTED_TEXT_CLASS}>
                   <Trans id="ChOctX" />
                 </div>
@@ -501,7 +506,7 @@ export function PluginsEditorModeTab({
                   disabled={loading || readOnly}
                   additionalVariables={ez2}
                 />
-              </div>
+              </Stack>
             </PluginsEditorSectionItem>
             <PluginsEditorSectionItem data-element-key="functions">
               <PluginsEditorSectionToggleButton>
@@ -521,7 +526,7 @@ export function PluginsEditorModeTab({
                   />
                 </ThemedBadge>
               </PluginsEditorSectionToggleButton>
-              <div className="ps-7 pe-2 pt-2 pb-2 space-y-4">
+              <Stack className="ps-7 pe-2" pt="2" pb="2" space="4">
                 <div className={MUTED_TEXT_CLASS}>
                   <Trans id="2xo_Qy" />
                 </div>
@@ -575,7 +580,7 @@ export function PluginsEditorModeTab({
                     <Trans id="BNsYjM" />
                   </span>
                 </button>
-              </div>
+              </Stack>
             </PluginsEditorSectionItem>
           </Stack>
         </Stack>

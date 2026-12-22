@@ -1,9 +1,9 @@
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function BingSearchIcon({ className }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       viewBox="-29.62167543756803 0.1 574.391675437568 799.8100000000002"
-      xmlns="http://www.w3.org/2000/svg"
       width={1888}
       height={2500}
     >
@@ -90,6 +90,6 @@ export function BingSearchIcon({ className }) {
         fill="url(#d)"
         opacity=".15"
       />
-    </svg>
+    </SvgIcon>
   );
 }

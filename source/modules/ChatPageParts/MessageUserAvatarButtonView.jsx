@@ -8,7 +8,7 @@ import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAnd
 import { useLingui } from "@lingui/react";
 import * as Classnames from "classnames";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { Button } from "../components/ui/Button.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function MessageUserAvatarButtonView({
   message,
   fallbackCharacter,
@@ -65,14 +65,22 @@ export function MessageUserAvatarButtonView({
           </ReactJsxRuntime.Fragment>
         )}
         {void 0 !== avatarURL ? (
-          <div className="absolute -bottom-1 -end-1 w-5 h-5 rounded-full flex items-center justify-center overflow-hidden">
+          <Stack
+            position="absolute"
+            className="-bottom-1 -end-1 w-5 h-5"
+            rounded="full"
+            layout="row"
+            align="center"
+            justify="center"
+            overflow="hidden"
+          >
             <ResolvedImageAndCharacterAvatar
               size="small"
               character={{
                 avatarURL: avatarURL,
               }}
             />
-          </div>
+          </Stack>
         ) : null}
       </button>
     );
@@ -92,19 +100,14 @@ export function MessageUserAvatarButtonView({
       );
     if (!plugin?.hideUsageInUserConversation)
       return (
-        <Button
+        <button
           data-element-id="message-plugin-avatar-button"
           type="button"
           onClick={() => onPluginClick?.(plugin)}
-          rounded="full"
-          layout="rowCenter"
-          transition="all"
-          box="8"
-          overflowHidden
-          className="bg-gray-200 flex-none text-gray-500 group active:bg-gray-200 dark:bg-gray-600"
+          className="flex w-8 h-8 bg-gray-200 rounded-full flex-none items-center justify-center text-gray-500 transition-all group active:bg-gray-200 dark:bg-gray-600 overflow-hidden"
         >
           <PluginIcon size="extra-small" plugin={plugin} />
-        </Button>
+        </button>
       );
   }
   let value2 = value || fallbackCharacter,
@@ -113,7 +116,7 @@ export function MessageUserAvatarButtonView({
     src = fallbackAvatarURL;
   value2 ? (src = value2.avatarURL) : modelInfo && (src = modelInfo.iconUrl);
   return (
-    <Button
+    <button
       data-element-id="message-assistant-avatar-button"
       type="button"
       aria-label={_({
@@ -124,9 +127,7 @@ export function MessageUserAvatarButtonView({
           ? onCharacterAvatarClick?.(message.inlineCharacterInfo)
           : onBotAvatarClick?.(model)
       }
-      box="8"
-      position="relative"
-      className="flex"
+      className="relative w-8 h-8 flex"
     >
       {message.inlineCharacterInfo ? (
         <ResolvedImageAndCharacterAvatar
@@ -147,6 +148,6 @@ export function MessageUserAvatarButtonView({
           defaultURL={DEFAULT_FAVICON_URL}
         />
       )}
-    </Button>
+    </button>
   );
 }

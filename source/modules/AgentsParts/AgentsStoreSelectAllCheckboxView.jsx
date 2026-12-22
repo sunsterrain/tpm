@@ -14,8 +14,7 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
-import { Field } from "../components/ui/Field.jsx";
-import { ResponsiveCardGrid } from "../components/common/ResponsiveCardGrid.jsx";
+import { SuccessButtonSmall } from "../components/common/SuccessButtonSmall.jsx";
 export function AgentsStoreSelectAllCheckboxView({ onSelected, installedIDs }) {
   let { _: _ } = useLingui(),
     items = React.useMemo(() => getBuiltInAgents(), []),
@@ -52,13 +51,19 @@ export function AgentsStoreSelectAllCheckboxView({ onSelected, installedIDs }) {
     <div>
       <div>
         {flag ? (
-          <Stack layout="wrap" align="center" justify="between" gap="4">
+          <Stack
+            layout="row"
+            align="center"
+            justify="between"
+            wrapItems
+            gap="4"
+          >
             <Stack
               layout="row"
               align="center"
               justify="center"
               gap="4"
-              className="flex-shrink-0"
+              shrinkNone
             >
               <LabeledCheckbox
                 data-element-id="agents-store-select-all-checkbox"
@@ -73,13 +78,12 @@ export function AgentsStoreSelectAllCheckboxView({ onSelected, installedIDs }) {
                 })}
               />
               {items4.length ? (
-                <Button
+                <button
                   data-element-id="agents-store-clear-selection-button"
                   onClick={() => {
                     setItems4([]);
                   }}
-                  variant="linkAuto"
-                  weight="semibold"
+                  className="text-blue-600 dark:text-blue-500 font-semibold hover:underline"
                 >
                   <Trans
                     id="UK3fsk"
@@ -87,7 +91,7 @@ export function AgentsStoreSelectAllCheckboxView({ onSelected, installedIDs }) {
                       0: items4.length,
                     }}
                   />
-                </Button>
+                </button>
               ) : null}
             </Stack>
             <Stack
@@ -97,7 +101,7 @@ export function AgentsStoreSelectAllCheckboxView({ onSelected, installedIDs }) {
               gap="2"
               className="whitespace-nowrap"
             >
-              <Button
+              <button
                 data-element-id="agents-store-install-selected-button"
                 onClick={() => {
                   onSelected(items4);
@@ -105,14 +109,7 @@ export function AgentsStoreSelectAllCheckboxView({ onSelected, installedIDs }) {
                   setFlag(false);
                 }}
                 type="submit"
-                variant="success"
-                rounded="md"
-                weight="medium"
-                layout="inlineRow"
-                gap="2"
-                focusRing
-                scale="sm"
-                padding="cozy"
+                className="inline-flex items-center px-3 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 disabled:bg-gray-400 gap-2"
                 disabled={0 === items4.length}
               >
                 →
@@ -124,31 +121,30 @@ export function AgentsStoreSelectAllCheckboxView({ onSelected, installedIDs }) {
                     }}
                   />
                 </span>
-              </Button>
-              <Button
+              </button>
+              <button
                 data-element-id="agents-store-cancel-selection-button"
                 onClick={() => {
                   setItems4([]);
                   setFlag(false);
                 }}
                 type="submit"
-                variant="danger"
-                rounded="md"
-                weight="medium"
-                layout="inlineRow"
-                gap="2"
-                focusRing
-                scale="sm"
-                padding="cozy"
+                className="inline-flex items-center px-3 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:bg-gray-400 gap-2"
               >
                 <span>
                   <Trans id="OfhWJH" />
                 </span>
-              </Button>
+              </button>
             </Stack>
           </Stack>
         ) : (
-          <Stack layout="wrap" align="center" justify="between" gap="2">
+          <Stack
+            layout="row"
+            align="center"
+            justify="between"
+            gap="2"
+            wrapItems
+          >
             {matches ? (
               <Stack
                 layout="row"
@@ -160,8 +156,9 @@ export function AgentsStoreSelectAllCheckboxView({ onSelected, installedIDs }) {
                 <Button
                   data-element-id="agents-store-select-multiple-button"
                   onClick={() => setFlag(true)}
-                  variant="linkAuto"
+                  className="text-blue-600 dark:text-blue-500"
                   weight="semibold"
+                  extraClassName="hover:underline"
                   layout="rowCenter"
                   gap="2"
                 >
@@ -170,15 +167,10 @@ export function AgentsStoreSelectAllCheckboxView({ onSelected, installedIDs }) {
                 </Button>
               </Stack>
             ) : null}
-            <Field
-              as="input"
+            <input
               data-element-id="agents-store-search-input"
               type="search"
-              variant="raisedLight"
-              scale="field"
-              rounded="md"
-              layout="none"
-              className="ms-auto dark:border-white/20 disabled:text-gray-500 sm:w-auto"
+              className="ms-auto px-3 py-2 border border-gray-300 dark:border-white/20 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm dark:bg-zinc-700  disabled:text-gray-500 w-full sm:w-auto"
               placeholder={_({
                 id: "NQ-qi8",
               })}
@@ -187,21 +179,30 @@ export function AgentsStoreSelectAllCheckboxView({ onSelected, installedIDs }) {
             />
           </Stack>
         )}
-        <div className="overflow-auto my-2 @container">
+        <Stack overflow="auto" my="2" container>
           {value && 0 === items2.length ? (
             <div className="text-center text-gray-500">
               <Trans id="pvU-A0" />
             </div>
           ) : null}
-          <div className="my-4 space-y-8">
+          <Stack my="4" space="8">
             {items3.map((item) => (
               <div
                 className="scroll-mt-32 md:scroll-mt-[7.3rem]"
                 id={item.id}
                 key={item.id}
               >
-                <div className="text-2xl font-semibold mb-4">{item.title}</div>
-                <ResponsiveCardGrid>
+                <Stack className="text-2xl" weight="semibold" mb="4">
+                  {item.title}
+                </Stack>
+                <Stack
+                  layout="grid"
+                  columns="1"
+                  gap="4"
+                  columnsAt750="2"
+                  columnsAt1000="3"
+                  columnsAt1500="4"
+                >
                   {item.data.map((item2) => (
                     <div
                       className="rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-900/10 dark:hover:bg-white/20 group"
@@ -211,34 +212,40 @@ export function AgentsStoreSelectAllCheckboxView({ onSelected, installedIDs }) {
                         layout="row"
                         align="center"
                         justify="between"
-                        className="overflow-hidden"
+                        overflow="hidden"
                       >
                         <Stack
+                          padding="4"
                           layout="row"
                           align="center"
                           justify="start"
                           gap="2"
                           fullWidth
-                          padding="4"
                         >
-                          <div className="flex-shrink-0">
+                          <Stack shrinkNone>
                             <ResolvedImageAndCharacterAvatar
                               character={item2}
                               size="medium"
                             />
-                          </div>
+                          </Stack>
                           <Stack fullWidth>
                             <Stack
-                              layout="wrap"
+                              layout="row"
                               align="center"
                               justify="start"
                               gap="1"
+                              wrapItems
                             >
                               <Stack weight="semibold">{item2.title}</Stack>
                             </Stack>
-                            <div className="font-normal text-xs text-gray-500 line-clamp-2 mt-1">
+                            <Stack
+                              weight="normal"
+                              textSize="xs"
+                              className="text-gray-500 line-clamp-2"
+                              mt="1"
+                            >
                               {item2.description}
-                            </div>
+                            </Stack>
                           </Stack>
                         </Stack>
                         <Stack padding="4">
@@ -271,7 +278,7 @@ export function AgentsStoreSelectAllCheckboxView({ onSelected, installedIDs }) {
                               }}
                             />
                           ) : (
-                            <Button
+                            <SuccessButtonSmall
                               data-element-id="agents-store-agent-install-button"
                               data-element-key={item2.id}
                               onClick={() => {
@@ -282,27 +289,19 @@ export function AgentsStoreSelectAllCheckboxView({ onSelected, installedIDs }) {
                               data-tooltip-content={_({
                                 id: "TKQ7K-",
                               })}
-                              variant="success"
-                              rounded="md"
-                              weight="medium"
-                              layout="inlineRow"
-                              gap="2"
-                              focusRing
-                              scale="sm"
-                              padding="compact"
                             >
                               <PlusIcon />
-                            </Button>
+                            </SuccessButtonSmall>
                           )}
                         </Stack>
                       </Stack>
                     </div>
                   ))}
-                </ResponsiveCardGrid>
+                </Stack>
               </div>
             ))}
-          </div>
-        </div>
+          </Stack>
+        </Stack>
       </div>
     </div>
   );

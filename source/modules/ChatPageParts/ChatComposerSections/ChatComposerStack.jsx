@@ -254,7 +254,7 @@ export function ChatComposerStack({
   welcomeMessage,
 }) {
   return (
-    <Stack layout="column" grow minZero className="h-full">
+    <Stack fullHeight layout="column" grow minZero>
       <ChatHeader
         chatFeatures={chatFeatures}
         onSidebarMenuClick={onSidebarMenuClick}

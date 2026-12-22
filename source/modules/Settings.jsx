@@ -78,23 +78,15 @@ function PencilSparkleIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
-        <path
-          d="M2.75,15.25s3.599-.568,4.546-1.515c.947-.947,7.327-7.327,7.327-7.327,.837-.837,.837-2.194,0-3.03-.837-.837-2.194-.837-3.03,0,0,0-6.38,6.38-7.327,7.327s-1.515,4.546-1.515,4.546h0Z"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
+        <StrokePath d="M2.75,15.25s3.599-.568,4.546-1.515c.947-.947,7.327-7.327,7.327-7.327,.837-.837,.837-2.194,0-3.03-.837-.837-2.194-.837-3.03,0,0,0-6.38,6.38-7.327,7.327s-1.515,4.546-1.515,4.546h0Z" />
         <path
           d="M5.493,3.492l-.946-.315-.316-.947c-.102-.306-.609-.306-.711,0l-.316,.947-.946,.315c-.153,.051-.257,.194-.257,.356s.104,.305,.257,.356l.946,.315,.316,.947c.051,.153,.194,.256,.355,.256s.305-.104,.355-.256l.316-.947,.946-.315c.153-.051,.257-.194,.257-.356s-.104-.305-.257-.356Z"
           fill="currentColor"
@@ -116,7 +108,7 @@ function PencilSparkleIcon({
           stroke="none"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
@@ -134,13 +126,19 @@ let promptEditorExamples = [
         <LinguiReact.O
           id="PP85h2"
           components={{
-            0: <Text as="span" tone="success" />,
+            0: <Text tone="success" />,
           }}
         />
       </span>,
       <ReactJsxRuntime.Fragment>
         <LinguiReact.O id="frYjym" />
-        <span className="mt-2 border-s-2 ps-3 flex flex-col italic">
+        <Text
+          mt="2"
+          className="border-s-2 ps-3"
+          flex
+          extraClassName="flex-col"
+          italic
+        >
           <span>
             <LinguiReact.O id="6cmFaV" />
           </span>
@@ -148,7 +146,7 @@ let promptEditorExamples = [
           <span>
             <LinguiReact.O id="Bl_oSd" />
           </span>
-        </span>
+        </Text>
       </ReactJsxRuntime.Fragment>,
     ],
   },
@@ -162,19 +160,31 @@ let promptEditorExamples = [
         <LinguiReact.O
           id="xZQmAy"
           components={{
-            0: <Text as="span" tone="success" />,
+            0: <Text tone="success" />,
           }}
         />
       </ReactJsxRuntime.Fragment>,
       <ReactJsxRuntime.Fragment>
         <LinguiReact.O id="frYjym" />
-        <span className="mt-2 border-s-2 ps-3 flex flex-col italic">
+        <Text
+          mt="2"
+          className="border-s-2 ps-3"
+          flex
+          extraClassName="flex-col"
+          italic
+        >
           <LinguiReact.O id="nsvL1-" />
-        </span>
+        </Text>
       </ReactJsxRuntime.Fragment>,
       <ReactJsxRuntime.Fragment>
         <LinguiReact.O id="pj8DgC" />
-        <span className="mt-2 border-s-2 ps-3 flex flex-col italic">
+        <Text
+          mt="2"
+          className="border-s-2 ps-3"
+          flex
+          extraClassName="flex-col"
+          italic
+        >
           <span>
             <LinguiReact.O id="vDaD-J" />
           </span>
@@ -182,7 +192,7 @@ let promptEditorExamples = [
           <span>
             <LinguiReact.O id="Kl0972" />
           </span>
-        </span>
+        </Text>
       </ReactJsxRuntime.Fragment>,
     ],
   },
@@ -196,60 +206,72 @@ let promptEditorExamples = [
         <span>
           <LinguiReact.O id="KNAO8j" />
         </span>
-        <Text as="span" block className="ps-3">
+        <Text className="ps-3" block>
           <LinguiReact.O
             id="vA-O22"
             values={{
               CUSTOM_VARIABLE_SAMPLE: "{{variable name}}",
             }}
             components={{
-              0: <Text as="span" tone="success" />,
+              0: <Text tone="success" />,
             }}
           />
         </Text>
-        <Text as="span" block className="ps-3">
+        <Text className="ps-3" block>
           <LinguiReact.O id="frYjym" />
-          <span className="mt-2 border-s-2 ps-3 flex flex-col italic">
+          <Text
+            mt="2"
+            className="border-s-2 ps-3"
+            flex
+            extraClassName="flex-col"
+            italic
+          >
             <LinguiReact.O
               id="fy8YiF"
               values={{
                 CUSTOM_VARIABLE_EXAMPLE: "{{your content}}",
               }}
               components={{
-                0: <Text as="span" tone="success" />,
+                0: <Text tone="success" />,
               }}
             />
-          </span>
+          </Text>
         </Text>
       </ReactJsxRuntime.Fragment>,
       <ReactJsxRuntime.Fragment>
         <span>
           <LinguiReact.O id="LUtQ1M" />
         </span>
-        <Text as="span" block className="ps-3">
+        <Text className="ps-3" block>
           <LinguiReact.O
             id="Zi1WCC"
             values={{
               LOCAL_DATE_VARIABLE: text2,
             }}
             components={{
-              0: <Text as="span" tone="success" />,
+              0: <Text tone="success" />,
             }}
           />
         </Text>
-        <Text as="span" block className="ps-3">
+        <Text className="ps-3" block>
           <LinguiReact.O id="frYjym" />
-          <span className="mt-2 border-s-2 ps-3 flex flex-col italic">
+          <Text
+            mt="2"
+            className="border-s-2 ps-3"
+            flex
+            extraClassName="flex-col"
+            italic
+          >
             <LinguiReact.O
               id="CWoc--"
               values={{
                 LOCAL_DATE_VARIABLE: text2,
               }}
               components={{
-                0: <Text as="span" tone="success" />,
+                0: <Text tone="success" />,
               }}
             />
-          </span>
+          </Text>
         </Text>
       </ReactJsxRuntime.Fragment>,
     ],
@@ -263,12 +285,11 @@ function HexagonCircleIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
@@ -282,16 +303,9 @@ function HexagonCircleIcon({
           strokeLinejoin="round"
           strokeWidth="1.5"
         />
-        <path
-          d="M15.25,11.473V6.527c0-.713-.38-1.372-.997-1.73l-4.25-2.465c-.621-.36-1.386-.36-2.007,0L3.747,4.797c-.617,.358-.997,1.017-.997,1.73v4.946c0,.713,.38,1.372,.997,1.73l4.25,2.465c.621,.36,1.386,.36,2.007,0l4.25-2.465c.617-.358,.997-1.017,.997-1.73Z"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
+        <StrokePath d="M15.25,11.473V6.527c0-.713-.38-1.372-.997-1.73l-4.25-2.465c-.621-.36-1.386-.36-2.007,0L3.747,4.797c-.617,.358-.997,1.017-.997,1.73v4.946c0,.713,.38,1.372,.997,1.73l4.25,2.465c.621,.36,1.386,.36,2.007,0l4.25-2.465c.617-.358,.997-1.017,.997-1.73Z" />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 function WidthHeightView3({
@@ -301,12 +315,11 @@ function WidthHeightView3({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
@@ -346,7 +359,7 @@ function WidthHeightView3({
           y2="15.25"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 let options = {
@@ -399,6 +412,8 @@ let promptLibraryEmptyActions = [
 import "./SettingsParts/PromptLibraryEmptyCreateButtonView.jsx";
 import { Text } from "./components/ui/Text.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
+import { StrokePath } from "./components/ui/StrokePath.jsx";
+import { SvgIcon } from "./components/ui/SvgIcon.jsx";
 let useDeletedPromptIDs = LocalState("useDeletedPromptIDs");
 let usePromptSettings = LocalState("usePromptSettings");
 let usePromptLibrarySortBy = LocalState("usePromptLibrarySortBy");
@@ -625,7 +640,6 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
         className="text-red-500 p-1.5 focus-visible:outline-red-500"
         confirmText={() => (
           <Text
-            as="span"
             aria-label={LinguiCore.f._({
               id: "BTpdhg",
             })}
@@ -633,10 +647,12 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
               id: "BTpdhg",
             })}
             data-tooltip-id="global"
+            padding="1.5"
+            className="-m-1.5"
             scale="sm"
             weight="medium"
             block
-            className="p-1.5 -m-1.5 leading-4"
+            extraClassName="leading-4"
           >
             <LinguiReact.O id="Aqw8Kb" />
           </Text>
@@ -654,7 +670,7 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
       </ConfirmationButton>
     ),
     Component3 = () => (
-      <Stack fullWidth position="relative">
+      <Stack position="relative" fullWidth>
         <input
           data-element-id="prompt-library-search-input"
           type="text"

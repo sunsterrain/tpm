@@ -11,7 +11,7 @@ import {
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { ModelSettingsSystemInstructionResetButton } from "../components/Models/ModelSettingsSystemInstructionResetButton.jsx";
 import { NewSystemInstruction } from "../components/common/NewSystemInstruction.jsx";
 export function ModelSettingsOverrideGlobalToggleView({
   modelInfo,
@@ -66,22 +66,27 @@ export function ModelSettingsOverrideGlobalToggleView({
         )}
       >
         <Stack layout="column" gap="2">
-          <Stack layout="wrap" align="center" justify="between">
-            <div className="flex items-center antialiased text-sm font-semibold gap-2 text-slate-900 leading-5 dark:text-white">
+          <Stack layout="row" align="center" justify="between" wrapItems>
+            <Stack
+              layout="row"
+              align="center"
+              antialiased
+              textSize="sm"
+              weight="semibold"
+              gap="2"
+              className="text-slate-900 leading-5 dark:text-white"
+            >
               <Trans id="WUMeSt" />{" "}
-              <Button
-                data-element-id="model-settings-system-instruction-reset-button"
+              <ModelSettingsSystemInstructionResetButton
                 onClick={() =>
                   setModelParameters({
                     systemMessage: defaultSystemPrompt,
                   })
                 }
-                variant="linkAuto"
-                scale="xs"
               >
                 (<Trans id="L-rMC9" />)
-              </Button>
-            </div>
+              </ModelSettingsSystemInstructionResetButton>
+            </Stack>
           </Stack>
           <NewSystemInstruction
             placeholder={_({

@@ -59,7 +59,17 @@ export function ImageViewerDialogView({
           transition={true}
           className="group fixed inset-0 flex flex-col bg-black/95 text-white backdrop-blur-md transition-opacity duration-200 ease-out data-[closed]:opacity-0 motion-reduce:duration-0"
         >
-          <div className="flex shrink-0 items-center gap-2 px-3 pb-2 pt-[calc(env(safe-area-inset-top)+0.5rem)] sm:gap-3 sm:px-4">
+          <Stack
+            layout="row"
+            noShrink
+            align="center"
+            gap="2"
+            px="3"
+            pb="2"
+            className="pt-[calc(env(safe-area-inset-top)+0.5rem)]"
+            gapSm="3"
+            pxSm="4"
+          >
             <DialogTitle
               className="min-w-0 flex-1 truncate px-1 text-sm font-medium"
               title={Y10}
@@ -72,10 +82,11 @@ export function ImageViewerDialogView({
                 id: "ACjxWW",
               })}
               layout="row"
-              align="center"
               noShrink
+              align="center"
               rounded="full"
-              className="bg-white/10 p-0.5"
+              className="bg-white/10"
+              padding="0.5"
             >
               <button
                 data-element-id="image-viewer-zoom-out-button"
@@ -114,7 +125,7 @@ export function ImageViewerDialogView({
                 <WidthHeightView className={C10} />
               </button>
             </Stack>
-            <Stack layout="row" align="center" gap="1" noShrink>
+            <Stack layout="row" noShrink align="center" gap="1">
               <button
                 data-element-id="image-viewer-download-button"
                 type="button"
@@ -151,7 +162,7 @@ export function ImageViewerDialogView({
                 <CloseIcon className={C10} />
               </button>
             </Stack>
-          </div>
+          </Stack>
           <div
             ref={divRef}
             onPointerDown={(event) => {
@@ -225,12 +236,15 @@ export function ImageViewerDialogView({
             className="relative flex min-h-0 flex-1 touch-none select-none items-center justify-center overflow-hidden p-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] transition-transform duration-200 ease-out group-data-[closed]:scale-95 motion-reduce:duration-0 sm:p-6"
           >
             {"error" === V10 || B10 ? (
-              <div
+              <Stack
                 role="alert"
-                className="px-6 text-center text-sm text-white/80"
+                px="6"
+                textAlign="center"
+                textSize="sm"
+                className="text-white/80"
               >
                 <Trans id="0QFf90" />
-              </div>
+              </Stack>
             ) : (
               <img
                 ref={imgRef}
@@ -258,14 +272,14 @@ export function ImageViewerDialogView({
             {"loading" !== V10 || B10 ? null : (
               <Stack
                 role="status"
+                position="absolute"
+                className="inset-0"
                 layout="row"
                 align="center"
                 justify="center"
-                position="absolute"
-                className="inset-0"
               >
                 <LoadingSpinner className="h-6 w-6" />
-                <Text as="span" srOnly>
+                <Text srOnly>
                   <Trans id="YXowJ8" />
                 </Text>
               </Stack>

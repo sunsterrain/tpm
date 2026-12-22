@@ -37,7 +37,6 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { PluginsMcpConfigExampleButtonView } from "./PluginsMcpConfigExampleButtonView.jsx";
 import { ParserOverridingErrorMessageView } from "./ParserOverridingErrorMessageView.jsx";
 import { PluginsActionVariablesDocsLinkView } from "./PluginsActionVariablesDocsLinkView.jsx";
-import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 export function PluginFunctions({
@@ -163,45 +162,42 @@ export function PluginFunctions({
       (0, FastJsonStableStringify.default)(value5) !==
       (0, FastJsonStableStringify.default)(el);
   return _ ? (
-    <Button
+    <button
       data-element-id="plugins-function-expand-button"
       data-element-key={pluginFunction.id}
       type="button"
       onClick={() => callback(false)}
-      rounded="xl"
-      layout="row"
-      fullWidth
-      transition="colors"
-      padding="wide"
-      align="start"
-      border
-      className="border-slate-200 dark:border-white/10 py-3 gap-3 hover:bg-slate-900/5 dark:hover:bg-white/10"
+      className="w-full rounded-xl border border-slate-200 dark:border-white/10 px-4 py-3 flex items-center gap-3 text-start hover:bg-slate-900/5 dark:hover:bg-white/10 transition-colors"
     >
       <McpConnectorSettings type={pluginFunction.implementationType} />
-      <span className="min-w-0 flex-1 flex flex-col">
-        <Text as="span" tone="strong" scale="sm" weight="semibold" truncate>
+      <Text minZero grow flex className="flex-col">
+        <Text scale="sm" weight="semibold" tone="strong" truncate>
           {pluginFunction.name}
         </Text>
-        <Text as="span" tone="soft" scale="xs">
+        <Text scale="xs" tone="soft">
           {
             mapped.find(
               (item) => item.value === pluginFunction.implementationType,
             )?.label
           }
         </Text>
-      </span>
+      </Text>
       <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400" />
-    </Button>
+    </button>
   ) : (
-    <div
+    <Stack
       data-element-id="plugins-function-item"
       data-element-key={pluginFunction.id}
-      className="rounded-xl border border-slate-200 dark:border-white/10 p-4 space-y-4"
+      rounded="xl"
+      bordered
+      className="border-slate-200 dark:border-white/10"
+      padding="4"
+      space="4"
     >
       <Stack layout="wrap" align="center" justify="between" gap="3">
         <Stack layout="row" align="center" gap="3" minZero>
           <McpConnectorSettings type={type} />
-          <Text as="span" tone="strong" scale="sm" weight="semibold" truncate>
+          <Text scale="sm" weight="semibold" tone="strong" truncate>
             {value || pluginFunction.name}
           </Text>
         </Stack>
@@ -580,6 +576,6 @@ export function PluginFunctions({
           <Trans id="L6Mhe6" />
         </div>
       ) : null}
-    </div>
+    </Stack>
   );
 }

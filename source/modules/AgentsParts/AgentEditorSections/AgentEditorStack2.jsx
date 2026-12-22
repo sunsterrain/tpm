@@ -34,10 +34,11 @@ export function AgentEditorStack2({
     <Stack layout="column" gap="1">
       <Text
         as="p"
-        tone="captionGray"
+        px="2"
         scale="sm"
+        className="cursor-default"
+        tone="captionGray"
         weight="semibold"
-        className="px-2 cursor-default"
       >
         <Trans id="7FaY4u" />
       </Text>

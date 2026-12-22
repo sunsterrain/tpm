@@ -34,24 +34,23 @@ export function LanguageOptionView({
           <CheckCircleFilledIcon className="absolute -bottom-1 -end-1 h-3.5 w-3.5 rounded-full bg-white text-blue-600 dark:bg-zinc-950 dark:text-blue-500" />
         ) : null}
       </span>
-      <span className="min-w-0 flex-1">
+      <Text minZero grow>
         <Text
-          as="span"
           lang={isMissing ? locale : void 0}
-          tone="strong"
+          block
+          truncate
           scale="sm"
           weight="medium"
-          truncate
-          block
+          tone="strong"
         >
           {isMissing ? nativeName : name}
         </Text>
         {isMissing ? (
-          <Text as="span" tone="soft" scale="xs" truncate block>
+          <Text block truncate scale="xs" tone="soft">
             {name}
           </Text>
         ) : null}
-      </span>
+      </Text>
       {switching ? (
         <LoadingSpinner className="h-4 w-4 shrink-0 text-blue-600 dark:text-blue-500" />
       ) : null}

@@ -2,15 +2,20 @@ import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { Trans } from "@lingui/react";
 import { LandingStatusIcon } from "../LandingStatusIcon.jsx";
+import { SkeletonBar } from "../../components/common/SkeletonBar.jsx";
+import { SkeletonBarFaint } from "../../components/common/SkeletonBarFaint.jsx";
+import { SkeletonBarHalf } from "../../components/common/SkeletonBarHalf.jsx";
 export let ChatPageView = () => (
   <Stack
+    fullWidth
+    fullHeight
+    padding="6"
     layout="column"
     justify="center"
     gap="3"
-    fullWidth
-    className="h-full p-6 mt-5"
+    mt="5"
   >
-    <Text as="span" scale="xs" layout="row" gap="2">
+    <Text layout="row" gap="2" scale="xs">
       <span className="w-6 h-6 block rounded-full overflow-hidden">
         <img
           loading="lazy"
@@ -18,22 +23,22 @@ export let ChatPageView = () => (
           src="https://custom.typingmind.com/assets/models/claude.webp"
         />
       </span>
-      <Text as="span" weight="medium">
+      <Text weight="medium">
         <Trans id="mOH1Sj" />
       </Text>
     </Text>
-    <Text as="span" scale="xs" layout="row" gap="2" className="ms-7">
+    <Text className="ms-7" layout="row" gap="2" scale="xs">
       <LandingStatusIcon />
       <span>
         <Trans id="HSYvAO" />
       </span>
     </Text>
-    <span className="ps-7 flex flex-col gap-2 w-full">
+    <Text className="ps-7" flex extraClassName="flex-col" gap="2" fullWidth>
       <span className="w-2/3 h-2.5 bg-slate-900/5 rounded-full animate-pulse transition-all duration-500" />
-      <span className="w-full h-2.5 bg-slate-900/10 rounded-full animate-pulse transition-all duration-500" />
-      <span className="w-full h-2.5 bg-slate-900/5 rounded-full animate-pulse transition-all duration-500" />
+      <SkeletonBar />
+      <SkeletonBarFaint />
       <span className="w-3/4 h-2.5 bg-slate-900/10 rounded-full animate-pulse transition-all duration-500" />
-      <span className="w-1/2 h-2.5 bg-slate-900/5 rounded-full animate-pulse transition-all duration-500" />
-    </span>
+      <SkeletonBarHalf />
+    </Text>
   </Stack>
 );

@@ -31,10 +31,8 @@ import {
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { Field } from "../../components/ui/Field.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
-import { Button } from "../../components/ui/Button.jsx";
 export function ChatItemSelectPanel({
   selected,
   chat,
@@ -121,17 +119,12 @@ export function ChatItemSelectPanel({
             onClick={(event) => onCheck(chat, event)}
           >
             <div className="pointer-events-none">
-              <Field
-                as="input"
+              <input
                 data-element-id="chat-item-select-checkbox"
                 type="checkbox"
                 checked={checked}
                 onChange={() => {}}
-                variant="soft"
-                scale="box"
-                rounded="lg"
-                layout="none"
-                className="appearance-none focus:ring-0 focus:ring-offset-0 focus-visible:outline-none focus-visible:ring-0"
+                className="w-6 h-6 bg-slate-100 rounded-lg border border-slate-400 appearance-none focus:outline-none focus:ring-0 focus:ring-offset-0 focus-visible:outline-none focus-visible:ring-0"
               />
             </div>
           </div>
@@ -157,8 +150,8 @@ export function ChatItemSelectPanel({
           )}
         </div>
       )}
-      <Stack layout="column" fullWidth minZero className="gap-y-1 text-start">
-        <Stack layout="row" align="center" justify="center" className="gap-2.5">
+      <Stack layout="column" gapY="1" textAlign="start" fullWidth minZero>
+        <Stack justify="center" align="center" gap="2.5" layout="row">
           {S10 ? (
             <ReactTextareaAutosizeReactTextareaAutosize
               data-element-id="chat-item-title-textarea"
@@ -208,9 +201,8 @@ export function ChatItemSelectPanel({
           )}
           {syncFailureReason ? (
             <Text
-              as="span"
-              tone="error"
               className="flex-shrink-0"
+              tone="error"
               role="img"
               aria-label={F10()}
               data-tooltip-id="global"
@@ -219,19 +211,9 @@ export function ChatItemSelectPanel({
               <WarningTriangleIcon className="w-4 h-4" />
             </Text>
           ) : null}
-          <Stack
-            layout="row"
-            align="center"
-            justify="start"
-            className="gap-1.5"
-          >
+          <Stack justify="start" align="center" gap="1.5" layout="row">
             {S10 ? (
-              <Stack
-                layout="row"
-                align="center"
-                justify="center"
-                className="gap-x-0.5"
-              >
+              <Stack layout="row" align="center" justify="center" gapX="0.5">
                 <SidebarThemedIconButton
                   data-element-id="chat-item-title-confirm-button"
                   icon={CheckIcon}
@@ -263,7 +245,7 @@ export function ChatItemSelectPanel({
                       layout="row"
                       align="center"
                       justify="center"
-                      className="group"
+                      group
                     >
                       <ConfirmationButton
                         data-element-id="chat-item-delete-button"
@@ -499,25 +481,26 @@ export function ChatItemSelectPanel({
           </Stack>
         </Stack>
         {thin ? null : (
-          <Stack
-            layout="row"
-            align="center"
-            justify="between"
-            className="gap-x-1.5"
-          >
+          <Stack layout="row" align="center" justify="between" gapX="1.5">
             {chat.tags?.length ? (
-              <Stack fullWidth grow minZero className="h-5">
-                <div
+              <Stack grow fullWidth minZero className="h-5">
+                <Stack
                   data-element-id="chat-item-tags-list"
                   style={{
                     scrollbarWidth: "none",
                     msOverflowStyle: "none",
                   }}
-                  className="flex items-center text-xs text-gray-400 font-normal space-x-1 overflow-x-auto"
+                  layout="row"
+                  align="center"
+                  textSize="xs"
+                  className="text-gray-400"
+                  weight="normal"
+                  spaceX="1"
+                  overflow="xAuto"
                 >
                   {chat.tags.map((tag, index) => (
                     <React.Fragment key={tag.id}>
-                      <Button
+                      <button
                         data-element-id="chat-item-tag-button"
                         data-element-key={tag.id}
                         onClick={(event) => {
@@ -527,17 +510,13 @@ export function ChatItemSelectPanel({
                         style={{
                           backgroundColor: nameToHexColor(tag.name),
                         }}
-                        rounded="sm"
-                        scale="xs"
-                        cursor="default"
-                        wrap="nowrap"
-                        className="text-white px-1 py-[2px] hover:opacity-70"
+                        className="cursor-default text-white text-xs px-1 py-[2px] rounded whitespace-nowrap hover:opacity-70"
                       >
                         {tag.name}
-                      </Button>
+                      </button>
                     </React.Fragment>
                   ))}
-                </div>
+                </Stack>
               </Stack>
             ) : null}
             <div
@@ -558,8 +537,8 @@ export function ChatItemSelectPanel({
                 </div>
               )}
               {chat?.lastMessageCreatedAt && (
-                <Text as="span" layout="row" className="gap-x-0.5 justify-end">
-                  <Text as="span" scale="xs" className="leading-4">
+                <span className="flex gap-x-0.5 items-center justify-end">
+                  <Text scale="xs" className="leading-4">
                     •
                   </Text>
                   <span>
@@ -567,7 +546,7 @@ export function ChatItemSelectPanel({
                       format: "short",
                     })}
                   </span>
-                </Text>
+                </span>
               )}
             </div>
           </Stack>

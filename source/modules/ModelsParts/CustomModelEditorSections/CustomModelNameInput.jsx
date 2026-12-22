@@ -16,13 +16,10 @@ export function CustomModelNameInput({
   uploadIconAsPublic,
 }) {
   return (
-    <Stack layout="grid" align="end" gap="3" className="grid-cols-[1fr_auto]">
+    <Stack layout="grid" className="grid-cols-[1fr_auto]" gap="3" align="end">
       <div>
         <label className={formLabelClasses}>
-          <Trans id="6YtxFj" />{" "}
-          <Text as="span" tone="error">
-            *
-          </Text>
+          <Trans id="6YtxFj" /> <Text tone="error">*</Text>
         </label>
         <input
           data-element-id="custom-model-name-input"

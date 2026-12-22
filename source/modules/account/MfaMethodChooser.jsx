@@ -7,6 +7,7 @@ import * as React from "react";
 import { MUTED_TEXT_CLASS } from "../ui/AccountFormStyles.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 function MfaMethodChooser({
   passkeyDomain,
   onChoose,
@@ -36,14 +37,14 @@ function MfaMethodChooser({
     ];
   return (
     <Stack data-element-id="mfa-method-chooser" layout="column">
-      <div className="space-y-0.5 mb-4">
+      <Stack space="0.5" mb="4">
         <DialogSectionHeading inDialog={inDialog}>
           <Trans id="T65b7l" />
         </DialogSectionHeading>
         <p className={MUTED_TEXT_CLASS}>
           <Trans id="z-X1I-" />
         </p>
-      </div>
+      </Stack>
       <RadioGroup
         data-element-id="mfa-method-options"
         value={value}
@@ -83,7 +84,7 @@ function MfaMethodChooser({
                     <span className="h-2 w-2 rounded-full bg-white" />
                   ) : null}
                 </span>
-                <span className="min-w-0 flex-1">
+                <Text minZero grow>
                   <Label
                     as="span"
                     className="block cursor-pointer font-medium text-slate-900 dark:text-white"
@@ -96,13 +97,20 @@ function MfaMethodChooser({
                   >
                     {item.description}
                   </Description>
-                </span>
+                </Text>
               </ReactJsxRuntime.Fragment>
             )}
           </Radio>
         ))}
       </RadioGroup>
-      <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+      <Stack
+        mt="5"
+        layout="row"
+        className="flex-col-reverse"
+        gap="2"
+        responsiveRow
+        extraClassName="sm:justify-end"
+      >
         <ThemedButton
           data-element-id="mfa-method-cancel-button"
           theme="light-slate"
@@ -116,7 +124,7 @@ function MfaMethodChooser({
         >
           <Trans id="xGVfLh" />
         </ThemedButton>
-      </div>
+      </Stack>
     </Stack>
   );
 }

@@ -26,9 +26,8 @@ import { SkillsStoreSelectMultipleButtonView } from "../SkillsStoreSelectMultipl
 import { McpStore } from "../McpStore.jsx";
 import { PluginEditor } from "../PluginEditor.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { Text } from "../../components/ui/Text.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { Button } from "../../components/ui/Button.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 export function PluginsManagerBackButton({
   selectedUUID,
   isEditMode,
@@ -74,14 +73,29 @@ export function PluginsManagerBackButton({
         </div>
       )}
       {selectedUUID || showPluginsStore ? null : (
-        <div className="mt-20 hidden sm:flex flex-col items-center justify-center gap-2 w-full mx-auto">
+        <Stack
+          mt="20"
+          hidden
+          className="sm:flex flex-col"
+          align="center"
+          justify="center"
+          gap="2"
+          fullWidth
+          mx="auto"
+        >
           <div className="w-20 aspect-square dark:opacity-80">
             <img src="/assets/modellist-icon.webp" />
           </div>
-          <Text as="p" tone="soft" scale="xs" className="antialiased">
+          <Text
+            as="p"
+            className="text-slate-500"
+            scale="xs"
+            antialiased
+            extraClassName="dark:text-slate-400"
+          >
             <Trans id="DDexfM" />
           </Text>
-        </div>
+        </Stack>
       )}
       {"STORE" === selectedUUID && showPluginsStore ? (
         <PluginsStoreSelectMultipleButtonView
@@ -124,9 +138,9 @@ export function PluginsManagerBackButton({
         />
       ) : null}
       {en2 ? (
-        <div className="flex flex-col h-full min-h-0">
+        <Stack layout="column" fullHeight minHeightZero>
           {isEditMode ? (
-            <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar">
+            <Stack grow minHeightZero overflow="yAuto" scrollbar>
               <PluginEditor
                 plugin={en2}
                 readOnly={en2.system}
@@ -168,14 +182,15 @@ export function PluginsManagerBackButton({
                 showTypingMindCustomAds={true}
                 key={selectedUUID}
               />
-            </div>
+            </Stack>
           ) : (
             <ReactJsxRuntime.Fragment>
               <Stack
-                layout="wrap"
+                layout="row"
                 align="center"
                 justify="between"
                 gap="4"
+                wrapItems
                 noShrink
               >
                 <ConfigurableToggleSwitch
@@ -208,25 +223,31 @@ export function PluginsManagerBackButton({
                       weight="semibold"
                       layout="rowStart"
                       gap="2"
-                      className="min-w-0"
+                      minZero
                     >
                       <Text
-                        as="span"
+                        className="w-8 h-8"
                         layout="row"
+                        extraClassName="justify-center"
                         noShrink
-                        className="w-8 h-8 justify-center"
                       >
                         <PluginIcon size="medium" plugin={en2} />
                       </Text>
-                      <Text as="span" truncate>
-                        {en2.title}
-                      </Text>
+                      <Text truncate>{en2.title}</Text>
                       {getPluginFunctions(en2).find(
                         (item) => "mcp" === item.implementationType,
                       ) ? (
-                        <span className="shrink-0 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs font-medium px-1.5 py-0.5 rounded-full">
+                        <Text
+                          noShrink
+                          className="bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200"
+                          scale="xs"
+                          weight="medium"
+                          px="1.5"
+                          py="0.5"
+                          rounded="full"
+                        >
                           MCP
-                        </span>
+                        </Text>
                       ) : null}
                     </Text>
                   }
@@ -238,16 +259,16 @@ export function PluginsManagerBackButton({
                 en2.isOrgPlugin ||
                 !isChatFeatureEnabled("addNewPlugins", chatFeatures) ? null : (
                   <Stack
+                    className="ms-auto"
                     layout="row"
                     align="center"
                     justify="end"
                     gap="2"
-                    className="ms-auto"
                   >
                     {en2.system ||
                     en2.mcpHttpPlugin ||
                     isSkillPlugin(en2) ? null : (
-                      <Button
+                      <button
                         data-element-id="plugins-manager-share-button"
                         aria-label={i18n._({
                           id: "xy569a",
@@ -262,35 +283,23 @@ export function PluginsManagerBackButton({
                         data-tooltip-content={i18n._({
                           id: "CB-kHM",
                         })}
-                        rounded="xl"
-                        layout="rowCenter"
-                        gap="2"
-                        transition="colors"
-                        box="square"
-                        disabledCursor
-                        className="focus-visible:outline-slate-900 text-slate-900 dark:text-white disabled:bg-transparent disabled:text-neutral-400 hover:bg-slate-900/20 active:bg-slate-900/25 h-10"
+                        className="aspect-square focus-visible:outline-slate-900 text-slate-900 dark:text-white disabled:cursor-default disabled:bg-transparent disabled:text-neutral-400 transition-colors hover:bg-slate-900/20 active:bg-slate-900/25 h-10 flex items-center justify-center rounded-xl gap-2"
                       >
                         <ShareIcon className="w-5 h-5" />
-                      </Button>
+                      </button>
                     )}
                     {en2.mcpHttpPlugin || isSkillPlugin(en2) ? null : (
-                      <Button
+                      <button
                         data-element-id="plugins-manager-edit-button"
                         onClick={() => setIsEditMode(true)}
                         data-tooltip-id="global"
                         data-tooltip-content={i18n._({
                           id: "CL5Gfb",
                         })}
-                        rounded="xl"
-                        layout="rowCenter"
-                        gap="2"
-                        transition="colors"
-                        box="square"
-                        disabledCursor
-                        className="focus-visible:outline-slate-900 text-slate-900 dark:text-white disabled:bg-transparent disabled:text-neutral-400 hover:bg-slate-900/20 active:bg-slate-900/25 h-10"
+                        className="aspect-square focus-visible:outline-slate-900 text-slate-900 dark:text-white disabled:cursor-default disabled:bg-transparent disabled:text-neutral-400 transition-colors hover:bg-slate-900/20 active:bg-slate-900/25 h-10 flex items-center justify-center rounded-xl gap-2"
                       >
                         <EditPencilIcon className="w-5 h-5" />
-                      </Button>
+                      </button>
                     )}
                     {"PLUGIN_TYPE_PROVIDER_TOOL" === en2.pluginType ||
                     W10 ? null : (
@@ -329,20 +338,20 @@ export function PluginsManagerBackButton({
                 )}
               </Stack>
               {value ? (
-                <div className="my-4 shrink-0">
+                <Stack my="4" noShrink>
                   <FeatureUpgradeNotice name={`"${en2.title}" plugin`} />
-                </div>
+                </Stack>
               ) : null}
-              <div className="flex-1 min-h-0">
+              <Stack grow minHeightZero>
                 {isSkillPlugin(en2) ? (
                   <SkillResourcesTree plugin={en2} key={selectedUUID} />
                 ) : (
                   <PluginDetailsAndSettings plugin={en2} key={selectedUUID} />
                 )}
-              </div>
+              </Stack>
             </ReactJsxRuntime.Fragment>
           )}
-        </div>
+        </Stack>
       ) : null}
     </div>
   );

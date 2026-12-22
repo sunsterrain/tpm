@@ -11,9 +11,9 @@ export function CloudLoginPrivacyLink() {
         as="h2"
         scale="xl"
         weight="semibold"
+        className="tracking-wide"
         layout="rowStart"
         gap="2"
-        className="tracking-wide"
       >
         <CloudIcon className="w-8 h-8" />
         <span>
@@ -21,49 +21,25 @@ export function CloudLoginPrivacyLink() {
         </span>
       </Text>
       <div className="hidden sm:block">
-        <Stack
-          layout="row"
-          align="center"
-          justify="start"
-          gap="2"
-          className="my-2"
-        >
+        <Stack my="2" layout="row" align="center" justify="start" gap="2">
           <CheckCircleFilledIcon className="text-green-400" />
           <div>
             <Trans id="2UeFj9" />
           </div>
         </Stack>
-        <Stack
-          layout="row"
-          align="center"
-          justify="start"
-          gap="2"
-          className="my-2"
-        >
+        <Stack my="2" layout="row" align="center" justify="start" gap="2">
           <CheckCircleFilledIcon className="text-green-400" />
           <div>
             <Trans id="bbwmyn" />
           </div>
         </Stack>
-        <Stack
-          layout="row"
-          align="center"
-          justify="start"
-          gap="2"
-          className="my-2"
-        >
+        <Stack my="2" layout="row" align="center" justify="start" gap="2">
           <CheckCircleFilledIcon className="text-green-400" />
           <div>
             <Trans id="RQg3Qq" />
           </div>
         </Stack>
-        <Stack
-          layout="row"
-          align="center"
-          justify="start"
-          gap="2"
-          className="my-2"
-        >
+        <Stack my="2" layout="row" align="center" justify="start" gap="2">
           <CheckCircleFilledIcon className="text-green-400" />
           <div>
             <Trans id="sW2vKi" />

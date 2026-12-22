@@ -7,6 +7,7 @@ import { joinClassNames } from "../ChatUtilities.jsx";
 import { Transition } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import * as React from "react";
+import { Stack } from "../components/ui/Stack.jsx";
 export function ChatRightPanelView({ open, children, maxWidth }) {
   let [chatRightPanelWidth, setChatRightPanelWidth] =
       useChatRightPanelWidth(null),
@@ -147,9 +148,9 @@ export function ChatRightPanelView({ open, children, maxWidth }) {
             aria-hidden="true"
           />
         ) : null}
-        <div className="h-full w-full lg:w-[var(--panel-width)]">
+        <Stack fullHeight fullWidth className="lg:w-[var(--panel-width)]">
           {state?.children}
-        </div>
+        </Stack>
       </div>
     </Transition>
   );

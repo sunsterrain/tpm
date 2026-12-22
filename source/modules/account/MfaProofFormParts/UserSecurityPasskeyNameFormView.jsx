@@ -34,7 +34,8 @@ export function UserSecurityPasskeyNameFormView({
     ref.current?.select();
   }, [error]);
   return (
-    <form
+    <Stack
+      as="form"
       data-element-id="user-security-passkey-name-form"
       onSubmit={(event) => {
         event.preventDefault();
@@ -45,7 +46,8 @@ export function UserSecurityPasskeyNameFormView({
           });
       }}
       noValidate={true}
-      className="flex flex-col gap-2"
+      layout="column"
+      gap="2"
     >
       <label htmlFor={value2} className={FIELD_LABEL_CLASS}>
         <Trans id="6YtxFj" />
@@ -76,12 +78,19 @@ export function UserSecurityPasskeyNameFormView({
           )}
         >
           <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
-          <Stack grow minZero>
+          <Stack minZero grow>
             {error}
           </Stack>
         </div>
       ) : null}
-      <div className="mt-2 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+      <Stack
+        mt="2"
+        layout="row"
+        className="flex-col-reverse"
+        gap="2"
+        responsiveRow
+        extraClassName="sm:justify-end"
+      >
         {onCancel ? (
           <ThemedButton
             data-element-id="user-security-passkey-name-cancel-button"
@@ -100,7 +109,7 @@ export function UserSecurityPasskeyNameFormView({
           {loading ? <LoadingSpinner /> : null}
           {submitLabel}
         </ThemedButton>
-      </div>
-    </form>
+      </Stack>
+    </Stack>
   );
 }

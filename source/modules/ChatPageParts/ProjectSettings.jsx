@@ -33,6 +33,8 @@ import * as React from "react";
 import { AgentSelector } from "./AgentSelector.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { AmberNotice } from "../components/common/AmberNotice.jsx";
+import { OrangeSmallNote } from "../components/common/OrangeSmallNote.jsx";
 export function ProjectSettings({
   folder,
   onSaved,
@@ -198,13 +200,13 @@ export function ProjectSettings({
   if (!folder) return null;
   let isMissing = !chatRuntimeContext.userCanUse("project"),
     callback4 = ({ title: title2, description }) => (
-      <Stack layout="column" gap="1" className="antialiased">
+      <Stack layout="column" gap="1" antialiased>
         <Text
           as="p"
-          tone="strong"
           scale="sm"
           weight="semibold"
           className="leading-6"
+          tone="strong"
         >
           {title2}
         </Text>
@@ -214,7 +216,7 @@ export function ProjectSettings({
       </Stack>
     );
   return (
-    <Stack layout="column" className="gap-y-4">
+    <Stack layout="column" gapY="4">
       <Stack layout="row" align="center" justify="start" gap="2">
         <FolderOpenIcon
           className="text-slate-600 dark:text-slate-400 h-8 w-8 flex-shrink-0"
@@ -242,16 +244,24 @@ export function ProjectSettings({
               className="px-2 py-0.5 text-base font-semibold text-slate-900 dark:text-white bg-transparent border-b border-blue-500 outline-none rounded-md w-full"
             />
           ) : (
-            <div
+            <Stack
               data-element-id="project-settings-title-edit-button"
-              className="text-base font-semibold text-slate-900 dark:text-white cursor-pointer hover:text-blue-600 dark:hover:text-blue-400 group flex items-center gap-1"
+              textSize="base"
+              weight="semibold"
+              className="text-slate-900 dark:text-white"
+              cursor="pointer"
+              extraClassName="hover:text-blue-600 dark:hover:text-blue-400"
+              group
+              layout="row"
+              align="center"
+              gap="1"
               onClick={() => !isMissing && setFlag(true)}
             >
               {value2 && value2 !== folder.title
                 ? value2
                 : localizeExamplesFolderTitle(folder)}
               <EditPencilIcon className="w-4 h-4 text-slate-600 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400" />
-            </div>
+            </Stack>
           )}
         </Stack>
       </Stack>
@@ -259,7 +269,7 @@ export function ProjectSettings({
         <Trans id="0_N6LP" />
       </div>
       {isMissing ? <FeatureUpgradeNotice /> : null}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <Stack layout="grid" columns="1" columnsLg="2" gap="6">
         <Stack layout="column" gap="2">
           {callback4({
             title: i18n._({
@@ -343,7 +353,7 @@ export function ProjectSettings({
             <Stack layout="column" gap="2">
               {callback4({
                 title: (
-                  <Text as="span" layout="row" gap="1">
+                  <Text layout="row" gap="1">
                     <Trans id="v8o-Rn" />
                   </Text>
                 ),
@@ -365,9 +375,9 @@ export function ProjectSettings({
                 locked={isMissing}
               />
               {enableProject ? null : (
-                <div className="rounded-lg bg-amber-50 dark:bg-amber-500/10 px-3 py-2 text-sm text-amber-700 dark:text-amber-400">
+                <AmberNotice>
                   <Trans id="nQ0KdV" />
-                </div>
+                </AmberNotice>
               )}
             </Stack>
           ) : null}
@@ -380,7 +390,7 @@ export function ProjectSettings({
                 id: "vadr8e",
               }),
             })}
-            <div className="text-start">
+            <Stack textAlign="start">
               <TrainingDataFileUploader
                 forceUploadFile={forceUploadFile}
                 storeAsMemoryBlob={!forceUploadFile}
@@ -395,14 +405,15 @@ export function ProjectSettings({
                   ]);
                 }}
               />
-            </div>
+            </Stack>
             {state.length > 0 ? (
               <Stack
-                layout="wrap"
+                layout="row"
                 align="center"
                 justify="start"
                 gap="2"
-                className="mt-2"
+                wrapItems
+                mt="2"
               >
                 {state.map((item, index) => (
                   <AttachmentAndImageViewer
@@ -436,12 +447,12 @@ export function ProjectSettings({
             </div>
           ) : null}
         </Stack>
-      </div>
+      </Stack>
       <Stack layout="row" align="center" justify="end" gap="2">
         {matches ? (
-          <div className="text-xs text-orange-600 dark:text-orange-500">
+          <OrangeSmallNote>
             <Trans id="TKppIR" />
-          </div>
+          </OrangeSmallNote>
         ) : null}
         {matches ? (
           <ConfirmationButton

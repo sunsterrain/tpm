@@ -28,6 +28,7 @@ import { UnlinkDeviceButtonView } from "./LinkedDeviceManagementParts/UnlinkDevi
 import { Stack } from "../components/ui/Stack.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { RedFieldError } from "../components/common/RedFieldError.jsx";
 let useLicenseKey2 = LocalState("useLicenseKey");
 let messageFWsBTs2 = {
   id: "fWsBTs",
@@ -123,7 +124,7 @@ function LinkedDeviceManagement({
         }
         if (data.limitReached) {
           setText(
-            <Stack layout="column" gap="2" className="text-start">
+            <Stack textAlign="start" layout="column" gap="2">
               <div>
                 <Trans id="cTdBYz" />
               </div>
@@ -150,8 +151,8 @@ function LinkedDeviceManagement({
                   data-element-id="settings-license-unlink-devices-link"
                   href={`${getIndividualAppUrl()}/license-manager`}
                   target="_blank"
-                  variant="underline"
                   weight="semibold"
+                  variant="underline"
                 >
                   <Trans id="r0TY50" />
                 </TextLink>
@@ -225,8 +226,8 @@ function LinkedDeviceManagement({
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      variant="underline"
                       weight="semibold"
+                      variant="underline"
                     />
                   ),
                 }}
@@ -256,7 +257,7 @@ function LinkedDeviceManagement({
       <div className={`mt-4 ${DISABLED_FIELDS_CLASS}`}>
         {flag ? (
           <div className="flex items-center gap-3 h-11 px-4 rounded-xl bg-slate-100 dark:bg-white/10 text-base text-slate-900 dark:text-white">
-            <Text as="span" truncate className="grow">
+            <Text className="grow" truncate>
               ••••••••••••{licenseKey2.slice(-4)}
             </Text>
             <button
@@ -298,7 +299,7 @@ function LinkedDeviceManagement({
         )}
       </div>
       {flag && licenseKey2 && !isMissing2 ? (
-        <Text as="p" tone="body" scale="sm" className="mt-1.5">
+        <Text as="p" mt="1.5" scale="sm" tone="body">
           <a
             data-element-id="settings-license-replace-key-link"
             className={LINK_BUTTON_CLASS}
@@ -310,22 +311,15 @@ function LinkedDeviceManagement({
           </a>
         </Text>
       ) : null}
-      {text ? (
-        <div
-          className="mt-1.5 text-sm text-red-600 dark:text-red-400"
-          role="alert"
-        >
-          {text}
-        </div>
-      ) : null}
+      {text ? <RedFieldError role="alert">{text}</RedFieldError> : null}
       {value && value.startsWith("sk-") ? (
-        <Text as="p" tone="danger" scale="sm" className="mt-1.5" role="alert">
+        <Text as="p" mt="1.5" scale="sm" tone="danger" role="alert">
           <Trans id="vVD6Dy" />
         </Text>
       ) : null}
       {flag ? null : (
         <ReactJsxRuntime.Fragment>
-          <Text as="p" tone="body" scale="sm" className="mt-4">
+          <Text as="p" mt="4" scale="sm" tone="body">
             <Trans
               id="OQp4Du"
               components={{
@@ -341,7 +335,7 @@ function LinkedDeviceManagement({
               }}
             />
           </Text>
-          <Text as="p" tone="body" scale="sm" className="mt-1">
+          <Text as="p" mt="1" scale="sm" tone="body">
             <Trans id="4TQrIR" />{" "}
             <a
               data-element-id="settings-license-recover-link"
@@ -353,7 +347,7 @@ function LinkedDeviceManagement({
               <Trans id="XiyT-i" />
             </a>
           </Text>
-          <Stack layout="row" justify="center" className="mt-6">
+          <Stack mt="6" layout="row" justify="center">
             <ThemedButton
               data-element-id="settings-license-activate-button"
               size="compact"
@@ -389,7 +383,7 @@ function LinkedDeviceManagement({
       ) : null}
       <div>
         {flag || isMissing3 ? (
-          <Stack layout="wrap" gap="2" className="mt-4">
+          <Stack mt="4" layout="wrap" gap="2">
             {flag ? (
               <ThemedButton
                 data-element-id="settings-license-buy-button"

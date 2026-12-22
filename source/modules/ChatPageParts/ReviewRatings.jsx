@@ -6,7 +6,7 @@ import { Text } from "../components/ui/Text.jsx";
 export function ReviewRatings() {
   let { i18n, _: _ } = useLingui();
   return (
-    <div className="grid grid-cols-2 gap-y-6 gap-x-2 sm:grid-cols-4">
+    <Stack layout="grid" columns="2" gapY="6" gapX="2" columnsSm="4">
       {reviewRatings.map((reviewRating) => {
         let { stars } = reviewRating;
         return (
@@ -14,7 +14,7 @@ export function ReviewRatings() {
             <Stack layout="row" align="center" justify="center">
               <MirroredView />
               <div className="w-[106px] text-center text-slate-900 dark:text-white">
-                <Text as="p" weight="semibold" nowrap className="text-[11px]">
+                <Text as="p" nowrap className="text-[11px]" weight="semibold">
                   {i18n._(reviewRating.title)}
                 </Text>
                 <Text as="p" scale="sm" weight="semibold">
@@ -28,7 +28,7 @@ export function ReviewRatings() {
               </div>
               <MirroredView mirrored={!0} />
             </Stack>
-            <Stack layout="row" align="center" className="gap-1.5">
+            <Stack layout="row" align="center" gap="1.5">
               <SpriteImage
                 src={reviewRating.logo}
                 alt={reviewRating.name}
@@ -55,6 +55,6 @@ export function ReviewRatings() {
           </Stack>
         );
       })}
-    </div>
+    </Stack>
   );
 }

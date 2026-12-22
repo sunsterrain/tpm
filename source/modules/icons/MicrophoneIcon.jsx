@@ -1,4 +1,5 @@
 import "react/jsx-runtime";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function MicrophoneIcon({
   className = "",
   width = "18px",
@@ -6,12 +7,11 @@ export function MicrophoneIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g
@@ -25,6 +25,6 @@ export function MicrophoneIcon({
         <path d="M15.25,8c0,3.452-2.798,6.25-6.25,6.25h0c-3.452,0-6.25-2.798-6.25-6.25" />
         <line x1={9} y1="14.25" x2={9} y2="16.25" />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }

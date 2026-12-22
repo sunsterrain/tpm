@@ -33,13 +33,7 @@ export function LoginButtonView({ hostConfig, onLoggedIn, small }) {
         setOpen={() => setIsOpen(false)}
         showCloseButton={false}
       >
-        <Text
-          as="h2"
-          scale="lg"
-          weight="semibold"
-          layout="center"
-          className="mb-4"
-        >
+        <Text as="h2" scale="lg" layout="center" mb="4" weight="semibold">
           {i18n._({
             id: "pzMtjG",
           })}{" "}

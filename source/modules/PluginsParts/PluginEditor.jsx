@@ -326,9 +326,16 @@ export function PluginEditor({
       setState(uuidv4());
     };
   return (
-    <div className="space-y-6 px-0.5">
+    <Stack space="6" px="0.5">
       <Stack layout="wrap" align="center" justify="between" gap="3">
-        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-slate-600 dark:text-slate-400">
+        <Stack
+          layout="wrap"
+          align="center"
+          gapX="1.5"
+          gapY="1"
+          textSize="sm"
+          className="text-slate-600 dark:text-slate-400"
+        >
           <OpenBookIcon className="w-4 h-4 shrink-0" />
           <span>
             <Trans id="KwhrYp" />
@@ -342,7 +349,7 @@ export function PluginEditor({
           >
             <Trans id="MWCRtg" />
           </a>
-        </div>
+        </Stack>
         {isAdmin ? (
           <Stack layout="wrap" align="center" gap="2">
             {error ? <div className={ERROR_NOTICE_CLASS}>{error}</div> : null}
@@ -450,7 +457,7 @@ export function PluginEditor({
           </ReactJsxRuntime.Fragment>
         )}
       </Stack>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+      <Stack layout="grid" columns="1" columnsSm="2" gap="4" mb="8">
         <PluginsEditorModeTab
           isSystemPlugin={isSystemPlugin}
           plugin={plugin}
@@ -496,27 +503,28 @@ export function PluginEditor({
           setError={setError}
           extraHTTPActionVariables={extraHTTPActionVariables}
         />
-        <div className="w-full min-h-[calc(100vh-50px)] pb-2">
-          <Stack layout="column" gap="4" className="h-full">
+        <Stack fullWidth className="min-h-[calc(100vh-50px)]" pb="2">
+          <Stack layout="column" fullHeight gap="4">
             <div className="text-base font-semibold text-slate-900 dark:text-white">
               <Trans id="A7RLct" />
             </div>
             {plugin2 ? (
               <Stack
-                grow
                 position="relative"
+                grow
                 className="min-h-[calc(100vh-50px)]"
               >
                 {value8 ? (
                   <Stack
+                    position="absolute"
+                    className="inset-0 z-10"
                     layout="wrap"
                     align="center"
                     justify="center"
                     gap="3"
-                    position="absolute"
                     rounded="xl"
+                    extraClassName="bg-white/60 dark:bg-black/60 backdrop-blur-sm"
                     textSize="sm"
-                    className="inset-0 z-10 bg-white/60 dark:bg-black/60 backdrop-blur-sm"
                   >
                     <span className="font-semibold text-amber-600 dark:text-amber-400">
                       <Trans id="ZSVW8C" />
@@ -540,13 +548,15 @@ export function PluginEditor({
               </Stack>
             ) : (
               <Stack
+                grow
+                className="min-h-[calc(100vh-50px)]"
                 layout="column"
                 align="center"
                 justify="center"
                 gap="3"
-                grow
                 rounded="xl"
-                className="min-h-[calc(100vh-50px)] bg-slate-100 dark:bg-white/10 p-6"
+                extraClassName="bg-slate-100 dark:bg-white/10"
+                padding="6"
               >
                 <ThemedButton
                   data-element-id="plugins-editor-show-preview-button"
@@ -558,8 +568,8 @@ export function PluginEditor({
               </Stack>
             )}
           </Stack>
-        </div>
-      </div>
-    </div>
+        </Stack>
+      </Stack>
+    </Stack>
   );
 }

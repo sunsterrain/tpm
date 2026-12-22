@@ -1,4 +1,5 @@
 import "react/jsx-runtime";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function ProhibitedAndGridIcons({
   className = "",
   width = "18px",
@@ -7,12 +8,11 @@ export function ProhibitedAndGridIcons({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
@@ -38,7 +38,7 @@ export function ProhibitedAndGridIcons({
           strokeWidth="1.5"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 function AppsIcon({
@@ -48,12 +48,11 @@ function AppsIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g
@@ -68,7 +67,7 @@ function AppsIcon({
         <circle cx="5" cy="13" r="2.5" />
         <circle cx="13" cy="13" r="2.5" />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 export { AppsIcon };

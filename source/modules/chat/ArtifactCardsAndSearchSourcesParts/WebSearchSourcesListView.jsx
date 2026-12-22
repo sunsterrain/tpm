@@ -86,7 +86,7 @@ export function WebSearchSourcesListView({
                   <span className={compact ? "w-4 h-4" : "w-5 h-5"} />
                 )}
               </div>
-              <Stack grow minZero>
+              <Stack minZero grow>
                 <div
                   className={u(
                     "font-medium text-gray-900 dark:text-white truncate",

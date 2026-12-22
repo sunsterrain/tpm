@@ -128,17 +128,17 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
         <Text
           as="h2"
           id={value2}
-          tone="strong"
           scale="xl"
-          weight="semibold"
           layout="center"
+          weight="semibold"
+          tone="strong"
         >
           <Trans id="f7sXvi" />
         </Text>
         <div className={joinClassNames(MUTED_TEXT_CLASS, "mt-1 text-center")}>
           <Trans id="gLj__H" />
         </div>
-        <div className="mt-4 space-y-4">
+        <Stack mt="4" space="4">
           <StyledTextInput
             data-element-id="api-keys-decrypt-password-input"
             type="password"
@@ -186,7 +186,7 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
               </span>
             </ConfirmationButton>
           </Stack>
-        </div>
+        </Stack>
       </form>
     </AppDialog>
   );

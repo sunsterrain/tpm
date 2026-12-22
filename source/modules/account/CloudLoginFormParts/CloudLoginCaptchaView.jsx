@@ -84,7 +84,7 @@ export function CloudLoginCaptchaView({
   return (
     <Stack fullWidth minZero data-element-id="cloud-login-captcha">
       {matches ? (
-        <Text as="p" role="status" tone="body" scale="sm" className="mb-2">
+        <Text as="p" role="status" mb="2" scale="sm" tone="body">
           <Trans id="-_yPwB" />
         </Text>
       ) : null}
@@ -111,17 +111,17 @@ export function CloudLoginCaptchaView({
             );
           }}
           data-element-id="cloud-login-captcha-popup-button"
-          variant="link"
-          weight="medium"
           fullWidth
-          scale="sm"
           align="center"
+          scale="sm"
+          weight="medium"
+          className="text-blue-500 hover:underline"
         >
           <Trans id="sUiYaz" />
         </Button>
       ) : null}
       {"error" === text ? (
-        <Text as="p" role="alert" tone="error" scale="sm" className="mt-2">
+        <Text as="p" role="alert" mt="2" scale="sm" tone="error">
           <Trans id="cPEOrV" />
         </Text>
       ) : null}

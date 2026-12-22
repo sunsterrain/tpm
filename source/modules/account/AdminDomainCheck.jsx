@@ -18,10 +18,10 @@ function AdminDomainCheck({ domain }) {
       }}
       className="rounded-full border border-gray-500 px-2 py-0 text-xs my-0 ms-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition-all max-w-[24px] group-hover:max-w-[100px] overflow-hidden"
     >
-      <span className="hidden group-hover:inline-block whitespace-nowrap">
+      <Text hidden className="group-hover:inline-block" nowrap>
         <Trans id="1gDRRp" />
-      </span>
-      <Text as="span" tone="captionGray" nowrap className="group-hover:hidden">
+      </Text>
+      <Text tone="captionGray" className="group-hover:hidden" nowrap>
         ?
       </Text>
     </button>

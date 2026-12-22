@@ -22,12 +22,12 @@ export function PrefixedSelect({
       )}
     >
       <Text
-        as="span"
-        tone="soft"
-        scale="base"
         noShrink
+        className="ps-4"
+        scale="base"
+        tone="soft"
         nowrap
-        className="ps-4 pointer-events-none"
+        extraClassName="pointer-events-none"
       >
         {text}
       </Text>

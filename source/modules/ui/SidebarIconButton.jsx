@@ -3,19 +3,14 @@ import "react/jsx-runtime";
 import "react";
 import { SidebarThemeHook } from "../state/SidebarThemeHook.jsx";
 import { FOLLOW_APP_THEME } from "../state/ApplicationConstants.jsx";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function SidebarIconButton(props) {
   let fill = props.fill || "currentColor",
     secondaryfill = props.secondaryfill || fill,
     width = props.width || "1em",
     height = props.height || "1em";
   return (
-    <svg
-      height={height}
-      width={width}
-      viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
-      {...props}
-    >
+    <SvgIcon height={height} width={width} viewBox="0 0 18 18" {...props}>
       <g fill={fill}>
         <circle
           cx="9"
@@ -36,7 +31,7 @@ export function SidebarIconButton(props) {
           strokeWidth="1.5"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 function SidebarThemedIconButton({

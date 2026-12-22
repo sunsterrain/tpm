@@ -50,8 +50,8 @@ export function AgentSelector({
       <Stack
         data-element-id="agent-select"
         layout="row"
-        fullWidth
         position="relative"
+        fullWidth
       >
         <div className="ps-0.5 absolute start-2 top-1/2 transform -translate-y-1/2 pointer-events-none">
           {found ? (
@@ -65,7 +65,7 @@ export function AgentSelector({
           disabled={disabled || 0 === allAgents.length}
           className="absolute end-2 top-1/2 transform -translate-y-1/2 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500"
         >
-          <Text as="span" srOnly>
+          <Text srOnly>
             <Trans id="xJVrVC" />
           </Text>
           <WidthHeightView className="w-5 h-5" />
@@ -103,7 +103,7 @@ export function AgentSelector({
           width: "var(--input-width)",
         }}
       >
-        <div className="overflow-auto custom-scrollbar">
+        <Stack overflow="auto" scrollbar>
           {items.map((item) => (
             <ComboboxOption
               data-element-id="agents-picker-option"
@@ -160,7 +160,7 @@ export function AgentSelector({
               />
             </div>
           )}
-        </div>
+        </Stack>
       </ComboboxOptions>
     </Combobox>
   );

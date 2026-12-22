@@ -1,4 +1,5 @@
 import { ArrowUpRightIcon } from "../ChatPage.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export const PageFooterLinkView = ({
   name,
@@ -29,11 +30,11 @@ export const PageFooterLinkView = ({
     };
   });
   return (
-    <div className="text-start space-y-2">
+    <Stack textAlign="start" space="2">
       <Text
         as="p"
-        scale="xs"
         weight="medium"
+        scale="xs"
         className="uppercase text-gray-400"
       >
         {name}
@@ -71,6 +72,6 @@ export const PageFooterLinkView = ({
           </li>
         ))}
       </ul>
-    </div>
+    </Stack>
   );
 };

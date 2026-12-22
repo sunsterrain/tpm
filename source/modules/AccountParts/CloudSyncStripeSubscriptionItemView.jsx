@@ -17,6 +17,8 @@ import JsCookieJsCookie from "js-cookie";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { SmallSlateCaptionLight } from "../components/common/SmallSlateCaptionLight.jsx";
+import { MediumSlateParagraph } from "../components/common/MediumSlateParagraph.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function CloudSyncStripeSubscriptionItemView({ subscription }) {
   let { i18n } = useLingui(),
@@ -112,24 +114,30 @@ export function CloudSyncStripeSubscriptionItemView({ subscription }) {
       setIsDisabled(false);
     };
   return (
-    <div
+    <Stack
       data-element-id="cloud-sync-stripe-subscription-item"
       data-element-key={subscription.id}
-      className="rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-4 flex flex-col gap-1"
+      rounded="lg"
+      bordered
+      className="border-slate-200 dark:border-white/10 bg-white dark:bg-white/5"
+      padding="4"
+      layout="column"
+      gap="1"
     >
       <Stack
         layout="row"
+        className="flex-row"
         align="start"
         justify="between"
         gap="3"
-        className="flex-row"
       >
         <Stack
+          textSize="sm"
+          weight="medium"
           layout="inline"
           align="center"
+          wrapItems
           gap="2"
-          textSize="sm"
-          className="font-medium flex-wrap"
         >
           <span>{matches ? <Trans id="Ie5XDH" /> : cloudStoragePlanName}</span>
           {!matches && quantity > 1 ? ` x ${quantity}` : null}
@@ -155,14 +163,13 @@ export function CloudSyncStripeSubscriptionItemView({ subscription }) {
           type="button"
           onClick={handleClick}
           disabled={isDisabled}
-          variant="linkSoft"
-          weight="medium"
+          noShrink
           layout="inlineRow"
           gap="1.5"
-          transition="colors"
           scale="xs"
-          noShrink
-          className="focus-visible:underline disabled:text-slate-400 dark:disabled:text-slate-500 disabled:no-underline"
+          weight="medium"
+          className="text-blue-600 dark:text-blue-400 hover:underline focus-visible:underline disabled:text-slate-400 dark:disabled:text-slate-500 disabled:no-underline"
+          transition="colors"
         >
           {isDisabled ? <LoadingSpinner /> : null}
           <span>
@@ -171,7 +178,7 @@ export function CloudSyncStripeSubscriptionItemView({ subscription }) {
         </Button>
       </Stack>
       {!matches && dataEntry ? (
-        <div className="text-xs text-slate-600 dark:text-slate-300">
+        <SmallSlateCaptionLight>
           <Trans id="a7u1N9" />
           {":"}{" "}
           {formatStripeAmount(
@@ -180,18 +187,18 @@ export function CloudSyncStripeSubscriptionItemView({ subscription }) {
           )}
           {quantity > 1 ? ` x ${quantity}` : null}
           {handleI18nIntervalResult}
-        </div>
+        </SmallSlateCaptionLight>
       ) : null}
       {matches ? (
         <Stack
-          layout="column"
-          gap="1"
           textSize="xs"
           className="text-slate-600 dark:text-slate-300"
+          layout="column"
+          gap="1"
         >
-          <p className="font-medium text-slate-800 dark:text-slate-100">
+          <MediumSlateParagraph>
             <Trans id="GuBBqJ" />
-          </p>
+          </MediumSlateParagraph>
           {data.map((item, index) => (
             <Stack
               layout="row"
@@ -201,11 +208,11 @@ export function CloudSyncStripeSubscriptionItemView({ subscription }) {
               className="ps-2"
               key={item.id || index}
             >
-              <span className="min-w-0 break-words">
+              <Text minZero className="break-words">
                 {getCloudStoragePlanName(getSubscriptionItemProduct(item))}
                 {item.quantity > 1 ? ` x ${item.quantity}` : null}
-              </span>
-              <Text as="span" noShrink className="tabular-nums">
+              </Text>
+              <Text noShrink className="tabular-nums">
                 {formatStripeAmount(
                   getSubscriptionItemAmount(item) * (item.quantity || 1),
                   getSubscriptionItemCurrency(item) || subscriptionItemCurrency,
@@ -213,7 +220,17 @@ export function CloudSyncStripeSubscriptionItemView({ subscription }) {
               </Text>
             </Stack>
           ))}
-          <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-200 dark:border-white/10 font-medium text-slate-800 dark:text-slate-100">
+          <Stack
+            layout="row"
+            align="center"
+            justify="between"
+            gap="2"
+            pt="1"
+            borderTop
+            className="border-slate-200 dark:border-white/10"
+            weight="medium"
+            extraClassName="text-slate-800 dark:text-slate-100"
+          >
             <span>
               <Trans id="72c5Qo" />
             </span>
@@ -221,26 +238,26 @@ export function CloudSyncStripeSubscriptionItemView({ subscription }) {
               {formatStripeAmount(total, subscriptionItemCurrency)}
               {handleI18nIntervalResult}
             </span>
-          </div>
+          </Stack>
         </Stack>
       ) : null}
       {matches2 && NumberResult ? (
-        <div className="text-xs text-slate-600 dark:text-slate-300">
+        <SmallSlateCaptionLight>
           <Trans id="FP9FYD" />
           {":"} {new Date(1e3 * NumberResult).toLocaleString(i18nLocale)}
-        </div>
+        </SmallSlateCaptionLight>
       ) : null}
       {!matches2 && NumberResult ? (
-        <div className="text-xs text-slate-600 dark:text-slate-300">
+        <SmallSlateCaptionLight>
           <Trans id="nusEoP" />
           {":"} {new Date(1e3 * NumberResult).toLocaleString(i18nLocale)}
-        </div>
+        </SmallSlateCaptionLight>
       ) : null}
       {text ? (
-        <Stack textSize="sm" textAlign="center" className="text-red-500">
+        <Stack textSize="sm" className="text-red-500" textAlign="center">
           {text}
         </Stack>
       ) : null}
-    </div>
+    </Stack>
   );
 }

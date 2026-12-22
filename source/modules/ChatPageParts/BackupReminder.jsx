@@ -9,8 +9,8 @@ import { AppDialog } from "../Dialog.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as React from "react";
-import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
@@ -33,23 +33,17 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
       max={true}
       position="top"
     >
-      <Text
-        as="h2"
-        scale="xl3"
-        weight="bold"
-        layout="row"
-        gap="2"
-        className="tracking-tight my-4 text-center justify-center"
-      >
+      <h2 className="text-3xl font-bold tracking-tight my-4 text-center flex items-center justify-center gap-2">
         <ShieldHalfIcon className="inline-block text-green-500" />
         <Trans id="y-HKwM" />
-      </Text>
+      </h2>
       <Stack
-        layout="column"
+        layout="row"
         align="center"
         justify="start"
         gap="2"
-        className="sm:flex-row"
+        className="flex-col"
+        responsiveRow
       >
         <img
           src="/assets/privacy-badge.png"
@@ -58,7 +52,7 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
           })}
           className="w-48 h-48"
         />
-        <div className="my-4 space-y-2">
+        <Stack my="4" space="2">
           <Text as="h3" scale="lg" weight="semibold">
             <WarningTriangleIcon className="w-5 h-5 text-orange-500 me-2 inline-block" />
             <Trans id="24snR-" />
@@ -85,18 +79,19 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
               }}
             />
           </p>
-        </div>
+        </Stack>
       </Stack>
       <Stack
-        layout="column"
+        textAlign="center"
+        layout="row"
         align="center"
         justify="center"
         gap="2"
-        textAlign="center"
-        className="flex-wrap"
+        wrapItems
+        className="flex-col"
       >
-        <Stack layout="grid" gap="2" className="grid-cols-1">
-          <Button
+        <Stack layout="grid" columns="1" gap="2">
+          <button
             data-element-id="remind-backup-sync-setup-button"
             onClick={() => {
               setOpen(false);
@@ -109,31 +104,24 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
               }, 700);
             }}
             type="submit"
-            variant="primary"
-            rounded="md"
-            weight="medium"
-            layout="inlineCenter"
-            gap="2"
-            focusRing
-            scale="sm"
-            padding="md"
+            className="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
           >
             <DatabaseIcon className="w-4 h-4" />
             <span>
               <Trans id="ah70YE" />
             </span>
-          </Button>
+          </button>
           <Button
             data-element-id="remind-backup-sync-skip-button"
             onClick={() => {
               setFlag(true);
             }}
             type="submit"
-            weight="semibold"
             layout="inlineCenter"
-            gap="2"
             padding="md"
+            gap="2"
             className="text-orange-600"
+            weight="semibold"
           >
             <span>→</span>
             <span>
@@ -143,11 +131,11 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
         </Stack>
       </Stack>
       {flag ? (
-        <div className="mt-4">
+        <Stack mt="4">
           <div className="text-orange-600 text-xs">
             <Trans id="HW9F5K" />
           </div>
-          <div className="my-4 space-y-2">
+          <Stack my="4" space="2">
             <div>
               <FieldLabel layout="rowStart" gap="1">
                 <input
@@ -159,7 +147,7 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
                     setIsChecked(event.target.checked);
                   }}
                 />
-                <Text as="span" scale="sm">
+                <Text scale="sm">
                   <Trans id="rNQi7X" />
                 </Text>
               </FieldLabel>
@@ -175,13 +163,13 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
                     setIsChecked2(event.target.checked);
                   }}
                 />
-                <Text as="span" scale="sm">
+                <Text scale="sm">
                   <Trans id="HdQ8cc" />
                 </Text>
               </FieldLabel>
             </div>
-          </div>
-          <Button
+          </Stack>
+          <button
             data-element-id="remind-backup-sync-confirm-skip-button"
             disabled={!isChecked}
             onClick={() => {
@@ -194,22 +182,14 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
               setOpen(false);
             }}
             type="submit"
-            rounded="md"
-            weight="medium"
-            layout="inlineCenter"
-            gap="2"
-            focusRing
-            scale="sm"
-            padding="md"
-            border
-            className="border-transparent shadow-sm text-white bg-orange-600 hover:bg-orange-700 focus:ring-orange-500 disabled:bg-gray-400"
+            className="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-orange-600 hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 disabled:bg-gray-400 gap-2"
           >
             <span>{" →"}</span>
             <span>
               <Trans id="7VpPHA" />
             </span>
-          </Button>
-        </div>
+          </button>
+        </Stack>
       ) : null}
     </AppDialog>
   );

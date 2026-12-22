@@ -20,12 +20,9 @@ export function CustomModelOpenrouterApiKeyInput({
     <Stack space="5">
       <div>
         <label className={formLabelClasses}>
-          <Trans id="gIGMO1" />{" "}
-          <Text as="span" tone="error">
-            *
-          </Text>
+          <Trans id="gIGMO1" /> <Text tone="error">*</Text>
         </label>
-        <Stack layout="column" gap="2" className="sm:flex-row">
+        <Stack layout="column" responsiveRow gap="2">
           <input
             dir="ltr"
             data-element-id="custom-model-openrouter-api-key-input"
@@ -56,12 +53,19 @@ export function CustomModelOpenrouterApiKeyInput({
             </span>
           </ThemedButton>
         </Stack>
-        <div className="mt-2 flex items-start gap-1.5 text-xs text-gray-500 dark:text-gray-400">
+        <Stack
+          mt="2"
+          layout="row"
+          align="start"
+          gap="1.5"
+          textSize="xs"
+          className="text-gray-500 dark:text-gray-400"
+        >
           <HelpCircleOutlineIcon className="h-3.5 w-3.5 mt-[1px] flex-shrink-0" />
           <p>
             <Trans id="FfhpVw" />
           </p>
-        </div>
+        </Stack>
       </div>
       {models.length ? (
         <ModelsOpenrouterSearchInputView

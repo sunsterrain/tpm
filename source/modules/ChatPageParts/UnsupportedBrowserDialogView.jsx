@@ -5,6 +5,7 @@ import { isIndexedDbAvailable } from "../Storage.jsx";
 import { useServerHostConfig } from "../state/ServerHostConfigContext.jsx";
 import { Trans } from "@lingui/react";
 import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
 export function UnsupportedBrowserDialogView() {
   let [isOpen, setIsOpen] = React.useState(false),
@@ -30,18 +31,19 @@ export function UnsupportedBrowserDialogView() {
     >
       <Text
         as="h2"
+        className="text-center"
         scale="xl"
         weight="bold"
         layout="row"
-        className="text-center justify-center space-x-2"
+        extraClassName="justify-center space-x-2"
       >
         <span>
           <Trans id="R5Gu8_" />
         </span>
       </Text>
-      <div className="my-2 text-sm">
+      <Stack my="2" textSize="sm">
         <Trans id="XsE9yb" />
-      </div>
+      </Stack>
       <ol className="mt-4 space-y-2 text-sm text-gray-700 dark:text-gray-200 list-decimal list-inside">
         <li>
           <Trans
@@ -66,7 +68,8 @@ export function UnsupportedBrowserDialogView() {
                   <TextLink
                     data-element-id="unsupported-browser-support-email-link"
                     href="mailto:support@typingmind.com"
-                    variant="linkPlain"
+                    className="text-blue-600"
+                    variant="hoverUnderline"
                   />
                 ),
               }}

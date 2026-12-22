@@ -36,23 +36,15 @@ function LockIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
-        <path
-          d="M5.75,8.25v-3.25c0-1.795,1.455-3.25,3.25-3.25h0c1.795,0,3.25,1.455,3.25,3.25v3.25"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
+        <StrokePath d="M5.75,8.25v-3.25c0-1.795,1.455-3.25,3.25-3.25h0c1.795,0,3.25,1.455,3.25,3.25v3.25" />
         <line
           fill="none"
           stroke="currentColor"
@@ -78,7 +70,7 @@ function LockIcon({
           y="8.25"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
@@ -96,24 +88,14 @@ let FillSecondaryfillView = function ({
 }) {
   secondaryfill = secondaryfill || fill;
   return (
-    <svg
-      height={height}
-      width={width}
-      viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
-      {...rest}
-    >
+    <SvgIcon height={height} width={width} viewBox="0 0 18 18" {...rest}>
       <g fill={fill}>
-        <path
+        <StrokePath
           d="M7.25,16.25l2-7H4.466c-.348,0-.589-.346-.469-.672L6.38,2.078c.072-.197,.26-.328,.469-.328h4.17c.352,0,.593,.353,.466,.681l-1.485,3.819h3.75c.412,0,.647,.47,.4,.8l-6.9,9.2Z"
-          fill="none"
           stroke={fill}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 };
 let secretEditButtonClasses =
@@ -207,6 +189,8 @@ let messageM_zVUp = {
 import { ProvidersProviderSettingsView } from "./ProviderSettingsParts/ProvidersProviderSettingsView.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { TextLink } from "./components/ui/TextLink.jsx";
+import { StrokePath } from "./components/ui/StrokePath.jsx";
+import { SvgIcon } from "./components/ui/SvgIcon.jsx";
 let useProviderSettings2 = LocalState("useProviderSettings");
 let messageMLMCnb = {
   id: "MLMCnb",
@@ -302,7 +286,7 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
     };
   return (
     <div>
-      <div className="mb-4">
+      <Stack mb="4">
         {isAPIKeyOptional ? (
           <div className="text-xs my-4 bg-green-500 text-white p-2 rounded-md shadow">
             <Trans
@@ -313,10 +297,10 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
             />
           </div>
         ) : null}
-        <div className="text-sm my-4">
+        <Stack textSize="sm" my="4">
           <Trans id="YjZITy" />
-        </div>
-      </div>
+        </Stack>
+      </Stack>
       <ProvidersProviderSettingsView
         providers={providers2}
         providerSettings={providerSettings2}
@@ -324,19 +308,20 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
         onTestSettings={handleTestSettings}
         onCompleted={onCompleted}
       />
-      <div className="my-4">
+      <Stack my="4">
         <ApiKeysEncryptCheckboxView />
-      </div>
+      </Stack>
       {value ? null : (
         <ReactJsxRuntime.Fragment>
           <Stack
+            my="2"
+            textAlign="center"
+            spaceX="2"
             layout="row"
             align="center"
             justify="center"
-            textAlign="center"
-            className="my-2 space-x-2"
           />
-          <Stack textAlign="center" weight="semibold" className="my-4">
+          <Stack my="4" textAlign="center" weight="semibold">
             <details>
               <summary className="my-4 cursor-pointer hover:underline">
                 <Trans id="1xrXA1" />
@@ -349,7 +334,8 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
                       0: (
                         <TextLink
                           data-element-id="api-keys-openai-billing-link"
-                          variant="link"
+                          className="text-blue-500"
+                          variant="hoverUnderline"
                           target="_blank"
                           rel="noopener noreferrer"
                           href="https://platform.openai.com/account/billing/overview"
@@ -367,7 +353,8 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
           <Stack textAlign="center">
             <TextLink
               data-element-id="api-keys-openrouter-guide-link"
-              variant="link"
+              className="text-blue-500"
+              variant="hoverUnderline"
               weight="semibold"
               target="_blank"
               rel="noreferrer"

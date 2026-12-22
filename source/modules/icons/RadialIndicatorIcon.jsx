@@ -1,17 +1,18 @@
 import "react/jsx-runtime";
 import "react";
+import { StrokePath } from "../components/ui/StrokePath.jsx";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function RadialIndicatorIcon(props) {
   let fill = props.fill || "currentColor",
     secondaryfill = props.secondaryfill || fill,
     width = props.width || "1em",
     height = props.height || "1em";
   return (
-    <svg
+    <SvgIcon
       className={props.className}
       height={height}
       width={width}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
     >
       <g fill={fill}>
         <line
@@ -80,15 +81,11 @@ export function RadialIndicatorIcon(props) {
           y1="13.25"
           y2="13.25"
         />
-        <path
+        <StrokePath
           d="M13.75,9c0-2.959-2.705-5.286-5.777-4.642-1.872,.392-3.35,1.957-3.658,3.844-.381,2.339,.951,4.417,2.935,5.205v2.343c0,.552,.448,1,1,1h1.5c.552,0,1-.448,1-1v-2.343c1.755-.697,3-2.403,3-4.407Z"
-          fill="none"
           stroke={fill}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }

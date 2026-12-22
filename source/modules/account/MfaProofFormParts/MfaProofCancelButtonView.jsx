@@ -73,7 +73,7 @@ export function MfaProofCancelButtonView({
           )}
         >
           <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
-          <Stack grow minZero>
+          <Stack minZero grow>
             {unavailableMessage}
           </Stack>
         </div>
@@ -153,11 +153,9 @@ export function MfaProofCancelButtonView({
           )}
         >
           <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
-          <Stack grow minZero>
+          <Stack minZero grow>
             <div>{value4}</div>
-            {errorAction && !state ? (
-              <div className="mt-2">{errorAction}</div>
-            ) : null}
+            {errorAction && !state ? <Stack mt="2">{errorAction}</Stack> : null}
           </Stack>
         </div>
       ) : null}

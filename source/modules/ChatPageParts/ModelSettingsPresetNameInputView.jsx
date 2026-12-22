@@ -55,9 +55,7 @@ export function ModelSettingsPresetNameInputView({
         />
       ) : (
         <ReactJsxRuntime.Fragment>
-          <Text as="span" truncate>
-            {existingPreset.name}
-          </Text>
+          <Text truncate>{existingPreset.name}</Text>
           <button
             data-element-id="model-settings-preset-rename-button"
             type="button"
@@ -84,11 +82,10 @@ export function ModelSettingsPresetNameInputView({
   ) : (
     <Button
       data-element-id="model-settings-preset-save-button"
-      variant="linkSoft"
+      scale="sm"
+      className="text-blue-600 dark:text-blue-400 hover:underline focus-visible:outline-blue-600"
       layout="inlineRow"
       gap="1"
-      scale="sm"
-      className="focus-visible:outline-blue-600"
       onClick={onSave}
     >
       <PlusIcon className="w-4 h-4" />

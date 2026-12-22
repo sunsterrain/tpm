@@ -9,32 +9,45 @@ import { SpriteImage } from "../../i18n/SiteLocaleHook.jsx";
 import { Trans } from "@lingui/react";
 import { ReverseDurationView } from "../ReverseDurationView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { PillBadge } from "../../components/common/PillBadge.jsx";
 import { GradientDot } from "../../components/common/GradientDot.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { SquareBox20 } from "../../components/common/SquareBox20.jsx";
+import { SquareBox40 } from "../../components/common/SquareBox40.jsx";
 export function LandingBuyLicenseButton({ p: value, ctaText, m: callback }) {
   return (
-    <div className="px-4 sm:px-6 lg:px-8 mx-auto space-y-10 sm:space-y-16">
-      <Stack layout="column" align="center" gap="4" className="mx-auto">
-        <PillBadge>
+    <Stack px="4" pxSm="6" pxLg="8" mx="auto" space="10" spaceSm="16">
+      <Stack align="center" mx="auto" layout="column" gap="4">
+        <Stack
+          fitWidth
+          layout="row"
+          align="center"
+          justify="center"
+          gap="2"
+          px="3"
+          py="1"
+          rounded="full"
+          className="ring-1 ring-slate-300"
+          textSize="sm"
+          weight="medium"
+        >
           <GradientDot />
           <Trans id="8ZThxJ" />
-        </PillBadge>
+        </Stack>
         <Text
           as="h2"
           scale="xl3"
+          className="sm:text-5xl"
           weight="semibold"
           layout="center"
-          className="sm:text-5xl"
         >
           <Trans
             id="AQ-gYl"
             components={{
-              0: <span className="inline-block" />,
+              0: <Text inlineBlock />,
             }}
           />
         </Text>
-        <Text as="p" scale="base" className="text-slate-700">
+        <Text as="p" className="text-slate-700" scale="base">
           <Trans id="T3k0W8" />
         </Text>
         <ThemedButton
@@ -62,11 +75,12 @@ export function LandingBuyLicenseButton({ p: value, ctaText, m: callback }) {
           className="col-span-1 overflow-hidden"
         >
           <Stack
+            position="relative"
+            className="w-[400px]"
+            squareAspect
             layout="row"
             align="center"
             justify="center"
-            position="relative"
-            className="w-[400px] aspect-square"
           >
             <img
               loading="lazy"
@@ -78,72 +92,82 @@ export function LandingBuyLicenseButton({ p: value, ctaText, m: callback }) {
               <img loading="lazy" decoding="async" src="/logo.png" />
             </span>
             <ReverseDurationView radius={50} duration={20}>
-              <div className="w-[20px] aspect-square">
+              <SquareBox20>
                 <SpriteImage
                   src="/assets/landing-page/openrouter-logo.webp"
                   className="block w-full h-full"
                 />
-              </div>
-              <div className="w-[20px] aspect-square">
+              </SquareBox20>
+              <SquareBox20>
                 <SpriteImage
                   src="/assets/landing-page/mistra-logo.webp"
                   className="block w-full h-full"
                 />
-              </div>
-              <div className="w-[20px] aspect-square">
+              </SquareBox20>
+              <SquareBox20>
                 <SpriteImage
                   src="/assets/landing-page/meta-logo.webp"
                   className="block w-full h-full"
                 />
-              </div>
+              </SquareBox20>
             </ReverseDurationView>
             <ReverseDurationView
               radius={100}
               duration={10}
               orbitClassName="border-slate-200"
             >
-              <div className="w-[40px] aspect-square">
+              <SquareBox40>
                 <SpriteImage
                   src="/assets/landing-page/openai-gpt-logo.webp"
                   className="block w-full h-full"
                 />
-              </div>
-              <div className="w-[40px] aspect-square">
+              </SquareBox40>
+              <SquareBox40>
                 <SpriteImage
                   src="/assets/landing-page/google-gemini-logo.webp"
                   className="block w-full h-full"
                 />
-              </div>
-              <div className="w-[40px] aspect-square">
+              </SquareBox40>
+              <SquareBox40>
                 <SpriteImage
                   src="/assets/landing-page/claude-logo.webp"
                   className="block w-full h-full"
                 />
-              </div>
-              <div className="w-[40px] aspect-square">
+              </SquareBox40>
+              <SquareBox40>
                 <SpriteImage
                   src="/assets/landing-page/deepseek-logo.webp"
                   className="block w-full h-full"
                 />
-              </div>
+              </SquareBox40>
             </ReverseDurationView>
             <ReverseDurationView
               radius={150}
               duration={25}
               orbitClassName="border-slate-100"
             >
-              <div className="w-[20px] aspect-square rounded-md overflow-hidden">
+              <Stack
+                className="w-[20px]"
+                squareAspect
+                rounded="md"
+                overflow="hidden"
+              >
                 <SpriteImage
                   src="/assets/landing-page/replit-logo.webp"
                   className="block w-full h-full"
                 />
-              </div>
-              <div className="w-[20px] aspect-square rounded-md overflow-hidden">
+              </Stack>
+              <Stack
+                className="w-[20px]"
+                squareAspect
+                rounded="md"
+                overflow="hidden"
+              >
                 <SpriteImage
                   src="/assets/landing-page/qwen-logo.webp"
                   className="block w-full h-full"
                 />
-              </div>
+              </Stack>
             </ReverseDurationView>
           </Stack>
         </ContentSectionClassNameTitleSectionClassNameView>
@@ -157,13 +181,13 @@ export function LandingBuyLicenseButton({ p: value, ctaText, m: callback }) {
           })}
           contentSectionClassName="overflow-hidden h-fit"
         >
-          <div className="w-2/3 aspect-square overflow-hidden mx-auto">
+          <Stack className="w-2/3" squareAspect overflow="hidden" mx="auto">
             <img
               loading="lazy"
               decoding="async"
               src="/assets/landing-page/no-monthly-fee.webp"
             />
-          </div>
+          </Stack>
         </ContentSectionClassNameTitleSectionClassNameView>
         <ContentSectionClassNameTitleSectionClassNameView
           title={callback({
@@ -175,7 +199,7 @@ export function LandingBuyLicenseButton({ p: value, ctaText, m: callback }) {
           })}
           contentSectionClassName="overflow-hidden flex items-center justify-center h-fit w-fit mx-auto"
         >
-          <div className="h-full aspect-square">
+          <Stack fullHeight squareAspect>
             <img
               loading="lazy"
               decoding="async"
@@ -184,7 +208,7 @@ export function LandingBuyLicenseButton({ p: value, ctaText, m: callback }) {
                 id: "895Ba6",
               })}
             />
-          </div>
+          </Stack>
         </ContentSectionClassNameTitleSectionClassNameView>
         <ContentSectionClassNameTitleSectionClassNameView
           title={callback({
@@ -196,7 +220,7 @@ export function LandingBuyLicenseButton({ p: value, ctaText, m: callback }) {
           })}
           contentSectionClassName="overflow-hidden mx-auto w-fit"
         >
-          <div className="h-full aspect-square">
+          <Stack fullHeight squareAspect>
             <img
               loading="lazy"
               decoding="async"
@@ -205,7 +229,7 @@ export function LandingBuyLicenseButton({ p: value, ctaText, m: callback }) {
                 id: "Q9JgY7",
               })}
             />
-          </div>
+          </Stack>
         </ContentSectionClassNameTitleSectionClassNameView>
         <ContentSectionClassNameTitleSectionClassNameView
           title={callback({
@@ -217,7 +241,7 @@ export function LandingBuyLicenseButton({ p: value, ctaText, m: callback }) {
           })}
           contentSectionClassName="overflow-hidden flex items-center justify-center"
         >
-          <div className="h-full aspect-square">
+          <Stack fullHeight squareAspect>
             <img
               loading="lazy"
               decoding="async"
@@ -226,7 +250,7 @@ export function LandingBuyLicenseButton({ p: value, ctaText, m: callback }) {
                 id: "vCiOeW",
               })}
             />
-          </div>
+          </Stack>
         </ContentSectionClassNameTitleSectionClassNameView>
         <ContentSectionClassNameTitleSectionClassNameView
           title={callback({
@@ -258,6 +282,6 @@ export function LandingBuyLicenseButton({ p: value, ctaText, m: callback }) {
           </DelayView>
         </ContentSectionClassNameTitleSectionClassNameView>
       </FeatureGrid>
-    </div>
+    </Stack>
   );
 }

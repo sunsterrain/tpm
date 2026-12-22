@@ -85,9 +85,9 @@ export function ToolCallDetails({
       "p-4 text-xs leading-relaxed font-mono whitespace-pre-wrap break-words max-h-64 overflow-auto bg-gray-50 dark:bg-gray-900/50";
   return (
     <Stack space="5" minZero>
-      <header className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <Stack layout="row" align="center" gap="3" grow minZero>
-          <Text as="span" tone="soft" layout="row" noShrink>
+      <Stack as="header" layout="wrap" align="center" gapX="4" gapY="2">
+        <Stack layout="row" minZero grow align="center" gap="3">
+          <Text flex noShrink className="items-center" tone="soft">
             <PluginIcon size="medium" plugin={plugin} />
           </Text>
           <Stack minZero>
@@ -122,19 +122,18 @@ export function ToolCallDetails({
           )}
           {matches2 ? (
             <ReactJsxRuntime.Fragment>
-              <Text as="span" aria-hidden="true" tone="faint">
+              <Text aria-hidden="true" tone="faint">
                 ·
               </Text>
               <Text
-                as="span"
-                tone="soft"
                 className="tabular-nums"
+                tone="soft"
                 data-tooltip-id="global"
                 data-tooltip-content={_10({
                   id: "ZBRgS8",
                 })}
               >
-                <Text as="span" srOnly>
+                <Text srOnly>
                   <Trans id="ZBRgS8" />
                   {":"}{" "}
                 </Text>
@@ -143,7 +142,7 @@ export function ToolCallDetails({
             </ReactJsxRuntime.Fragment>
           ) : null}
         </span>
-      </header>
+      </Stack>
       <section
         className={text}
         aria-label={_10({
@@ -187,45 +186,58 @@ export function ToolCallDetails({
             ? (value = <Trans id="bj7dDK" />)
             : toolResultMessage || (value = <Trans id="Du-Agp" />),
           value) ? (
-            <Text as="p" tone="grayMuted" scale="xs" className="px-4 py-4">
+            <Text as="p" px="4" py="4" scale="xs" tone="grayMuted">
               {value}
             </Text>
           ) : matches3 ? (
-            <div className="p-4 space-y-3 max-h-80 overflow-auto">
+            <Stack padding="4" space="3" className="max-h-80" overflow="auto">
               {items.map((item) => (
                 <BlockView block={item} key={item.id} />
               ))}
-            </div>
+            </Stack>
           ) : Array.isArray(toolResultMessage.content) ? (
-            <div className="p-4 space-y-3 max-h-80 overflow-auto">
+            <Stack padding="4" space="3" className="max-h-80" overflow="auto">
               {toolResultMessage.content.map((item, index) => (
                 <BlockView block={item} key={index} />
               ))}
-            </div>
+            </Stack>
           ) : messageText ? (
             <pre className={text3}>{callback(messageText)}</pre>
           ) : (
-            <Text as="p" tone="captionGray" scale="xs" className="p-4">
+            <Text as="p" padding="4" scale="xs" tone="captionGray">
               <Trans id="3wtgHN" />
             </Text>
           )}
         </section>
       ) : null}
       {matches && !value4 ? (
-        <section
-          className="overflow-hidden rounded-xl border border-red-200 dark:border-red-900"
+        <Stack
+          as="section"
+          overflow="hidden"
+          rounded="xl"
+          bordered
+          className="border-red-200 dark:border-red-900"
           aria-label={_10({
             id: "SlfejT",
           })}
         >
-          <div className="flex items-center justify-between gap-3 px-4 py-2 border-b border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/30">
+          <Stack
+            layout="row"
+            align="center"
+            justify="between"
+            gap="3"
+            px="4"
+            py="2"
+            borderBottom
+            className="border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/30"
+          >
             <Text
               as="h4"
-              tone="danger"
-              scale="sm"
-              weight="medium"
               layout="row"
               gap="2"
+              scale="sm"
+              weight="medium"
+              tone="danger"
             >
               <AlertCircleIcon className="w-4 h-4" />
               <Trans id="SlfejT" />
@@ -234,11 +246,11 @@ export function ToolCallDetails({
               data-element-id="tool-call-error-copy-button"
               content={content2}
             />
-          </div>
+          </Stack>
           <pre className={`${text3} text-red-700 dark:text-red-300`}>
             {content2}
           </pre>
-        </section>
+        </Stack>
       ) : null}
     </Stack>
   );

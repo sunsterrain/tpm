@@ -16,7 +16,6 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
-import { Button } from "../components/ui/Button.jsx";
 export function AdminLimitsRuleItemView({
   rules,
   setRules,
@@ -72,7 +71,7 @@ export function AdminLimitsRuleItemView({
             />
           </div>
           <label className="grow min-w-0 w-36">
-            <Text as="span" srOnly>
+            <Text srOnly>
               <Trans id="CgohER" />
             </Text>
             <PrefixedSelect
@@ -104,7 +103,7 @@ export function AdminLimitsRuleItemView({
           </label>
           {item.limitCheckIn === LIMIT_CHECK_IN.PERIOD ? (
             <ReactJsxRuntime.Fragment>
-              <Text as="span" scale="sm" className="text-slate-600">
+              <Text scale="sm" className="text-slate-600">
                 <Trans id="m8lilg" />
               </Text>
               <div className="w-20 shrink-0">
@@ -127,8 +126,8 @@ export function AdminLimitsRuleItemView({
                   max={MAX_TIME_VALUE_BY_UNIT[item.timeUnit]}
                 />
               </div>
-              <FieldLabel fixed className="w-28">
-                <Text as="span" srOnly>
+              <FieldLabel className="w-28" fixed>
+                <Text srOnly>
                   <Trans id="D6Omt7" />
                 </Text>
                 <PrefixedSelect
@@ -176,7 +175,7 @@ export function AdminLimitsRuleItemView({
               </FieldLabel>
             </ReactJsxRuntime.Fragment>
           ) : null}
-          <Button
+          <button
             data-element-id="admin-limits-rule-remove-button"
             type="button"
             disabled={disabled}
@@ -187,22 +186,17 @@ export function AdminLimitsRuleItemView({
                 ),
               )
             }
-            rounded="xl"
-            layout="rowCenter"
-            transition="colors"
-            padding="chip"
-            noShrink
-            className="h-11 min-w-11 text-slate-500 hover:text-red-600 hover:bg-red-50"
+            className="h-11 min-w-11 px-2 rounded-xl flex justify-center items-center shrink-0 text-slate-500 hover:text-red-600 hover:bg-red-50 transition-colors"
             data-tooltip-id="global"
             data-tooltip-content={_({
               id: "cnGeoo",
             })}
           >
             <TrashIcon className="w-5 h-5" aria-hidden="true" />
-            <Text as="span" srOnly>
+            <Text srOnly>
               <Trans id="cnGeoo" />
             </Text>
-          </Button>
+          </button>
         </Stack>
       ))}
       <button

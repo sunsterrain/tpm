@@ -35,7 +35,7 @@ import "./CustomModelEditorHandlers/customModelEditorHandler5.jsx";
 import { CustomModelDocsLink } from "./CustomModelEditorSections/CustomModelDocsLink.jsx";
 import "./CustomModelEditorSections/CustomModelNameInput.jsx";
 import "./CustomModelEditorSections/CustomModelIdInput.jsx";
-import "./CustomModelEditorSections/CustomModelEditorSection.jsx";
+import "./CustomModelEditorSections/CustomModelEditorStack.jsx";
 import "./CustomModelEditorSections/CustomModelOpenrouterApiKeyInput.jsx";
 import { CustomModelManualForm } from "./CustomModelEditorSections/CustomModelManualForm.jsx";
 import { runCustomModelEditorPart } from "./CustomModelEditorHooks/runCustomModelEditorPart.jsx";
@@ -178,9 +178,7 @@ export function CustomModelEditor({
       <label className={formLabelClasses}>{label2}</label>
       <Stack position="relative">
         <div className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3">
-          <Text as="span" tone="captionGray">
-            $
-          </Text>
+          <Text tone="captionGray">$</Text>
         </div>
         <input
           data-element-id="custom-model-pricing-input"
@@ -202,7 +200,7 @@ export function CustomModelEditor({
           disabled={locked}
         />
         <div className="pointer-events-none absolute inset-y-0 end-0 flex items-center pe-3">
-          <Text as="span" tone="captionGray" scale="xs">
+          <Text tone="captionGray" scale="xs">
             <Trans id="Ks7fJG" />
           </Text>
         </div>
@@ -339,20 +337,25 @@ export function CustomModelEditor({
         value6={value6}
       />
       {showBrowserRequestMessage ? (
-        <p className="mt-3 text-sm text-blue-700 dark:text-blue-300">
+        <Text
+          as="p"
+          mt="3"
+          scale="sm"
+          className="text-blue-700 dark:text-blue-300"
+        >
           <Trans id="lY4_S_" />
-        </p>
+        </Text>
       ) : null}
       <div
         ref={divRef}
         className="sticky bottom-0 z-10 flex flex-col gap-3 flex-wrap -mx-1 mt-4 px-1 pt-4 pb-1 border-t border-gray-200 bg-white dark:border-gray-700 dark:bg-zinc-900"
       >
         {text ? (
-          <Text as="p" tone="danger" scale="sm">
+          <Text as="p" scale="sm" tone="danger">
             {text}
           </Text>
         ) : null}
-        <Stack layout="row" align="center" gap="2" className="self-end">
+        <Stack layout="row" align="center" className="self-end" gap="2">
           <ThemedButton
             data-element-id="custom-model-cancel-button"
             theme="transparent"

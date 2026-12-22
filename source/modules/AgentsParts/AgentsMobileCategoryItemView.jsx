@@ -48,7 +48,7 @@ export function AgentsMobileCategoryItemView({
       });
   };
   return (
-    <Stack fullWidth position="relative" className="max-w-screen-xl">
+    <Stack position="relative" fullWidth className="max-w-screen-xl">
       <div
         ref={divRef}
         className={joinClassNames(

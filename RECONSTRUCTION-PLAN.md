@@ -228,3 +228,21 @@ Measured on the promoted tree (digest `94ffc7348d2afb39403e1e42db5a43c1cb49246ba
 | Native React/Next analysis | `docs/NATIVE-ANALYSIS.md` | done. Its top item (`render*` helpers) was then implemented: 44 of 44 helpers are components; the 4 local `render*` render props are kept on purpose (HANDOFF section 17) |
 
 Done in section 17 of the handoff: last helper, narrower hub reads, call-site names. `history.replaceState` was left as is on purpose. Still open: the hook parameter objects are wide, the import cycle, inferred names, and everything in the unverified list.
+
+## 12b. Merging repeated markup, with class order kept (regenerations `ap` and `aq`)
+
+Request: one component with different parameters for look-alike markup (for example the `@container` grid in `ModelSettingsDialog` and the `@[600px]` grid in `Memories`), across all files and any pattern, with class order kept.
+
+What changed (generator, not hand edits, so regeneration keeps it): `scripts/components.mjs` covers each element's class tokens only with option runs that are contiguous and in the option's own order, and checks the rendered string equals the original; `ui/ordered.js` joins props in call order; `Stack` and `Text` gained about 110 option groups (responsive container and grid, spacing, borders, sizing, text styles); `scripts/svg-icons.mjs` shares the svg and stroked-path boilerplate (`SvgIcon` 250, `StrokePath` 205); a tag plus class used 2 or more times becomes a named shared component that keeps each call's own `data-element-id` and props (150 files in `components/common`, names in `scripts/components.json`); `scripts/survey.mjs` repeats the counts.
+
+Results: the active tree is regeneration `ap`, digest `77d0bb8e6be8d6078c6a24466f807943c5e6364ad76eb5e522422fa791cb89b1`; a second run, `aq`, gave the same digest. Build, audit (0 issues), orphans (0), parity (49 33 296, landing controls matched), startup test and 175 unit tests pass. Rollbacks kept outside the project: `modules.pre-ap` and `recovery.pre-ap.json`.
+
+Deviations (full list and the hand-review list in `docs/COMPONENT-SURVEY.md`): elements whose option tokens are interleaved stay plain rather than being reordered (about 365 buttons); dynamic `className` (915), spread elements, plain `svg` and `path` with `fill="currentColor"` stay inline; 93 two-use shapes are not named yet. Not verified: pixel identity of licensed app screens.
+
+## 13. Deferred: recover a real Tailwind setup (only when the user says so)
+
+Status: not started, on hold by the user's decision (2026-12-21). Nothing in the tree was changed for it.
+
+Findings so far (read-only): `source/styles/site.css` (362 KB) is compiled Tailwind v3 output (colours as `rgb(r g b / var(--tw-bg-opacity,1))`, `--tw-*` variables, no `@property --tw` or `@layer`, class-based `dark:`), with the typography plugin (`--tw-prose-*`, `prose-invert`) and the container-query utilities (`@[600px]:`). The project has no `tailwindcss` package, config or PostCSS step; components keep Tailwind-style class names that `site.css` already styles.
+
+Plan when asked: (1) build a default v3 config plus the typography and container-queries plugins and compile every class used in the source; (2) diff against `site.css` rule by rule, and every difference marks a custom theme value (colours, spacing, fonts, the `475px` and `360px` breakpoints); (3) write those values into `tailwind.config`; (4) keep non-Tailwind rules (`--workspace-width`, `--skeleton-shimmer-highlight`, third-party styles) in a separate CSS file; (5) check that the rebuilt CSS gives the same rules and that parity still matches. Limits: key names and entry order of the original config cannot be recovered, only values.

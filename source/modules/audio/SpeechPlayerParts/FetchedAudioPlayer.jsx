@@ -163,14 +163,14 @@ export function FetchedAudioPlayer({
       });
   return flag ? (
     <Stack
+      textSize="xs"
+      weight="semibold"
+      className="text-gray-500"
       layout="row"
       align="center"
       justify="center"
       gap="2"
       padding="2"
-      textSize="xs"
-      weight="semibold"
-      className="text-gray-500"
     >
       <LoadingSpinner />
       <div>

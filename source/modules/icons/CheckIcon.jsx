@@ -1,4 +1,5 @@
 import "react/jsx-runtime";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function CheckIcon({
   className = "",
   width = "18px",
@@ -7,12 +8,11 @@ export function CheckIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
@@ -25,6 +25,6 @@ export function CheckIcon({
           strokeWidth={thick ? "3" : "1.5"}
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }

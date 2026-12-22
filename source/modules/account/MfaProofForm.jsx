@@ -162,7 +162,7 @@ function MfaProofForm({
     };
   return (
     <div data-element-id="user-security-add-passkey-panel">
-      <div className="space-y-0.5 mb-5">
+      <Stack space="0.5" mb="5">
         <DialogSectionHeading inDialog={inDialog}>
           {"name" === state ? (
             <Trans id="uc0BGW" />
@@ -188,7 +188,7 @@ function MfaProofForm({
             <Trans id="T0RvWL" />
           )}
         </p>
-      </div>
+      </Stack>
       {"code" === state ? (
         <MfaProofCancelButtonView
           data-element-id="user-security-add-passkey-code-form"
@@ -214,12 +214,18 @@ function MfaProofForm({
               )}
             >
               <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
-              <Stack grow minZero>
+              <Stack minZero grow>
                 {error}
               </Stack>
             </div>
           ) : null}
-          <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+          <Stack
+            layout="row"
+            className="flex-col-reverse"
+            gap="2"
+            responsiveRow
+            extraClassName="sm:justify-end"
+          >
             <ThemedButton
               data-element-id="user-security-add-passkey-cancel-button"
               theme="light-slate"
@@ -236,7 +242,7 @@ function MfaProofForm({
               {loading ? <LoadingSpinner /> : null}
               {error ? <Trans id="KDw4GX" /> : <Trans id="xGVfLh" />}
             </ThemedButton>
-          </div>
+          </Stack>
         </Stack>
       ) : null}
       {"name" === state ? (

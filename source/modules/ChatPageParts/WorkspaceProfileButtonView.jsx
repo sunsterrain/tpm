@@ -57,7 +57,7 @@ export function WorkspaceProfileButtonView({
               </div>
             ) : null}
             <UserProfileImageView className={small ? "h-9 w-9 shrink-0" : ""} />
-            <Text as="span" srOnly>
+            <Text srOnly>
               <Trans id="WzMCru" />
             </Text>
             <div

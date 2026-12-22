@@ -137,14 +137,27 @@ export function PluginsNavMenuButton({
                 "[--anchor-padding:1rem] [--anchor-max-height:450px] sm:[--anchor-max-height:600px] sm:start-auto sm:mx-0 p-2 ring-1 ring-slate-200 dark:ring-white/[15%] [--anchor-gap:4px] dark:bg-[--main-dark-popup-color] absolute top-full z-50 w-[calc(100vw-2rem)] sm:w-[380px] rounded-[16px] bg-white shadow-lg focus:outline-none",
               )}
             >
-              <div className="text-slate-900 dark:text-white h-full flex flex-col gap-2">
+              <Stack
+                className="text-slate-900 dark:text-white"
+                fullHeight
+                layout="column"
+                gap="2"
+              >
                 {activatePlugins && allowModifyPlugins ? (
-                  <div className="pb-2 border-b border-slate-200 dark:border-slate-700 flex flex-col flex-1 min-h-0">
+                  <Stack
+                    pb="2"
+                    borderBottom
+                    className="border-slate-200 dark:border-slate-700"
+                    layout="column"
+                    grow
+                    minHeightZero
+                  >
                     <Stack
+                      className="flex-none"
+                      mb="2"
                       layout="row"
                       align="center"
                       gap="1"
-                      className="flex-none mb-2"
                     >
                       <Stack grow minZero>
                         <SearchInput
@@ -197,11 +210,16 @@ export function PluginsNavMenuButton({
                       </button>
                     </Stack>
                     {0 === allPlugins.length ? (
-                      <div className="text-sm text-center text-slate-600 dark:text-slate-400 py-2">
+                      <Stack
+                        textSize="sm"
+                        textAlign="center"
+                        className="text-slate-600 dark:text-slate-400"
+                        py="2"
+                      >
                         <Trans id="Eo6Lg5" />
-                      </div>
+                      </Stack>
                     ) : null}
-                    <div className="overflow-y-auto custom-scrollbar flex-1">
+                    <Stack overflow="yAuto" scrollbar grow>
                       {pluginPresets.length > 0 ? (
                         <Disclosure defaultOpen={true}>
                           {({ open: open2 }) => (
@@ -372,22 +390,28 @@ export function PluginsNavMenuButton({
                         </Disclosure>
                       ) : null}
                       {value && 0 === _.length && 0 === W10.length ? (
-                        <div className="text-sm text-center text-slate-600 dark:text-slate-400 py-4">
+                        <Stack
+                          textSize="sm"
+                          textAlign="center"
+                          className="text-slate-600 dark:text-slate-400"
+                          py="4"
+                        >
                           <Trans
                             id="a7C1a-"
                             values={{
                               searchKeyword: value,
                             }}
                           />
-                        </div>
+                        </Stack>
                       ) : null}
-                    </div>
-                  </div>
+                    </Stack>
+                  </Stack>
                 ) : null}
                 <Stack
+                  antialiased
                   layout="column"
                   gap="2"
-                  className="antialiased flex-none"
+                  className="flex-none"
                 >
                   {allowModifyPlugins ? null : (
                     <Stack
@@ -417,25 +441,15 @@ export function PluginsNavMenuButton({
                         onOpenPluginSettings();
                       }}
                     >
-                      <Stack
-                        layout="row"
-                        align="center"
-                        gap="1"
-                        className="truncate"
-                      >
+                      <Stack layout="row" align="center" gap="1" truncate>
                         <span className="flex items-center justify-center w-[24px] h-[24px]">
                           <SettingsGearIcon className="w-5 h-5" />
                         </span>
-                        <Text as="span" truncate>
+                        <Text truncate>
                           <Trans id="ohUJJM" />
                         </Text>
                         {allowModifyPlugins && V10?.togglePlugins ? (
-                          <Text
-                            as="span"
-                            tone="soft"
-                            scale="xs"
-                            className="ms-1"
-                          >
+                          <Text className="ms-1" tone="soft" scale="xs">
                             <PlatformShortcut showBracket={true}>
                               {"⌘⌥" + V10.togglePlugins}
                             </PlatformShortcut>
@@ -457,7 +471,7 @@ export function PluginsNavMenuButton({
                     </div>
                   </MenuItem>
                 </Stack>
-              </div>
+              </Stack>
             </MenuItems>
           </Transition>
         </ReactJsxRuntime.Fragment>

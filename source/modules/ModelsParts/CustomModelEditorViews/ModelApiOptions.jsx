@@ -29,10 +29,7 @@ export function ModelApiOptions({
     <Stack space="5">
       <div>
         <label className={formLabelClasses}>
-          <Trans id="KHn76P" />{" "}
-          <Text as="span" tone="error">
-            *
-          </Text>
+          <Trans id="KHn76P" /> <Text tone="error">*</Text>
         </label>
         <select
           data-element-id="custom-model-api-type-select"
@@ -88,10 +85,7 @@ export function ModelApiOptions({
       {"bedrock-claude" !== eg2 ? (
         <div>
           <label className={formLabelClasses}>
-            <Trans id="T3juzf" />{" "}
-            <Text as="span" tone="error">
-              *
-            </Text>
+            <Trans id="T3juzf" /> <Text tone="error">*</Text>
           </label>
           <input
             data-element-id="custom-model-endpoint-input"
@@ -110,7 +104,14 @@ export function ModelApiOptions({
             required={true}
           />
           {defaultApiEndpoints[eg2] ? (
-            <div className="mt-2 flex items-start gap-1.5 text-xs text-gray-500 dark:text-gray-400">
+            <Stack
+              mt="2"
+              layout="row"
+              align="start"
+              gap="1.5"
+              textSize="xs"
+              className="text-gray-500 dark:text-gray-400"
+            >
               <HelpCircleOutlineIcon className="h-3.5 w-3.5 mt-[1px] flex-shrink-0" />
               <p className="break-all">
                 <Trans
@@ -120,7 +121,7 @@ export function ModelApiOptions({
                   }}
                 />
               </p>
-            </div>
+            </Stack>
           ) : null}
         </div>
       ) : null}
@@ -182,7 +183,7 @@ export function ModelApiOptions({
         </select>
       </div>
       {"api-key-header" === eC2 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <Stack layout="grid" columns="1" columnsMd="2" gap="4">
           <div>
             <label className={formLabelClasses}>
               <Trans id="F6Go3M" />
@@ -237,7 +238,7 @@ export function ModelApiOptions({
               disabled={locked}
             />
           </div>
-        </div>
+        </Stack>
       ) : null}
       {"aws-credentials" === eC2 ? (
         <Stack space="4">

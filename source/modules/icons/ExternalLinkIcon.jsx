@@ -1,4 +1,5 @@
 import "react/jsx-runtime";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function ExternalLinkIcon({
   className = "",
   width = "18px",
@@ -6,12 +7,11 @@ export function ExternalLinkIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g
@@ -25,6 +25,6 @@ export function ExternalLinkIcon({
         <line x1="15.25" y1="2.75" x2={9} y2={9} />
         <path d="M15.25,10.5v2.75c0,1.105-.895,2-2,2H4.75c-1.105,0-2-.895-2-2V4.75c0-1.105,.895-2,2-2h2.75" />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }

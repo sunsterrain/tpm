@@ -20,12 +20,7 @@ export function CustomBrandSectionContainerView({ hostConfig, align = "top" }) {
         />
       ) : (
         <div>
-          <Stack
-            layout="row"
-            align="center"
-            justify="center"
-            className="space-x-2"
-          >
+          <Stack layout="row" align="center" justify="center" spaceX="2">
             <img
               src={
                 (isDarkMode && hostConfig.darkLogoURL) ||

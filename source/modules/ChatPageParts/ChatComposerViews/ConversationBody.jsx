@@ -39,6 +39,7 @@ import * as Lodash from "lodash";
 import { CorsErrorEnableProxyButtonView } from "../CorsErrorEnableProxyButtonView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Button } from "../../components/ui/Button.jsx";
+import { GrayNote } from "../../components/common/GrayNote.jsx";
 export function ConversationBody({
   divRef3,
   isTemporaryChat,
@@ -145,24 +146,37 @@ export function ConversationBody({
   aM: aM2,
 }) {
   return (
-    <div
+    <Stack
       ref={divRef3}
       data-element-id="chat-space-middle-part"
-      className="flex-grow overflow-y-auto overflow-x-hidden w-full min-h-0 custom-scrollbar"
+      className="flex-grow"
+      overflow="yAuto"
+      extraClassName="overflow-x-hidden"
+      fullWidth
+      minHeightZero
+      scrollbar
     >
       <Stack
-        position="relative"
         padding="4"
+        position="relative"
         className="dynamic-chat-content-container"
       >
         {isTemporaryChat ? (
-          <Stack padding="4" textAlign="center" className="mx-auto">
-            <div className="bg-black text-white px-4 py-1 rounded-full font-medium w-fit mx-auto">
+          <Stack mx="auto" padding="4" textAlign="center">
+            <Stack
+              className="bg-black text-white"
+              px="4"
+              py="1"
+              rounded="full"
+              weight="medium"
+              fitWidth
+              mx="auto"
+            >
               <Trans id="fcu9l_" />
-            </div>
-            <div className="mt-2 text-gray-500 text-sm">
+            </Stack>
+            <Stack mt="2" className="text-gray-500" textSize="sm">
               <Trans id="NXJNUg" />
-            </div>
+            </Stack>
           </Stack>
         ) : (
           <ReactJsxRuntime.Fragment>
@@ -174,9 +188,15 @@ export function ConversationBody({
                   <AlignView align={td2} />
                 )}
                 {welcomeMessage && value && showWelcomeMessage && (
-                  <Stack layout="row" justify="center" className="max-w-full">
-                    <div
-                      className="prose prose-sm dark:prose-invert px-10 mb-10 org-welcome-message text-center flex flex-col items-center"
+                  <Stack className="max-w-full" layout="row" justify="center">
+                    <Stack
+                      className="prose prose-sm dark:prose-invert"
+                      px="10"
+                      mb="10"
+                      extraClassName="org-welcome-message"
+                      textAlign="center"
+                      layout="column"
+                      align="center"
                       style={{
                         maxWidth: contentWidth3,
                       }}
@@ -188,7 +208,7 @@ export function ConversationBody({
                       >
                         {welcomeMessage}
                       </MathRenderer>
-                    </div>
+                    </Stack>
                   </Stack>
                 )}
               </ReactJsxRuntime.Fragment>
@@ -248,7 +268,7 @@ export function ConversationBody({
           />
         ) : null}
         {initialChatSystemMessage ? (
-          <Stack layout="row" justify="center" className="px-6">
+          <Stack px="6" layout="row" justify="center">
             <button
               data-element-id="chat-initial-context-button"
               onClick={() => sI2(true)}
@@ -264,14 +284,14 @@ export function ConversationBody({
           </Stack>
         ) : null}
         {results.length ? (
-          <div
-            className="mx-auto"
+          <Stack
+            mx="auto"
             style={{
               maxWidth: contentWidth3,
             }}
           >
             <DynamicContextResultsExpandButtonView results={results} />
-          </div>
+          </Stack>
         ) : null}
         {0 === messages.length && lA2().length
           ? lA2().map((item, index) => (
@@ -356,16 +376,25 @@ export function ConversationBody({
           onShareArtifact={ah2 ? void 0 : dJ2}
         />
       </Stack>
-      <div
+      <Stack
         ref={divRef6}
-        className="post-message-content relative mx-auto"
+        className="post-message-content"
+        position="relative"
+        mx="auto"
         style={{
           maxWidth: contentWidth3,
         }}
       >
         {plugin ? (
-          <div className="px-4">
-            <div className="relative p-4 text-sm rounded-md border border-gray-300 dark:border-gray-700 text-gray-500">
+          <Stack px="4">
+            <Stack
+              position="relative"
+              padding="4"
+              textSize="sm"
+              rounded="md"
+              bordered
+              className="border-gray-300 dark:border-gray-700 text-gray-500"
+            >
               <button
                 data-element-id="chat-plugin-auth-dismiss-button"
                 className="absolute end-2 top-2"
@@ -376,22 +405,16 @@ export function ConversationBody({
               >
                 <ReactIconsFiveGlyphPack_t className="w-6 h-6 text-gray-500 hover:opacity-50" />
               </button>
-              <Stack
-                layout="row"
-                align="center"
-                justify="start"
-                gap="4"
-                className="mb-2"
-              >
+              <Stack layout="row" align="center" justify="start" gap="4" mb="2">
                 <PluginIcon size="regular" plugin={plugin} />
-                <div className="font-bold">
+                <Stack weight="bold">
                   <Trans
                     id="J_hVSQ"
                     values={{
                       0: plugin.title,
                     }}
                   />
-                </div>
+                </Stack>
               </Stack>
               <PluginOAuthAuthentication
                 onAuthenticated={() => {
@@ -400,8 +423,8 @@ export function ConversationBody({
                 }}
                 plugin={plugin}
               />
-            </div>
-          </div>
+            </Stack>
+          </Stack>
         ) : null}
         {skippedMessagesCount > 0 ? (
           <ContextLengthLimitButtonView
@@ -425,16 +448,17 @@ export function ConversationBody({
           </div>
         ) : null}
         {!loading && messages[messages.length - 1]?.keywords?.length ? (
-          <div className="text-center my-4">
-            <Stack textSize="xs" weight="semibold" className="my-2">
+          <Stack textAlign="center" my="4">
+            <Stack textSize="xs" weight="semibold" my="2">
               <Trans id="50DcYA" />
             </Stack>
             <Stack
-              layout="wrap"
+              layout="row"
               align="start"
               justify="center"
+              wrapItems
               gap="2"
-              className="px-4"
+              px="4"
             >
               {messages[messages.length - 1]?.keywords?.map((item, index) => (
                 <Button
@@ -462,12 +486,13 @@ export function ConversationBody({
                     );
                   }}
                   rounded="full"
+                  padding="cozy"
+                  scale="xs"
+                  border
+                  className="border-gray-300 hover:bg-gray-50"
                   layout="rowCenter"
                   gap="2"
-                  scale="xs"
-                  padding="cozy"
-                  border
-                  className="border-gray-300 hover:bg-gray-50 dark:border-gray-500 dark:hover:bg-zinc-700"
+                  extraClassName="dark:border-gray-500 dark:hover:bg-zinc-700"
                   key={index}
                 >
                   {"google" === searchEngine ? (
@@ -485,35 +510,28 @@ export function ConversationBody({
                 </Button>
               ))}
             </Stack>
-          </div>
+          </Stack>
         ) : null}
         {dv2() ? (
-          <div className="text-center my-8">
+          <Stack textAlign="center" my="8">
             <hr className="my-10" />
-            <div className="text-sm text-gray-500">
+            <GrayNote>
               <Trans id="vBSaD3" />
-            </div>
-            <div className="text-center my-4">
-              <Button
+            </GrayNote>
+            <Stack textAlign="center" my="4">
+              <button
                 data-element-id="chat-start-new-chat-button"
                 onClick={() => onNewChatRequested()}
                 type="submit"
-                variant="primary"
-                rounded="full"
-                weight="medium"
-                layout="inlineRow"
-                gap="2"
-                focusRing
-                scale="base"
-                padding="md"
+                className="inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-full shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
               >
                 <span>→</span>
                 <span>
                   <Trans id="vPF04k" />
                 </span>
-              </Button>
-            </div>
-          </div>
+              </button>
+            </Stack>
+          </Stack>
         ) : null}
         {useClientSideModel && !dv2() ? (
           <ApiKeyProviders providerID={t_2.providerID} onCompleted={dw2} />
@@ -580,12 +598,18 @@ export function ConversationBody({
           </div>
         ) : null}
         {eP2 ? (
-          <div className="mt-4">
-            <div className="text-red-500 text-center text-sm px-4 font-medium">
+          <Stack mt="4">
+            <Stack
+              className="text-red-500"
+              textAlign="center"
+              textSize="sm"
+              px="4"
+              weight="medium"
+            >
               {eP2}
-            </div>
+            </Stack>
             {messages.length && value3 && !aS2 ? (
-              <div className="text-center my-4">
+              <Stack textAlign="center" my="4">
                 {!rI2 && value4 ? (
                   <CorsErrorEnableProxyButtonView
                     modelID={value4?.modelID}
@@ -593,43 +617,29 @@ export function ConversationBody({
                   />
                 ) : null}
                 {"max_execution_reached" === eT2 ? (
-                  <Button
+                  <button
                     data-element-id="chat-error-continue-button"
                     onClick={() => {
                       lX2(messages);
                     }}
                     type="submit"
-                    variant="primary"
-                    rounded="full"
-                    weight="semibold"
-                    layout="inlineRow"
-                    gap="2"
-                    focusRing
-                    scale="base"
-                    padding="md"
+                    className="inline-flex items-center px-4 py-2 border border-transparent text-base font-semibold rounded-full shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
                     disabled={loading}
                   >
                     {"→ "}
                     <span>
                       <Trans id="xGVfLh" />
                     </span>
-                  </Button>
+                  </button>
                 ) : "agent_not_found" === eT2 ? (
-                  <Button
+                  <button
                     data-element-id="chat-error-remove-agent-button"
                     onClick={() => {
                       callback();
                       os();
                     }}
                     type="submit"
-                    variant="danger"
-                    rounded="full"
-                    weight="semibold"
-                    layout="inlineRow"
-                    gap="2"
-                    focusRing
-                    scale="base"
-                    padding="md"
+                    className="inline-flex items-center px-4 py-2 border border-transparent text-base font-semibold rounded-full shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:bg-gray-400 gap-2"
                     disabled={loading}
                   >
                     <CloseIcon className="w-4 h-4" />
@@ -641,61 +651,47 @@ export function ConversationBody({
                         }}
                       />
                     </span>
-                  </Button>
+                  </button>
                 ) : (
-                  <Button
+                  <button
                     data-element-id="chat-error-regenerate-button"
                     onClick={oa2}
                     type="submit"
-                    variant="primary"
-                    rounded="full"
-                    weight="semibold"
-                    layout="inlineRow"
-                    gap="2"
-                    focusRing
-                    scale="base"
-                    padding="md"
+                    className="inline-flex items-center px-4 py-2 border border-transparent text-base font-semibold rounded-full shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
                     disabled={loading}
                   >
                     <RefreshIcon className="w-4 h-4" />
                     <span>
                       <Trans id="6exX-8" />
                     </span>
-                  </Button>
+                  </button>
                 )}
-              </div>
+              </Stack>
             ) : null}
             {aS2 ? (
-              <div className="text-center my-4">
-                <Button
+              <Stack textAlign="center" my="4">
+                <button
                   data-element-id="chat-error-buy-license-button"
                   onClick={() => setOpenBuy(true)}
                   type="submit"
-                  variant="success"
-                  rounded="full"
-                  weight="semibold"
-                  layout="inlineRow"
-                  gap="2"
-                  focusRing
-                  scale="base"
-                  className="px-5 py-2"
+                  className="inline-flex items-center px-5 py-2 border border-transparent text-base font-semibold rounded-full shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 disabled:bg-gray-400 gap-2"
                 >
                   <GiftIcon className="w-4 h-4" />
                   <span>
                     <Trans id="ldcOo7" />
                   </span>
-                </Button>
-              </div>
+                </button>
+              </Stack>
             ) : null}
-          </div>
+          </Stack>
         ) : null}
-      </div>
+      </Stack>
       <div
         data-element-id="scroll-padding"
         style={{
           paddingBottom: aM2 || "100vh",
         }}
       />
-    </div>
+    </Stack>
   );
 }

@@ -13,7 +13,7 @@ import JsCookieJsCookie from "js-cookie";
 import * as LodashSnakeCase from "lodash/snakeCase";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { PrimaryButton } from "../components/common/PrimaryButton.jsx";
 export function ShareAgent({
   character,
   onOpenManageSharedLinks,
@@ -102,9 +102,9 @@ export function ShareAgent({
         />
       </Text>
       {isMissing ? (
-        <div className="mt-2">
+        <Stack mt="2">
           <FeatureUpgradeNotice />
-        </div>
+        </Stack>
       ) : null}
       {link2 ? (
         <PublicShareLinkPanel
@@ -115,12 +115,13 @@ export function ShareAgent({
         />
       ) : (
         <div>
-          <div className="my-4">
+          <Stack my="4">
             <Stack
               layout="grid"
+              columns="1"
               align="center"
               gap="4"
-              className="grid-cols-1 sm:grid-cols-[auto,1fr]"
+              className="sm:grid-cols-[auto,1fr]"
             >
               <Stack
                 layout="row"
@@ -128,24 +129,16 @@ export function ShareAgent({
                 justify="start"
                 className="sm:justify-end"
               >
-                <Button
+                <PrimaryButton
                   data-element-id="agents-share-cloud-button"
                   disabled={isDisabled || isMissing}
                   onClick={handleClick}
-                  variant="primary"
-                  rounded="md"
-                  weight="medium"
-                  layout="inlineRow"
-                  gap="space1"
-                  focusRing
-                  scale="sm"
-                  padding="md"
                 >
                   <CloudIcon className="h-5 w-5" />
                   <span>
                     <Trans id="WNypG5" />
                   </span>
-                </Button>
+                </PrimaryButton>
               </Stack>
               <div>
                 <Trans id="HlMu3W" />
@@ -156,7 +149,7 @@ export function ShareAgent({
                 justify="start"
                 className="sm:justify-end"
               >
-                <Button
+                <PrimaryButton
                   data-element-id="agents-share-download-json-button"
                   disabled={isDisabled}
                   onClick={() =>
@@ -190,34 +183,26 @@ export function ShareAgent({
                       element.click();
                     })()
                   }
-                  variant="primary"
-                  rounded="md"
-                  weight="medium"
-                  layout="inlineRow"
-                  gap="space1"
-                  focusRing
-                  scale="sm"
-                  padding="md"
                 >
                   <JsonFileIcon className="h-5 w-5" />
                   <span>
                     <Trans id="B2Zb_F" />
                   </span>
-                </Button>
+                </PrimaryButton>
               </Stack>
               <div>
                 <Trans id="A-GBJc" />
               </div>
             </Stack>
-          </div>
+          </Stack>
         </div>
       )}
       {text ? (
         <Stack
           textSize="sm"
-          textAlign="center"
           weight="semibold"
           className="text-red-500"
+          textAlign="center"
         >
           {text}
         </Stack>

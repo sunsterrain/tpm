@@ -20,7 +20,8 @@ import PluginImportAndValidation from "./PluginImportAndValidation.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { PrimaryButtonLarge } from "../components/common/PrimaryButtonLarge.jsx";
+import { DangerButtonLarge } from "../components/common/DangerButtonLarge.jsx";
 ReactHotToastImport;
 LocalStateApiImport;
 let message2sahWU = {
@@ -130,9 +131,11 @@ function PluginImportDialog({
           <Text
             as="h2"
             scale="lg"
+            className="text-center"
+            my="10"
             layout="row"
+            extraClassName="justify-center"
             gap="2"
-            className="text-center my-10 justify-center"
           >
             <LoadingSpinner />
             <span>
@@ -141,19 +144,13 @@ function PluginImportDialog({
           </Text>
         ) : null}
         {state2 ? (
-          <Text
-            as="h2"
-            tone="error"
-            scale="lg"
-            layout="center"
-            className="my-10"
-          >
+          <Text as="h2" scale="lg" tone="error" layout="center" my="10">
             {state2}
           </Text>
         ) : null}
         {state ? (
-          <div className="text-lg text-center">
-            <div className="my-4 text-lg text-center">
+          <Stack textSize="lg" textAlign="center">
+            <Stack my="4" textSize="lg" textAlign="center">
               <Trans
                 id="zjeHGx"
                 values={{
@@ -163,11 +160,12 @@ function PluginImportDialog({
                   0: <b />,
                 }}
               />
-            </div>
-            <div className="mt-4 text-lg text-center">
+            </Stack>
+            <Stack mt="4" textSize="lg" textAlign="center">
               <TextLink
                 data-element-id="plugins-import-source-link"
-                variant="link"
+                className="text-blue-500"
+                variant="hoverUnderline"
                 href={
                   PluginImportAndValidation.GITHUB_PLUGIN_REGEX.test(id)
                     ? state.data?.githubURL
@@ -179,9 +177,9 @@ function PluginImportDialog({
               >
                 <Trans id="SZw9tS" />
               </TextLink>
-            </div>
+            </Stack>
             {value2 && (
-              <Text as="span" scale="sm" block className="mt-2 text-orange-500">
+              <Text block mt="2" className="text-orange-500" scale="sm">
                 <Trans
                   id="q1Iujb"
                   values={{
@@ -197,14 +195,15 @@ function PluginImportDialog({
               </Text>
             )}
             <Stack
-              layout="wrap"
+              mt="6"
+              textAlign="center"
+              layout="row"
               align="center"
               justify="center"
+              wrapItems
               gap="2"
-              textAlign="center"
-              className="mt-6"
             >
-              <Button
+              <PrimaryButtonLarge
                 data-element-id="plugins-import-confirm-button"
                 onClick={() =>
                   void (onImport
@@ -224,35 +223,19 @@ function PluginImportDialog({
                       ]),
                   setOpen(false))
                 }
-                variant="primary"
-                rounded="md"
-                weight="medium"
-                layout="inlineRow"
-                gap="2"
-                focusRing
-                scale="base"
-                padding="md"
                 disabled={isDisabled}
               >
                 {value2 ? <Trans id="2iY5s_" /> : <Trans id="T_YuOx" />}
-              </Button>
-              <Button
+              </PrimaryButtonLarge>
+              <DangerButtonLarge
                 data-element-id="plugins-import-cancel-button"
                 onClick={() => setOpen(false)}
-                variant="danger"
-                rounded="md"
-                weight="medium"
-                layout="inlineRow"
-                gap="2"
-                focusRing
-                scale="base"
-                padding="md"
                 disabled={isDisabled}
               >
                 <Trans id="dEgA5A" />
-              </Button>
+              </DangerButtonLarge>
             </Stack>
-          </div>
+          </Stack>
         ) : null}
       </Stack>
     </AppDialog>

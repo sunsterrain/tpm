@@ -33,12 +33,13 @@ export function LoadingIsAssistantTypingView({
       leaveTo="opacity-0 translate-y-4"
     >
       <div>
-        <div className="rounded-lg mb-2 p-4">
+        <Stack rounded="lg" mb="2" padding="4">
           <Stack
+            textSize="sm"
+            className="text-gray-500"
             layout="row"
             align="center"
-            textSize="sm"
-            className="text-gray-500 space-x-2"
+            spaceX="2"
           >
             {isAssistantTyping ? <AssistantTypingIcon /> : <LoadingSpinner />}
             <div>
@@ -60,7 +61,7 @@ export function LoadingIsAssistantTypingView({
               <AnimatedEllipsis />
             </div>
           </Stack>
-        </div>
+        </Stack>
       </div>
     </Transition>
   ) : null;

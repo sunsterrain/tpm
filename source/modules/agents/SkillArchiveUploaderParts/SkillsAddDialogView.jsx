@@ -14,8 +14,8 @@ import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import * as React from "react";
 import { SkillsZipFileInputView } from "./SkillsZipFileInputView.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
-import { TextLink } from "../../components/ui/TextLink.jsx";
 export function SkillsAddDialogView({
   open,
   setOpen,
@@ -255,25 +255,28 @@ export function SkillsAddDialogView({
       })}
       showCloseButton={false}
     >
-      <form
+      <Stack
+        as="form"
         data-element-id="skills-add-source-form"
         onSubmit={handleSubmit}
-        className="flex flex-col gap-5 mt-2"
+        layout="column"
+        gap="5"
+        mt="2"
         aria-label={_({
           id: "7sJZG3",
         })}
       >
-        <Text as="p" tone="body" scale="sm">
+        <Text as="p" scale="sm" tone="body">
           <Trans
             id="F_LM96"
             components={{
               0: (
-                <TextLink
+                <a
                   data-element-id="skills-add-format-docs-link"
                   href="https://agentskills.io"
                   target="_blank"
                   rel="noopener noreferrer"
-                  variant="linkSoft"
+                  className="text-blue-600 dark:text-blue-400 hover:underline"
                 />
               ),
             }}
@@ -309,15 +312,23 @@ export function SkillsAddDialogView({
           />
         )}
         {flag ? (
-          <div
+          <Stack
             data-element-id="skills-add-sign-in-notice"
-            className="flex items-start gap-2 rounded-lg bg-blue-50 dark:bg-blue-500/10 px-3 py-2 text-sm text-blue-700 dark:text-blue-400"
+            layout="row"
+            align="start"
+            gap="2"
+            rounded="lg"
+            className="bg-blue-50 dark:bg-blue-500/10"
+            px="3"
+            py="2"
+            textSize="sm"
+            extraClassName="text-blue-700 dark:text-blue-400"
           >
             <InfoCircleIcon className="mt-0.5 h-4 w-4 shrink-0" />
             <p>
               <Trans id="EMlHLP" />
             </p>
-          </div>
+          </Stack>
         ) : null}
         {message ? <InlineErrorMessage message={message} /> : null}
         {hasPreviews ? (
@@ -347,7 +358,7 @@ export function SkillsAddDialogView({
           onInstall={handleInstall}
           onSignIn={flag ? onSignIn : null}
         />
-      </form>
+      </Stack>
     </AppDialog>
   );
 }

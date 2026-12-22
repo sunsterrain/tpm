@@ -10,16 +10,17 @@ export function ReloadAfterDelay() {
   }, []);
   return (
     <Stack
-      layout="column"
+      layout="row"
       align="center"
       justify="center"
       padding="4"
-      className="min-h-screen bg-gray-50 gap-6"
+      className="min-h-screen bg-gray-50 flex-col"
+      gap="6"
     >
       <div className="text-5xl text-gray-900 text-center">
         <Trans id="eNdQmV" />
       </div>
-      <div className="font-medium text-gray-500 text-center">
+      <Stack weight="medium" className="text-gray-500" textAlign="center">
         <Trans id="ZbgGUE" />
         <br />
         <br />
@@ -32,7 +33,7 @@ export function ReloadAfterDelay() {
         <br />
         <br />
         <Trans id="miBXnR" />
-      </div>
+      </Stack>
     </Stack>
   );
 }

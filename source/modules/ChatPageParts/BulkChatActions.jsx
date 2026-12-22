@@ -21,9 +21,8 @@ import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { DesktopOnlyText } from "../components/common/DesktopOnlyText.jsx";
-import { MobileOnlyText } from "../components/common/MobileOnlyText.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { MobileOnlyText } from "../components/common/MobileOnlyText.jsx";
 export function BulkChatActions({
   selectedCount,
   contentWidth,
@@ -46,13 +45,7 @@ export function BulkChatActions({
           maxWidth: contentWidth,
         }}
       >
-        <Stack
-          layout="row"
-          align="center"
-          justify="between"
-          gap="4"
-          className="pb-4"
-        >
+        <Stack layout="row" align="center" justify="between" gap="4" pb="4">
           <Stack layout="row" align="center" gap="2">
             <Menu as="div" className="relative">
               <MenuButton
@@ -150,9 +143,9 @@ export function BulkChatActions({
                 )}
                 disabled={0 === selectedCount}
               >
-                <DesktopOnlyText>
+                <Text hidden className="sm:inline">
                   <Trans id="PwAfFX" />
-                </DesktopOnlyText>
+                </Text>
                 <MobileOnlyText>
                   <Trans id="r1LXoG" />
                 </MobileOnlyText>
@@ -225,7 +218,7 @@ export function BulkChatActions({
                         "group flex w-full items-center gap-2 rounded-md px-2 py-2 text-sm",
                       )}
                       confirmText={() => (
-                        <Text as="span" weight="semibold">
+                        <Text weight="semibold">
                           <Trans id="Aqw8Kb" />
                         </Text>
                       )}

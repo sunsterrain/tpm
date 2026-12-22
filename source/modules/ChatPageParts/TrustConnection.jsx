@@ -112,8 +112,8 @@ export function TrustConnection({
       }
     };
   return (
-    <div data-element-id="login-connection-trust-panel" className="my-4">
-      <Stack layout="row" align="start" gap="3" className="mb-4">
+    <Stack data-element-id="login-connection-trust-panel" my="4">
+      <Stack mb="4" layout="row" align="start" gap="3">
         <ShieldIcon
           className="mt-0.5 h-5 w-5 shrink-0 text-slate-500 dark:text-slate-400"
           aria-hidden="true"
@@ -144,11 +144,13 @@ export function TrustConnection({
           </ThemedButton>
         </div>
       ) : (
-        <form
+        <Stack
+          as="form"
           data-element-id="login-connection-trust-form"
           onSubmit={handleSubmit}
           noValidate={true}
-          className="flex flex-col gap-2"
+          layout="column"
+          gap="2"
         >
           <p id={value3} className={joinClassNames(MUTED_TEXT_CLASS, "mb-2")}>
             <Trans
@@ -212,7 +214,7 @@ export function TrustConnection({
                 )}
               >
                 <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
-                <Stack grow minZero>
+                <Stack minZero grow>
                   {text}
                 </Stack>
               </div>
@@ -223,7 +225,7 @@ export function TrustConnection({
               </div>
             ) : null}
           </div>
-          <Stack layout="column" gap="2" className="mt-2">
+          <Stack mt="2" layout="column" gap="2">
             <ThemedButton
               data-element-id="login-connection-trust-submit-button"
               type="submit"
@@ -244,8 +246,8 @@ export function TrustConnection({
               <Trans id="dEgA5A" />
             </ThemedButton>
           </Stack>
-        </form>
+        </Stack>
       )}
-    </div>
+    </Stack>
   );
 }

@@ -4,6 +4,7 @@ import { hasTextContent, getToolCalls } from "../MessageContent.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { ChatAvatarContainerView } from "./ChatAvatarContainerView.jsx";
 import { LoadingIsAssistantTypingView } from "./LoadingIsAssistantTypingView.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function ResponseDeltaMessageView({
   response,
   deltaMessage,
@@ -58,14 +59,15 @@ export function ResponseDeltaMessageView({
         }
       />
       {hasTextContentResult ? (
-        <div
-          className="mx-auto mt-4"
+        <Stack
+          mx="auto"
+          mt="4"
           style={{
             maxWidth: contentWidth,
           }}
         >
           <LoadingIsAssistantTypingView loading={!0} isAssistantTyping={!0} />
-        </div>
+        </Stack>
       ) : null}
     </ReactJsxRuntime.Fragment>
   );

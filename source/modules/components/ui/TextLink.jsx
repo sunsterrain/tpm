@@ -1,4 +1,4 @@
-import { cx } from "./cx.js";
+import { ordered } from "./ordered.js";
 const VARIANT = {
   danger: "dark:text-red-400 hover:underline text-red-600",
   hoverUnderline: "hover:underline",
@@ -18,24 +18,13 @@ const WEIGHT = {
 const GAP = {
   2: "gap-2",
 };
-export function TextLink({
-  variant,
-  rounded,
-  weight,
-  gap,
-  className,
-  ...props
-}) {
-  return (
-    <a
-      className={cx(
-        VARIANT[variant],
-        ROUNDED[rounded],
-        WEIGHT[weight],
-        GAP[gap],
-        className,
-      )}
-      {...props}
-    />
-  );
+const AXES = {
+  variant: VARIANT,
+  rounded: ROUNDED,
+  weight: WEIGHT,
+  gap: GAP,
+};
+export function TextLink({ ...props }) {
+  const { className, rest } = ordered(props, AXES);
+  return <a className={className} {...rest} />;
 }

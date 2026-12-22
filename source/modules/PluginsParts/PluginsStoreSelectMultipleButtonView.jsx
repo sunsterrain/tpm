@@ -19,9 +19,12 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { SplitButtonMenuButtonView } from "./SplitButtonMenuButtonView.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { Button } from "../components/ui/Button.jsx";
+import { SquareIconButton } from "../components/common/SquareIconButton.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { SubtleTextButton } from "../components/common/SubtleTextButton.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { SemiboldSlateParagraph } from "../components/common/SemiboldSlateParagraph.jsx";
+import { EmptyStateText } from "../components/common/EmptyStateText.jsx";
 export function PluginsStoreSelectMultipleButtonView({
   onSelected,
   installedUUIDs,
@@ -77,17 +80,10 @@ export function PluginsStoreSelectMultipleButtonView({
         ]
       : [],
     value2 = (
-      <Button
+      <SquareIconButton
         data-element-id="plugins-store-select-multiple-button"
         type="button"
         onClick={() => setFlag(true)}
-        variant="menu"
-        rounded="xl"
-        layout="rowCenter"
-        transition="colors"
-        box="square"
-        noShrink
-        className="h-10"
         data-tooltip-id="global"
         data-tooltip-content={_10({
           id: "xwI_lX",
@@ -97,7 +93,7 @@ export function PluginsStoreSelectMultipleButtonView({
         })}
       >
         <ChecklistIcon className="w-5 h-5" />
-      </Button>
+      </SquareIconButton>
     ),
     value3 = onCreatePlugin ? (
       <SplitButtonMenuButtonView
@@ -145,29 +141,24 @@ export function PluginsStoreSelectMultipleButtonView({
         )}
       </LeadingHiddenView>
       {plugin ? (
-        <Stack layout="column" grow className="min-h-0">
+        <Stack grow minHeightZero layout="column">
           <div
             className={JoinClassNames(
               "shrink-0 pb-4 flex items-center justify-between gap-2 flex-wrap",
               headerLeading ? "pt-4" : "",
             )}
           >
-            <Stack layout="row" align="center" gap="2" className="text-base">
-              <Button
+            <Stack layout="row" align="center" gap="2" textSize="base">
+              <SubtleTextButton
                 data-element-id="plugins-store-back-button"
                 onClick={() => callback2(null)}
-                variant="linkMuted"
               >
                 <Trans id="ohUJJM" />
-              </Button>
-              <Text as="span" tone="body">
-                /
-              </Text>
+              </SubtleTextButton>
+              <Text tone="body">/</Text>
               <Stack layout="row" align="center" justify="start" gap="2">
                 <PluginIcon plugin={plugin} size="small" />
-                <Text as="p" tone="strong" weight="semibold">
-                  {plugin.title}
-                </Text>
+                <SemiboldSlateParagraph>{plugin.title}</SemiboldSlateParagraph>
               </Stack>
             </Stack>
             <ThemedButton
@@ -186,12 +177,21 @@ export function PluginsStoreSelectMultipleButtonView({
               <Trans id="TKQ7K-" />
             </ThemedButton>
           </div>
-          <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <Stack
+            grow
+            minHeightZero
+            overflow="yAuto"
+            scrollbar
+            layout="grid"
+            columns="1"
+            columnsSm="2"
+            gap="4"
+          >
             <PluginOverview plugin={plugin} />
             <div>
-              <div className="text-xl font-semibold">
+              <Stack textSize="xl" weight="semibold">
                 <Trans id="xWsR91" />
-              </div>
+              </Stack>
               <PluginUserSettingsForm
                 entries={{}}
                 onSave={() => {}}
@@ -206,12 +206,19 @@ export function PluginsStoreSelectMultipleButtonView({
                 showInput={false}
               />
             </div>
-          </div>
+          </Stack>
         </Stack>
       ) : (
-        <div className="flex-1 overflow-y-auto min-h-0 custom-scrollbar flex flex-col gap-4">
+        <Stack
+          grow
+          overflow="yAuto"
+          minHeightZero
+          scrollbar
+          layout="column"
+          gap="4"
+        >
           {flag ? (
-            <Stack layout="row" align="center" className="gap-8">
+            <Stack layout="row" align="center" gap="8">
               <LabeledCheckbox
                 data-element-id="plugins-store-select-all-checkbox"
                 checked={_?.length === items.length}
@@ -264,21 +271,34 @@ export function PluginsStoreSelectMultipleButtonView({
               </Stack>
             </Stack>
           ) : null}
-          <div className="overflow-auto @container">
+          <Stack overflow="auto" container>
             {value && 0 === items.length ? (
-              <div className="text-center text-slate-500 dark:text-slate-400 py-10">
+              <EmptyStateText>
                 <Trans id="DRof3a" />"{value}"
-              </div>
+              </EmptyStateText>
             ) : null}
-            <div
+            <Stack
               data-element-id="plugins-store-list"
-              className="grid grid-cols-1 gap-4 @[750px]:grid-cols-2 @[1000px]:grid-cols-3 @[1500px]:grid-cols-4"
+              layout="grid"
+              columns="1"
+              gap="4"
+              columnsAt750="2"
+              columnsAt1000="3"
+              columnsAt1500="4"
             >
               {items.map((item) => (
-                <div
+                <Stack
                   data-element-id="plugins-store-item"
                   data-element-key={item.uuid}
-                  className="p-4 gap-2 flex items-center rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-900/10 dark:hover:bg-white/20 group cursor-pointer"
+                  padding="4"
+                  gap="2"
+                  layout="row"
+                  align="center"
+                  rounded="xl"
+                  bordered
+                  className="border-slate-200 dark:border-slate-700 hover:bg-slate-900/10 dark:hover:bg-white/20"
+                  group
+                  cursor="pointer"
                   onClick={() => {
                     if (allPlugins && installedUUIDs.includes(item.uuid)) {
                       let found = allPlugins.find(
@@ -297,8 +317,8 @@ export function PluginsStoreSelectMultipleButtonView({
                     layout="row"
                     align="center"
                     justify="between"
+                    overflow="hidden"
                     gap="4"
-                    className="overflow-hidden"
                   >
                     <Stack
                       layout="row"
@@ -307,15 +327,16 @@ export function PluginsStoreSelectMultipleButtonView({
                       gap="4"
                       fullWidth
                     >
-                      <div className="flex-shrink-0">
+                      <Stack shrinkNone>
                         <PluginIcon plugin={item} size="medium" />
-                      </div>
-                      <Stack space="1" fullWidth>
+                      </Stack>
+                      <Stack fullWidth space="1">
                         <Stack
-                          layout="wrap"
+                          layout="row"
                           align="center"
                           justify="start"
                           gap="1"
+                          wrapItems
                         >
                           <Text
                             as="p"
@@ -328,12 +349,14 @@ export function PluginsStoreSelectMultipleButtonView({
                           <Text as="p" layout="rowStart" gap="1">
                             {"AUTH_TYPE_OAUTH" === item.authenticationType ? (
                               <Text
-                                as="span"
                                 data-tooltip-id="client-plugin-tooltip"
-                                tone="strong"
                                 scale="xs"
+                                px="1.5"
+                                py="0.5"
+                                className="bg-slate-900/20"
                                 rounded="md"
-                                className="px-1.5 py-0.5 bg-slate-900/20 dark:bg-white/20"
+                                tone="strong"
+                                extraClassName="dark:bg-white/20"
                               >
                                 OAuth
                               </Text>
@@ -372,14 +395,15 @@ export function PluginsStoreSelectMultipleButtonView({
                         <Text
                           as="p"
                           tone="success"
+                          className="dark:text-green-400"
                           layout="row"
+                          extraClassName="justify-center"
                           gap="2"
-                          className="dark:text-green-400 justify-center"
                         >
                           <CheckIcon className="w-4 h-4" />
                         </Text>
                       ) : (
-                        <Button
+                        <button
                           data-element-id="plugins-store-item-install-button"
                           onClick={(event) => {
                             event.stopPropagation();
@@ -389,22 +413,14 @@ export function PluginsStoreSelectMultipleButtonView({
                             callback([]);
                             callback2(null);
                           }}
-                          mutedWhenDisabled
-                          rounded="lg"
-                          weight="semibold"
-                          layout="rowCenter"
-                          gap="2"
-                          scale="sm"
-                          padding="narrow"
-                          border
-                          className="hover:bg-slate-900/20 active:bg-slate-900/25 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 border-slate-400 dark:border-slate-600 h-9"
+                          className="hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 border-slate-400 dark:border-slate-600 px-3 h-9 text-sm font-semibold flex items-center justify-center gap-2 border rounded-lg"
                         >
                           <Trans id="TKQ7K-" />
-                        </Button>
+                        </button>
                       )}
                     </div>
                   )}
-                </div>
+                </Stack>
               ))}
               {onAddNew && !flag ? (
                 <PluginsView
@@ -415,9 +431,9 @@ export function PluginsStoreSelectMultipleButtonView({
                   <Trans id="ajKGnB" />
                 </PluginsView>
               ) : null}
-            </div>
-          </div>
-        </div>
+            </Stack>
+          </Stack>
+        </Stack>
       )}
     </div>
   );

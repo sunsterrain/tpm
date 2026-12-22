@@ -1,5 +1,6 @@
 import * as React from "react";
 import { XYView } from "../ChatPage.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function TextColorsView({
   text,
   colors = {
@@ -60,12 +61,12 @@ export function TextColorsView({
         "--sparkles-second-color": `${colors.second}`,
       }}
     >
-      <span className="relative inline-block">
+      <Text position="relative" inlineBlock>
         {items.map((item) => (
           <XYView {...item} key={item.id} />
         ))}
         <strong>{text}</strong>
-      </span>
+      </Text>
     </div>
   );
 }

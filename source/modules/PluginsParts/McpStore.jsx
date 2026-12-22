@@ -16,10 +16,13 @@ import { toast } from "react-hot-toast";
 import * as React from "react";
 import { McpConnectionForm } from "./McpConnectionForm.jsx";
 import "react/jsx-runtime";
-import { Button } from "../components/ui/Button.jsx";
+import { SquareIconButton } from "../components/common/SquareIconButton.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { SubtleTextButton } from "../components/common/SubtleTextButton.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { ResponsiveCardGrid } from "../components/common/ResponsiveCardGrid.jsx";
+import { SemiboldSlateParagraph } from "../components/common/SemiboldSlateParagraph.jsx";
+import { EmptyStateText } from "../components/common/EmptyStateText.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function McpStore({
   onAddConnections,
   oauthCallbackURL,
@@ -91,17 +94,10 @@ export function McpStore({
     isChecked =
       mapped.length > 0 && mapped.every((item) => items.includes(item)),
     value3 = (
-      <Button
+      <SquareIconButton
         data-element-id="mcps-store-select-multiple-button"
         type="button"
         onClick={() => setFlag2(true)}
-        variant="menu"
-        rounded="xl"
-        layout="rowCenter"
-        transition="colors"
-        box="square"
-        noShrink
-        className="h-10"
         data-tooltip-id="global"
         data-tooltip-content={_10({
           id: "xwI_lX",
@@ -111,7 +107,7 @@ export function McpStore({
         })}
       >
         <ChecklistIcon className="w-5 h-5" />
-      </Button>
+      </SquareIconButton>
     ),
     value4 = hideAddButton ? null : (
       <ThemedButton
@@ -127,32 +123,36 @@ export function McpStore({
     );
   if (flag3)
     return (
-      <div className="flex flex-col h-full min-h-0">
+      <Stack layout="column" fullHeight minHeightZero>
         <LeadingHiddenView leading={headerLeading} />
         <Stack
           layout="row"
           align="center"
           gap="2"
+          textSize="base"
           noShrink
-          className="text-base pb-4"
+          pb="4"
         >
-          <Button
+          <SubtleTextButton
             data-element-id="mcps-store-new-breadcrumb-button"
             onClick={() => {
               setFlag3(false);
             }}
-            variant="linkMuted"
           >
             <Trans id="-45XiS" />
-          </Button>
-          <Text as="span" tone="body">
-            /
-          </Text>
-          <Text as="p" tone="strong" weight="semibold">
+          </SubtleTextButton>
+          <Text tone="body">/</Text>
+          <SemiboldSlateParagraph>
             <Trans id="dn-x7E" />
-          </Text>
+          </SemiboldSlateParagraph>
         </Stack>
-        <div className="flex-1 overflow-y-auto overflow-x-hidden min-h-0 custom-scrollbar">
+        <Stack
+          grow
+          overflow="yAuto"
+          className="overflow-x-hidden"
+          minHeightZero
+          scrollbar
+        >
           <McpConnectionForm
             callbackURL={oauthCallbackURL}
             onClose={() => setFlag3(false)}
@@ -163,8 +163,8 @@ export function McpStore({
               setFlag3(false);
             }}
           />
-        </div>
-      </div>
+        </Stack>
+      </Stack>
     );
   if (state) {
     let { name } = state,
@@ -217,9 +217,16 @@ export function McpStore({
         {value3}
         {value4}
       </LeadingHiddenView>
-      <div className="flex-1 overflow-y-auto min-h-0 custom-scrollbar flex flex-col gap-4">
+      <Stack
+        grow
+        overflow="yAuto"
+        minHeightZero
+        scrollbar
+        layout="column"
+        gap="4"
+      >
         {flag2 ? (
-          <Stack layout="row" align="center" className="gap-8">
+          <Stack layout="row" align="center" gap="8">
             <LabeledCheckbox
               data-element-id="mcps-store-select-all-checkbox"
               checked={isChecked}
@@ -280,23 +287,40 @@ export function McpStore({
             </Stack>
           </Stack>
         ) : null}
-        <div className="overflow-auto @container">
+        <Stack overflow="auto" container>
           {value && 0 === items2.length ? (
-            <div className="text-center text-slate-500 dark:text-slate-400 py-10">
+            <EmptyStateText>
               <Trans
                 id="RPBPwu"
                 values={{
                   searchKeyword: value,
                 }}
               />
-            </div>
+            </EmptyStateText>
           ) : null}
-          <ResponsiveCardGrid>
+          <Stack
+            layout="grid"
+            columns="1"
+            gap="4"
+            columnsAt750="2"
+            columnsAt1000="3"
+            columnsAt1500="4"
+          >
             {items2.map((item) => (
-              <div
+              <Stack
                 data-element-id="mcps-store-item"
                 data-element-key={item.url}
-                className="w-full justify-between p-4 gap-2 flex items-center rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-900/10 dark:hover:bg-white/20 group cursor-pointer"
+                fullWidth
+                justify="between"
+                padding="4"
+                gap="2"
+                layout="row"
+                align="center"
+                rounded="xl"
+                bordered
+                className="border-slate-200 dark:border-slate-700 hover:bg-slate-900/10 dark:hover:bg-white/20"
+                group
+                cursor="pointer"
                 onClick={() => {
                   setState(item);
                   onDetailChange?.(true);
@@ -307,8 +331,8 @@ export function McpStore({
                   layout="row"
                   align="center"
                   justify="between"
+                  overflow="hidden"
                   gap="4"
-                  className="overflow-hidden"
                 >
                   <Stack
                     layout="row"
@@ -317,7 +341,7 @@ export function McpStore({
                     gap="4"
                     fullWidth
                   >
-                    <div className="flex-shrink-0">
+                    <Stack shrinkNone>
                       {getPluginIconUrl(item) ? (
                         <img
                           src={getPluginIconUrl(item)}
@@ -328,20 +352,20 @@ export function McpStore({
                           }}
                         />
                       ) : null}
-                    </div>
-                    <Stack space="1" fullWidth>
+                    </Stack>
+                    <Stack fullWidth space="1">
                       <Text
                         as="h3"
-                        scale="sm"
                         weight="semibold"
+                        scale="sm"
                         className="line-clamp-2"
                       >
                         {item.name}
                       </Text>
                       <Text
                         as="p"
-                        tone="soft"
                         scale="xs"
+                        tone="soft"
                         className="line-clamp-2"
                       >
                         {item.oneLiner}
@@ -379,22 +403,22 @@ export function McpStore({
                         callback3(item);
                       }}
                       disabled={isDisabled}
-                      mutedWhenDisabled
-                      rounded="lg"
+                      className="hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 border-slate-400 dark:border-slate-600"
+                      padding="narrow"
+                      extraClassName="h-9"
+                      scale="sm"
                       weight="semibold"
                       layout="rowCenter"
                       gap="2"
-                      scale="sm"
-                      padding="narrow"
-                      wrap="nowrap"
                       border
-                      className="hover:bg-slate-900/20 active:bg-slate-900/25 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 border-slate-400 dark:border-slate-600 h-9"
+                      rounded="lg"
+                      wrap="nowrap"
                     >
                       <Trans id="TKQ7K-" />
                     </Button>
                   </div>
                 )}
-              </div>
+              </Stack>
             ))}
             {onAddNew && !flag2 ? (
               <PluginsView
@@ -405,9 +429,9 @@ export function McpStore({
                 <Trans id="Flpsgt" />
               </PluginsView>
             ) : null}
-          </ResponsiveCardGrid>
-        </div>
-      </div>
+          </Stack>
+        </Stack>
+      </Stack>
     </div>
   );
 }

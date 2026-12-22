@@ -8,6 +8,7 @@ import {
 } from "../ChatUtilities.jsx";
 import { MenuItem } from "@headlessui/react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function PluginsNavPluginMenuItemView({
   plugin,
   enabledPluginsMap,
@@ -37,21 +38,22 @@ export function PluginsNavPluginMenuItemView({
         }}
       >
         <Stack layout="row" align="center" justify="between" gap="2" fullWidth>
-          <Stack
-            layout="row"
-            align="center"
-            justify="center"
-            gap="2"
-            className="truncate"
-          >
+          <Stack layout="row" align="center" justify="center" gap="2" truncate>
             <PluginIcon plugin={plugin} size="size6" />
-            <div className="truncate">{plugin.title}</div>
+            <Stack truncate>{plugin.title}</Stack>
             {getPluginFunctions(plugin).find(
               (item) => "mcp" === item.implementationType,
             ) ? (
-              <span className="bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs font-medium px-1.5 py-0.5 rounded-full">
+              <Text
+                className="bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200"
+                scale="xs"
+                weight="medium"
+                px="1.5"
+                py="0.5"
+                rounded="full"
+              >
                 MCP
-              </span>
+              </Text>
             ) : null}
             {(plugin.isOrgPlugin && plugin.isServerPlugin) ||
             !enabledPluginsMap[plugin.id]?.enabled ||

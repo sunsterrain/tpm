@@ -56,13 +56,7 @@ export function AccountDialogView({
       setOpen={helper}
       showCloseButton={false}
     >
-      <Stack
-        layout="row"
-        align="center"
-        justify="between"
-        gap="3"
-        className="mb-5"
-      >
+      <Stack mb="5" layout="row" align="center" justify="between" gap="3">
         <DialogTitle
           as="h2"
           className="text-xl font-semibold text-slate-900 dark:text-white"

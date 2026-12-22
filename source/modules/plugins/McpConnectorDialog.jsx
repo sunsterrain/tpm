@@ -280,7 +280,7 @@ function McpConnectorDialog({ connectionID }) {
   return (
     <ReactJsxRuntime.Fragment>
       {found ? (
-        <div className="mt-4">
+        <Stack mt="4">
           {flag ? (
             <Stack
               layout="row"
@@ -288,7 +288,8 @@ function McpConnectorDialog({ connectionID }) {
               justify="end"
               gap="2"
               textSize="sm"
-              className="text-slate-500 dark:text-slate-400 mb-2"
+              className="text-slate-500 dark:text-slate-400"
+              mb="2"
             >
               <LoadingSpinner />
               <span>
@@ -330,7 +331,7 @@ function McpConnectorDialog({ connectionID }) {
               );
             }}
           />
-        </div>
+        </Stack>
       ) : null}
       <ConnectorDialog
         open={isOpen}

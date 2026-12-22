@@ -189,7 +189,14 @@ export function WebSearchDemo() {
       },
     ],
     callback = ({ plugin }) => (
-      <div className="cursor-default w-full max-w-xs p-4 rounded-2xl bg-slate-100">
+      <Stack
+        cursor="default"
+        fullWidth
+        className="max-w-xs"
+        padding="4"
+        rounded="2xl"
+        extraClassName="bg-slate-100"
+      >
         <Stack layout="row" align="center" gap="3">
           <div className="ring-1 ring-slate-200 w-12 h-12 flex items-center justify-center rounded-full overflow-hidden bg-white shrink-0">
             <SpriteImage
@@ -198,16 +205,16 @@ export function WebSearchDemo() {
               alt={plugin.name}
             />
           </div>
-          <div className="text-start">
-            <Text as="h3" scale="base" weight="medium">
+          <Stack textAlign="start">
+            <Text as="h3" weight="medium" scale="base">
               {plugin.name}
             </Text>
             <p className="text-sm text-slate-600 line-clamp-1">
               {plugin.description}
             </p>
-          </div>
+          </Stack>
         </Stack>
-      </div>
+      </Stack>
     );
   return (
     <Stack position="relative">
@@ -229,9 +236,9 @@ export function WebSearchDemo() {
         pauseOnHover={!0}
         className="bg-white rounded-lg"
       >
-        <Stack layout="row" align="center" className="gap-x-4">
+        <Stack layout="row" align="center" gapX="4">
           {items.slice(0, 10).map((item) => (
-            <Stack layout="row" align="center" justify="center" key={item.name}>
+            <Stack layout="row" justify="center" align="center" key={item.name}>
               {callback({
                 plugin: item,
               })}
@@ -244,9 +251,9 @@ export function WebSearchDemo() {
         reverse={!0}
         className="bg-white rounded-lg"
       >
-        <Stack layout="row" align="center" className="gap-x-4">
+        <Stack layout="row" align="center" gapX="4">
           {items.slice(10, 20).map((item) => (
-            <Stack layout="row" align="center" justify="center" key={item.name}>
+            <Stack layout="row" justify="center" align="center" key={item.name}>
               {callback({
                 plugin: item,
               })}

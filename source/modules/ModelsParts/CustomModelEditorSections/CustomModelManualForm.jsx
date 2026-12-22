@@ -1,6 +1,6 @@
-import { TabBar } from "../../ui/TabBar.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { CustomModelEditorSection } from "./CustomModelEditorSection.jsx";
+import { TabBar } from "../../ui/TabBar.jsx";
+import { CustomModelEditorStack } from "./CustomModelEditorStack.jsx";
 import { CustomModelIdInput } from "./CustomModelIdInput.jsx";
 import { CustomModelOpenrouterApiKeyInput } from "./CustomModelOpenrouterApiKeyInput.jsx";
 export function CustomModelManualForm({
@@ -84,7 +84,7 @@ export function CustomModelManualForm({
   value6,
 }) {
   return (
-    <div className="pt-2">
+    <Stack pt="2">
       {"input-manually" === state19 ? (
         <form
           data-element-id="custom-model-manual-form"
@@ -124,7 +124,7 @@ export function CustomModelManualForm({
               className="border-none -mb-0.5"
             />
           </div>
-          <CustomModelEditorSection
+          <CustomModelEditorStack
             Component={Component}
             _={_}
             callback={callback}
@@ -215,6 +215,6 @@ export function CustomModelManualForm({
           value6={value6}
         />
       ) : null}
-    </div>
+    </Stack>
   );
 }

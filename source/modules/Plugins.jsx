@@ -225,7 +225,7 @@ function PluginsPermissionCheckboxView({
           containerClassName="items-start"
           labelClassName="text-sm"
           label={
-            <Text as="span" layout="row" gap="2" className="flex-wrap">
+            <Text flex className="flex-wrap items-center" gap="2">
               <span>{item.label}</span>
               <ThemedBadge
                 theme="default-light"
@@ -307,7 +307,7 @@ function LeadingHiddenView({ title, leading, children, hidden = false }) {
       )}
     >
       {title ? (
-        <Text as="h2" scale="xl2" weight="semibold" nowrap>
+        <Text as="h2" nowrap scale="xl2" weight="semibold">
           {title}
         </Text>
       ) : null}
@@ -398,7 +398,6 @@ let messageFWsBTs = {
 import { PluginsShareLinkButtonView } from "./PluginsParts/PluginsShareLinkButtonView.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { Text } from "./components/ui/Text.jsx";
-import { Button } from "./components/ui/Button.jsx";
 function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
   let [text, setText] = React.useState(""),
     [plugin, setPlugin] = React.useState(null),
@@ -489,10 +488,17 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
         showCloseButton={false}
       >
         <div>
-          <div className="my-4 text-center text-gray-500 hidden sm:block">
+          <Stack
+            my="4"
+            textAlign="center"
+            className="text-gray-500"
+            hidden
+            extraClassName="sm:block"
+          >
             <LinguiReact.O id="m5Z2VD" />
-          </div>
-          <form
+          </Stack>
+          <Stack
+            as="form"
             data-element-id="plugins-import-url-form"
             onSubmit={(event) => {
               event.preventDefault();
@@ -504,7 +510,11 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
               setText(value4 || value5);
               setIsOpen2(false);
             }}
-            className="my-4 flex flex-col items-center justify-center gap-2"
+            my="4"
+            layout="column"
+            align="center"
+            justify="center"
+            gap="2"
           >
             <input
               data-element-id="plugin-url-input"
@@ -520,22 +530,14 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
               className="w-full text-sm border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500 dark:bg-zinc-800"
             />
             <Stack textAlign="center">
-              <Button
+              <button
                 data-element-id="continue-import-plugin-button"
-                variant="primary"
-                rounded="md"
-                weight="medium"
-                layout="inlineRow"
-                gap="2"
-                focusRing
-                scale="sm"
-                padding="cozy"
-                wrap="nowrap"
+                className="inline-flex items-center px-3 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2 whitespace-nowrap"
               >
                 <LinguiReact.O id="xGVfLh" />
-              </Button>
+              </button>
             </Stack>
-          </form>
+          </Stack>
         </div>
       </AppDialog>
     </div>

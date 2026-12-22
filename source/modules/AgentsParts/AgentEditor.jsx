@@ -9,13 +9,13 @@ import "../Agents.jsx";
 import "../providers/UsageLimitUtilities.jsx";
 import "../providers/ModelParametersEditor.jsx";
 import "../agents/PromptTagsInput.jsx";
-import { UserIcon } from "../icons/ReactIconsLargeSolidPack.jsx";
+import { UserIcon, PlusIcon } from "../icons/ReactIconsLargeSolidPack.jsx";
 import "../plugins/PluginIcon.jsx";
 import "../agents/DynamicContextEndpointEditor.jsx";
 import "../icons/ReactIconsStrokePack.jsx";
 import "../state/ApplicationConstants.jsx";
 import "../ChatStorage.jsx";
-import "../state/UuidUtilities.jsx";
+import { uuidv4 } from "../state/UuidUtilities.jsx";
 import "../chat/ChatRuntimeContext.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import "../ChatUtilities.jsx";
@@ -33,17 +33,18 @@ import "./AdminLimitsAssignedLimitItemView.jsx";
 import "./AgentsWidgetDirectUrlLinkView.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import "../components/common/PaddedColumn5.jsx";
+import "../components/common/SpacedDisclosure.jsx";
 import { GrayCaptionBlock } from "../components/common/GrayCaptionBlock.jsx";
-import "../components/ui/Field.jsx";
-import "../components/ui/Button.jsx";
+import "../components/common/StartBorderedBlock.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import "../components/common/BorderedSelect.jsx";
 import "./AgentEditorHandlers/agentEditorHandler.jsx";
 import "./AgentEditorHandlers/agentEditorHandler2.jsx";
 import "./AgentEditorHandlers/agentEditorHandler3.jsx";
 import "./AgentEditorSections/AgentsEditorAutoFillModelButton.jsx";
 import "./AgentEditorSections/AgentsEditorAssignModelCheckbox.jsx";
 import { AgentEditorStack } from "./AgentEditorSections/AgentEditorStack.jsx";
-import { AgentsEditorConversationStarterAddButton } from "./AgentEditorSections/AgentsEditorConversationStarterAddButton.jsx";
+import { AgentsEditorConversationStarterInput } from "./AgentEditorSections/AgentsEditorConversationStarterInput.jsx";
 import "./AgentEditorSections/AgentsEditorVisibilitySelect.jsx";
 import { AgentEditorStack2 } from "./AgentEditorSections/AgentEditorStack2.jsx";
 import { runAgentEditorComponent } from "./AgentEditorHooks/runAgentEditorComponent.jsx";
@@ -188,14 +189,23 @@ export function AgentEditor({
     state12,
   });
   return (
-    <div className="h-full">
+    <Stack fullHeight>
       {showPreview ? (
-        <Stack layout="row" justify="center" className="mb-4">
+        <Stack layout="row" justify="center" mb="4">
           <button
             data-element-id="agents-editor-preview-button"
             className="w-full border border-gray-200 rounded-xl overflow-hidden shadow-sm p-4 text-start flex items-start justify-start flex-col dark:border-gray-600"
           >
-            <div className="text-lg font-semibold mb-2 flex items-center justify-center space-x-2 leading-6">
+            <Stack
+              textSize="lg"
+              weight="semibold"
+              mb="2"
+              layout="row"
+              align="center"
+              justify="center"
+              spaceX="2"
+              className="leading-6"
+            >
               <UserIcon className="w-4 h-4" />
               <span>
                 {state ||
@@ -203,7 +213,7 @@ export function AgentEditor({
                     id: "abiI8L",
                   })}
               </span>
-            </div>
+            </Stack>
             <GrayCaptionBlock>
               {state3 ||
                 _({
@@ -238,7 +248,7 @@ export function AgentEditor({
           tq={callback4}
           t2={callback8}
         />
-        <div className="@container">
+        <Stack container>
           <div className="grid @[700px]:grid-cols-2 @[700px]:divide-y-0 @[700px]:divide-x flex-1 dark:divide-zinc-700 divide-y divide-x-0 h-auto sm:h-full pt-16 sm:pt-0">
             <AgentIdentity
               se={callback12}
@@ -271,8 +281,8 @@ export function AgentEditor({
               enabled={enabled}
               setEnabled={setEnabled}
             />
-            <section className="h-full py-3">
-              <Stack layout="column" gap="3" className="m-3">
+            <Stack as="section" fullHeight py="3">
+              <Stack className="m-3" layout="column" gap="3">
                 {showModelSection ? (
                   <ReactJsxRuntime.Fragment>
                     <AgentEditorStack
@@ -349,10 +359,11 @@ export function AgentEditor({
                 <Stack layout="column" gap="1">
                   <Text
                     as="p"
-                    tone="captionGray"
+                    px="2"
                     scale="sm"
+                    className="cursor-default"
+                    tone="captionGray"
                     weight="semibold"
-                    className="px-2 cursor-default"
                   >
                     <Trans id="TFf1iY" />
                   </Text>
@@ -446,13 +457,41 @@ export function AgentEditor({
                         <GrayCaptionBlock>
                           <Trans id="yAyOUJ" />
                         </GrayCaptionBlock>
-                        <AgentsEditorConversationStarterAddButton
-                          _={_}
-                          flag={flag}
-                          isUpdating={isUpdating}
-                          setState6={setState6}
-                          state6={state6}
-                        />
+                        <Stack space="4">
+                          {state6.map((item, index) => (
+                            <AgentsEditorConversationStarterInput
+                              key={item.id}
+                              _={_}
+                              flag={flag}
+                              index={index}
+                              isUpdating={isUpdating}
+                              item={item}
+                              setState6={setState6}
+                            />
+                          ))}
+                          <Button
+                            data-element-id="agents-editor-conversation-starter-add-button"
+                            onClick={() => {
+                              setState6((previousState6) => [
+                                ...previousState6,
+                                {
+                                  id: uuidv4(),
+                                  text: "",
+                                },
+                              ]);
+                            }}
+                            className="text-blue-500"
+                            weight="semibold"
+                            layout="rowCenter"
+                            gap="1"
+                            extraClassName="hover:underline"
+                          >
+                            <PlusIcon className="w-4 h-4" />
+                            <span>
+                              <Trans id="-7MTQz" />
+                            </span>
+                          </Button>
+                        </Stack>
                       </ReactJsxRuntime.Fragment>
                     ),
                   })}
@@ -489,10 +528,10 @@ export function AgentEditor({
                   </ReactJsxRuntime.Fragment>
                 ) : null}
               </Stack>
-            </section>
+            </Stack>
           </div>
-        </div>
+        </Stack>
       </div>
-    </div>
+    </Stack>
   );
 }

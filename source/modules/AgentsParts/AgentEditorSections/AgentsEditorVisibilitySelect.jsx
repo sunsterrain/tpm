@@ -1,5 +1,5 @@
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { Field } from "../../components/ui/Field.jsx";
+import { BorderedSelect } from "../../components/common/BorderedSelect.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { PromptTagsInput } from "../../agents/PromptTagsInput.jsx";
@@ -17,13 +17,8 @@ export function AgentsEditorVisibilitySelect({
 }) {
   return (
     <ReactJsxRuntime.Fragment>
-      <Field
-        as="select"
+      <BorderedSelect
         data-element-id="agents-editor-visibility-select"
-        variant="raisedLight"
-        scale="selectLoose"
-        rounded="md"
-        layout="animated"
         value={state8 ? (state10 ? "exceptTags" : "onlyTags") : "all"}
         onChange={(event) => {
           let value = event.target.value;
@@ -43,7 +38,7 @@ export function AgentsEditorVisibilitySelect({
         <option value="exceptTags">
           <Trans id="wZORIX" />
         </option>
-      </Field>
+      </BorderedSelect>
       {state8 ? (
         <Stack space="3">
           <Stack weight="semibold">
@@ -68,7 +63,7 @@ export function AgentsEditorVisibilitySelect({
             />
           </div>
           {orgUserGroups?.length ? null : (
-            <Text as="p" tone="error" scale="sm" className="mt-1">
+            <Text as="p" tone="error" scale="sm" mt="1">
               <Trans id="lhVh7O" />
             </Text>
           )}

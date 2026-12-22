@@ -3,6 +3,7 @@ import "../Plugins.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 import { useLingui } from "@lingui/react";
 import * as React from "react";
+import { Stack } from "../components/ui/Stack.jsx";
 export const ParserOverridingErrorMessageView = ({
   value,
   parser,
@@ -20,11 +21,11 @@ export const ParserOverridingErrorMessageView = ({
     }
   }, [DebouncedValueHookResult]),
   text) ? (
-    <div className="text-red-500 text-sm mt-1">
+    <Stack className="text-red-500" textSize="sm" mt="1">
       {handleI18nMessage({
         i18n,
         message: text,
       })}
-    </div>
+    </Stack>
   ) : null;
 };

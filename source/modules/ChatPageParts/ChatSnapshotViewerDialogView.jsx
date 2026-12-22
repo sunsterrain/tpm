@@ -14,7 +14,6 @@ import { Trans } from "@lingui/react";
 import { CharacterSummary } from "./CharacterSummary.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { DesktopOnlyText } from "../components/common/DesktopOnlyText.jsx";
 import { MobileOnlyText } from "../components/common/MobileOnlyText.jsx";
 export function ChatSnapshotViewerDialogView({
   open,
@@ -81,13 +80,22 @@ export function ChatSnapshotViewerDialogView({
       showCloseButton={false}
     >
       <Stack layout="column" className="h-[80vh]">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-white/10">
+        <Stack
+          layout="column"
+          responsiveRow
+          className="sm:items-center"
+          justify="between"
+          gap="3"
+          pb="4"
+          borderBottom
+          extraClassName="border-slate-200 dark:border-white/10"
+        >
           <Stack minZero>
             <Text as="h2" scale="lg" weight="semibold">
               <Trans id="VQlqd2" />
             </Text>
             {text2 ? (
-              <Text as="p" tone="soft" scale="sm">
+              <Text as="p" scale="sm" tone="soft">
                 {text2}
               </Text>
             ) : null}
@@ -105,9 +113,9 @@ export function ChatSnapshotViewerDialogView({
               disabled={!data3}
             >
               <RefreshIcon className="w-4 h-4" />
-              <DesktopOnlyText>
+              <Text hidden className="sm:inline">
                 <Trans id="EHhaDa" />
-              </DesktopOnlyText>
+              </Text>
               <MobileOnlyText>
                 <Trans id="9UQ730" />
               </MobileOnlyText>
@@ -121,15 +129,10 @@ export function ChatSnapshotViewerDialogView({
               <Trans id="yz7wBu" />
             </ThemedButton>
           </Stack>
-        </div>
-        <div className="flex-1 overflow-y-auto mt-4">
+        </Stack>
+        <Stack grow overflow="yAuto" mt="4">
           {flag ? (
-            <Stack
-              layout="row"
-              align="center"
-              justify="center"
-              className="py-16"
-            >
+            <Stack layout="row" align="center" justify="center" py="16">
               <LoadingSpinner className="w-6 h-6 text-slate-500" />
             </Stack>
           ) : state ? (
@@ -138,17 +141,17 @@ export function ChatSnapshotViewerDialogView({
               align="center"
               justify="center"
               gap="2"
+              py="16"
               textAlign="center"
-              className="py-16"
             >
-              <Text as="p" tone="error" scale="sm">
+              <Text as="p" scale="sm" tone="error">
                 {state}
               </Text>
             </Stack>
           ) : data3 ? (
             <CharacterSummary chat={data3} showThinkingBlock={true} />
           ) : null}
-        </div>
+        </Stack>
       </Stack>
     </AppDialog>
   );

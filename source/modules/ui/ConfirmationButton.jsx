@@ -19,13 +19,12 @@ export function ConfirmationButton({
       confirmText ||
       (() => (
         <Text
-          as="span"
           data-tooltip-id="global"
           data-tooltip-content={_({
             id: "GdhD7H",
           })}
-          weight="semibold"
           className="hover:underline"
+          weight="semibold"
         >
           <Trans id="Aqw8Kb" />
         </Text>

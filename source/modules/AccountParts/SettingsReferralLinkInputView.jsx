@@ -14,8 +14,9 @@ import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { TextIsDisabledView } from "./TextIsDisabledView.jsx";
-import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { SemiboldSlateSpan } from "../components/common/SemiboldSlateSpan.jsx";
 export function SettingsReferralLinkInputView() {
   let encodeURIComponentResult,
     encodeURIComponentResult2,
@@ -116,7 +117,7 @@ export function SettingsReferralLinkInputView() {
   return (
     <div>
       <AccountView4 />
-      <div className="grid grid-cols-2 gap-3 mb-6">
+      <Stack layout="grid" columns="2" gap="3" mb="6">
         <LabelView
           label={i18n._({
             id: "z4ZWde",
@@ -129,11 +130,11 @@ export function SettingsReferralLinkInputView() {
           })}
           value={friendsPurchased}
         />
-      </div>
+      </Stack>
       <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-2">
         <Trans id="GLkg7p" />
       </label>
-      <div className="relative mb-3">
+      <Stack position="relative" mb="3">
         <input
           data-element-id="settings-referral-link-input"
           ref={inputRef}
@@ -160,7 +161,7 @@ export function SettingsReferralLinkInputView() {
           className="absolute end-1.5 top-1.5 bottom-1.5 px-3 inline-flex items-center justify-center rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/10 active:bg-slate-300 dark:active:bg-white/15 transition-colors focus-visible:outline-blue-600"
         >
           <CopyIcon className="w-4 h-4" />
-          <Text as="span" scale="sm" weight="semibold" className="ms-2">
+          <Text className="ms-2" scale="sm" weight="semibold">
             {flag2
               ? i18n._({
                   id: "PiH3UR",
@@ -170,8 +171,8 @@ export function SettingsReferralLinkInputView() {
                 })}
           </Text>
         </button>
-      </div>
-      <div className="grid grid-cols-3 gap-2 mb-8">
+      </Stack>
+      <Stack layout="grid" columns="3" gap="2" mb="8">
         <TextIsDisabledView
           data-element-id="settings-referral-share-email-button"
           mode="auto"
@@ -226,22 +227,29 @@ export function SettingsReferralLinkInputView() {
             <Trans id="gggTBm" />
           </span>
         </TextIsDisabledView>
-      </div>
+      </Stack>
       {recentReferrals && recentReferrals.length ? (
         <div>
           <Text
             as="h4"
-            tone="soft"
             scale="xs"
             weight="semibold"
-            className="uppercase tracking-wide mb-2"
+            className="uppercase tracking-wide"
+            tone="soft"
+            mb="2"
           >
             <Trans id="MVQNt0" />
           </Text>
           <ul className="divide-y divide-slate-200 dark:divide-white/10 border border-slate-200 dark:border-white/10 rounded-2xl overflow-hidden">
             {recentReferrals.map((recentReferral, index) => (
-              <li
-                className="flex items-center justify-between px-4 py-3 bg-white dark:bg-zinc-900"
+              <Stack
+                as="li"
+                layout="row"
+                align="center"
+                justify="between"
+                px="4"
+                py="3"
+                className="bg-white dark:bg-zinc-900"
                 key={index}
               >
                 <Stack layout="row" align="center" gap="3" minZero>
@@ -249,45 +257,52 @@ export function SettingsReferralLinkInputView() {
                     +0.5
                   </span>
                   <Text
-                    as="span"
                     scale="sm"
-                    truncate
                     className="text-slate-700 dark:text-slate-200"
+                    truncate
                   >
                     {recentReferral.maskedEmail}
                   </Text>
                 </Stack>
-                <Text
-                  as="span"
-                  tone="soft"
-                  scale="xs"
-                  className="ms-2 flex-shrink-0"
-                >
+                <Text scale="xs" tone="soft" className="ms-2 flex-shrink-0">
                   {recentReferral.createdAt
                     ? new Date(recentReferral.createdAt).toLocaleDateString()
                     : ""}
                 </Text>
-              </li>
+              </Stack>
             ))}
           </ul>
         </div>
       ) : (
-        <div className="rounded-2xl border border-dashed border-slate-300 dark:border-white/10 px-6 py-8 text-center">
+        <Stack
+          rounded="2xl"
+          bordered
+          className="border-dashed border-slate-300 dark:border-white/10"
+          px="6"
+          py="8"
+          textAlign="center"
+        >
           <div className="mx-auto w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-400 dark:text-slate-500 flex items-center justify-center mb-3">
             <GiftIcon width="20px" height="20px" />
           </div>
           <p className="text-sm text-slate-600 dark:text-slate-300 max-w-sm mx-auto">
             <Trans id="PWOdIg" />
           </p>
-        </div>
+        </Stack>
       )}
-      <div className="mt-6 pt-4 border-t border-slate-200 dark:border-white/10">
+      <Stack
+        mt="6"
+        pt="4"
+        borderTop
+        className="border-slate-200 dark:border-white/10"
+      >
         <Text
           as="h4"
-          tone="soft"
           scale="xs"
           weight="semibold"
-          className="uppercase tracking-wide mb-2"
+          className="uppercase tracking-wide"
+          tone="soft"
+          mb="2"
         >
           <Trans id="4Y5H-g" />
         </Text>
@@ -299,9 +314,7 @@ export function SettingsReferralLinkInputView() {
                 REFERRAL_BONUS_HARD_CAP_GB: referralBonusHardCapGB,
               }}
               components={{
-                0: (
-                  <span className="font-semibold text-slate-700 dark:text-slate-200" />
-                ),
+                0: <SemiboldSlateSpan />,
               }}
             />
           </li>
@@ -309,7 +322,7 @@ export function SettingsReferralLinkInputView() {
             <Trans id="B7Vt1l" />
           </li>
         </ul>
-      </div>
+      </Stack>
     </div>
   );
 }

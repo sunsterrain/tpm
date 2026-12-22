@@ -11,7 +11,8 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { DangerButtonLarge } from "../components/common/DangerButtonLarge.jsx";
+import { PrimaryButtonLarge } from "../components/common/PrimaryButtonLarge.jsx";
 export function VoiceRecordingIconIndicatorView({
   startRecordOnMount,
   onCancel,
@@ -108,7 +109,7 @@ export function VoiceRecordingIconIndicatorView({
     };
   return (
     <div>
-      <div className="text-center my-2">
+      <Stack textAlign="center" my="2">
         <div
           data-element-id="voice-recording-icon-indicator"
           className="rounded-full bg-gray-300 dark:bg-zinc-600 dark:hover:bg-zinc-500 p-6 inline-flex items-center justify-center transition-all hover:bg-gray-200 space-x-2"
@@ -125,16 +126,21 @@ export function VoiceRecordingIconIndicatorView({
             <Trans id="95r17U" />
           </div>
         ) : null}
-      </div>
+      </Stack>
       {flag2 ? (
-        <div className="my-2 text-red-500 font-semibold text-center">
+        <Stack
+          my="2"
+          className="text-red-500"
+          weight="semibold"
+          textAlign="center"
+        >
           <Trans id="04ofk2" />
-        </div>
+        </Stack>
       ) : (
         <div>
-          <div className="my-4 px-2 max-w-[250px] mx-auto">
+          <Stack my="4" px="2" className="max-w-[250px]" mx="auto">
             <VoiceLanguageSelectView />
-          </div>
+          </Stack>
           {flag ? (
             <div className="p-2 rounded-md border border-gray-200 dark:border-gray-700 dark:bg-gray-800 bg-gray-100 text-sm my-4 whitespace-pre-line">
               {text || text2 ? (
@@ -149,16 +155,8 @@ export function VoiceRecordingIconIndicatorView({
           <Stack layout="row" align="center" justify="center" gap="2">
             {flag ? (
               <ReactJsxRuntime.Fragment>
-                <Button
+                <DangerButtonLarge
                   data-element-id="finish-voice-record-button"
-                  variant="danger"
-                  rounded="md"
-                  weight="medium"
-                  layout="inlineRow"
-                  gap="2"
-                  focusRing
-                  scale="base"
-                  padding="md"
                   onClick={() => {
                     callback(false);
                   }}
@@ -169,39 +167,23 @@ export function VoiceRecordingIconIndicatorView({
                   <span>
                     <Trans id="JmZ_-d" />
                   </span>
-                </Button>
-                <Button
+                </DangerButtonLarge>
+                <button
                   data-element-id="cancel-voice-record-button"
-                  rounded="md"
-                  weight="medium"
-                  layout="inlineRow"
-                  gap="2"
-                  focusRing
-                  scale="base"
-                  padding="md"
-                  border
-                  className="border-transparent shadow-sm text-white bg-gray-600 hover:bg-gray-700 focus:ring-gray-500 disabled:bg-gray-400"
+                  className="inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-gray-600 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 disabled:bg-gray-400 gap-2"
                   onClick={() => callback(true)}
                 >
                   <TrashIcon className="w-4 h-4" />
                   <span>
                     <Trans id="dEgA5A" />
                   </span>
-                </Button>
+                </button>
               </ReactJsxRuntime.Fragment>
             ) : (
-              <div className="text-center my-2">
-                <Button
+              <Stack textAlign="center" my="2">
+                <PrimaryButtonLarge
                   data-element-id="voice-recorder-start-button"
                   onClick={handleClick}
-                  variant="primary"
-                  rounded="md"
-                  weight="medium"
-                  layout="inlineRow"
-                  gap="2"
-                  focusRing
-                  scale="base"
-                  padding="md"
                   autoFocus={true}
                   data-autofocus={true}
                 >
@@ -209,8 +191,8 @@ export function VoiceRecordingIconIndicatorView({
                   <span>
                     <Trans id="w80YWM" />
                   </span>
-                </Button>
-              </div>
+                </PrimaryButtonLarge>
+              </Stack>
             )}
           </Stack>
         </div>

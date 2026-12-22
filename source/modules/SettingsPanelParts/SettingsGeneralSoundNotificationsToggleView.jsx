@@ -13,7 +13,9 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Field } from "../components/ui/Field.jsx";
+import { IndentedColumn } from "../components/common/IndentedColumn.jsx";
+import { BodyText } from "../components/common/BodyText.jsx";
+import { FilledSelect } from "../components/common/FilledSelect.jsx";
 export function SettingsGeneralSoundNotificationsToggleView({
   showSuggestKeywords = true,
 }) {
@@ -99,17 +101,12 @@ export function SettingsGeneralSoundNotificationsToggleView({
           }}
         />
         {autoArchiveOldChats ? (
-          <div className="ps-12 ms-1 space-y-1">
-            <div className="text-sm text-slate-900 dark:text-white">
+          <IndentedColumn>
+            <BodyText>
               <Trans id="WAOQ5J" />
-            </div>
-            <Field
-              as="select"
+            </BodyText>
+            <FilledSelect
               data-element-id="settings-general-auto-archive-select"
-              variant="insetSelect"
-              scale="selectTall"
-              rounded="lg"
-              layout="plain"
               value={autoArchiveOldChats}
               onChange={(event) => {
                 setAutoArchiveOldChats(Number(event.target.value));
@@ -142,8 +139,8 @@ export function SettingsGeneralSoundNotificationsToggleView({
               <option value={2160}>
                 <Trans id="x1VeBD" />
               </option>
-            </Field>
-          </div>
+            </FilledSelect>
+          </IndentedColumn>
         ) : null}
         <ConfigurableToggleSwitch
           data-element-id="settings-general-auto-delete-toggle"
@@ -162,17 +159,12 @@ export function SettingsGeneralSoundNotificationsToggleView({
           }}
         />
         {autoDeleteArchivedChats ? (
-          <div className="ps-12 ms-1 space-y-1">
-            <div className="text-sm text-slate-900 dark:text-white">
+          <IndentedColumn>
+            <BodyText>
               <Trans id="tN5-68" />
-            </div>
-            <Field
-              as="select"
+            </BodyText>
+            <FilledSelect
               data-element-id="settings-general-auto-delete-select"
-              variant="insetSelect"
-              scale="selectTall"
-              rounded="lg"
-              layout="plain"
               value={autoDeleteArchivedChats}
               onChange={(event) => {
                 setAutoDeleteArchivedChats(Number(event.target.value));
@@ -205,8 +197,8 @@ export function SettingsGeneralSoundNotificationsToggleView({
               <option value={2160}>
                 <Trans id="x1VeBD" />
               </option>
-            </Field>
-          </div>
+            </FilledSelect>
+          </IndentedColumn>
         ) : null}
         <ConfigurableToggleSwitch
           data-element-id="settings-general-queue-delay-toggle"
@@ -225,26 +217,22 @@ export function SettingsGeneralSoundNotificationsToggleView({
           }}
         />
         {parseInt(queueDelaySeconds) ? (
-          <div className="ps-12 ms-1 space-y-1">
-            <div className="text-sm text-slate-900 dark:text-white">
+          <IndentedColumn>
+            <BodyText>
               <Trans id="Lw8BDY" />
-            </div>
-            <Field
-              as="input"
+            </BodyText>
+            <input
               data-element-id="settings-general-queue-delay-input"
               type="number"
               min={1}
               max={120}
-              variant="insetSelect"
-              scale="selectTall"
-              rounded="lg"
-              layout="plain"
+              className="h-10 sm:text-sm disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 px-3 focus:ring-blue-600 focus:ring-2 grow w-full border-none rounded-lg"
               value={queueDelaySeconds}
               onChange={(event) => {
                 setQueueDelaySeconds(event.target.value);
               }}
             />
-          </div>
+          </IndentedColumn>
         ) : null}
       </Stack>
     </div>

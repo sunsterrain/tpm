@@ -133,7 +133,7 @@ export function ComposerActions({
             className={composerActionButtonClasses.default}
           >
             <ChatbotIcon className="w-5 h-5" />
-            <Text as="span" srOnly>
+            <Text srOnly>
               <Trans id="uHkL3b" />
             </Text>
           </button>
@@ -160,7 +160,7 @@ export function ComposerActions({
             className={composerActionButtonClasses.default}
           >
             <BookmarkBookIcon className="w-5 h-5" />
-            <Text as="span" srOnly>
+            <Text srOnly>
               <Trans id="MqJtNb" />
             </Text>
           </button>
@@ -185,15 +185,15 @@ export function ComposerActions({
             }}
             className={composerActionButtonClasses.default}
           >
-            <span className="relative">
+            <Text position="relative">
               <MagicWandIcon className="w-5 h-5" />
-              <Text as="span" srOnly>
+              <Text srOnly>
                 <Trans id="WKm6XW" />
               </Text>
               {sC2 ? (
                 <span className="bg-orange-500 w-2 h-2 rounded-full inline-block absolute bottom-[0.9px] -end-[0.8px]" />
               ) : null}
-            </span>
+            </Text>
           </button>
         ) : null}
         {isChatFeatureEnabled("uploadDocument", chatFeatures) ? (

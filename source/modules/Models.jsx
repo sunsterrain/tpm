@@ -246,12 +246,11 @@ function AddCircleDashedIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g
@@ -270,7 +269,7 @@ function AddCircleDashedIcon({
         <line x1="9" y1="7" x2="9" y2="11" />
         <line x1="7" y1="9" x2="11" y2="9" />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 function WidthHeightView2({
@@ -280,12 +279,11 @@ function WidthHeightView2({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
@@ -320,7 +318,7 @@ function WidthHeightView2({
           y2="2.75"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 var ProviderCatalogApi = ProviderCatalogApiImport;
@@ -336,12 +334,11 @@ function SortDescendingIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       className={className}
       width={width}
       height={height}
       viewBox="0 0 18 18"
-      xmlns="http://www.w3.org/2000/svg"
       {...rest}
     >
       <g fill="currentColor">
@@ -362,7 +359,7 @@ function SortDescendingIcon({
           fill="currentColor"
         />
       </g>
-    </svg>
+    </SvgIcon>
   );
 }
 var Dragging = DraggingImport;
@@ -376,26 +373,30 @@ function ShowCustomParamsIndicatorShowLimitsIndicatorView({
   return showCustomParamsIndicator || showLimitsIndicator ? (
     <div className={joinClassNames("flex items-center gap-2", className)}>
       {showCustomParamsIndicator ? (
-        <span
-          className="inline-flex shrink-0 text-orange-600"
+        <Text
+          layout="inlineFlex"
+          noShrink
+          className="text-orange-600"
           data-tooltip-id="global"
           data-tooltip-content={_({
             id: "x8gUnR",
           })}
         >
           <SlidersIcon className="h-3 w-3" />
-        </span>
+        </Text>
       ) : null}
       {showLimitsIndicator ? (
-        <span
-          className="inline-flex shrink-0 text-slate-400"
+        <Text
+          layout="inlineFlex"
+          noShrink
+          className="text-slate-400"
           data-tooltip-id="global"
           data-tooltip-content={_({
             id: "FWdNXB",
           })}
         >
           <SunIcon className="h-3 w-3" />
-        </span>
+        </Text>
       ) : null}
     </div>
   ) : null;
@@ -429,6 +430,8 @@ function ModelInfoView({ modelInfo }) {
 }
 import "./ModelsParts/ProviderSettingsDialogView.jsx";
 import "./ModelsParts/ProviderSettingsProviderListView.jsx";
+import { Text } from "./components/ui/Text.jsx";
+import { SvgIcon } from "./components/ui/SvgIcon.jsx";
 let useDefaultModel2 = LocalState("useDefaultModel");
 let useCustomModels = LocalState("useCustomModels");
 let useModelsSettings2 = LocalState("useModelsSettings");

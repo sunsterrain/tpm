@@ -14,6 +14,7 @@ import {
 import * as ReactDraggable from "react-draggable";
 import { usePopupStack } from "./state/PopupStackContext.jsx";
 import { DialogView } from "./DialogParts/DialogView.jsx";
+import { Stack } from "./components/ui/Stack.jsx";
 function DevicesIcon(props) {
   return GenIcon({
     tag: "svg",
@@ -257,7 +258,7 @@ function AppDialog({
           </div>
         </div>
         {showCloseButton ? (
-          <div className="mt-5 sm:mt-6 text-end">
+          <Stack mt="5" mtSm="6" textAlign="end">
             <ThemedButton
               data-element-id="close-modal-button"
               type="button"
@@ -270,7 +271,7 @@ function AppDialog({
                   id: "yz7wBu",
                 })}
             </ThemedButton>
-          </div>
+          </Stack>
         ) : null}
       </DialogPanel>
     </TransitionChild>

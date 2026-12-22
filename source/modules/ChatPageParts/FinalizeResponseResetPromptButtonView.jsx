@@ -28,22 +28,25 @@ export function FinalizeResponseResetPromptButtonView({
     <Stack space="3">
       {flag ? (
         <Stack space="2">
-          <div className="text-sm font-medium text-slate-900 dark:text-white space-x-1">
+          <Stack
+            textSize="sm"
+            weight="medium"
+            className="text-slate-900 dark:text-white"
+            spaceX="1"
+          >
             <span>
               <Trans id="Ha21G-" />
             </span>
             {value !== trimmed ? (
-              <Button
+              <button
                 data-element-id="finalize-response-reset-prompt-button"
                 onClick={() => setValue(trimmed)}
-                variant="link"
-                weight="normal"
-                scale="xs"
+                className="text-blue-500 hover:underline text-xs font-normal"
               >
                 (<Trans id="L-rMC9" />)
-              </Button>
+              </button>
             ) : null}
-          </div>
+          </Stack>
           <textarea
             autoFocus={true}
             data-element-id="finalize-prompt-input"
@@ -60,10 +63,10 @@ export function FinalizeResponseResetPromptButtonView({
         <Button
           data-element-id="edit-finalize-prompt-button"
           onClick={() => setFlag(true)}
-          variant="link"
           layout="rowStart"
           gap="1.5"
           scale="sm"
+          className="text-blue-500 hover:underline"
         >
           <EditPencilIcon className="w-4 h-4" />
           <Trans id="o7tDCG" />

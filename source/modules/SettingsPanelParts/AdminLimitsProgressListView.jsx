@@ -6,14 +6,12 @@ import { useLingui, Trans } from "@lingui/react";
 import { EntityView } from "./EntityView.jsx";
 import { EntityRuleView } from "./EntityRuleView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { DividedTable } from "../components/common/DividedTable.jsx";
 export function AdminLimitsProgressListView({ entities, loading, onRefresh }) {
   let { _: _ } = useLingui();
   return (
-    <div className="overflow-x-auto">
-      <table
-        data-element-id="admin-limits-progress-list"
-        className="w-full min-w-[540px] divide-y divide-slate-900/10 dark:divide-white/10"
-      >
+    <Stack overflow="xAuto">
+      <DividedTable data-element-id="admin-limits-progress-list">
         <thead>
           <tr>
             <th
@@ -30,11 +28,12 @@ export function AdminLimitsProgressListView({ entities, loading, onRefresh }) {
               className={joinClassNames(adminTableHeaderClasses, "text-start")}
             >
               <Stack
+                mx="auto"
                 layout="row"
+                fullWidth
+                className="max-w-2xl"
                 align="center"
                 gap="1"
-                fullWidth
-                className="mx-auto max-w-2xl"
               >
                 <Trans id="7FaY4u" />
                 <SidebarThemedIconButton
@@ -88,7 +87,7 @@ export function AdminLimitsProgressListView({ entities, loading, onRefresh }) {
             </tbody>
           );
         })}
-      </table>
-    </div>
+      </DividedTable>
+    </Stack>
   );
 }

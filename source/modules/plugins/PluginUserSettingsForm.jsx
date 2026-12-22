@@ -9,7 +9,6 @@ import { joinClassNames } from "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { MutedCaptionBlock } from "../components/common/MutedCaptionBlock.jsx";
-import { Field } from "../components/ui/Field.jsx";
 var ToolboxApi = ToolboxApiImport;
 let text =
   "disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base sm:text-sm dark:placeholder:text-slate-400 px-3 py-2.5 focus:ring-blue-600 focus:ring-2 focus:ring-inset grow w-full border-none rounded-lg";
@@ -38,7 +37,7 @@ function PluginUserSettingsForm({
   return (
     <Stack layout="column" gap="4">
       {0 === (userSettings || []).length ? (
-        <Text as="p" tone="soft" layout="center" className="p-4">
+        <Text as="p" layout="center" tone="soft" padding="4">
           <Trans id="saqKEO" />
         </Text>
       ) : null}
@@ -70,14 +69,10 @@ function PluginUserSettingsForm({
             {showInput ? (
               <ReactJsxRuntime.Fragment>
                 {"enum" === item.type ? (
-                  <Field
-                    as="select"
+                  <select
                     data-element-id="plugins-user-settings-select"
                     id="model"
-                    variant="inset"
-                    scale="selectTall"
-                    rounded="lg"
-                    layout="plain"
+                    className="h-10 sm:text-sm disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 px-3 focus:ring-blue-600 focus:ring-2 focus:ring-inset grow w-full border-none rounded-lg"
                     value={state[item.name]}
                     onChange={(event) => {
                       setState((previousState) => ({
@@ -95,7 +90,7 @@ function PluginUserSettingsForm({
                         {item.valueLabels?.[item2] ?? item2}
                       </option>
                     ))}
-                  </Field>
+                  </select>
                 ) : "password" === item.type ||
                   (0, ToolboxApi.v)(entries[item.name]) ? (
                   <SecretInput

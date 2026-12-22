@@ -8,7 +8,7 @@ import { toast } from "react-hot-toast";
 import * as React from "react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
-import { Button } from "../../components/ui/Button.jsx";
+import { HiddenInput } from "../../components/common/HiddenInput.jsx";
 export function SkillsZipFileInputView({ file, setFile, disabled }) {
   let { _: _ } = useLingui(),
     inputRef = React.useRef(null),
@@ -31,47 +31,51 @@ export function SkillsZipFileInputView({ file, setFile, disabled }) {
             ));
     };
   return (
-    <Stack layout="column" className="gap-1.5">
+    <Stack layout="column" gap="1.5">
       <Text
-        as="span"
         scale="sm"
         weight="medium"
         className="text-slate-800 dark:text-slate-200"
       >
         <Trans id="7_5LVU" />
       </Text>
-      <input
+      <HiddenInput
         data-element-id="skills-zip-file-input"
         ref={inputRef}
         type="file"
         accept=".zip,.skill,application/zip,.md,text/markdown"
         disabled={disabled}
-        className="hidden"
         onChange={(event) => callback(event.target.files)}
       />
       {file ? (
-        <div className="flex items-center gap-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 px-3 py-2.5">
+        <Stack
+          layout="row"
+          align="center"
+          gap="3"
+          rounded="xl"
+          bordered
+          className="border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5"
+          px="3"
+          py="2.5"
+        >
           <ArchiveDownloadIcon className="w-5 h-5 shrink-0 text-slate-600 dark:text-slate-300" />
-          <Stack grow minZero>
-            <Text as="p" tone="strong" scale="sm" weight="medium" truncate>
+          <Stack minZero grow>
+            <Text as="p" scale="sm" weight="medium" tone="strong" truncate>
               {file.name}
             </Text>
-            <Text as="p" tone="soft" scale="xs">
+            <Text as="p" scale="xs" tone="soft">
               {formatBytes(file.size)}
             </Text>
           </Stack>
-          <Button
+          <button
             data-element-id="skills-zip-change-button"
             type="button"
             onClick={handleClick}
             disabled={disabled}
-            variant="linkSoft"
-            weight="medium"
-            scale="xs"
-            className="disabled:opacity-50"
+            className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline disabled:opacity-50"
           >
             <Trans id="o-XJ9D" />
-          </Button>
+          </button>
           <button
             data-element-id="skills-zip-remove-button"
             type="button"
@@ -88,7 +92,7 @@ export function SkillsZipFileInputView({ file, setFile, disabled }) {
           >
             <CloseIcon className="w-4 h-4" />
           </button>
-        </div>
+        </Stack>
       ) : (
         <button
           data-element-id="skills-zip-choose-button"
@@ -114,19 +118,18 @@ export function SkillsZipFileInputView({ file, setFile, disabled }) {
         >
           <ShareIcon className="w-6 h-6 text-slate-500 dark:text-slate-400" />
           <Text
-            as="span"
             scale="sm"
             weight="medium"
             className="text-slate-700 dark:text-slate-200"
           >
             <Trans id="rOLGwq" />
           </Text>
-          <Text as="span" tone="soft" scale="xs">
+          <Text scale="xs" tone="soft">
             <Trans id="nSLpIe" />
           </Text>
         </button>
       )}
-      <Text as="p" tone="soft" scale="xs">
+      <Text as="p" scale="xs" tone="soft">
         <Trans
           id="se0G7w"
           components={{

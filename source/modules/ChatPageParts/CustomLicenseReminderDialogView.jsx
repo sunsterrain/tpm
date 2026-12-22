@@ -32,28 +32,29 @@ export function CustomLicenseReminderDialogView({
       }}
       showCloseButton={false}
     >
-      <Text as="h2" scale="xl" weight="bold" layout="center">
+      <Text as="h2" layout="center" scale="xl" weight="bold">
         <Trans id="R0g4gG" />
       </Text>
-      <Text as="p" scale="sm" layout="center" className="my-4">
+      <Text as="p" my="4" scale="sm" layout="center">
         <b>
           <Trans
             id="pKmr0j"
             components={{
-              0: <Text as="span" tone="error" />,
+              0: <Text tone="error" />,
             }}
           />
         </b>
       </Text>
       <Stack
-        layout="wrap"
+        my="4"
+        textAlign="center"
+        layout="row"
         align="center"
         justify="center"
+        wrapItems
         gap="2"
-        textAlign="center"
-        className="my-4"
       >
-        <Button
+        <button
           data-element-id="custom-license-reminder-buy-button"
           onClick={() => {
             0 === count && setOpen(false);
@@ -61,34 +62,27 @@ export function CustomLicenseReminderDialogView({
               setOpenBuy(true);
             }, 1);
           }}
-          rounded="md"
-          weight="medium"
-          layout="inlineRow"
-          gap="space1"
-          focusRing
-          scale="sm"
-          padding="md"
-          border
-          className="border-transparent shadow-sm text-white bg-green-600 hover:bg-green-700 focus:ring-green-500 disabled:bg-gray-500"
+          className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 space-x-1 disabled:bg-gray-500"
         >
           <span>
             {"→ "}
             <Trans id="5B9kHs" />
           </span>
-        </Button>
+        </button>
       </Stack>
-      <Text as="p" scale="xs" layout="center" className="mt-4">
+      <Text as="p" mt="4" scale="xs" layout="center">
         <Trans id="Wkdy65" />
       </Text>
       <Stack
-        layout="wrap"
+        my="2"
+        textAlign="center"
+        layout="row"
         align="center"
         justify="center"
+        wrapItems
         gap="2"
-        textAlign="center"
-        className="my-2"
       >
-        <Button
+        <button
           data-element-id="custom-license-reminder-enter-key-button"
           onClick={() => {
             0 === count && setOpen(false);
@@ -96,29 +90,21 @@ export function CustomLicenseReminderDialogView({
               setOpenLicenseKey(true);
             }, 1);
           }}
-          variant="primaryFlat"
-          rounded="md"
-          weight="medium"
-          layout="inlineRow"
-          gap="space1"
-          focusRing
-          scale="sm"
-          padding="md"
-          border
-          className="border-transparent shadow-sm focus:ring-blue-500 disabled:bg-gray-500"
+          className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-500"
         >
           <KeyAngledIcon className="w-4 h-4" />
           <span>
             <Trans id="IRwH-C" />
           </span>
-        </Button>
+        </button>
       </Stack>
       <Stack
+        mt="4"
+        textAlign="center"
         layout="row"
         align="center"
         justify="center"
-        textAlign="center"
-        className="mt-4 space-x-2"
+        spaceX="2"
       >
         <Button
           data-element-id="custom-license-reminder-later-button"
@@ -129,14 +115,12 @@ export function CustomLicenseReminderDialogView({
             }, 1);
           }}
           disabled={count > 0}
-          variant="field"
-          rounded="md"
-          weight="medium"
           layout="inlineRow"
-          gap="space1"
-          focusRing
-          scale="sm"
           padding="md"
+          scale="sm"
+          className="font-medium rounded-md text-gray-800 dark:text-zinc-100 dark:disabled:text-zinc-600"
+          focusRing
+          extraClassName="focus:ring-blue-500 space-x-1 disabled:text-gray-400"
         >
           <span>
             <Trans

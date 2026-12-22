@@ -7,7 +7,7 @@ import * as React from "react";
 import { OrganizationLogin } from "./OrganizationLogin.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { AdminUnauthCloseButton } from "../components/Admin/AdminUnauthCloseButton.jsx";
 export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
   let { user } = useHostedUser(),
     isMissing = !!hostConfig.orgHadTrial;
@@ -37,10 +37,10 @@ export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
       {orgActive ? (
         user ? (
           <div>
-            <Text as="h2" scale="xl" weight="bold" layout="center">
+            <Text as="h2" layout="center" scale="xl" weight="bold">
               ⛔ Server License Expired
             </Text>
-            <Text as="p" scale="sm" layout="center" className="my-4">
+            <Text as="p" my="4" scale="sm" layout="center">
               {"Action Required: "}
               <b>{hostConfig.name}</b>
               {
@@ -48,34 +48,24 @@ export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
               }
             </Text>
             <Stack
+              mt="4"
+              textAlign="center"
               layout="row"
               align="center"
               justify="center"
-              textAlign="center"
-              className="mt-4 space-x-2"
+              spaceX="2"
             >
-              <Button
-                data-element-id="admin-unauth-close-button"
-                onClick={() => setOpen(false)}
-                variant="field"
-                rounded="md"
-                weight="medium"
-                layout="inlineRow"
-                gap="space1"
-                focusRing
-                scale="sm"
-                padding="md"
-              >
+              <AdminUnauthCloseButton onClick={() => setOpen(false)}>
                 <span>Close</span>
-              </Button>
+              </AdminUnauthCloseButton>
             </Stack>
           </div>
         ) : (
           <div>
-            <Text as="h2" scale="xl" weight="bold" layout="center">
+            <Text as="h2" layout="center" scale="xl" weight="bold">
               Please login first
             </Text>
-            <Text as="p" scale="sm" layout="center" className="my-4">
+            <Text as="p" my="4" scale="sm" layout="center">
               <b>{hostConfig.name}</b>
               {" requires an account. Please login to continue."}
             </Text>
@@ -86,26 +76,16 @@ export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
               }}
             />
             <Stack
+              mt="4"
+              textAlign="center"
               layout="row"
               align="center"
               justify="center"
-              textAlign="center"
-              className="mt-4 space-x-2"
+              spaceX="2"
             >
-              <Button
-                data-element-id="admin-unauth-close-button"
-                onClick={() => setOpen(false)}
-                variant="field"
-                rounded="md"
-                weight="medium"
-                layout="inlineRow"
-                gap="space1"
-                focusRing
-                scale="sm"
-                padding="md"
-              >
+              <AdminUnauthCloseButton onClick={() => setOpen(false)}>
                 <span>I'll login later</span>
-              </Button>
+              </AdminUnauthCloseButton>
             </Stack>
           </div>
         )
@@ -120,39 +100,40 @@ export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
           </div>
           <Text
             as="h2"
+            mt="6"
             scale="xl"
             weight="semibold"
-            className="mt-6 text-slate-900"
+            className="text-slate-900"
           >
             {isMissing
               ? "You don't have an active subscription"
               : `Activate ${hostConfig.name} to continue`}
           </Text>
           {isMissing && hostConfig.currentUserCanStartTrial ? (
-            <p className="mt-2 text-sm text-slate-600">
+            <Text as="p" mt="2" scale="sm" className="text-slate-600">
               {"You currently do not have access to "}
               <b>{hostConfig.name}</b>. Choose a plan to continue using your AI
               workspace.
-            </p>
+            </Text>
           ) : isMissing ? (
-            <p className="mt-2 text-sm text-slate-600">
+            <Text as="p" mt="2" scale="sm" className="text-slate-600">
               {"You currently do not have access to "}
               <b>{hostConfig.name}</b>. Ask a workspace admin to choose a plan
               to continue using your AI workspace.
-            </p>
+            </Text>
           ) : hostConfig.currentUserCanStartTrial ? (
-            <p className="mt-2 text-sm text-slate-600">
+            <Text as="p" mt="2" scale="sm" className="text-slate-600">
               {"Please start your "}
               <b>14-day free trial</b>
               {" to continue using"} <b>{hostConfig.name}</b>.
-            </p>
+            </Text>
           ) : (
-            <p className="mt-2 text-sm text-slate-600">
+            <Text as="p" mt="2" scale="sm" className="text-slate-600">
               {"Ask a workspace admin to start the "}
               <b>14-day free trial</b>
               {" to continue using "}
               <b>{hostConfig.name}</b>.
-            </p>
+            </Text>
           )}
           {hostConfig.currentUserCanStartTrial ? (
             <ThemedButton

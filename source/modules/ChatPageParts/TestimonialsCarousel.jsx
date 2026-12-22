@@ -22,13 +22,13 @@ export function TestimonialsCarousel() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
   return (
-    <div className="mx-auto space-y-4">
+    <Stack mx="auto" space="4">
       <Stack
+        className="ms-auto text-slate-900"
         layout="row"
         align="center"
         justify="end"
         gap="2"
-        className="ms-auto text-slate-900"
       >
         <button
           data-element-id="testimonials-previous-button"
@@ -77,20 +77,17 @@ export function TestimonialsCarousel() {
               className="text-start border border-slate-200 bg-white p-6 rounded-3xl shadow-sm mb-4 sm:mb-6 break-inside-avoid"
               key={index}
             >
-              <Stack
-                layout="row"
-                align="center"
-                justify="between"
-                className="mb-4"
-              >
-                <Stack layout="row" align="center" className="space-x-3">
+              <Stack layout="row" align="center" justify="between" mb="4">
+                <Stack layout="row" align="center" spaceX="3">
                   <Stack
+                    position="relative"
+                    padding="0.5"
+                    rounded="full"
+                    bordered
                     layout="row"
                     align="center"
                     justify="center"
-                    position="relative"
-                    rounded="full"
-                    className="p-0.5 border aspect-square"
+                    squareAspect
                   >
                     {item.author.avatar ? (
                       <div className="h-12 w-12 rounded-full block shrink-0">
@@ -101,9 +98,18 @@ export function TestimonialsCarousel() {
                         />
                       </div>
                     ) : (
-                      <div className="bg-black h-12 w-12 rounded-full text-white font-semibold flex items-center justify-center aspect-square">
+                      <Stack
+                        className="bg-black h-12 w-12"
+                        rounded="full"
+                        extraClassName="text-white"
+                        weight="semibold"
+                        layout="row"
+                        align="center"
+                        justify="center"
+                        squareAspect
+                      >
                         {item.author.name.slice(0, 2)}
-                      </div>
+                      </Stack>
                     )}
                     <a
                       data-element-id="testimonials-source-link"
@@ -132,10 +138,10 @@ export function TestimonialsCarousel() {
                     </a>
                   </Stack>
                   <div>
-                    <Text as="h3" scale="base" weight="medium">
+                    <Text as="h3" weight="medium" scale="base">
                       {item.author.name}
                     </Text>
-                    <Text as="p" scale="xs" className="text-slate-600">
+                    <Text as="p" className="text-slate-600" scale="xs">
                       {item.author.username}
                     </Text>
                   </div>
@@ -145,6 +151,6 @@ export function TestimonialsCarousel() {
             </div>
           ))}
       </div>
-    </div>
+    </Stack>
   );
 }

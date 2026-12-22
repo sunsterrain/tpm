@@ -1,6 +1,8 @@
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import "../ChatPage.jsx";
 import SharedEnvironment from "../state/SharedEnvironment.jsx";
+import { StrokePath } from "../components/ui/StrokePath.jsx";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function createLicensePlans() {
   return [
     {
@@ -20,12 +22,11 @@ export function createLicensePlans() {
           ...rest
         }) {
           return (
-            <svg
+            <SvgIcon
               className={className}
               width={width}
               height={height}
               viewBox="0 0 18 18"
-              xmlns="http://www.w3.org/2000/svg"
               {...rest}
             >
               <g fill="currentColor">
@@ -38,7 +39,7 @@ export function createLicensePlans() {
                   strokeWidth="1.5"
                 />
               </g>
-            </svg>
+            </SvgIcon>
           );
         },
         {
@@ -102,12 +103,11 @@ export function createLicensePlans() {
           ...rest
         }) {
           return (
-            <svg
+            <SvgIcon
               className={className}
               width={width}
               height={height}
               viewBox="0 0 18 18"
-              xmlns="http://www.w3.org/2000/svg"
               {...rest}
             >
               <g fill="currentColor">
@@ -135,7 +135,7 @@ export function createLicensePlans() {
                   strokeWidth="0"
                 />
               </g>
-            </svg>
+            </SvgIcon>
           );
         },
         {
@@ -202,47 +202,18 @@ export function createLicensePlans() {
           ...rest
         }) {
           return (
-            <svg
+            <SvgIcon
               className={className}
               width={width}
               height={height}
               viewBox="0 0 18 18"
-              xmlns="http://www.w3.org/2000/svg"
               {...rest}
             >
               <g fill="currentColor">
-                <path
-                  d="M15.9985 6.74999C16.011 6.97549 15.946 7.20049 15.801 7.39299L9.80801 15.349C9.40501 15.884 8.59401 15.884 8.19201 15.349L2.19901 7.39299C1.90901 7.00799 1.93901 6.47499 2.26901 6.12299L4.67301 3.56699C4.86401 3.36399 5.131 3.24899 5.411 3.24899H10.12"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="1.5"
-                />
-                <path
-                  d="M2.05298 6.75H15.9985"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="1.5"
-                />
-                <path
-                  d="M7.88 3.25L6.05701 6.75L8.765 15.723"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="1.5"
-                />
-                <path
-                  d="M10.12 3.25L11.943 6.75L9.23499 15.723"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="1.5"
-                />
+                <StrokePath d="M15.9985 6.74999C16.011 6.97549 15.946 7.20049 15.801 7.39299L9.80801 15.349C9.40501 15.884 8.59401 15.884 8.19201 15.349L2.19901 7.39299C1.90901 7.00799 1.93901 6.47499 2.26901 6.12299L4.67301 3.56699C4.86401 3.36399 5.131 3.24899 5.411 3.24899H10.12" />
+                <StrokePath d="M2.05298 6.75H15.9985" />
+                <StrokePath d="M7.88 3.25L6.05701 6.75L8.765 15.723" />
+                <StrokePath d="M10.12 3.25L11.943 6.75L9.23499 15.723" />
                 <path
                   d="M1.75 3C2.164 3 2.5 2.6642 2.5 2.25C2.5 1.8358 2.164 1.5 1.75 1.5C1.336 1.5 1 1.8358 1 2.25C1 2.6642 1.336 3 1.75 3Z"
                   fill="currentColor"
@@ -254,7 +225,7 @@ export function createLicensePlans() {
                   stroke="none"
                 />
               </g>
-            </svg>
+            </SvgIcon>
           );
         },
         {

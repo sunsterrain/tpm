@@ -53,7 +53,7 @@ export function SkillsSourceLinkView({ sourceURL, className = "" }) {
       className={text}
     >
       <GitHubIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
-      <Text as="span" truncate>
+      <Text truncate>
         {value.user}/{value.repo}
       </Text>
     </a>
@@ -66,9 +66,7 @@ export function SkillsSourceLinkView({ sourceURL, className = "" }) {
       title={sourceURL}
       className={text}
     >
-      <Text as="span" truncate>
-        {value?.hostname || sourceURL}
-      </Text>
+      <Text truncate>{value?.hostname || sourceURL}</Text>
     </a>
   );
 }

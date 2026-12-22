@@ -20,7 +20,10 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import * as React from "react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { GreenStatusDot } from "../../components/common/GreenStatusDot.jsx";
+import { GrayStatusDot } from "../../components/common/GrayStatusDot.jsx";
 import { Button } from "../../components/ui/Button.jsx";
+import { InlineMono } from "../../components/common/InlineMono.jsx";
 export function AgentHeader({
   editorHeaderClassName,
   H: H10,
@@ -69,8 +72,18 @@ export function AgentHeader({
           )}
         </div>
         <div>
-          <div className="truncate max-w-[130px] sm:max-w-sm lg:max-w-md w-full flex items-center gap-1 font-medium dark:text-white cursor-default">
-            <Text as="span" truncate>
+          <Stack
+            truncate
+            className="max-w-[130px] sm:max-w-sm lg:max-w-md"
+            fullWidth
+            layout="row"
+            align="center"
+            gap="1"
+            weight="medium"
+            extraClassName="dark:text-white"
+            cursor="default"
+          >
+            <Text truncate>
               {F10 ||
                 D10({
                   id: "ObO4w4",
@@ -102,22 +115,21 @@ export function AgentHeader({
                 <PinOutlineIcon className="text-gray-400 h-4 w-4" />
               )}
             </button>
-          </div>
+          </Stack>
           <Text
-            as="span"
-            scale="xs"
             layout="row"
             gap="1"
+            scale="xs"
             className="text-gray-600 dark:text-gray-400"
           >
             {B10 ? (
               <ReactJsxRuntime.Fragment>
-                <span className="h-2 w-2 rounded-full bg-green-500" />
+                <GreenStatusDot />
                 <Trans id="Opr5hc" />
               </ReactJsxRuntime.Fragment>
             ) : (
               <ReactJsxRuntime.Fragment>
-                <span className="h-2 w-2 rounded-full bg-gray-400" />
+                <GrayStatusDot />
                 <Trans id="eneWvv" />
               </ReactJsxRuntime.Fragment>
             )}
@@ -132,7 +144,7 @@ export function AgentHeader({
                 data-element-id="agents-editor-history-button"
                 className="flex justify-center items-center rounded-md bg-white p-2.5 text-gray-400 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-10"
               >
-                <Text as="span" srOnly>
+                <Text srOnly>
                   <Trans id="9isz8N" />
                 </Text>
                 <ReactIconsLargeSolidPack__ className="w-4 h-4 text-gray-400" />
@@ -155,12 +167,12 @@ export function AgentHeader({
                   }}
                   className="absolute z-50 w-[500px] text-slate-900 dark:text-white p-2 rounded-xl bg-white shadow-lg ring-1 ring-slate-200 dark:ring-white/[15%] [--anchor-gap:1px] dark:bg-[--main-dark-popup-color] focus:outline-none"
                 >
-                  <div className="py-1">
+                  <Stack py="1">
                     <Stack
-                      padding="2"
+                      antialiased
                       textSize="sm"
                       weight="semibold"
-                      className="antialiased"
+                      padding="2"
                     >
                       <Trans id="x6LYhd" />
                     </Stack>
@@ -195,31 +207,31 @@ export function AgentHeader({
                             <Button
                               data-element-id="agents-editor-history-menu-item"
                               data-element-key={historyVersion.id}
-                              fullWidth
                               scale="sm"
-                              padding="slim"
-                              align="start"
                               className="flex items-baseline justify-between gap-x-2 gap-y-1"
+                              fullWidth
+                              align="start"
+                              padding="slim"
                             >
                               <span className="font-mono text-xs text-gray-400 dark:text-zinc-500 w-4 text-end">
                                 {amount}.
                               </span>
-                              <p className="grow min-w-0">
+                              <Text as="p" className="grow" minZero>
                                 {historyVersion.userName ? (
                                   <ReactJsxRuntime.Fragment>
                                     <span className="font-medium text-gray-800 dark:text-gray-200 break-words">
                                       {historyVersion.userName}
                                     </span>{" "}
                                     {historyVersion.isDeleted ? (
-                                      <Text as="span" tone="error">
+                                      <Text tone="error">
                                         <Trans id="-CSItM" />
                                       </Text>
                                     ) : revertedFromID ? (
                                       <ReactJsxRuntime.Fragment>
                                         <Trans id="kpCbyf" />{" "}
-                                        <span className="font-mono text-xs bg-gray-100 dark:bg-zinc-700 px-1 rounded">
+                                        <InlineMono>
                                           #{revertedFromID}
-                                        </span>
+                                        </InlineMono>
                                       </ReactJsxRuntime.Fragment>
                                     ) : (
                                       <Trans id="KZgEjH" />
@@ -230,9 +242,9 @@ export function AgentHeader({
                                     {revertedFromID ? (
                                       <ReactJsxRuntime.Fragment>
                                         <Trans id="hZN-ZZ" />{" "}
-                                        <span className="font-mono text-xs bg-gray-100 dark:bg-zinc-700 px-1 rounded">
+                                        <InlineMono>
                                           #{revertedFromID}
-                                        </span>
+                                        </InlineMono>
                                       </ReactJsxRuntime.Fragment>
                                     ) : (
                                       <Trans id="aHBN1H" />
@@ -240,19 +252,25 @@ export function AgentHeader({
                                   </ReactJsxRuntime.Fragment>
                                 )}
                                 {0 === index && (
-                                  <span className="ms-2 inline-block text-xs text-green-500 font-medium">
+                                  <Text
+                                    className="ms-2"
+                                    inlineBlock
+                                    scale="xs"
+                                    extraClassName="text-green-500"
+                                    weight="medium"
+                                  >
                                     <Trans id="6vpaH4" />
-                                  </span>
+                                  </Text>
                                 )}
-                              </p>
+                              </Text>
                               <Stack
                                 layout="row"
                                 align="center"
                                 gap="2"
-                                noShrink
                                 className="ps-10 sm:ps-6"
+                                noShrink
                               >
-                                <Text as="span" scale="xs" nowrap>
+                                <Text scale="xs" nowrap>
                                   {formatDistanceToNow(
                                     new Date(historyVersion.createdAt),
                                     {
@@ -269,7 +287,7 @@ export function AgentHeader({
                         );
                       })}
                     </div>
-                  </div>
+                  </Stack>
                 </MenuItems>
               </Transition>
             </Menu>
@@ -281,10 +299,10 @@ export function AgentHeader({
               disabled={en2 || isUpdating || ec2 || tP2}
             >
               {en2 || isUpdating ? <LoadingSpinner /> : null}
-              <span className="sm:block hidden">
+              <Text className="sm:block" hidden>
                 <Trans id="IUwGEM" />
-              </span>
-              <Text as="span" block className="sm:hidden">
+              </Text>
+              <Text block className="sm:hidden">
                 <Trans id="tfDRzk" />
               </Text>
             </ThemedButton>
@@ -306,9 +324,9 @@ export function AgentHeader({
             disabled={en2 || isUpdating || ec2}
             onClick={value}
           >
-            <span className="sm:block hidden">
+            <Text className="sm:block" hidden>
               <Trans id="dEgA5A" />
-            </span>
+            </Text>
             <CloseIcon className="block sm:hidden h-5 w-5 shrink-0" />
           </ThemedButton>
         </Stack>

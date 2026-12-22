@@ -19,7 +19,7 @@ export function ModelSearchInputView({
     );
   return (
     <Stack space="2">
-      <Stack layout="row" fullWidth position="relative">
+      <Stack layout="row" position="relative" fullWidth>
         <input
           data-element-id="model-search-input"
           disabled={disabled || 0 === allModels.length}
@@ -33,7 +33,7 @@ export function ModelSearchInputView({
           )}
         />
       </Stack>
-      <div className="overflow-auto custom-scrollbar max-h-[300px]">
+      <Stack overflow="auto" scrollbar className="max-h-[300px]">
         {items.map((item) => (
           <button
             data-element-id="model-picker-model-item"
@@ -50,7 +50,7 @@ export function ModelSearchInputView({
                 "group-hover:bg-slate-900/10 group-active:bg-slate-900/20 dark:group-hover:bg-white/20 dark:group-active:bg-white/25 rounded-xl -z-0 w-full absolute inset-y-0 end-0 flex items-center pe-2",
               )}
             />
-            <Text as="span" layout="row" gap="2">
+            <Text layout="row" gap="2">
               <ModelAndProviderIcons
                 model={item.id}
                 defaultURL={item.iconUrl}
@@ -68,13 +68,19 @@ export function ModelSearchInputView({
           </button>
         ))}
         {0 === items.length && "" !== text && (
-          <div className="text-center antialiased cursor-default p-2 text-slate-600 dark:text-slate-400">
+          <Stack
+            textAlign="center"
+            antialiased
+            cursor="default"
+            padding="2"
+            className="text-slate-600 dark:text-slate-400"
+          >
             <Trans id="ensdru" />
             {' "'}
             {text}"
-          </div>
+          </Stack>
         )}
-      </div>
+      </Stack>
     </Stack>
   );
 }

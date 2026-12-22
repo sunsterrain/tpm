@@ -6,7 +6,6 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
 export function SyncErrorDialogView({ onOpenSync }) {
   let { i18n, _: _ } = useLingui(),
     [isOpen, setIsOpen] = React.useState(false),
@@ -40,13 +39,13 @@ export function SyncErrorDialogView({ onOpenSync }) {
       setOpen={setIsOpen}
       showCloseButton={false}
     >
-      <Text as="h2" scale="xl" weight="semibold" layout="center">
+      <Text as="h2" layout="center" scale="xl" weight="semibold">
         <span className="me-1">⚠️</span>
         <span>
           <Trans id="O7hKeS" />
         </span>
       </Text>
-      <div className="mt-4">
+      <Stack mt="4">
         <Trans
           id="CWC32N"
           values={{
@@ -61,15 +60,9 @@ export function SyncErrorDialogView({ onOpenSync }) {
             1: <b />,
           }}
         />
-      </div>
-      <Stack
-        layout="row"
-        align="center"
-        justify="center"
-        gap="2"
-        className="mt-4"
-      >
-        <Button
+      </Stack>
+      <Stack layout="row" align="center" justify="center" gap="2" mt="4">
+        <button
           data-element-id="sync-error-open-sync-button"
           onClick={() => {
             handleClick();
@@ -77,29 +70,21 @@ export function SyncErrorDialogView({ onOpenSync }) {
               onOpenSync();
             }, 300);
           }}
-          variant="primary"
-          rounded="md"
-          weight="medium"
-          layout="inlineRow"
-          gap="2"
-          focusRing
-          scale="sm"
-          padding="cozy"
+          className="inline-flex items-center px-3 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
         >
           <span>
             <Trans id="0Zv01M" />
           </span>
-        </Button>
-        <Button
+        </button>
+        <button
           data-element-id="sync-error-dismiss-button"
           onClick={handleClick}
-          variant="link"
-          padding="cozy"
+          className="px-3 py-2 text-blue-500 hover:underline"
         >
           <span>
             <Trans id="y_AqEB" />
           </span>
-        </Button>
+        </button>
       </Stack>
     </AppDialog>
   );

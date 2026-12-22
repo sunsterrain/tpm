@@ -60,7 +60,13 @@ export function PluginsMcpConfigExampleButtonView({
       } catch (error) {}
     }, [value, parser]);
   return (
-    <div className="space-y-4 p-4 rounded-xl border border-slate-200 dark:border-white/10">
+    <Stack
+      space="4"
+      padding="4"
+      rounded="xl"
+      bordered
+      className="border-slate-200 dark:border-white/10"
+    >
       <Stack space="2">
         <div>
           <label className={FIELD_LABEL_CLASS}>
@@ -165,6 +171,6 @@ export function PluginsMcpConfigExampleButtonView({
           </ThemedButton>
         </Stack>
       ) : null}
-    </div>
+    </Stack>
   );
 }

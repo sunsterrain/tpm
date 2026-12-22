@@ -101,6 +101,7 @@ import { MobileAppTipDismissButtonView } from "./MobileAppTipDismissButtonView.j
 import { CloudUserIDHasSentFirstMessageView } from "./CloudUserIDHasSentFirstMessageView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import "../components/common/PrimaryButtonLarge.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import "../components/ui/TextLink.jsx";
 import "./ChatWorkspaceHandlers/chatWorkspaceHandler.jsx";
@@ -262,12 +263,12 @@ export function ChatWorkspace({ fatalError = false }) {
       });
     return (
       <Stack
-        layout="column"
+        layout="row"
         align="center"
         justify="center"
-        gap="2"
         padding="4"
-        className="min-h-screen bg-[#f2edeb]"
+        className="min-h-screen bg-[#f2edeb] flex-col"
+        gap="2"
       >
         {hostConfig.externalAuthConfig?.type === "setapp" ? (
           <Stack layout="row" align="center" justify="center" gap="2">
@@ -285,9 +286,13 @@ export function ChatWorkspace({ fatalError = false }) {
           </span>
           <br />
           <br />
-          <span className="inline-flex items-center justify-center gap-2">
+          <Text
+            layout="inlineFlex"
+            className="items-center justify-center"
+            gap="2"
+          >
             <Trans id="cQKduU" />
-          </span>
+          </Text>
           <br />
           <br />
           <Trans id="xZ40r1" />
@@ -300,19 +305,19 @@ export function ChatWorkspace({ fatalError = false }) {
               <Trans id="dxFcof" />
             </span>
           </summary>
-          <Stack space="2" fullWidth className="text-black">
-            <Stack textSize="sm" weight="semibold">
+          <Stack fullWidth space="2" className="text-black">
+            <Stack weight="semibold" textSize="sm">
               {hostConfig.externalAuthError?.message}
             </Stack>
             {hostConfig.externalAuthError?.endpoint ? (
               <Stack
+                textSize="xs"
+                weight="semibold"
+                className="tracking-wide"
                 layout="row"
                 align="center"
                 justify="start"
                 gap="2"
-                textSize="xs"
-                weight="semibold"
-                className="tracking-wide"
               >
                 <div className="w-2 h-2 bg-red-500 rounded-full">
                   <div className="w-2 h-2 bg-red-500 rounded-full animate-ping" />
@@ -330,17 +335,7 @@ export function ChatWorkspace({ fatalError = false }) {
           </Stack>
         </details>
         {hostConfig.externalAuthConfig?.type === "setapp" ? (
-          <Stack
-            space="2"
-            padding="4"
-            textAlign="center"
-            className="max-w-lg mx-auto"
-          >
-            <div className="text-xs text-gray-500 my-4">
-              <Trans id="M1bUR8" />
-            </div>
-            <SetappReloadButton />
-          </Stack>
+          <SetappReloadButton />
         ) : null}
       </Stack>
     );
@@ -348,15 +343,16 @@ export function ChatWorkspace({ fatalError = false }) {
   if (flag19)
     return (
       <Stack
-        layout="column"
+        layout="row"
         align="center"
         justify="center"
+        padding="6"
+        className="min-h-screen bg-gray-100 flex-col"
         gap="4"
-        className="p-6 min-h-screen bg-gray-100"
       >
-        <div className="font-medium text-center text-gray-700">
+        <Stack weight="medium" textAlign="center" className="text-gray-700">
           <Trans id="F7-g6U" />
-        </div>
+        </Stack>
         <Button
           data-element-id="embed-open-popup-button"
           onClick={() => {
@@ -366,10 +362,10 @@ export function ChatWorkspace({ fatalError = false }) {
               `width=${window.innerWidth},height=${window.innerHeight}`,
             );
           }}
-          variant="link"
           weight="medium"
-          scale="sm"
           align="center"
+          className="text-blue-500 hover:underline"
+          scale="sm"
         >
           <Trans id="EItKmT" />
         </Button>
@@ -378,10 +374,10 @@ export function ChatWorkspace({ fatalError = false }) {
           onClick={() => {
             window.open(window.location.href, "_blank");
           }}
-          variant="link"
           weight="medium"
-          scale="sm"
           align="center"
+          className="text-blue-500 hover:underline"
+          scale="sm"
         >
           <Trans id="3b_hU4" />
         </Button>
@@ -391,16 +387,27 @@ export function ChatWorkspace({ fatalError = false }) {
     let { protocol, hostname } = window.location;
     return (
       <Stack
-        layout="column"
+        layout="row"
         align="center"
         justify="center"
+        padding="6"
+        className="min-h-screen bg-gray-100 flex-col"
         gap="4"
-        className="p-6 min-h-screen bg-gray-100"
       >
-        <div className="font-medium text-center text-gray-700 max-w-md mx-auto">
+        <Stack
+          weight="medium"
+          textAlign="center"
+          className="text-gray-700 max-w-md"
+          mx="auto"
+        >
           <Trans id="mtOkiP" />
-        </div>
-        <div className="font-medium text-center text-gray-700 max-w-md mx-auto">
+        </Stack>
+        <Stack
+          weight="medium"
+          textAlign="center"
+          className="text-gray-700 max-w-md"
+          mx="auto"
+        >
           <div>
             <Trans
               id="GQEJXn"
@@ -417,7 +424,7 @@ export function ChatWorkspace({ fatalError = false }) {
               }}
             />
           </div>
-        </div>
+        </Stack>
       </Stack>
     );
   }
@@ -663,9 +670,9 @@ export function ChatWorkspace({ fatalError = false }) {
         <Stack textAlign="center">
           {state4 ? (
             <ReactJsxRuntime.Fragment>
-              <div className="text-xl font-semibold mb-4 text-center">
+              <Stack textSize="xl" weight="semibold" mb="4" textAlign="center">
                 <Trans id="jlkjMY" />
-              </div>
+              </Stack>
               <div>
                 <Trans
                   id="ofDolX"
@@ -674,7 +681,7 @@ export function ChatWorkspace({ fatalError = false }) {
                   }}
                 />
               </div>
-              <div className="mt-5 sm:mt-6">
+              <Stack mt="5" mtSm="6">
                 <ThemedButton
                   data-element-id="close-modal-button"
                   type="button"
@@ -686,18 +693,19 @@ export function ChatWorkspace({ fatalError = false }) {
                 >
                   <Trans id="yz7wBu" />
                 </ThemedButton>
-              </div>
+              </Stack>
             </ReactJsxRuntime.Fragment>
           ) : (
             <ReactJsxRuntime.Fragment>
               <Stack
+                textSize="xl"
+                weight="semibold"
+                mb="4"
+                textAlign="center"
                 layout="row"
                 align="center"
                 justify="center"
                 gap="4"
-                textAlign="center"
-                weight="semibold"
-                className="text-xl mb-4"
               >
                 <LoadingSpinner />
                 <span>
@@ -768,7 +776,7 @@ export function ChatWorkspace({ fatalError = false }) {
         showCloseButton={false}
         wide2={true}
       >
-        <Text as="h2" scale="xl" weight="bold" layout="center">
+        <Text as="h2" layout="center" scale="xl" weight="bold">
           <Trans id="faXgrj" />
         </Text>
         <ProviderSettings
@@ -808,21 +816,22 @@ export function ChatWorkspace({ fatalError = false }) {
         padding={false}
       >
         <Stack
-          layout="column"
+          layout="row"
+          fullWidth
           align="stretch"
           justify="center"
-          fullWidth
-          className="sm:flex-row"
+          responsiveRow
+          className="flex-col"
         >
           <div className="sm:w-1/2">
             <CloudLoginPrivacyLink />
           </div>
           <Stack
+            className="sm:w-1/2"
+            padding="4"
             layout="row"
             align="center"
             justify="center"
-            padding="4"
-            className="sm:w-1/2"
           >
             <CloudLoginForm
               defaultEmail={licensePayload?.payload?.email}

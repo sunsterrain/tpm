@@ -1,5 +1,6 @@
 import { JoinClassNames } from "../ui/JoinClassNames.jsx";
 import "react/jsx-runtime";
+import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function RadialSpinnerIcon({
   className = "",
   width = "18px",
@@ -7,14 +8,13 @@ export function RadialSpinnerIcon({
   ...rest
 }) {
   return (
-    <svg
+    <SvgIcon
       {...rest}
       className={JoinClassNames("loader-spin", className)}
       width={width}
       height={height}
       viewBox="0 0 16 16"
       fill="none"
-      xmlns="http://www.w3.org/2000/svg"
     >
       <g clipPath="url(#clip0_38_2787)">
         <path
@@ -79,6 +79,6 @@ export function RadialSpinnerIcon({
           <rect width="16" height="16" fill="white" />
         </clipPath>
       </defs>
-    </svg>
+    </SvgIcon>
   );
 }

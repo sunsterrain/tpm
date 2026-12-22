@@ -12,7 +12,6 @@ import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
 export function InitialContextErrorDialogView({
   findCharacterByID,
   userCharactersLoaded,
@@ -118,44 +117,36 @@ export function InitialContextErrorDialogView({
       >
         <Text
           as="h2"
+          className="text-center"
           scale="xl"
           weight="bold"
           layout="row"
-          className="text-center justify-center space-x-2"
+          extraClassName="justify-center space-x-2"
         >
           <span>
             <Trans id="O7Pt9v" />
           </span>
         </Text>
-        <Stack textSize="sm" textAlign="center" className="my-2">
+        <Stack my="2" textAlign="center" textSize="sm">
           <Trans id="W4JNTJ" />
         </Stack>
         <Stack
+          mt="6"
+          textAlign="center"
+          gap="2"
           layout="row"
           align="center"
           justify="center"
-          gap="2"
-          textAlign="center"
-          className="mt-6"
         >
-          <Button
+          <button
             data-element-id="initial-context-error-close-button"
             onClick={() => setIsOpen(false)}
-            variant="primaryFlat"
-            rounded="md"
-            weight="medium"
-            layout="inlineRow"
-            gap="space1"
-            focusRing
-            scale="sm"
-            padding="md"
-            border
-            className="border-transparent shadow-sm focus:ring-blue-500 disabled:bg-gray-500"
+            className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-500"
           >
             <span>
               <Trans id="76gPWk" />
             </span>
-          </Button>
+          </button>
         </Stack>
       </AppDialog>
     </ReactJsxRuntime.Fragment>
