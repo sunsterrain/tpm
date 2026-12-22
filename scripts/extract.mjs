@@ -15,6 +15,7 @@
 // declared elsewhere, hook calls inside JSX, or a variable that is reassigned after it is read.
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { parse } from "@babel/parser";
 import traverseModule from "@babel/traverse";
 import * as t from "@babel/types";
@@ -818,6 +819,6 @@ export async function extractDir(dir, minLines = 900, options = {}) {
   return total;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   console.log("extract:", JSON.stringify(await extractDir(process.argv[2], Number(process.argv[3]) || 900, JSON.parse(process.env.EXTRACT_OPTS || "{}"))));
 }

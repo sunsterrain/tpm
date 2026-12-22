@@ -15,6 +15,7 @@
 // left where it is and counted.
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { parse } from "@babel/parser";
 import traverseModule from "@babel/traverse";
 import * as t from "@babel/types";
@@ -532,6 +533,6 @@ export async function extractBigDir(dir, minLines = 1000, options = {}) {
   return total;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   console.log("extract-big:", JSON.stringify(await extractBigDir(process.argv[2], Number(process.argv[3]) || 1000, JSON.parse(process.env.EXTRACT_OPTS || "{}"))));
 }

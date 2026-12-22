@@ -17,6 +17,7 @@
 // Evaluation of the helper body moves from the caller's render into the new component's render.
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { parse } from "@babel/parser";
 import traverseModule from "@babel/traverse";
 import * as t from "@babel/types";
@@ -403,6 +404,6 @@ export function convertRenderDir(dir) {
   return stats;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   console.log("render-components:", JSON.stringify(convertRenderDir(process.argv[2])));
 }

@@ -5,6 +5,7 @@
 // Fails on any page error such as "(0 , x.BU) is not a function", on a missing
 // or malformed outgoing request, or when the streamed reply is not rendered.
 import assert from "node:assert/strict";
+import { pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "http-server";
 
@@ -120,7 +121,7 @@ export async function sendMessage(root, browser) {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const roots = process.argv.slice(2).length ? process.argv.slice(2) : ["source/out"];
   const browser = await chromium.launch({ args: ["--proxy-server=http://127.0.0.1:1", "--proxy-bypass-list=localhost;127.0.0.1"] });
   try {

@@ -3,10 +3,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import JSZip from "jszip";
 import { DOMParser } from "@xmldom/xmldom";
 
-const mod = (n) => import(path.resolve("source/modules", n));
+const mod = (n) => import(pathToFileURL(path.resolve("source/modules", n)).href);
 
 test("PowerPoint: slide text comes back in numeric slide order", async () => {
   globalThis.DOMParser = DOMParser;
