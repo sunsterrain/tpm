@@ -4,7 +4,7 @@ import { EXPLANATION_ARG_KEY } from "../state/ApplicationConstants.jsx";
 import { tryParseJson } from "../ChatUtilities.jsx";
 import { getToolCalls } from "../MessageContent.jsx";
 import { useLingui } from "@lingui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Text } from "../components/ui/Text.jsx";
 export function GroupExpandedView({
   group,
@@ -98,25 +98,26 @@ export function GroupExpandedView({
   let value4 = group.parts.some(
     (part) => showThinkingBlock || part.renderOnly !== "thinking",
   );
-  return (0, ReactJsxRuntime.jsxs)(value4 ? "button" : "div", {
-    type: value4 ? "button" : undefined,
-    onClick: value4 ? onToggle : undefined,
-    "aria-expanded": value4 ? expanded : undefined,
-    "aria-busy": group.active,
-    "data-element-id": "assistant-activity-status",
-    className:
-      "flex items-center gap-2 min-w-0 max-w-full h-12 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200",
-    children: [
+  const Tag = value4 ? "button" : "div";
+  return (
+    <Tag
+      type={value4 ? "button" : undefined}
+      onClick={value4 ? onToggle : undefined}
+      aria-expanded={value4 ? expanded : undefined}
+      aria-busy={group.active}
+      data-element-id="assistant-activity-status"
+      className="flex items-center gap-2 min-w-0 max-w-full h-12 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200"
+    >
       <Text
         truncate
         className={`${group.active ? "animate-activity-text" : ""}`}
       >
         {value}
-      </Text>,
+      </Text>
       <ChevronRightIcon
         aria-hidden="true"
         className={`w-4 h-4 shrink-0 transition-transform ${value4 ? "" : "invisible"} ${expanded ? "rotate-90 rtl:-rotate-90" : ""}`}
-      />,
-    ],
-  });
+      />
+    </Tag>
+  );
 }

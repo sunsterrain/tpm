@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { OrangeDot } from "../components/common/OrangeDot.jsx";
@@ -27,7 +27,7 @@ export function OutputFormatSettings({ outputFormat, setOutputFormat }) {
           <Trans id="kUi10t" />
         </span>
         {outputFormat !== "" ? (
-          <ReactJsxRuntime.Fragment>
+          <>
             <OrangeDot />
             <Button
               data-element-id="output-format-setting-reset-button"
@@ -40,7 +40,7 @@ export function OutputFormatSettings({ outputFormat, setOutputFormat }) {
             >
               <Trans id="OfhWJH" />
             </Button>
-          </ReactJsxRuntime.Fragment>
+          </>
         ) : null}
       </FieldLabel>
       <Field

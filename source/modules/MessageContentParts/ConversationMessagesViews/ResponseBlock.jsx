@@ -23,7 +23,7 @@ import { PaperclipIcon } from "../../ChatStorage.jsx";
 import { ArtifactErrorBoundary } from "../../chat/ArtifactCardsAndSearchSources.jsx";
 import { Trans } from "@lingui/react";
 import { Tooltip } from "react-tooltip";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { UserMessageView } from "../UserMessageView.jsx";
 import { ThinkingBlockView } from "../ThinkingBlockView.jsx";
 import { WebsearchCallsBlockView } from "../WebsearchCallsBlockView.jsx";
@@ -216,7 +216,7 @@ export function ResponseBlock({
         ) : null}
         <Stack ref={ref} fullWidth>
           {message.role === "user" ? (
-            <ReactJsxRuntime.Fragment>
+            <>
               {message.type === "attachment" ? (
                 <div>
                   <Stack
@@ -269,7 +269,7 @@ export function ResponseBlock({
                 />
               )}
               {isEditting ? (
-                <ReactJsxRuntime.Fragment>
+                <>
                   <Stack
                     my="2"
                     className="text-slate-600 dark:text-slate-400"
@@ -295,21 +295,21 @@ export function ResponseBlock({
                   <Tooltip anchorSelect=".fork-chat-button" place="top">
                     <Trans id="d9HU83" />
                   </Tooltip>
-                </ReactJsxRuntime.Fragment>
+                </>
               ) : null}
-            </ReactJsxRuntime.Fragment>
+            </>
           ) : showRaw ? (
             <div>
               {message.content !== null ? (
-                <ReactJsxRuntime.Fragment>
+                <>
                   <Stack className="text-gray-500" textSize="xs" mb="1">
                     <Trans id="Fi2lyo" />
                   </Stack>
                   <RawContentPreview rawContent={tn2} />
-                </ReactJsxRuntime.Fragment>
+                </>
               ) : null}
               {eV2 && message.function_call ? (
-                <ReactJsxRuntime.Fragment>
+                <>
                   <Stack className="text-gray-500" textSize="xs" mb="1">
                     <Trans
                       id="to1iY8"
@@ -324,17 +324,17 @@ export function ResponseBlock({
                   <RawContentPreview
                     rawContent={message.function_call?.arguments}
                   />
-                </ReactJsxRuntime.Fragment>
+                </>
               ) : null}
               {eV2 && message.tool_calls ? (
-                <ReactJsxRuntime.Fragment>
+                <>
                   <Stack className="text-gray-500" textSize="xs" mb="1">
                     <Trans id="d8cGhk" />
                   </Stack>
                   <RawContentPreview
                     rawContent={JSON.stringify(message.tool_calls, null, 2)}
                   />
-                </ReactJsxRuntime.Fragment>
+                </>
               ) : null}
             </div>
           ) : (
@@ -444,7 +444,7 @@ export function ResponseBlock({
                   </details>
                 )
               ) : (
-                <ReactJsxRuntime.Fragment>
+                <>
                   {eK2 && message.webSearch?.calls?.length ? (
                     <WebsearchCallsBlockView calls={message.webSearch.calls} />
                   ) : null}
@@ -536,7 +536,7 @@ export function ResponseBlock({
                       />
                     ) : null}
                   </Stack>
-                </ReactJsxRuntime.Fragment>
+                </>
               )}
               {ez2 && message.citations?.length ? (
                 <Stack data-element-id="citations-block" mt="2">

@@ -13,7 +13,7 @@ import * as React from "react";
 import { ProviderSettingsActionsMenuView } from "./ProviderSettingsActionsMenuView.jsx";
 import { ProviderSettingsSecretEditButtonView } from "./ProviderSettingsSecretEditButtonView.jsx";
 import { handleI18nText } from "./handleI18nText.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { ProviderSettingsFieldToggleView } from "./ProviderSettingsFieldToggleView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
@@ -162,7 +162,7 @@ export function ProviderSettingsCardEditButtonView({
               </Text>
             </FieldLabel>
           ) : (
-            <ReactJsxRuntime.Fragment>
+            <>
               <ModelAndProviderIcons
                 size="rounded-medium"
                 defaultURL={provider.iconURL}
@@ -176,7 +176,7 @@ export function ProviderSettingsCardEditButtonView({
               >
                 {provider.title}
               </FieldLabel>
-            </ReactJsxRuntime.Fragment>
+            </>
           )}
           {provider.guideURL ? (
             <a
@@ -256,7 +256,7 @@ export function ProviderSettingsCardEditButtonView({
             variant === "popup" ? "flex-row-reverse" : "md:ps-[198px]",
           )}
         >
-          <ReactJsxRuntime.Fragment>
+          <>
             <ThemedButton
               data-element-id="provider-settings-card-save-button"
               type="submit"
@@ -281,7 +281,7 @@ export function ProviderSettingsCardEditButtonView({
             >
               <Trans id="dEgA5A" />
             </ThemedButton>
-          </ReactJsxRuntime.Fragment>
+          </>
         </Stack>
       ) : null}
       {error ? (

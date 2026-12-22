@@ -18,7 +18,7 @@ import {
 import { uuidv4 } from "../state/UuidUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { AdminLimitsRulesetFormView } from "./AdminLimitsRulesetFormView.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
@@ -96,7 +96,7 @@ export function AdminLimitsAssignedLimitItemView({
     isNewEntity || callback2();
   }, [callback]);
   return (
-    <ReactJsxRuntime.Fragment>
+    <>
       <div>
         {text ? (
           <Text as="p" mt="2" scale="sm" tone="error">
@@ -245,7 +245,7 @@ export function AdminLimitsAssignedLimitItemView({
                       </option>
                     </Field>
                     {limit.appliedRule !== "all" && (
-                      <ReactJsxRuntime.Fragment>
+                      <>
                         <Stack weight="semibold" mb="1" mt="4">
                           <Trans id="or5TTa" />
                         </Stack>
@@ -289,7 +289,7 @@ export function AdminLimitsAssignedLimitItemView({
                             <Trans id="qX6B6e" />
                           </Text>
                         ) : null}
-                      </ReactJsxRuntime.Fragment>
+                      </>
                     )}
                   </div>
                 ))}
@@ -356,6 +356,6 @@ export function AdminLimitsAssignedLimitItemView({
           />
         )}
       </AppDialog>
-    </ReactJsxRuntime.Fragment>
+    </>
   );
 }

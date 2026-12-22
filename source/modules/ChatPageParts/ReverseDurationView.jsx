@@ -1,4 +1,4 @@
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import "../ChatPage.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import * as React from "react";
@@ -17,7 +17,7 @@ export function ReverseDurationView({
   let amount = duration / speed,
     text = `w-[${2 * radius}px]`;
   return (
-    <ReactJsxRuntime.Fragment>
+    <>
       <div
         className={joinClassNames(
           text,
@@ -47,6 +47,6 @@ export function ReverseDurationView({
           </div>
         );
       })}
-    </ReactJsxRuntime.Fragment>
+    </>
   );
 }

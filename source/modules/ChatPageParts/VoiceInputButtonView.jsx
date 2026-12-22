@@ -1,5 +1,5 @@
 import { MicrophoneIcon } from "../icons/MicrophoneIcon.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import "../ChatPage.jsx";
 import { Recording } from "../Recording.jsx";
 import { AppDialog } from "../Dialog.jsx";
@@ -14,7 +14,7 @@ export function VoiceInputButtonView({
   onTrack,
 }) {
   return (
-    <ReactJsxRuntime.Fragment>
+    <>
       <button
         type="button"
         aria-label={i18n._({
@@ -54,6 +54,6 @@ export function VoiceInputButtonView({
           onCancel={() => setOpen(false)}
         />
       </AppDialog>
-    </ReactJsxRuntime.Fragment>
+    </>
   );
 }

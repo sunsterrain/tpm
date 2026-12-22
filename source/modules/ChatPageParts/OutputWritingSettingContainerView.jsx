@@ -1,5 +1,5 @@
 import { Trans } from "@lingui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { OrangeDot } from "../components/common/OrangeDot.jsx";
@@ -29,7 +29,7 @@ export function OutputWritingSettingContainerView({
           <Trans id="R2ZXpR" />
         </span>
         {outputStyle !== "" ? (
-          <ReactJsxRuntime.Fragment>
+          <>
             <OrangeDot />
             <Button
               data-element-id="output-writing-setting-reset-button"
@@ -42,7 +42,7 @@ export function OutputWritingSettingContainerView({
             >
               <Trans id="OfhWJH" />
             </Button>
-          </ReactJsxRuntime.Fragment>
+          </>
         ) : null}
       </FieldLabel>
       <Field

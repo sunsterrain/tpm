@@ -1,11 +1,12 @@
 import { Stack } from "../../components/ui/Stack.jsx";
 import { formLabelClasses, modelInputClasses } from "../../Models.jsx";
 import { Trans } from "@lingui/react";
-import { Text } from "../../components/ui/Text.jsx";
+import "../../components/ui/Text.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { HelpCircleOutlineIcon } from "../../icons/ReactIconsLargeSolidPack.jsx";
 import { ModelsOpenrouterSearchInputView } from "../ModelsOpenrouterSearchInputView.jsx";
+import { RequiredLabel } from "../../components/common/RequiredLabel.jsx";
 export function CustomModelOpenrouterApiKeyInput({
   _,
   handleClick,
@@ -19,9 +20,9 @@ export function CustomModelOpenrouterApiKeyInput({
   return (
     <Stack space="5">
       <div>
-        <label className={formLabelClasses}>
-          <Trans id="gIGMO1" /> <Text tone="error">*</Text>
-        </label>
+        <RequiredLabel className={formLabelClasses}>
+          <Trans id="gIGMO1" />
+        </RequiredLabel>
         <Stack layout="column" responsiveRow gap="2">
           <input
             dir="ltr"

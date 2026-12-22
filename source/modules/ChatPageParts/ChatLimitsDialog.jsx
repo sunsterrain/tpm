@@ -8,7 +8,7 @@ import {
 import { AppDialog } from "../Dialog.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 export function ChatLimitsDialog({
@@ -82,7 +82,7 @@ export function ChatLimitsDialog({
                 item.limitBy === LIMIT_RULE_TYPE.MESSAGES_BY_TIME ? (
                   <li key={index}>
                     {item.entity === LIMIT_BY.PLUGIN ? (
-                      <ReactJsxRuntime.Fragment>
+                      <>
                         <b>
                           {item.name} <Trans id="eUZysV" />
                         </b>
@@ -93,7 +93,7 @@ export function ChatLimitsDialog({
                             0: item.quantity,
                           }}
                         />
-                      </ReactJsxRuntime.Fragment>
+                      </>
                     ) : (
                       <Trans
                         id="Cwe7mf"

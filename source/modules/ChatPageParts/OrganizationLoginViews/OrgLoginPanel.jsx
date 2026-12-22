@@ -21,7 +21,7 @@ import {
   WARNING_NOTICE_CLASS,
 } from "../../ui/AccountFormStyles.jsx";
 import { Trans } from "@lingui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { DividerLine } from "../../components/common/DividerLine.jsx";
 import { Text } from "../../components/ui/Text.jsx";
@@ -92,7 +92,7 @@ export function OrgLoginPanel({
             </Stack>
           ) : null}
           {el ? (
-            <ReactJsxRuntime.Fragment>
+            <>
               {value2 ? (
                 <div data-element-id="org-login-code-panel">
                   <Stack my="4">
@@ -264,7 +264,7 @@ export function OrgLoginPanel({
                             }}
                           />
                         ) : (
-                          <ReactJsxRuntime.Fragment>
+                          <>
                             <Trans
                               id="5hlKro"
                               values={{
@@ -285,7 +285,7 @@ export function OrgLoginPanel({
                                 <Trans id="IN-NvY" />
                               </ThemedButton>
                             </Stack>
-                          </ReactJsxRuntime.Fragment>
+                          </>
                         )}
                       </Stack>
                     </Stack>
@@ -360,7 +360,7 @@ export function OrgLoginPanel({
                   ) : null}
                 </div>
               )}
-            </ReactJsxRuntime.Fragment>
+            </>
           ) : null}
           {hostConfig.oauthConnections?.length && eo2 ? (
             <div className={hostConfig.allowLoginWithEmail ? "" : "mt-4"}>
@@ -402,18 +402,18 @@ export function OrgLoginPanel({
               onClick={() => callback7(false)}
             >
               {hostConfig.allowLoginWithEmail ? (
-                <ReactJsxRuntime.Fragment>
+                <>
                   <span>
                     <Trans id="11JwGr" />
                   </span>
-                </ReactJsxRuntime.Fragment>
+                </>
               ) : (
-                <ReactJsxRuntime.Fragment>
+                <>
                   <ArrowRightIcon className="h-4 w-4 shrink-0 rotate-180" />
                   <span>
                     <Trans id="tF5RPI" />
                   </span>
-                </ReactJsxRuntime.Fragment>
+                </>
               )}
             </ThemedButton>
           </div>

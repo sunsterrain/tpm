@@ -23,7 +23,7 @@ import {
   Transition,
 } from "@headlessui/react";
 import { Trans } from "@lingui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { ModelSettingsPresetNameInputView } from "./ModelSettingsPresetNameInputView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
@@ -233,7 +233,7 @@ export function createModelPicker() {
     return (
       <Menu as="div" className="sm:relative">
         {({ open }) => (
-          <ReactJsxRuntime.Fragment>
+          <>
             <MenuButton
               data-element-id="model-picker-menu-button"
               aria-label={i18n._({
@@ -247,7 +247,7 @@ export function createModelPicker() {
               )}
             >
               {items5.length <= 1 ? (
-                <ReactJsxRuntime.Fragment>
+                <>
                   <ModelAndProviderIcons
                     size="size6"
                     model={items5[0]?.id}
@@ -265,7 +265,7 @@ export function createModelPicker() {
                     </Text>
                   ) : null}
                   <ChevronDownIcon className="w-[18px] h-[18px] dark:text-slate-400 text-slate-600" />
-                </ReactJsxRuntime.Fragment>
+                </>
               ) : (
                 <Stack
                   layout="row"
@@ -662,7 +662,7 @@ export function createModelPicker() {
                 </Stack>
               </MenuItems>
             </Transition>
-          </ReactJsxRuntime.Fragment>
+          </>
         )}
       </Menu>
     );

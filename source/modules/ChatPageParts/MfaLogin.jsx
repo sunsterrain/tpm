@@ -24,7 +24,7 @@ import {
 import { useLingui, Trans } from "@lingui/react";
 import { startAuthentication } from "@simplewebauthn/browser";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Button } from "../components/ui/Button.jsx";
@@ -352,7 +352,7 @@ export function MfaLogin({
             </Stack>
           </Stack>
         ) : (
-          <ReactJsxRuntime.Fragment>
+          <>
             {isMissing4 ? (
               <Text
                 as="p"
@@ -407,7 +407,7 @@ export function MfaLogin({
               error={state || state5}
               key={state4 ? "code" : "initial"}
             />
-          </ReactJsxRuntime.Fragment>
+          </>
         )
       ) : (
         <div

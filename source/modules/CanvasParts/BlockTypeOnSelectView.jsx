@@ -4,7 +4,7 @@ import { getBlockTypeOptions } from "../Canvas.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import { i18n } from "@lingui/core";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Text } from "../components/ui/Text.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export function BlockTypeOnSelectView({ blockType, onSelect, disabled }) {
@@ -16,7 +16,7 @@ export function BlockTypeOnSelectView({ blockType, onSelect, disabled }) {
   return (
     <Menu as="div" className="relative flex shrink-0">
       {({ open }) => (
-        <ReactJsxRuntime.Fragment>
+        <>
           <MenuButton
             disabled={disabled}
             aria-label={i18n._({
@@ -66,7 +66,7 @@ export function BlockTypeOnSelectView({ blockType, onSelect, disabled }) {
               </MenuItem>
             ))}
           </MenuItems>
-        </ReactJsxRuntime.Fragment>
+        </>
       )}
     </Menu>
   );

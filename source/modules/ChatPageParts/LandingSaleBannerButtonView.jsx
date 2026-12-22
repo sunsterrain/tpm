@@ -5,7 +5,7 @@ import { joinClassNames } from "../ChatUtilities.jsx";
 import { ActivePromotionHook } from "../marketing/ActivePromotionHook.jsx";
 import { Trans } from "@lingui/react";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export const LandingSaleBannerButtonView = ({ onClick }) => {
@@ -26,7 +26,7 @@ export const LandingSaleBannerButtonView = ({ onClick }) => {
     return () => intersectionObserver.disconnect();
   }, []);
   return (
-    <ReactJsxRuntime.Fragment>
+    <>
       <div
         ref={divRef}
         className="absolute top-0 h-[1px] w-full pointer-events-none opacity-0"
@@ -88,6 +88,6 @@ export const LandingSaleBannerButtonView = ({ onClick }) => {
         )}
         <ArrowRightIcon className="w-4 h-4" />
       </Stack>
-    </ReactJsxRuntime.Fragment>
+    </>
   );
 };

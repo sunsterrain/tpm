@@ -14,7 +14,7 @@ import { DEFAULT_CONTENT_WIDTH } from "../state/ApplicationConstants.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { ModelSearchInputView } from "./ModelSearchInputView.jsx";
 import { FinalizeResponseResetPromptButtonView } from "./FinalizeResponseResetPromptButtonView.jsx";
 import { ResponseItem } from "./ResponseItem.jsx";
@@ -363,7 +363,7 @@ export function MultiResponseGroup({
         </Button>
       </Stack>
       {S ? (
-        <ReactJsxRuntime.Fragment>
+        <>
           <div
             className={joinClassNames("sticky top-0 z-[5] mx-auto")}
             style={{
@@ -439,7 +439,7 @@ export function MultiResponseGroup({
                   {availableModels.length ? (
                     <Popover className="relative">
                       {({ open, close }) => (
-                        <ReactJsxRuntime.Fragment>
+                        <>
                           <PopoverButton
                             data-element-id="multi-response-add-model-button"
                             data-tooltip-id="global"
@@ -480,14 +480,14 @@ export function MultiResponseGroup({
                               allModels={availableModels}
                             />
                           </PopoverPanel>
-                        </ReactJsxRuntime.Fragment>
+                        </>
                       )}
                     </Popover>
                   ) : null}
                   {finalized ? null : (
                     <Popover className="relative">
                       {({ close, open }) => (
-                        <ReactJsxRuntime.Fragment>
+                        <>
                           <PopoverButton
                             data-element-id="multi-response-add-finalize-button"
                             data-tooltip-id="global"
@@ -524,7 +524,7 @@ export function MultiResponseGroup({
                               }}
                             />
                           </PopoverPanel>
-                        </ReactJsxRuntime.Fragment>
+                        </>
                       )}
                     </Popover>
                   )}
@@ -684,7 +684,7 @@ export function MultiResponseGroup({
               />
             ))}
           </Stack>
-        </ReactJsxRuntime.Fragment>
+        </>
       ) : (
         <div>
           <ResponseDeltaMessageView

@@ -1,6 +1,6 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { DialogSectionHeading } from "../ui/DialogSectionHeading.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Description, Label, RadioGroup, Radio } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import * as React from "react";
@@ -70,7 +70,7 @@ function MfaMethodChooser({
             key={item.id}
           >
             {({ checked }) => (
-              <ReactJsxRuntime.Fragment>
+              <>
                 <Text
                   aria-hidden="true"
                   layout="row"
@@ -102,7 +102,7 @@ function MfaMethodChooser({
                     {item.description}
                   </Description>
                 </Text>
-              </ReactJsxRuntime.Fragment>
+              </>
             )}
           </Radio>
         ))}

@@ -4,7 +4,7 @@ import { SidebarIconButton } from "../ui/SidebarIconButton.jsx";
 import { ArrowRightIcon } from "../icons/ArrowRightIcon.jsx";
 import { ArrowUpRightIcon } from "../icons/ArrowUpRightIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
@@ -157,7 +157,7 @@ function McpConnectionAuthentication({
         }
     };
   return (
-    <ReactJsxRuntime.Fragment>
+    <>
       {!isConnected || authURL ? (
         <Stack
           layout="row"
@@ -242,15 +242,15 @@ function McpConnectionAuthentication({
               className="whitespace-nowrap"
             >
               {flag ? (
-                <ReactJsxRuntime.Fragment>
+                <>
                   <RefreshIcon className="w-5 h-5 animate-spin" />
                   <Trans id="2FwEm8" />
-                </ReactJsxRuntime.Fragment>
+                </>
               ) : (
-                <ReactJsxRuntime.Fragment>
+                <>
                   <ArrowUpRightIcon className="w-5 h-5" />
                   <Trans id="OX6vme" />
-                </ReactJsxRuntime.Fragment>
+                </>
               )}
             </ThemedButton>
           ) : isConnected ? null : (
@@ -262,15 +262,15 @@ function McpConnectionAuthentication({
               className="whitespace-nowrap"
             >
               {flag2 ? (
-                <ReactJsxRuntime.Fragment>
+                <>
                   <RefreshIcon className="w-5 h-5 animate-spin" />
                   <Trans id="J28zul" />
-                </ReactJsxRuntime.Fragment>
+                </>
               ) : (
-                <ReactJsxRuntime.Fragment>
+                <>
                   <ArrowRightIcon className="w-5 h-5" />
                   <Trans id="iSLIjg" />
-                </ReactJsxRuntime.Fragment>
+                </>
               )}
             </ThemedButton>
           )}
@@ -431,7 +431,7 @@ function McpConnectionAuthentication({
             />
             <Popover className="relative">
               {({ open, close }) => (
-                <ReactJsxRuntime.Fragment>
+                <>
                   <PopoverButton
                     data-element-id="mcp-connection-more-button"
                     className="dark:text-white sm:dark:hover:bg-white/20 dark:active:bg-white/25 text-slate-900 sm:hover:bg-slate-900/20 active:bg-slate-900/25 dark:disabled:text-neutral-400 disabled:text-neutral-500 p-2 rounded-lg cursor-default justify-center items-center inline-flex focus-visible:outline-blue-600 aspect-square transition-colors"
@@ -462,12 +462,12 @@ function McpConnectionAuthentication({
                         )}
                       >
                         {flag3 ? (
-                          <ReactJsxRuntime.Fragment>
+                          <>
                             <RefreshIcon className="w-4 h-4 animate-spin" />
                             <span>
                               <Trans id="P1i39T" />
                             </span>
-                          </ReactJsxRuntime.Fragment>
+                          </>
                         ) : (
                           <span>
                             <Trans id="-K0AvT" />
@@ -476,13 +476,13 @@ function McpConnectionAuthentication({
                       </ConfirmationButton>
                     </Stack>
                   </PopoverPanel>
-                </ReactJsxRuntime.Fragment>
+                </>
               )}
             </Popover>
           </Stack>
         </Stack>
       ) : null}
-    </ReactJsxRuntime.Fragment>
+    </>
   );
 }
 export { McpConnectionAuthentication };

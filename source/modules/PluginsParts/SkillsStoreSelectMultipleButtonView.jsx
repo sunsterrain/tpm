@@ -14,7 +14,7 @@ import { PluginIcon } from "../plugins/PluginIcon.jsx";
 import { PlusIcon } from "../ChatStorage.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { SkillsStoreItemView } from "./SkillsStoreItemView.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
@@ -138,7 +138,7 @@ export function SkillsStoreSelectMultipleButtonView({
         leading={plugin ? null : headerLeading}
       >
         {plugin ? null : (
-          <ReactJsxRuntime.Fragment>
+          <>
             <SearchExpandButtonView
               data-element-id="skills-store-search-input"
               type="search"
@@ -154,7 +154,7 @@ export function SkillsStoreSelectMultipleButtonView({
             />
             {value3}
             {value4}
-          </ReactJsxRuntime.Fragment>
+          </>
         )}
       </LeadingHiddenView>
       {plugin ? (
@@ -256,11 +256,11 @@ export function SkillsStoreSelectMultipleButtonView({
                   ) : null}
                   <span>
                     {isDisabled ? null : (
-                      <ReactJsxRuntime.Fragment>
+                      <>
                         <Trans id="TKQ7K-" />
                         {" ("}
                         {_.length})
-                      </ReactJsxRuntime.Fragment>
+                      </>
                     )}
                   </span>
                 </ThemedButton>

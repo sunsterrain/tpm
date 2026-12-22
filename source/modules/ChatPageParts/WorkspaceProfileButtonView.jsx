@@ -8,7 +8,7 @@ import { useSession } from "../Session.jsx";
 import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { UserProfileImageView } from "./UserProfileImageView.jsx";
 import { UserPanel } from "./UserPanel.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
@@ -38,7 +38,7 @@ export function WorkspaceProfileButtonView({
   return (
     <Popover className="relative flex items-center justify-center">
       {({ open }) => (
-        <ReactJsxRuntime.Fragment>
+        <>
           <PopoverButton
             aria-label={i18n._({
               id: "d8AZPW",
@@ -109,7 +109,7 @@ export function WorkspaceProfileButtonView({
               />
             </div>
           </PopoverPanel>
-        </ReactJsxRuntime.Fragment>
+        </>
       )}
     </Popover>
   );

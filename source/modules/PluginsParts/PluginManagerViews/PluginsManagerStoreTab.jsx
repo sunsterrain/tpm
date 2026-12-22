@@ -22,7 +22,7 @@ import {
   DisclosureButton,
   DisclosurePanel,
 } from "@headlessui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { PluginsListItemView } from "../PluginsListItemView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Button } from "../../components/ui/Button.jsx";
@@ -345,7 +345,7 @@ export function PluginsManagerStoreTab({
         {el.length > 0 ? (
           <Disclosure defaultOpen={true}>
             {({ open }) => (
-              <ReactJsxRuntime.Fragment>
+              <>
                 <DisclosureButton
                   data-element-id="plugins-manager-plugins-section-button"
                   className="flex w-full items-center justify-between py-2.5 pe-1 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"
@@ -379,14 +379,14 @@ export function PluginsManagerStoreTab({
                     />
                   ))}
                 </DisclosurePanel>
-              </ReactJsxRuntime.Fragment>
+              </>
             )}
           </Disclosure>
         ) : null}
         {es2.length > 0 ? (
           <Disclosure defaultOpen={true}>
             {({ open }) => (
-              <ReactJsxRuntime.Fragment>
+              <>
                 <DisclosureButton
                   data-element-id="plugins-manager-mcp-section-button"
                   className="flex w-full items-center justify-between py-2.5 pe-1 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"
@@ -420,14 +420,14 @@ export function PluginsManagerStoreTab({
                     />
                   ))}
                 </DisclosurePanel>
-              </ReactJsxRuntime.Fragment>
+              </>
             )}
           </Disclosure>
         ) : null}
         {ea2.length > 0 ? (
           <Disclosure defaultOpen={true}>
             {({ open }) => (
-              <ReactJsxRuntime.Fragment>
+              <>
                 <DisclosureButton
                   data-element-id="plugins-manager-skills-section-button"
                   className="flex w-full items-center justify-between py-2.5 pe-1 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"
@@ -461,14 +461,14 @@ export function PluginsManagerStoreTab({
                     />
                   ))}
                 </DisclosurePanel>
-              </ReactJsxRuntime.Fragment>
+              </>
             )}
           </Disclosure>
         ) : null}
         {et2.length > 0 ? (
           <Disclosure defaultOpen={true}>
             {({ open }) => (
-              <ReactJsxRuntime.Fragment>
+              <>
                 <DisclosureButton
                   data-element-id="plugins-manager-model-tools-section-button"
                   className="flex w-full items-center justify-between py-2.5 pe-1 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"
@@ -502,7 +502,7 @@ export function PluginsManagerStoreTab({
                     />
                   ))}
                 </DisclosurePanel>
-              </ReactJsxRuntime.Fragment>
+              </>
             )}
           </Disclosure>
         ) : null}

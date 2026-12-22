@@ -196,7 +196,7 @@ import "./providers/DefaultModelParametersHook.jsx";
 import "./agents/SkillArchiveUtilities.jsx";
 import "./providers/ProviderSettingsHook.jsx";
 import "lodash";
-import * as NextDynamic from "next/dynamic";
+import dynamic from "next/dynamic";
 import "next/router";
 import "prop-types";
 import "./attachments/FileAcceptMatcher.jsx";
@@ -482,46 +482,34 @@ let useKeyboardShortcuts5 = LocalState("useKeyboardShortcuts");
 import "./ChatPageParts/EnabledPlugins.jsx";
 let usePromptSettings = LocalState("usePromptSettings");
 import "./ChatPageParts/PromptCombobox.jsx";
-let LazyCanvas = (0, NextDynamic.default)(
+let LazyCanvas = dynamic(
   () => import("./Canvas.jsx").then((result) => result.CanvasApi),
   {
-    loadableGenerated: {
-      modules: [797994],
-    },
     loading: DynamicImportReloadButtonView,
   },
 );
-let LazyDocumentPreview = (0, NextDynamic.default)(
+let LazyDocumentPreview = dynamic(
   () =>
     import("./DocumentPreview.jsx").then((result) => result.DocumentPreviewApi),
   {
-    loadableGenerated: {
-      modules: [666826],
-    },
     loading: DynamicImportReloadButtonView,
   },
 );
-let LazyArtifactsPanel = (0, NextDynamic.default)(
+let LazyArtifactsPanel = dynamic(
   () =>
     import("./chat/ArtifactsPanel.jsx").then(
       (result) => result.ArtifactsPanelApi,
     ),
   {
-    loadableGenerated: {
-      modules: [56665],
-    },
     loading: DynamicImportReloadButtonView,
   },
 );
-let LazyChatFilesPanel = (0, NextDynamic.default)(
+let LazyChatFilesPanel = dynamic(
   () =>
     import("./chat/ChatFilesPanel.jsx").then(
       (result) => result.ChatFilesPanelApi,
     ),
   {
-    loadableGenerated: {
-      modules: [842934],
-    },
     loading: DynamicImportReloadButtonView,
   },
 );
@@ -909,15 +897,12 @@ import "./ChatPageParts/TextShareCopyButtonView.jsx";
 import "./ChatPageParts/handleMessagesIsHiddenToolCall.jsx";
 import "./ChatPageParts/CloudShare.jsx";
 let useUserProfiles6 = LocalState("useUserProfiles");
-let LazyShareChatHtml = (0, NextDynamic.default)(
+let LazyShareChatHtml = dynamic(
   () =>
     import("./chat/ShareChatHtml.jsx").then(
       (result) => result.ShareChatHtmlApi,
     ),
   {
-    loadableGenerated: {
-      modules: [383293],
-    },
     loading: DynamicImportReloadButtonView,
   },
 );
@@ -925,84 +910,57 @@ import "./ChatPageParts/ShareChatLink.jsx";
 import "./ChatPageParts/LandingHero.jsx";
 import "./ChatPageParts/UnsupportedBrowserDialogView.jsx";
 import "./ChatPageParts/PurchaseConfirmation.jsx";
-let LazyAgents = (0, NextDynamic.default)(
+let LazyAgents = dynamic(
   () => import("./Agents.jsx").then((result) => result.AgentsApi),
   {
-    loadableGenerated: {
-      modules: [843853],
-    },
     loading: (value) => <WorkspaceTabSkeletonView {...value} tab="agents" />,
   },
 );
-let LazyModels = (0, NextDynamic.default)(
+let LazyModels = dynamic(
   () => import("./Models.jsx").then((result) => result.ModelsApi),
   {
-    loadableGenerated: {
-      modules: [160591],
-    },
     loading: (value) => <WorkspaceTabSkeletonView {...value} tab="models" />,
   },
 );
-let LazyPlugins = (0, NextDynamic.default)(
+let LazyPlugins = dynamic(
   () => import("./Plugins.jsx").then((result) => result.PluginsApi),
   {
-    loadableGenerated: {
-      modules: [729081],
-    },
     loading: (value) => <WorkspaceTabSkeletonView {...value} tab="plugins" />,
   },
 );
-let LazyFiles = (0, NextDynamic.default)(
+let LazyFiles = dynamic(
   () => import("./Files.jsx").then((result) => result.FilesApi),
   {
-    loadableGenerated: {
-      modules: [532953],
-    },
     loading: (value) => <WorkspaceTabSkeletonView {...value} tab="files" />,
   },
 );
-let LazyMemories = (0, NextDynamic.default)(
+let LazyMemories = dynamic(
   () => import("./Memories.jsx").then((result) => result.MemoriesApi),
   {
-    loadableGenerated: {
-      modules: [891765],
-    },
     loading: (value) => <WorkspaceTabSkeletonView {...value} tab="memories" />,
   },
 );
-let LazyTeams = (0, NextDynamic.default)(
+let LazyTeams = dynamic(
   () => import("./Teams.jsx").then((result) => result.TeamsApi),
   {
-    loadableGenerated: {
-      modules: [103047],
-    },
     loading: (value) => <WorkspaceTabSkeletonView {...value} tab="teams" />,
   },
 );
-let LazyTestPanel = (0, NextDynamic.default)(
+let LazyTestPanel = dynamic(
   () => import("./TestPanel.jsx").then((result) => result.TestPanelApi),
   {
-    loadableGenerated: {
-      modules: [269022],
-    },
     loading: (value) => <WorkspaceTabSkeletonView {...value} tab="test" />,
   },
 );
-let LazySettingsPanel = (0, NextDynamic.default)(
+let LazySettingsPanel = dynamic(
   () => import("./SettingsPanel.jsx").then((result) => result.SettingsPanelApi),
   {
-    loadableGenerated: {
-      modules: [147615],
-    },
     loading: (value) => <WorkspaceTabSkeletonView {...value} tab="settings" />,
   },
 );
-let LazySettings = (0, NextDynamic.default)(
+let LazySettings = dynamic(
   () => import("./Settings.jsx").then((result) => result.SettingsApi),
   {
-    loadableGenerated: {
-      modules: [642877],
-    },
     loading: (value) => <WorkspaceTabSkeletonView {...value} tab="prompts" />,
   },
 );

@@ -4,7 +4,7 @@ import { CheckCircleFilledIcon } from "../icons/CheckCircleFilledIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
 import { ModularGridIcon } from "../icons/ModularGridIcon.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import { PluginIcon } from "../plugins/PluginIcon.jsx";
 import { WarningIcon } from "../icons/ReactIconsMediumPack.jsx";
@@ -437,7 +437,7 @@ function ArtifactCards({ cards, title }) {
                 </AttachmentBlobUrlHook>
               </div>
             ) : (
-              <ReactJsxRuntime.Fragment>
+              <>
                 {item.icon ? (
                   <img src={item.icon} className="w-8 h-8 m-0 rounded-md" />
                 ) : null}
@@ -449,7 +449,7 @@ function ArtifactCards({ cards, title }) {
                     {item.description}
                   </Stack>
                 </Stack>
-              </ReactJsxRuntime.Fragment>
+              </>
             );
           text =
             item.type === "image" || item.type === "tm_image_file"

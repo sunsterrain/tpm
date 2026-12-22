@@ -1,5 +1,5 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { captureException } from "@sentry/browser";
@@ -278,7 +278,7 @@ function McpConnectorDialog({ connectionID }) {
       }
     };
   return (
-    <ReactJsxRuntime.Fragment>
+    <>
       {found ? (
         <Stack mt="4">
           {flag ? (
@@ -339,7 +339,7 @@ function McpConnectorDialog({ connectionID }) {
         onSelect={handleSelect}
         currentConnectorID={found?.connectorID}
       />
-    </ReactJsxRuntime.Fragment>
+    </>
   );
 }
 export { ChatUtilitiesApi, LoadingSpinnerApi };

@@ -6,7 +6,7 @@ import { StarFilledIcon } from "./icons/StarFilledIcon.jsx";
 import { TagIcon } from "./icons/TagIcon.jsx";
 import { ChatbotIcon } from "./icons/ChatbotIcon.jsx";
 import { AddPromptButton } from "./SettingsViews/AddPromptButton.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import * as LinguiReactPackage from "@lingui/react";
 const LinguiReactImport = {
   T: LinguiReactPackage["I18nProvider"],
@@ -130,7 +130,7 @@ let promptEditorExamples = [
           }}
         />
       </span>,
-      <ReactJsxRuntime.Fragment>
+      <>
         <LinguiReact.O id="frYjym" />
         <Text
           mt="2"
@@ -147,7 +147,7 @@ let promptEditorExamples = [
             <LinguiReact.O id="Bl_oSd" />
           </span>
         </Text>
-      </ReactJsxRuntime.Fragment>,
+      </>,
     ],
   },
   {
@@ -156,15 +156,15 @@ let promptEditorExamples = [
       id: "BaiIe5",
     },
     content: [
-      <ReactJsxRuntime.Fragment>
+      <>
         <LinguiReact.O
           id="xZQmAy"
           components={{
             0: <Text tone="success" />,
           }}
         />
-      </ReactJsxRuntime.Fragment>,
-      <ReactJsxRuntime.Fragment>
+      </>,
+      <>
         <LinguiReact.O id="frYjym" />
         <Text
           mt="2"
@@ -175,8 +175,8 @@ let promptEditorExamples = [
         >
           <LinguiReact.O id="nsvL1-" />
         </Text>
-      </ReactJsxRuntime.Fragment>,
-      <ReactJsxRuntime.Fragment>
+      </>,
+      <>
         <LinguiReact.O id="pj8DgC" />
         <Text
           mt="2"
@@ -193,7 +193,7 @@ let promptEditorExamples = [
             <LinguiReact.O id="Kl0972" />
           </span>
         </Text>
-      </ReactJsxRuntime.Fragment>,
+      </>,
     ],
   },
   {
@@ -202,7 +202,7 @@ let promptEditorExamples = [
       id: "y-RYZ1",
     },
     content: [
-      <ReactJsxRuntime.Fragment>
+      <>
         <span>
           <LinguiReact.O id="KNAO8j" />
         </span>
@@ -237,8 +237,8 @@ let promptEditorExamples = [
             />
           </Text>
         </Text>
-      </ReactJsxRuntime.Fragment>,
-      <ReactJsxRuntime.Fragment>
+      </>,
+      <>
         <span>
           <LinguiReact.O id="LUtQ1M" />
         </span>
@@ -273,7 +273,7 @@ let promptEditorExamples = [
             />
           </Text>
         </Text>
-      </ReactJsxRuntime.Fragment>,
+      </>,
     ],
   },
 ];

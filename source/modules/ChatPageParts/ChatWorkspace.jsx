@@ -56,7 +56,7 @@ import "react";
 import "next/router";
 import { PageMetadata } from "./PageMetadata.jsx";
 import { MfaRequired } from "./MfaRequired.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { LoginPageBgView } from "./LoginPageBgView.jsx";
 import { InitialContextErrorDialogView } from "./InitialContextErrorDialogView.jsx";
 import "./Navigation.jsx";
@@ -449,7 +449,7 @@ export function ChatWorkspace({ fatalError = false }) {
       />
     </div>
   ) : hostConfig.loginRequired ? (
-    <ReactJsxRuntime.Fragment>
+    <>
       <div className="custom-theme">
         <PageMetadata hostConfig={hostConfig} />
         <LoginPageBgView hostConfig={hostConfig} />
@@ -461,7 +461,7 @@ export function ChatWorkspace({ fatalError = false }) {
           }}
         />
       ) : null}
-    </ReactJsxRuntime.Fragment>
+    </>
   ) : (
     <ChatRuntimeContextProvider value={handleExportChatsResult.value37}>
       <InitialContextErrorDialogView
@@ -679,7 +679,7 @@ export function ChatWorkspace({ fatalError = false }) {
       >
         <Stack textAlign="center">
           {state4 ? (
-            <ReactJsxRuntime.Fragment>
+            <>
               <Stack textSize="xl" weight="semibold" mb="4" textAlign="center">
                 <Trans id="jlkjMY" />
               </Stack>
@@ -704,9 +704,9 @@ export function ChatWorkspace({ fatalError = false }) {
                   <Trans id="yz7wBu" />
                 </ThemedButton>
               </Stack>
-            </ReactJsxRuntime.Fragment>
+            </>
           ) : (
-            <ReactJsxRuntime.Fragment>
+            <>
               <Stack
                 textSize="xl"
                 weight="semibold"
@@ -730,7 +730,7 @@ export function ChatWorkspace({ fatalError = false }) {
                   }}
                 />
               </div>
-            </ReactJsxRuntime.Fragment>
+            </>
           )}
         </Stack>
       </AppDialog>
@@ -922,7 +922,7 @@ export function ChatWorkspace({ fatalError = false }) {
       ) : null}
       <TipSlot>
         {({ requestShowTip }) => (
-          <ReactJsxRuntime.Fragment>
+          <>
             <ReviewWidget requestShowTip={requestShowTip} />
             <MobileAppTipDismissButtonView requestShowTip={requestShowTip} />
             <CloudUserIDHasSentFirstMessageView
@@ -932,7 +932,7 @@ export function ChatWorkspace({ fatalError = false }) {
               isInCheckout={false}
               requestShowTip={requestShowTip}
             />
-          </ReactJsxRuntime.Fragment>
+          </>
         )}
       </TipSlot>
     </ChatRuntimeContextProvider>

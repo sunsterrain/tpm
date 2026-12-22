@@ -10,7 +10,7 @@ import { uuidv4 } from "../../state/UuidUtilities.jsx";
 import { TrainingDataFileUploader } from "../../attachments/TrainingDataFileUploader.jsx";
 import { Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { AmberNotice } from "../../components/common/AmberNotice.jsx";
@@ -299,7 +299,7 @@ export function AgentMemory({
                 return callback(dynamicContextEndpoints.length);
             },
             children: (
-              <ReactJsxRuntime.Fragment>
+              <>
                 <div>
                   {showOrgUserVisibilityLabel ? (
                     <OrangeNote>
@@ -313,7 +313,7 @@ export function AgentMemory({
                   isUpdating={isUpdating}
                   isOrgAdmin={isOrgAdmin}
                 />
-              </ReactJsxRuntime.Fragment>
+              </>
             ),
           })
         : null}
@@ -326,7 +326,7 @@ export function AgentMemory({
           if (J10?.length > 0) return callback(J10.length);
         },
         children: (
-          <ReactJsxRuntime.Fragment>
+          <>
             <GrayCaptionBlock>
               <Trans id="o_o9PY" />
               {showOrgUserVisibilityLabel ? (
@@ -452,7 +452,7 @@ export function AgentMemory({
                 </span>
               </Button>
             </div>
-          </ReactJsxRuntime.Fragment>
+          </>
         ),
       })}
     </Stack>

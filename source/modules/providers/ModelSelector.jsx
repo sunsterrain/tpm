@@ -1,5 +1,5 @@
 import { CheckIcon } from "../icons/CheckIcon.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import {
   Combobox,
   ComboboxButton,
@@ -149,7 +149,7 @@ function ModelSelector({
               key={item.id}
             >
               {({ selected, focus }) => (
-                <ReactJsxRuntime.Fragment>
+                <>
                   <span
                     className={callback(
                       focus ? "bg-slate-900/10 dark:bg-white/20" : "",
@@ -177,7 +177,7 @@ function ModelSelector({
                       <CheckIcon className="h-5 w-5" aria-hidden="true" />
                     </span>
                   ) : null}
-                </ReactJsxRuntime.Fragment>
+                </>
               )}
             </ComboboxOption>
           ))}

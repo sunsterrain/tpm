@@ -6,8 +6,8 @@ import { SrcView } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import { PluginIcon } from "../plugins/PluginIcon.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import { useLingui } from "@lingui/react";
-import * as Classnames from "classnames";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import classNames from "classnames";
+import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export function MessageUserAvatarButtonView({
@@ -36,7 +36,7 @@ export function MessageUserAvatarButtonView({
         data-element-id="message-user-avatar-button"
         type="button"
         onClick={onUserProfileClick}
-        className={(0, Classnames.default)(
+        className={classNames(
           "bg-gray-200 text-gray-500 hover:bg-gray-300 focus-visible:outline-slate-500 w-8 h-8 rounded-full flex-none flex items-center justify-center hover:text-slate-900 dark:hover:text-white dark:hover:bg-white/20 dark:active:bg-white/25 hover:bg-slate-900/20 group active:bg-slate-900/25 overflow-hidden transition-all",
           onUserProfileClick ? "" : "pointer-events-none",
         )}
@@ -50,20 +50,20 @@ export function MessageUserAvatarButtonView({
             })}
           />
         ) : (
-          <ReactJsxRuntime.Fragment>
+          <>
             <UserFilledIcon
-              className={(0, Classnames.default)(
+              className={classNames(
                 "w-4 h-4 inline-block",
                 onUserProfileClick ? "group-hover:hidden" : "",
               )}
             />
             <ImageIcon
-              className={(0, Classnames.default)(
+              className={classNames(
                 "w-4 h-4 hidden",
                 onUserProfileClick ? "group-hover:inline-block" : "",
               )}
             />
-          </ReactJsxRuntime.Fragment>
+          </>
         )}
         {avatarURL !== undefined ? (
           <Stack

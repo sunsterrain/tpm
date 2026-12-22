@@ -1,5 +1,5 @@
 import { CopyContentButton } from "../ui/CopyContentButton.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Highlight } from "../ChatPage.jsx";
 import { ImageContentBlock } from "../chat/ImageContentBlock.jsx";
 import { Trans } from "@lingui/react";
@@ -28,7 +28,7 @@ export function InputLanguageView({ input: input2, language }) {
         ) : null}
         <dl className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4 gap-y-2">
           {items2.length ? (
-            <ReactJsxRuntime.Fragment>
+            <>
               <dt className={text2}>
                 <Trans id="sER-bs" />
               </dt>
@@ -41,10 +41,10 @@ export function InputLanguageView({ input: input2, language }) {
                   />
                 ))}
               </dd>
-            </ReactJsxRuntime.Fragment>
+            </>
           ) : null}
           {items.length ? (
-            <ReactJsxRuntime.Fragment>
+            <>
               <dt className={text2}>
                 {language === "python" ? (
                   <Trans id="IzOaIb" />
@@ -62,17 +62,17 @@ export function InputLanguageView({ input: input2, language }) {
                   </code>
                 ))}
               </dd>
-            </ReactJsxRuntime.Fragment>
+            </>
           ) : null}
           {typeof input2.session_id == "string" && input2.session_id ? (
-            <ReactJsxRuntime.Fragment>
+            <>
               <dt className={text2}>
                 <Trans id="CqO9qC" />
               </dt>
               <dd className="min-w-0 break-all font-mono text-gray-700 dark:text-gray-200">
                 {input2.session_id}
               </dd>
-            </ReactJsxRuntime.Fragment>
+            </>
           ) : null}
         </dl>
       </Stack>

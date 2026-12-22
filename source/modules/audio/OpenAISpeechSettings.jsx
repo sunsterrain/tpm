@@ -1,6 +1,6 @@
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Trans } from "@lingui/react";
-import * as LodashCapitalize from "lodash/capitalize";
+import capitalize from "lodash/capitalize";
 import { LocalState } from "../LocalState.jsx";
 import { OPENAI_SPEECH_VOICES } from "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
@@ -45,7 +45,7 @@ function OpenAISpeechSettings({
         >
           {OPENAI_SPEECH_VOICES.map((item) => (
             <option value={item} className="capitalize" key={item}>
-              {(0, LodashCapitalize.default)(item)}
+              {capitalize(item)}
             </option>
           ))}
         </Field>
@@ -66,7 +66,7 @@ function OpenAISpeechSettings({
         )}
       </Stack>
       {showAdvanced ? (
-        <ReactJsxRuntime.Fragment>
+        <>
           <Stack space="2">
             <FieldLabel weight="semibold" fixed>
               <Trans id="hDkkvu" />
@@ -151,7 +151,7 @@ function OpenAISpeechSettings({
               </Stack>
             </Stack>
           </Stack>
-        </ReactJsxRuntime.Fragment>
+        </>
       ) : null}
     </Stack>
   );

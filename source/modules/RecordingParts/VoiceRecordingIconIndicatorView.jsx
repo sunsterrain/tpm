@@ -9,7 +9,7 @@ import {
 } from "../icons/ReactIconsLargeSolidPack.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export function VoiceRecordingIconIndicatorView({
@@ -153,7 +153,7 @@ export function VoiceRecordingIconIndicatorView({
           ) : null}
           <Stack layout="row" align="center" justify="center" gap="2">
             {flag ? (
-              <ReactJsxRuntime.Fragment>
+              <>
                 <Button
                   data-element-id="finish-voice-record-button"
                   variant="danger"
@@ -193,7 +193,7 @@ export function VoiceRecordingIconIndicatorView({
                     <Trans id="dEgA5A" />
                   </span>
                 </Button>
-              </ReactJsxRuntime.Fragment>
+              </>
             ) : (
               <Stack textAlign="center" my="2">
                 <Button

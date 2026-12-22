@@ -30,7 +30,7 @@ import {
   DisclosurePanel,
 } from "@headlessui/react";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export const ChatFilterSort = ({
@@ -87,7 +87,7 @@ export const ChatFilterSort = ({
   return (
     <Popover className="relative">
       {({ open, close }) => (
-        <ReactJsxRuntime.Fragment>
+        <>
           <PopoverButton
             data-element-id="chat-filter-sort-button"
             onClick={() => {
@@ -177,7 +177,7 @@ export const ChatFilterSort = ({
                       {items2.length > 0 ? (
                         <Disclosure defaultOpen={true}>
                           {({ open: open2 }) => (
-                            <ReactJsxRuntime.Fragment>
+                            <>
                               <DisclosureButton
                                 data-element-id="chat-filter-models-toggle"
                                 className={chatFilterSectionHeaderClasses}
@@ -231,14 +231,14 @@ export const ChatFilterSort = ({
                                   );
                                 })}
                               </DisclosurePanel>
-                            </ReactJsxRuntime.Fragment>
+                            </>
                           )}
                         </Disclosure>
                       ) : null}
                       {items.length > 0 ? (
                         <Disclosure defaultOpen={true}>
                           {({ open: open2 }) => (
-                            <ReactJsxRuntime.Fragment>
+                            <>
                               <DisclosureButton
                                 data-element-id="chat-filter-tags-toggle"
                                 className={chatFilterSectionHeaderClasses}
@@ -299,7 +299,7 @@ export const ChatFilterSort = ({
                                   );
                                 })}
                               </DisclosurePanel>
-                            </ReactJsxRuntime.Fragment>
+                            </>
                           )}
                         </Disclosure>
                       ) : null}
@@ -405,7 +405,7 @@ export const ChatFilterSort = ({
               </Stack>
             </PopoverPanel>
           </Transition>
-        </ReactJsxRuntime.Fragment>
+        </>
       )}
     </Popover>
   );

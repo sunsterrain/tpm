@@ -5,7 +5,7 @@ import { ClipboardIcon } from "../icons/ClipboardIcon.jsx";
 import { DownloadIcon } from "../icons/DownloadIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { DialogSectionHeading } from "../ui/DialogSectionHeading.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import {
@@ -342,7 +342,7 @@ function MfaRecoveryCodesSetupPanel({
           </Stack>
         </Stack>
       ) : (
-        <ReactJsxRuntime.Fragment>
+        <>
           <Stack
             layout="column"
             align="center"
@@ -456,7 +456,7 @@ function MfaRecoveryCodesSetupPanel({
               key={state2?.secret || "loading"}
             />
           </Stack>
-        </ReactJsxRuntime.Fragment>
+        </>
       )}
     </Stack>
   );

@@ -23,7 +23,7 @@ import { DateTimeFormatting } from "../i18n/DateTimeFormatting.jsx";
 import { useSession } from "../Session.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Button } from "../components/ui/Button.jsx";
@@ -482,7 +482,7 @@ export function CloudSyncSettings({
                         )}
                       >
                         {storageBreakdown ? (
-                          <ReactJsxRuntime.Fragment>
+                          <>
                             <span>{LocalizedFileSizeFormatter(value3)}</span>
                             {cloudUser?.orgID ? null : (
                               <Text
@@ -500,7 +500,7 @@ export function CloudSyncSettings({
                                   : value2.format(0)}
                               </Text>
                             )}
-                          </ReactJsxRuntime.Fragment>
+                          </>
                         ) : null}
                         <ChevronRightIcon className="w-3.5 h-3.5 shrink-0" />
                       </Text>

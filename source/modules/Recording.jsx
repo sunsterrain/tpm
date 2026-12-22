@@ -1,6 +1,6 @@
 import { LabeledToggleSwitch } from "./ui/LabeledToggleSwitch.jsx";
 import { MountEffectHook } from "./ui/MountEffectHook.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as React from "react";
@@ -249,7 +249,7 @@ function Recording({
         />
       </Stack>
       {showRecord ? (
-        <ReactJsxRuntime.Fragment>
+        <>
           {[
             speechRecognitionProviders.OPENAI_WHISPER,
             speechRecognitionProviders.GROQ_WHISPER,
@@ -269,7 +269,7 @@ function Recording({
               onCancel={onCancel}
             />
           ) : null}
-        </ReactJsxRuntime.Fragment>
+        </>
       ) : null}
     </Stack>
   );

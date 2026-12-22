@@ -5,7 +5,7 @@ import { joinClassNames } from "../ChatUtilities.jsx";
 import { FOLLOW_APP_THEME } from "../state/ApplicationConstants.jsx";
 import { SidebarThemeHook } from "../state/SidebarThemeHook.jsx";
 import { i18n } from "@lingui/core";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 export function createSidebarChatItem() {
   return React.memo(function ({
@@ -83,7 +83,7 @@ export function createSidebarChatItem() {
               id: "PagRX_",
             });
     return (
-      <ReactJsxRuntime.Fragment>
+      <>
         <Stack
           data-element-id="sidebar-chat-item"
           data-element-key={chat.id}
@@ -140,7 +140,7 @@ export function createSidebarChatItem() {
             highlightedPreview={highlightedPreview}
           />
         </Stack>
-      </ReactJsxRuntime.Fragment>
+      </>
     );
   });
 }

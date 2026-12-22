@@ -3,7 +3,7 @@ import { usePluginOAuthTokens, messageLkE00_ } from "../MessageContent.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Text } from "../components/ui/Text.jsx";
 export function PluginOauthDisconnectButtonView({ plugin }) {
   let { i18n, _: _ } = useLingui(),
@@ -81,7 +81,7 @@ export function PluginOauthDisconnectButtonView({ plugin }) {
     })();
   }, [pluginOAuthTokens, plugin]),
   flag) ? (
-    <ReactJsxRuntime.Fragment>
+    <>
       (
       <ConfirmationButton
         data-element-id="plugin-oauth-disconnect-button"
@@ -104,6 +104,6 @@ export function PluginOauthDisconnectButtonView({ plugin }) {
         <Trans id="-K0AvT" />
       </ConfirmationButton>
       )
-    </ReactJsxRuntime.Fragment>
+    </>
   ) : null;
 }

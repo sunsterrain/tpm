@@ -1,5 +1,5 @@
 import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import { joinClassNames } from "../ChatUtilities.jsx";
@@ -120,7 +120,7 @@ function McpToolsList({
                         </button>
                       </Stack>
                     ) : (
-                      <ReactJsxRuntime.Fragment>
+                      <>
                         <Text
                           as="p"
                           tone="body"
@@ -147,7 +147,7 @@ function McpToolsList({
                             <Trans id="6lGV3K" />
                           </button>
                         )}
-                      </ReactJsxRuntime.Fragment>
+                      </>
                     )}
                   </Stack>
                 )}

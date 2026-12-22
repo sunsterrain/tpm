@@ -28,7 +28,7 @@ import { isChatFeatureEnabled, joinClassNames } from "../ChatUtilities.jsx";
 import { TextDirectionHook } from "../i18n/TextDirectionHook.jsx";
 import { useLingui } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { ChatBubbleIcon } from "./ChatBubbleIcon.jsx";
 import { ChangelogButton } from "./ChangelogButton.jsx";
 import { WorkspaceProfileButtonView } from "./WorkspaceProfileButtonView.jsx";
@@ -82,52 +82,55 @@ export function WorkspaceBar({
       hidden,
       className,
       iconClassName,
-    }) => (
-      <Button
-        data-element-id={elementID}
-        data-tooltip-id="global"
-        data-tooltip-content={expandedMode ? undefined : label2}
-        data-tooltip-place={inlineEndPlace}
-        aria-label={expandedMode ? undefined : label2}
-        transition="colors"
-        cursor="default"
-        noShrink
-        className={joinClassNames(
-          "focus:outline-0",
-          className,
-          value === "always-dark"
-            ? active
-              ? "text-white bg-white/20"
-              : "text-white/70 sm:hover:bg-white/20"
-            : active
-              ? "text-slate-900 bg-slate-900/20 dark:text-white dark:bg-white/20"
-              : "text-slate-900/70 sm:hover:bg-slate-900/20 dark:text-white/70 sm:dark:hover:bg-white/20",
-          expandedMode
-            ? "inline-flex rounded-xl px-0.5 py-1.5 flex-col justify-start items-center gap-1 md:gap-1.5 flex-1 md:flex-none md:w-full min-w-[62px] md:min-w-0 h-12 md:min-h-[50px] md:h-fit"
-            : "flex rounded-[10px] w-9 h-9 items-center justify-center",
-          hidden ? "hidden" : "",
-        )}
-        onClick={onClick}
-      >
-        {(0, ReactJsxRuntime.jsx)((active && activeIcon) || icon2, {
-          className: joinClassNames(
-            iconClassName || (expandedMode ? "w-4 h-4" : "w-[18px] h-[18px]"),
-            "flex-shrink-0",
-          ),
-        })}
-        {expandedMode ? (
-          <span
+    }) => {
+      const Icon = (active && activeIcon) || icon2;
+      return (
+        <Button
+          data-element-id={elementID}
+          data-tooltip-id="global"
+          data-tooltip-content={expandedMode ? undefined : label2}
+          data-tooltip-place={inlineEndPlace}
+          aria-label={expandedMode ? undefined : label2}
+          transition="colors"
+          cursor="default"
+          noShrink
+          className={joinClassNames(
+            "focus:outline-0",
+            className,
+            value === "always-dark"
+              ? active
+                ? "text-white bg-white/20"
+                : "text-white/70 sm:hover:bg-white/20"
+              : active
+                ? "text-slate-900 bg-slate-900/20 dark:text-white dark:bg-white/20"
+                : "text-slate-900/70 sm:hover:bg-slate-900/20 dark:text-white/70 sm:dark:hover:bg-white/20",
+            expandedMode
+              ? "inline-flex rounded-xl px-0.5 py-1.5 flex-col justify-start items-center gap-1 md:gap-1.5 flex-1 md:flex-none md:w-full min-w-[62px] md:min-w-0 h-12 md:min-h-[50px] md:h-fit"
+              : "flex rounded-[10px] w-9 h-9 items-center justify-center",
+            hidden ? "hidden" : "",
+          )}
+          onClick={onClick}
+        >
+          <Icon
             className={joinClassNames(
-              active ? "font-semibold" : "font-normal",
-              workspaceTabTextOverride[elementID] || "text-xs",
-              "mx-auto shrink-0 self-stretch text-center leading-4 whitespace-nowrap overflow-hidden text-ellipsis w-full md:w-[58px]",
+              iconClassName || (expandedMode ? "w-4 h-4" : "w-[18px] h-[18px]"),
+              "flex-shrink-0",
             )}
-          >
-            {label2}
-          </span>
-        ) : null}
-      </Button>
-    );
+          />
+          {expandedMode ? (
+            <span
+              className={joinClassNames(
+                active ? "font-semibold" : "font-normal",
+                workspaceTabTextOverride[elementID] || "text-xs",
+                "mx-auto shrink-0 self-stretch text-center leading-4 whitespace-nowrap overflow-hidden text-ellipsis w-full md:w-[58px]",
+              )}
+            >
+              {label2}
+            </span>
+          ) : null}
+        </Button>
+      );
+    };
   return (
     <div
       data-element-id="workspace-bar"

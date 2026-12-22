@@ -1,7 +1,7 @@
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { Trans } from "@lingui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { LabeledToggleSwitch } from "../../ui/LabeledToggleSwitch.jsx";
 import { StartBorderedBlock } from "../../components/common/StartBorderedBlock.jsx";
 import { ModelParametersEditor } from "../../providers/ModelParametersEditor.jsx";
@@ -50,7 +50,7 @@ export function AgentEditorStack({
             );
         },
         children: (
-          <ReactJsxRuntime.Fragment>
+          <>
             <AgentsEditorAssignModelCheckbox
               _={_}
               enabled2={enabled2}
@@ -85,7 +85,7 @@ export function AgentEditorStack({
                 ) : null}
               </Stack>
             ) : null}
-          </ReactJsxRuntime.Fragment>
+          </>
         ),
       })}
     </Stack>

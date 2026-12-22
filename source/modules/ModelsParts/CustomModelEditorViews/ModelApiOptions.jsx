@@ -10,6 +10,7 @@ import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
+import { RequiredLabel } from "../../components/common/RequiredLabel.jsx";
 export function ModelApiOptions({
   eg: eg2,
   eM: eM2,
@@ -29,9 +30,9 @@ export function ModelApiOptions({
   return (
     <Stack space="5">
       <div>
-        <label className={formLabelClasses}>
-          <Trans id="KHn76P" /> <Text tone="error">*</Text>
-        </label>
+        <RequiredLabel className={formLabelClasses}>
+          <Trans id="KHn76P" />
+        </RequiredLabel>
         <select
           data-element-id="custom-model-api-type-select"
           className={modelInputClasses}

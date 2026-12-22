@@ -1,5 +1,5 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import { useFileUploader } from "../ModelResponse.jsx";
 import * as React from "react";
@@ -145,7 +145,7 @@ function ImageUploader({
       }
     };
   return (
-    <ReactJsxRuntime.Fragment>
+    <>
       <Button
         data-element-id="image-upload-button"
         type="button"
@@ -165,19 +165,19 @@ function ImageUploader({
         disabled={isDisabled || disabled}
       >
         {isDisabled ? (
-          <ReactJsxRuntime.Fragment>
+          <>
             <LoadingSpinner />
             <span>
               <Trans id="GxkJXS" />
             </span>
-          </ReactJsxRuntime.Fragment>
+          </>
         ) : (
-          <ReactJsxRuntime.Fragment>
+          <>
             <UploadIcon className="w-5 h-5" />
             <span>
               <Trans id="6MxxvO" />
             </span>
-          </ReactJsxRuntime.Fragment>
+          </>
         )}
       </Button>
       <HiddenInput
@@ -189,7 +189,7 @@ function ImageUploader({
         accept="image/jpeg,image/jpg,image/png,image/gif,image/webp"
         multiple={false}
       />
-    </ReactJsxRuntime.Fragment>
+    </>
   );
 }
 export { UploadIcon };

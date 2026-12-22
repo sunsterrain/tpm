@@ -12,7 +12,7 @@ import {
   createLimitRule,
 } from "../providers/UsageLimitUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
@@ -103,7 +103,7 @@ export function AdminLimitsRuleItemView({
             />
           </label>
           {item.limitCheckIn === LIMIT_CHECK_IN.PERIOD ? (
-            <ReactJsxRuntime.Fragment>
+            <>
               <Text scale="sm" className="text-slate-600">
                 <Trans id="m8lilg" />
               </Text>
@@ -174,7 +174,7 @@ export function AdminLimitsRuleItemView({
                   }))}
                 />
               </FieldLabel>
-            </ReactJsxRuntime.Fragment>
+            </>
           ) : null}
           <Button
             data-element-id="admin-limits-rule-remove-button"

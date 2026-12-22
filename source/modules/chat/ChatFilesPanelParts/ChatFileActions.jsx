@@ -32,7 +32,7 @@ import { i18n } from "@lingui/core";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Text } from "../../components/ui/Text.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { CoverImage } from "../../components/common/CoverImage.jsx";
@@ -181,7 +181,7 @@ export function ChatFileActions({
         onKeyDown={(event) => event.stopPropagation()}
       >
         {({ close }) => (
-          <ReactJsxRuntime.Fragment>
+          <>
             <MenuButton
               data-element-id="chat-files-actions-menu-button"
               aria-label={i18n._({
@@ -243,7 +243,7 @@ export function ChatFileActions({
                 </ConfirmationButton>
               ) : null}
             </MenuItems>
-          </ReactJsxRuntime.Fragment>
+          </>
         )}
       </Menu>
     ),
@@ -502,7 +502,7 @@ export function ChatFileActions({
                 </Stack>
               )}
               {item.internal ? null : (
-                <ReactJsxRuntime.Fragment>
+                <>
                   <div className="absolute top-1.5 end-1.5 w-6 h-6 rounded-md bg-white/90 dark:bg-black/60 flex items-center justify-center">
                     {callback3(item)}
                   </div>
@@ -515,7 +515,7 @@ export function ChatFileActions({
                       "text-white hover:bg-white/20 active:bg-white/30 shrink-0",
                     )}
                   </div>
-                </ReactJsxRuntime.Fragment>
+                </>
               )}
             </Stack>
           ))}

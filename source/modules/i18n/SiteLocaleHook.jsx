@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react";
-import * as NextRouter from "next/router";
+import { useRouter } from "next/router";
 import * as React from "react";
 import LocalizedRouteUtilities from "./LocalizedRouteUtilities.jsx";
 import { resolveStoredLocale, syncSiteLocaleCookie } from "../LocaleCookie.jsx";
@@ -7,7 +7,7 @@ import SiteLocaleAndPathUtilities from "./SiteLocaleAndPathUtilities.jsx";
 import "react/jsx-runtime";
 import SpriteSheetManifest from "../data/SpriteSheetManifest.jsx";
 function SiteLocaleHook() {
-  let value = (0, NextRouter.useRouter)(),
+  let value = useRouter(),
     value2 = (0, SiteLocaleAndPathUtilities.getSiteLocaleFromPath)(
       value.asPath,
     ),

@@ -1,7 +1,7 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { SecretInput } from "../ui/SecretInput.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import { ToolboxApi as ToolboxApiImport } from "../Toolbox.jsx";
@@ -72,7 +72,7 @@ function PluginUserSettingsForm({
               ) : null}
             </div>
             {showInput ? (
-              <ReactJsxRuntime.Fragment>
+              <>
                 {item.type === "enum" ? (
                   <Field
                     as="select"
@@ -139,7 +139,7 @@ function PluginUserSettingsForm({
                     }}
                   />
                 )}
-              </ReactJsxRuntime.Fragment>
+              </>
             ) : null}
           </Stack>
         ))}

@@ -9,7 +9,7 @@ const ReactHotToastImport = {
   U: ReactHotToastPackage["toast"],
 };
 import { uuidv4 } from "../state/UuidUtilities.jsx";
-import * as NextRouter from "next/router";
+import { useRouter } from "next/router";
 import { AppDialog } from "../Dialog.jsx";
 import { getApiOrigin } from "../ChatUtilities.jsx";
 import JsCookieJsCookie from "js-cookie";
@@ -36,7 +36,7 @@ function PluginImportDialog({
   let [isDisabled, setIsDisabled] = React.useState(false),
     [state, setState] = React.useState(null),
     [state2, setState2] = React.useState(null),
-    _ = (0, NextRouter.useRouter)(),
+    _ = useRouter(),
     [value, callback] = InstalledPluginsHook(null),
     { i18n } = useLingui(),
     chatRuntimeContext = useChatRuntimeContext(),

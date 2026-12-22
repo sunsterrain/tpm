@@ -1,11 +1,11 @@
 import { SidebarThemeHook } from "../../state/SidebarThemeHook.jsx";
 import { FOLLOW_APP_THEME } from "../../state/ApplicationConstants.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { joinClassNames } from "../../ChatUtilities.jsx";
 export function DepthView({ depth = 0 }) {
   let [value] = SidebarThemeHook(FOLLOW_APP_THEME);
   return (
-    <ReactJsxRuntime.Fragment>
+    <>
       {Array.from({
         length: depth,
       }).map((item, index) => (
@@ -22,6 +22,6 @@ export function DepthView({ depth = 0 }) {
           key={index}
         />
       ))}
-    </ReactJsxRuntime.Fragment>
+    </>
   );
 }

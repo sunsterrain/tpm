@@ -16,7 +16,7 @@ import * as React from "react";
 import { CloudShare } from "./CloudShare.jsx";
 import { TextShareCopyButtonView } from "./TextShareCopyButtonView.jsx";
 import { ShareFineTuneCopyButtonView } from "./ShareFineTuneCopyButtonView.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
@@ -272,7 +272,7 @@ export function ShareChatLink({
                 <Trans id="5zYChD" />
               </div>
               {!IS_TYPINGMIND_MAC_APP && (
-                <ReactJsxRuntime.Fragment>
+                <>
                   <Stack layout="row" align="center" justify="end">
                     <Button
                       data-element-id="share-chat-print-button"
@@ -296,7 +296,7 @@ export function ShareChatLink({
                   <div>
                     <Trans id="8AUk5H" />
                   </div>
-                </ReactJsxRuntime.Fragment>
+                </>
               )}
             </ResponsiveGrid>
           </Stack>

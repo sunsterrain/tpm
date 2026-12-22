@@ -1,15 +1,15 @@
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 export function createCustomerReviews() {
   return [
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>This is the best ChatGPT client and I tested so many!</b>
           <p>
             So much better than the OpenAI user interface. Added my gpt4 API to
             bypass the 25 message cap PLUS have a better user experience.
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Mirel Vasile",
@@ -22,7 +22,7 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>My go-to ChatGPT client.</b>
           <p>
             I have entirely switched to TypingMind from the normal ChatGPT
@@ -36,7 +36,7 @@ export function createCustomerReviews() {
             You can put chats in folders, search them, switch between all sorts
             of models... it's awesome.
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Thomas Frank",
@@ -48,7 +48,7 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>It's incredibly powerful and flexible.</b>
           <p>
             It allows me to centralize all my interactions with the different
@@ -61,7 +61,7 @@ export function createCustomerReviews() {
             different LLMs and every one of them that follows my advice loves
             using it. [...]
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Graydon T.",
@@ -74,7 +74,7 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <p>
             {"It's been very "}
             <b>cost effective to pay by token</b>
@@ -87,7 +87,7 @@ export function createCustomerReviews() {
             different models, e.g. GPT-4-Turbo, Claud3 Opus and Gemini. It's
             very easy to set up.
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Niels P.",
@@ -100,7 +100,7 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>Our team uses it every day!</b>
           <p>
             We started using typing mind when it was giving out team licenses
@@ -111,7 +111,7 @@ export function createCustomerReviews() {
             quite disappointed if it went away.
           </p>
           <p>10/10 would recommend to anyone .</p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Shavin Peiris",
@@ -123,7 +123,7 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>One of the best purchases of the year</b>
           <p>
             I use it every day, and it has become one of my most used tools
@@ -134,7 +134,7 @@ export function createCustomerReviews() {
             or waiting for a StackOverflow answer. I would whole-heartedly
             recommend it.
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Krisztian Gyuris",
@@ -146,7 +146,7 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>Thoughtfully designed and well developed</b>
           <p>
             TypingMind is probably my most used AI tool . Calling it just a
@@ -155,7 +155,7 @@ export function createCustomerReviews() {
             a tool that brings all your AI models into a single interface, this
             is the one to get .
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Vivek Raju",
@@ -167,7 +167,7 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>So much better than the regular ChatGPT UI!</b>
           <p>
             TypingMind is a fantastic product, and I use it almost every day!
@@ -184,7 +184,7 @@ export function createCustomerReviews() {
               students asking questions)
             </li>
           </ul>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Andrea Bizzotto",
@@ -196,14 +196,14 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>Remarkably capable and flexible system</b>
           <p>
             Remarkably capable and flexible system of agents, prompts, context
             and tools that is still approachable and useable without having to
             get too deep in technical details .
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Jeremy Dawes",
@@ -215,7 +215,7 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>A game-changer for productivity</b>
           <p>
             TypingMind is an extraordinary tool that has completely transformed
@@ -225,7 +225,7 @@ export function createCustomerReviews() {
             to scale your output and reclaim your time, TypingMind is the
             ultimate solution .
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Andres Castro",
@@ -237,7 +237,7 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>The ultimate UI for AI power users</b>
           <p>
             Typing Mind is a game-changer for anyone who uses multiple AI models
@@ -247,7 +247,7 @@ export function createCustomerReviews() {
             subscription. It’s fast, intuitive, and much more powerful than the
             standard web interfaces .
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Richard Hebert",
@@ -259,7 +259,7 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>I love Typing Mind</b>
           <p>
             {
@@ -269,7 +269,7 @@ export function createCustomerReviews() {
               ". I can use the latest models with a pay as you go API. I can even create my own Custom GPTs and AI agents."
             }
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Larry James",
@@ -281,14 +281,14 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>One ring to rule them all LLM’s</b>
           <p>
             You have almost everything here to build a Business/Personal OS with
             TypingMind. But to have all the AI LLM models in one tool/place —
             this alone is a game changer!
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Darko Novak",
@@ -300,7 +300,7 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>An excellent AI aggregator</b>
           <p>
             An excellent AI aggregator where each one of my API keys was
@@ -308,7 +308,7 @@ export function createCustomerReviews() {
             knowledgeable for making optimal use of it, but its
             cost-effectiveness is truly attractive .
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Shah Alam",
@@ -320,14 +320,14 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>Typingmind saves me money and time</b>
           <p>
             Typingmind saves me money and time . I’m able to switch between
             models and not be distracted by switching apps. I also love how it
             keeps getting better with time .
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Omega Brewer-Gonzalez",
@@ -340,7 +340,7 @@ export function createCustomerReviews() {
     ,
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>Trust in TypingMind</b>
           <p>
             I’ve been a TypingMind customer ever since it originally launched,
@@ -351,7 +351,7 @@ export function createCustomerReviews() {
             built into this app is pretty much all the things these bigger
             companies like OpenAI and Anthropic built into Claude and ChatGPT.
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Kevin Raposo",
@@ -363,14 +363,14 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>Better than Claude Desktop</b>
           <p>
             Was looking for something similar to Claude Desktop with MCP
             support, but with a better fee structure. Setup is challenging, but
             still easier than the other tools I’ve tried .
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Lukas Halim",
@@ -382,14 +382,14 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>This is an excellent product</b>
           <p>
             This is an excellent product and it has been working extremely well.
             The updates are frequent and the developers are responsive when
             there is a glitch.
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Jamie",
@@ -401,7 +401,7 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>As a power user of AI, the agent mode has really helped</b>
           <p>
             I don’t do coding but do a lot of financial analysis and needed a
@@ -409,7 +409,7 @@ export function createCustomerReviews() {
             tool that can do what TypingMind does at the consumer level — it is
             just awesome.
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Bashir Ibrahim",
@@ -421,7 +421,7 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>Typing Mind it’s the best!</b>
           <p>
             {
@@ -429,7 +429,7 @@ export function createCustomerReviews() {
             }{" "}
             {"I love Typing Mind!"}
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "marciapontes",
@@ -441,10 +441,10 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>Typing Mind is where you use the data, and own it!</b>
           <p>Easy to use and all around better than LLM front ends .</p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Chris Friedberg",
@@ -456,13 +456,13 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>Always at the forefront of helping my business use AI</b>
           <p>
             Typing Mind has always kept at the forefront of helping my business
             use AI. I love that the payment is one off .
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Leslie Gilmour",
@@ -474,13 +474,13 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>Amazing tool</b>
           <p>
             Amazing tool! Can’t say enough great things about it. This is the
             best AI tool out there, hands down .
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Jeremy",
@@ -492,13 +492,13 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>Great multi-LLM chat app</b>
           <p>
             It’s easy to use, frequently gets updated with useful features and
             new models.
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Jan Brockmann",
@@ -510,13 +510,13 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>Great service from TypingMind</b>
           <p>
             Great service, great models, feeling of the proper app! Enjoying the
             freedom.
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Vibor Belec",
@@ -528,12 +528,12 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>Thank you for creating such a magnificent platform</b>
           <p>
             Great. Thank you for creating such a magnificent platform . Bravo 👏
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "DR O THOMAS",
@@ -545,10 +545,10 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>Great program</b>
           <p>Great program. Quick updates, and the price is right .</p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Joe B",
@@ -560,7 +560,7 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>TypingMind has become my go-to app for all tools AI</b>
           <p>
             I've integrated ChatGPT, Gemini, and Dall-E directly into my
@@ -575,7 +575,7 @@ export function createCustomerReviews() {
             Say goodbye to monthly fees! TypingMind offers access to its premium
             features through a single purchase.
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Craig Peterson",
@@ -587,7 +587,7 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>A must-have if you use ChatGPT seriously</b>
           <p>
             I'm the CEO/CTO of an AI Edtech startup, and I've been using
@@ -600,7 +600,7 @@ export function createCustomerReviews() {
             agents make a huge difference. It saves me tons of time, especially
             when juggling multiple models.
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "César N&apos;Gouan",
@@ -612,7 +612,7 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>Can't recommend enough — truly stellar</b>
           <p>
             I've been blown away by both the service and the company behind it.
@@ -624,7 +624,7 @@ export function createCustomerReviews() {
             interaction I've had with them has been helpful and understanding,
             which is a rarity these days.
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Robert John Lora",
@@ -636,7 +636,7 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>
             Just cancelled my ChatGPT subscription and fully switched to
             TypingMind
@@ -652,7 +652,7 @@ export function createCustomerReviews() {
             It's very easy to create and call up an AI character for a specific
             field, now even via @ mentioning.
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Florian Franco",
@@ -664,7 +664,7 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>Best interface to interact with AI currently available</b>
           <p>
             Best interface to interact with AI models and agents, with extensive
@@ -675,7 +675,7 @@ export function createCustomerReviews() {
             Price range: from value-for-money to shut up and take my money.
             Props to the dev/founder 🦾
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Periklis Papanikolaou",
@@ -687,7 +687,7 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>An impeccable AI tool!</b>
           <p>
             TypingMind is the most useful and my go-to AI tool because it is so
@@ -698,7 +698,7 @@ export function createCustomerReviews() {
             It is constantly being updated, enhanced, and refined. I can't
             recommend this fantastic AI software enough!
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "KC",
@@ -710,7 +710,7 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>
             The best and most comprehensive LLM management tool on the market
           </b>
@@ -722,7 +722,7 @@ export function createCustomerReviews() {
             Dope features, crazy integrations, constantly updated with new
             features.
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Dorian Menard",
@@ -734,7 +734,7 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>A superior alternative to GPT Teams</b>
           <p>
             I've been using Typing Mind Custom for nearly a year and have my
@@ -749,7 +749,7 @@ export function createCustomerReviews() {
             In my opinion it is a superior alternative to GPT Teams with full
             privacy and extended capabilities. I highly recommend!
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Karla Congson",
@@ -761,14 +761,14 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>Best app/UI for chat AIs</b>
           <p>
             TypingMind is super responsive to changes with fast implementations.
             App UI is awesome and enables us so much more than 'AI chat' UIs!
             Love them and recommend them 100%.
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Alan Ristić",
@@ -780,7 +780,7 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>
             Integrations with several LLMs to compare or switch in real time
           </b>
@@ -790,7 +790,7 @@ export function createCustomerReviews() {
             prompts, and I'm starting to work on MCP protocol with it too.
             Thanks for a great tool.
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Jack Kelly",
@@ -802,7 +802,7 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>It helps me save my costs</b>
           <p>
             I like preset characters, which make responses much more relevant.
@@ -811,7 +811,7 @@ export function createCustomerReviews() {
             It's much cheaper to use the OpenAI API than a GPT subscription —
             and the TypingMind license is lifetime.
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Roman Posilskyi",
@@ -823,13 +823,13 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>As a CTO of multiple startups, I love this web app</b>
           <p>
             It works well and I save a lot of money by using it, because I don't
             have to pay a subscription to try different models.
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Youcef Lkml",
@@ -841,14 +841,14 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>My favorite AI front end prompting tool</b>
           <p>
             This is definitely my favorite AI front end prompting tool that I've
             ever used. It's flexible, it's easy to use, and there are always new
             updates coming out literally every week.
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Faisal Farooqui",
@@ -860,13 +860,13 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>Awesome app with multiple LLM integrations</b>
           <p>
             Easy to use and so many features. They're always adding new features
             too. Support is amazing. Highly recommend this app 🙂
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Quentin Smith",
@@ -878,13 +878,13 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>Organisation and agents</b>
           <p>
             The folder organisation, agents and plugins have all been super
             helpful.
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Edward Rush",
@@ -896,10 +896,10 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>Very easy to use to test the latest AI models</b>
           <p>I use TypingMind more often than Google these days.</p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Dennis Hamming",
@@ -911,14 +911,14 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>I use Typing Mind every day</b>
           <p>
             Thank you so much, Tony. As I'd mentioned before, I use Typing Mind
             every day, and I think I use it even more now since we last
             discussed it.
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Mark Barrus",
@@ -930,10 +930,10 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>One of the most used apps overall</b>
           <p>This is the kind of product that you will use on a daily basis.</p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Miljenko",
@@ -945,13 +945,13 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>Great multi-platform app</b>
           <p>
             Love having an app where I can use my own API keys and works across
             devices.
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Aaron Agostini",
@@ -963,10 +963,10 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>Best all-in-one AI tool</b>
           <p>Awesome tool, I use it every day.</p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Maximilien Labadie",
@@ -978,13 +978,13 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>Excellence in AI integration</b>
           <p>
             This is an excellent integrated platform. I love it. Cheers to Tony
             and the team.
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Jeremy Blain",
@@ -996,10 +996,10 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>The best tool for writers and strategists</b>
           <p>The best tool for writers and strategists!</p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Noelle Anderson",
@@ -1011,13 +1011,13 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>Deliverance from routine</b>
           <p>
             Typing Mind has made my working routine so much easier than ever
             before.
           </p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Andriy Yasharov",
@@ -1029,10 +1029,10 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>Best way to use models</b>
           <p>Best way to use models. Cheap!</p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Adam Derstine",
@@ -1044,10 +1044,10 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>Everything is the best</b>
           <p>Everything is the best.</p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "뀨꾸꾸",
@@ -1059,10 +1059,10 @@ export function createCustomerReviews() {
     },
     {
       body: (
-        <ReactJsxRuntime.Fragment>
+        <>
           <b>Great program</b>
           <p>Great program. Quick updates, and the price is right .</p>
-        </ReactJsxRuntime.Fragment>
+        </>
       ),
       author: {
         name: "Joe B",

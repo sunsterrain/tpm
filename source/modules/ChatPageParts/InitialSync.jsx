@@ -20,7 +20,7 @@ import { useLingui, Trans } from "@lingui/react";
 import { DialogTitle } from "@headlessui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function InitialSync({ active, failedHint, footer: footer2 }) {
@@ -86,7 +86,7 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
     value2 = matches2 ? Math.floor(100 * progress.fraction) : null,
     index = syncPhaseOrder.indexOf(progress.phase);
   return (
-    <ReactJsxRuntime.Fragment>
+    <>
       {syncStatus === "error" ? (
         <Stack layout="column" align="center" textAlign="center">
           <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400">
@@ -127,7 +127,7 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
           </ThemedButton>
         </Stack>
       ) : (
-        <ReactJsxRuntime.Fragment>
+        <>
           <Stack layout="column" align="center" textAlign="center">
             <img
               src={serverHostConfig.logoURL || "/logo.png"}
@@ -305,9 +305,9 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
               </button>
             </div>
           ) : null}
-        </ReactJsxRuntime.Fragment>
+        </>
       )}
       {footer2}
-    </ReactJsxRuntime.Fragment>
+    </>
   );
 }

@@ -1,6 +1,6 @@
 import { WarningTriangleIcon } from "../../icons/WarningTriangleIcon.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Text } from "../../components/ui/Text.jsx";
 export function ExpirationInfoView({ expirationInfo }) {
   let { _: _ } = useLingui();
@@ -18,12 +18,12 @@ export function ExpirationInfoView({ expirationInfo }) {
       gap="1"
     >
       {expirationInfo.isExpired ? (
-        <ReactJsxRuntime.Fragment>
+        <>
           <WarningTriangleIcon className="w-3 h-3 text-yellow-500" />
           <span className="text-yellow-600 dark:text-yellow-400">
             <Trans id="M1RnFv" />
           </span>
-        </ReactJsxRuntime.Fragment>
+        </>
       ) : (
         <span className="text-gray-600 dark:text-gray-400">
           <Trans

@@ -10,7 +10,7 @@ import { ModelParametersEditor } from "../providers/ModelParametersEditor.jsx";
 import { ChevronRightIcon } from "../icons/ReactIconsSevenGlyphPack.jsx";
 import { MODEL_CATALOG } from "../ProviderCatalog.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { SpacedDisclosure } from "../components/common/SpacedDisclosure.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
@@ -74,7 +74,7 @@ export const TrainingExamples = ({
         };
       }),
     callback = ({ title, content }) => (
-      <ReactJsxRuntime.Fragment>
+      <>
         <div className="h-px bg-gray-200 dark:bg-gray-700 my-4 first:hidden" />
         <SpacedDisclosure open={true}>
           <summary
@@ -87,7 +87,7 @@ export const TrainingExamples = ({
           </summary>
           <div className="ps-7 pe-2">{content}</div>
         </SpacedDisclosure>
-      </ReactJsxRuntime.Fragment>
+      </>
     );
   return (
     <div>

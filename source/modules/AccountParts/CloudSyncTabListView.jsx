@@ -15,7 +15,7 @@ import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import JsCookieJsCookie from "js-cookie";
 import { toast } from "react-hot-toast";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { CloudSyncSettings } from "./CloudSyncSettings.jsx";
 import { SettingsCloudAccountSyncButtonView } from "./SettingsCloudAccountSyncButtonView.jsx";
 import { SettingsReferralLinkInputView } from "./SettingsReferralLinkInputView.jsx";
@@ -172,7 +172,7 @@ export function CloudSyncTabListView({
               )}
               {state ? <RedBlock>{state}</RedBlock> : null}
               {selectedTab.id === "cloud-data" ? (
-                <ReactJsxRuntime.Fragment>
+                <>
                   {flag2 ? (
                     <div
                       className={JoinClassNames(
@@ -294,7 +294,7 @@ export function CloudSyncTabListView({
                       found && setSelectedTab(found);
                     }}
                   />
-                </ReactJsxRuntime.Fragment>
+                </>
               ) : selectedTab.id === "account-settings" ? (
                 <SettingsCloudAccountSyncButtonView
                   cloudUser={cloudTokenPayload?.user}

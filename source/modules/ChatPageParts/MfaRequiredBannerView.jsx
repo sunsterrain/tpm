@@ -11,7 +11,7 @@ import {
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { AccountDialogView } from "./AccountDialogView.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Button } from "../components/ui/Button.jsx";
@@ -62,7 +62,7 @@ export function MfaRequiredBannerView({
     requiredFrom: requirement.requiredFrom,
   });
   return (
-    <ReactJsxRuntime.Fragment>
+    <>
       <div
         className={
           fullWidth
@@ -150,6 +150,6 @@ export function MfaRequiredBannerView({
         </Stack>
       </div>
       {value2}
-    </ReactJsxRuntime.Fragment>
+    </>
   );
 }

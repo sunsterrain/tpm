@@ -111,6 +111,13 @@ step("extract", "source/modules", "1000");
 // `renderX({ ... })` helpers made by the views pass become `<X ... />` components
 // (scripts/render-components.mjs); uses that do not qualify keep the call.
 step("render-components", "source/modules");
+// Small trees that repeat whole (a label over a muted hint, a red required star, a heading over a grey caption,
+// a sort chevron) become shared components with identical output (scripts/shapes.mjs).
+step("shapes", "source/modules");
+// Leftover JSX runtime use: namespace Fragment tags and direct jsx()/jsxs() calls (scripts/jsx-runtime.mjs).
+step("jsx-runtime", "source/modules");
+// `(0, ns.name)(...)` calls on package namespaces become named imports (scripts/ns-calls.mjs).
+step("ns-calls", "source/modules");
 run(
   "node_modules/prettier/bin/prettier.cjs",
   "--write",

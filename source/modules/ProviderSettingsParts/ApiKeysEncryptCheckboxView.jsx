@@ -9,19 +9,15 @@ import {
 import {
   MUTED_TEXT_CLASS,
   WARNING_NOTICE_CLASS,
-  FIELD_LABEL_CLASS,
   ERROR_NOTICE_CLASS,
 } from "../ui/AccountFormStyles.jsx";
-import {
-  encryptSecret,
-  decryptPayload,
-  joinClassNames,
-} from "../ChatUtilities.jsx";
+import { encryptSecret, decryptPayload } from "../ChatUtilities.jsx";
 import { ProviderSettingsHook } from "../providers/ProviderSettingsHook.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { FieldHeading } from "../components/common/FieldHeading.jsx";
 export function ApiKeysEncryptCheckboxView({
   selectedProfile,
   setSelectedProfile,
@@ -207,14 +203,11 @@ export function ApiKeysEncryptCheckboxView({
         )}
         {isChecked ? (
           <Stack space="2">
-            <div>
-              <label className={FIELD_LABEL_CLASS} htmlFor={value}>
-                <Trans id="f7sXvi" />
-              </label>
-              <Stack mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
-                <Trans id="OnFMha" />
-              </Stack>
-            </div>
+            <FieldHeading
+              htmlFor={value}
+              label={<Trans id="f7sXvi" />}
+              hint={<Trans id="OnFMha" />}
+            />
             <StyledTextInput
               data-element-id="api-keys-encrypt-password-input"
               id={value}

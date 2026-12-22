@@ -18,7 +18,7 @@ import { OAuthClient } from "../OAuthClient.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { Button } from "../../components/ui/Button.jsx";
@@ -336,14 +336,14 @@ export function ConnectorDialog({
                     {record[availableConnector.id] ? (
                       <Stack layout="row" align="center" gap="2" shrinkNone>
                         {record[availableConnector.id] === "checking" ? (
-                          <ReactJsxRuntime.Fragment>
+                          <>
                             <LoadingSpinner className="w-3 h-3 text-gray-400" />
                             <span className="text-xs text-gray-600 dark:text-gray-400">
                               <Trans id="pWT04I" />
                             </span>
-                          </ReactJsxRuntime.Fragment>
+                          </>
                         ) : record[availableConnector.id] === "ready" ? (
-                          <ReactJsxRuntime.Fragment>
+                          <>
                             <Button
                               data-element-id="mcp-connector-refresh-button"
                               onClick={(event) =>
@@ -380,9 +380,9 @@ export function ConnectorDialog({
                             >
                               <Trans id="oXOSPE" />
                             </Text>
-                          </ReactJsxRuntime.Fragment>
+                          </>
                         ) : record[availableConnector.id] === "not-ready" ? (
-                          <ReactJsxRuntime.Fragment>
+                          <>
                             <Button
                               data-element-id="mcp-connector-refresh-button"
                               onClick={(event) =>
@@ -418,7 +418,7 @@ export function ConnectorDialog({
                             >
                               <Trans id="rrvhQC" />
                             </Text>
-                          </ReactJsxRuntime.Fragment>
+                          </>
                         ) : null}
                       </Stack>
                     ) : null}

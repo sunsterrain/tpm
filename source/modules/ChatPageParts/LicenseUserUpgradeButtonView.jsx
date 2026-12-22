@@ -2,7 +2,7 @@ import { GemIcon } from "../ChatPage.jsx";
 import { AlertTriangleIcon } from "../icons/ReactIconsThreeGlyphPack.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CapitalizedText } from "../components/common/CapitalizedText.jsx";
 import { Button } from "../components/ui/Button.jsx";
@@ -36,7 +36,7 @@ export function LicenseUserUpgradeButtonView({
             </div>
           )}
           {licensePayload?.payload?.plan ? (
-            <ReactJsxRuntime.Fragment>
+            <>
               {licensePayload?.payload?.plan !== "premium" ? (
                 <Button
                   data-element-id="license-user-upgrade-button"
@@ -59,7 +59,7 @@ export function LicenseUserUpgradeButtonView({
               ) : (
                 <GemIcon className="w-3.5 h-3.5 inline text-green-500 -ms-1" />
               )}
-            </ReactJsxRuntime.Fragment>
+            </>
           ) : null}
         </Stack>
         {cloudTokenPayload?.user ? null : (

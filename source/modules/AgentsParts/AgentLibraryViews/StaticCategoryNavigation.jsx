@@ -21,7 +21,7 @@ import {
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { AgentsEmptyCreateButtonView } from "../AgentsEmptyCreateButtonView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { ContainerBox } from "../../components/ui/ContainerBox.jsx";
@@ -106,7 +106,7 @@ export function StaticCategoryNavigation({
         {F10 ? (
           <ContainerBox px="6">
             {ej2?.length > 0 ? (
-              <ReactJsxRuntime.Fragment>
+              <>
                 <Stack
                   layout="row"
                   align="center"
@@ -543,7 +543,7 @@ export function StaticCategoryNavigation({
                     </div>
                   ))}
                 </Stack>
-              </ReactJsxRuntime.Fragment>
+              </>
             ) : null}
           </ContainerBox>
         ) : null}
@@ -561,7 +561,7 @@ export function StaticCategoryNavigation({
           extraClassName="text-gray-600 dark:text-gray-300"
         >
           {value ? (
-            <ReactJsxRuntime.Fragment>
+            <>
               <FolderSearchIcon className="h-10 w-10 text-gray-400" />
               <Trans
                 id="ypvWKm"
@@ -569,7 +569,7 @@ export function StaticCategoryNavigation({
                   debouncedSearch: value,
                 }}
               />
-            </ReactJsxRuntime.Fragment>
+            </>
           ) : (
             <Stack
               className="min-h-[70vh]"

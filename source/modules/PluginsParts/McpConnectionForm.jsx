@@ -9,7 +9,7 @@ import { ImageUploader } from "../attachments/ImageUploader.jsx";
 import { uuidv4 } from "../state/UuidUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
@@ -418,7 +418,7 @@ export function McpConnectionForm({
                 {enabled2 && (
                   <Stack space="3">
                     {callbackURL ? (
-                      <ReactJsxRuntime.Fragment>
+                      <>
                         <Text as="p" scale="sm" tone="body">
                           <Trans id="QXR8CD" />
                         </Text>
@@ -435,7 +435,7 @@ export function McpConnectionForm({
                           </Text>
                           <CopyContentButton content={callbackURL} />
                         </Stack>
-                      </ReactJsxRuntime.Fragment>
+                      </>
                     ) : null}
                     <div>
                       <FieldLabel

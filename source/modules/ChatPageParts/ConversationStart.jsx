@@ -39,7 +39,7 @@ import {
   Transition,
 } from "@headlessui/react";
 import { useKeyboardShortcut } from "./useKeyboardShortcut.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { HostConfigSmallView } from "./HostConfigSmallView.jsx";
 import { ChatMinimap } from "./ChatMinimap.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
@@ -310,7 +310,7 @@ export function createConversationStart() {
               </Button>
             )}
             {filtered.length > 0 && messages?.length > 0 ? (
-              <ReactJsxRuntime.Fragment>
+              <>
                 {filtered
                   .filter((item) => !hiddenButtons.includes(item.id))
                   .map((item) =>
@@ -528,7 +528,7 @@ export function createConversationStart() {
                     </div>
                   )}
                 </Menu>
-              </ReactJsxRuntime.Fragment>
+              </>
             ) : null}
             {chatRuntimeContext.serverHostConfig?.allowAnonymousUse &&
             chatRuntimeContext.serverHostConfig?.publicModeAllowLogin ? (

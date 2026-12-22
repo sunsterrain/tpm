@@ -12,7 +12,7 @@ import { SidebarThemeHook } from "../state/SidebarThemeHook.jsx";
 import { DEFAULT_SIDEBAR_COLOR_HUE, hueToColor } from "../ChatUtilities.jsx";
 import { Theme } from "../Theme.jsx";
 import { Trans } from "@lingui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { SemiboldBodyText } from "../components/common/SemiboldBodyText.jsx";
 import { Field } from "../components/ui/Field.jsx";
@@ -56,7 +56,7 @@ export function SettingsAppearanceThemeSelectView({
           </option>
         </Field>
         {isOrg ? null : (
-          <ReactJsxRuntime.Fragment>
+          <>
             <SemiboldBodyText>
               <Trans id="NZBPIj" />
             </SemiboldBodyText>
@@ -98,7 +98,7 @@ export function SettingsAppearanceThemeSelectView({
                 </Stack>
               )}
             </Stack>
-          </ReactJsxRuntime.Fragment>
+          </>
         )}
         <SemiboldBodyText>
           <Trans id="qqeojV" />

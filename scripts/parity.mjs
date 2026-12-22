@@ -71,7 +71,13 @@ function read(page, raw) {
     const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
     const out = [];
     const skip = /^(transition|animation)/;
-    for (const el of document.body.querySelectorAll("*")) {
+    // The auto-growing input measures text in one hidden textarea that it appends to <body> on
+    // first use (react-textarea-autosize: visibility hidden, z-index -1000). When that happens
+    // relative to other body-level nodes is timing, so it is read last on both sides. Its box
+    // and styles are still compared strictly.
+    const measuring = (el) => el.tagName === "TEXTAREA" && el.parentElement === document.body && getComputedStyle(el).visibility === "hidden" && getComputedStyle(el).zIndex === "-1000";
+    const all = [...document.body.querySelectorAll("*")];
+    for (const el of [...all.filter((el) => !measuring(el)), ...all.filter(measuring)]) {
       if (el.tagName === "STYLE" || el.tagName === "SCRIPT") continue;
       const r = el.getBoundingClientRect();
       let parts = [];

@@ -21,7 +21,7 @@ import {
   MenuItem,
   Transition,
 } from "@headlessui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import * as React from "react";
 import { SetFolderOpenStateSetFolderListView } from "../SetFolderOpenStateSetFolderListView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
@@ -59,7 +59,7 @@ export function SidebarMiddlePart({
     >
       <SidebarThemeContainer>
         {!K10 && viewArchivedChats ? (
-          <ReactJsxRuntime.Fragment>
+          <>
             <button
               data-element-id="sidebar-archived-back-button"
               onClick={() => setViewArchivedChats(!viewArchivedChats)}
@@ -96,7 +96,7 @@ export function SidebarMiddlePart({
                 }}
               />
             </p>
-          </ReactJsxRuntime.Fragment>
+          </>
         ) : null}
         {!(viewArchivedChats && tr2.length === 0) && (
           <div

@@ -9,7 +9,7 @@ import { toast } from "react-hot-toast";
 import { i18n as CoreI18n } from "@lingui/core";
 import { captureException } from "@sentry/browser";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Button } from "../components/ui/Button.jsx";
@@ -167,12 +167,12 @@ export function DeleteCloudSyncAccountDialogView({ open, setOpen, cloudUser }) {
           className={joinClassNames("space-x-2")}
         >
           {isDisabled ? (
-            <ReactJsxRuntime.Fragment>
+            <>
               <LoadingSpinner />
               <span>
                 <Trans id="cnGeoo" />
               </span>
-            </ReactJsxRuntime.Fragment>
+            </>
           ) : (
             <span>
               <Trans id="GBtlRy" />

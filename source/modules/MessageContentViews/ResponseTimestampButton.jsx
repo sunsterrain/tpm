@@ -16,7 +16,7 @@ import {
 } from "../ChatUtilities.jsx";
 import { Tooltip } from "react-tooltip";
 import { Trans } from "@lingui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { RefreshIcon } from "../ChatStorage.jsx";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
@@ -96,10 +96,10 @@ export function ResponseTimestampButton({
                 onClick={pinMessageToUrl}
               >
                 {message.updatedAt ? (
-                  <ReactJsxRuntime.Fragment>
+                  <>
                     <ChatEditIcon className="me-0.5 h-3 w-3" />
                     {formatLocalizedDate(new Date(message.updatedAt), "HH:mm")}
-                  </ReactJsxRuntime.Fragment>
+                  </>
                 ) : (
                   formatLocalizedDate(new Date(message.createdAt), "HH:mm")
                 )}

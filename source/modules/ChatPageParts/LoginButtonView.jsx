@@ -1,5 +1,5 @@
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import "../ChatPage.jsx";
 import { AppDialog } from "../Dialog.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
@@ -9,7 +9,7 @@ import { Text } from "../components/ui/Text.jsx";
 export function LoginButtonView({ hostConfig, onLoggedIn, small }) {
   let [isOpen, setIsOpen] = React.useState(false);
   return (
-    <ReactJsxRuntime.Fragment>
+    <>
       <button
         data-element-id="login-button"
         className={joinClassNames(
@@ -41,6 +41,6 @@ export function LoginButtonView({ hostConfig, onLoggedIn, small }) {
         </Text>
         <OrganizationLogin hostConfig={hostConfig} onLoggedIn={onLoggedIn} />
       </AppDialog>
-    </ReactJsxRuntime.Fragment>
+    </>
   );
 }

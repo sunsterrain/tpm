@@ -1,4 +1,4 @@
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Field } from "../../components/ui/Field.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
@@ -16,7 +16,7 @@ export function AgentsEditorVisibilitySelect({
   state9,
 }) {
   return (
-    <ReactJsxRuntime.Fragment>
+    <>
       <Field
         as="select"
         data-element-id="agents-editor-visibility-select"
@@ -74,6 +74,6 @@ export function AgentsEditorVisibilitySelect({
           )}
         </Stack>
       ) : null}
-    </ReactJsxRuntime.Fragment>
+    </>
   );
 }

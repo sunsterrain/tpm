@@ -10,7 +10,7 @@ import { SkillArchiveUtilities } from "../agents/SkillArchiveUtilities.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import JsCookieJsCookie from "js-cookie";
-import * as LodashSnakeCase from "lodash/snakeCase";
+import snakeCase from "lodash/snakeCase";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
@@ -188,7 +188,7 @@ export function ShareAgent({
                       );
                       element.setAttribute(
                         "download",
-                        `${(0, LodashSnakeCase.default)(character.title)}.json`,
+                        `${snakeCase(character.title)}.json`,
                       );
                       element.click();
                     })()

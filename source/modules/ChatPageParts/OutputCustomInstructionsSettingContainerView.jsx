@@ -2,7 +2,7 @@ import { StyledTextarea } from "../ui/StyledTextarea.jsx";
 import * as React from "react";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { OrangeDot } from "../components/common/OrangeDot.jsx";
@@ -38,7 +38,7 @@ export function OutputCustomInstructionsSettingContainerView({
           <Trans id="FRVFFv" />
         </FieldLabel>
         {matches ? (
-          <ReactJsxRuntime.Fragment>
+          <>
             <OrangeDot />
             <Button
               type="button"
@@ -52,7 +52,7 @@ export function OutputCustomInstructionsSettingContainerView({
             >
               <Trans id="OfhWJH" />
             </Button>
-          </ReactJsxRuntime.Fragment>
+          </>
         ) : null}
       </Stack>
       <StyledTextarea

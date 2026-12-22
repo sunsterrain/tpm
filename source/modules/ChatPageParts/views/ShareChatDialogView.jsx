@@ -1,4 +1,4 @@
-import * as NextRouter from "next/router";
+import { useRouter } from "next/router";
 import { AppDialog } from "../../Dialog.jsx";
 import { ShareChatLink } from "../ShareChatLink.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
@@ -9,7 +9,7 @@ export function ShareChatDialogView({
   open,
   setOpen,
 }) {
-  let items = (0, NextRouter.useRouter)();
+  let items = useRouter();
   return (
     <AppDialog
       data-element-id="share-chat-dialog"

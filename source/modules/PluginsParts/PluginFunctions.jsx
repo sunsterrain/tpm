@@ -14,7 +14,6 @@ import { uuidv4 } from "../state/UuidUtilities.jsx";
 import {
   NEUTRAL_BUTTON_CLASS,
   DANGER_BUTTON_CLASS,
-  FIELD_LABEL_CLASS,
   MUTED_TEXT_CLASS,
   INLINE_LINK_CLASS,
   LINK_BUTTON_CLASS,
@@ -32,14 +31,15 @@ import {
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import * as React from "react";
-import * as FastJsonStableStringify from "fast-json-stable-stringify";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import stableStringify from "fast-json-stable-stringify";
+import "react/jsx-runtime";
 import { PluginsMcpConfigExampleButtonView } from "./PluginsMcpConfigExampleButtonView.jsx";
 import { ParserOverridingErrorMessageView } from "./ParserOverridingErrorMessageView.jsx";
 import { PluginsActionVariablesDocsLinkView } from "./PluginsActionVariablesDocsLinkView.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { FieldHeading } from "../components/common/FieldHeading.jsx";
 export function PluginFunctions({
   pluginFunction,
   onChange,
@@ -106,10 +106,7 @@ export function PluginFunctions({
     ),
     debouncedValue = useDebouncedValue(value5, 300);
   React.useEffect(() => {
-    if (
-      (0, FastJsonStableStringify.default)(debouncedValue) !==
-      (0, FastJsonStableStringify.default)(pluginFunction)
-    )
+    if (stableStringify(debouncedValue) !== stableStringify(pluginFunction))
       try {
         (0, PluginImportAndValidation.validatePluginFunction)(debouncedValue);
         onChange(debouncedValue);
@@ -159,9 +156,7 @@ export function PluginFunctions({
         }),
       },
     ],
-    matches =
-      (0, FastJsonStableStringify.default)(value5) !==
-      (0, FastJsonStableStringify.default)(el);
+    matches = stableStringify(value5) !== stableStringify(el);
   return _ ? (
     <Button
       data-element-id="plugins-function-expand-button"
@@ -211,7 +206,7 @@ export function PluginFunctions({
         </Stack>
         <Stack layout="wrap" align="center" gap="2">
           {matches ? (
-            <ReactJsxRuntime.Fragment>
+            <>
               <ConfirmationButton
                 data-element-id="plugins-function-discard-button"
                 onConfirmed={() => {
@@ -287,9 +282,9 @@ export function PluginFunctions({
                   <Trans id="y3aU20" />
                 </span>
               </ThemedButton>
-            </ReactJsxRuntime.Fragment>
+            </>
           ) : (
-            <ReactJsxRuntime.Fragment>
+            <>
               <button
                 data-element-id="plugins-function-collapse-button"
                 type="button"
@@ -311,12 +306,12 @@ export function PluginFunctions({
                   }}
                   className={DANGER_BUTTON_CLASS}
                   confirmText={() => (
-                    <ReactJsxRuntime.Fragment>
+                    <>
                       <TrashIcon className="w-4 h-4" />
                       <span>
                         <Trans id="Aqw8Kb" />
                       </span>
-                    </ReactJsxRuntime.Fragment>
+                    </>
                   )}
                 >
                   <TrashIcon className="w-4 h-4" />
@@ -325,21 +320,21 @@ export function PluginFunctions({
                   </span>
                 </ConfirmationButton>
               )}
-            </ReactJsxRuntime.Fragment>
+            </>
           )}
         </Stack>
       </Stack>
       <Stack space="4">
         <Stack space="2">
-          <div>
-            <label className={FIELD_LABEL_CLASS}>
-              <Trans id="AHOl4W" />
-              {" *"}
-            </label>
-            <Stack mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
-              <Trans id="fK6jx0" />
-            </Stack>
-          </div>
+          <FieldHeading
+            label={
+              <>
+                <Trans id="AHOl4W" />
+                {" *"}
+              </>
+            }
+            hint={<Trans id="fK6jx0" />}
+          />
           <StyledTextInput
             dir="ltr"
             data-element-id="plugins-function-name-input"
@@ -352,15 +347,15 @@ export function PluginFunctions({
           />
         </Stack>
         <Stack space="2">
-          <div>
-            <label className={FIELD_LABEL_CLASS}>
-              <Trans id="N4OVNn" />
-              {" *"}
-            </label>
-            <Stack mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
-              <Trans id="LUiMR7" />
-            </Stack>
-          </div>
+          <FieldHeading
+            label={
+              <>
+                <Trans id="N4OVNn" />
+                {" *"}
+              </>
+            }
+            hint={<Trans id="LUiMR7" />}
+          />
           <PrefixedSelect
             data-element-id="plugins-function-implementation-select"
             value={type}
@@ -394,12 +389,14 @@ export function PluginFunctions({
         ) : null}
         {type === "javascript" || type === "http" ? (
           <Stack space="2">
-            <div>
-              <label className={FIELD_LABEL_CLASS}>
-                <Trans id="7HIUd6" />
-                {" *"}
-              </label>
-              <Stack mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
+            <FieldHeading
+              label={
+                <>
+                  <Trans id="7HIUd6" />
+                  {" *"}
+                </>
+              }
+              hint={
                 <Trans
                   id="i39oBj"
                   components={{
@@ -414,8 +411,8 @@ export function PluginFunctions({
                     ),
                   }}
                 />
-              </Stack>
-            </div>
+              }
+            />
             <button
               data-element-id="plugins-function-fill-example-spec-button"
               type="button"
@@ -463,12 +460,14 @@ export function PluginFunctions({
         ) : null}
         {type === "javascript" ? (
           <Stack space="2">
-            <div>
-              <label className={FIELD_LABEL_CLASS}>
-                <Trans id="uIjGvG" />
-                {" *"}
-              </label>
-              <Stack mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
+            <FieldHeading
+              label={
+                <>
+                  <Trans id="uIjGvG" />
+                  {" *"}
+                </>
+              }
+              hint={
                 <Trans
                   id="LKCY1R"
                   components={{
@@ -483,8 +482,8 @@ export function PluginFunctions({
                     ),
                   }}
                 />
-              </Stack>
-            </div>
+              }
+            />
             <StyledTextarea
               dir="ltr"
               data-element-id="plugins-function-code-textarea"
@@ -527,14 +526,10 @@ export function PluginFunctions({
         ) : null}
         {type === "mcp" ? null : (
           <Stack space="2">
-            <div>
-              <label className={FIELD_LABEL_CLASS}>
-                <Trans id="2o7xcf" />
-              </label>
-              <Stack mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
-                <Trans id="DOSz5a" />
-              </Stack>
-            </div>
+            <FieldHeading
+              label={<Trans id="2o7xcf" />}
+              hint={<Trans id="DOSz5a" />}
+            />
             <PrefixedSelect
               data-element-id="plugins-function-output-type-select"
               value={value4}

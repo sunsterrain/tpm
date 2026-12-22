@@ -9,7 +9,7 @@ import {
 } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { InitialSync } from "./InitialSync.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
@@ -43,7 +43,7 @@ export function FirstSyncScreenView({ open }) {
     };
   }, [open]);
   return (
-    <ReactJsxRuntime.Fragment>
+    <>
       <span ref={spanRef} hidden={true} />
       <Transition show={open} as={React.Fragment}>
         <Dialog as="div" className="relative z-[60]" onClose={() => {}}>
@@ -113,6 +113,6 @@ export function FirstSyncScreenView({ open }) {
           </div>
         </Dialog>
       </Transition>
-    </ReactJsxRuntime.Fragment>
+    </>
   );
 }

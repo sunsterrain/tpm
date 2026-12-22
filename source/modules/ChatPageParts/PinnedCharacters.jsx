@@ -19,8 +19,8 @@ import {
   rectSortingStrategy,
 } from "@dnd-kit/sortable";
 import * as React from "react";
-import * as LodashSortBy from "lodash/sortBy";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import sortBy from "lodash/sortBy";
+import "react/jsx-runtime";
 import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
@@ -64,7 +64,7 @@ export function PinnedCharacters({
     ),
     value2 = flag ? items : pinnedCharacterOrder,
     value3 = flag ? items2.filter((item) => !record[item.id]) : items2,
-    items3 = (0, LodashSortBy.default)(value3, function (value4) {
+    items3 = sortBy(value3, function (value4) {
       let index = value2?.indexOf(value4.id);
       return -1 !== index ? index : value2.length;
     });
@@ -285,7 +285,7 @@ export function PinnedCharacters({
                       />
                     )}
                     {allowOpen && flag ? (
-                      <ReactJsxRuntime.Fragment>
+                      <>
                         <Stack
                           layout="row"
                           align="center"
@@ -321,7 +321,7 @@ export function PinnedCharacters({
                         >
                           <CloseIcon className="w-[18px] h-[18px]" />
                         </button>
-                      </ReactJsxRuntime.Fragment>
+                      </>
                     ) : null}
                     <Stack
                       fullHeight

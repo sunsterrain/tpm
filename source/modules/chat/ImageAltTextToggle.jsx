@@ -1,4 +1,4 @@
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import { ReactIconsPair } from "../icons/ReactIconsPair.jsx";
@@ -12,7 +12,7 @@ function ImageAltTextToggle({ ...rest }) {
   return (
     <Text block position="relative">
       {rest.alt ? (
-        <ReactJsxRuntime.Fragment>
+        <>
           {flag ? (
             <span className="absolute block inset-0 text-white p-4 bg-black/90 overflow-auto p-4 text-sm z-10">
               {rest.alt}
@@ -31,7 +31,7 @@ function ImageAltTextToggle({ ...rest }) {
           >
             <Trans id="u2HO_d" />
           </Button>
-        </ReactJsxRuntime.Fragment>
+        </>
       ) : null}
       {flag2 ? (
         <a

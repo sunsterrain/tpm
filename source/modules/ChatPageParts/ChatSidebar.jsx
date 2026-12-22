@@ -38,7 +38,7 @@ import { FOLLOW_APP_THEME } from "../state/ApplicationConstants.jsx";
 import { SidebarThemeHook } from "../state/SidebarThemeHook.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { DataCustomHandlePositionView } from "./DataCustomHandlePositionView.jsx";
 import { ChatFolder } from "./ChatFolder.jsx";
 import { FolderRenderHeaderView } from "./FolderRenderHeaderView.jsx";
@@ -557,7 +557,7 @@ export function createChatSidebar() {
         let end,
           value7Entry = value7[value2] || [];
         return (
-          <ReactJsxRuntime.Fragment>
+          <>
             {record2[value2]?.start && !matches ? (
               <Stack
                 position="relative"
@@ -720,7 +720,7 @@ export function createChatSidebar() {
                 </Stack>
               ) : null)
             }
-          </ReactJsxRuntime.Fragment>
+          </>
         );
       },
       renderHeader = (value2, value3) => (
@@ -814,12 +814,12 @@ export function createChatSidebar() {
           key={props.id}
         >
           {savedFolderOpenState[props.id] ? (
-            <ReactJsxRuntime.Fragment>
+            <>
               {items7
                 .filter((item) => item.parentID === props.id)
                 .map(Component)}
               {callback9(props.id, props.depth + 1)}
-            </ReactJsxRuntime.Fragment>
+            </>
           ) : null}
         </FolderRenderHeaderView>
       ),

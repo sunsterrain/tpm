@@ -1,7 +1,7 @@
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { CheckIcon } from "../../icons/CheckIcon.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Trans } from "@lingui/react";
 function FeatureLabelRow({ children }) {
   return (
@@ -24,7 +24,7 @@ function FeatureLabelRow({ children }) {
 }
 export function LicenseGuarantees() {
   return (
-    <ReactJsxRuntime.Fragment>
+    <>
       <div className="hidden sm:flex flex-row items-center gap-2 justify-center divide-x divide-slate-900/10 dark:divide-white/10">
         <FeatureLabelRow>
           <Trans id="dP-CXp" />
@@ -55,6 +55,6 @@ export function LicenseGuarantees() {
           <Trans id="sTk3n6" />
         </FeatureLabelRow>
       </Stack>
-    </ReactJsxRuntime.Fragment>
+    </>
   );
 }

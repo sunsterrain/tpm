@@ -4,7 +4,7 @@ import { u, speechRequestQueue, messageFWsBTs } from "../SpeechPlayer.jsx";
 import { DownloadTrayIcon } from "../../icons/ReactIconsLargeSolidPack.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
 export function FetchedAudioPlayer({
   onCancelled,
@@ -182,7 +182,7 @@ export function FetchedAudioPlayer({
       </button>
     </Stack>
   ) : (
-    <ReactJsxRuntime.Fragment>
+    <>
       <audio
         data-element-id="audio-player-audio"
         ref={audioRef}
@@ -206,6 +206,6 @@ export function FetchedAudioPlayer({
           {state}
         </Stack>
       ) : null}
-    </ReactJsxRuntime.Fragment>
+    </>
   );
 }

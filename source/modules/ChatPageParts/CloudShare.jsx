@@ -14,8 +14,8 @@ import JsCookieJsCookie from "js-cookie";
 import { i18n as CoreI18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
 import { handleMessagesIsHiddenToolCall } from "./handleMessagesIsHiddenToolCall.jsx";
-import * as LodashPick from "lodash/pick";
-import * as FastJsonStableStringify from "fast-json-stable-stringify";
+import pick from "lodash/pick";
+import stableStringify from "fast-json-stable-stringify";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Field } from "../components/ui/Field.jsx";
@@ -74,7 +74,7 @@ export function CloudShare({
           messages: cloneValueResult.messages,
           plugins: allPlugins,
         });
-        cloneValueResult.attachmentRegistry = (0, LodashPick.default)(
+        cloneValueResult.attachmentRegistry = pick(
           cloneValueResult.attachmentRegistry,
           collectReferencedAttachmentIds(cloneValueResult.messages),
         );
@@ -103,9 +103,7 @@ export function CloudShare({
               },
             });
         }
-        let md5HashResult = md5Hash(
-            (0, FastJsonStableStringify.default)(cloneValueResult),
-          ),
+        let md5HashResult = md5Hash(stableStringify(cloneValueResult)),
           response = await fetch(apiOrigin + "/api/share", {
             method: "POST",
             headers: {

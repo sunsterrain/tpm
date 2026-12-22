@@ -40,11 +40,12 @@ import JsCookieJsCookie from "js-cookie";
 import { i18n as CoreI18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
+import { FieldHeading } from "../components/common/FieldHeading.jsx";
 export function ProfileSettings({ hostConfig, onDone }) {
   let { i18n } = useLingui(),
     [userProfiles5, setUserProfiles5] = useUserProfiles5([]),
@@ -209,7 +210,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
         )}
       </Text>
       {selectedProfile ? (
-        <ReactJsxRuntime.Fragment>
+        <>
           <Stack
             data-element-id="profile-setting-description"
             mt="1"
@@ -303,18 +304,12 @@ export function ProfileSettings({ hostConfig, onDone }) {
               </Stack>
             </Stack>
             <Stack space="2">
-              <div>
-                <label
-                  data-element-id="profile-setting-information"
-                  className={FIELD_LABEL_CLASS}
-                  htmlFor={value2}
-                >
-                  <Trans id="4B4RQ4" />
-                </label>
-                <Stack mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
-                  <Trans id="sbk2AF" />
-                </Stack>
-              </div>
+              <FieldHeading
+                data-element-id="profile-setting-information"
+                htmlFor={value2}
+                label={<Trans id="4B4RQ4" />}
+                hint={<Trans id="sbk2AF" />}
+              />
               <StyledTextarea
                 data-element-id="profile-setting-information-input"
                 id={value2}
@@ -330,18 +325,12 @@ export function ProfileSettings({ hostConfig, onDone }) {
               />
             </Stack>
             <Stack space="2">
-              <div>
-                <label
-                  data-element-id="profile-setting-custom-instruction"
-                  className={FIELD_LABEL_CLASS}
-                  htmlFor={value3}
-                >
-                  <Trans id="_VY1tU" />
-                </label>
-                <Stack mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
-                  <Trans id="A2go2m" />
-                </Stack>
-              </div>
+              <FieldHeading
+                data-element-id="profile-setting-custom-instruction"
+                htmlFor={value3}
+                label={<Trans id="_VY1tU" />}
+                hint={<Trans id="A2go2m" />}
+              />
               <StyledTextarea
                 data-element-id="profile-setting-custom-instruction-input"
                 id={value3}
@@ -416,9 +405,9 @@ export function ProfileSettings({ hostConfig, onDone }) {
               </ThemedButton>
             </Stack>
           </Stack>
-        </ReactJsxRuntime.Fragment>
+        </>
       ) : (
-        <ReactJsxRuntime.Fragment>
+        <>
           <Stack
             data-element-id="profile-setting-description"
             space="1"
@@ -671,7 +660,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
               <Trans id="yz7wBu" />
             </ThemedButton>
           </Stack>
-        </ReactJsxRuntime.Fragment>
+        </>
       )}
     </Stack>
   );

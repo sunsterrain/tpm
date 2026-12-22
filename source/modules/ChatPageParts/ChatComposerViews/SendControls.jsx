@@ -11,7 +11,7 @@ import {
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Button } from "../../components/ui/Button.jsx";
 import { Text } from "../../components/ui/Text.jsx";
@@ -128,7 +128,7 @@ export function SendControls({
               )}
             >
               {edittingIndex > -1 ? (
-                <ReactJsxRuntime.Fragment>
+                <>
                   {messages[edittingIndex].role === "user" ? (
                     <span>
                       <Trans id="6exX-8" />{" "}
@@ -140,7 +140,7 @@ export function SendControls({
                       <PlatformShortcut>↵</PlatformShortcut>
                     </span>
                   )}
-                </ReactJsxRuntime.Fragment>
+                </>
               ) : (
                 i18n._({
                   id: "JlFcis",
@@ -223,7 +223,7 @@ export function SendControls({
         </div>
       ) : null}
       {!inert && edittingIndex > -1 ? (
-        <ReactJsxRuntime.Fragment>
+        <>
           {messages[edittingIndex].role === "user" ? (
             <ThemedButton
               theme="slate"
@@ -259,7 +259,7 @@ export function SendControls({
           >
             <Trans id="dEgA5A" /> <PlatformShortcut>⎋</PlatformShortcut>
           </ThemedButton>
-        </ReactJsxRuntime.Fragment>
+        </>
       ) : null}
     </Stack>
   );

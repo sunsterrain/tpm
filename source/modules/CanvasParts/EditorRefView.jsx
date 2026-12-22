@@ -5,7 +5,7 @@ import {
   mergeRegister,
 } from "../Canvas.jsx";
 import * as React from "react";
-import * as ReactDom from "react-dom";
+import { createPortal } from "react-dom";
 export const EditorRefView = ({ editorRef, children }) => {
   let [lexicalComposerContext] = useLexicalComposerContext(),
     [flag, setFlag] = React.useState(false),
@@ -108,7 +108,7 @@ export const EditorRefView = ({ editorRef, children }) => {
     };
   }, [flag]),
   flag && editorRef.current)
-    ? (0, ReactDom.createPortal)(
+    ? createPortal(
         <div ref={divRef} className="absolute z-10 top-0 start-0">
           {children}
         </div>,

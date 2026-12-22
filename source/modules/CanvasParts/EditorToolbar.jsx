@@ -31,7 +31,7 @@ import * as React from "react";
 import { EditorRefView } from "./EditorRefView.jsx";
 import { LoadingOnRewriteView } from "./LoadingOnRewriteView.jsx";
 import { ExtraFormattingRewriteActionsView } from "./ExtraFormattingRewriteActionsView.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { OnSubmitOnCancelView } from "./OnSubmitOnCancelView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
@@ -207,7 +207,7 @@ export function EditorToolbar({
             }
             extraFormatting={
               onRewrite ? (
-                <ReactJsxRuntime.Fragment>
+                <>
                   <LoadingOnRewriteView
                     loading={loading || isRaw}
                     onRewrite={(event) =>
@@ -222,7 +222,7 @@ export function EditorToolbar({
                     }
                     actions={_}
                   />
-                </ReactJsxRuntime.Fragment>
+                </>
               ) : null
             }
           >

@@ -1,6 +1,7 @@
 import "react/jsx-runtime";
 import * as React from "react";
-let value = (0, React.createContext)();
+import { createContext } from "react";
+let value = createContext();
 function PopupStackProvider({ children }) {
   let [items, setItems] = React.useState([]),
     value2 = React.useMemo(

@@ -18,7 +18,7 @@ import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import ReactTextareaAutosizeReactTextareaAutosize from "react-textarea-autosize";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
@@ -26,9 +26,10 @@ import { Text } from "../components/ui/Text.jsx";
 import { GreenStatusDot } from "../components/common/GreenStatusDot.jsx";
 import { GrayStatusDot } from "../components/common/GrayStatusDot.jsx";
 import { Field } from "../components/ui/Field.jsx";
-import { GrayCaptionBlock } from "../components/common/GrayCaptionBlock.jsx";
+import "../components/common/GrayCaptionBlock.jsx";
 import { InlineCode } from "../components/common/InlineCode.jsx";
 import { SpacedDisclosure } from "../components/common/SpacedDisclosure.jsx";
+import { CaptionedHeading } from "../components/common/CaptionedHeading.jsx";
 export function PromptEditor({
   promptItem,
   onAdd,
@@ -218,15 +219,15 @@ export function PromptEditor({
             extraClassName="text-gray-600 dark:text-gray-400"
           >
             {isMissing ? (
-              <ReactJsxRuntime.Fragment>
+              <>
                 <GreenStatusDot />
                 <Trans id="Opr5hc" />
-              </ReactJsxRuntime.Fragment>
+              </>
             ) : (
-              <ReactJsxRuntime.Fragment>
+              <>
                 <GrayStatusDot />
                 <Trans id="eneWvv" />
-              </ReactJsxRuntime.Fragment>
+              </>
             )}
           </Text>
         </Stack>
@@ -322,17 +323,11 @@ export function PromptEditor({
             />
           </Stack>
           <Stack space="2">
-            <div>
-              <Stack
-                data-element-id="add-new-prompt-description"
-                weight="medium"
-              >
-                <Trans id="Nu4oKW" />
-              </Stack>
-              <GrayCaptionBlock>
-                <Trans id="CfuxA4" />
-              </GrayCaptionBlock>
-            </div>
+            <CaptionedHeading
+              data-element-id="add-new-prompt-description"
+              title={<Trans id="Nu4oKW" />}
+              caption={<Trans id="CfuxA4" />}
+            />
             <ReactTextareaAutosizeReactTextareaAutosize
               data-element-id="add-new-prompt-description-input"
               type="text"
@@ -347,17 +342,17 @@ export function PromptEditor({
             />
           </Stack>
           <Stack space="2">
-            <div>
-              <Stack
-                data-element-id="add-new-prompt-description"
-                weight="medium"
-              >
-                <Trans id="W9uQXX" />
-                <Text tone="error" scale="sm">
-                  *
-                </Text>
-              </Stack>
-              <GrayCaptionBlock>
+            <CaptionedHeading
+              data-element-id="add-new-prompt-description"
+              title={
+                <>
+                  <Trans id="W9uQXX" />
+                  <Text tone="error" scale="sm">
+                    *
+                  </Text>
+                </>
+              }
+              caption={
                 <Trans
                   id="nskWen"
                   values={{
@@ -371,8 +366,8 @@ export function PromptEditor({
                     2: <InlineCode />,
                   }}
                 />
-              </GrayCaptionBlock>
-            </div>
+              }
+            />
             <ReactTextareaAutosizeReactTextareaAutosize
               data-element-id="add-new-prompt-input"
               className="block w-full border border-gray-300 dark:border-gray-500 dark:focus:border-blue-600 rounded-md py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-600 focus:border-blue-600 transition duration-150 ease-in-out dark:bg-zinc-700 disabled:opacity-50"

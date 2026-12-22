@@ -2,7 +2,7 @@ import { ChatbotIcon } from "./icons/ChatbotIcon.jsx";
 import { OpenBookIcon } from "./icons/OpenBookIcon.jsx";
 import { LoadingSpinner } from "./icons/LoadingSpinner.jsx";
 import { ThemedButton } from "./ui/ThemedButton.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { AppDialog } from "./Dialog.jsx";
@@ -97,7 +97,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
           </ThemedButton>
         </Stack>
         {cloudTokenPayload ? (
-          <ReactJsxRuntime.Fragment>
+          <>
             {src ? (
               <iframe
                 className="flex-grow border-t border-gray-200"
@@ -115,7 +115,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                 {state ? <RedBlock>{state}</RedBlock> : null}
               </Stack>
             )}
-          </ReactJsxRuntime.Fragment>
+          </>
         ) : (
           <Stack
             layout="column"

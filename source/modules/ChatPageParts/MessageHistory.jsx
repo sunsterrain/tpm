@@ -19,8 +19,8 @@ import {
 } from "../ChatUtilities.jsx";
 import { DEFAULT_CONTENT_WIDTH } from "../state/ApplicationConstants.jsx";
 import { Trans } from "@lingui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
-import * as Classnames from "classnames";
+import "react/jsx-runtime";
+import classNames from "classnames";
 import { ChatAvatarContainerView } from "./ChatAvatarContainerView.jsx";
 import { MultiResponseGroup } from "./MultiResponseGroup.jsx";
 import { LoadingIsAssistantTypingView } from "./LoadingIsAssistantTypingView.jsx";
@@ -222,11 +222,11 @@ export function createMessageHistory() {
     let start = visibleRange.start,
       amount = messages.length - 1 - visibleRange.end;
     return (
-      <ReactJsxRuntime.Fragment>
+      <>
         {messages.length ? (
           <div
             data-element-id="chat-date-info"
-            className={(0, Classnames.default)(
+            className={classNames(
               "flex justify-center gap-x-2 px-4 my-4 first:mt-0 items-center mx-auto",
             )}
             style={{
@@ -266,7 +266,7 @@ export function createMessageHistory() {
           >
             <button
               data-element-id="chat-show-previous-messages-button"
-              className={(0, Classnames.default)(
+              className={classNames(
                 "antialiased text-center text-sm font-semibold leading-5",
                 "flex items-center gap-2 px-4 py-2 rounded-lg dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 text-slate-900 dark:text-white",
               )}
@@ -428,7 +428,7 @@ export function createMessageHistory() {
                 return (
                   <div
                     data-element-id={streaming ? "streaming-block" : undefined}
-                    className={(0, Classnames.default)(
+                    className={classNames(
                       "-mx-2 rounded-lg",
                       matches ? "opacity-0" : "",
                       edittingIndex > -1 && index > edittingIndex
@@ -538,7 +538,7 @@ export function createMessageHistory() {
           >
             <button
               data-element-id="chat-show-next-messages-button"
-              className={(0, Classnames.default)(
+              className={classNames(
                 "antialiased text-center text-sm font-semibold leading-5",
                 "flex items-center gap-2 px-4 py-2 rounded-lg dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 text-slate-900 dark:text-white",
               )}
@@ -556,7 +556,7 @@ export function createMessageHistory() {
             </button>
           </Stack>
         ) : null}
-      </ReactJsxRuntime.Fragment>
+      </>
     );
   });
 }

@@ -1,4 +1,4 @@
-import * as NextRouter from "next/router";
+import { useRouter } from "next/router";
 import * as React from "react";
 import "../ChatPage.jsx";
 import { AppDialog } from "../Dialog.jsx";
@@ -9,7 +9,7 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { RedBlock } from "../components/common/RedBlock.jsx";
 export function OauthCallbackDialogView() {
-  let value = (0, NextRouter.useRouter)(),
+  let value = useRouter(),
     [isOpen, setIsOpen] = React.useState(false),
     [state, setState] = React.useState(null),
     query = value.query;

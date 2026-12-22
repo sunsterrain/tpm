@@ -1,4 +1,4 @@
-import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
+import "../icons/ChevronDownIcon.jsx";
 import { TrashIcon } from "../icons/TrashIcon.jsx";
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
 import { CloseIcon } from "../icons/CloseIcon.jsx";
@@ -25,6 +25,7 @@ import { RelativePaddedCell } from "../components/common/RelativePaddedCell.jsx"
 import { MutedTableCell } from "../components/common/MutedTableCell.jsx";
 import { NarrowTableCell } from "../components/common/NarrowTableCell.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
+import { SortIndicator } from "../components/common/SortIndicator.jsx";
 export function SharedLinks({ onBackButtonClicked }) {
   let { i18n } = useLingui(),
     chatRuntimeContext = useChatRuntimeContext(),
@@ -368,20 +369,12 @@ export function SharedLinks({ onBackButtonClicked }) {
                       onClick={() => callback3("title")}
                     >
                       <Trans id="MHrjPM" />
-                      <span
-                        className={joinClassNames(
-                          "ms-2 flex-none rounded",
-                          record3.sortBy === "title" && record3.order
-                            ? "text-slate-600 dark:text-slate-300"
-                            : "invisible",
-                          record3.order === "asc" ? "-scale-y-100" : "",
-                        )}
-                      >
-                        <ChevronDownIcon
-                          className="h-3.5 w-3.5 shrink-0"
-                          aria-hidden="true"
-                        />
-                      </span>
+                      <SortIndicator
+                        className="ms-2 flex-none rounded"
+                        active={record3.sortBy === "title" && record3.order}
+                        inactiveClassName="invisible"
+                        ascending={record3.order === "asc"}
+                      />
                     </Button>
                   </SemiboldHeaderCell>
                   <SemiboldHeaderCell scope="col">
@@ -393,20 +386,12 @@ export function SharedLinks({ onBackButtonClicked }) {
                       onClick={() => callback3("createdAt")}
                     >
                       <Trans id="4DIWvs" />
-                      <span
-                        className={joinClassNames(
-                          "ms-2 flex-none rounded",
-                          record3.sortBy === "createdAt" && record3.order
-                            ? "text-slate-600 dark:text-slate-300"
-                            : "invisible text-gray-500",
-                          record3.order === "asc" ? "-scale-y-100" : "",
-                        )}
-                      >
-                        <ChevronDownIcon
-                          className="h-3.5 w-3.5 shrink-0"
-                          aria-hidden="true"
-                        />
-                      </span>
+                      <SortIndicator
+                        className="ms-2 flex-none rounded"
+                        active={record3.sortBy === "createdAt" && record3.order}
+                        inactiveClassName="invisible text-gray-500"
+                        ascending={record3.order === "asc"}
+                      />
                     </Button>
                   </SemiboldHeaderCell>
                   <RelativeHeaderCell scope="col" />

@@ -4,7 +4,7 @@ import { ConfirmationButton } from "../../ui/ConfirmationButton.jsx";
 import { WarningTriangleIcon } from "../../icons/WarningTriangleIcon.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { DownloadIcon } from "../../icons/DownloadIcon.jsx";
-import { ChevronDownIcon } from "../../icons/ChevronDownIcon.jsx";
+import "../../icons/ChevronDownIcon.jsx";
 import {
   DoubleChevronLeftIcon,
   DoubleChevronRightIcon,
@@ -15,8 +15,8 @@ import { resourceTypes, joinClassNames } from "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { Tooltip } from "react-tooltip";
-import * as ReactJsxRuntime from "react/jsx-runtime";
-import * as LodashRange from "lodash/range";
+import "react/jsx-runtime";
+import range from "lodash/range";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { DividedTable } from "../../components/common/DividedTable.jsx";
 import { RelativePaddedHeaderCell } from "../../components/common/RelativePaddedHeaderCell.jsx";
@@ -29,6 +29,7 @@ import { Text } from "../../components/ui/Text.jsx";
 import { MutedTableCell } from "../../components/common/MutedTableCell.jsx";
 import { SlateBodyParagraph } from "../../components/common/SlateBodyParagraph.jsx";
 import { TextButton } from "../../components/common/TextButton.jsx";
+import { SortIndicator } from "../../components/common/SortIndicator.jsx";
 export function CloudFilesSelectAllCheckbox({
   h: value,
   eL: eL2,
@@ -87,20 +88,12 @@ export function CloudFilesSelectAllCheckbox({
                   onClick={() => ev2("size")}
                 >
                   <Trans id="Cj2Gtd" />
-                  <span
-                    className={joinClassNames(
-                      "flex-none",
-                      S10.sortBy === "size" && S10.order
-                        ? "text-slate-600 dark:text-slate-300"
-                        : "invisible text-gray-500",
-                      S10.order === "asc" ? "-scale-y-100" : "",
-                    )}
-                  >
-                    <ChevronDownIcon
-                      className="h-3.5 w-3.5 shrink-0"
-                      aria-hidden="true"
-                    />
-                  </span>
+                  <SortIndicator
+                    className="flex-none"
+                    active={S10.sortBy === "size" && S10.order}
+                    inactiveClassName="invisible text-gray-500"
+                    ascending={S10.order === "asc"}
+                  />
                 </a>
               </NoWrapHeaderCell>
               <NoWrapHeaderCell scope="col">
@@ -117,22 +110,16 @@ export function CloudFilesSelectAllCheckbox({
                   ) : (
                     <Trans id="sP8i1e" />
                   )}
-                  <span
-                    className={joinClassNames(
-                      "flex-none",
+                  <SortIndicator
+                    className="flex-none"
+                    active={
                       (S10.sortBy === "syncedAt" ||
                         S10.sortBy === "deletedAt") &&
-                        S10.order
-                        ? "text-slate-600 dark:text-slate-300"
-                        : "invisible",
-                      S10.order === "asc" ? "-scale-y-100" : "",
-                    )}
-                  >
-                    <ChevronDownIcon
-                      className="h-3.5 w-3.5 shrink-0"
-                      aria-hidden="true"
-                    />
-                  </span>
+                      S10.order
+                    }
+                    inactiveClassName="invisible"
+                    ascending={S10.order === "asc"}
+                  />
                 </a>
               </NoWrapHeaderCell>
               <RelativeHeaderCell scope="col" />
@@ -223,7 +210,7 @@ export function CloudFilesSelectAllCheckbox({
                               </div>
                             )}
                             {item.expiredAt ? (
-                              <ReactJsxRuntime.Fragment>
+                              <>
                                 <Tooltip id={"expired-file" + item.id}>
                                   <Stack textSize="xs" space="2" mb="2">
                                     <Stack
@@ -254,7 +241,7 @@ export function CloudFilesSelectAllCheckbox({
                                   width="16"
                                   height="16"
                                 />
-                              </ReactJsxRuntime.Fragment>
+                              </>
                             ) : null}
                           </Stack>
                         );
@@ -413,7 +400,7 @@ export function CloudFilesSelectAllCheckbox({
           >
             <ChevronLeftIcon className="h-3 w-3 shrink-0" />
           </TextButton>
-          {(0, LodashRange.default)(
+          {range(
             Math.max(0, Math.min(eE2 - 4, L10 - 2)),
             Math.min(eE2, Math.max(4, L10 + 2)) + 1,
           ).map((item) => (

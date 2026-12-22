@@ -22,7 +22,7 @@ import {
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { ChevronDownIcon as ReactChevronDownIcon } from "@heroicons/react/24/outline";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { PluginPresetDialog } from "../PluginPresetDialog.jsx";
 import * as React from "react";
 import { PluginPresetMenuItemView } from "../PluginPresetMenuItemView.jsx";
@@ -73,7 +73,7 @@ export function PluginsNavMenuButton({
       )}
     >
       {({ open }) => (
-        <ReactJsxRuntime.Fragment>
+        <>
           <PluginPresetDialog
             preset={preset}
             onClose={() => setPreset(null)}
@@ -98,7 +98,7 @@ export function PluginsNavMenuButton({
             ) : activatePlugins && readyToUsePlugins?.length > 0 ? (
               Y10(readyToUsePlugins)
             ) : (
-              <ReactJsxRuntime.Fragment>
+              <>
                 <Text
                   layout="row"
                   rounded="full"
@@ -111,7 +111,7 @@ export function PluginsNavMenuButton({
                 >
                   <ModularGridIcon className="text-white h-4 w-4" />
                 </Text>
-              </ReactJsxRuntime.Fragment>
+              </>
             )}
             <ChevronDownIcon className="w-[18px] h-[18px] dark:text-slate-400 text-slate-600" />
           </MenuButton>
@@ -225,7 +225,7 @@ export function PluginsNavMenuButton({
                       {pluginPresets.length > 0 ? (
                         <Disclosure defaultOpen={true}>
                           {({ open: open2 }) => (
-                            <ReactJsxRuntime.Fragment>
+                            <>
                               <DisclosureButton
                                 data-element-id="plugins-nav-presets-section-button"
                                 className="flex w-full items-center justify-between py-2.5 px-2 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"
@@ -262,14 +262,14 @@ export function PluginsNavMenuButton({
                                   );
                                 })}
                               </DisclosurePanel>
-                            </ReactJsxRuntime.Fragment>
+                            </>
                           )}
                         </Disclosure>
                       ) : null}
                       {O10.length > 0 ? (
                         <Disclosure defaultOpen={true}>
                           {({ open: open2 }) => (
-                            <ReactJsxRuntime.Fragment>
+                            <>
                               <DisclosureButton
                                 data-element-id="plugins-nav-enabled-section-button"
                                 className="flex w-full items-center justify-between py-2.5 px-2 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"
@@ -287,14 +287,14 @@ export function PluginsNavMenuButton({
                                 />
                               </DisclosureButton>
                               <DisclosurePanel>{O10.map(J10)}</DisclosurePanel>
-                            </ReactJsxRuntime.Fragment>
+                            </>
                           )}
                         </Disclosure>
                       ) : null}
                       {K10.length > 0 ? (
                         <Disclosure defaultOpen={true}>
                           {({ open: open2 }) => (
-                            <ReactJsxRuntime.Fragment>
+                            <>
                               <DisclosureButton
                                 data-element-id="plugins-nav-plugins-section-button"
                                 className="flex w-full items-center justify-between py-2.5 px-2 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"
@@ -312,14 +312,14 @@ export function PluginsNavMenuButton({
                                 />
                               </DisclosureButton>
                               <DisclosurePanel>{K10.map(J10)}</DisclosurePanel>
-                            </ReactJsxRuntime.Fragment>
+                            </>
                           )}
                         </Disclosure>
                       ) : null}
                       {H10.length > 0 ? (
                         <Disclosure defaultOpen={true}>
                           {({ open: open2 }) => (
-                            <ReactJsxRuntime.Fragment>
+                            <>
                               <DisclosureButton
                                 data-element-id="plugins-nav-mcp-section-button"
                                 className="flex w-full items-center justify-between py-2.5 px-2 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"
@@ -337,14 +337,14 @@ export function PluginsNavMenuButton({
                                 />
                               </DisclosureButton>
                               <DisclosurePanel>{H10.map(J10)}</DisclosurePanel>
-                            </ReactJsxRuntime.Fragment>
+                            </>
                           )}
                         </Disclosure>
                       ) : null}
                       {G10.length > 0 ? (
                         <Disclosure defaultOpen={true}>
                           {({ open: open2 }) => (
-                            <ReactJsxRuntime.Fragment>
+                            <>
                               <DisclosureButton
                                 data-element-id="plugins-nav-skills-section-button"
                                 className="flex w-full items-center justify-between py-2.5 px-2 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"
@@ -362,14 +362,14 @@ export function PluginsNavMenuButton({
                                 />
                               </DisclosureButton>
                               <DisclosurePanel>{G10.map(J10)}</DisclosurePanel>
-                            </ReactJsxRuntime.Fragment>
+                            </>
                           )}
                         </Disclosure>
                       ) : null}
                       {L10.length > 0 ? (
                         <Disclosure defaultOpen={true}>
                           {({ open: open2 }) => (
-                            <ReactJsxRuntime.Fragment>
+                            <>
                               <DisclosureButton
                                 data-element-id="plugins-nav-model-tools-section-button"
                                 className="flex w-full items-center justify-between py-2.5 px-2 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"
@@ -387,7 +387,7 @@ export function PluginsNavMenuButton({
                                 />
                               </DisclosureButton>
                               <DisclosurePanel>{L10.map(J10)}</DisclosurePanel>
-                            </ReactJsxRuntime.Fragment>
+                            </>
                           )}
                         </Disclosure>
                       ) : null}
@@ -476,7 +476,7 @@ export function PluginsNavMenuButton({
               </Stack>
             </MenuItems>
           </Transition>
-        </ReactJsxRuntime.Fragment>
+        </>
       )}
     </Menu>
   );

@@ -3,7 +3,7 @@ import { ThemedButton } from "../ui/ThemedButton.jsx";
 import * as React from "react";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
   let [flag, setFlag] = React.useState(false),
@@ -90,7 +90,7 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
       className="min-h-dvh bg-white"
     >
       {text ? (
-        <ReactJsxRuntime.Fragment>
+        <>
           <p role="alert" className="max-w-sm text-sm text-red-600">
             {text}
           </p>
@@ -104,7 +104,7 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
           >
             <Trans id="KDw4GX" />
           </ThemedButton>
-        </ReactJsxRuntime.Fragment>
+        </>
       ) : (
         <Stack
           role="status"

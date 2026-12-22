@@ -1,5 +1,5 @@
 import * as React from "react";
-import * as FastJsonStableStringify from "fast-json-stable-stringify";
+import stableStringify from "fast-json-stable-stringify";
 let LocalStateApi;
 function useEventListener(value, value2, element, value3) {
   element === undefined && (element = globalThis);
@@ -185,8 +185,8 @@ const LocalState = (props) =>
             }
             {
               if (value5 === options3[value4]) return value5;
-              let value6 = (0, FastJsonStableStringify.default)(value5),
-                value7 = (0, FastJsonStableStringify.default)(options3[value4]);
+              let value6 = stableStringify(value5),
+                value7 = stableStringify(options3[value4]);
               return value6 === value7
                 ? options3[value4]
                 : (console.error(

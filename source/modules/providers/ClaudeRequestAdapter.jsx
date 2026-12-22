@@ -29,7 +29,7 @@ import {
   getExtensionFromMimeType,
   textToBase64,
 } from "../attachments/AttachmentContentBuilders.jsx";
-import * as FastJsonStableStringify from "fast-json-stable-stringify";
+import stableStringify from "fast-json-stable-stringify";
 import "../agents/MemoryCommandRuntime.jsx";
 var ChatUtilitiesApi = ChatUtilitiesApiImport;
 var PublicNetworkAddressValidationApi = PublicNetworkAddressValidationApiImport;
@@ -255,8 +255,8 @@ let callback2 = (value, value2) => {
           ["string", "number", "boolean"].includes(typeof item),
       )
       ? mapped.sort((left, right) => {
-          let value3 = (0, FastJsonStableStringify.default)(left),
-            value4 = (0, FastJsonStableStringify.default)(right);
+          let value3 = stableStringify(left),
+            value4 = stableStringify(right);
           return value3 < value4 ? -1 : +(value3 > value4);
         })
       : mapped;
@@ -369,16 +369,14 @@ const sortToolDefinitions = (value) =>
   Array.isArray(value)
     ? value
         .filter(Boolean)
-        .map((item) =>
-          JSON.parse((0, FastJsonStableStringify.default)(callback2(item))),
-        )
+        .map((item) => JSON.parse(stableStringify(callback2(item))))
         .sort((left, right) => {
           let name = left?.name || left?.function?.name || "",
             name2 = right?.name || right?.function?.name || "";
           if (name < name2) return -1;
           if (name > name2) return 1;
-          let value2 = (0, FastJsonStableStringify.default)(left),
-            value3 = (0, FastJsonStableStringify.default)(right);
+          let value2 = stableStringify(left),
+            value3 = stableStringify(right);
           return value2 < value3 ? -1 : +(value2 > value3);
         })
     : [];

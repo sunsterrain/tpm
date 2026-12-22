@@ -1,9 +1,10 @@
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { formLabelClasses, modelInputClasses } from "../../Models.jsx";
 import { Trans } from "@lingui/react";
-import { Text } from "../../components/ui/Text.jsx";
+import "../../components/ui/Text.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { ImageUploader } from "../../attachments/ImageUploader.jsx";
+import { RequiredLabel } from "../../components/common/RequiredLabel.jsx";
 export function CustomModelNameInput({
   callback,
   callback2,
@@ -19,9 +20,9 @@ export function CustomModelNameInput({
   return (
     <ResponsiveGrid columns="[1fr_auto]" gap={3} align="end">
       <div>
-        <label className={formLabelClasses}>
-          <Trans id="6YtxFj" /> <Text tone="error">*</Text>
-        </label>
+        <RequiredLabel className={formLabelClasses}>
+          <Trans id="6YtxFj" />
+        </RequiredLabel>
         <input
           data-element-id="custom-model-name-input"
           type="text"

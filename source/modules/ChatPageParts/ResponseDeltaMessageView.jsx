@@ -1,7 +1,7 @@
 import * as React from "react";
 import "../ChatPage.jsx";
 import { hasTextContent, getToolCalls } from "../MessageContent.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { ChatAvatarContainerView } from "./ChatAvatarContainerView.jsx";
 import { LoadingIsAssistantTypingView } from "./LoadingIsAssistantTypingView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
@@ -30,7 +30,7 @@ export function ResponseDeltaMessageView({
       hasTextContent(deltaMessage) &&
       getToolCalls(deltaMessage).length === 0;
   return (
-    <ReactJsxRuntime.Fragment>
+    <>
       <ChatAvatarContainerView
         messages={messages}
         loading={loading}
@@ -72,6 +72,6 @@ export function ResponseDeltaMessageView({
           />
         </Stack>
       ) : null}
-    </ReactJsxRuntime.Fragment>
+    </>
   );
 }

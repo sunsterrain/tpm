@@ -16,7 +16,7 @@ import {
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Button } from "../components/ui/Button.jsx";
@@ -118,7 +118,7 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
             <Trans id="10ZdnN" />
           </Text>
         ) : (
-          <ReactJsxRuntime.Fragment>
+          <>
             <Stack
               fullWidth
               layout="inline"
@@ -257,7 +257,7 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
                 )}
               </ComboboxOptions>
             </Stack>
-          </ReactJsxRuntime.Fragment>
+          </>
         )}
       </Stack>
     </Combobox>

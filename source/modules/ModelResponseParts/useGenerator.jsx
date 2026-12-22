@@ -17,7 +17,7 @@ import { InstalledModelsHook } from "../providers/InstalledModelsHook.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useServerHostConfig } from "../state/ServerHostConfigContext.jsx";
 import { useFileUploader } from "./useFileUploader.jsx";
-import * as ReactBinding from "react";
+import { useMemo, useCallback } from "react";
 import { runPlugin } from "./runPlugin.jsx";
 export const useGenerator = () => {
   let serverHostConfig = useServerHostConfig(),
@@ -26,11 +26,11 @@ export const useGenerator = () => {
     { uploadFileToCurrentUserStorage } = useFileUploader(),
     { getProviderWithSettingsByID } = ProviderSettingsHook(),
     [items] = InstalledPluginsHook(),
-    value = (0, ReactBinding.useMemo)(
+    value = useMemo(
       () => serverHostConfig.managed && !serverHostConfig.allowUserAPIKey,
       [serverHostConfig],
     ),
-    callback = (0, ReactBinding.useCallback)(
+    callback = useCallback(
       ({
         chatID,
         plugins = [],
@@ -105,7 +105,7 @@ export const useGenerator = () => {
         getProviderWithSettingsByID,
       ],
     ),
-    value4 = (0, ReactBinding.useCallback)(
+    value4 = useCallback(
       async ({ modelID, messages, onGeneratorCreated }) => {
         let callbackResult = callback();
         onGeneratorCreated?.(callbackResult);
@@ -117,7 +117,7 @@ export const useGenerator = () => {
       [callback],
     );
   return {
-    availableModels: (0, ReactBinding.useMemo)(
+    availableModels: useMemo(
       () =>
         chatRuntimeContext.isAdminPanel
           ? [

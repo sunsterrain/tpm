@@ -1,5 +1,5 @@
 import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "../ChatUtilities.jsx";
@@ -302,7 +302,7 @@ function ModelParametersEditor({
             <Trans id="ScdGLq" />
           </HintBlock>
           {temperature !== null && (
-            <ReactJsxRuntime.Fragment>
+            <>
               <Field
                 data-element-id="model-settings-temperature-input"
                 type="range"
@@ -337,7 +337,7 @@ function ModelParametersEditor({
                   <Trans id="0xD_Jm" />
                 </div>
               </Stack>
-            </ReactJsxRuntime.Fragment>
+            </>
           )}
         </div>
       )}
@@ -391,7 +391,7 @@ function ModelParametersEditor({
             <Trans id="ED63fq" />
           </HintBlock>
           {presencePenalty !== null && (
-            <ReactJsxRuntime.Fragment>
+            <>
               <Field
                 data-element-id="model-settings-presence-penalty-input"
                 type="range"
@@ -423,7 +423,7 @@ function ModelParametersEditor({
                   <Trans id="9ElpTL" />
                 </div>
               </Stack>
-            </ReactJsxRuntime.Fragment>
+            </>
           )}
         </div>
       )}
@@ -477,7 +477,7 @@ function ModelParametersEditor({
             <Trans id="lIWqIu" />
           </HintBlock>
           {frequencyPenalty !== null && (
-            <ReactJsxRuntime.Fragment>
+            <>
               <Field
                 data-element-id="model-settings-frequency-penalty-input"
                 type="range"
@@ -509,7 +509,7 @@ function ModelParametersEditor({
                   <Trans id="ypjVz9" />
                 </div>
               </Stack>
-            </ReactJsxRuntime.Fragment>
+            </>
           )}
         </div>
       )}
@@ -563,7 +563,7 @@ function ModelParametersEditor({
             <Trans id="p1aRIt" />
           </HintBlock>
           {topP !== null && (
-            <ReactJsxRuntime.Fragment>
+            <>
               <Field
                 data-element-id="model-settings-top-p-input"
                 type="range"
@@ -595,7 +595,7 @@ function ModelParametersEditor({
                   <Trans id="0xD_Jm" />
                 </div>
               </Stack>
-            </ReactJsxRuntime.Fragment>
+            </>
           )}
         </div>
       )}

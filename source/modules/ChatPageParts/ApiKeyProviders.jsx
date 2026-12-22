@@ -13,7 +13,7 @@ import { ProviderSettingsHook } from "../providers/ProviderSettingsHook.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { ProviderFormField } from "./ProviderFormField.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
@@ -114,7 +114,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
       setText("");
     };
   return providerInfoByID ? (
-    <ReactJsxRuntime.Fragment>
+    <>
       {flag ? (
         <Stack layout="row" align="center" justify="center">
           <Stack
@@ -276,6 +276,6 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
           </Stack>
         </form>
       </AppDialog>
-    </ReactJsxRuntime.Fragment>
+    </>
   ) : null;
 };

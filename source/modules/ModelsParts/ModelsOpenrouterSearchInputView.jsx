@@ -2,7 +2,7 @@ import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
 import { SearchInput } from "../ui/SearchInput.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { SmallSlateCaption } from "../components/common/SmallSlateCaption.jsx";
 import { TableHeaderCell } from "../components/common/TableHeaderCell.jsx";
@@ -121,7 +121,7 @@ export function ModelsOpenrouterSearchInputView({
                       item.pricePerMillionTokens.completion === 0 ? (
                         <Trans id="2POOFK" />
                       ) : (
-                        <ReactJsxRuntime.Fragment>
+                        <>
                           <p>
                             $
                             {item.pricePerMillionTokens.prompt.toLocaleString()}{" "}
@@ -132,7 +132,7 @@ export function ModelsOpenrouterSearchInputView({
                             {item.pricePerMillionTokens.completion.toLocaleString()}{" "}
                             <Trans id="eUWcyZ" />
                           </p>
-                        </ReactJsxRuntime.Fragment>
+                        </>
                       )
                     ) : (
                       <Trans id="5ELsGs" />

@@ -11,7 +11,7 @@ import { AppDialog } from "../../Dialog.jsx";
 import { joinClassNames } from "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { MutedCaptionBlock } from "../../components/common/MutedCaptionBlock.jsx";
@@ -532,7 +532,7 @@ export function CloudSyncPaddleSubscriptionItem({
                         ),
                       )}
                       {value9.recurringTransactionDetails.totals ? (
-                        <ReactJsxRuntime.Fragment>
+                        <>
                           <Stack
                             layout="row"
                             justify="between"
@@ -564,7 +564,7 @@ export function CloudSyncPaddleSubscriptionItem({
                               )}
                             </span>
                           </Stack>
-                        </ReactJsxRuntime.Fragment>
+                        </>
                       ) : null}
                     </Stack>
                   ) : null}

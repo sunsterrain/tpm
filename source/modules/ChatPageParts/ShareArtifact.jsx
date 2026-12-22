@@ -15,7 +15,7 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import JsCookieJsCookie from "js-cookie";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
@@ -340,7 +340,7 @@ export function ShareArtifact({
         >
           {text}
           {flag2 && showManageSharedLinks ? (
-            <ReactJsxRuntime.Fragment>
+            <>
               {" "}
               <Button
                 type="button"
@@ -351,7 +351,7 @@ export function ShareArtifact({
               >
                 <Trans id="2Q43sq" />
               </Button>
-            </ReactJsxRuntime.Fragment>
+            </>
           ) : null}
         </div>
       ) : null}

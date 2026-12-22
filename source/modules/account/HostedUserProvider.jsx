@@ -2,11 +2,12 @@ import { MountEffectHook } from "../ui/MountEffectHook.jsx";
 import "react/jsx-runtime";
 import JsCookieJsCookie from "js-cookie";
 import * as React from "react";
+import { createContext } from "react";
 import { ToolboxSection4 as ToolboxSection4Import } from "../Toolbox.jsx";
 import { clearAllStorageEntries } from "../ChatUtilities.jsx";
 import { useServerHostConfig } from "../state/ServerHostConfigContext.jsx";
 var ToolboxSection4 = ToolboxSection4Import;
-let value = (0, React.createContext)(),
+let value = createContext(),
   messageLkE00_ = {
     id: "lkE00_",
   };

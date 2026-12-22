@@ -1,4 +1,4 @@
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import "@lingui/core";
 import { ProviderSettingsHook } from "./providers/ProviderSettingsHook.jsx";
@@ -312,7 +312,7 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
         <ApiKeysEncryptCheckboxView />
       </Stack>
       {value ? null : (
-        <ReactJsxRuntime.Fragment>
+        <>
           <Stack
             my="2"
             textAlign="center"
@@ -362,7 +362,7 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
               <Trans id="OoaSi5" />
             </TextLink>
           </Stack>
-        </ReactJsxRuntime.Fragment>
+        </>
       )}
     </div>
   );

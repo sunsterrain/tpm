@@ -7,7 +7,7 @@ import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { joinClassNames, formatBytes } from "../../ChatUtilities.jsx";
 import { AttachmentTypeIcon } from "../../attachments/AttachmentTypeIcon.jsx";
 import { Trans } from "@lingui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Button } from "../../components/ui/Button.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
@@ -194,7 +194,7 @@ export function AttachmentItem({
           {error ? (
             value2
           ) : (
-            <ReactJsxRuntime.Fragment>
+            <>
               <span>
                 {H10 ||
                   (P10
@@ -206,12 +206,12 @@ export function AttachmentItem({
                       }))}
               </span>
               {$10.size != null ? (
-                <ReactJsxRuntime.Fragment>
+                <>
                   {" · "}
                   {formatBytes($10.size)}
-                </ReactJsxRuntime.Fragment>
+                </>
               ) : $10.characters != null ? (
-                <ReactJsxRuntime.Fragment>
+                <>
                   {" "}
                   {"·"}{" "}
                   <Trans
@@ -220,10 +220,10 @@ export function AttachmentItem({
                       0: $10.characters,
                     }}
                   />
-                </ReactJsxRuntime.Fragment>
+                </>
               ) : null}
               {$10.numPages ? (
-                <ReactJsxRuntime.Fragment>
+                <>
                   {" "}
                   {"·"}{" "}
                   <Trans
@@ -232,12 +232,12 @@ export function AttachmentItem({
                       0: $10.numPages,
                     }}
                   />
-                </ReactJsxRuntime.Fragment>
+                </>
               ) : null}
-            </ReactJsxRuntime.Fragment>
+            </>
           )}
           {showEstimatedCost && $10.estimatedTokens ? (
-            <ReactJsxRuntime.Fragment>
+            <>
               {" "}
               {"·"}{" "}
               <Trans
@@ -252,7 +252,7 @@ export function AttachmentItem({
                   {Y10})
                 </span>
               ) : null}
-            </ReactJsxRuntime.Fragment>
+            </>
           ) : null}
         </div>
       </Stack>

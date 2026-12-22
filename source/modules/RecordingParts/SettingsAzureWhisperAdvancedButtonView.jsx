@@ -9,7 +9,7 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { RedSmallBlock } from "../components/common/RedSmallBlock.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
@@ -92,7 +92,7 @@ export function SettingsAzureWhisperAdvancedButtonView() {
       setIsDisabled(false);
     };
   return (
-    <ReactJsxRuntime.Fragment>
+    <>
       {azureWhisperAPIKey2 ||
       azureWhisperEndpoint2 ||
       chatRuntimeContext.serverHostConfig?.hasAzureWhisperAPIKey ? null : (
@@ -101,7 +101,7 @@ export function SettingsAzureWhisperAdvancedButtonView() {
         </RedSmallBlock>
       )}
       {!chatRuntimeContext.serverHostConfig?.hasAzureWhisperAPIKey && (
-        <ReactJsxRuntime.Fragment>
+        <>
           <Stack space="3">
             <Stack space="2">
               <FieldLabel weight="semibold" fixed>
@@ -197,7 +197,7 @@ export function SettingsAzureWhisperAdvancedButtonView() {
           <Stack textSize="xs" className="text-gray-500" my="4">
             <Trans id="743mE0" />
           </Stack>
-        </ReactJsxRuntime.Fragment>
+        </>
       )}
       <TrailingLinkButton
         data-element-id="settings-azure-whisper-advanced-button"
@@ -206,7 +206,7 @@ export function SettingsAzureWhisperAdvancedButtonView() {
         {flag ? <Trans id="9aHqty" /> : <Trans id="PUO6ed" />}
       </TrailingLinkButton>
       {flag && (
-        <ReactJsxRuntime.Fragment>
+        <>
           <Stack space="2" pb="2">
             <FieldLabel weight="semibold" fixed>
               <Trans id="FP3F7G" />
@@ -241,8 +241,8 @@ export function SettingsAzureWhisperAdvancedButtonView() {
               />
             </Text>
           </Stack>
-        </ReactJsxRuntime.Fragment>
+        </>
       )}
-    </ReactJsxRuntime.Fragment>
+    </>
   );
 }

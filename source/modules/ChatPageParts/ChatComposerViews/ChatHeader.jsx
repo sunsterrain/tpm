@@ -12,7 +12,7 @@ import { isChatFeatureEnabled, isWideViewport } from "../../ChatUtilities.jsx";
 import { i18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
 import { Trans } from "@lingui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { ProjectInfo } from "../ProjectInfo.jsx";
 import { ChatTitleMenuContainerView } from "../ChatTitleMenuContainerView.jsx";
 import { Text } from "../../components/ui/Text.jsx";
@@ -100,7 +100,7 @@ export function ChatHeader({
           </button>
         ) : null}
         {value && isWideViewport() ? (
-          <ReactJsxRuntime.Fragment>
+          <>
             <ProjectInfo
               folder={value}
               showMemories={value2}
@@ -123,10 +123,10 @@ export function ChatHeader({
             >
               /
             </Text>
-          </ReactJsxRuntime.Fragment>
+          </>
         ) : null}
         {isWideViewport() && (!value3 || persisted) ? (
-          <ReactJsxRuntime.Fragment>
+          <>
             <ChatTitleMenuContainerView
               chatTitle={chatTitle}
               onEditChatTitle={() => {
@@ -253,7 +253,7 @@ export function ChatHeader({
                 </Stack>
               </Stack>
             </AppDialog>
-          </ReactJsxRuntime.Fragment>
+          </>
         ) : null}
       </div>
       {showBuyButton ? (

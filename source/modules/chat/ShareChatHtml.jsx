@@ -5,7 +5,7 @@ import * as React from "react";
 import { getMessageText } from "../ChatUtilities.jsx";
 import ReactMarkdownReactMarkdown from "react-markdown";
 import RemarkGfmRemarkGfm from "remark-gfm";
-import * as ReactDomServer from "react-dom/server";
+import { renderToStaticMarkup } from "react-dom/server";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { BorderedPre } from "../components/common/BorderedPre.jsx";
@@ -17,7 +17,7 @@ function ShareChatHtml({ chatData }) {
         .filter((message) => message.type !== "clear-context")
         .map((item) => {
           var role;
-          return `<b>${(role = item.role).charAt(0).toUpperCase() + role.slice(1)}</b>: ${item.role === "assistant" ? (0, ReactDomServer.renderToStaticMarkup)(<ReactMarkdownReactMarkdown remarkPlugins={[RemarkGfmRemarkGfm]}>{getMessageText(item.content)}</ReactMarkdownReactMarkdown>) : getMessageText(item.content) || ""}<br/>`;
+          return `<b>${(role = item.role).charAt(0).toUpperCase() + role.slice(1)}</b>: ${item.role === "assistant" ? renderToStaticMarkup(<ReactMarkdownReactMarkdown remarkPlugins={[RemarkGfmRemarkGfm]}>{getMessageText(item.content)}</ReactMarkdownReactMarkdown>) : getMessageText(item.content) || ""}<br/>`;
         })
         .join("<br/>");
   return (

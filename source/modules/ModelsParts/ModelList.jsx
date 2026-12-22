@@ -31,7 +31,7 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Button } from "../components/ui/Button.jsx";
@@ -202,7 +202,7 @@ export function ModelList({
                 className="relative -ms-px block"
               >
                 {({ open }) => (
-                  <ReactJsxRuntime.Fragment>
+                  <>
                     <MenuButton
                       data-element-id="models-list-more-actions-menu-button"
                       className={joinClassNames(
@@ -269,7 +269,7 @@ export function ModelList({
                         </Button>
                       </MenuItem>
                     </MenuItems>
-                  </ReactJsxRuntime.Fragment>
+                  </>
                 )}
               </Menu>
             )}

@@ -18,7 +18,7 @@ import {
   HORIZONTAL_RULE_SPLIT_REGEX,
 } from "../state/ApplicationConstants.jsx";
 import { i18n as CoreI18n } from "@lingui/core";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { uuidv4 } from "../state/UuidUtilities.jsx";
 import { toast } from "react-hot-toast";
 import { ContainerBox } from "../components/ui/ContainerBox.jsx";
@@ -505,7 +505,7 @@ export function AddPromptButton({
                                 onClick: () => ew2(item),
                               })}
                               {item.isOrgPrompt ? null : (
-                                <ReactJsxRuntime.Fragment>
+                                <>
                                   {ej2({
                                     prompt: item,
                                   })}
@@ -515,7 +515,7 @@ export function AddPromptButton({
                                   {eM2({
                                     prompt: item,
                                   })}
-                                </ReactJsxRuntime.Fragment>
+                                </>
                               )}
                               <div className="ms-2">
                                 {eI2({

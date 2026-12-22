@@ -2,7 +2,7 @@ import { LabeledToggleSwitch } from "../../ui/LabeledToggleSwitch.jsx";
 import "../../Agents.jsx";
 import { PluginIcon } from "../../plugins/PluginIcon.jsx";
 import { Trans } from "@lingui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { SettingsCharacterSpeechSourceSelectView } from "../SettingsCharacterSpeechSourceSelectView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
@@ -49,7 +49,7 @@ export function AgentsEditorAssignPluginsCheckbox({
             );
         },
         children: (
-          <ReactJsxRuntime.Fragment>
+          <>
             <LabeledToggleSwitch
               data-element-id="agents-editor-assign-plugins-checkbox"
               className="text-gray-200"
@@ -134,7 +134,7 @@ export function AgentsEditorAssignPluginsCheckbox({
                   </Stack>
                 ) : null}
                 {allPlugins?.length > 0 ? (
-                  <ReactJsxRuntime.Fragment>
+                  <>
                     {callback2({
                       title: D10({
                         id: "7rAV9D",
@@ -159,7 +159,7 @@ export function AgentsEditorAssignPluginsCheckbox({
                       }),
                       plugins: eQ2.plugins,
                     })}
-                  </ReactJsxRuntime.Fragment>
+                  </>
                 ) : eC2.length === 0 ? (
                   <Stack
                     textSize="sm"
@@ -189,7 +189,7 @@ export function AgentsEditorAssignPluginsCheckbox({
                 ) : null}
               </div>
             ) : null}
-          </ReactJsxRuntime.Fragment>
+          </>
         ),
       })}
       {se2({

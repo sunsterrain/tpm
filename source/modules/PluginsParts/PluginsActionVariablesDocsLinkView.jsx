@@ -21,7 +21,7 @@ import {
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { RedSemiboldText } from "../components/common/RedSemiboldText.jsx";
 import { GreenSemiboldText } from "../components/common/GreenSemiboldText.jsx";
@@ -114,7 +114,7 @@ export function PluginsActionVariablesDocsLinkView({
         </div>
       </div>
       {hideDetails ? null : (
-        <ReactJsxRuntime.Fragment>
+        <>
           <Stack
             layout="column"
             responsiveRow
@@ -344,7 +344,7 @@ export function PluginsActionVariablesDocsLinkView({
               </Stack>
             ) : null}
           </Stack>
-        </ReactJsxRuntime.Fragment>
+        </>
       )}
       {isChecked ? (
         <Stack space="2">
@@ -414,7 +414,7 @@ export function PluginsActionVariablesDocsLinkView({
               <Trans id="sCG3Yu" />
             </RedSemiboldText>
           ) : (
-            <ReactJsxRuntime.Fragment>
+            <>
               <GreenSemiboldText>
                 <Trans id="Wagt7O" />
                 {" ("}
@@ -426,7 +426,7 @@ export function PluginsActionVariablesDocsLinkView({
                 />
                 )
               </GreenSemiboldText>
-            </ReactJsxRuntime.Fragment>
+            </>
           )}
           {state.error ? (
             <StyledTextarea

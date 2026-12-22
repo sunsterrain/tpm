@@ -1,4 +1,4 @@
-import * as NextRouter from "next/router";
+import { useRouter } from "next/router";
 import * as React from "react";
 import {
   DATA_URL_PATTERN,
@@ -9,7 +9,7 @@ import {
 import { AppDialog } from "../Dialog.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
@@ -19,7 +19,7 @@ export function InitialContextErrorDialogView({
   onInitialSystemMessageLoaded,
   onNewChatRequested,
 }) {
-  let text = (0, NextRouter.useRouter)(),
+  let text = useRouter(),
     [isOpen, setIsOpen] = React.useState(false),
     ref = React.useRef(null),
     { query } = text;
@@ -108,7 +108,7 @@ export function InitialContextErrorDialogView({
     userCharactersLoaded,
   ]);
   return (
-    <ReactJsxRuntime.Fragment>
+    <>
       <AppDialog
         data-element-id="initial-context-error-dialog"
         open={isOpen}
@@ -159,6 +159,6 @@ export function InitialContextErrorDialogView({
           </Button>
         </Stack>
       </AppDialog>
-    </ReactJsxRuntime.Fragment>
+    </>
   );
 }

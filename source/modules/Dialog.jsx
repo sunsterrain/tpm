@@ -1,5 +1,5 @@
 import { ThemedButton } from "./ui/ThemedButton.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { useLingui } from "@lingui/react";
 import * as React from "react";
 import { GenIcon } from "react-icons";
@@ -153,11 +153,7 @@ function callback(...args) {
 let FreezeView = ({ children, freeze }) => {
   let ref = React.useRef(children);
   freeze || (ref.current = children);
-  return (
-    <ReactJsxRuntime.Fragment>
-      {freeze ? ref.current : children}
-    </ReactJsxRuntime.Fragment>
-  );
+  return <>{freeze ? ref.current : children}</>;
 };
 function AppDialog({
   closeButtonText,

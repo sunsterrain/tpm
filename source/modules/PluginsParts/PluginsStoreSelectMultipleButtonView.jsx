@@ -18,7 +18,7 @@ import { PlusIcon } from "../ChatStorage.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { SplitButtonMenuButtonView } from "./SplitButtonMenuButtonView.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Button } from "../components/ui/Button.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
@@ -126,7 +126,7 @@ export function PluginsStoreSelectMultipleButtonView({
         leading={plugin ? null : headerLeading}
       >
         {plugin ? null : (
-          <ReactJsxRuntime.Fragment>
+          <>
             <SearchExpandButtonView
               data-element-id="plugins-store-search-input"
               type="search"
@@ -142,7 +142,7 @@ export function PluginsStoreSelectMultipleButtonView({
             />
             {value2}
             {value3}
-          </ReactJsxRuntime.Fragment>
+          </>
         )}
       </LeadingHiddenView>
       {plugin ? (

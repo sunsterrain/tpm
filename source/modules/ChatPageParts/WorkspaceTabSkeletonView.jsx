@@ -2,7 +2,7 @@ import {
   DynamicImportReloadButtonView,
   skeletonBlockClasses,
 } from "../ChatPage.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 export function WorkspaceTabSkeletonView({ tab, error, pastDelay }) {
@@ -70,7 +70,7 @@ export function WorkspaceTabSkeletonView({ tab, error, pastDelay }) {
             ))}
           </ResponsiveGrid>
         ) : (
-          <ReactJsxRuntime.Fragment>
+          <>
             <Stack layout="row" gap="3">
               <div className={`${skeletonBlockClasses} h-9 w-full max-w-sm`} />
               <div className={`${skeletonBlockClasses} h-9 w-20 shrink-0`} />
@@ -138,7 +138,7 @@ export function WorkspaceTabSkeletonView({ tab, error, pastDelay }) {
                 ))}
               </Stack>
             </Stack>
-          </ReactJsxRuntime.Fragment>
+          </>
         )}
       </div>
     </Stack>

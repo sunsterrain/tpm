@@ -8,7 +8,7 @@ import {
   handlePluginFunctionPluginResponse,
 } from "../../ChatUtilities.jsx";
 import { runHTTPAction } from "../runHTTPAction.jsx";
-import * as LodashMergeBinding from "lodash/merge";
+import merge from "lodash/merge";
 import { isPublicUrl } from "../../state/PublicNetworkAddressValidation.jsx";
 import { ToolboxPayloads } from "../../ToolboxPayloads.jsx";
 import {
@@ -70,7 +70,7 @@ export async function pluginHandler({
           );
         let runHTTPActionResult = await runHTTPAction(
           httpAction,
-          (0, LodashMergeBinding.default)(JSON.parse(params), _),
+          merge(JSON.parse(params), _),
           {
             passwordVariableNames: getPasswordVariableNames(
               plugin.userSettings,

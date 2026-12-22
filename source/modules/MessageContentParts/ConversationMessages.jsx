@@ -48,7 +48,7 @@ import {
 } from "../state/ApplicationConstants.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { PluginOauthDisconnectButtonView } from "./PluginOauthDisconnectButtonView.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { ThinkingBlockView } from "./ThinkingBlockView.jsx";
 import "./UserMessageView.jsx";
 import "./WebsearchCallsBlockView.jsx";
@@ -437,10 +437,10 @@ export function createConversationMessages() {
         >
           <Stack weight="semibold">
             {isMissing6 ? (
-              <ReactJsxRuntime.Fragment>
+              <>
                 <LoadingSpinner className="w-4 h-4 inline-block me-1 mb-0.5 text-gray-400 dark:text-gray-500" />
                 <Trans id="y9yTo2" />
-              </ReactJsxRuntime.Fragment>
+              </>
             ) : (
               <span>
                 <MagicWandIcon className="w-4 h-4 inline-block me-1 mb-0.5 text-gray-400 dark:text-gray-500" />

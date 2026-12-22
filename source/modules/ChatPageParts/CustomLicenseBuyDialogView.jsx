@@ -4,7 +4,7 @@ import { capitalize } from "../ChatUtilities.jsx";
 import { AppDialog } from "../Dialog.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { Trans } from "@lingui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export function CustomLicenseBuyDialogView({
@@ -96,7 +96,7 @@ export function CustomLicenseBuyDialogView({
           </Stack>
         </Stack>
       ) : (
-        <ReactJsxRuntime.Fragment>
+        <>
           {chatRuntimeContext.serverHostConfig?.customPricingEmbedURL ? (
             <iframe
               src={chatRuntimeContext.serverHostConfig?.customPricingEmbedURL}
@@ -110,7 +110,7 @@ export function CustomLicenseBuyDialogView({
               <Trans id="XrMrNE" />
             </div>
           )}
-        </ReactJsxRuntime.Fragment>
+        </>
       )}
     </AppDialog>
   );

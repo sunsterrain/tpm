@@ -1,5 +1,5 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import { uuidv4 } from "../state/UuidUtilities.jsx";
 import { saveBlob as ChatStorage_y } from "../ChatStorage.jsx";
@@ -123,7 +123,7 @@ let TrainingDataFileUploader = React.memo(function ({
       event.target.value = "";
     };
   return (
-    <ReactJsxRuntime.Fragment>
+    <>
       <Button
         data-element-id="admin-training-data-add-files-button"
         disabled={disabled || isDisabled}
@@ -159,7 +159,7 @@ let TrainingDataFileUploader = React.memo(function ({
         onChange={handleChange}
         multiple={true}
       />
-    </ReactJsxRuntime.Fragment>
+    </>
   );
 });
 function GearIcon({

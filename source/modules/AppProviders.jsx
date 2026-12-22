@@ -1,4 +1,4 @@
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import * as StyledJsxStyle from "styled-jsx/style";
 import * as JsCookiePackage from "js-cookie";
 const JsCookieImport = {
@@ -6,7 +6,7 @@ const JsCookieImport = {
 };
 import * as SuperjsonImport from "superjson";
 import { LocalizationApi as LocalizationApiImport } from "./Localization.jsx";
-import * as NextDynamic from "next/dynamic";
+import dynamic from "next/dynamic";
 import English from "./English.jsx";
 import { resolveLocaleAlias } from "./Localization.jsx";
 import { applyLocaleToDocument } from "./i18n/RightToLeftLayoutUtilities.jsx";
@@ -27,7 +27,7 @@ import { HostedUserProvider } from "./account/HostedUserProvider.jsx";
 import { resolveStoredLocale } from "./LocaleCookie.jsx";
 import { captureAttributionFromUrl } from "./Localization.jsx";
 import * as Font from "./Font.js";
-import * as NextRouter from "next/router";
+import { useRouter } from "next/router";
 import { Toaster } from "react-hot-toast";
 import { ChatStorageSection2 as ChatStorageSection2Import } from "./ChatStorage.jsx";
 import { ServerHostConfigProvider } from "./state/ServerHostConfigContext.jsx";
@@ -89,25 +89,19 @@ let element = {
 Font.default.variable != null && (element.variable = Font.default.variable);
 var ChatStorageSection2 = ChatStorageSection2Import;
 polyfillFindLastIndex();
-let LazyStaleVersionReloadDialog = (0, NextDynamic.default)(
+let LazyStaleVersionReloadDialog = dynamic(
   () =>
     import("./state/StaleVersionReloadDialog.jsx").then(
       (result) => result.StaleVersionReloadDialogApi,
     ),
   {
-    loadableGenerated: {
-      modules: [53534],
-    },
     ssr: false,
   },
 );
-let LazySaleBanner = (0, NextDynamic.default)(
+let LazySaleBanner = dynamic(
   () =>
     import("./marketing/SaleBanner.jsx").then((result) => result.SaleBannerApi),
   {
-    loadableGenerated: {
-      modules: [653488],
-    },
     ssr: false,
   },
 );
@@ -173,7 +167,7 @@ function AppProviders2({ Component: _Viewe, pageProps = {} } = {}) {
         storedLocale !== "en" &&
         (await (0, LocalizationApi.f)(storedLocale));
     },
-    value6 = (0, NextRouter.useRouter)();
+    value6 = useRouter();
   if (value6.query?.debugMode === "storage") return <StorageDebug />;
   let isMissing4 = !!value?.org,
     isMissing5 =
@@ -198,7 +192,7 @@ function AppProviders2({ Component: _Viewe, pageProps = {} } = {}) {
                         dynamic={[element.style.fontFamily]}
                       >{`body{--font-inter:${element.style.fontFamily}}`}</StyledJsxStyle.default>
                       {isMissing5 ? (
-                        <ReactJsxRuntime.Fragment>
+                        <>
                           <LazySaleBanner />
                           <div
                             className={
@@ -227,7 +221,7 @@ function AppProviders2({ Component: _Viewe, pageProps = {} } = {}) {
                               }
                             />
                           </div>
-                        </ReactJsxRuntime.Fragment>
+                        </>
                       ) : (
                         <_Viewe
                           {...value}

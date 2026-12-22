@@ -2,8 +2,9 @@ import { Stack } from "../../components/ui/Stack.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { formLabelClasses, modelInputClasses } from "../../Models.jsx";
 import { Trans } from "@lingui/react";
-import { Text } from "../../components/ui/Text.jsx";
+import "../../components/ui/Text.jsx";
 import { CustomModelNameInput } from "./CustomModelNameInput.jsx";
+import { RequiredLabel } from "../../components/common/RequiredLabel.jsx";
 export function CustomModelIdInput({
   _,
   callback,
@@ -46,9 +47,9 @@ export function CustomModelIdInput({
         gap={3}
       >
         <div>
-          <label className={formLabelClasses}>
-            <Trans id="IzB3v0" /> <Text tone="error">*</Text>
-          </label>
+          <RequiredLabel className={formLabelClasses}>
+            <Trans id="IzB3v0" />
+          </RequiredLabel>
           <input
             data-element-id="custom-model-id-input"
             dir="ltr"
@@ -63,9 +64,9 @@ export function CustomModelIdInput({
           />
         </div>
         <div>
-          <label className={formLabelClasses}>
-            <Trans id="wmnTZp" /> <Text tone="error">*</Text>
-          </label>
+          <RequiredLabel className={formLabelClasses}>
+            <Trans id="wmnTZp" />
+          </RequiredLabel>
           <input
             data-element-id="custom-model-context-length-input"
             type="text"

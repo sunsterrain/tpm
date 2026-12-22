@@ -17,7 +17,7 @@ import { joinClassNames } from "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { ContainerBox } from "../../components/ui/ContainerBox.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
@@ -206,19 +206,19 @@ export function ModelsDetailEditButton({
                         )}
                       >
                         {isDefault ? (
-                          <ReactJsxRuntime.Fragment>
+                          <>
                             <MinusIcon className="w-4 h-4" />
                             <span>
                               <Trans id="nBSNmR" />
                             </span>{" "}
-                          </ReactJsxRuntime.Fragment>
+                          </>
                         ) : (
-                          <ReactJsxRuntime.Fragment>
+                          <>
                             <PlusIcon className="w-4 h-4" />
                             <span>
                               <Trans id="YWFuGJ" />
                             </span>
-                          </ReactJsxRuntime.Fragment>
+                          </>
                         )}
                       </Button>
                     </MenuItem>
@@ -397,7 +397,7 @@ export function ModelsDetailEditButton({
                           <Trans id="OJx3wK" />
                         )
                       ) : (
-                        <ReactJsxRuntime.Fragment>
+                        <>
                           {modelInfo?.pricePerMillionTokens?.prompt === 0 &&
                           modelInfo?.pricePerMillionTokens?.completion === 0 ? (
                             <Trans id="2POOFK" />
@@ -428,7 +428,7 @@ export function ModelsDetailEditButton({
                           ) : (
                             <Trans id="OJx3wK" />
                           )}
-                        </ReactJsxRuntime.Fragment>
+                        </>
                       )}
                     </MediumBodyText>
                   </ResponsiveGrid>

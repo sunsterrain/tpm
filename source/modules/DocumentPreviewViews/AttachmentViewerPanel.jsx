@@ -9,7 +9,7 @@ import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
 import { ChevronLeftIcon } from "../icons/ChevronLeftIcon.jsx";
 import { BlobIsMarkdownView } from "../DocumentPreviewParts/BlobIsMarkdownView.jsx";
 import { i18n } from "@lingui/core";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { formatBytes, joinClassNames } from "../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import {
@@ -110,13 +110,13 @@ export function AttachmentViewerPanel({
                     id: "J2eKUI",
                   }))}
             {es2.size != null ? (
-              <ReactJsxRuntime.Fragment>
+              <>
                 {" · "}
                 {formatBytes(es2.size)}
-              </ReactJsxRuntime.Fragment>
+              </>
             ) : null}
             {Q10 && er2 ? (
-              <ReactJsxRuntime.Fragment>
+              <>
                 {" "}
                 {"· "}
                 <Trans
@@ -125,10 +125,10 @@ export function AttachmentViewerPanel({
                     totalPages: er2,
                   }}
                 />
-              </ReactJsxRuntime.Fragment>
+              </>
             ) : null}
             {ee2 && V10 ? (
-              <ReactJsxRuntime.Fragment>
+              <>
                 {" "}
                 {"· "}
                 <Trans
@@ -137,16 +137,16 @@ export function AttachmentViewerPanel({
                     pageCount: V10,
                   }}
                 />
-              </ReactJsxRuntime.Fragment>
+              </>
             ) : null}
             {et2 && es2.width && es2.height ? (
-              <ReactJsxRuntime.Fragment>
+              <>
                 {" "}
                 {"· "}
                 {es2.width}
                 {" × "}
                 {es2.height}
-              </ReactJsxRuntime.Fragment>
+              </>
             ) : null}
           </Text>
         </Stack>
@@ -279,7 +279,7 @@ export function AttachmentViewerPanel({
           </button>
         ) : null}
         {href ? (
-          <ReactJsxRuntime.Fragment>
+          <>
             <a
               data-element-id="attachment-viewer-open-new-tab-link"
               href={href}
@@ -300,7 +300,7 @@ export function AttachmentViewerPanel({
             >
               <ArrowUpRightIcon className="h-4 w-4" />
             </a>
-          </ReactJsxRuntime.Fragment>
+          </>
         ) : null}
         {en2 ? (
           <button
@@ -507,10 +507,10 @@ export function AttachmentViewerPanel({
                   id: "J2eKUI",
                 })}
               {es2.size != null ? (
-                <ReactJsxRuntime.Fragment>
+                <>
                   {" · "}
                   {formatBytes(es2.size)}
-                </ReactJsxRuntime.Fragment>
+                </>
               ) : null}
             </Text>
             <Text as="p" mt="5" scale="sm" className="leading-6" tone="soft">

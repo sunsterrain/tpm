@@ -15,7 +15,7 @@ import { i18n as CoreI18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
 import JsCookieJsCookie from "js-cookie";
 import * as React from "react";
-import * as NextRouter from "next/router";
+import { useRouter } from "next/router";
 import { CurrentCharacter } from "./CurrentCharacter.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
@@ -27,7 +27,7 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
     [flag2, setFlag2] = React.useState(false),
     [state, setState] = React.useState(null),
     [state2, setState2] = React.useState(null),
-    text = (0, NextRouter.useRouter)(),
+    text = useRouter(),
     chatRuntimeContext = useChatRuntimeContext(),
     { i18n } = useLingui(),
     callback2 = () => {

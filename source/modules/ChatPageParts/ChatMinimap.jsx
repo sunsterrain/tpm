@@ -14,7 +14,7 @@ import { InstalledModelsHook } from "../providers/InstalledModelsHook.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Field } from "../components/ui/Field.jsx";
 import { Button } from "../components/ui/Button.jsx";
@@ -216,11 +216,11 @@ export function ChatMinimap({
                           })}
                         />
                       ) : (
-                        <ReactJsxRuntime.Fragment>
+                        <>
                           <UserFilledIcon
                             className={joinClassNames("w-4 h-4 inline-block")}
                           />
-                        </ReactJsxRuntime.Fragment>
+                        </>
                       )
                     ) : (
                       <ModelAndProviderIcons

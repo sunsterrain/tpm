@@ -7,7 +7,7 @@ import { JoinClassNames } from "../../ui/JoinClassNames.jsx";
 import { getPluginIconUrl } from "../../Plugins.jsx";
 import { PlusIcon } from "../../ChatStorage.jsx";
 import { Trans } from "@lingui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Button } from "../../components/ui/Button.jsx";
 import { Text } from "../../components/ui/Text.jsx";
@@ -134,7 +134,7 @@ export function McpsStoreDetailBreadcrumbButton({
                   gap="2"
                 >
                   {value.author ? (
-                    <ReactJsxRuntime.Fragment>
+                    <>
                       {value.author.url ? (
                         <TextLink
                           data-element-id="mcps-store-detail-author-link"
@@ -148,7 +148,7 @@ export function McpsStoreDetailBreadcrumbButton({
                       ) : (
                         <span>{value.author.name}</span>
                       )}
-                    </ReactJsxRuntime.Fragment>
+                    </>
                   ) : null}
                   {(value.documentation ||
                     value.support ||
@@ -157,7 +157,7 @@ export function McpsStoreDetailBreadcrumbButton({
                     <Text tone="faintGray">•</Text>
                   ) : null}
                   {value.documentation ? (
-                    <ReactJsxRuntime.Fragment>
+                    <>
                       <TextLink
                         data-element-id="mcps-store-detail-docs-link"
                         href={value.documentation}
@@ -170,10 +170,10 @@ export function McpsStoreDetailBreadcrumbButton({
                       {(value.support || value.privacyPolicy) && (
                         <Text tone="faintGray">•</Text>
                       )}
-                    </ReactJsxRuntime.Fragment>
+                    </>
                   ) : null}
                   {value.support ? (
-                    <ReactJsxRuntime.Fragment>
+                    <>
                       <TextLink
                         data-element-id="mcps-store-detail-support-link"
                         href={
@@ -186,7 +186,7 @@ export function McpsStoreDetailBreadcrumbButton({
                         <Trans id="XYLcNv" />
                       </TextLink>
                       {value.privacyPolicy && <Text tone="faintGray">•</Text>}
-                    </ReactJsxRuntime.Fragment>
+                    </>
                   ) : null}
                   {value.privacyPolicy ? (
                     <TextLink
@@ -287,7 +287,7 @@ export function McpsStoreDetailBreadcrumbButton({
                         </Text>
                         <Stack layout="wrap" align="center" gap="2" mt="1">
                           {value.documentation ? (
-                            <ReactJsxRuntime.Fragment>
+                            <>
                               <TextLink
                                 data-element-id="mcps-store-detail-warning-docs-link"
                                 href={value.documentation}
@@ -302,10 +302,10 @@ export function McpsStoreDetailBreadcrumbButton({
                                   •
                                 </span>
                               )}
-                            </ReactJsxRuntime.Fragment>
+                            </>
                           ) : null}
                           {value.support ? (
-                            <ReactJsxRuntime.Fragment>
+                            <>
                               <TextLink
                                 data-element-id="mcps-store-detail-warning-support-link"
                                 href={
@@ -323,7 +323,7 @@ export function McpsStoreDetailBreadcrumbButton({
                                   •
                                 </span>
                               )}
-                            </ReactJsxRuntime.Fragment>
+                            </>
                           ) : null}
                           {value.author?.url ? (
                             <TextLink

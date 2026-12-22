@@ -13,7 +13,7 @@ import SiteLocaleAndPathUtilities from "../i18n/SiteLocaleAndPathUtilities.jsx";
 import { SiteLocaleHook } from "../i18n/SiteLocaleHook.jsx";
 import { useLingui } from "@lingui/react";
 import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
-import * as NextRouter from "next/router";
+import { useRouter } from "next/router";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function MarketingLanguageSwitcherView({
@@ -22,7 +22,7 @@ export function MarketingLanguageSwitcherView({
   className,
 }) {
   let { _: _ } = useLingui(),
-    value = (0, NextRouter.useRouter)(),
+    value = useRouter(),
     { pageLocale, isMarketingPage } = SiteLocaleHook(),
     found =
       SiteLocaleAndPathUtilities.SITE_LANGUAGES.find(

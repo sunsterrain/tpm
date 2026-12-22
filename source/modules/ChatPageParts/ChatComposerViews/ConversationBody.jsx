@@ -27,7 +27,7 @@ import {
 import { MathRenderer } from "../../MathRenderer.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { PinnedCharacters } from "../PinnedCharacters.jsx";
 import { CurrentCharacter } from "../CurrentCharacter.jsx";
 import { DynamicContextResultsExpandButtonView } from "../DynamicContextResultsExpandButtonView.jsx";
@@ -179,9 +179,9 @@ export function ConversationBody({
             </Stack>
           </Stack>
         ) : (
-          <ReactJsxRuntime.Fragment>
+          <>
             {fallbackCharacter || !value ? null : (
-              <ReactJsxRuntime.Fragment>
+              <>
                 {customBrandSection ? (
                   customBrandSection(td2)
                 ) : (
@@ -211,9 +211,9 @@ export function ConversationBody({
                     </Stack>
                   </Stack>
                 )}
-              </ReactJsxRuntime.Fragment>
+              </>
             )}
-          </ReactJsxRuntime.Fragment>
+          </>
         )}
         {value &&
         !fallbackCharacter &&

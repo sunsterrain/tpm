@@ -11,7 +11,7 @@ import { resolveStoredLocale } from "../LocaleCookie.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui } from "@lingui/react";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { LanguageOptionView } from "./LanguageOptionView.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
@@ -51,7 +51,7 @@ export function LanguageButtonView({ languages, renderTrigger }) {
       window.location.reload();
     };
   return (
-    <ReactJsxRuntime.Fragment>
+    <>
       {renderTrigger ? (
         renderTrigger({
           currentLanguage: found,
@@ -121,6 +121,6 @@ export function LanguageButtonView({ languages, renderTrigger }) {
           </ResponsiveGrid>
         </ContainerBox>
       </AppDialog>
-    </ReactJsxRuntime.Fragment>
+    </>
   );
 }

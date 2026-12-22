@@ -8,7 +8,7 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { RedSmallBlock } from "../components/common/RedSmallBlock.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
@@ -65,7 +65,7 @@ export function SettingsGroqWhisperRegisterLinkView() {
       setIsDisabled(false);
     };
   return (
-    <ReactJsxRuntime.Fragment>
+    <>
       {groqAPIKey2 ||
       chatRuntimeContext.serverHostConfig?.hasGroqAPIKey ? null : (
         <RedSmallBlock>
@@ -142,7 +142,7 @@ export function SettingsGroqWhisperRegisterLinkView() {
         {flag ? <Trans id="9aHqty" /> : <Trans id="PUO6ed" />}
       </TrailingLinkButton>
       {flag && (
-        <ReactJsxRuntime.Fragment>
+        <>
           <Stack space="2">
             <FieldLabel weight="semibold" fixed>
               <Trans id="-bBKUL" />
@@ -199,8 +199,8 @@ export function SettingsGroqWhisperRegisterLinkView() {
               />
             </Text>
           </Stack>
-        </ReactJsxRuntime.Fragment>
+        </>
       )}
-    </ReactJsxRuntime.Fragment>
+    </>
   );
 }

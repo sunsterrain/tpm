@@ -12,7 +12,7 @@ import {
 } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function AgentSelector({
@@ -113,7 +113,7 @@ export function AgentSelector({
               key={item.id}
             >
               {({ selected, focus }) => (
-                <ReactJsxRuntime.Fragment>
+                <>
                   <span
                     className={joinClassNames6(
                       focus ? "bg-slate-900/10 dark:bg-white/20" : "",
@@ -144,7 +144,7 @@ export function AgentSelector({
                       <CheckIcon className="h-5 w-5" aria-hidden="true" />
                     </span>
                   ) : null}
-                </ReactJsxRuntime.Fragment>
+                </>
               )}
             </ComboboxOption>
           ))}

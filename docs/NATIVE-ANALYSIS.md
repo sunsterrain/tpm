@@ -43,6 +43,8 @@ The project exports a static site (`output: "export"` in `next.config.mjs`). Tha
 3. Replace `replaceState` with the router, after adding a reload-restore test (item 3). Considered in `ak` and left unchanged on purpose (HANDOFF section 17).
 4. Take the imperative DOM sites one file at a time (items 5, 7, 8, 10).
 
+5. Done in `ax`: 305 namespace `Fragment` tags became `<>`, 16 direct `jsx()`/`jsxs()` calls became JSX, and 99 `(0, Package.member)()` calls became normal imports (HANDOFF section 21). The same call form on the project's own modules is not done, because their default exports are object literals and some members may use `this`.
+
 ## What this analysis does not show
 
 - Behaviour. All counts come from reading code, not from running a logged-in session.

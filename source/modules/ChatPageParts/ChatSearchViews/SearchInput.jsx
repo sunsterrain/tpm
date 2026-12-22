@@ -15,7 +15,7 @@ import {
 } from "@headlessui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { StickyListHeader } from "../../components/common/StickyListHeader.jsx";
@@ -257,7 +257,7 @@ export function SearchInput({
                 </div>
               ) : null}
               {N10.length >= 1 ? null : (
-                <ReactJsxRuntime.Fragment>
+                <>
                   {W10?.length > 0 ? (
                     <div>
                       {W10.map((item) => (
@@ -481,7 +481,7 @@ export function SearchInput({
                       ))}
                     </div>
                   ) : null}
-                </ReactJsxRuntime.Fragment>
+                </>
               )}
             </ComboboxOptions>
           </Stack>

@@ -8,7 +8,7 @@ import { joinClassNames } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
@@ -33,14 +33,14 @@ export function DynamicContextResultsExpandButtonView({ results }) {
           )}
         >
           {value2 ? (
-            <ReactJsxRuntime.Fragment>
+            <>
               <CloseIcon className="text-red-600 dark:text-red-500 h-5 w-5 shrink-0" />
               <span>
                 <Trans id="aUncCu" />
               </span>
-            </ReactJsxRuntime.Fragment>
+            </>
           ) : value ? (
-            <ReactJsxRuntime.Fragment>
+            <>
               <LoadingSpinner />
               <span>
                 <Trans
@@ -50,9 +50,9 @@ export function DynamicContextResultsExpandButtonView({ results }) {
                   }}
                 />
               </span>
-            </ReactJsxRuntime.Fragment>
+            </>
           ) : (
-            <ReactJsxRuntime.Fragment>
+            <>
               <DocumentIcon className="h-5 w-5 shrink-0" />
               <span>
                 <Trans
@@ -62,7 +62,7 @@ export function DynamicContextResultsExpandButtonView({ results }) {
                   }}
                 />
               </span>
-            </ReactJsxRuntime.Fragment>
+            </>
           )}
         </Button>
         {flag ? (

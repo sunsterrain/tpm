@@ -15,7 +15,7 @@ import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
@@ -65,10 +65,10 @@ export function ProjectInfo({
     items = showMemories ? value : [],
     _ = value3 || items.length > 0;
   return (
-    <ReactJsxRuntime.Fragment>
+    <>
       <Popover className="relative">
         {({ open, close }) => (
-          <ReactJsxRuntime.Fragment>
+          <>
             <PopoverButton
               data-element-id="project-info-button"
               className="dark:hover:bg-white/20 dark:active:bg-white/25 hover:bg-slate-900/10 active:bg-slate-900/15 dark:disabled:text-neutral-500 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 gap-x-1.5 cursor-default inline-flex items-center justify-center p-2 rounded-lg transition-colors"
@@ -164,7 +164,7 @@ export function ProjectInfo({
                 </Button>
               </Stack>
               {showSettingsAndDetails ? (
-                <ReactJsxRuntime.Fragment>
+                <>
                   <Text
                     my="2"
                     fullWidth
@@ -435,10 +435,10 @@ export function ProjectInfo({
                       <Trans id="notA-r" />
                     </Text>
                   )}
-                </ReactJsxRuntime.Fragment>
+                </>
               ) : null}
             </PopoverPanel>
-          </ReactJsxRuntime.Fragment>
+          </>
         )}
       </Popover>
       <MemoryDetailDialog
@@ -448,6 +448,6 @@ export function ProjectInfo({
           value4 || setMemory(null);
         }}
       />
-    </ReactJsxRuntime.Fragment>
+    </>
   );
 }

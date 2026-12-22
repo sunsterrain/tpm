@@ -8,7 +8,7 @@ import { useDropzone } from "../../ChatPage.jsx";
 import { chatComposerCallback } from "../ChatComposerHandlers/chatComposerCallback.jsx";
 import { useLingui } from "@lingui/react";
 import { useIsFirstRender } from "../../ui/InteractionHooks.jsx";
-import * as NextRouter from "next/router";
+import { useRouter } from "next/router";
 import * as Lodash from "lodash";
 import { MountEffectHook } from "../../ui/MountEffectHook.jsx";
 import { chatComposerMountEffect } from "../ChatComposerHandlers/chatComposerMountEffect.jsx";
@@ -90,7 +90,7 @@ export function useChatComposerIsDragActive({
   let divRef6 = React.useRef(null);
   let isFirstRender = useIsFirstRender();
   let ref7 = React.useRef(false);
-  let text6 = (0, NextRouter.useRouter)();
+  let text6 = useRouter();
   let query = text6.query;
   let isChatFeatureEnabledResult3 = isChatFeatureEnabled(
     "communityPrompts",

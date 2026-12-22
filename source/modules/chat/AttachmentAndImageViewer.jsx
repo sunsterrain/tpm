@@ -3,10 +3,11 @@ import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ImageViewerDialogView } from "./AttachmentAndImageViewerViews/ImageViewerDialog.jsx";
 import { AttachmentItem } from "./AttachmentAndImageViewerViews/AttachmentItem.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { useLingui } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import * as React from "react";
+import { createContext } from "react";
 import { AttachmentBlobUrlHook } from "../attachments/AttachmentBlobUrlHook.jsx";
 import "../attachments/AttachmentTypeIcon.jsx";
 import { useAttachmentBlobUrl } from "../attachments/AttachmentBlobUrlHook.jsx";
@@ -62,7 +63,7 @@ function ProgressNameView({ progress, name, borderRadius = 8 }) {
     </svg>
   );
 }
-let value = (0, React.createContext)({
+let value = createContext({
   attachmentRegistry: {},
 });
 let useAttachmentViewer = () => React.useContext(value);
@@ -596,14 +597,14 @@ function AttachmentAndImageViewer({
               )}
             </div>
             {loading ? (
-              <ReactJsxRuntime.Fragment>
+              <>
                 <div className="absolute inset-0 z-10 flex items-center justify-center rounded-[8px] bg-slate-900/50 text-white">
                   <LoadingSpinner />
                 </div>
                 {value2 ? (
                   <ProgressNameView progress={uploadProgress} name={name} />
                 ) : null}
-              </ReactJsxRuntime.Fragment>
+              </>
             ) : null}
             {onRemove ? (
               <AttachmentRemoveButton

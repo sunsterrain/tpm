@@ -82,3 +82,35 @@ Measured on the regeneration `au` module tree (397 files, 4497 intrinsic element
   - a label with a translated name and a `Text` hint: 6 uses in 4 custom model inputs (CustomModelIdInput, CustomModelNameInput, CustomModelOpenrouterApiKeyInput and one more);
   - a field heading over a grey caption, `Stack > Trans` plus `GrayCaptionBlock > Trans`: 4 uses in 2 files (AgentIdentity, PromptEditor);
   - a span holding a small chevron icon: 4 uses in 2 files (CloudFilesSelectAllCheckbox, SharedLinks).
+
+## Regeneration aw (promoted as ax): the four candidates merged, leftovers reversed
+
+The four "real candidates" above are now merged by `scripts/shapes.mjs` (tests: `tests/shapes.test.mjs`). Each becomes a shared component in `components/common/`, and the generated markup and class strings are the same as before:
+
+- `FieldHeading`: a label above a muted helper line, 9 uses;
+- `RequiredLabel`: a translated name with a red required star, 5 uses;
+- `CaptionedHeading`: a heading over a grey caption, 5 uses;
+- `SortIndicator`: a span holding the small chevron, 4 uses.
+
+Measured in regenerations `ax` and `ay`: 12 files changed.
+
+Leftover bundler output, reversed by hand-checked passes:
+
+- `scripts/jsx-runtime.mjs` (tests: `tests/jsx-runtime.test.mjs`):
+  - 305 `<ReactJsxRuntime.Fragment>` tags without attributes become `<>`.
+  - 16 direct `jsx()` and `jsxs()` calls become JSX elements.
+  - When the element type is an expression (`active ? "button" : "div"`, an icon chosen at run time, an inline icon function), it is first stored in a capitalised constant just before the statement (`Tag`, `Icon`, `StandardIcon`). This happens only when every name it uses resolves the same there and is not reassigned. 6 types were stored this way.
+  - The `react/jsx-runtime` import stays as a bare import so the load order is unchanged.
+- `scripts/ns-calls.mjs` (tests: `tests/ns-calls.test.mjs`):
+  - 99 calls of the form `(0, Package.member)(...)` on package namespaces (classnames, lodash helpers, next/dynamic, next/router, react, react-dom, crypto-js, md5 and others; the full list is in `TABLE`) become plain imports and calls.
+  - 31 stale `loadableGenerated: { modules: [ids] }` options on `dynamic()` calls are removed. They pointed at numeric module ids of the original bundle, and Next adds its own when it builds.
+
+Still open (not merged, listed for a manual pass):
+
+- the same `(0, Module.member)(...)` form on the project's own modules (for example `SiteLocaleAndPathUtilities.getLocalizedPath`, `LinguiReact.z`, `ChatStorage*`). These default exports are object literals whose members are not exported one by one, so rewriting them needs export changes across modules, and some members are `function`s that may use `this`. Not done.
+- a share panel with a heading and two labelled fields, `div > Stack > Trans` plus two `Stack > Stack, Field`: 2 uses (CloudShare, PublicShareLinkPanel);
+- `div > label > Trans` plus `input`: 2 uses;
+- `div > Stack > Stack` plus `Text` in TrainingExamples: 2 uses in one file;
+- a yellow warning column with a triangle icon: 2 uses (CloudFiles, CloudSyncTabListView).
+
+Each of these appears only twice, so a shared component would mostly move markup around. They are left inline.

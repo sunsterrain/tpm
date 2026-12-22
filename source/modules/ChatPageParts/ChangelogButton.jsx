@@ -22,7 +22,7 @@ import {
   Transition,
 } from "@headlessui/react";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { WorkspaceUpdates } from "./WorkspaceUpdates.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
@@ -145,7 +145,7 @@ export function ChangelogButton({
   return (
     <Popover className="relative flex items-center justify-center">
       {({ open }) => (
-        <ReactJsxRuntime.Fragment>
+        <>
           <PopoverButton
             aria-label={value3}
             data-element-id="workspace-changelog-button"
@@ -220,7 +220,7 @@ export function ChangelogButton({
               )}
             </PopoverPanel>
           </Transition>
-        </ReactJsxRuntime.Fragment>
+        </>
       )}
     </Popover>
   );

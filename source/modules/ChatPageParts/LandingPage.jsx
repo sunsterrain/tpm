@@ -36,7 +36,7 @@ import {
   ScrollAreaThumb,
 } from "@radix-ui/react-scroll-area";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { LandingSaleBannerButtonView } from "./LandingSaleBannerButtonView.jsx";
 import { IncludeDarkModeView } from "./IncludeDarkModeView.jsx";
 import "./ReverseDurationView.jsx";
@@ -306,10 +306,10 @@ export function LandingPage({
     );
   }
   let callback = () => (
-    <ReactJsxRuntime.Fragment>
+    <>
       {withBanner ? <LandingSaleBannerButtonView onClick={helper} /> : null}
       {withHero ? (
-        <ReactJsxRuntime.Fragment>
+        <>
           <div
             className={joinClassNames(
               "absolute h-[600px] w-full top-0 -z-10 opacity-60 bg-gradient-to-b from-blue-100 via-cyan-50 to-white",
@@ -339,7 +339,7 @@ export function LandingPage({
                 </span>
               </div>
               {showFloatingTeamAd ? (
-                <ReactJsxRuntime.Fragment>
+                <>
                   <div className="h-6 w-[2px] bg-gray-300" />
                   <a
                     data-element-id="landing-team-solution-link"
@@ -355,7 +355,7 @@ export function LandingPage({
                   >
                     <Trans id="2OR4ny" />
                   </a>
-                </ReactJsxRuntime.Fragment>
+                </>
               ) : null}
             </Stack>
           </Stack>
@@ -477,7 +477,7 @@ export function LandingPage({
             </Stack>
           </div>
           <LandingSectionSpacer />
-        </ReactJsxRuntime.Fragment>
+        </>
       ) : null}
       <LandingBuyLicenseButton p={helper} ctaText={ctaText} m={_} />
       <LandingSectionSpacer />
@@ -863,14 +863,14 @@ export function LandingPage({
         </Stack>
         <_Viewf
           title={
-            <ReactJsxRuntime.Fragment>
+            <>
               <Trans
                 id="2GPk5C"
                 components={{
                   0: <Text inlineBlock />,
                 }}
               />
-            </ReactJsxRuntime.Fragment>
+            </>
           }
           items={[
             {
@@ -1227,10 +1227,10 @@ export function LandingPage({
           handleTryForFree={() => setOpen(false)}
         />
       ) : null}
-    </ReactJsxRuntime.Fragment>
+    </>
   );
   return withPopup ? (
-    <ReactJsxRuntime.Fragment>
+    <>
       <Transition show={open} as={React.Fragment} afterLeave={onClosed}>
         <Dialog
           data-element-id="landing-dialog"
@@ -1296,7 +1296,7 @@ export function LandingPage({
           </ContainerBox>
         </Dialog>
       </Transition>
-    </ReactJsxRuntime.Fragment>
+    </>
   ) : (
     callback()
   );

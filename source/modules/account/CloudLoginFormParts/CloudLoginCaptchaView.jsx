@@ -2,7 +2,7 @@ import "../CloudLoginForm.jsx";
 import { resolveApiOrigin } from "../../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import * as ReactDom from "react-dom";
+import { preconnect } from "react-dom";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { Button } from "../../components/ui/Button.jsx";
@@ -24,8 +24,8 @@ export function CloudLoginCaptchaView({
     );
   }, []);
   if (state) {
-    (0, ReactDom.preconnect)(state.origin);
-    (0, ReactDom.preconnect)("https://challenges.cloudflare.com");
+    preconnect(state.origin);
+    preconnect("https://challenges.cloudflare.com");
   }
   React.useEffect(() => {
     onVerify("");

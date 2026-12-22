@@ -1,5 +1,5 @@
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import "../ChatPage.jsx";
 import { PlusIcon } from "../ChatStorage.jsx";
 import { PencilLineIcon } from "../ChatStorage.jsx";
@@ -54,7 +54,7 @@ export function ModelSettingsPresetNameInputView({
           }}
         />
       ) : (
-        <ReactJsxRuntime.Fragment>
+        <>
           <Text truncate>{existingPreset.name}</Text>
           <button
             data-element-id="model-settings-preset-rename-button"
@@ -76,7 +76,7 @@ export function ModelSettingsPresetNameInputView({
           >
             <PencilLineIcon className="w-4 h-4" />
           </button>
-        </ReactJsxRuntime.Fragment>
+        </>
       )}
     </Stack>
   ) : (

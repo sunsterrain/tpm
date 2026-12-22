@@ -1,5 +1,5 @@
 import { TabBar } from "../ui/TabBar.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import { McpConnectorDialog } from "./McpConnectorDialog.jsx";
 import { PluginOAuthAuthentication } from "./PluginOAuthAuthentication.jsx";
@@ -190,7 +190,7 @@ function PluginDetailsAndSettings({ plugin }) {
           />
         ) : null}
         {text === "Tools" && value ? (
-          <ReactJsxRuntime.Fragment>
+          <>
             {value.tools?.length ? (
               <McpToolsList
                 tools={value.tools || []}
@@ -209,7 +209,7 @@ function PluginDetailsAndSettings({ plugin }) {
                 }}
               />
             ) : null}
-          </ReactJsxRuntime.Fragment>
+          </>
         ) : null}
         {text === "Functions" ? (
           <Stack
@@ -280,7 +280,7 @@ function PluginDetailsAndSettings({ plugin }) {
           <Stack layout="column" gap="4">
             {plugin.authenticationType !== "AUTH_TYPE_OAUTH" ||
             plugin.isServerPlugin ? null : (
-              <ReactJsxRuntime.Fragment>
+              <>
                 <Text as="p" scale="xs" tone="soft">
                   <Trans
                     id="18Bc3l"
@@ -306,7 +306,7 @@ function PluginDetailsAndSettings({ plugin }) {
                     }));
                   }}
                 />
-              </ReactJsxRuntime.Fragment>
+              </>
             )}
             <PluginOAuthAuthentication plugin={plugin} />
           </Stack>

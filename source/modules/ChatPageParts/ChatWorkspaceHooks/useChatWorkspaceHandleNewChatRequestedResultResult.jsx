@@ -25,7 +25,7 @@ import { useGenerator } from "../../ModelResponse.jsx";
 import { InstalledModelsHook } from "../../providers/InstalledModelsHook.jsx";
 import { ScreenWakeLockAndIcon } from "../../state/ScreenWakeLockAndIcon.jsx";
 import { useSession, useUserMemories } from "../../Session.jsx";
-import * as NextRouter from "next/router";
+import { useRouter } from "next/router";
 import { chatWorkspaceHandler } from "../ChatWorkspaceHandlers/chatWorkspaceHandler.jsx";
 import { Theme } from "../../Theme.jsx";
 import { useHostedUser } from "../../account/HostedUserProvider.jsx";
@@ -103,7 +103,7 @@ export function useChatWorkspaceHandleNewChatRequestedResultResult() {
   let [flag13, setFlag13] = React.useState(false);
   let [initialGithubUrl, setInitialGithubUrl] = React.useState(null);
   let [flag14, setFlag14] = React.useState(false);
-  let list = (0, NextRouter.useRouter)();
+  let list = useRouter();
   let query = list.query;
   let [data2, setData2] = React.useState(null);
   let [flag15, setFlag15] = React.useState(false);

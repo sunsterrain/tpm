@@ -25,8 +25,8 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import * as React from "react";
-import * as FastJsonStableStringify from "fast-json-stable-stringify";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import stableStringify from "fast-json-stable-stringify";
+import "react/jsx-runtime";
 import "./ParserOverridingErrorMessageView.jsx";
 import "./PluginsOauthDocsLinkView.jsx";
 import "./PluginFunctions.jsx";
@@ -298,10 +298,7 @@ export function PluginEditor({
       }
     }, [callback]),
     value8 = React.useMemo(
-      () =>
-        plugin2 &&
-        (0, FastJsonStableStringify.default)(value7) !==
-          (0, FastJsonStableStringify.default)(plugin2),
+      () => plugin2 && stableStringify(value7) !== stableStringify(plugin2),
       [value7, plugin2],
     ),
     handleClick2 = () => {
@@ -360,7 +357,7 @@ export function PluginEditor({
                   <Trans id="XmhWD2" />
                 </span>
               ) : (
-                <ReactJsxRuntime.Fragment>
+                <>
                   <ThemedButton
                     data-element-id="plugins-editor-header-cancel-button"
                     theme="light-slate"
@@ -392,12 +389,12 @@ export function PluginEditor({
                           })}
                     </span>
                   </ThemedButton>
-                </ReactJsxRuntime.Fragment>
+                </>
               )}
             </Stack>
           </Stack>
         ) : (
-          <ReactJsxRuntime.Fragment>
+          <>
             <Stack layout="wrap" align="center" gap="2">
               {isSystemPlugin && !plugin.internalPlugin ? (
                 <ConfirmationButton
@@ -455,7 +452,7 @@ export function PluginEditor({
                 {error}
               </Stack>
             ) : null}
-          </ReactJsxRuntime.Fragment>
+          </>
         )}
       </Stack>
       <ResponsiveGrid

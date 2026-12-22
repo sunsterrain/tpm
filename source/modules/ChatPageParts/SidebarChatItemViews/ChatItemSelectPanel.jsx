@@ -30,7 +30,7 @@ import {
 } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Field } from "../../components/ui/Field.jsx";
 import { Text } from "../../components/ui/Text.jsx";
@@ -387,7 +387,7 @@ export function ChatItemSelectPanel({
                               </Button>
                             </MenuItem>
                           ) : (
-                            <ReactJsxRuntime.Fragment>
+                            <>
                               <MenuItem>
                                 <Button
                                   data-element-id="edit-title-button"
@@ -509,7 +509,7 @@ export function ChatItemSelectPanel({
                                   </span>
                                 </Button>
                               </MenuItem>
-                            </ReactJsxRuntime.Fragment>
+                            </>
                           )}
                           <MenuItem>
                             <Button

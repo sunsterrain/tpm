@@ -4,8 +4,6 @@ import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { StyledTextarea } from "../ui/StyledTextarea.jsx";
 import { MCP_CONFIG_EXAMPLE } from "../Plugins.jsx";
 import {
-  FIELD_LABEL_CLASS,
-  MUTED_TEXT_CLASS,
   INLINE_CODE_CLASS,
   LINK_BUTTON_CLASS,
 } from "../ui/AccountFormStyles.jsx";
@@ -13,8 +11,9 @@ import { tryParseJson, joinClassNames } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { ParserOverridingErrorMessageView } from "./ParserOverridingErrorMessageView.jsx";
-import * as FastJsonStableStringify from "fast-json-stable-stringify";
+import stableStringify from "fast-json-stable-stringify";
 import { Stack } from "../components/ui/Stack.jsx";
+import { FieldHeading } from "../components/common/FieldHeading.jsx";
 export function PluginsMcpConfigExampleButtonView({
   details: details2 = {},
   setDetails,
@@ -68,26 +67,30 @@ export function PluginsMcpConfigExampleButtonView({
       className="border-slate-200 dark:border-white/10"
     >
       <Stack space="2">
-        <div>
-          <label className={FIELD_LABEL_CLASS}>
-            <Trans id="o1czPW" />
-            {" *"}
-          </label>
-          <Stack mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
-            <Trans id="ECF1fC" /> <Trans id="TJCWpw" />
-            {":"}{" "}
-            {variables.length
-              ? variables.map((variable) => (
-                  <code
-                    className={joinClassNames(INLINE_CODE_CLASS, "mx-0.5")}
-                    key={variable}
-                  >{`{${variable}}`}</code>
-                ))
-              : _({
-                  id: "DzGwzA",
-                })}
-          </Stack>
-        </div>
+        <FieldHeading
+          label={
+            <>
+              <Trans id="o1czPW" />
+              {" *"}
+            </>
+          }
+          hint={
+            <>
+              <Trans id="ECF1fC" /> <Trans id="TJCWpw" />
+              {":"}{" "}
+              {variables.length
+                ? variables.map((variable) => (
+                    <code
+                      className={joinClassNames(INLINE_CODE_CLASS, "mx-0.5")}
+                      key={variable}
+                    >{`{${variable}}`}</code>
+                  ))
+                : _({
+                    id: "DzGwzA",
+                  })}
+            </>
+          }
+        />
         <button
           data-element-id="plugins-mcp-config-example-button"
           type="button"
@@ -123,8 +126,8 @@ export function PluginsMcpConfigExampleButtonView({
           <ParserOverridingErrorMessageView value={value} parser={parser} />
         </div>
       </Stack>
-      {(0, FastJsonStableStringify.default)(tryParseJsonResult) !==
-      (0, FastJsonStableStringify.default)(details2?.serverConfig || "") ? (
+      {stableStringify(tryParseJsonResult) !==
+      stableStringify(details2?.serverConfig || "") ? (
         <Stack layout="wrap" align="center" gap="2">
           <ThemedButton
             data-element-id="plugins-mcp-config-save-button"

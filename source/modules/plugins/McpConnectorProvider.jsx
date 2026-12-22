@@ -3,10 +3,11 @@ import "react/jsx-runtime";
 import { i18n } from "@lingui/core";
 import { McpConnectorClient } from "./McpConnectorClient.jsx";
 import * as React from "react";
+import { createContext } from "react";
 import { LocalState } from "../LocalState.jsx";
 import { v5 } from "uuid";
 import { tryParseJson } from "../ChatUtilities.jsx";
-let value = (0, React.createContext)(),
+let value = createContext(),
   useSavedMCPConnectorDetails = LocalState("useSavedMCPConnectorDetails"),
   useSavedMCPServersJSON = LocalState("useSavedMCPServersJSON");
 class McpConnectorClientNotInitializedError extends Error {

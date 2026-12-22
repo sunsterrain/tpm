@@ -6,7 +6,7 @@ import { AppsIcon } from "../icons/ProhibitedAndGridIcons.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { ProviderSettingsDialogView } from "./ProviderSettingsDialogView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { ProviderSettingsProviderSelectButton } from "../components/Models/ProviderSettingsProviderSelectButton.jsx";
@@ -39,7 +39,7 @@ export const ProviderSettingsProviderListView = ({
     [state, setState] = React.default.useState(null),
     found = providers.find((provider) => provider.id === state);
   return (
-    <ReactJsxRuntime.Fragment>
+    <>
       <div
         data-element-id="provider-settings-provider-list"
         className="flex flex-row gap-2 overflow-x-auto pb-2 custom-scrollbar lg:h-full lg:flex-col lg:gap-1 lg:overflow-x-hidden lg:overflow-y-auto lg:pb-0"
@@ -126,11 +126,11 @@ export const ProviderSettingsProviderListView = ({
                       {provider.title}
                     </Text>
                     <SmallFaintSpan>
-                      <ReactJsxRuntime.Fragment>
+                      <>
                         {installedModelsCountByProviderID[provider.id] || 0}
                         {" /"} {modelsCountByProviderID[provider.id] || 0}{" "}
                         <Trans id="ZsLF7e" />
-                      </ReactJsxRuntime.Fragment>
+                      </>
                     </SmallFaintSpan>
                   </Text>
                 </Text>
@@ -223,6 +223,6 @@ export const ProviderSettingsProviderListView = ({
             : undefined
         }
       />
-    </ReactJsxRuntime.Fragment>
+    </>
   );
 };

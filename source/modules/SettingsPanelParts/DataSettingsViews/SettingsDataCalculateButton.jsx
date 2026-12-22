@@ -22,8 +22,8 @@ import {
 import { i18n as CoreI18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { format } from "date-fns";
-import * as ObjectSizeof from "object-sizeof";
-import * as FastJsonStableStringify from "fast-json-stable-stringify";
+import sizeof from "object-sizeof";
+import stableStringify from "fast-json-stable-stringify";
 import { Text } from "../../components/ui/Text.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Button } from "../../components/ui/Button.jsx";
@@ -573,11 +573,11 @@ export function SettingsDataCalculateButton({
                               value5.length,
                             ),
                             sliced = value5.slice(number, value6),
-                            value7 = (0, ObjectSizeof.default)(sliced);
+                            value7 = sizeof(sliced);
                           for (; value7 > maxJSONSize && sliced.length > 1; ) {
                             value6 = number + Math.floor(sliced.length / 2);
                             sliced = value5.slice(number, value6);
-                            value7 = (0, ObjectSizeof.default)(sliced);
+                            value7 = sizeof(sliced);
                           }
                           value7 > maxJSONSize &&
                             sliced.length === 1 &&
@@ -676,7 +676,7 @@ export function SettingsDataCalculateButton({
                   disabledCursor
                   onClick={() => {
                     navigator.clipboard.writeText(
-                      (0, FastJsonStableStringify.default)(ev2, {
+                      stableStringify(ev2, {
                         space: 2,
                       }),
                     );

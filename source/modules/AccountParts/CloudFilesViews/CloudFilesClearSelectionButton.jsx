@@ -9,7 +9,7 @@ import { LocalizedFileSizeFormatter } from "../../attachments/LocalizedFileSizeF
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { SlateBodyParagraph } from "../../components/common/SlateBodyParagraph.jsx";
 import { Text } from "../../components/ui/Text.jsx";
@@ -96,7 +96,7 @@ export function CloudFilesClearSelectionButton({
             </span>
           </div>
           {eb2 ? (
-            <ReactJsxRuntime.Fragment>
+            <>
               <ConfirmationButton
                 data-element-id="cloud-files-bulk-permanent-delete-button"
                 onConfirmed={() => {
@@ -161,7 +161,7 @@ export function CloudFilesClearSelectionButton({
                   <Trans id="yKu_3Y" />
                 </span>
               </Button>
-            </ReactJsxRuntime.Fragment>
+            </>
           ) : (
             <Stack layout="inline" rounded="md" align="stretch">
               <ConfirmationButton

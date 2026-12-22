@@ -1,7 +1,7 @@
 import { LabeledToggleSwitch } from "../../ui/LabeledToggleSwitch.jsx";
 import { ShuffleIcon } from "../../icons/ShuffleIcon.jsx";
 import { RadialSpinnerIcon } from "../../icons/RadialSpinnerIcon.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { pickRandomAvatarUrl } from "../../Agents.jsx";
 import { ImageUploader } from "../../attachments/ImageUploader.jsx";
 import { PencilLineIcon } from "../../ChatStorage.jsx";
@@ -15,6 +15,7 @@ import { Text } from "../../components/ui/Text.jsx";
 import { Field } from "../../components/ui/Field.jsx";
 import { GrayCaptionBlock } from "../../components/common/GrayCaptionBlock.jsx";
 import { OrangeNote } from "../../components/common/OrangeNote.jsx";
+import { CaptionedHeading } from "../../components/common/CaptionedHeading.jsx";
 export function AgentIdentity({
   se: se2,
   inputRef,
@@ -57,7 +58,7 @@ export function AgentIdentity({
           }),
           isOpenByDefault: true,
           children: (
-            <ReactJsxRuntime.Fragment>
+            <>
               <Stack space="2">
                 <Stack data-element-id="ai-characters-title" weight="medium">
                   <Trans id="6YtxFj" /> <Text tone="error">*</Text>
@@ -81,17 +82,11 @@ export function AgentIdentity({
               </Stack>
               <Stack space="2">
                 <Stack layout="row" align="center" justify="between" gap="4">
-                  <div>
-                    <Stack
-                      data-element-id="ai-characters-description"
-                      weight="medium"
-                    >
-                      <Trans id="Nu4oKW" />
-                    </Stack>
-                    <GrayCaptionBlock>
-                      <Trans id="w3qvqD" />
-                    </GrayCaptionBlock>
-                  </div>
+                  <CaptionedHeading
+                    data-element-id="ai-characters-description"
+                    title={<Trans id="Nu4oKW" />}
+                    caption={<Trans id="w3qvqD" />}
+                  />
                   <div>{callback("description")}</div>
                 </Stack>
                 <ReactTextareaAutosizeReactTextareaAutosize
@@ -107,17 +102,11 @@ export function AgentIdentity({
                 />
               </Stack>
               <Stack space="2">
-                <div>
-                  <Stack
-                    data-element-id="ai-characters-description"
-                    weight="medium"
-                  >
-                    <Trans id="vweTgW" />
-                  </Stack>
-                  <GrayCaptionBlock>
-                    <Trans id="Hb1otQ" />
-                  </GrayCaptionBlock>
-                </div>
+                <CaptionedHeading
+                  data-element-id="ai-characters-description"
+                  title={<Trans id="vweTgW" />}
+                  caption={<Trans id="Hb1otQ" />}
+                />
                 <div>
                   <PromptTagsInput
                     data-element-id="agents-editor-categories-input"
@@ -188,17 +177,11 @@ export function AgentIdentity({
                   </Menu>
                 </div>
                 <Stack fullWidth space="2">
-                  <div>
-                    <Stack
-                      data-element-id="ai-characters-pictureurl"
-                      weight="medium"
-                    >
-                      <Trans id="Szskbr" />
-                    </Stack>
-                    <GrayCaptionBlock>
-                      <Trans id="DLjqVh" />
-                    </GrayCaptionBlock>
-                  </div>
+                  <CaptionedHeading
+                    data-element-id="ai-characters-pictureurl"
+                    title={<Trans id="Szskbr" />}
+                    caption={<Trans id="DLjqVh" />}
+                  />
                   <Stack
                     layout="row"
                     align="center"
@@ -230,7 +213,7 @@ export function AgentIdentity({
                   </Stack>
                 </Stack>
               </Stack>
-            </ReactJsxRuntime.Fragment>
+            </>
           ),
         })}
         {se2({

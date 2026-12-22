@@ -3,7 +3,7 @@ import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
 import { MountEffectHook } from "../ui/MountEffectHook.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { LoadingSpinnerApi as LoadingSpinnerApiImport } from "../icons/LoadingSpinner.jsx";
@@ -318,7 +318,7 @@ function LinkedDeviceManagement({
         </Text>
       ) : null}
       {flag ? null : (
-        <ReactJsxRuntime.Fragment>
+        <>
           <Text as="p" mt="4" scale="sm" tone="body">
             <Trans
               id="OQp4Du"
@@ -366,7 +366,7 @@ function LinkedDeviceManagement({
               </span>
             </ThemedButton>
           </Stack>
-        </ReactJsxRuntime.Fragment>
+        </>
       )}
       {licensePayload ? (
         <div className="mt-4 text-sm text-slate-600 dark:text-slate-400">

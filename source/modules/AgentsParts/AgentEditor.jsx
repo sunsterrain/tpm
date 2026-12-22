@@ -27,7 +27,7 @@ import "react";
 import "./MagicWandIcon.jsx";
 import "@headlessui/react";
 import "@headlessui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import "./SettingsCharacterSpeechSourceSelectView.jsx";
 import "./AdminLimitsAssignedLimitItemView.jsx";
 import "./AgentsWidgetDirectUrlLinkView.jsx";
@@ -291,7 +291,7 @@ export function AgentEditor({
             <Stack as="section" fullHeight py="3">
               <Stack className="m-3" layout="column" gap="3">
                 {showModelSection ? (
-                  <ReactJsxRuntime.Fragment>
+                  <>
                     <AgentEditorStack
                       _={_}
                       allowSettingModelParameters={allowSettingModelParameters}
@@ -308,7 +308,7 @@ export function AgentEditor({
                       state11={state11}
                     />
                     {callback10()}
-                  </ReactJsxRuntime.Fragment>
+                  </>
                 ) : null}
                 <AgentsEditorAssignPluginsCheckbox
                   se={callback12}
@@ -460,7 +460,7 @@ export function AgentEditor({
                     },
                     dataElementId: "ai-characters-conversation-starters",
                     children: (
-                      <ReactJsxRuntime.Fragment>
+                      <>
                         <GrayCaptionBlock>
                           <Trans id="yAyOUJ" />
                         </GrayCaptionBlock>
@@ -471,7 +471,7 @@ export function AgentEditor({
                           setState6={setState6}
                           state6={state6}
                         />
-                      </ReactJsxRuntime.Fragment>
+                      </>
                     ),
                   })}
                 </Stack>
@@ -479,7 +479,7 @@ export function AgentEditor({
                 showUsageLimits ||
                 (character?.id && instanceBaseURL) ||
                 historyVersions?.length > 0 ? (
-                  <ReactJsxRuntime.Fragment>
+                  <>
                     {callback10()}
                     <AgentEditorStack2
                       _={_}
@@ -504,7 +504,7 @@ export function AgentEditor({
                       state8={state8}
                       state9={state9}
                     />
-                  </ReactJsxRuntime.Fragment>
+                  </>
                 ) : null}
               </Stack>
             </Stack>

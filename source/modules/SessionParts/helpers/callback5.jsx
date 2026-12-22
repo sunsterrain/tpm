@@ -1,4 +1,4 @@
-import * as FastJsonStableStringify from "fast-json-stable-stringify";
+import stableStringify from "fast-json-stable-stringify";
 function helper(value, number) {
   if (typeof number == "number") {
     let text3 = number.toString();
@@ -17,6 +17,5 @@ let callback4 = (value) => ({
 });
 export let callback5 = (value, value2) => ({
   equal:
-    (0, FastJsonStableStringify.default)(callback4(value)) ===
-    (0, FastJsonStableStringify.default)(callback4(value2)),
+    stableStringify(callback4(value)) === stableStringify(callback4(value2)),
 });

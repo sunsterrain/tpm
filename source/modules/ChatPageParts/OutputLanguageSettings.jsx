@@ -1,5 +1,5 @@
 import { Trans } from "@lingui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { OrangeDot } from "../components/common/OrangeDot.jsx";
@@ -26,7 +26,7 @@ export function OutputLanguageSettings({ outputLanguage, setOutputLanguage }) {
           <Trans id="vXIe7J" />
         </span>
         {outputLanguage !== "" ? (
-          <ReactJsxRuntime.Fragment>
+          <>
             <OrangeDot />
             <Button
               data-element-id="output-language-setting-reset-button"
@@ -39,7 +39,7 @@ export function OutputLanguageSettings({ outputLanguage, setOutputLanguage }) {
             >
               Reset
             </Button>
-          </ReactJsxRuntime.Fragment>
+          </>
         ) : null}
       </FieldLabel>
       <Field

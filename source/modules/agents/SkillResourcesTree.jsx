@@ -2,7 +2,7 @@ import { TabBar } from "../ui/TabBar.jsx";
 import { DocumentIcon } from "../icons/DocumentIcon.jsx";
 import { FolderIcon } from "../icons/FolderIcon.jsx";
 import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Trans, useLingui } from "@lingui/react";
 import { PluginSkillInstructions } from "../plugins/PluginDetailsAndSettings.jsx";
 import { PluginSkillOverview } from "../plugins/PluginDetailsAndSettings.jsx";
@@ -90,7 +90,7 @@ function NodeDepthView({ node, depth, expandedPaths, toggle }) {
       [node],
     );
   return (
-    <ReactJsxRuntime.Fragment>
+    <>
       {items.map(([value, value2]) => {
         let expanded = expandedPaths.has(value2.path);
         return (
@@ -116,7 +116,7 @@ function NodeDepthView({ node, depth, expandedPaths, toggle }) {
       {items2.map((item) => (
         <FileDepthView file={item} depth={depth} key={item.path} />
       ))}
-    </ReactJsxRuntime.Fragment>
+    </>
   );
 }
 function PluginView({ plugin }) {

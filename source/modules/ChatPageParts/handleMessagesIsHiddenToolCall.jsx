@@ -5,7 +5,7 @@ import {
   hasReasoningContent,
   isMessageIncomplete,
 } from "../MessageContent.jsx";
-import * as LodashOmit from "lodash/omit";
+import omit from "lodash/omit";
 export const handleMessagesIsHiddenToolCall = ({
   messages,
   isHiddenToolCall,
@@ -45,7 +45,7 @@ export const handleMessagesIsHiddenToolCall = ({
               ...message,
               tool_calls: filtered,
             }
-          : (0, LodashOmit.default)(message, "tool_calls");
+          : omit(message, "tool_calls");
         if (
           !filtered.length &&
           ((value2 = value),

@@ -1,9 +1,9 @@
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import ElevenLabsVoiceCatalog from "./ElevenLabsVoiceCatalog.jsx";
-import * as LodashUniqBy from "lodash/uniqBy";
+import uniqBy from "lodash/uniqBy";
 import * as React from "react";
 import { PlusIcon } from "../icons/ReactIconsLargeSolidPack.jsx";
 import { ChatStorageSection4 as ChatStorageSection4Import } from "../ChatStorage.jsx";
@@ -225,7 +225,7 @@ function ElevenLabsSpeechSettings({
               : setElevenVoice(event.target.value)
           }
         >
-          {(0, LodashUniqBy.default)(
+          {uniqBy(
             [
               ...elevenCustomVoices,
               ...state3,
@@ -265,7 +265,7 @@ function ElevenLabsSpeechSettings({
         )}
       </Stack>
       {showAdvanced ? (
-        <ReactJsxRuntime.Fragment>
+        <>
           {!speechSettings && (
             <Stack space="1">
               <FieldLabel weight="semibold" fixed>
@@ -500,7 +500,7 @@ function ElevenLabsSpeechSettings({
               <Trans id="1RkbIp" />
             </GrayCaption>
           </Stack>
-        </ReactJsxRuntime.Fragment>
+        </>
       ) : null}
     </Stack>
   );

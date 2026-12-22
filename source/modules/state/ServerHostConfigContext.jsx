@@ -1,6 +1,7 @@
 import "react/jsx-runtime";
 import * as React from "react";
-let value2 = (0, React.createContext)(),
+import { createContext } from "react";
+let value2 = createContext(),
   options = {
     displayBrand: "TypingMind",
   };

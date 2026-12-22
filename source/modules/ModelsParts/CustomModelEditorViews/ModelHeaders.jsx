@@ -14,7 +14,7 @@ import {
 } from "../../icons/ReactIconsLargeSolidPack.jsx";
 import { joinClassNames } from "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { Button } from "../../components/ui/Button.jsx";
@@ -291,7 +291,7 @@ export function ModelHeaders({
                     </option>
                   </select>
                   {eQ2 !== null ? (
-                    <ReactJsxRuntime.Fragment>
+                    <>
                       <input
                         data-element-id="custom-model-proxy-expiration-hours-input"
                         type="number"
@@ -312,7 +312,7 @@ export function ModelHeaders({
                       <Text scale="sm" tone="body">
                         <Trans id="Wdy_AY" />
                       </Text>
-                    </ReactJsxRuntime.Fragment>
+                    </>
                   ) : null}
                 </Stack>
                 <Text as="p" scale="xs" tone="soft">

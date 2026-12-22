@@ -27,7 +27,7 @@ import { i18n } from "@lingui/core";
 import * as React from "react";
 import { UserProfileImageView } from "./UserProfileImageView.jsx";
 import { LicenseUserUpgradeButtonView } from "./LicenseUserUpgradeButtonView.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { LanguageButtonView } from "./LanguageButtonView.jsx";
 import { OrganizationLogin } from "./OrganizationLogin.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
@@ -366,7 +366,7 @@ export function UserPanel({
               {"© "}
               <span>{new Date().getFullYear()}</span>
               {hostConfig.hosted ? null : (
-                <ReactJsxRuntime.Fragment>
+                <>
                   {" | "}
                   <TextLink
                     data-element-id="user-panel-contact-link"
@@ -377,7 +377,7 @@ export function UserPanel({
                   >
                     <Trans id="jfC_xh" />
                   </TextLink>
-                </ReactJsxRuntime.Fragment>
+                </>
               )}
             </Stack>
             {hostConfig.hosted ? (
@@ -400,7 +400,7 @@ export function UserPanel({
                   <Trans id="4Y5H-g" />
                 </TextLink>
                 {hostConfig?.links?.faqs ? (
-                  <ReactJsxRuntime.Fragment>
+                  <>
                     {" | "}
                     <TextLink
                       data-element-id="user-panel-faqs-link"
@@ -410,10 +410,10 @@ export function UserPanel({
                     >
                       <Trans id="aJ4pMe" />
                     </TextLink>
-                  </ReactJsxRuntime.Fragment>
+                  </>
                 ) : null}
                 {hostConfig?.links?.docs ? (
-                  <ReactJsxRuntime.Fragment>
+                  <>
                     {" | "}
                     <TextLink
                       data-element-id="user-panel-docs-link"
@@ -423,10 +423,10 @@ export function UserPanel({
                     >
                       <Trans id="TbjyhA" />
                     </TextLink>
-                  </ReactJsxRuntime.Fragment>
+                  </>
                 ) : null}
                 {hostConfig?.links?.contact ? (
-                  <ReactJsxRuntime.Fragment>
+                  <>
                     {" | "}
                     <TextLink
                       data-element-id="user-panel-contact-link"
@@ -436,10 +436,10 @@ export function UserPanel({
                     >
                       <Trans id="jfC_xh" />
                     </TextLink>
-                  </ReactJsxRuntime.Fragment>
+                  </>
                 ) : null}
                 {hostConfig?.links?.about ? (
-                  <ReactJsxRuntime.Fragment>
+                  <>
                     {" | "}
                     <TextLink
                       data-element-id="user-panel-about-link"
@@ -449,11 +449,11 @@ export function UserPanel({
                     >
                       <Trans id="uyJsf6" />
                     </TextLink>
-                  </ReactJsxRuntime.Fragment>
+                  </>
                 ) : null}
                 {hostConfig.managed ? (
                   hostConfig?.links?.admin === false ? null : (
-                    <ReactJsxRuntime.Fragment>
+                    <>
                       {" | "}
                       <TextLink
                         data-element-id="user-panel-admin-link"
@@ -463,7 +463,7 @@ export function UserPanel({
                       >
                         <Trans id="U3pytU" />
                       </TextLink>
-                    </ReactJsxRuntime.Fragment>
+                    </>
                   )
                 ) : null}
               </div>

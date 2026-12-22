@@ -17,7 +17,7 @@ import { joinClassNames } from "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { PricingSaleHeadlinePanelView } from "../PricingSaleHeadlinePanelView.jsx";
 import { PromotionView } from "../PromotionView.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { PlansRenderBuyButtonView } from "../PlansRenderBuyButtonView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
@@ -290,14 +290,14 @@ export function PricingPlanItem({
                           <CheckCircleFilledIcon className="text-blue-600 dark:text-blue-400 w-3 h-3 shrink-0" />
                           <Text as="p" scale="sm">
                             {feature.shortName ? (
-                              <ReactJsxRuntime.Fragment>
+                              <>
                                 <MobileOnlyText>
                                   {i18n._(feature.shortName)}
                                 </MobileOnlyText>
                                 <Text hidden className="sm:inline">
                                   {i18n._(feature.name)}
                                 </Text>
-                              </ReactJsxRuntime.Fragment>
+                              </>
                             ) : (
                               i18n._(feature.name)
                             )}

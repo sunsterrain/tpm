@@ -1,7 +1,8 @@
 import "react/jsx-runtime";
 import * as React from "react";
+import { createContext } from "react";
 let ChatRuntimeContextApi;
-let value2 = (0, React.createContext)();
+let value2 = createContext();
 function ChatRuntimeContextProvider({ value, children }) {
   return <value2.Provider value={value}>{children}</value2.Provider>;
 }

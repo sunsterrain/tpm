@@ -34,7 +34,7 @@ import { AppDialog } from "../Dialog.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { EditorToolbar } from "./EditorToolbar.jsx";
 import { DraftSync } from "./DraftSync.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
@@ -104,8 +104,8 @@ export const MarkdownEditor = ({
         }
       }}
     >
-      {(0, ReactJsxRuntime.jsxs)(LexicalComposer, {
-        initialConfig: {
+      <LexicalComposer
+        initialConfig={{
           theme: editorTheme,
           onError: logEditorError,
           editorState: () =>
@@ -128,134 +128,127 @@ export const MarkdownEditor = ({
             LinkNode,
             CustomBlockNode,
           ],
-        },
-        children: [
-          <EditorToolbar
-            {...toolbarProps}
-            editorRef={divRef}
-            isRaw={isRaw}
-            rawContent={value2}
-            onToggleEditor={() => {
-              ref.current = {
-                undo: [],
-                redo: [],
-                lastEdit: null,
-              };
-              setIsRaw((previousIsRaw) => !previousIsRaw);
-            }}
-            onRawUndo={() => callback2("undo")}
-            onRawRedo={() => callback2("redo")}
-          />,
-          <AppDialog
-            data-element-id="markdown-editor-normalize-dialog"
-            open={!!state}
-            setOpen={helper}
-            showCloseButton={false}
-          >
-            <Stack space="4">
-              <Text as="h2" scale="lg" weight="semibold">
-                <Trans id="tr6oTt" />
-              </Text>
-              <Text as="p" scale="sm">
-                <Trans id="kq_m9u" />
-              </Text>
-              <Stack layout="wrap" justify="end" gap="2">
-                <ThemedButton
-                  data-element-id="markdown-editor-keep-original-button"
-                  theme="transparent"
-                  onClick={helper}
-                >
-                  <Trans id="u1ugSu" />
-                </ThemedButton>
-                <ThemedButton
-                  data-element-id="markdown-editor-continue-button"
-                  onClick={() => {
-                    state?.source === value2 && state.onContinue();
-                    setState(null);
-                  }}
-                >
-                  <Trans id="H6igrZ" />
-                </ThemedButton>
-              </Stack>
-            </Stack>
-          </AppDialog>,
-          isRaw ? (
-            <textarea
-              data-element-id="markdown-editor-raw-textarea"
-              ref={textareaRef}
-              aria-label={i18n._({
-                id: "-VGsS5",
-              })}
-              autoFocus={true}
-              spellCheck={false}
-              value={value2}
-              maxLength={maxLength}
-              onChange={(event) => {
-                let current = ref.current,
-                  inputType = event.nativeEvent.inputType,
-                  now = Date.now();
-                ([
-                  "insertText",
-                  "deleteContentBackward",
-                  "deleteContentForward",
-                ].includes(inputType) &&
-                  current.lastEdit?.inputType === inputType &&
-                  now - current.lastEdit.time < 1e3) ||
-                  current.undo.push(value2);
-                current.redo = [];
-                current.lastEdit = {
-                  inputType,
-                  time: now,
-                };
-                handleChange(event.target.value);
-              }}
-              className="mt-4 min-h-[240px] w-full grow resize-none border-0 bg-transparent p-2 font-mono text-sm text-inherit outline-none focus:ring-0"
-            />
-          ) : null,
-          (0, ReactJsxRuntime.jsx)(RichTextPlugin, {
-            contentEditable: (
-              <div
-                data-element-id="markdown-editor-rich-panel"
-                ref={divRef}
-                className={joinClassNames(
-                  "markdown-editor mt-4 relative grow",
-                  isRaw ? "hidden" : "",
-                )}
+        }}
+      >
+        <EditorToolbar
+          {...toolbarProps}
+          editorRef={divRef}
+          isRaw={isRaw}
+          rawContent={value2}
+          onToggleEditor={() => {
+            ref.current = {
+              undo: [],
+              redo: [],
+              lastEdit: null,
+            };
+            setIsRaw((previousIsRaw) => !previousIsRaw);
+          }}
+          onRawUndo={() => callback2("undo")}
+          onRawRedo={() => callback2("redo")}
+        />
+        <AppDialog
+          data-element-id="markdown-editor-normalize-dialog"
+          open={!!state}
+          setOpen={helper}
+          showCloseButton={false}
+        >
+          <Stack space="4">
+            <Text as="h2" scale="lg" weight="semibold">
+              <Trans id="tr6oTt" />
+            </Text>
+            <Text as="p" scale="sm">
+              <Trans id="kq_m9u" />
+            </Text>
+            <Stack layout="wrap" justify="end" gap="2">
+              <ThemedButton
+                data-element-id="markdown-editor-keep-original-button"
+                theme="transparent"
+                onClick={helper}
+              >
+                <Trans id="u1ugSu" />
+              </ThemedButton>
+              <ThemedButton
+                data-element-id="markdown-editor-continue-button"
                 onClick={() => {
-                  setCount((previousCount) => previousCount + 1);
+                  state?.source === value2 && state.onContinue();
+                  setState(null);
                 }}
               >
-                {(0, ReactJsxRuntime.jsx)(ContentEditable, {
-                  "data-element-id": "markdown-editor-rich-input",
-                  className:
-                    "markdown-editor-content isolate prose outline-none p-2 dark:prose-invert break-words prose-sm tm-table !max-w-none",
-                })}
-              </div>
-            ),
-            ErrorBoundary: LexicalErrorBoundary,
-          }),
-          <DraftSync
+                <Trans id="H6igrZ" />
+              </ThemedButton>
+            </Stack>
+          </Stack>
+        </AppDialog>
+        {isRaw ? (
+          <textarea
+            data-element-id="markdown-editor-raw-textarea"
+            ref={textareaRef}
+            aria-label={i18n._({
+              id: "-VGsS5",
+            })}
+            autoFocus={true}
+            spellCheck={false}
             value={value2}
-            onChange={handleChange}
             maxLength={maxLength}
-            enabled={!isRaw && !state}
-            onNormalizationWarning={handleNormalizationWarning}
-          />,
-          (0, ReactJsxRuntime.jsx)(MarkdownShortcutPlugin, {
-            transformers: canvasMarkdownTransformers,
-          }),
-          (0, ReactJsxRuntime.jsx)(HistoryPlugin, {}),
-          isRaw ? null : (0, ReactJsxRuntime.jsx)(AutoFocusPlugin, {}, count),
-          (0, ReactJsxRuntime.jsx)(TablePlugin, {
-            hasCellMerge: false,
-            hasCellBackgroundColor: false,
-          }),
-          (0, ReactJsxRuntime.jsx)(ListPlugin, {}),
-          (0, ReactJsxRuntime.jsx)(LinkPlugin, {}),
-          (0, ReactJsxRuntime.jsx)(CodeHighlightPlugin, {}),
-          children,
-        ],
-      })}
+            onChange={(event) => {
+              let current = ref.current,
+                inputType = event.nativeEvent.inputType,
+                now = Date.now();
+              ([
+                "insertText",
+                "deleteContentBackward",
+                "deleteContentForward",
+              ].includes(inputType) &&
+                current.lastEdit?.inputType === inputType &&
+                now - current.lastEdit.time < 1e3) ||
+                current.undo.push(value2);
+              current.redo = [];
+              current.lastEdit = {
+                inputType,
+                time: now,
+              };
+              handleChange(event.target.value);
+            }}
+            className="mt-4 min-h-[240px] w-full grow resize-none border-0 bg-transparent p-2 font-mono text-sm text-inherit outline-none focus:ring-0"
+          />
+        ) : null}
+        <RichTextPlugin
+          contentEditable={
+            <div
+              data-element-id="markdown-editor-rich-panel"
+              ref={divRef}
+              className={joinClassNames(
+                "markdown-editor mt-4 relative grow",
+                isRaw ? "hidden" : "",
+              )}
+              onClick={() => {
+                setCount((previousCount) => previousCount + 1);
+              }}
+            >
+              <ContentEditable
+                data-element-id="markdown-editor-rich-input"
+                className="markdown-editor-content isolate prose outline-none p-2 dark:prose-invert break-words prose-sm tm-table !max-w-none"
+              />
+            </div>
+          }
+          ErrorBoundary={LexicalErrorBoundary}
+        />
+        <DraftSync
+          value={value2}
+          onChange={handleChange}
+          maxLength={maxLength}
+          enabled={!isRaw && !state}
+          onNormalizationWarning={handleNormalizationWarning}
+        />
+        <MarkdownShortcutPlugin transformers={canvasMarkdownTransformers} />
+        <HistoryPlugin />
+        {isRaw ? null : <AutoFocusPlugin key={count} />}
+        <TablePlugin hasCellMerge={false} hasCellBackgroundColor={false} />
+        <ListPlugin />
+        <LinkPlugin />
+        <CodeHighlightPlugin />
+        {children}
+      </LexicalComposer>
     </Stack>
   );
 };

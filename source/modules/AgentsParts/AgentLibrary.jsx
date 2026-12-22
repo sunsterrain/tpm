@@ -43,7 +43,7 @@ import { toast } from "react-hot-toast";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import { ChevronDownIcon } from "@heroicons/react/24/outline";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { AgentEditor } from "./AgentEditor.jsx";
 import { AgentsMobileCategoryItemView } from "./AgentsMobileCategoryItemView.jsx";
 import "./AgentsEmptyCreateButtonView.jsx";
@@ -488,7 +488,7 @@ export function AgentLibrary({
     editingCharacter ? callback7(editingCharacter.id) : setItems4([]);
   }, [editingCharacter, callback7]);
   return (
-    <ReactJsxRuntime.Fragment>
+    <>
       {showAddCharacter || editingCharacter ? (
         <Stack fullHeight>
           <AgentEditor
@@ -775,7 +775,7 @@ export function AgentLibrary({
                     </span>
                   </SaveAiCharacterChangesButton>
                 ) : (
-                  <ReactJsxRuntime.Fragment>
+                  <>
                     <SaveAiCharacterChangesButton
                       onClick={() => {
                         if (!state || !editingCharacter) return;
@@ -824,13 +824,13 @@ export function AgentLibrary({
                         <Trans id="dEgA5A" />
                       </span>
                     </button>
-                  </ReactJsxRuntime.Fragment>
+                  </>
                 )}
               </Stack>
             </Stack>
           ) : null}
         </div>
       </AppDialog>
-    </ReactJsxRuntime.Fragment>
+    </>
   );
 }

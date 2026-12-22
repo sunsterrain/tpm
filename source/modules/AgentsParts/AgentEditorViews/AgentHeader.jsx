@@ -16,7 +16,7 @@ import {
   Transition,
 } from "@headlessui/react";
 import { formatDistanceToNow } from "date-fns";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import * as React from "react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
@@ -130,15 +130,15 @@ export function AgentHeader({
             className="text-gray-600 dark:text-gray-400"
           >
             {B10 ? (
-              <ReactJsxRuntime.Fragment>
+              <>
                 <GreenStatusDot />
                 <Trans id="Opr5hc" />
-              </ReactJsxRuntime.Fragment>
+              </>
             ) : (
-              <ReactJsxRuntime.Fragment>
+              <>
                 <GrayStatusDot />
                 <Trans id="eneWvv" />
-              </ReactJsxRuntime.Fragment>
+              </>
             )}
           </Text>
         </div>
@@ -225,7 +225,7 @@ export function AgentHeader({
                               </span>
                               <Text as="p" className="grow" minZero>
                                 {historyVersion.userName ? (
-                                  <ReactJsxRuntime.Fragment>
+                                  <>
                                     <span className="font-medium text-gray-800 dark:text-gray-200 break-words">
                                       {historyVersion.userName}
                                     </span>{" "}
@@ -234,29 +234,29 @@ export function AgentHeader({
                                         <Trans id="-CSItM" />
                                       </Text>
                                     ) : revertedFromID ? (
-                                      <ReactJsxRuntime.Fragment>
+                                      <>
                                         <Trans id="kpCbyf" />{" "}
                                         <InlineMono>
                                           #{revertedFromID}
                                         </InlineMono>
-                                      </ReactJsxRuntime.Fragment>
+                                      </>
                                     ) : (
                                       <Trans id="KZgEjH" />
                                     )}
-                                  </ReactJsxRuntime.Fragment>
+                                  </>
                                 ) : (
-                                  <ReactJsxRuntime.Fragment>
+                                  <>
                                     {revertedFromID ? (
-                                      <ReactJsxRuntime.Fragment>
+                                      <>
                                         <Trans id="hZN-ZZ" />{" "}
                                         <InlineMono>
                                           #{revertedFromID}
                                         </InlineMono>
-                                      </ReactJsxRuntime.Fragment>
+                                      </>
                                     ) : (
                                       <Trans id="aHBN1H" />
                                     )}
-                                  </ReactJsxRuntime.Fragment>
+                                  </>
                                 )}
                                 {index === 0 && (
                                   <Text

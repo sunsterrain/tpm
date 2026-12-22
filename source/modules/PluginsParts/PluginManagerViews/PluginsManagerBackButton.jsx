@@ -25,7 +25,7 @@ import { PluginsStoreSelectMultipleButtonView } from "../PluginsStoreSelectMulti
 import { SkillsStoreSelectMultipleButtonView } from "../SkillsStoreSelectMultipleButtonView.jsx";
 import { McpStore } from "../McpStore.jsx";
 import { PluginEditor } from "../PluginEditor.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { Button } from "../../components/ui/Button.jsx";
@@ -179,7 +179,7 @@ export function PluginsManagerBackButton({
               />
             </Stack>
           ) : (
-            <ReactJsxRuntime.Fragment>
+            <>
               <Stack
                 layout="row"
                 align="center"
@@ -356,7 +356,7 @@ export function PluginsManagerBackButton({
                   <PluginDetailsAndSettings plugin={en2} key={selectedUUID} />
                 )}
               </Stack>
-            </ReactJsxRuntime.Fragment>
+            </>
           )}
         </Stack>
       ) : null}

@@ -28,7 +28,7 @@ import { ProviderSettingsHook } from "../providers/ProviderSettingsHook.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { RedSmallNote } from "../components/common/RedSmallNote.jsx";
 import { Button } from "../components/ui/Button.jsx";
@@ -398,7 +398,7 @@ export function WhisperRecorderDownloadLinkView({
       )}
       <Stack layout="row" align="center" justify="center" gap="2" wrapItems>
         {flag ? (
-          <ReactJsxRuntime.Fragment>
+          <>
             <Button
               data-element-id="whisper-recorder-finish-button"
               variant="danger"
@@ -438,7 +438,7 @@ export function WhisperRecorderDownloadLinkView({
                 <Trans id="dEgA5A" />
               </span>
             </Button>
-          </ReactJsxRuntime.Fragment>
+          </>
         ) : flag2 ? null : (
           <Button
             data-element-id="whisper-recorder-start-button"

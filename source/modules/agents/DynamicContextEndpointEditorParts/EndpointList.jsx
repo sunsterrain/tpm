@@ -23,7 +23,7 @@ import {
 } from "../../ui/AccountFormStyles.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { RedSemiboldText } from "../../components/common/RedSemiboldText.jsx";
@@ -135,12 +135,12 @@ export function EndpointList({
               }}
               className={DANGER_BUTTON_CLASS}
               confirmText={() => (
-                <ReactJsxRuntime.Fragment>
+                <>
                   <TrashIcon className="w-4 h-4" />
                   <span>
                     <Trans id="Aqw8Kb" />
                   </span>
-                </ReactJsxRuntime.Fragment>
+                </>
               )}
             >
               <TrashIcon className="w-4 h-4" />
@@ -421,7 +421,7 @@ export function EndpointList({
                   <Trans id="sCG3Yu" />
                 </RedSemiboldText>
               ) : (
-                <ReactJsxRuntime.Fragment>
+                <>
                   <GreenSemiboldText>
                     <Trans id="Wagt7O" />
                     {" ("}
@@ -436,7 +436,7 @@ export function EndpointList({
                   <div className={MUTED_TEXT_CLASS}>
                     <Trans id="mIHRS_" />
                   </div>
-                </ReactJsxRuntime.Fragment>
+                </>
               )}
               {state.error ? (
                 <StyledTextarea
@@ -474,7 +474,7 @@ export function EndpointList({
       )}
     >
       {endpoint.source === "static" ? (
-        <ReactJsxRuntime.Fragment>
+        <>
           <ThemedBadge
             theme="default-light"
             className="shrink-0 dark:bg-white/10 dark:text-white"
@@ -489,9 +489,9 @@ export function EndpointList({
               {(endpoint.staticContent || "").substring(0, 100)}
             </Text>
           </Text>
-        </ReactJsxRuntime.Fragment>
+        </>
       ) : (
-        <ReactJsxRuntime.Fragment>
+        <>
           <ThemedBadge
             theme="default-light"
             className="shrink-0 dark:bg-white/10 dark:text-white"
@@ -506,7 +506,7 @@ export function EndpointList({
               {endpoint.url}
             </Text>
           </Text>
-        </ReactJsxRuntime.Fragment>
+        </>
       )}
       <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400" />
     </Button>

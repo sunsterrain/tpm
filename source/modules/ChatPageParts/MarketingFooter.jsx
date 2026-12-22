@@ -23,7 +23,7 @@ import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 import { SiteLocaleHook } from "../i18n/SiteLocaleHook.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { OnVerifyRefreshKeyView } from "./OnVerifyRefreshKeyView.jsx";
 import { PageFooterLinkView } from "./PageFooterLinkView.jsx";
 import { MarketingLanguageSwitcherView } from "./MarketingLanguageSwitcherView.jsx";
@@ -102,10 +102,10 @@ export function MarketingFooter({
         }
     };
   return (
-    <ReactJsxRuntime.Fragment>
+    <>
       {showTeamAdCTA ? <TeamPromotionPanel /> : null}
       {showBuyCTA ? (
-        <ReactJsxRuntime.Fragment>
+        <>
           <LandingSpacer />
           <Stack as="section" className="max-w-5xl" px="4" pxSm="6" mx="auto">
             <Stack
@@ -232,7 +232,7 @@ export function MarketingFooter({
               </div>
             </Stack>
           </Stack>
-        </ReactJsxRuntime.Fragment>
+        </>
       ) : null}
       <LandingSpacer />
       <footer className="bg-neutral-900 text-white pt-10 pb-10 sm:pt-20">
@@ -485,6 +485,6 @@ export function MarketingFooter({
           </Stack>
         </Stack>
       </footer>
-    </ReactJsxRuntime.Fragment>
+    </>
   );
 }

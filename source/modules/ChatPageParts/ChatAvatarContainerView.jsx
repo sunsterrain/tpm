@@ -4,7 +4,7 @@ import {
   MessageContent__,
   appendDeltaToDisplayPlan,
 } from "../MessageContent.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { GroupExpandedView } from "./GroupExpandedView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 export function ChatAvatarContainerView({
@@ -60,7 +60,7 @@ export function ChatAvatarContainerView({
     },
     value22 = null;
   return (
-    <ReactJsxRuntime.Fragment>
+    <>
       {items.map((item) => {
         if (
           !showThinkingBlock &&
@@ -140,6 +140,6 @@ export function ChatAvatarContainerView({
           </React.Fragment>
         );
       })}
-    </ReactJsxRuntime.Fragment>
+    </>
   );
 }

@@ -6,7 +6,7 @@ import { getMemoryTitleAndDescription } from "../agents/MemoryCommandRuntime.jsx
 import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
@@ -21,7 +21,7 @@ export function AgentMemoriesPopoverView({ memories = [], showCount = false }) {
       [memories],
     );
   return (
-    <ReactJsxRuntime.Fragment>
+    <>
       <Popover
         data-element-id="agent-memories-popover"
         className="relative inline-flex"
@@ -136,6 +136,6 @@ export function AgentMemoriesPopoverView({ memories = [], showCount = false }) {
           value || setMemory(null);
         }}
       />
-    </ReactJsxRuntime.Fragment>
+    </>
   );
 }

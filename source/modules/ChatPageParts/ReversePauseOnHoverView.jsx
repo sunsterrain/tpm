@@ -1,4 +1,4 @@
-import * as Classnames from "classnames";
+import classNames from "classnames";
 export function ReversePauseOnHoverView({
   className,
   reverse = false,
@@ -11,7 +11,7 @@ export function ReversePauseOnHoverView({
   return (
     <div
       {...rest}
-      className={(0, Classnames.default)(
+      className={classNames(
         "group flex overflow-hidden p-2 marquee-container",
         {
           "flex-row": !vertical,
@@ -24,7 +24,7 @@ export function ReversePauseOnHoverView({
         .fill(0)
         .map((item, index) => (
           <div
-            className={(0, Classnames.default)(
+            className={classNames(
               "flex shrink-0 justify-around marquee-content",
               {
                 "marquee-horizontal": !vertical,

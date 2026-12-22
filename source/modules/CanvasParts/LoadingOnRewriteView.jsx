@@ -1,5 +1,5 @@
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import "../Canvas.jsx";
 import { MagicWandIcon } from "../ChatStorage.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
@@ -23,7 +23,7 @@ export const LoadingOnRewriteView = ({
 }) => {
   let matches = variant === "black";
   return (
-    <ReactJsxRuntime.Fragment>
+    <>
       <fieldset
         className={joinClassNames(
           "flex h-7 shrink-0 rounded-md border disabled:opacity-50",
@@ -139,6 +139,6 @@ export const LoadingOnRewriteView = ({
           </Transition>
         </Menu>
       </fieldset>
-    </ReactJsxRuntime.Fragment>
+    </>
   );
 };

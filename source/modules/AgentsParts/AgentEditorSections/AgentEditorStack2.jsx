@@ -1,7 +1,7 @@
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { Trans } from "@lingui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { AdminLimitsAssignedLimitItemView } from "../AdminLimitsAssignedLimitItemView.jsx";
 import { LIMIT_BY } from "../../providers/UsageLimitUtilities.jsx";
@@ -85,14 +85,14 @@ export function AgentEditorStack2({
             }),
             dataElementId: "ai-characters-usage-limits",
             indicator: () => (
-              <ReactJsxRuntime.Fragment>
+              <>
                 {flag4 ? (
                   <span className="group-open:hidden ms-1 sm:ms-2 inline-flex items-center text-gray-500 dark:text-gray-400">
                     <LoadingSpinner className="h-4 w-4" />
                   </span>
                 ) : null}
                 {limits?.length > 0 ? callback11(limits.length) : null}
-              </ReactJsxRuntime.Fragment>
+              </>
             ),
             children: (
               <AdminLimitsAssignedLimitItemView

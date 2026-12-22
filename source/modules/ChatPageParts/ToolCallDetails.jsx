@@ -12,7 +12,7 @@ import {
 import { getMessageText, tryParseJson } from "../ChatUtilities.jsx";
 import { getPluginFunctions } from "../ChatStorage.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import * as ReactJsxRuntime from "react/jsx-runtime";
+import "react/jsx-runtime";
 import { InputLanguageView } from "./InputLanguageView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
@@ -125,7 +125,7 @@ export function ToolCallDetails({
             <Trans id="UbRKMZ" />
           )}
           {matches2 ? (
-            <ReactJsxRuntime.Fragment>
+            <>
               <Text aria-hidden="true" tone="faint">
                 ·
               </Text>
@@ -143,7 +143,7 @@ export function ToolCallDetails({
                 </Text>
                 {value3}s
               </Text>
-            </ReactJsxRuntime.Fragment>
+            </>
           ) : null}
         </Text>
       </Stack>

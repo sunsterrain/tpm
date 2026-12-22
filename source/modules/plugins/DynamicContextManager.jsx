@@ -1,5 +1,5 @@
 import * as ProcessImport from "process";
-import * as Md5 from "md5";
+import md5 from "md5";
 import { fetchUrl } from "../state/PublicNetworkAddressValidation.jsx";
 import { isPublicUrl } from "../state/PublicNetworkAddressValidation.jsx";
 import { escapeJsonString } from "../ChatUtilities.jsx";
@@ -107,7 +107,7 @@ let EndpointsVariablesView = async ({
       amount =
         (endpoint.name || "").substring(0, 100) +
         "-" +
-        (0, Md5.default)(
+        md5(
           JSON.stringify(
             [
               extraCacheKey,
