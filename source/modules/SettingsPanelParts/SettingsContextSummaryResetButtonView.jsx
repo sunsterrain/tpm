@@ -4,8 +4,8 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { BlueSummary } from "../components/common/BlueSummary.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { Field } from "../components/ui/Field.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
+import { TextAreaField } from "../components/ui/TextAreaField.jsx";
 export function SettingsContextSummaryResetButtonView({
   initialValues,
   onUpdate,
@@ -25,21 +25,19 @@ export function SettingsContextSummaryResetButtonView({
             <Trans id="p7xApR" />
           </span>
           {value !== CONTEXT_LIMIT_SUMMARY_PROMPT ? (
-            <Button
+            <LinkButton
               data-element-id="settings-context-summary-reset-button"
               onClick={() => {
                 setValue(CONTEXT_LIMIT_SUMMARY_PROMPT);
                 onUpdate("prompt", CONTEXT_LIMIT_SUMMARY_PROMPT);
               }}
-              variant="link"
               scale="xs"
             >
               (<Trans id="L-rMC9" />)
-            </Button>
+            </LinkButton>
           ) : null}
         </Stack>
-        <Field
-          as="textarea"
+        <TextAreaField
           data-element-id="settings-context-summary-prompt-textarea"
           type="text"
           variant="insetSelect"

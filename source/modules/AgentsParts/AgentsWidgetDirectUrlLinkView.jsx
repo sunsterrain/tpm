@@ -5,8 +5,9 @@ import {
 } from "../agents/DynamicContextEndpointEditor.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export function AgentsWidgetDirectUrlLinkView({
@@ -50,12 +51,12 @@ export function AgentsWidgetDirectUrlLinkView({
       }),
     };
   return (
-    <Stack layout="column" gap="6" pt="2">
-      <Stack layout="column" gap="1">
-        <Text as="p" layout="row" gap="2" weight="semibold">
+    <Column gap="6" pt="2">
+      <Column gap="1">
+        <Paragraph layout="row" gap="2" weight="semibold">
           <LinkIcon className="h-5 w-5" />
           <Trans id="jgVkKn" />
-        </Text>
+        </Paragraph>
         <a
           data-element-id="agents-widget-direct-url-link"
           href={instanceBaseURL + `?agent=${character.id}`}
@@ -64,13 +65,13 @@ export function AgentsWidgetDirectUrlLinkView({
         >
           {instanceBaseURL + `?agent=${character.id}`}
         </a>
-      </Stack>
+      </Column>
       {isOrgAdmin ? (
-        <Stack layout="column" gap="1">
-          <Text as="p" layout="row" gap="2" weight="semibold">
+        <Column gap="1">
+          <Paragraph layout="row" gap="2" weight="semibold">
             <CodeBracketsIcon className="h-5 w-5" />
             <Trans id="fr9vN2" />
-          </Text>
+          </Paragraph>
           <div className="text-sm text-gray-600 mb-2 ms-7">
             <Trans id="f8mmPH" />{" "}
             <TextLink
@@ -88,10 +89,7 @@ export function AgentsWidgetDirectUrlLinkView({
               <code className="w-fit text-sm">{text}</code>
             </pre>
           </div>
-          <Stack
-            layout="row"
-            align="center"
-            justify="center"
+          <CenteredRow
             mt="2"
             rounded="xl"
             px="2"
@@ -114,9 +112,9 @@ export function AgentsWidgetDirectUrlLinkView({
               <CodeBracketsIcon className="size-4" />
               {options[text2]}
             </Button>
-          </Stack>
-        </Stack>
+          </CenteredRow>
+        </Column>
       ) : null}
-    </Stack>
+    </Column>
   );
 }

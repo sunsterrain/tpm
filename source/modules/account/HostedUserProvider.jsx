@@ -1,12 +1,11 @@
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import "react/jsx-runtime";
 import JsCookieJsCookie from "js-cookie";
 import * as React from "react";
 import { createContext } from "react";
-import { ToolboxSection4 as ToolboxSection4Import } from "../Toolbox.jsx";
+import { decodeJwtOrNull } from "../Toolbox.jsx";
 import { clearAllStorageEntries } from "../ChatUtilities.jsx";
 import { useServerHostConfig } from "../state/ServerHostConfigContext.jsx";
-var ToolboxSection4 = ToolboxSection4Import;
 let value = createContext(),
   messageLkE00_ = {
     id: "lkE00_",
@@ -67,7 +66,7 @@ function HostedUserProvider({ children }) {
     handleTypingmindcloud_token_changed = React.useCallback(() => {
       let value3 = JsCookieJsCookie.get("typingmindcloud_token");
       try {
-        let state4 = (0, ToolboxSection4.f)(value3);
+        let state4 = decodeJwtOrNull(value3);
         setState(state4);
       } catch (error) {
         console.error("Failed to decode cloud token", error);
@@ -77,7 +76,7 @@ function HostedUserProvider({ children }) {
       JsCookieJsCookie.remove("typingmindcloud_token");
       setState(null);
     }, []);
-  MountEffectHook(() => {
+  useMountEffect(() => {
     handleTypingmindcloud_token_changed();
     window.addEventListener(
       "typingmindcloud_token_changed",

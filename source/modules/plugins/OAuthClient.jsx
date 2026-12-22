@@ -1,18 +1,18 @@
 import { i18n } from "@lingui/core";
 import { useMcpConnector } from "./McpConnectorProvider.jsx";
-import { CloudTokenHook } from "../account/CloudTokenHook.jsx";
+import { useCloudToken } from "../account/CloudTokenHook.jsx";
 import * as React from "react";
 import { NoMCPConnectorError } from "../ModelResponse.jsx";
 import * as Buffer from "buffer";
-import { uuidv4 } from "../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import * as AuthHeader from "auth-header";
 import "../state/PendingCallDeduplication.jsx";
-import { LocalState } from "../LocalState.jsx";
+import { createPersistedState } from "../LocalState.jsx";
 import {
   mcpConnectFetch as ChatUtilities_ju,
   getOAuthClientMetadata,
 } from "../ChatUtilities.jsx";
-import { UserMcpConnectionsHook } from "./UserMcpConnectionsHook.jsx";
+import { useUserMcpConnections } from "./UserMcpConnectionsHook.jsx";
 let callback = () => {
   if ("u" > typeof globalThis && globalThis.crypto) return globalThis.crypto;
   if (window.crypto) return window.crypto;
@@ -387,14 +387,16 @@ const needsOAuthAuthorization = ({ userOauthClient, tokenData }) =>
   );
 let pendingOAuthCalls = new Map();
 import { handleClientInfoMcpConnection } from "./OAuthClientParts/handleClientInfoMcpConnection.jsx";
-let useUserPreferredConnectorID = LocalState("useUserPreferredConnectorID");
+let useUserPreferredConnectorID = createPersistedState(
+  "useUserPreferredConnectorID",
+);
 let _ = {};
-function OAuthClient() {
-  let [value, callback4, value2, callback5] = UserMcpConnectionsHook(),
+function useMcpClients() {
+  let [value, callback4, value2, callback5] = useUserMcpConnections(),
     [userPreferredConnectorID, setUserPreferredConnectorID] =
       useUserPreferredConnectorID(""),
     { mcpConnectFetch, getReadyStatus } = useMcpConnector(),
-    { cloudTokenPayload } = CloudTokenHook(),
+    { cloudTokenPayload } = useCloudToken(),
     callback6 = React.useCallback(
       () => [
         {
@@ -507,4 +509,4 @@ export {
   OAuthClientRegistrationError,
   OAuthRefreshTokenError,
 };
-export { OAuthClient };
+export { useMcpClients };

@@ -1,7 +1,7 @@
 import * as React from "react";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Field } from "../components/ui/Field.jsx";
+import { SelectField } from "../components/ui/SelectField.jsx";
 export function SettingsInternalPromptsSideChatModelSelectView({
   modelOptions,
   initialValues,
@@ -28,8 +28,7 @@ export function SettingsInternalPromptsSideChatModelSelectView({
       >
         <Trans id="jkzfTH" />
       </Stack>
-      <Field
-        as="select"
+      <SelectField
         data-element-id="settings-internal-prompts-side-chat-model-select"
         variant="insetSelect"
         scale="selectTall"
@@ -50,7 +49,7 @@ export function SettingsInternalPromptsSideChatModelSelectView({
             {modelOption.title}
           </option>
         ))}
-      </Field>
+      </SelectField>
     </div>
   );
 }

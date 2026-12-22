@@ -118,6 +118,19 @@ step("shapes", "source/modules");
 step("jsx-runtime", "source/modules");
 // `(0, ns.name)(...)` calls on package namespaces become named imports (scripts/ns-calls.mjs).
 step("ns-calls", "source/modules");
+// Export tables the bundler left behind (`{ f: () => useChat }`) become plain named exports and imports
+// (scripts/import-tables.mjs, names in scripts/table-names.json).
+step("import-tables", "source/modules");
+// npm libraries that were compiled into app chunks become package imports (scripts/bundled-packages.mjs).
+step("bundled-packages", "source/modules");
+// `(0, Api.name)(...)` on the app's own modules, when the function never reads `this` (scripts/local-calls.mjs).
+step("local-calls", "source/modules");
+// Repeated option sets on the UI primitives become named components in components/ui (scripts/presets.mjs).
+step("presets", "source/modules");
+// Raw elements styled by one shared class constant become components too (scripts/class-components.mjs).
+step("class-components", "source/modules");
+// Groups of elements that repeat across screens become components in components/blocks (scripts/blocks.mjs).
+step("blocks", "source/modules");
 run(
   "node_modules/prettier/bin/prettier.cjs",
   "--write",

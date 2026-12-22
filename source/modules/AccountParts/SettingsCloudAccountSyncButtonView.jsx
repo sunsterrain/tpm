@@ -22,8 +22,14 @@ import { SettingsSyncOptionCheckboxView } from "./SettingsSyncOptionCheckboxView
 import { CloudStorageTitleButtonView } from "./CloudStorageTitleButtonView.jsx";
 import { DeleteCloudSyncAccountDialogView } from "./DeleteCloudSyncAccountDialogView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { IconButton } from "../components/ui/IconButton.jsx";
+import { MenuItemButton } from "../components/ui/MenuItemButton.jsx";
 import { RedSmallBlock } from "../components/common/RedSmallBlock.jsx";
 import { DisclosureGroup } from "../components/common/DisclosureGroup.jsx";
 export function SettingsCloudAccountSyncButtonView({
@@ -208,18 +214,17 @@ export function SettingsCloudAccountSyncButtonView({
     };
   return (
     <Stack space="5">
-      <Stack
+      <Column
         gap="4"
         padding="4"
         className="bg-slate-50 dark:bg-white/5"
-        layout="column"
         rounded="xl"
       >
-        <Stack layout="row" align="center" justify="between" gap="2">
-          <Text as="p" className="leading-none" scale="base" weight="medium">
+        <SplitRow gap="2">
+          <Paragraph className="leading-none" scale="base" weight="medium">
             <Trans id="AeXO77" />
-          </Text>
-          <Button
+          </Paragraph>
+          <IconButton
             data-element-id="settings-cloud-account-sync-button"
             type="button"
             onClick={() => {
@@ -237,7 +242,6 @@ export function SettingsCloudAccountSyncButtonView({
             rounded="lg"
             layout="inlineCenter"
             transition="colors"
-            padding="iconMd"
             box="square"
             antialiased
             outlineOffset
@@ -246,9 +250,9 @@ export function SettingsCloudAccountSyncButtonView({
             <RefreshIcon
               className={`w-4 h-4 ${syncLoading || loading ? "animate-spin" : ""}`}
             />
-          </Button>
-        </Stack>
-        <Stack layout="row" align="center" textAlign="start" gap="2" fitWidth>
+          </IconButton>
+        </SplitRow>
+        <Row textAlign="start" gap="2" fitWidth>
           <UserOutlineIcon className="w-4 h-4 shrink-0 text-slate-600 dark:text-slate-300" />
           <Text flex className="flex-col" grow>
             <Text tone="strong" className="break-all">
@@ -295,7 +299,7 @@ export function SettingsCloudAccountSyncButtonView({
                 </Button>
               </MenuItem>
               <MenuItem>
-                <Button
+                <MenuItemButton
                   data-element-id="settings-cloud-account-logout-others-menu-item"
                   onClick={handleClick2}
                   disabled={isDisabled}
@@ -304,7 +308,6 @@ export function SettingsCloudAccountSyncButtonView({
                   rounded="tenPx"
                   layout="row"
                   gap="2"
-                  fullWidth
                   scale="sm"
                   padding="slim"
                   cursor="pointer"
@@ -318,11 +321,11 @@ export function SettingsCloudAccountSyncButtonView({
                     <SignOutIcon className="w-4 h-4 shrink-0" />
                   )}
                   <Trans id="8EbbNt" />
-                </Button>
+                </MenuItemButton>
               </MenuItem>
               {isMissing ? (
                 <MenuItem>
-                  <Button
+                  <MenuItemButton
                     data-element-id="settings-cloud-account-delete-menu-item"
                     onClick={() => setIsOpen(true)}
                     disabled={isDisabled}
@@ -331,7 +334,6 @@ export function SettingsCloudAccountSyncButtonView({
                     rounded="tenPx"
                     layout="row"
                     gap="2"
-                    fullWidth
                     scale="sm"
                     padding="slim"
                     cursor="pointer"
@@ -341,12 +343,12 @@ export function SettingsCloudAccountSyncButtonView({
                   >
                     <TrashIcon className="w-4 h-4 shrink-0" />
                     <Trans id="ZDGm40" />
-                  </Button>
+                  </MenuItemButton>
                 </MenuItem>
               ) : null}
             </MenuItems>
           </Menu>
-        </Stack>
+        </Row>
         {loading && !loaded ? (
           <Stack layout="row" align="center" justify="center" py="2">
             <LoadingSpinner />
@@ -388,7 +390,7 @@ export function SettingsCloudAccountSyncButtonView({
             ) : null}
           </Stack>
         ) : null}
-      </Stack>
+      </Column>
       {showSyncSettings ? <SettingsSyncOptionCheckboxView /> : null}
       {allowCloudSubscription ? <CloudStorageTitleButtonView /> : null}
       {isMissing ? (

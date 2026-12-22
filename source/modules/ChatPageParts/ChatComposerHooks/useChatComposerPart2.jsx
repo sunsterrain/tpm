@@ -1,20 +1,15 @@
-import { uuidv4 } from "../../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import * as React from "react";
 import JsCookieJsCookie from "js-cookie";
-import {
-  resolveApiOrigin,
-  defaultModelParameters as ChatUtilities_defaultModelParameters,
-  defaultSystemPrompt,
-  handleHistoryMessagesResponseID,
-} from "../../ChatUtilities.jsx";
+import { resolveApiOrigin } from "../../ChatUtilities.jsx";
 import { filterMemoriesByScopes } from "../../agents/MemoryCommandRuntime.jsx";
-import { chatComposerCallback2 } from "../ChatComposerHandlers/chatComposerCallback2.jsx";
-import { chatComposerCallback3 } from "../ChatComposerHandlers/chatComposerCallback3.jsx";
-import { OpenAIChatCompletionsAdapter } from "../../providers/OpenAIChatCompletionsAdapter.jsx";
-import { i18n as CoreI18n } from "@lingui/core";
-import { chatComposerCallback4 } from "../ChatComposerHandlers/chatComposerCallback4.jsx";
-import { chatComposerCallback5 } from "../ChatComposerHandlers/chatComposerCallback5.jsx";
-import { chatComposerCallback6 } from "../ChatComposerHandlers/chatComposerCallback6.jsx";
+import "../ChatComposerHandlers/chatComposerCallback2.jsx";
+import "../ChatComposerHandlers/chatComposerCallback3.jsx";
+import "../../providers/OpenAIChatCompletionsAdapter.jsx";
+import "@lingui/core";
+import "../ChatComposerHandlers/chatComposerCallback4.jsx";
+import "../ChatComposerHandlers/chatComposerCallback5.jsx";
+import "../ChatComposerHandlers/chatComposerCallback6.jsx";
 export function useChatComposerPart2({
   fallbackCharacter,
   fallbackModel,

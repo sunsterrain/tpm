@@ -16,16 +16,11 @@ import {
   useUserPluginSettings,
   useFontSize2,
   getAttachmentFiles,
-  useOpenEditorClicked,
-  useSyncSettingsEnabledMap,
-  useShowEstimatedCost2,
-  usePinArtifacts,
 } from "../../ChatPage.jsx";
 import * as React from "react";
 import {
   getOutputCustomInstructions,
   keyboardShortcuts,
-  isChatFeatureEnabled,
 } from "../../ChatUtilities.jsx";
 import {
   CONTEXT_LIMIT_SUMMARY_PROMPT,

@@ -1,7 +1,6 @@
 import { InfoCircleIcon } from "../icons/InfoCircleIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
-import { ChevronLeftIcon } from "../icons/ChevronLeftIcon.jsx";
 import { CloudFilesClearSelectionButton } from "./CloudFilesViews/CloudFilesClearSelectionButton.jsx";
 import { CloudFilesSelectAllCheckbox } from "./CloudFilesViews/CloudFilesSelectAllCheckbox.jsx";
 import { defaultCloudFilesSection, messageFWsBTs } from "../Account.jsx";
@@ -24,9 +23,14 @@ import "react/jsx-runtime";
 import "lodash/range";
 import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { Button } from "../components/ui/Button.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { IconButton } from "../components/ui/IconButton.jsx";
+import { ErrorMessage } from "../components/ui/ErrorMessage.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
 import { YellowNoticeColumn } from "../components/common/YellowNoticeColumn.jsx";
+import { BackButton } from "../components/blocks/BackButton.jsx";
 export function CloudFiles({ dataType, onBackButtonClicked }) {
   let { scheduleSync, syncStats } = useSession(),
     { i18n } = useLingui(),
@@ -433,31 +437,20 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
   let amount = Math.ceil(count2 / 50) - 1;
   return (
     <ContainerBox layout="column" gapY="4" className="min-h-[450px]">
-      <Stack layout="column" gapY="4">
-        <Button
+      <Column gapY="4">
+        <BackButton
           data-element-id="cloud-files-back-button"
           onClick={() => {
             onBackButtonClicked();
           }}
-          variant="linkHover"
-          weight="medium"
-          layout="row"
-          gap="2"
-          scale="sm"
-          className="dark:hover:text-blue-400"
         >
-          <ChevronLeftIcon className="w-3.5 h-3.5 shrink-0" />
           <Trans id="h4ON-K" />
-        </Button>
-        <Text as="h3" scale="xl" weight="bold">
+        </BackButton>
+        <Heading level={3} scale="xl" weight="bold">
           {i18n._(DATA_TYPE_LABEL_MESSAGES[dataType])}
-        </Text>
-      </Stack>
-      {state4 && (
-        <Text as="p" scale="sm" tone="error">
-          {state4}
-        </Text>
-      )}
+        </Heading>
+      </Column>
+      {state4 && <ErrorMessage>{state4}</ErrorMessage>}
       {flag2 ? (
         <div
           className={joinClassNames(
@@ -465,7 +458,7 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
             "border border-yellow-400 dark:border-yellow-400/60 bg-yellow-50 dark:bg-yellow-900/30 p-4 rounded-xl",
           )}
         >
-          <Stack layout="row" align="start" gap="3">
+          <Row align="start" gap="3">
             <WarningTriangleIcon
               className="h-5 w-5 text-yellow-500 shrink-0"
               aria-hidden="true"
@@ -500,7 +493,7 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
                   disabled={flag || flag3}
                 />
               </Stack>
-              <Stack layout="row" align="center" gap="2">
+              <Row gap="2">
                 <Button
                   data-element-id="cloud-files-delete-all-confirm-button"
                   type="button"
@@ -553,19 +546,19 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
                 >
                   <Trans id="dEgA5A" />
                 </Button>
-              </Stack>
+              </Row>
             </YellowNoticeColumn>
-          </Stack>
+          </Row>
         </div>
       ) : null}
       {matches ? (
-        <Stack
-          layout="row"
+        <Row
           className="flex-row"
           gap="2"
           overflow="xAuto"
           scrollbar
           pb="2"
+          align="none"
         >
           {[
             {
@@ -589,11 +582,9 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
               value: "folder",
             },
           ].map((item) => (
-            <Stack
+            <Row
               data-element-id="cloud-files-type-tab"
               data-element-key={item.value}
-              layout="row"
-              align="center"
               position="relative"
               rounded="xl"
               shrinkNone
@@ -605,10 +596,9 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
               )}
               key={item.value}
             >
-              <Button
+              <IconButton
                 data-element-id="cloud-files-type-button"
                 onClick={() => callback4(item.value)}
-                padding="iconMd"
                 grow
                 layout="row"
                 gap="2"
@@ -620,10 +610,10 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
                 disabled={isDisabled}
               >
                 {item.label}
-              </Button>
-            </Stack>
+              </IconButton>
+            </Row>
           ))}
-        </Stack>
+        </Row>
       ) : null}
       {count2 > 0 && !isDisabled ? (
         <Stack layout="column" gapY="4">
@@ -649,21 +639,21 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
             eo={setFlag2}
           />
           {dataType === resourceTypes.BLOB ? (
-            <Stack
+            <Row
               fullWidth
               className="text-slate-700 dark:text-slate-300"
               padding="3"
               extraClassName="bg-slate-100 dark:bg-slate-800"
               rounded="lg"
-              layout="row"
               gap="2"
               textSize="xs"
+              align="none"
             >
               <InfoCircleIcon className="w-5 h-5 flex-shrink-0 text-slate-500" />
               <span>
                 <Trans id="n4yjgM" />
               </span>
-            </Stack>
+            </Row>
           ) : null}
           <CloudFilesSelectAllCheckbox
             h={flag}

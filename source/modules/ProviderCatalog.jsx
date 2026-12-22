@@ -23,7 +23,6 @@ import MetaModels from "./models/MetaModels.jsx";
 import AmazonBedrockModels from "./models/AmazonBedrockModels.jsx";
 import { isKnownProviderApiUrl } from "./state/ApplicationConstants.jsx";
 import { getCorsProxyPath } from "./state/RuntimeEnvironment.jsx";
-let ProviderCatalogApi;
 let providerModels = OpenRouterModels.concat(
   XaiModels,
   DeepSeekModels,
@@ -1126,25 +1125,6 @@ const resolveProviderEndpoints = ({ providerInfo, settingValues }) => {
       .filter(Boolean),
   };
 };
-ProviderCatalogApi = {
-  Q: MODEL_CATALOG,
-  f: providers,
-  x: builtInModels,
-  O: modelPricing,
-  T: CUSTOM_PROVIDER,
-  M: SETAPP_HOSTED_MODELS,
-  R: SETAPP_PROVIDER,
-  P: findProviderInfo,
-  y: getProvidedRequiredSettings,
-  D: getProviderApiType,
-  b: splitProviderSettings,
-  Z: normalizeDraftSettings,
-  C: maskSecret,
-  N: getDefaultProviderSettings,
-  e: resolveProviderEndpoints,
-  h: handleProviderInfoWithSettingsTestModel,
-};
-export { ProviderCatalogApi };
 export { providerModels, MODEL_CATALOG as R };
 export {
   builtInModels,

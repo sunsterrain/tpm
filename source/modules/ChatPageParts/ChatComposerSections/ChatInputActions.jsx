@@ -1,4 +1,4 @@
-import { Stack } from "../../components/ui/Stack.jsx";
+import { SplitRow } from "../../components/ui/SplitRow.jsx";
 import { joinClassNames4 } from "../../ChatPage.jsx";
 import { ComposerActions } from "../ChatComposerViews/ComposerActions.jsx";
 import { SendControls } from "../ChatComposerViews/SendControls.jsx";
@@ -70,10 +70,7 @@ export function ChatInputActions({
   voiceAutoSend,
 }) {
   return (
-    <Stack
-      layout="row"
-      align="center"
-      justify="between"
+    <SplitRow
       gap="2"
       fullWidth
       px="1"
@@ -158,6 +155,6 @@ export function ChatInputActions({
         a_={state3}
         on={helper4}
       />
-    </Stack>
+    </SplitRow>
   );
 }

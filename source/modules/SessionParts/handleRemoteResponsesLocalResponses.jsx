@@ -1,5 +1,5 @@
-import { handleRemoteMessagesLocalMessages } from "./handleRemoteMessagesLocalMessages.jsx";
-export const handleRemoteResponsesLocalResponses = ({
+import { mergeMessages } from "./handleRemoteMessagesLocalMessages.jsx";
+const mergeResponses = ({
   remoteResponses,
   localResponses,
   deletedMessageUUIDs,
@@ -18,7 +18,7 @@ export const handleRemoteResponsesLocalResponses = ({
     if (set.has(localResponse.id)) continue;
     let valueEntry = value[localResponse.id];
     if (valueEntry) {
-      let { hasChanges, resolvedMessages } = handleRemoteMessagesLocalMessages({
+      let { hasChanges, resolvedMessages } = mergeMessages({
           remoteMessages: valueEntry.messages || [],
           localMessages: localResponse.messages || [],
           deletedMessageUUIDs,
@@ -53,3 +53,4 @@ export const handleRemoteResponsesLocalResponses = ({
     resolvedResponses: items,
   };
 };
+export { mergeResponses };

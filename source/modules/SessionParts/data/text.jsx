@@ -1,1 +1,2 @@
-export let text = "TM_useUserMemories";
+let USER_MEMORIES_STORAGE_KEY = "TM_useUserMemories";
+export { USER_MEMORIES_STORAGE_KEY };

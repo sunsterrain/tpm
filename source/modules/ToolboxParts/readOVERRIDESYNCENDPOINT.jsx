@@ -1,11 +1,7 @@
-import {
-  A,
-  ChatStorageSection2,
-  readCloudUserFromCookie,
-  clampPercent,
-} from "../Toolbox.jsx";
+import { A, readCloudUserFromCookie, clampPercent } from "../Toolbox.jsx";
 import { getIndividualAppUrl } from "../state/RuntimeEnvironment.jsx";
 import SharedEnvironment from "../state/SharedEnvironment.jsx";
+import { IS_SELF_HOSTED_BUILD } from "../ChatStorage.jsx";
 export const readOVERRIDESYNCENDPOINT = () => {
   if (A())
     return {
@@ -27,7 +23,7 @@ export const readOVERRIDESYNCENDPOINT = () => {
       canFallBack: false,
     };
   let value = (() => {
-    if (ChatStorageSection2.f) return "";
+    if (IS_SELF_HOSTED_BUILD) return "";
     let value2 = ((url) => {
       try {
         let uRL = new URL(url);

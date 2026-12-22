@@ -31,20 +31,16 @@ import {
   ChatSearchIcon,
   IMPORT_STEP_CONFIRM,
 } from "../ChatPage.jsx";
-import { BookmarkBookIcon } from "../ChatStorage.jsx";
-import { PaperclipIcon } from "../ChatStorage.jsx";
-import { getAppStorage } from "../Storage.jsx";
-import { saveBlob } from "../ChatStorage.jsx";
-import { loadExportArchive } from "../ChatUtilities.jsx";
-import { SKILL_RESOURCE_TYPE } from "../state/ApplicationConstants.jsx";
 import {
+  BookmarkBookIcon,
+  PaperclipIcon,
+  saveBlob,
   listMessageEntries,
   collectLocalBlobAttachments,
 } from "../ChatStorage.jsx";
-import BuiltInPluginCatalog from "../data/BuiltInPluginCatalog.jsx";
-import { uuidv4 } from "../state/UuidUtilities.jsx";
-import { DefaultModelParametersHook } from "../providers/DefaultModelParametersHook.jsx";
+import { getAppStorage } from "../Storage.jsx";
 import {
+  loadExportArchive,
   keyboardShortcuts,
   defaultModelId,
   defaultSystemPrompt,
@@ -54,24 +50,28 @@ import {
   createShortId,
   migrateUserProfileAPIKeys,
 } from "../ChatUtilities.jsx";
-import { InstalledPluginsHook } from "../plugins/InstalledPluginsHook.jsx";
-import { UserCharactersHook } from "../agents/UserCharactersHook.jsx";
-import { SyncResponseParser } from "../state/SyncResponseParser.jsx";
+import { SKILL_RESOURCE_TYPE } from "../state/ApplicationConstants.jsx";
+import BuiltInPluginCatalog from "../data/BuiltInPluginCatalog.jsx";
+import { v4 as uuidv4 } from "uuid";
+import { useDefaultModelParameterSettings } from "../providers/DefaultModelParametersHook.jsx";
+import { useInstalledPlugins } from "../plugins/InstalledPluginsHook.jsx";
+import { useUserCharacters } from "../agents/UserCharactersHook.jsx";
+import { useStoredUserPrompts } from "../state/SyncResponseParser.jsx";
 import { useLingui } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
   let [items, setItems] = React.useState([]),
     { i18n } = useLingui(),
-    [items2, callback] = SyncResponseParser([]),
-    [items3, callback2] = UserCharactersHook(null),
+    [items2, callback] = useStoredUserPrompts([]),
+    [items3, callback2] = useUserCharacters(null),
     [folderList3, setFolderList3] = useFolderList3([]),
-    [items4, callback3] = InstalledPluginsHook(null),
+    [items4, callback3] = useInstalledPlugins(null),
     [keyboardShortcuts7, setKeyboardShortcuts7] =
       useKeyboardShortcuts7(keyboardShortcuts),
     [defaultModel2, setDefaultModel2] = useDefaultModel2(defaultModelId),
     [defaultSystemMessage2, setDefaultSystemMessage2] =
       useDefaultSystemMessage2(defaultSystemPrompt),
-    { setDefaultModelParameters } = DefaultModelParametersHook(),
+    { setDefaultModelParameters } = useDefaultModelParameterSettings(),
     [streaming2, setStreaming2] = useStreaming2(true),
     [automaticTitle2, setAutomaticTitle2] = useAutomaticTitle2(true),
     [suggestKeywords, setSuggestKeywords] = useSuggestKeywords(true),

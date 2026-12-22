@@ -1,10 +1,10 @@
 import * as React from "react";
-import { messageFWsBTs, mapOpenRouterModel } from "../../Models.jsx";
+import { messageFWsBTs } from "../../Models.jsx";
 import { readOVERRIDEHOSTEDCOMPLETIONENDPOINT } from "../../providers/GeminiRequestAdapter.jsx";
 import { customModelEditorHandler } from "../CustomModelEditorHandlers/customModelEditorHandler.jsx";
 import { customModelEditorHandler2 } from "../CustomModelEditorHandlers/customModelEditorHandler2.jsx";
-import { customModelEditorHandler3 } from "../CustomModelEditorHandlers/customModelEditorHandler3.jsx";
-import { customModelEditorHandler4 } from "../CustomModelEditorHandlers/customModelEditorHandler4.jsx";
+import "../CustomModelEditorHandlers/customModelEditorHandler3.jsx";
+import "../CustomModelEditorHandlers/customModelEditorHandler4.jsx";
 export function useCustomModelEditorHandleClickFiltered2({
   _,
   callback3,

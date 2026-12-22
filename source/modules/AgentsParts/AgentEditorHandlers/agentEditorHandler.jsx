@@ -1,4 +1,4 @@
-import { uuidv4 } from "../../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { saveBlob } from "../../ChatStorage.jsx";
 export async function agentEditorHandler({ _, callback }) {
   let callbackResult = callback(),

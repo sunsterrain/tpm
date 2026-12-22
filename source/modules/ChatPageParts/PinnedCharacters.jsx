@@ -5,13 +5,11 @@ import {
   usePinnedCharacterLayout,
   usePinnedCharacterOrder,
   LayoutSwitcherOptionButtonView,
-  Dragging2,
-  Dragging,
 } from "../ChatPage.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import { DEFAULT_CONTENT_WIDTH } from "../state/ApplicationConstants.jsx";
 import { isAgentPinned, joinClassNames } from "../ChatUtilities.jsx";
-import { UserCharactersHook } from "../agents/UserCharactersHook.jsx";
+import { useUserCharacters } from "../agents/UserCharactersHook.jsx";
 import { Trans } from "@lingui/react";
 import {
   arrayMove,
@@ -23,7 +21,12 @@ import sortBy from "lodash/sortBy";
 import "react/jsx-runtime";
 import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
+import { Dragging as SharedDragging, Handle } from "../Dragging.jsx";
 export function PinnedCharacters({
   systemCharacters = [],
   onCharacterSelected,
@@ -31,7 +34,7 @@ export function PinnedCharacters({
   allowOpen,
   showDefaultCharacters,
 }) {
-  let [value, callback] = UserCharactersHook(null),
+  let [value, callback] = useUserCharacters(null),
     [characterSettings, setCharacterSettings] = useCharacterSettings({}),
     [pinnedCharacterLayout, setPinnedCharacterLayout] =
       usePinnedCharacterLayout("list"),
@@ -86,7 +89,7 @@ export function PinnedCharacters({
         maxWidth: DEFAULT_CONTENT_WIDTH,
       }}
     >
-      <Stack layout="column" align="center" justify="center" gapY="4" pt="8">
+      <Column align="center" justify="center" gapY="4" pt="8">
         <Stack
           data-element-id="pinned-characters-header"
           layout="inline"
@@ -94,14 +97,14 @@ export function PinnedCharacters({
           fullWidth
           className={joinClassNames(flag ? "" : "items-center")}
         >
-          <Stack
-            layout="row"
+          <Row
             group
             className={joinClassNames(
               flag
                 ? "flex-col space-y-0.5 items-start"
                 : "items-center gap-2 sm:gap-4",
             )}
+            align="none"
           >
             <div className="whitespace-nowrap text-base md:text-lg font-semibold leading-7 flex items-center font-inter">
               <Trans id="NTiTcj" />
@@ -118,10 +121,10 @@ export function PinnedCharacters({
                 className="opacity-100 group-hover:opacity-100 sm:opacity-0"
               />
             ) : null}
-          </Stack>
+          </Row>
           {allowOpen ? (
             flag ? (
-              <Stack layout="row" gapX="2">
+              <Row gapX="2" align="none">
                 <Button
                   data-element-id="agents-pinned-cancel-button"
                   onClick={() => {
@@ -177,16 +180,10 @@ export function PinnedCharacters({
                 >
                   <Trans id="tfDRzk" />
                 </button>
-              </Stack>
+              </Row>
             ) : (
-              <Stack
-                className="h-6"
-                justify="start"
-                align="center"
-                gap="4"
-                layout="row"
-              >
-                <Button
+              <Row className="h-6" justify="start" gap="4">
+                <LinkButton
                   data-element-id="agents-pinned-edit-button"
                   onClick={() => {
                     setItems(pinnedCharacterOrder);
@@ -201,9 +198,9 @@ export function PinnedCharacters({
                   className="md:text-base leading-normal font-inter"
                 >
                   <Trans id="ePK91l" />
-                </Button>
+                </LinkButton>
                 <div className="h-6 w-[1px] bg-slate-200 dark:bg-slate-700" />
-                <Button
+                <LinkButton
                   data-element-id="agents-pinned-view-all-button"
                   onClick={onOpen}
                   variant="linkHover"
@@ -219,12 +216,12 @@ export function PinnedCharacters({
                       count: amount,
                     }}
                   />
-                </Button>
-              </Stack>
+                </LinkButton>
+              </Row>
             )
           ) : null}
         </Stack>
-        <Dragging2.f
+        <SharedDragging
           onDragEnd={({ active, over }) => {
             if (over && active.id !== over.id) {
               let mapped = items3.map((item) => item.id),
@@ -286,10 +283,7 @@ export function PinnedCharacters({
                     )}
                     {allowOpen && flag ? (
                       <>
-                        <Stack
-                          layout="row"
-                          align="center"
-                          justify="center"
+                        <CenteredRow
                           position="absolute"
                           rounded="full"
                           className={joinClassNames(
@@ -299,8 +293,8 @@ export function PinnedCharacters({
                               : "top-1.5 start-1.5",
                           )}
                         >
-                          <Dragging.f className="w-[18px] h-[18px] shrink-0" />
-                        </Stack>
+                          <Handle className="w-[18px] h-[18px] shrink-0" />
+                        </CenteredRow>
                         <button
                           data-element-id="agents-pinned-unpin-button"
                           data-element-key={item.id}
@@ -381,8 +375,8 @@ export function PinnedCharacters({
               ))}
             </div>
           </SortableContext>
-        </Dragging2.f>
-      </Stack>
+        </SharedDragging>
+      </Column>
     </ContainerBox>
   ) : null;
 }

@@ -10,12 +10,13 @@ import {
 import { setLocaleCookies } from "../LocaleCookie.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import SiteLocaleAndPathUtilities from "../i18n/SiteLocaleAndPathUtilities.jsx";
-import { SiteLocaleHook } from "../i18n/SiteLocaleHook.jsx";
+import { useSiteLocale } from "../i18n/SiteLocaleHook.jsx";
 import { useLingui } from "@lingui/react";
 import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
 import { useRouter } from "next/router";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
 export function MarketingLanguageSwitcherView({
   tone = "light",
   anchor = "bottom end",
@@ -23,7 +24,7 @@ export function MarketingLanguageSwitcherView({
 }) {
   let { _: _ } = useLingui(),
     value = useRouter(),
-    { pageLocale, isMarketingPage } = SiteLocaleHook(),
+    { pageLocale, isMarketingPage } = useSiteLocale(),
     found =
       SiteLocaleAndPathUtilities.SITE_LANGUAGES.find(
         (item) => item.locale === pageLocale,
@@ -78,7 +79,7 @@ export function MarketingLanguageSwitcherView({
                 <a
                   data-element-id="marketing-language-switcher-link"
                   data-element-key={item.locale}
-                  href={(0, SiteLocaleAndPathUtilities.getLocalizedPath)(
+                  href={SiteLocaleAndPathUtilities.getLocalizedPath(
                     value.asPath,
                     item.locale,
                   )}
@@ -91,9 +92,8 @@ export function MarketingLanguageSwitcherView({
                   )}
                   onClick={() => setLocaleCookies(item.locale)}
                 >
-                  <Text
+                  <InlineRow
                     aria-hidden="true"
-                    layout="row"
                     noShrink
                     position="relative"
                     className="h-5 w-5 justify-center"
@@ -102,7 +102,7 @@ export function MarketingLanguageSwitcherView({
                     {matches ? (
                       <CheckCircleFilledIcon className="absolute -bottom-1 -end-1 h-3.5 w-3.5 rounded-full bg-white text-blue-600" />
                     ) : null}
-                  </Text>
+                  </InlineRow>
                   <Text truncate>{item.nativeName}</Text>
                 </a>
               </li>

@@ -1,4 +1,4 @@
-export let items5 = [
+let AUTH_COOKIES = [
   {
     name: "typingmindcloud_token",
     expires: 180,
@@ -12,3 +12,4 @@ export let items5 = [
     expires: 30,
   },
 ];
+export { AUTH_COOKIES };

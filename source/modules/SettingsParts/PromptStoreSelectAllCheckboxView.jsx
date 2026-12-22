@@ -10,10 +10,16 @@ import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
 import { TagFilterMenuButtonView } from "./TagFilterMenuButtonView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { ActionButton } from "../components/ui/ActionButton.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
 export function PromptStoreSelectAllCheckboxView({ onSelected }) {
   let { i18n } = useLingui(),
     items = React.useMemo(
@@ -51,13 +57,7 @@ export function PromptStoreSelectAllCheckboxView({ onSelected }) {
     <div className="space-y-6 min-h-[450px]">
       {flag ? (
         <Stack layout="row" align="center" justify="between" wrapItems gap="4">
-          <Stack
-            layout="row"
-            align="center"
-            justify="center"
-            gap="4"
-            shrinkNone
-          >
+          <CenteredRow gap="4" shrinkNone>
             <LabeledCheckbox
               data-element-id="prompt-store-select-all-checkbox"
               checked={items4?.length === items2?.length}
@@ -73,7 +73,7 @@ export function PromptStoreSelectAllCheckboxView({ onSelected }) {
               })}
             />
             {items4.length ? (
-              <Button
+              <LinkButton
                 data-element-id="prompt-store-clear-selection-button"
                 onClick={() => {
                   setItems4([]);
@@ -87,17 +87,11 @@ export function PromptStoreSelectAllCheckboxView({ onSelected }) {
                     0: items4.length,
                   }}
                 />
-              </Button>
+              </LinkButton>
             ) : null}
-          </Stack>
-          <Stack
-            layout="row"
-            align="center"
-            justify="center"
-            gap="2"
-            className="whitespace-nowrap"
-          >
-            <Button
+          </CenteredRow>
+          <CenteredRow gap="2" className="whitespace-nowrap">
+            <ActionButton
               data-element-id="prompt-store-add-selected-button"
               onClick={() => {
                 onSelected(items4);
@@ -106,12 +100,7 @@ export function PromptStoreSelectAllCheckboxView({ onSelected }) {
               }}
               type="button"
               variant="success"
-              rounded="md"
-              weight="medium"
-              layout="inlineRow"
               gap="2"
-              focusRing
-              scale="sm"
               padding="cozy"
               disabled={items4.length === 0}
             >
@@ -121,8 +110,8 @@ export function PromptStoreSelectAllCheckboxView({ onSelected }) {
                 {" ("}
                 {items4.length})
               </span>
-            </Button>
-            <Button
+            </ActionButton>
+            <ActionButton
               data-element-id="prompt-store-cancel-selection-button"
               onClick={() => {
                 setItems4([]);
@@ -130,19 +119,14 @@ export function PromptStoreSelectAllCheckboxView({ onSelected }) {
               }}
               type="button"
               variant="danger"
-              rounded="md"
-              weight="medium"
-              layout="inlineRow"
               gap="2"
-              focusRing
-              scale="sm"
               padding="cozy"
             >
               <span>
                 <Trans id="OfhWJH" />
               </span>
-            </Button>
-          </Stack>
+            </ActionButton>
+          </CenteredRow>
         </Stack>
       ) : (
         <Stack
@@ -152,7 +136,7 @@ export function PromptStoreSelectAllCheckboxView({ onSelected }) {
           responsiveRow
           className="sm:items-center sm:justify-between"
         >
-          <Button
+          <LinkButton
             data-element-id="prompt-store-select-multiple-button"
             onClick={() => setFlag(true)}
             variant="linkAuto"
@@ -163,23 +147,14 @@ export function PromptStoreSelectAllCheckboxView({ onSelected }) {
           >
             <ChecklistIcon className="w-4 h-4" />
             <Trans id="MZXtNc" />
-          </Button>
-          <Stack
-            fullWidth
-            className="sm:w-fit"
-            layout="row"
-            align="center"
-            justify="center"
-            gap="2"
-          >
-            <Stack
+          </LinkButton>
+          <CenteredRow fullWidth className="sm:w-fit" gap="2">
+            <Row
               fullWidth
               antialiased
               rounded="xl"
               position="relative"
               className="h-11"
-              layout="row"
-              align="center"
             >
               <input
                 data-element-id="prompt-store-search-input"
@@ -192,14 +167,14 @@ export function PromptStoreSelectAllCheckboxView({ onSelected }) {
                 onChange={(event) => setValue(event.target.value)}
               />
               <SearchIcon className="h-5 w-5 absolute start-2.5 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-400" />
-            </Stack>
+            </Row>
             <TagFilterMenuButtonView
               allTags={allTags}
               tagsForFilter={tagsForFilter}
               setTagsForFilter={setTagsForFilter}
               panelClassName="!w-64"
             />
-          </Stack>
+          </CenteredRow>
         </Stack>
       )}
       <ContainerBox overflow="auto" my="2">
@@ -217,27 +192,25 @@ export function PromptStoreSelectAllCheckboxView({ onSelected }) {
           {items2.map((item) => {
             let { tag } = item;
             return (
-              <Stack
+              <Row
                 padding="4"
                 bordered
                 className="border-gray-200 dark:border-gray-600"
                 rounded="xl"
-                layout="row"
-                align="center"
                 gap="4"
                 fullHeight
                 fullWidth
                 key={item.id}
               >
-                <Stack layout="column" gap="4">
-                  <Text
-                    as="h3"
+                <Column gap="4">
+                  <Heading
+                    level={3}
                     className="line-clamp-1 leading-5"
                     scale="lg"
                     weight="semibold"
                   >
                     {item.title}
-                  </Text>
+                  </Heading>
                   <p
                     style={{
                       overflowWrap: "anywhere",
@@ -246,8 +219,7 @@ export function PromptStoreSelectAllCheckboxView({ onSelected }) {
                   >
                     {item.prompt}
                   </p>
-                  <Stack
-                    layout="wrap"
+                  <WrappingRow
                     align="center"
                     gap="1"
                     className="text-slate-600 dark:text-slate-400"
@@ -260,8 +232,8 @@ export function PromptStoreSelectAllCheckboxView({ onSelected }) {
                         promptTag: tag,
                       }}
                     />
-                  </Stack>
-                </Stack>
+                  </WrappingRow>
+                </Column>
                 {flag ? (
                   <LabeledCheckbox
                     data-element-id="prompt-store-prompt-checkbox"
@@ -303,7 +275,7 @@ export function PromptStoreSelectAllCheckboxView({ onSelected }) {
                     <PlusIcon />
                   </Button>
                 )}
-              </Stack>
+              </Row>
             );
           })}
         </ResponsiveGrid>

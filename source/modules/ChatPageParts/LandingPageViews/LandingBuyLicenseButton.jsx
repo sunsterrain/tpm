@@ -9,47 +9,32 @@ import { SpriteImage } from "../../i18n/SiteLocaleHook.jsx";
 import { Trans } from "@lingui/react";
 import { ReverseDurationView } from "../ReverseDurationView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { GradientDot } from "../../components/common/GradientDot.jsx";
+import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
+import { Column } from "../../components/ui/Column.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { DialogHeading } from "../../components/ui/DialogHeading.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { SquareBox20 } from "../../components/common/SquareBox20.jsx";
 import { SquareBox40 } from "../../components/common/SquareBox40.jsx";
+import { GradientDotBadge } from "../../components/blocks/GradientDotBadge.jsx";
 export function LandingBuyLicenseButton({ p: value, ctaText, m: callback }) {
   return (
     <Stack px="4" pxSm="6" pxLg="8" mx="auto" space="10" spaceSm="16">
-      <Stack align="center" mx="auto" layout="column" gap="4">
-        <Stack
-          fitWidth
-          layout="row"
-          align="center"
-          justify="center"
-          gap="2"
-          px="3"
-          py="1"
-          rounded="full"
-          className="ring-1 ring-slate-300"
-          textSize="sm"
-          weight="medium"
-        >
-          <GradientDot />
+      <Column align="center" mx="auto" gap="4">
+        <GradientDotBadge>
           <Trans id="8ZThxJ" />
-        </Stack>
-        <Text
-          as="h2"
-          scale="xl3"
-          className="sm:text-5xl"
-          weight="semibold"
-          layout="center"
-        >
+        </GradientDotBadge>
+        <DialogHeading scale="xl3" className="sm:text-5xl">
           <Trans
             id="AQ-gYl"
             components={{
               0: <Text inlineBlock />,
             }}
           />
-        </Text>
-        <Text as="p" className="text-slate-700" scale="base">
+        </DialogHeading>
+        <Paragraph className="text-slate-700" scale="base">
           <Trans id="T3k0W8" />
-        </Text>
+        </Paragraph>
         <ThemedButton
           data-element-id="landing-buy-license-button"
           data-element-key="customer-count"
@@ -62,7 +47,7 @@ export function LandingBuyLicenseButton({ p: value, ctaText, m: callback }) {
             })}
           <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
         </ThemedButton>
-      </Stack>
+      </Column>
       <FeatureGrid>
         <ContentSectionClassNameTitleSectionClassNameView
           title={callback({
@@ -74,14 +59,7 @@ export function LandingBuyLicenseButton({ p: value, ctaText, m: callback }) {
           contentSectionClassName="flex items-center justify-center mx-auto overflow-hidden w-full h-full"
           className="col-span-1 overflow-hidden"
         >
-          <Stack
-            position="relative"
-            className="w-[400px]"
-            squareAspect
-            layout="row"
-            align="center"
-            justify="center"
-          >
+          <CenteredRow position="relative" className="w-[400px]" squareAspect>
             <img
               loading="lazy"
               decoding="async"
@@ -169,7 +147,7 @@ export function LandingBuyLicenseButton({ p: value, ctaText, m: callback }) {
                 />
               </Stack>
             </ReverseDurationView>
-          </Stack>
+          </CenteredRow>
         </ContentSectionClassNameTitleSectionClassNameView>
         <ContentSectionClassNameTitleSectionClassNameView
           title={callback({

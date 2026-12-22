@@ -6,6 +6,7 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { AdminLimitsProgressListView } from "./AdminLimitsProgressListView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 export function UserIDView({ userID }) {
   let { data, loading, error, refresh } = (({ userID: userID2 } = {}) => {
       let url = userID2
@@ -52,9 +53,9 @@ export function UserIDView({ userID }) {
     <Stack space="2">
       {error ? <InlineErrorMessage message={error} /> : null}
       {loading && !data ? (
-        <Stack my="10" layout="row" align="center" justify="center">
+        <CenteredRow my="10">
           <LoadingSpinner />
-        </Stack>
+        </CenteredRow>
       ) : null}
       {data && matches ? (
         <AdminLimitsProgressListView

@@ -1,9 +1,8 @@
-import {
-  ChatRuntimeContextApiBinding2,
-  ChatUtilitiesApiBinding5,
-} from "../ModelResponse.jsx";
+import "../ModelResponse.jsx";
+import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
+import { uploadChatFile } from "../ChatUtilitiesParts/uploadChatFile.jsx";
 export const useFileUploader = () => {
-  let value = (0, ChatRuntimeContextApiBinding2.s)();
+  let value = useChatRuntimeContext();
   return {
     uploadFileToCurrentUserStorage: async ({
       file,
@@ -17,7 +16,7 @@ export const useFileUploader = () => {
         errorMessage,
         error: error2,
         blobID,
-      } = await (0, ChatUtilitiesApiBinding5.uploadChatFile)({
+      } = await uploadChatFile({
         file,
         uploadEndpoint: text,
         temporary,

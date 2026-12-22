@@ -1,9 +1,10 @@
-import * as ProcessImport from "process";
+import "process";
 import md5 from "md5";
-import { fetchUrl } from "../state/PublicNetworkAddressValidation.jsx";
-import { isPublicUrl } from "../state/PublicNetworkAddressValidation.jsx";
+import {
+  fetchUrl,
+  isPublicUrl,
+} from "../state/PublicNetworkAddressValidation.jsx";
 import { escapeJsonString } from "../ChatUtilities.jsx";
-ProcessImport;
 let EndpointsVariablesView = async ({
     endpoints,
     variables,

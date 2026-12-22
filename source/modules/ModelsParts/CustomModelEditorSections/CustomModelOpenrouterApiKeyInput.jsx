@@ -1,4 +1,6 @@
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { Row } from "../../components/ui/Row.jsx";
 import { formLabelClasses, modelInputClasses } from "../../Models.jsx";
 import { Trans } from "@lingui/react";
 import "../../components/ui/Text.jsx";
@@ -23,7 +25,7 @@ export function CustomModelOpenrouterApiKeyInput({
         <RequiredLabel className={formLabelClasses}>
           <Trans id="gIGMO1" />
         </RequiredLabel>
-        <Stack layout="column" responsiveRow gap="2">
+        <Column responsiveRow gap="2">
           <input
             dir="ltr"
             data-element-id="custom-model-openrouter-api-key-input"
@@ -53,10 +55,9 @@ export function CustomModelOpenrouterApiKeyInput({
               <Trans id="q9j23-" />
             </span>
           </ThemedButton>
-        </Stack>
-        <Stack
+        </Column>
+        <Row
           mt="2"
-          layout="row"
           align="start"
           gap="1.5"
           textSize="xs"
@@ -66,7 +67,7 @@ export function CustomModelOpenrouterApiKeyInput({
           <p>
             <Trans id="FfhpVw" />
           </p>
-        </Stack>
+        </Row>
       </div>
       {models.length ? (
         <ModelsOpenrouterSearchInputView

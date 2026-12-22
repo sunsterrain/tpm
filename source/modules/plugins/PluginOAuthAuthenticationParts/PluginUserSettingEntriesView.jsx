@@ -5,7 +5,7 @@ import {
   useUserPluginSettings,
 } from "../PluginOAuthAuthentication.jsx";
 import { getOAuthCallbackURL } from "../../ChatUtilities.jsx";
-import { uuidv4 } from "../../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import {
   getPluginOAuthAccessToken,
   getOAuthAuthorizeURL,

@@ -33,7 +33,7 @@ import { LoadingOnRewriteView } from "./LoadingOnRewriteView.jsx";
 import { ExtraFormattingRewriteActionsView } from "./ExtraFormattingRewriteActionsView.jsx";
 import "react/jsx-runtime";
 import { OnSubmitOnCancelView } from "./OnSubmitOnCancelView.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { VerticalRule } from "../components/common/VerticalRule.jsx";
 export function EditorToolbar({
@@ -226,7 +226,7 @@ export function EditorToolbar({
               ) : null
             }
           >
-            <Stack layout="row" noShrink align="center">
+            <Row noShrink>
               <LabelActiveView
                 label={i18n._({
                   id: "hgNOt7",
@@ -253,7 +253,7 @@ export function EditorToolbar({
               >
                 <ReplyIcon className="h-4 w-4 -scale-x-100" />
               </LabelActiveView>
-            </Stack>
+            </Row>
             <div className="ms-auto h-9 shrink-0 flex border border-gray-300 dark:border-gray-500 rounded-md overflow-hidden">
               <Button
                 type="button"
@@ -411,9 +411,9 @@ export function EditorToolbar({
               </Menu>
               <VerticalRule />
               {loading ? (
-                <Stack px="2" layout="row" align="center">
+                <Row px="2">
                   <LoadingSpinner />
-                </Stack>
+                </Row>
               ) : (
                 <Button
                   type="button"
@@ -430,13 +430,7 @@ export function EditorToolbar({
           </ExtraFormattingRewriteActionsView>
         </div>
         {state ? (
-          <Stack
-            position="absolute"
-            className="inset-0"
-            layout="row"
-            align="center"
-            py="2"
-          >
+          <Row position="absolute" className="inset-0" py="2">
             <OnSubmitOnCancelView
               onSubmit={(event) => {
                 callback({
@@ -447,7 +441,7 @@ export function EditorToolbar({
               }}
               onCancel={() => setState(null)}
             />
-          </Stack>
+          </Row>
         ) : null}
       </div>
     </fieldset>

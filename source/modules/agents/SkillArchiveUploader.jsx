@@ -8,16 +8,17 @@ import "./SkillInstallationDialog.jsx";
 import "../Dialog.jsx";
 import "../icons/ShareIcon.jsx";
 import "../icons/CloseIcon.jsx";
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "../ChatUtilities.jsx";
+import "../ChatUtilities.jsx";
 import "../ui/TabBar.jsx";
-import { handleFile2 } from "./SkillArchiveUtilities.jsx";
+import {
+  handleFile2,
+  handleUrls,
+  handleMetadataSourceUUID2,
+} from "./SkillArchiveUtilities.jsx";
 import "../i18n/ApiErrorTranslations.jsx";
-import { handleUrls } from "./SkillArchiveUtilities.jsx";
 import "../icons/InfoCircleIcon.jsx";
-import { InstalledPluginsHook } from "../plugins/InstalledPluginsHook.jsx";
+import { useInstalledPlugins } from "../plugins/InstalledPluginsHook.jsx";
 import { useSession } from "../Session.jsx";
-import { handleMetadataSourceUUID2 } from "./SkillArchiveUtilities.jsx";
-var ChatUtilitiesApi = ChatUtilitiesApiImport;
 import "./SkillArchiveUploaderParts/SkillsZipFileInputView.jsx";
 let SOURCE_GITHUB = "github";
 import { SkillsAddDialogView } from "./SkillArchiveUploaderParts/SkillsAddDialogView.jsx";
@@ -29,7 +30,7 @@ function SkillArchiveUploader({
   signInSessionKey,
   onSignIn,
 }) {
-  let [value, callback] = InstalledPluginsHook(null),
+  let [value, callback] = useInstalledPlugins(null),
     { scheduleSync } = useSession(),
     handleFetchFromGithub = async (value2) => {
       let handleUrlsResult = await handleUrls({
@@ -66,5 +67,5 @@ function SkillArchiveUploader({
     />
   );
 }
-export { ChatUtilitiesApi, SOURCE_GITHUB };
+export { SOURCE_GITHUB };
 export { SkillArchiveUploader };

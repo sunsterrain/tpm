@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react";
 import { getTextDirection } from "./RightToLeftLayoutUtilities.jsx";
-function TextDirectionHook() {
+function useTextDirection() {
   let { i18n } = useLingui(),
     textDirection = getTextDirection(i18n.locale),
     matches = textDirection === "rtl";
@@ -11,4 +11,4 @@ function TextDirectionHook() {
     inlineEndPlace: matches ? "left" : "right",
   };
 }
-export { TextDirectionHook };
+export { useTextDirection };

@@ -5,6 +5,7 @@ import { SidebarIconButton } from "../../ui/SidebarIconButton.jsx";
 import { ProhibitedAndGridIcons } from "../../icons/ProhibitedAndGridIcons.jsx";
 import { WarningTriangleIcon } from "../../icons/WarningTriangleIcon.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Row } from "../../components/ui/Row.jsx";
 import { joinClassNames } from "../../ChatUtilities.jsx";
 export function component(
   { _, enabled2, locked, record2 },
@@ -76,7 +77,7 @@ export function component(
       },
     }[text3];
   return (
-    <Stack layout="row" align="center" justify="start" key={key}>
+    <Row justify="start" key={key}>
       <Stack
         layout="inline"
         align="center"
@@ -104,6 +105,6 @@ export function component(
           ) : null}
         </Stack>
       </Stack>
-    </Stack>
+    </Row>
   );
 }

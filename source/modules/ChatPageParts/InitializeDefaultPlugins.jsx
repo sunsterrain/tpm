@@ -2,17 +2,17 @@ import {
   useEnabledPluginsMap3,
   usePluginsFilled,
   useUserPluginSettings2,
-  ToolboxSection6,
 } from "../ChatPage.jsx";
 import BuiltInPluginCatalog from "../data/BuiltInPluginCatalog.jsx";
 import { getProviderTools } from "../ChatUtilities.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import { InstalledPluginsHook } from "../plugins/InstalledPluginsHook.jsx";
+import { useInstalledPlugins } from "../plugins/InstalledPluginsHook.jsx";
 import * as React from "react";
+import { TOOLBOX_PLUGIN } from "../Toolbox.jsx";
 export function InitializeDefaultPlugins() {
   let [enabledPluginsMap3, setEnabledPluginsMap3] = useEnabledPluginsMap3({}),
     [pluginsFilled, setPluginsFilled] = usePluginsFilled(false),
-    [value, callback, value2] = InstalledPluginsHook(null),
+    [value, callback, value2] = useInstalledPlugins(null),
     [userPluginSettings2, setUserPluginSettings2] = useUserPluginSettings2({}),
     { managed } = useChatRuntimeContext().serverHostConfig;
   React.useEffect(() => {
@@ -28,9 +28,9 @@ export function InitializeDefaultPlugins() {
             (record[found.id] = {
               enabled: true,
             }),
-          ToolboxSection6.f.turnedOnByDefault &&
-            previousEnabledPluginsMap3[ToolboxSection6.f.id] === undefined &&
-            (record[ToolboxSection6.f.id] = {
+          TOOLBOX_PLUGIN.turnedOnByDefault &&
+            previousEnabledPluginsMap3[TOOLBOX_PLUGIN.id] === undefined &&
+            (record[TOOLBOX_PLUGIN.id] = {
               enabled: true,
             }),
           Object.keys(record).length)

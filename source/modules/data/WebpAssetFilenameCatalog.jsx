@@ -70,4 +70,3 @@ const WebpAssetFilenameCatalogApi = {
   ...WebpAssetFilenameCatalog,
   default: WebpAssetFilenameCatalog,
 };
-export { WebpAssetFilenameCatalogApi };

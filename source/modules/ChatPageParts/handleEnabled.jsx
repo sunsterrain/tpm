@@ -6,7 +6,7 @@ import {
   handlePathBody,
   setMfaVerificationState,
 } from "../account/MfaVerificationForm.jsx";
-export function handleEnabled({ enabled }) {
+function useMfaVerificationStatus({ enabled }) {
   let [state, setState] = React.useState(MfaVerificationForm);
   React.useEffect(() => {
     if (!enabled) return;
@@ -29,3 +29,4 @@ export function handleEnabled({ enabled }) {
   }, [enabled]);
   return state;
 }
+export { useMfaVerificationStatus };

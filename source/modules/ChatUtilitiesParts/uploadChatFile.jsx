@@ -1,5 +1,5 @@
 import "../ChatUtilities.jsx";
-import { handlePathInit2 } from "../Toolbox.jsx";
+import { fetchSyncEndpoint } from "../Toolbox.jsx";
 import JsCookieJsCookie from "js-cookie";
 export async function uploadChatFile({
   file,
@@ -51,7 +51,7 @@ export async function uploadChatFile({
     };
     fetchResult = uploadEndpoint
       ? await fetch(uploadEndpoint, options)
-      : await handlePathInit2({
+      : await fetchSyncEndpoint({
           path: "/api/sync-v2/blobs",
           init: options,
         });

@@ -5,20 +5,25 @@ import { useLingui, Trans } from "@lingui/react";
 import { ConversationMessages } from "../MessageContent.jsx";
 import { AttachmentViewerProvider } from "./AttachmentAndImageViewer.jsx";
 import { useGenerator } from "../ModelResponse.jsx";
-import { ScreenWakeLockAndIcon } from "../state/ScreenWakeLockAndIcon.jsx";
+import {
+  useScreenWakeLock,
+  BroomIcon,
+} from "../state/ScreenWakeLockAndIcon.jsx";
 import * as React from "react";
-import { BroomIcon } from "../state/ScreenWakeLockAndIcon.jsx";
 import {
   tryParseJson,
   o_ as ChatUtilities_o_,
   joinClassNames,
 } from "../ChatUtilities.jsx";
-import { uuidv4 } from "../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { ModelSelector } from "../providers/ModelSelector.jsx";
 import { PluginIcon } from "../plugins/PluginIcon.jsx";
 import { DocumentUploadAndTextInput } from "../attachments/DocumentUploadAndTextInput.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 function EmbeddedChat({
   plugins = [],
   pluginsUserSettings = {},
@@ -45,7 +50,7 @@ function EmbeddedChat({
     ref = React.useRef(attachmentRegistry),
     [state, setState] = React.useState(uuidv4),
     [state2, setState2] = React.useState(null);
-  ScreenWakeLockAndIcon(isDisabled);
+  useScreenWakeLock(isDisabled);
   let divRef = React.useRef(),
     ref2 = React.useRef(null),
     ref3 = React.useRef(null),
@@ -154,8 +159,7 @@ function EmbeddedChat({
       .reverse()
       .find((item) => item.role === "user"),
     value3 = (
-      <Stack
-        layout="column"
+      <Column
         gap="4"
         padding="4"
         fullHeight
@@ -170,25 +174,13 @@ function EmbeddedChat({
         }}
       >
         {plugins.length || showModelPicker ? (
-          <Stack
-            layout="row"
-            align="center"
-            justify="between"
-            gap="4"
-            wrapItems
-          >
+          <SplitRow gap="4" wrapItems>
             {plugins.length ? (
               <Stack space="1">
                 <Stack textSize="xs" weight="semibold">
                   <Trans id="SQGxEV" />
                 </Stack>
-                <Stack
-                  layout="row"
-                  align="center"
-                  justify="start"
-                  gap="4"
-                  wrapItems
-                >
+                <Row justify="start" gap="4" wrapItems>
                   {plugins.map((plugin) => (
                     <Stack
                       textSize="sm"
@@ -203,20 +195,14 @@ function EmbeddedChat({
                       <span>{plugin.title}</span>
                     </Stack>
                   ))}
-                </Stack>
+                </Row>
               </Stack>
             ) : (
               <div />
             )}
             {showModelPicker ? (
-              <Stack layout="row" align="center" justify="end">
-                <Stack
-                  layout="row"
-                  align="center"
-                  justify="end"
-                  gap="2"
-                  className="max-w-sm"
-                >
+              <Row justify="end">
+                <Row justify="end" gap="2" className="max-w-sm">
                   <ModelSelector
                     model={model}
                     setModel={(model2) => {
@@ -247,10 +233,10 @@ function EmbeddedChat({
                   >
                     <BroomIcon className="w-5 h-5" />
                   </ThemedButton>
-                </Stack>
-              </Stack>
+                </Row>
+              </Row>
             ) : null}
-          </Stack>
+          </SplitRow>
         ) : null}
         <Stack
           ref={divRef}
@@ -299,9 +285,7 @@ function EmbeddedChat({
               rounded="lg"
               mb="2"
             >
-              <Text as="p" scale="sm">
-                {state2}
-              </Text>
+              <Paragraph scale="sm">{state2}</Paragraph>
             </Stack>
           ) : null}
           {isDisabled ? (
@@ -375,7 +359,7 @@ function EmbeddedChat({
             onEscapeWithoutContent={onEscapeWithoutContent}
           />
         </div>
-      </Stack>
+      </Column>
     );
   return (
     <AttachmentViewerProvider attachmentRegistry={attachmentRegistry}>

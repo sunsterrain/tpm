@@ -1,12 +1,12 @@
 import { useServerHostConfig } from "../state/ServerHostConfigContext.jsx";
 import * as React from "react";
-import { LocalState } from "../LocalState.jsx";
+import { createPersistedState } from "../LocalState.jsx";
 import { suggestedModelIds, defaultModelId } from "../ChatUtilities.jsx";
 import { SETAPP_HOSTED_MODELS, MODEL_CATALOG } from "../ProviderCatalog.jsx";
-let useCustomModels = LocalState("useCustomModels"),
-  useDefaultModel = LocalState("useDefaultModel"),
-  useUserInstalledModelIDs = LocalState("useUserInstalledModelIDs");
-const InstalledModelsHook = () => {
+let useCustomModels = createPersistedState("useCustomModels"),
+  useDefaultModel = createPersistedState("useDefaultModel"),
+  useUserInstalledModelIDs = createPersistedState("useUserInstalledModelIDs");
+const useInstalledModels = () => {
   let serverHostConfig = useServerHostConfig(),
     [userInstalledModelIDs, setUserInstalledModelIDs] =
       useUserInstalledModelIDs(suggestedModelIds),
@@ -112,4 +112,4 @@ const InstalledModelsHook = () => {
     setUserInstalledModelIDs,
   };
 };
-export { InstalledModelsHook };
+export { useInstalledModels };

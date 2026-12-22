@@ -1,8 +1,9 @@
 import { chatStorage } from "../../ChatStorage.jsx";
-export let callback2 = async () => {
+let deleteAllSyncBases = async () => {
   try {
     await chatStorage.deleteAllSyncBases();
   } catch (error) {
     console.error("Failed to drop the chats sync bases", error);
   }
 };
+export { deleteAllSyncBases };

@@ -1,7 +1,7 @@
 import { formatBytes, tryParseJson } from "../ChatUtilities.jsx";
 import { saveBlob } from "../ChatStorage.jsx";
 import { dataUrlToFile } from "../attachments/AttachmentContentBuilders.jsx";
-import { uuidv4 } from "../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { Base64DataUrlParser } from "../attachments/Base64DataUrlParser.jsx";
 import { listMessageEntries } from "../ChatStorage.jsx";
 import { chatStorage } from "../ChatStorage.jsx";

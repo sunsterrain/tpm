@@ -24,7 +24,7 @@ import {
 } from "../SettingsPanel.jsx";
 import { chatStorage } from "../ChatStorage.jsx";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
-import { DefaultModelParametersHook } from "../providers/DefaultModelParametersHook.jsx";
+import { useDefaultModelParameterSettings } from "../providers/DefaultModelParametersHook.jsx";
 import {
   keyboardShortcuts as ChatUtilities_keyboardShortcuts,
   defaultModelId,
@@ -32,9 +32,9 @@ import {
   defaultUnpinnedActions,
   suggestedModelIds,
 } from "../ChatUtilities.jsx";
-import { InstalledPluginsHook } from "../plugins/InstalledPluginsHook.jsx";
-import { UserCharactersHook } from "../agents/UserCharactersHook.jsx";
-import { SyncResponseParser } from "../state/SyncResponseParser.jsx";
+import { useInstalledPlugins } from "../plugins/InstalledPluginsHook.jsx";
+import { useUserCharacters } from "../agents/UserCharactersHook.jsx";
+import { useStoredUserPrompts } from "../state/SyncResponseParser.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { i18n as CoreI18n } from "@lingui/core";
 import { useLingui } from "@lingui/react";
@@ -52,7 +52,7 @@ export const DataSettings = ({
 }) => {
   let chatRuntimeContext = useChatRuntimeContext(),
     { i18n } = useLingui(),
-    [list, value] = SyncResponseParser([]),
+    [list, value] = useStoredUserPrompts([]),
     [state, setState] = React.useState(null),
     [flag, setFlag] = React.useState(false),
     [record, setRecord] = React.useState({
@@ -61,16 +61,16 @@ export const DataSettings = ({
       userPrompts: [],
       userCharacters: [],
     }),
-    [list2, value2] = UserCharactersHook(null),
+    [list2, value2] = useUserCharacters(null),
     [folderList, setFolderList] = useFolderList([]),
-    [list3, value3] = InstalledPluginsHook(null),
+    [list3, value3] = useInstalledPlugins(null),
     [keyboardShortcuts, setKeyboardShortcuts] = useKeyboardShortcuts(
       ChatUtilities_keyboardShortcuts,
     ),
     [defaultModel, setDefaultModel] = useDefaultModel(defaultModelId),
     [defaultSystemMessage, setDefaultSystemMessage] =
       useDefaultSystemMessage(defaultSystemPrompt),
-    { defaultModelParameters } = DefaultModelParametersHook(),
+    { defaultModelParameters } = useDefaultModelParameterSettings(),
     [streaming2, setStreaming2] = useStreaming2(true),
     [automaticTitle2, setAutomaticTitle2] = useAutomaticTitle2(true),
     [suggestKeywords, setSuggestKeywords] = useSuggestKeywords(true),

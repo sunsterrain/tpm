@@ -1,7 +1,5 @@
-import { SharedEnvironmentApi as SharedEnvironmentApiImport } from "./SharedEnvironment.jsx";
-let PublicNetworkAddressValidationApi;
+import "./SharedEnvironment.jsx";
 let options = {};
-SharedEnvironmentApiImport;
 let callback = ([value, value2, value3]) =>
     value === 0 ||
     value === 10 ||
@@ -114,10 +112,5 @@ const publicAddressLookup = (value, value2, callback4) => {
 };
 const BlockedAddressError = class extends Error {};
 const fetchUrl = (url, value) => fetch(url, value);
-PublicNetworkAddressValidationApi = {
-  A: BlockedAddressError,
-  C: fetchUrl,
-};
-export { PublicNetworkAddressValidationApi };
 export { isPublicUrl };
 export { fetchUrl, BlockedAddressError };

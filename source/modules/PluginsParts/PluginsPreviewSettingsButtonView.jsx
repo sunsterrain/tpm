@@ -11,6 +11,8 @@ import { hasRequiredPluginSettings } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { SemiboldSmallText } from "../components/common/SemiboldSmallText.jsx";
@@ -33,14 +35,14 @@ export function PluginsPreviewSettingsButtonView({ plugin }) {
     ),
     length = (plugin.userSettings || []).length;
   return (
-    <Stack fullHeight layout="column" gap="4">
+    <Column fullHeight gap="4">
       <Stack
         rounded="xl"
         bordered
         className="border-slate-200 dark:border-white/10"
         padding="2"
       >
-        <Stack layout="row" align="center" justify="between" gap="2">
+        <SplitRow gap="2">
           <Button
             data-element-id="plugins-preview-settings-button"
             onClick={() => setState2((previousState2) => !previousState2)}
@@ -93,7 +95,7 @@ export function PluginsPreviewSettingsButtonView({ plugin }) {
               <Trans id="lbiCCY" />
             </Text>
           )}
-        </Stack>
+        </SplitRow>
         {state2 ? (
           <Stack className="ps-7 pe-2" pt="2" pb="2" space="4">
             <PluginUserSettingsForm
@@ -258,6 +260,6 @@ export function PluginsPreviewSettingsButtonView({ plugin }) {
           }}
         />
       </div>
-    </Stack>
+    </Column>
   );
 }

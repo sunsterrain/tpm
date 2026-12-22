@@ -1,26 +1,25 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
-import {
-  UsageLimitUtilitiesSectionAlias,
-  messageFWsBTs,
-  UsedByLimitsView,
-} from "../Agents.jsx";
-import {
-  FIELD_TITLE_CLASS,
-  MUTED_TEXT_CLASS,
-  LINK_BUTTON_CLASS,
-} from "../ui/AccountFormStyles.jsx";
+import { messageFWsBTs, UsedByLimitsView } from "../Agents.jsx";
+import { FormTitle } from "../components/ui/FormTitle.jsx";
+import { MutedText } from "../components/ui/MutedText.jsx";
+import { TextLinkButton } from "../components/ui/TextLinkButton.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
-import { uuidv4 } from "../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import { DialogTitle } from "@headlessui/react";
 import * as React from "react";
 import { AdminLimitsRuleItemView } from "./AdminLimitsRuleItemView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
+import {
+  LIMIT_RULE_TYPE,
+  normalizeRuleNumbers,
+} from "../providers/UsageLimitUtilities.jsx";
 export const AdminLimitsRulesetFormView = ({
   group,
   title,
@@ -30,10 +29,10 @@ export const AdminLimitsRulesetFormView = ({
   onSavingChange,
   usedByLimits = [],
   supportedLimitTypes = [
-    UsageLimitUtilitiesSectionAlias.W.MESSAGES_BY_TIME,
-    UsageLimitUtilitiesSectionAlias.W.CHARACTERS_BY_MESSAGE_AND_TIME,
-    UsageLimitUtilitiesSectionAlias.W.CHARACTERS_BY_MESSAGE,
-    UsageLimitUtilitiesSectionAlias.W.TOKENS_BY_TIME,
+    LIMIT_RULE_TYPE.MESSAGES_BY_TIME,
+    LIMIT_RULE_TYPE.CHARACTERS_BY_MESSAGE_AND_TIME,
+    LIMIT_RULE_TYPE.CHARACTERS_BY_MESSAGE,
+    LIMIT_RULE_TYPE.TOKENS_BY_TIME,
   ],
 }) => {
   let { i18n, _: _ } = useLingui(),
@@ -58,7 +57,7 @@ export const AdminLimitsRulesetFormView = ({
         let value2 = {
           id: group.id || group.tempID || uuidv4(),
           name: value,
-          rules: (0, UsageLimitUtilitiesSectionAlias.s)(rules),
+          rules: normalizeRuleNumbers(rules),
         };
         if (
           !(
@@ -117,9 +116,9 @@ export const AdminLimitsRulesetFormView = ({
         </DialogTitle>
       ) : null}
       <FieldLabel layout="column" gap="2">
-        <span className={FIELD_TITLE_CLASS}>
+        <FormTitle as="span">
           <Trans id="nUY_TW" />
-        </span>
+        </FormTitle>
         <StyledTextInput
           data-element-id="admin-limits-ruleset-form-name-input"
           placeholder={_({
@@ -132,17 +131,16 @@ export const AdminLimitsRulesetFormView = ({
       </FieldLabel>
       {usedByLimits.length > 0 ? (
         <Stack space="2">
-          <p className={MUTED_TEXT_CLASS}>
+          <MutedText as="p">
             {_({
               id: "yG8LKz",
               values: {
                 usedByLimitsCount: length,
               },
             })}{" "}
-            <button
+            <TextLinkButton
               data-element-id="admin-limits-ruleset-used-by-toggle-button"
               type="button"
-              className={LINK_BUTTON_CLASS}
               aria-expanded={N}
               onClick={() => callback((value2) => !value2)}
             >
@@ -153,15 +151,15 @@ export const AdminLimitsRulesetFormView = ({
                 : _({
                     id: "EAlyBt",
                   })}
-            </button>
-          </p>
+            </TextLinkButton>
+          </MutedText>
           {N ? <UsedByLimitsView usedByLimits={usedByLimits} /> : null}
         </Stack>
       ) : null}
       <Stack space="2">
-        <div className={FIELD_TITLE_CLASS}>
+        <FormTitle as="div">
           <Trans id="4EZrJN" />
-        </div>
+        </FormTitle>
         <AdminLimitsRuleItemView
           rules={rules}
           setRules={setRules}
@@ -169,11 +167,11 @@ export const AdminLimitsRulesetFormView = ({
           disabled={!!isDisabled}
         />
       </Stack>
-      <Stack layout="wrap" align="center" justify="end" gap="2">
+      <WrappingRow align="center" justify="end" gap="2">
         {text ? (
-          <Text as="p" role="alert" fullWidth scale="sm" tone="danger">
+          <Paragraph role="alert" fullWidth scale="sm" tone="danger">
             {text}
-          </Text>
+          </Paragraph>
         ) : null}
         <ThemedButton
           data-element-id="admin-limits-ruleset-form-cancel-button"
@@ -201,7 +199,7 @@ export const AdminLimitsRulesetFormView = ({
             </span>
           )}
         </ThemedButton>
-      </Stack>
+      </WrappingRow>
     </Stack>
   );
 };

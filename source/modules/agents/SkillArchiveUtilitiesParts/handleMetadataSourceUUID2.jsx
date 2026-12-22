@@ -3,11 +3,7 @@ import {
   indexResourcesFromZipBlob,
   saveBlobAndGetID,
 } from "../SkillArchiveUtilities.jsx";
-export const handleMetadataSourceUUID2 = async ({
-  metadata,
-  sourceUUID,
-  prebuiltZip,
-}) => {
+const installSkill = async ({ metadata, sourceUUID, prebuiltZip }) => {
   if (!metadata?.skill) throw Error("installSkill: missing metadata.");
   if (
     !Array.isArray(metadata?.skill?.resourcesIndex) ||
@@ -37,3 +33,4 @@ export const handleMetadataSourceUUID2 = async ({
     resourcesIndex: indexResourcesFromZipBlobResult,
   });
 };
+export { installSkill };

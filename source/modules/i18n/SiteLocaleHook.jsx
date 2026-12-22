@@ -6,15 +6,13 @@ import { resolveStoredLocale, syncSiteLocaleCookie } from "../LocaleCookie.jsx";
 import SiteLocaleAndPathUtilities from "./SiteLocaleAndPathUtilities.jsx";
 import "react/jsx-runtime";
 import SpriteSheetManifest from "../data/SpriteSheetManifest.jsx";
-function SiteLocaleHook() {
+function useSiteLocale() {
   let value = useRouter(),
-    value2 = (0, SiteLocaleAndPathUtilities.getSiteLocaleFromPath)(
-      value.asPath,
-    ),
-    [value3] = (0, SiteLocaleAndPathUtilities.removeSiteLocaleFromPath)(
+    value2 = SiteLocaleAndPathUtilities.getSiteLocaleFromPath(value.asPath),
+    [value3] = SiteLocaleAndPathUtilities.removeSiteLocaleFromPath(
       value.asPath,
     ).split(/[?#]/),
-    value4 = (0, SiteLocaleAndPathUtilities.isLocalizedMarketingPath)(value3),
+    value4 = SiteLocaleAndPathUtilities.isLocalizedMarketingPath(value3),
     { i18n } = useLingui(),
     locale = i18n.locale,
     value5 = React.useCallback(
@@ -22,8 +20,8 @@ function SiteLocaleHook() {
         typeof text == "string" &&
         text.startsWith("/") &&
         !text.startsWith("//")
-          ? (0, SiteLocaleAndPathUtilities.getLocalizedPath)(text, value2)
-          : (0, LocalizedRouteUtilities.localizeCrossSiteURL)(text, locale),
+          ? SiteLocaleAndPathUtilities.getLocalizedPath(text, value2)
+          : LocalizedRouteUtilities.localizeCrossSiteURL(text, locale),
       [value2, locale],
     ),
     value6 = React.useCallback(() => {
@@ -70,5 +68,5 @@ function SpriteImage({ src, alt = "", className }) {
     />
   );
 }
-export { SiteLocaleHook };
+export { useSiteLocale };
 export { SpriteImage };

@@ -1,5 +1,5 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import { ResponseBlock } from "./ConversationMessagesViews/ResponseBlock.jsx";
 import * as React from "react";
 import {
@@ -10,10 +10,12 @@ import {
   joinClassNames2,
   MessageItem,
 } from "../MessageContent.jsx";
-import { BlockAllowPreviewView } from "../chat/ImageContentBlock.jsx";
+import {
+  BlockAllowPreviewView,
+  ImageContentBlock,
+} from "../chat/ImageContentBlock.jsx";
 import { ToolCodeBlock } from "../chat/ArtifactCardsAndSearchSources.jsx";
 import { AttachmentBlobUrlHook } from "../attachments/AttachmentBlobUrlHook.jsx";
-import { ImageContentBlock } from "../chat/ImageContentBlock.jsx";
 import { MathRenderer } from "../MathRenderer.jsx";
 import { MagicWandIcon } from "../ChatStorage.jsx";
 import {
@@ -26,7 +28,7 @@ import {
   PROVIDER_TOOL_CALL_RESULT_TYPE,
   hasProviderToolCalls,
 } from "../providers/ProviderToolConstants.jsx";
-import { useInView } from "../ui/IntersectionObserverUtilities.jsx";
+import { useInView } from "react-intersection-observer";
 import {
   handleContentAttachments,
   ATTACHMENT_REF_TYPE,
@@ -37,8 +39,10 @@ import {
   handleArgsToolInfo,
   parseChatHash,
 } from "../ChatUtilities.jsx";
-import { useViewableImageProps } from "../chat/AttachmentAndImageViewer.jsx";
-import { useAttachmentViewer } from "../chat/AttachmentAndImageViewer.jsx";
+import {
+  useViewableImageProps,
+  useAttachmentViewer,
+} from "../chat/AttachmentAndImageViewer.jsx";
 import {
   DEFAULT_CONTENT_WIDTH,
   SEARCH_KB_PLUGIN,
@@ -270,7 +274,7 @@ export function createConversationMessages() {
       ),
       text2 = isMissing ? getMessageText(message.content) : "";
     message.role === "assistant" && (text2 = wrapJsonInCodeFence(text2));
-    MountEffectHook(() => {
+    useMountEffect(() => {
       if (!animateCharacters) return;
       let setIntervalResult = setInterval(() => {
         setState2((previousState2) => {

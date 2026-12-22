@@ -5,9 +5,9 @@ import { PlusIcon } from "../ChatStorage.jsx";
 import { PencilLineIcon } from "../ChatStorage.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
 export function ModelSettingsPresetNameInputView({
   existingPreset,
   onSave,
@@ -20,13 +20,7 @@ export function ModelSettingsPresetNameInputView({
       setValue("");
     };
   return existingPreset ? (
-    <Stack
-      layout="row"
-      align="center"
-      gap="2"
-      textSize="sm"
-      className="text-slate-600 dark:text-slate-400"
-    >
+    <Row gap="2" textSize="sm" className="text-slate-600 dark:text-slate-400">
       {flag ? (
         <input
           data-element-id="model-settings-preset-name-input"
@@ -78,9 +72,9 @@ export function ModelSettingsPresetNameInputView({
           </button>
         </>
       )}
-    </Stack>
+    </Row>
   ) : (
-    <Button
+    <LinkButton
       data-element-id="model-settings-preset-save-button"
       variant="linkSoft"
       layout="inlineRow"
@@ -91,6 +85,6 @@ export function ModelSettingsPresetNameInputView({
     >
       <PlusIcon className="w-4 h-4" />
       <Trans id="n818DK" />
-    </Button>
+    </LinkButton>
   );
 }

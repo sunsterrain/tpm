@@ -1,11 +1,12 @@
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
-import { MountEffectHook } from "../../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../../ui/MountEffectHook.jsx";
 import { u, speechRequestQueue, messageFWsBTs } from "../SpeechPlayer.jsx";
 import { DownloadTrayIcon } from "../../icons/ReactIconsLargeSolidPack.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
 export function FetchedAudioPlayer({
   onCancelled,
   onRefused,
@@ -20,7 +21,7 @@ export function FetchedAudioPlayer({
     audioRef = React.useRef(null),
     ref = React.useRef(null),
     ref2 = React.useRef(value2);
-  MountEffectHook(() => {
+  useMountEffect(() => {
     callback();
   });
   React.useEffect(
@@ -159,13 +160,10 @@ export function FetchedAudioPlayer({
         }
       });
   return flag ? (
-    <Stack
+    <CenteredRow
       textSize="xs"
       weight="semibold"
       className="text-gray-500"
-      layout="row"
-      align="center"
-      justify="center"
       gap="2"
       padding="2"
     >
@@ -180,7 +178,7 @@ export function FetchedAudioPlayer({
       >
         <Trans id="dEgA5A" />
       </button>
-    </Stack>
+    </CenteredRow>
   ) : (
     <>
       <audio

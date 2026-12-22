@@ -6,13 +6,13 @@ import { SparkleHexagonIcon } from "../icons/SparkleHexagonIcon.jsx";
 import "react/jsx-runtime";
 import { PaperclipIcon } from "../ChatStorage.jsx";
 import { ATTACHMENT_CMD_TYPE } from "../state/ApplicationConstants.jsx";
-import { MemoryCommandRuntimeApi as MemoryCommandRuntimeApiImport } from "../agents/MemoryCommandRuntime.jsx";
 import { MEMORY_RUNTIME_ID } from "../agents/MemoryCommandRuntime.jsx";
-import { isSkillPlugin, SKILL_RUNTIME_ID } from "../ChatUtilities.jsx";
-import { ToolboxSection6 as ToolboxSection6Import } from "../Toolbox.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
-MemoryCommandRuntimeApiImport;
-var ToolboxSection6 = ToolboxSection6Import;
+import {
+  isSkillPlugin,
+  SKILL_RUNTIME_ID,
+  joinClassNames,
+} from "../ChatUtilities.jsx";
+import { TOOLBOX_PLUGIN } from "../Toolbox.jsx";
 function PluginIcon({ plugin, size = "small", className }) {
   return (
     <div
@@ -43,7 +43,7 @@ function PluginIcon({ plugin, size = "small", className }) {
         <BookIcon className="w-full h-full" />
       ) : plugin?.id === ATTACHMENT_CMD_TYPE ? (
         <PaperclipIcon className="w-full h-full" />
-      ) : plugin?.id === ToolboxSection6.f.id ? (
+      ) : plugin?.id === TOOLBOX_PLUGIN.id ? (
         <OpenPackageIcon className="w-full h-full" />
       ) : plugin?.mcpDetails?.generated ? (
         <HammerIcon className="w-7 h-7" />

@@ -3,12 +3,14 @@ import {
   useElevenClarity,
   useElevenVoice,
   useElevenModelID,
-  ChatStorageSection4,
   useElevenAPIKey,
 } from "../SpeechPlayer.jsx";
 import { isChatFeatureEnabled } from "../../ChatUtilities.jsx";
 import { useChatRuntimeContext } from "../../chat/ChatRuntimeContext.jsx";
-import { resolveElevenModelID } from "../../ChatStorage.jsx";
+import {
+  resolveElevenModelID,
+  DEFAULT_ELEVEN_MODEL_ID,
+} from "../../ChatStorage.jsx";
 import { FetchedAudioPlayer } from "./FetchedAudioPlayer.jsx";
 export function ElevenLabsSpeechPlayer({
   content,
@@ -20,7 +22,7 @@ export function ElevenLabsSpeechPlayer({
   let [elevenStability, setElevenStability] = useElevenStability(0.75),
     [elevenClarity, setElevenClarity] = useElevenClarity(0.75),
     [elevenVoice, setElevenVoice] = useElevenVoice("EXAVITQu4vr4xnSDxMaL"),
-    [elevenModelID] = useElevenModelID(ChatStorageSection4.z),
+    [elevenModelID] = useElevenModelID(DEFAULT_ELEVEN_MODEL_ID),
     [elevenAPIKey, setElevenAPIKey] = useElevenAPIKey(""),
     chatRuntimeContext = useChatRuntimeContext(),
     { chatFeatures } = chatRuntimeContext.serverHostConfig;

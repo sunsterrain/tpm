@@ -15,7 +15,7 @@ const buildLocalizedUrl = (url, value) => {
   );
   return (
     origin +
-    (0, SiteLocaleAndPathUtilities.getLocalizedPath)(pathname, value) +
+    SiteLocaleAndPathUtilities.getLocalizedPath(pathname, value) +
     search +
     hash
   );
@@ -25,7 +25,7 @@ const useLocalizedPath = () => {
   return React.useCallback(
     (value) =>
       siteLocale
-        ? (0, SiteLocaleAndPathUtilities.getLocalizedPath)(value, siteLocale)
+        ? SiteLocaleAndPathUtilities.getLocalizedPath(value, siteLocale)
         : value,
     [siteLocale],
   );

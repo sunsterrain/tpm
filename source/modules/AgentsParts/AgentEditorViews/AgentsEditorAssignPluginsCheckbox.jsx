@@ -5,7 +5,10 @@ import { Trans } from "@lingui/react";
 import "react/jsx-runtime";
 import { SettingsCharacterSpeechSourceSelectView } from "../SettingsCharacterSpeechSourceSelectView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { Text } from "../../components/ui/Text.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { SplitRow } from "../../components/ui/SplitRow.jsx";
+import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { TextLink } from "../../components/ui/TextLink.jsx";
 export function AgentsEditorAssignPluginsCheckbox({
   se: se2,
@@ -26,9 +29,8 @@ export function AgentsEditorAssignPluginsCheckbox({
   setSpeechSettings,
 }) {
   return (
-    <Stack layout="column" gap="1">
-      <Text
-        as="p"
+    <Column gap="1">
+      <Paragraph
         px="2"
         scale="sm"
         className="cursor-default"
@@ -36,7 +38,7 @@ export function AgentsEditorAssignPluginsCheckbox({
         weight="semibold"
       >
         <Trans id="T7n9gH" />
-      </Text>
+      </Paragraph>
       {se2({
         sectionCode: "assigned-tools",
         title: D10({
@@ -77,13 +79,7 @@ export function AgentsEditorAssignPluginsCheckbox({
                     </div>
                     <Stack space="2">
                       {eC2.map((item) => (
-                        <Stack
-                          layout="row"
-                          align="center"
-                          justify="between"
-                          gap="2"
-                          key={item.id}
-                        >
+                        <SplitRow gap="2" key={item.id}>
                           <LabeledToggleSwitch
                             data-element-id="agents-editor-unavailable-plugin-checkbox"
                             data-element-key={item.id}
@@ -128,7 +124,7 @@ export function AgentsEditorAssignPluginsCheckbox({
                             setEnabled={() => {}}
                             locked={true}
                           />
-                        </Stack>
+                        </SplitRow>
                       ))}
                     </Stack>
                   </Stack>
@@ -161,9 +157,8 @@ export function AgentsEditorAssignPluginsCheckbox({
                     })}
                   </>
                 ) : eC2.length === 0 ? (
-                  <Stack
+                  <WrappingRow
                     textSize="sm"
-                    layout="wrap"
                     align="center"
                     justify="center"
                     gap="1.5"
@@ -185,7 +180,7 @@ export function AgentsEditorAssignPluginsCheckbox({
                     >
                       <Trans id="u6B27V" />
                     </TextLink>
-                  </Stack>
+                  </WrappingRow>
                 ) : null}
               </div>
             ) : null}
@@ -237,6 +232,6 @@ export function AgentsEditorAssignPluginsCheckbox({
           </div>
         ),
       })}
-    </Stack>
+    </Column>
   );
 }

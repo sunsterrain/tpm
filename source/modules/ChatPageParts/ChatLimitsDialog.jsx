@@ -9,8 +9,10 @@ import { AppDialog } from "../Dialog.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import "react/jsx-runtime";
-import { Text } from "../components/ui/Text.jsx";
+import { DialogHeading } from "../components/ui/DialogHeading.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 export function ChatLimitsDialog({
   open,
   setOpen,
@@ -59,22 +61,22 @@ export function ChatLimitsDialog({
       setOpen={setOpen}
       showCloseButton={true}
     >
-      <Text as="h2" layout="center" scale="xl" weight="bold">
+      <DialogHeading weight="bold">
         <Trans id="6BDqha" />
-      </Text>
+      </DialogHeading>
       <Stack space="8" mt="4">
         {flag ? (
-          <Stack layout="row" justify="center">
+          <Row justify="center" align="none">
             <LoadingSpinner />
-          </Stack>
+          </Row>
         ) : flag2 ? (
-          <Text as="p" layout="center" tone="error">
+          <Paragraph layout="center" tone="error">
             {flag2}
-          </Text>
+          </Paragraph>
         ) : items.length === 0 ? (
-          <Text as="p" layout="center">
+          <Paragraph layout="center">
             <Trans id="_8bJTq" />
-          </Text>
+          </Paragraph>
         ) : (
           <div>
             <Stack as="ul" className="list-disc" space="2" px="4" mt="4">

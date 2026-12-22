@@ -17,8 +17,13 @@ import * as React from "react";
 import "react/jsx-runtime";
 import { SkillsStoreItemView } from "./SkillsStoreItemView.jsx";
 import { Button } from "../components/ui/Button.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { EmptyStateText } from "../components/common/EmptyStateText.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
@@ -128,8 +133,7 @@ export function SkillsStoreSelectMultipleButtonView({
       </ThemedButton>
     ) : null;
   return (
-    <Stack
-      layout="column"
+    <Column
       className={JoinClassNames(embedded && !plugin ? "" : "h-full min-h-0")}
     >
       <LeadingHiddenView
@@ -158,9 +162,8 @@ export function SkillsStoreSelectMultipleButtonView({
         )}
       </LeadingHiddenView>
       {plugin ? (
-        <Stack grow minHeightZero layout="column">
-          <Stack
-            layout="wrap"
+        <Column grow minHeightZero>
+          <WrappingRow
             align="center"
             justify="between"
             gap="2"
@@ -168,8 +171,8 @@ export function SkillsStoreSelectMultipleButtonView({
             pb="4"
             className={JoinClassNames(headerLeading ? "pt-4" : "")}
           >
-            <Stack layout="row" align="center" gap="2" textSize="base">
-              <Button
+            <Row gap="2" textSize="base">
+              <LinkButton
                 data-element-id="skills-store-detail-breadcrumb-button"
                 onClick={() => {
                   setPlugin(null);
@@ -178,15 +181,15 @@ export function SkillsStoreSelectMultipleButtonView({
                 variant="linkMuted"
               >
                 <Trans id="PCSkw2" />
-              </Button>
+              </LinkButton>
               <Text tone="body">/</Text>
-              <Stack layout="row" align="center" justify="start" gap="2">
+              <Row justify="start" gap="2">
                 <PluginIcon plugin={plugin} size="small" />
-                <Text as="p" tone="strong" weight="semibold">
+                <Paragraph tone="strong" weight="semibold">
                   {plugin.title}
-                </Text>
-              </Stack>
-            </Stack>
+                </Paragraph>
+              </Row>
+            </Row>
             <ThemedButton
               data-element-id="skills-store-detail-install-button"
               onClick={async () => {
@@ -205,20 +208,13 @@ export function SkillsStoreSelectMultipleButtonView({
               )}
               <Trans id="TKQ7K-" />
             </ThemedButton>
-          </Stack>
+          </WrappingRow>
           <SkillResourcesTree plugin={plugin} />
-        </Stack>
+        </Column>
       ) : (
-        <Stack
-          grow
-          overflow="yAuto"
-          minHeightZero
-          scrollbar
-          layout="column"
-          gap="4"
-        >
+        <Column grow overflow="yAuto" minHeightZero scrollbar gap="4">
           {multiSelectMode ? (
-            <Stack layout="row" align="center" gap="8">
+            <Row gap="8">
               <LabeledCheckbox
                 data-element-id="skills-store-select-all-checkbox"
                 checked={_.length === items2.length}
@@ -232,13 +228,7 @@ export function SkillsStoreSelectMultipleButtonView({
                 })}
                 disabled={isDisabled}
               />
-              <Stack
-                layout="row"
-                align="center"
-                justify="center"
-                gap="2"
-                className="whitespace-nowrap"
-              >
+              <CenteredRow gap="2" className="whitespace-nowrap">
                 <ThemedButton
                   data-element-id="skills-store-install-selected-button"
                   onClick={async () => {
@@ -278,8 +268,8 @@ export function SkillsStoreSelectMultipleButtonView({
                     <Trans id="dEgA5A" />
                   </span>
                 </ThemedButton>
-              </Stack>
-            </Stack>
+              </CenteredRow>
+            </Row>
           ) : null}
           <ContainerBox overflow="auto">
             {value && items2.length === 0 ? (
@@ -349,8 +339,8 @@ export function SkillsStoreSelectMultipleButtonView({
               ) : null}
             </ResponsiveGrid>
           </ContainerBox>
-        </Stack>
+        </Column>
       )}
-    </Stack>
+    </Column>
   );
 }

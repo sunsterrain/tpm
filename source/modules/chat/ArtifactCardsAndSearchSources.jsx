@@ -195,8 +195,10 @@ function getHostname(text) {
 }
 import { WebSearchSourcesListView } from "./ArtifactCardsAndSearchSourcesParts/WebSearchSourcesListView.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { IconButton } from "../components/ui/IconButton.jsx";
 import { IconTile } from "../components/common/IconTile.jsx";
 function SearchSourcesPopover({
   containerRef,
@@ -396,8 +398,7 @@ function ArtifactCards({ cards, title }) {
           {title}
         </Stack>
       )}
-      <Stack
-        layout="row"
+      <Row
         align="start"
         justify="start"
         gap="2"
@@ -486,7 +487,7 @@ function ArtifactCards({ cards, title }) {
             </div>
           );
         })}
-      </Stack>
+      </Row>
     </div>
   );
 }
@@ -537,7 +538,7 @@ function ToolCodeBlock({ block, content }) {
       mb="2"
       key={block?.id}
     >
-      <Button
+      <IconButton
         data-element-id="provider-tool-call-toggle-button"
         type="button"
         onClick={() => setFlag(!flag)}
@@ -557,20 +558,18 @@ function ToolCodeBlock({ block, content }) {
         <IconTile>
           <PluginIcon size="extra-small" plugin={found2} />
         </IconTile>
-        <Stack
+        <Row
           textSize="xs"
           className="text-slate-600 dark:text-slate-400"
           truncate
           fullWidth
-          layout="row"
-          align="center"
           justify="start"
           gap="2"
         >
-          <Text weight="semibold" layout="row" gap="1">
+          <InlineRow weight="semibold" gap="1">
             {found2?.title || <Trans id="tyxkc0" />}
             <Component status={status} />
-          </Text>
+          </InlineRow>
           {flag ? null : (
             <code
               style={{
@@ -582,8 +581,8 @@ function ToolCodeBlock({ block, content }) {
               {text}
             </code>
           )}
-        </Stack>
-      </Button>
+        </Row>
+      </IconButton>
       {flag ? (
         <Stack mt="2" className="ms-5" position="relative">
           <button

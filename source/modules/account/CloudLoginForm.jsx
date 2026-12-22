@@ -1,38 +1,39 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import "react/jsx-runtime";
 import { toast } from "react-hot-toast";
-import * as SimplewebauthnBrowserImport from "@simplewebauthn/browser";
 import { startAuthentication } from "@simplewebauthn/browser";
 import { captureException } from "@sentry/browser";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
 import JsCookieJsCookie from "js-cookie";
-import { changeLocale } from "../i18n/AccountLocaleAndAuthIcons.jsx";
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "../ChatUtilities.jsx";
+import {
+  changeLocale,
+  AccountLocaleAndAuthIcons,
+  KeyVerticalIcon,
+} from "../i18n/AccountLocaleAndAuthIcons.jsx";
 import {
   resolveApiOrigin,
   registerPasskey,
   joinClassNames,
 } from "../ChatUtilities.jsx";
-import { AccountLocaleAndAuthIcons } from "../i18n/AccountLocaleAndAuthIcons.jsx";
-import { KeyVerticalIcon } from "../i18n/AccountLocaleAndAuthIcons.jsx";
-import { CloudTokenHook } from "./CloudTokenHook.jsx";
+import { useCloudToken } from "./CloudTokenHook.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 import "react-dom";
 import { getAttributionParams } from "../Localization.jsx";
-SimplewebauthnBrowserImport;
-var ChatUtilitiesApi = ChatUtilitiesApiImport;
 import { CloudLoginCaptchaView } from "./CloudLoginFormParts/CloudLoginCaptchaView.jsx";
 let LOGIN_EVENT_REQUEST = "request";
 let LOGIN_EVENT_TOKEN_CHANGED = "tokenChanged";
 import "./CloudLoginFormParts/handleIsQueuedIsReady.jsx";
-import { handleIsReadyIsBusy } from "./CloudLoginFormParts/handleIsReadyIsBusy.jsx";
+import { useQueuedSend } from "./CloudLoginFormParts/handleIsReadyIsBusy.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredActions } from "../components/ui/CenteredActions.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Field } from "../components/ui/Field.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { SpacedRule } from "../components/common/SpacedRule.jsx";
 let messageFWsBTs = {
   id: "fWsBTs",
@@ -45,7 +46,7 @@ function CloudLoginForm({
   customLabel,
 }) {
   let { i18n } = useLingui(),
-    { notifyTokenChanged } = CloudTokenHook(),
+    { notifyTokenChanged } = useCloudToken(),
     [_, callback] = React.useState(null),
     [value, setValue] = React.useState(defaultEmail),
     [flag, setFlag] = React.useState(false),
@@ -90,7 +91,7 @@ function CloudLoginForm({
   React.useEffect(() => {
     setValue(defaultEmail);
   }, [defaultEmail]);
-  MountEffectHook(() => {
+  useMountEffect(() => {
     setValue(defaultEmail);
     setFlag(false);
     setValue2("");
@@ -148,7 +149,7 @@ function CloudLoginForm({
       }
     },
     ref2 = React.useRef(""),
-    { isQueued, requestSend, cancelQueuedSend } = handleIsReadyIsBusy({
+    { isQueued, requestSend, cancelQueuedSend } = useQueuedSend({
       isReady: value3,
       isBusy: isDisabled || flag5,
       send: () => {
@@ -353,13 +354,7 @@ function CloudLoginForm({
           <div className="my-4 text-center text-gray-600 dark:text-gray-300">
             <Trans id="xSdr2m" />
           </div>
-          <Stack
-            textAlign="center"
-            layout="row"
-            align="center"
-            justify="center"
-            gap="2"
-          >
+          <CenteredActions gap="2">
             <ThemedButton
               data-element-id="login-add-passkey-button"
               onClick={handleClick4}
@@ -378,7 +373,7 @@ function CloudLoginForm({
             >
               <Trans id="Dd7YLj" />
             </ThemedButton>
-          </Stack>
+          </CenteredActions>
         </div>
       ) : flag ? (
         <div>
@@ -429,9 +424,8 @@ function CloudLoginForm({
                 id="4-9ATe"
                 components={{
                   0: (
-                    <Button
+                    <LinkButton
                       data-element-id="login-alternative-method-button"
-                      variant="link"
                       weight="medium"
                       onClick={() => {
                         setFlag2(true);
@@ -454,7 +448,7 @@ function CloudLoginForm({
               {_}
             </Stack>
           )}
-          <Stack my="4" layout="row" align="center" justify="center" gap="2">
+          <CenteredRow my="4" gap="2">
             <Button
               data-element-id="login-verify-code-button"
               onClick={handleClick3}
@@ -491,7 +485,7 @@ function CloudLoginForm({
             >
               <Trans id="dEgA5A" />
             </Button>
-          </Stack>
+          </CenteredRow>
         </div>
       ) : (
         <div>
@@ -569,13 +563,7 @@ function CloudLoginForm({
               </Stack>
             )}
             {isDisabled && text === "passkey" ? null : (
-              <Stack
-                my="4"
-                layout="row"
-                align="center"
-                justify="center"
-                gap="2"
-              >
+              <CenteredRow my="4" gap="2">
                 <Button
                   data-element-id="login-send-email-button"
                   onClick={handleClick2}
@@ -599,7 +587,7 @@ function CloudLoginForm({
                   )}
                   {isQueued ? <Trans id="QOq-NN" /> : <Trans id="7xHXyX" />}
                 </Button>
-              </Stack>
+              </CenteredRow>
             )}
           </div>
           {showPasskeyOption ? (
@@ -612,13 +600,7 @@ function CloudLoginForm({
               )}
             >
               <SpacedRule />
-              <Stack
-                my="4"
-                layout="row"
-                align="center"
-                justify="center"
-                gap="2"
-              >
+              <CenteredRow my="4" gap="2">
                 <Button
                   data-element-id="login-passkey-button"
                   onClick={() => {
@@ -641,7 +623,7 @@ function CloudLoginForm({
                   {isDisabled ? <LoadingSpinner /> : <KeyVerticalIcon />}
                   <Trans id="91gK4_" />
                 </Button>
-              </Stack>
+              </CenteredRow>
             </div>
           ) : null}
         </div>
@@ -649,7 +631,7 @@ function CloudLoginForm({
     </div>
   );
 }
-export { ChatUtilitiesApi, LOGIN_EVENT_REQUEST, LOGIN_EVENT_TOKEN_CHANGED };
+export { LOGIN_EVENT_REQUEST, LOGIN_EVENT_TOKEN_CHANGED };
 export { CloudLoginCaptchaView };
-export { handleIsReadyIsBusy };
+export { useQueuedSend as handleIsReadyIsBusy };
 export { CloudLoginForm };

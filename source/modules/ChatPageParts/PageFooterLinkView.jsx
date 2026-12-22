@@ -1,6 +1,6 @@
 import { ArrowUpRightIcon } from "../ChatPage.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 export const PageFooterLinkView = ({
   name,
   data,
@@ -31,14 +31,9 @@ export const PageFooterLinkView = ({
   });
   return (
     <Stack textAlign="start" space="2">
-      <Text
-        as="p"
-        weight="medium"
-        scale="xs"
-        className="uppercase text-gray-400"
-      >
+      <Paragraph weight="medium" scale="xs" className="uppercase text-gray-400">
         {name}
-      </Text>
+      </Paragraph>
       <ul>
         {mapped.map((item2, index) => (
           <li key={index}>

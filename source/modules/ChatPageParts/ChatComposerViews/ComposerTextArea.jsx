@@ -2,7 +2,7 @@ import { CloseIcon } from "../../icons/CloseIcon.jsx";
 import { joinClassNames4 } from "../../ChatPage.jsx";
 import { saveBlob as ChatStorage_y } from "../../ChatStorage.jsx";
 import { fileToAttachment } from "../../attachments/AttachmentContentBuilders.jsx";
-import { uuidv4 } from "../../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { estimateTokenCountMemoized } from "../../attachments/TextRangeExtractor.jsx";
 import { isChatFeatureEnabled, isWideViewport } from "../../ChatUtilities.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../../attachments/ResolvedImageAndCharacterAvatar.jsx";
@@ -14,6 +14,7 @@ import { ChatSearch } from "../ChatSearch.jsx";
 import { AgentCombobox } from "../AgentCombobox.jsx";
 import { PromptCombobox } from "../PromptCombobox.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Row } from "../../components/ui/Row.jsx";
 export function ComposerTextArea({
   inert,
   character,
@@ -93,14 +94,7 @@ export function ComposerTextArea({
           data-element-id="inline-character-label"
           className="text-sm text-slate-600 dark:text-slate-400 pb-0.5 rounded-t-xl flex space-x-1 w-full truncate -mb-1 bg-slate-100 dark:bg-slate-950"
         >
-          <Stack
-            layout="row"
-            align="center"
-            justify="start"
-            gap="2"
-            fullWidth
-            padding="2"
-          >
+          <Row justify="start" gap="2" fullWidth padding="2">
             <ResolvedImageAndCharacterAvatar
               character={character}
               size="rounded-small"
@@ -116,7 +110,7 @@ export function ComposerTextArea({
                 }}
               />
             </span>
-          </Stack>
+          </Row>
           <button
             data-element-id="chat-input-remove-agent-button"
             aria-label={i18n._({

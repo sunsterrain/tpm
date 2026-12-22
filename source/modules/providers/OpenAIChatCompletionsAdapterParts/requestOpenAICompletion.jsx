@@ -10,7 +10,7 @@ import {
   mergeImagesIntoContent,
 } from "../OpenAIChatCompletionsAdapter.jsx";
 import { textToBase64 } from "../../attachments/AttachmentContentBuilders.jsx";
-import { uuidv4 } from "../../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { ContextWindowTruncation } from "../../chat/ContextWindowTruncation.jsx";
 import { fetchUrl } from "../../state/PublicNetworkAddressValidation.jsx";
 import { getMessageText, tryParseJson } from "../../ChatUtilities.jsx";

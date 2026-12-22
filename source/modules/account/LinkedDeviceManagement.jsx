@@ -2,34 +2,37 @@ import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
-import { LoadingSpinnerApi as LoadingSpinnerApiImport } from "../icons/LoadingSpinner.jsx";
 import * as React from "react";
 import {
   MUTED_TEXT_CLASS,
   DISABLED_FIELDS_CLASS,
   LINK_BUTTON_CLASS,
 } from "../ui/AccountFormStyles.jsx";
-import { LocalState } from "../LocalState.jsx";
+import { TextLinkButton } from "../components/ui/TextLinkButton.jsx";
+import { createPersistedState } from "../LocalState.jsx";
 import { getAppStorage } from "../Storage.jsx";
 import { getIndividualAppUrl } from "../state/RuntimeEnvironment.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { handleKeyAsNewDevice, capitalize } from "../ChatUtilities.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
-var LoadingSpinnerApi = LoadingSpinnerApiImport;
-let useLicenseKey = LocalState("useLicenseKey");
+let useLicenseKey = createPersistedState("useLicenseKey");
 let messageFWsBTs = {
   id: "fWsBTs",
 };
 import { UnlinkDeviceButtonView } from "./LinkedDeviceManagementParts/UnlinkDeviceButtonView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { RedFieldError } from "../components/common/RedFieldError.jsx";
-let useLicenseKey2 = LocalState("useLicenseKey");
+let useLicenseKey2 = createPersistedState("useLicenseKey");
 let messageFWsBTs2 = {
   id: "fWsBTs",
 };
@@ -61,13 +64,13 @@ function LinkedDeviceManagement({
     isMissing2 = !!chatRuntimeContext.serverHostConfig?.licenseServerConfig,
     isMissing3 = !!manageLink && href !== recoverLink,
     ref = React.useRef();
-  MountEffectHook(() => {
+  useMountEffect(() => {
     licenseKey2 || getAppStorage().del("INSTANCE_ID");
   });
-  MountEffectHook(() => {
+  useMountEffect(() => {
     licenseKey2 ? setFlag(true) : setFlag(false);
   });
-  MountEffectHook(() => {
+  useMountEffect(() => {
     setText("");
     licenseKey2 ? setFlag(true) : setFlag(false);
     setValue("");
@@ -124,7 +127,7 @@ function LinkedDeviceManagement({
         }
         if (data.limitReached) {
           setText(
-            <Stack textAlign="start" layout="column" gap="2">
+            <Column textAlign="start" gap="2">
               <div>
                 <Trans id="cTdBYz" />
               </div>
@@ -169,7 +172,7 @@ function LinkedDeviceManagement({
                   <Trans id="vXqHoZ" />
                 </TextLink>
               </div>
-            </Stack>,
+            </Column>,
           );
           setIsDisabled(false);
           return;
@@ -205,9 +208,9 @@ function LinkedDeviceManagement({
   return (
     <div className="max-w-lg">
       {flag ? null : (
-        <Text as="p" mt="0.5" className={`${MUTED_TEXT_CLASS}`}>
+        <Paragraph mt="0.5" className={`${MUTED_TEXT_CLASS}`}>
           <Trans id="sevoZH" />
-        </Text>
+        </Paragraph>
       )}
       {licenseError ? (
         <div
@@ -260,7 +263,7 @@ function LinkedDeviceManagement({
             <Text className="grow" truncate>
               ••••••••••••{licenseKey2.slice(-4)}
             </Text>
-            <button
+            <TextLinkButton
               data-element-id="settings-license-change-key-button"
               onClick={() => {
                 setFlag(false);
@@ -269,10 +272,9 @@ function LinkedDeviceManagement({
                   ref.current?.focus();
                 }, 100);
               }}
-              className={LINK_BUTTON_CLASS}
             >
               <Trans id="D0qSd_" />
-            </button>
+            </TextLinkButton>
           </div>
         ) : (
           <StyledTextInput
@@ -299,7 +301,7 @@ function LinkedDeviceManagement({
         )}
       </Stack>
       {flag && licenseKey2 && !isMissing2 ? (
-        <Text as="p" mt="1.5" scale="sm" tone="body">
+        <Paragraph mt="1.5" scale="sm" tone="body">
           <a
             data-element-id="settings-license-replace-key-link"
             className={LINK_BUTTON_CLASS}
@@ -309,33 +311,32 @@ function LinkedDeviceManagement({
           >
             <Trans id="RoIeT5" />
           </a>
-        </Text>
+        </Paragraph>
       ) : null}
       {text ? <RedFieldError role="alert">{text}</RedFieldError> : null}
       {value && value.startsWith("sk-") ? (
-        <Text as="p" mt="1.5" scale="sm" tone="danger" role="alert">
+        <Paragraph mt="1.5" scale="sm" tone="danger" role="alert">
           <Trans id="vVD6Dy" />
-        </Text>
+        </Paragraph>
       ) : null}
       {flag ? null : (
         <>
-          <Text as="p" mt="4" scale="sm" tone="body">
+          <Paragraph mt="4" scale="sm" tone="body">
             <Trans
               id="OQp4Du"
               components={{
                 0: (
-                  <button
+                  <TextLinkButton
                     data-element-id="settings-license-buy-inline-button"
                     onClick={() => {
                       onBuyOrUpgrade?.();
                     }}
-                    className={LINK_BUTTON_CLASS}
                   />
                 ),
               }}
             />
-          </Text>
-          <Text as="p" mt="1" scale="sm" tone="body">
+          </Paragraph>
+          <Paragraph mt="1" scale="sm" tone="body">
             <Trans id="4TQrIR" />{" "}
             <a
               data-element-id="settings-license-recover-link"
@@ -346,8 +347,8 @@ function LinkedDeviceManagement({
             >
               <Trans id="XiyT-i" />
             </a>
-          </Text>
-          <Stack mt="6" layout="row" justify="center">
+          </Paragraph>
+          <Row mt="6" justify="center" align="none">
             <ThemedButton
               data-element-id="settings-license-activate-button"
               size="compact"
@@ -365,7 +366,7 @@ function LinkedDeviceManagement({
                 <Trans id="FeBqGm" />
               </span>
             </ThemedButton>
-          </Stack>
+          </Row>
         </>
       )}
       {licensePayload ? (
@@ -383,7 +384,7 @@ function LinkedDeviceManagement({
       ) : null}
       <div>
         {flag || isMissing3 ? (
-          <Stack mt="4" layout="wrap" gap="2">
+          <WrappingRow mt="4" gap="2">
             {flag ? (
               <ThemedButton
                 data-element-id="settings-license-buy-button"
@@ -413,7 +414,7 @@ function LinkedDeviceManagement({
                 <Trans id="Lmb4Pc" />
               </span>
             </ThemedButton>
-          </Stack>
+          </WrappingRow>
         ) : null}
         <div>
           <UnlinkDeviceButtonView />
@@ -422,5 +423,5 @@ function LinkedDeviceManagement({
     </div>
   );
 }
-export { useLicenseKey, messageFWsBTs, LoadingSpinnerApi };
+export { useLicenseKey, messageFWsBTs };
 export { LinkedDeviceManagement };

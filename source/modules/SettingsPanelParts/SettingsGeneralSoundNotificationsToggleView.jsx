@@ -16,6 +16,7 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { IndentedColumn } from "../components/common/IndentedColumn.jsx";
 import { BodyText } from "../components/common/BodyText.jsx";
 import { Field } from "../components/ui/Field.jsx";
+import { SelectField } from "../components/ui/SelectField.jsx";
 export function SettingsGeneralSoundNotificationsToggleView({
   showSuggestKeywords = true,
 }) {
@@ -105,8 +106,7 @@ export function SettingsGeneralSoundNotificationsToggleView({
             <BodyText>
               <Trans id="WAOQ5J" />
             </BodyText>
-            <Field
-              as="select"
+            <SelectField
               data-element-id="settings-general-auto-archive-select"
               variant="insetSelect"
               scale="selectTall"
@@ -144,7 +144,7 @@ export function SettingsGeneralSoundNotificationsToggleView({
               <option value={2160}>
                 <Trans id="x1VeBD" />
               </option>
-            </Field>
+            </SelectField>
           </IndentedColumn>
         ) : null}
         <ConfigurableToggleSwitch
@@ -168,8 +168,7 @@ export function SettingsGeneralSoundNotificationsToggleView({
             <BodyText>
               <Trans id="tN5-68" />
             </BodyText>
-            <Field
-              as="select"
+            <SelectField
               data-element-id="settings-general-auto-delete-select"
               variant="insetSelect"
               scale="selectTall"
@@ -207,7 +206,7 @@ export function SettingsGeneralSoundNotificationsToggleView({
               <option value={2160}>
                 <Trans id="x1VeBD" />
               </option>
-            </Field>
+            </SelectField>
           </IndentedColumn>
         ) : null}
         <ConfigurableToggleSwitch

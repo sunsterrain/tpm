@@ -4,6 +4,7 @@ import { localizeExamplesFolderTitle } from "../chat/ExamplesFolderLocalization.
 import { AppDialog } from "../Dialog.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function FolderDeleteDialogView({
   open,
@@ -55,7 +56,7 @@ export function FolderDeleteDialogView({
       open={open}
       setOpen={setOpen}
     >
-      <Stack layout="column" space="2">
+      <Column space="2">
         <Text layout="center" scale="base">
           <Trans
             id="iByrXX"
@@ -95,7 +96,7 @@ export function FolderDeleteDialogView({
         >
           <Trans id="dEgA5A" />
         </ThemedButton>
-      </Stack>
+      </Column>
     </AppDialog>
   );
 }

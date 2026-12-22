@@ -15,14 +15,17 @@ import {
   CARD_BORDER_CLASS,
   MUTED_TEXT_CLASS,
   INLINE_CODE_CLASS,
-  INLINE_LINK_CLASS,
-  FIELD_LABEL_CLASS,
 } from "../ui/AccountFormStyles.jsx";
+import { FormLabel } from "../components/ui/FormLabel.jsx";
+import { InlineLink } from "../components/ui/InlineLink.jsx";
+import { MutedText } from "../components/ui/MutedText.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { RedSemiboldText } from "../components/common/RedSemiboldText.jsx";
 import { GreenSemiboldText } from "../components/common/GreenSemiboldText.jsx";
 export function PluginsActionVariablesDocsLinkView({
@@ -88,7 +91,7 @@ export function PluginsActionVariablesDocsLinkView({
     callback2 = (value2) => ["POST", "PUT", "PATCH"].includes(value2);
   return (
     <Stack space="4" padding="4" className={JoinClassNames(CARD_BORDER_CLASS)}>
-      <div className={MUTED_TEXT_CLASS}>
+      <MutedText>
         <div>
           <Trans id="TJCWpw" />
           {":"}{" "}
@@ -103,29 +106,27 @@ export function PluginsActionVariablesDocsLinkView({
                 id: "DzGwzA",
               })}
           {"."} <Trans id="2kRU2j" />{" "}
-          <a
+          <InlineLink
             data-element-id="plugins-action-variables-docs-link"
             href="/plugins-docs"
             target="_blank"
-            className={INLINE_LINK_CLASS}
           >
             <Trans id="zwWKhA" />
-          </a>
+          </InlineLink>
         </div>
-      </div>
+      </MutedText>
       {hideDetails ? null : (
         <>
-          <Stack
-            layout="column"
+          <Column
             responsiveRow
             align="stretch"
             className="sm:items-end"
             gap="3"
           >
             <Stack noShrink fullWidth className="sm:w-40" space="2">
-              <div className={FIELD_LABEL_CLASS}>
+              <FormLabel as="div">
                 <Trans id="bHXYoC" />
-              </div>
+              </FormLabel>
               <PrefixedSelect
                 data-element-id="plugins-action-method-select"
                 disabled={isDisabled || readOnly}
@@ -140,9 +141,9 @@ export function PluginsActionVariablesDocsLinkView({
               />
             </Stack>
             <Stack fullWidth minZero space="2">
-              <div className={FIELD_LABEL_CLASS}>
+              <FormLabel as="div">
                 <Trans id="T3juzf" />
-              </div>
+              </FormLabel>
               <StyledTextInput
                 data-element-id="plugins-action-url-input"
                 dir="ltr"
@@ -154,9 +155,9 @@ export function PluginsActionVariablesDocsLinkView({
                 disabled={isDisabled || readOnly}
               />
             </Stack>
-          </Stack>
+          </Column>
           <Stack space="4">
-            <Stack layout="wrap" align="center" gapX="6" gapY="2">
+            <WrappingRow align="center" gapX="6" gapY="2">
               <LabeledCheckbox
                 data-element-id="plugins-action-headers-checkbox"
                 checked={!!httpAction.hasHeaders}
@@ -195,12 +196,12 @@ export function PluginsActionVariablesDocsLinkView({
                 labelClassName="text-sm"
                 label={<Trans id="QGP6it" />}
               />
-            </Stack>
+            </WrappingRow>
             {httpAction.hasHeaders ? (
               <Stack space="2">
-                <div className={FIELD_LABEL_CLASS}>
+                <FormLabel as="div">
                   <Trans id="ArNNAV" />
-                </div>
+                </FormLabel>
                 <StyledTextarea
                   data-element-id="plugins-action-headers-textarea"
                   placeholder={`{
@@ -217,9 +218,9 @@ export function PluginsActionVariablesDocsLinkView({
             ) : null}
             {httpAction.hasBody ? (
               <Stack space="2">
-                <div className={FIELD_LABEL_CLASS}>
+                <FormLabel as="div">
                   <Trans id="yWOswz" />
-                </div>
+                </FormLabel>
                 <StyledTextarea
                   data-element-id="plugins-action-body-textarea"
                   placeholder={`{
@@ -237,9 +238,9 @@ export function PluginsActionVariablesDocsLinkView({
             {httpAction.hasBody ? (
               <Stack space="2">
                 <div>
-                  <div className={FIELD_LABEL_CLASS}>
+                  <FormLabel as="div">
                     <Trans id="dZjnSE" />
-                  </div>
+                  </FormLabel>
                   <Stack mt="1" className={JoinClassNames(MUTED_TEXT_CLASS)}>
                     <Trans id="Ffcffi" />
                   </Stack>
@@ -258,32 +259,30 @@ export function PluginsActionVariablesDocsLinkView({
             {httpAction.hasResultTransform ? (
               <Stack space="2">
                 <div>
-                  <div className={FIELD_LABEL_CLASS}>
+                  <FormLabel as="div">
                     <Trans id="gF9SeK" />
-                  </div>
+                  </FormLabel>
                   <Stack mt="1" className={JoinClassNames(MUTED_TEXT_CLASS)}>
                     <Trans id="EuE1GI" />{" "}
-                    <a
+                    <InlineLink
                       data-element-id="plugins-action-post-processing-docs-link"
-                      className={INLINE_LINK_CLASS}
                       href="/plugins-docs"
                       target="_blank"
                     >
                       <Trans id="zwWKhA" />
-                    </a>
+                    </InlineLink>
                   </Stack>
                 </div>
-                <Stack
-                  layout="column"
+                <Column
                   responsiveRow
                   align="stretch"
                   className="sm:items-start"
                   gap="3"
                 >
                   <Stack noShrink fullWidth className="sm:w-64" space="2">
-                    <div className={FIELD_LABEL_CLASS}>
+                    <FormLabel as="div">
                       <Trans id="k-M-xc" />
-                    </div>
+                    </FormLabel>
                     <PrefixedSelect
                       data-element-id="plugins-action-engine-select"
                       disabled={isDisabled || readOnly}
@@ -304,9 +303,9 @@ export function PluginsActionVariablesDocsLinkView({
                   </Stack>
                   {httpAction.resultTransform?.engine === "jmes" ? (
                     <Stack fullWidth minZero space="2">
-                      <label className={FIELD_LABEL_CLASS}>
+                      <FormLabel>
                         <Trans id="JToDwi" />
-                      </label>
+                      </FormLabel>
                       <StyledTextInput
                         data-element-id="plugins-action-expression-input"
                         placeholder="locations[?state == 'WA'].name | sort(@) | {WashingtonCities: join(', ', @)}"
@@ -322,9 +321,9 @@ export function PluginsActionVariablesDocsLinkView({
                     </Stack>
                   ) : httpAction.resultTransform?.engine === "handlebars" ? (
                     <Stack fullWidth minZero space="2">
-                      <label className={FIELD_LABEL_CLASS}>
+                      <FormLabel>
                         <Trans id="lHk6rb" />
-                      </label>
+                      </FormLabel>
                       <StyledTextarea
                         data-element-id="plugins-action-template-textarea"
                         rows={3}
@@ -340,7 +339,7 @@ export function PluginsActionVariablesDocsLinkView({
                       />
                     </Stack>
                   ) : null}
-                </Stack>
+                </Column>
               </Stack>
             ) : null}
           </Stack>
@@ -348,9 +347,9 @@ export function PluginsActionVariablesDocsLinkView({
       )}
       {isChecked ? (
         <Stack space="2">
-          <div className={FIELD_LABEL_CLASS}>
+          <FormLabel as="div">
             <Trans id="cQfI46" />
-          </div>
+          </FormLabel>
           <StyledTextarea
             data-element-id="plugins-action-test-variables-textarea"
             placeholder={`{
@@ -365,7 +364,7 @@ export function PluginsActionVariablesDocsLinkView({
           />
         </Stack>
       ) : null}
-      <Stack layout="wrap" align="center" gapX="4" gapY="2">
+      <WrappingRow align="center" gapX="4" gapY="2">
         <ThemedButton
           data-element-id="plugins-action-test-button"
           onClick={() => {
@@ -406,7 +405,7 @@ export function PluginsActionVariablesDocsLinkView({
           labelClassName="text-sm"
           label={<Trans id="QfjSf_" />}
         />
-      </Stack>
+      </WrappingRow>
       {state ? (
         <Stack space="2">
           {state.error ? (

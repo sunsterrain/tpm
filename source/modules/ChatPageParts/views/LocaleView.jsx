@@ -1,5 +1,5 @@
 import { joinClassNames } from "../../ChatUtilities.jsx";
-import { options4 } from "../data/options4.jsx";
+import { LOCALE_FLAG_WIDTHS } from "../data/options4.jsx";
 import { getLocaleFlag } from "../../ChatPage.jsx";
 export function LocaleView({ locale, size = "medium", className }) {
   let _Viewa4 = getLocaleFlag(locale);
@@ -10,7 +10,7 @@ export function LocaleView({ locale, size = "medium", className }) {
       preserveAspectRatio="xMidYMid slice"
       className={joinClassNames(
         "block aspect-[3/2] h-auto shrink-0 rounded-sm outline outline-1 -outline-offset-1 outline-black/15",
-        options4[size],
+        LOCALE_FLAG_WIDTHS[size],
         className,
       )}
     />

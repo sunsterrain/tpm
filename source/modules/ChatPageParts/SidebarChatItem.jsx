@@ -3,7 +3,7 @@ import * as React from "react";
 import { DepthView } from "../ChatPage.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { FOLLOW_APP_THEME } from "../state/ApplicationConstants.jsx";
-import { SidebarThemeHook } from "../state/SidebarThemeHook.jsx";
+import { useResolvedSidebarTheme } from "../state/SidebarThemeHook.jsx";
 import { i18n } from "@lingui/core";
 import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
@@ -73,7 +73,7 @@ export function createSidebarChatItem() {
           onEditName(chat.id, state);
         }
       },
-      [value] = SidebarThemeHook(FOLLOW_APP_THEME),
+      [value] = useResolvedSidebarTheme(FOLLOW_APP_THEME),
       helper5 = () =>
         syncFailureReason === "too_large"
           ? i18n._({

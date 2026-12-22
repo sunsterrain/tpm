@@ -1,10 +1,11 @@
 import * as React from "react";
 import * as Lodash from "lodash";
-import { Highlight } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { PillButton } from "../components/ui/PillButton.jsx";
+import { Highlight as SharedHighlight } from "../Highlight.jsx";
 export function ShareFineTuneCopyButtonView({ chatData }) {
   let [flag, setFlag] = React.useState(false),
     callback = () =>
@@ -24,7 +25,7 @@ export function ShareFineTuneCopyButtonView({ chatData }) {
         <Trans id="_hc_Aq" />
       </Stack>
       <Stack textAlign="center" spaceX="2">
-        <Button
+        <PillButton
           data-element-id="share-fine-tune-copy-button"
           onClick={() => {
             navigator.clipboard.writeText(callback());
@@ -33,11 +34,6 @@ export function ShareFineTuneCopyButtonView({ chatData }) {
               setFlag(false);
             }, 2e3);
           }}
-          variant="outline"
-          rounded="full"
-          weight="semibold"
-          scale="sm"
-          padding="tight"
         >
           {flag
             ? i18n._({
@@ -46,8 +42,8 @@ export function ShareFineTuneCopyButtonView({ chatData }) {
             : i18n._({
                 id: "EXTouI",
               })}
-        </Button>
-        <Button
+        </PillButton>
+        <PillButton
           data-element-id="share-fine-tune-download-button"
           onClick={() => {
             let element = window.document.createElement("a");
@@ -62,16 +58,11 @@ export function ShareFineTuneCopyButtonView({ chatData }) {
             );
             element.click();
           }}
-          variant="outline"
-          rounded="full"
-          weight="semibold"
-          scale="sm"
-          padding="tight"
         >
           <Trans id="egdeNe" />
-        </Button>
+        </PillButton>
       </Stack>
-      <Highlight.U language="json">{callback()}</Highlight.U>
+      <SharedHighlight language="json">{callback()}</SharedHighlight>
     </div>
   );
 }

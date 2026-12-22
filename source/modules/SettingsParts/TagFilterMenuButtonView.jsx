@@ -6,7 +6,10 @@ import { Menu, MenuButton, MenuItems } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { Text } from "../components/ui/Text.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { BlueCheckbox } from "../components/common/BlueCheckbox.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export function TagFilterMenuButtonView({
@@ -39,7 +42,7 @@ export function TagFilterMenuButtonView({
         data-element-id="tag-filter-menu-button"
         className="transition-all dark:hover:bg-white/20 dark:active:bg-white/25 hover:bg-slate-900/20 active:bg-slate-900/25 bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-400 rounded-xl h-full flex items-center gap-2 truncate text-base p-2"
       >
-        <Text px="2" layout="row" gap="1">
+        <InlineRow px="2" gap="1">
           <Trans id="oaz59c" />
           {tagsForFilter.length > 0 && (
             <Text
@@ -51,7 +54,7 @@ export function TagFilterMenuButtonView({
               ({tagsForFilter.length})
             </Text>
           )}
-        </Text>
+        </InlineRow>
         <ChevronDownIcon className="ms-2 shrink-0 h-5 w-5" aria-hidden="true" />
       </MenuButton>
       <MenuItems
@@ -83,13 +86,11 @@ export function TagFilterMenuButtonView({
           />
           {items?.length > 0 ? (
             items.map((item) => (
-              <Stack
+              <Row
                 data-element-id="tag-filter-tag-menu-item"
                 data-element-key={item.id}
                 position="relative"
                 cursor="default"
-                layout="row"
-                align="center"
                 padding="2"
                 rounded="lg"
                 className="transition-all hover:bg-slate-100 dark:hover:bg-white/20"
@@ -113,12 +114,12 @@ export function TagFilterMenuButtonView({
                 <Text scale="sm" truncate>
                   {item.name}
                 </Text>
-              </Stack>
+              </Row>
             ))
           ) : (
-            <Text as="p" py="2" scale="sm" tone="grayMuted" layout="center">
+            <Paragraph py="2" scale="sm" tone="grayMuted" layout="center">
               <Trans id="WRRjA9" />
-            </Text>
+            </Paragraph>
           )}
         </Stack>
         {tagsForFilter.length > 0 &&

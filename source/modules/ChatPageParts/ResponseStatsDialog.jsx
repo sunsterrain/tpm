@@ -5,8 +5,14 @@ import { AppDialog } from "../Dialog.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Panel } from "../components/ui/Panel.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
+import { StatPanel } from "../components/blocks/StatPanel.jsx";
 export function ResponseStatsDialog({
   open,
   setOpen,
@@ -38,43 +44,33 @@ export function ResponseStatsDialog({
     >
       <Stack space="4">
         <h1 className="text-xl font-bold">{title}</h1>
-        <Stack layout="column" align="start" justify="center" gap="8">
-          <Stack layout="column" gap="2">
+        <Column align="start" justify="center" gap="8">
+          <Column gap="2">
             {createdAt ? (
-              <Stack
-                className="text-slate-500 dark:text-slate-400"
-                layout="row"
-                align="center"
-                gap="2"
-              >
+              <Row className="text-slate-500 dark:text-slate-400" gap="2">
                 <span>
                   <Trans id="YeUQpx" />:
                 </span>
                 <Text weight="medium" tone="strong">
                   {new Date(createdAt).toLocaleString()}
                 </Text>
-              </Stack>
+              </Row>
             ) : null}
             {createdAt2 ? (
-              <Stack
-                className="text-slate-500 dark:text-slate-400"
-                layout="row"
-                align="center"
-                gap="2"
-              >
+              <Row className="text-slate-500 dark:text-slate-400" gap="2">
                 <span className="min-w-[71px]">
                   <Trans id="JGvwnU" />:
                 </span>
                 <Text weight="medium" tone="strong">
                   {new Date(createdAt2).toLocaleString()}
                 </Text>
-              </Stack>
+              </Row>
             ) : null}
-          </Stack>
+          </Column>
           <Stack fullWidth space="2">
-            <Text as="h2" className="tracking-tight" weight="medium">
+            <Heading className="tracking-tight" weight="medium">
               <Trans id="2NbyY_" />
-            </Text>
+            </Heading>
             <ResponsiveGrid
               columns={{
                 base: 2,
@@ -82,67 +78,40 @@ export function ResponseStatsDialog({
               }}
               gap={2}
             >
-              <Stack surface="panel" layout="column" gap="2">
-                <Text as="p" scale="sm" tone="soft" layout="row" gap="1">
-                  <Trans id="X4STYl" />
+              <StatPanel title={<Trans id="X4STYl" />}>
+                {
+                  messages.filter(
+                    (message) => message && message.role !== "system",
+                  ).length
+                }
+              </StatPanel>
+              <StatPanel title={<Trans id="vXYLWC" />}>
+                {formatTokenCount(tokenUsage.totalTokens)}{" "}
+                <Text scale="xs" className="font-normal" tone="soft">
+                  <Trans id="RMz1kh" />
                 </Text>
-                <Text as="p" tone="strong" weight="semibold" scale="base">
-                  {
-                    messages.filter(
-                      (message) => message && message.role !== "system",
-                    ).length
-                  }
-                </Text>
-              </Stack>
-              <Stack surface="panel" layout="column" gap="2">
-                <Text as="p" scale="sm" tone="soft" layout="row" gap="1">
-                  <Trans id="vXYLWC" />
-                </Text>
-                <Text as="p" tone="strong" weight="semibold" scale="base">
-                  {formatTokenCount(tokenUsage.totalTokens)}{" "}
-                  <Text scale="xs" className="font-normal" tone="soft">
-                    <Trans id="RMz1kh" />
-                  </Text>
-                </Text>
-              </Stack>
-              <Stack surface="panel" layout="column" gap="2">
-                <Text as="p" scale="sm" tone="soft" layout="row" gap="1">
-                  <Trans id="22YcmH" />
-                </Text>
-                <Text as="p" tone="strong" weight="semibold" scale="base">
-                  {formatTokenCount(tokenUsage.totalCachedTokens)}
-                </Text>
-              </Stack>
+              </StatPanel>
+              <StatPanel title={<Trans id="22YcmH" />}>
+                {formatTokenCount(tokenUsage.totalCachedTokens)}
+              </StatPanel>
               {tokenUsage.totalReasoningTokens ? (
-                <Stack surface="panel" layout="column" gap="2">
-                  <Text as="p" scale="sm" tone="soft" layout="row" gap="1">
-                    <Trans id="uv692r" />
-                  </Text>
-                  <Text as="p" tone="strong" weight="semibold" scale="base">
-                    {formatTokenCount(tokenUsage.totalReasoningTokens)}
-                  </Text>
-                </Stack>
+                <StatPanel title={<Trans id="uv692r" />}>
+                  {formatTokenCount(tokenUsage.totalReasoningTokens)}
+                </StatPanel>
               ) : null}
-              <Stack surface="panel" layout="column" gap="2">
-                <Text as="p" scale="sm" tone="soft" layout="row" gap="1">
-                  <Trans id="ytTeWV" />
-                </Text>
-                <Text as="p" tone="strong" weight="semibold" scale="base">
-                  {formatBytes(JSON.stringify(response || {}).length)}
-                </Text>
-              </Stack>
+              <StatPanel title={<Trans id="ytTeWV" />}>
+                {formatBytes(JSON.stringify(response || {}).length)}
+              </StatPanel>
               {showCostEstimation && tokenUsage.totalCostUSD > 0 ? (
-                <Stack surface="panel" layout="column" gap="2">
-                  <Text as="p" scale="sm" tone="soft" layout="row" gap="1">
+                <Panel layout="column" gap="2">
+                  <Paragraph scale="sm" tone="soft" layout="row" gap="1">
                     <Trans id="OPndva" />
-                  </Text>
-                  <Stack
+                  </Paragraph>
+                  <Row
                     data-tooltip-id="global"
                     data-tooltip-content={i18n._({
                       id: "8MKAc9",
                     })}
-                    layout="row"
-                    align="center"
                     gap="1"
                     fitWidth
                     cursor="default"
@@ -151,12 +120,12 @@ export function ResponseStatsDialog({
                   >
                     <Text tone="strong">{`$${(tokenUsage.totalCostUSD || 0).toFixed(4).toLocaleString()}`}</Text>
                     <AlertCircleIcon className="sm:inline-block hidden w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400" />
-                  </Stack>
-                </Stack>
+                  </Row>
+                </Panel>
               ) : null}
             </ResponsiveGrid>
           </Stack>
-        </Stack>
+        </Column>
       </Stack>
     </AppDialog>
   );

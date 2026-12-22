@@ -1,4 +1,4 @@
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import { useExampleFilled, useFolderList2 } from "../ChatPage.jsx";
 import { getAppStorage } from "../Storage.jsx";
 import ExampleChatData from "../data/ExampleChatData.jsx";
@@ -11,7 +11,7 @@ export function OnLoadedView({ onLoaded }) {
     chatRuntimeContext = useChatRuntimeContext(),
     { exampleChats } = chatRuntimeContext.serverHostConfig || {},
     { chatFeatures } = chatRuntimeContext.serverHostConfig;
-  (0, MountEffectHook)(() => {
+  (0, useMountEffect)(() => {
     isChatFeatureEnabled("addExampleChats", chatFeatures) &&
       setTimeout(async () => {
         try {

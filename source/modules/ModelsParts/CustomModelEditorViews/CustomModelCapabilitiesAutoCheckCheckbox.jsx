@@ -1,11 +1,14 @@
 import { LabeledToggleSwitch } from "../../ui/LabeledToggleSwitch.jsx";
-import { modelSectionHeadingClasses } from "../../Models.jsx";
+import "../../Models.jsx";
 import { HelpCircleIcon } from "../../icons/ReactIconsMediumPack.jsx";
 import { providerToolDefinitions } from "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { Text } from "../../components/ui/Text.jsx";
+import { Row } from "../../components/ui/Row.jsx";
+import { SplitRow } from "../../components/ui/SplitRow.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
+import { ModelSectionHeading } from "../../components/blocks/ModelSectionHeading.jsx";
 export function CustomModelCapabilitiesAutoCheckCheckbox({
   enabled2,
   setEnabled2,
@@ -53,9 +56,9 @@ export function CustomModelCapabilitiesAutoCheckCheckbox({
       />
       <Stack space="6">
         <div>
-          <h4 className={modelSectionHeadingClasses}>
+          <ModelSectionHeading>
             <Trans id="PpZkda" />
-          </h4>
+          </ModelSectionHeading>
           <Stack mt="3" space="3">
             {tD2({
               key: "systemMessageSupported",
@@ -156,19 +159,18 @@ export function CustomModelCapabilitiesAutoCheckCheckbox({
           </Stack>
         </div>
         <Stack pt="2">
-          <Stack layout="row" align="center" justify="between">
-            <h4 className={modelSectionHeadingClasses}>
+          <SplitRow>
+            <ModelSectionHeading>
               <Trans id="auvYlS" />
-            </h4>
-          </Stack>
-          <Text
-            as="p"
+            </ModelSectionHeading>
+          </SplitRow>
+          <Paragraph
             mt="1"
             scale="xs"
             className="text-gray-600 dark:text-gray-400"
           >
             <Trans id="Gb8AS4" />
-          </Text>
+          </Paragraph>
           <Stack mt="3" space="3">
             {providerToolDefinitions.map((providerToolDefinition) =>
               tD2({
@@ -192,11 +194,11 @@ export function CustomModelCapabilitiesAutoCheckCheckbox({
           </Stack>
         </Stack>
         <Stack pt="2">
-          <Stack layout="row" align="center" gap="2">
-            <h4 className={modelSectionHeadingClasses}>
+          <Row gap="2">
+            <ModelSectionHeading>
               <Trans id="sl-bjT" />
-            </h4>
-          </Stack>
+            </ModelSectionHeading>
+          </Row>
           <ResponsiveGrid
             columns={{
               base: 1,
@@ -207,7 +209,7 @@ export function CustomModelCapabilitiesAutoCheckCheckbox({
             mt="3"
           >
             {Q10.filter((item) => ti2(eg2).includes(item.id)).map((item) => (
-              <Stack layout="row" align="center" gap="1" key={item.id}>
+              <Row gap="1" key={item.id}>
                 {tD2({
                   key: item.id,
                   enabled: to2.includes(item.id),
@@ -228,7 +230,7 @@ export function CustomModelCapabilitiesAutoCheckCheckbox({
                 >
                   <HelpCircleIcon className="text-gray-400" />
                 </span>
-              </Stack>
+              </Row>
             ))}
           </ResponsiveGrid>
         </Stack>

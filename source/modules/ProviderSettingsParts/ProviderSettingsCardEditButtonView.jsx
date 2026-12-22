@@ -12,12 +12,16 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { ProviderSettingsActionsMenuView } from "./ProviderSettingsActionsMenuView.jsx";
 import { ProviderSettingsSecretEditButtonView } from "./ProviderSettingsSecretEditButtonView.jsx";
-import { handleI18nText } from "./handleI18nText.jsx";
+import { translateApiSettingText } from "./handleI18nText.jsx";
 import "react/jsx-runtime";
 import { ProviderSettingsFieldToggleView } from "./ProviderSettingsFieldToggleView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export function ProviderSettingsCardEditButtonView({
   provider,
@@ -64,9 +68,9 @@ export function ProviderSettingsCardEditButtonView({
       ) : null,
     value2 =
       loading && !editing ? (
-        <Stack layout="row" className="h-9 w-9" align="center" justify="center">
+        <CenteredRow className="h-9 w-9">
           <LoadingSpinner width={20} height={20} />
-        </Stack>
+        </CenteredRow>
       ) : (
         value
       ),
@@ -91,7 +95,7 @@ export function ProviderSettingsCardEditButtonView({
     ),
     value4 =
       matches || value ? (
-        <Stack layout="row" noShrink align="center" gap="1">
+        <Row noShrink gap="1">
           {matches ? (
             <button
               data-element-id="provider-settings-card-edit-button"
@@ -111,15 +115,14 @@ export function ProviderSettingsCardEditButtonView({
             </button>
           ) : null}
           {value2 ? <div className="hidden md:flex">{value2}</div> : null}
-        </Stack>
+        </Row>
       ) : null;
   return (
-    <Stack
+    <Column
       as="form"
       data-element-id="provider-settings-card-form"
       data-element-key={provider.id}
       onSubmit={onSubmit}
-      layout="column"
       gap="2"
       className={joinClassNames(
         variant === "popup"
@@ -127,8 +130,7 @@ export function ProviderSettingsCardEditButtonView({
           : "rounded-2xl border border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-transparent",
       )}
     >
-      <Stack
-        layout="column"
+      <Column
         gap="2"
         className={joinClassNames(
           variant === "popup"
@@ -136,9 +138,7 @@ export function ProviderSettingsCardEditButtonView({
             : "md:flex-row md:items-center md:justify-between",
         )}
       >
-        <Stack
-          layout="row"
-          align="center"
+        <Row
           gap="2"
           className={joinClassNames(
             "h-fit",
@@ -153,7 +153,7 @@ export function ProviderSettingsCardEditButtonView({
               scale="sm"
               weight="semibold"
             >
-              {handleI18nText({
+              {translateApiSettingText({
                 i18n,
                 text: requiredSettings[0]?.label,
               })}{" "}
@@ -199,12 +199,12 @@ export function ProviderSettingsCardEditButtonView({
           {value2 ? (
             <div className="ms-auto shrink-0 md:hidden">{value2}</div>
           ) : null}
-        </Stack>
-        <Stack layout="row" minZero grow align="center" gap="2">
+        </Row>
+        <Row minZero grow gap="2">
           {value3}
           {value4}
-        </Stack>
-      </Stack>
+        </Row>
+      </Column>
       {optionalSettings.length > 0 ? (
         <div className={variant === "popup" ? "" : "md:ps-[198px]"}>
           <Button
@@ -248,13 +248,13 @@ export function ProviderSettingsCardEditButtonView({
         </div>
       ) : null}
       {editing ? (
-        <Stack
-          layout="row"
+        <Row
           gap="2"
           mt="2"
           className={joinClassNames(
             variant === "popup" ? "flex-row-reverse" : "md:ps-[198px]",
           )}
+          align="none"
         >
           <>
             <ThemedButton
@@ -282,19 +282,18 @@ export function ProviderSettingsCardEditButtonView({
               <Trans id="dEgA5A" />
             </ThemedButton>
           </>
-        </Stack>
+        </Row>
       ) : null}
       {error ? (
-        <Text
-          as="p"
+        <Paragraph
           tone="danger"
           scale="sm"
           mt="1"
           className={joinClassNames(variant === "popup" ? "" : "md:ps-[198px]")}
         >
           {error}
-        </Text>
+        </Paragraph>
       ) : null}
-    </Stack>
+    </Column>
   );
 }

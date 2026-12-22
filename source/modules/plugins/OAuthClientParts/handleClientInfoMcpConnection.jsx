@@ -1,7 +1,9 @@
 import { OAuthFlowClient, pendingOAuthCalls, f } from "../OAuthClient.jsx";
-import { MCPConnectionTokenRefreshError } from "../../ModelResponse.jsx";
-import { PendingCallDeduplication } from "../../state/PendingCallDeduplication.jsx";
-import { MCPClient } from "../../ModelResponse.jsx";
+import {
+  MCPConnectionTokenRefreshError,
+  MCPClient,
+} from "../../ModelResponse.jsx";
+import { dedupePendingCall } from "../../state/PendingCallDeduplication.jsx";
 export const handleClientInfoMcpConnection = async ({
   clientInfo,
   mcpConnection,
@@ -43,7 +45,7 @@ export const handleClientInfoMcpConnection = async ({
         )
           return access_token;
         try {
-          return await PendingCallDeduplication({
+          return await dedupePendingCall({
             pendingCalls: pendingOAuthCalls,
             key: mcpConnection.id,
             fn: async () => {

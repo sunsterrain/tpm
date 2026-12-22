@@ -4,8 +4,9 @@ import { FillSecondaryfillView3 } from "../ChatPage.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { SpriteImage } from "../i18n/SiteLocaleHook.jsx";
 import { Trans } from "@lingui/react";
-import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { RoundAvatar } from "../components/common/RoundAvatar.jsx";
 import { CoverImage } from "../components/common/CoverImage.jsx";
 export function ModelComparisonDemo() {
@@ -44,15 +45,8 @@ export function ModelComparisonDemo() {
     return () => clearInterval(setIntervalResult);
   }, [items.length]);
   return (
-    <Stack
-      cursor="default"
-      padding="6"
-      textSize="sm"
-      layout="column"
-      gap="4"
-      fullHeight
-    >
-      <Text layout="row" gap="2" scale="sm" className="text-slate-600">
+    <Column cursor="default" padding="6" textSize="sm" gap="4" fullHeight>
+      <InlineRow gap="2" scale="sm" className="text-slate-600">
         <RoundAvatar>
           <SpriteImage
             src="/assets/ai-characters/realistic-portraits.png"
@@ -72,11 +66,11 @@ export function ModelComparisonDemo() {
         >
           <Trans id="38qqRe" />
         </Text>
-      </Text>
-      <Text layout="row" gap="2" scale="xs" className="text-slate-600">
+      </InlineRow>
+      <InlineRow gap="2" scale="xs" className="text-slate-600">
         <Trans id="4naYOx" /> <ChevronDownIcon className="w-3 h-3" />
-      </Text>
-      <Text layout="row" gap="3">
+      </InlineRow>
+      <InlineRow gap="3">
         {items.map((item, index) => (
           <Text
             flex
@@ -111,7 +105,7 @@ export function ModelComparisonDemo() {
         <span className="w-8 h-8 flex items-center justify-center rounded-full ring-1 ring-slate-900/10">
           <FillSecondaryfillView3 className="w-4 h-4 shrink-0" />
         </span>
-      </Text>
+      </InlineRow>
       <Text
         padding="3"
         fullWidth
@@ -165,6 +159,6 @@ export function ModelComparisonDemo() {
           />
         </Text>
       </Text>
-    </Stack>
+    </Column>
   );
 }

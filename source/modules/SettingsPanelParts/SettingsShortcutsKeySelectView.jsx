@@ -1,4 +1,4 @@
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import {
   useKeyboardShortcuts2,
   KEYBOARD_SHORTCUT_LETTERS,
@@ -8,11 +8,11 @@ import { Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
-import { Field } from "../components/ui/Field.jsx";
+import { SelectField } from "../components/ui/SelectField.jsx";
 export const SettingsShortcutsKeySelectView = () => {
   let [keyboardShortcuts2, setKeyboardShortcuts2] =
     useKeyboardShortcuts2(keyboardShortcuts);
-  MountEffectHook(() => {
+  useMountEffect(() => {
     let record = {
       ...keyboardShortcuts,
       ...keyboardShortcuts2,
@@ -84,8 +84,7 @@ export const SettingsShortcutsKeySelectView = () => {
               <Stack textSize="sm" weight="semibold">
                 {item.label}
               </Stack>
-              <Field
-                as="select"
+              <SelectField
                 data-element-id="settings-shortcuts-key-select"
                 data-element-key={item.field}
                 variant="ringGray"
@@ -115,7 +114,7 @@ export const SettingsShortcutsKeySelectView = () => {
                     {item2}
                   </option>
                 ))}
-              </Field>
+              </SelectField>
             </React.Fragment>
           ))}
         </ResponsiveGrid>

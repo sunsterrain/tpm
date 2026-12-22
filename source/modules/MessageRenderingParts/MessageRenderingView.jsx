@@ -1,7 +1,6 @@
 import { DownloadDocumentIcon } from "../icons/DownloadDocumentIcon.jsx";
-import { topLevelDomains, Highlight } from "../MessageRendering.jsx";
-import { MermaidView } from "../MermaidView.jsx";
-import { MermaidDiagram } from "../MermaidView.jsx";
+import { topLevelDomains } from "../MessageRendering.jsx";
+import { MermaidView, MermaidDiagram } from "../MermaidView.jsx";
 import { ImageAltTextToggle } from "../chat/ImageAltTextToggle.jsx";
 import { ImageContentBlock } from "../chat/ImageContentBlock.jsx";
 import {
@@ -11,6 +10,7 @@ import {
 import { AdminDomainCheck } from "../account/AdminDomainCheck.jsx";
 import { TableViewerDialog } from "../chat/TableViewerDialog.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { languages, Highlight as SharedHighlight } from "../Highlight.jsx";
 export const MessageRenderingView = ({
   showTableActions,
   showOpenInCodePen,
@@ -191,14 +191,14 @@ export const MessageRenderingView = ({
           {children}
         </code>
       );
-    let language2 = Highlight.g.includes(language) ? language : "text";
+    let language2 = languages.includes(language) ? language : "text";
     return (
       <MermaidView
         code={children[0]}
         language={language}
         showOpenInCodePen={showOpenInCodePen}
       >
-        <Highlight.U
+        <SharedHighlight
           language={language2}
           customStyle={{
             marginTop: 0,
@@ -209,7 +209,7 @@ export const MessageRenderingView = ({
           {...rest}
         >
           {String(children).replace(/\n$/, "")}
-        </Highlight.U>
+        </SharedHighlight>
       </MermaidView>
     );
   },

@@ -4,15 +4,14 @@ import {
   ChatUtilitiesView2,
   ChatUtilitiesView,
   getTrainingDataQuery,
+  filterSkillPlugins,
+  buildSkillsPrompt,
 } from "../ChatUtilities.jsx";
 import { resolveVariableDefaults } from "../Toolbox.jsx";
-import { MemoryCommandRuntimeApi as MemoryCommandRuntimeApiImport } from "../agents/MemoryCommandRuntime.jsx";
 import { buildMemoryScopesPrompt } from "../agents/MemoryCommandRuntime.jsx";
 import { buildAttachmentsPrompt } from "../attachments/AttachmentPromptFormatter.jsx";
 import { ATTACHMENTS_PLUGIN } from "../state/ApplicationConstants.jsx";
 import { parseAttachmentWithCache } from "../attachments/AttachmentTextExtraction.jsx";
-import { filterSkillPlugins, buildSkillsPrompt } from "../ChatUtilities.jsx";
-MemoryCommandRuntimeApiImport;
 let SystemInstructionBuilderView = async (
   value = defaultSystemPrompt,
   {

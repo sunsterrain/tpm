@@ -4,6 +4,7 @@ import { LocaleView } from "../ChatPage.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
 export function LanguageOptionView({
   language,
   selected,
@@ -35,9 +36,8 @@ export function LanguageOptionView({
           : "border-slate-200 hover:border-slate-300 hover:bg-slate-50 dark:border-white/10 dark:hover:border-white/20 dark:hover:bg-white/5",
       )}
     >
-      <Text
+      <InlineRow
         aria-hidden="true"
-        layout="row"
         noShrink
         position="relative"
         className="h-6 w-5 justify-center"
@@ -46,7 +46,7 @@ export function LanguageOptionView({
         {selected ? (
           <CheckCircleFilledIcon className="absolute -bottom-1 -end-1 h-3.5 w-3.5 rounded-full bg-white text-blue-600 dark:bg-zinc-950 dark:text-blue-500" />
         ) : null}
-      </Text>
+      </InlineRow>
       <Text minZero grow>
         <Text
           lang={isMissing ? locale : undefined}

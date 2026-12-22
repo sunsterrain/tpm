@@ -7,7 +7,7 @@ import {
   CYBER_MONDAY_PHASE_ID,
 } from "./PromotionPricingRules.jsx";
 let useLayoutEffect = React.useLayoutEffect;
-function ActivePromotionHook() {
+function useActivePromotion() {
   let { i18n } = useLingui(),
     [state, setState] = React.useState(null);
   useLayoutEffect(() => {
@@ -44,4 +44,4 @@ function ActivePromotionHook() {
     };
   }, [state, i18n]);
 }
-export { ActivePromotionHook };
+export { useActivePromotion };

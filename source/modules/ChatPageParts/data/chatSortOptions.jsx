@@ -1,8 +1,8 @@
 import {
   SORT_RECENT_FIRST,
-  text3,
-  text4,
-  text5,
+  SORT_OLDEST_FIRST,
+  SORT_TITLE_A_Z,
+  SORT_TITLE_Z_A,
 } from "../helpers/sortChatsBySelectedOption.jsx";
 export let chatSortOptions = [
   {
@@ -12,19 +12,19 @@ export let chatSortOptions = [
     },
   },
   {
-    id: text3,
+    id: SORT_OLDEST_FIRST,
     name: {
       id: "RDPWcT",
     },
   },
   {
-    id: text4,
+    id: SORT_TITLE_A_Z,
     name: {
       id: "mZ8cE_",
     },
   },
   {
-    id: text5,
+    id: SORT_TITLE_Z_A,
     name: {
       id: "MUnptd",
     },

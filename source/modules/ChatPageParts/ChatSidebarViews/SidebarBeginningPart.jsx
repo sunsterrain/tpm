@@ -35,7 +35,11 @@ import { ChatFilterSort } from "../ChatFilterSort.jsx";
 import * as React from "react";
 import { ContainerBox } from "../../components/ui/ContainerBox.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { InlineRow } from "../../components/ui/InlineRow.jsx";
+import { ScreenReaderText } from "../../components/ui/ScreenReaderText.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Row } from "../../components/ui/Row.jsx";
+import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
 import { Button } from "../../components/ui/Button.jsx";
 import { Field } from "../../components/ui/Field.jsx";
 export function SidebarBeginningPart({
@@ -124,9 +128,9 @@ export function SidebarBeginningPart({
               }
             >
               <UserProfileImageView className="w-11 h-11 rounded-xl" />
-              <Text className="jsx-7078ffb922cb3c38" srOnly>
+              <ScreenReaderText className="jsx-7078ffb922cb3c38">
                 <Trans id="lO1Uso" />
-              </Text>
+              </ScreenReaderText>
             </button>
           ) : null}
           {th2 ? null : (
@@ -263,12 +267,7 @@ export function SidebarBeginningPart({
           </div>
         </Stack>
         {tags.length > 0 || selectedModelIDs.length > 0 ? (
-          <Stack
-            className="jsx-7078ffb922cb3c38"
-            gap="2"
-            layout="wrap"
-            align="center"
-          >
+          <WrappingRow className="jsx-7078ffb922cb3c38" gap="2" align="center">
             {tags.map((tag, index) => (
               <Button
                 data-element-id="sidebar-tag-filter-button"
@@ -319,16 +318,10 @@ export function SidebarBeginningPart({
                 </button>
               );
             })}
-          </Stack>
+          </WrappingRow>
         ) : null}
         {eF2 && (
-          <Stack
-            className="jsx-7078ffb922cb3c38"
-            layout="row"
-            fullWidth
-            gapX="2"
-            align="center"
-          >
+          <Row className="jsx-7078ffb922cb3c38" fullWidth gapX="2">
             <Field
               data-element-id="sidebar-select-all-checkbox"
               type="checkbox"
@@ -355,7 +348,7 @@ export function SidebarBeginningPart({
                     : "text-slate-900 border-slate-400 hover:bg-slate-900/10 active:bg-slate-900/15 disabled:text-neutral-400 disabled:border-neutral-300 dark:disabled:border-neutral-600 dark:disabled:text-neutral-500 dark:border-slate-600 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25",
                 )}
               >
-                <Text className="jsx-7078ffb922cb3c38" layout="row" gap="0.5">
+                <InlineRow className="jsx-7078ffb922cb3c38" gap="0.5">
                   <Trans id="s68EDj" />
                   <span
                     className={
@@ -370,7 +363,7 @@ export function SidebarBeginningPart({
                   >
                     ({eq2.length})
                   </span>
-                </Text>
+                </InlineRow>
                 <ChevronDownIcon
                   className="w-[18px] h-[18px] flex-shrink-0"
                   aria-hidden="true"
@@ -527,7 +520,7 @@ export function SidebarBeginningPart({
                 </MenuItems>
               </Transition>
             </Menu>
-          </Stack>
+          </Row>
         )}
       </div>
     </div>

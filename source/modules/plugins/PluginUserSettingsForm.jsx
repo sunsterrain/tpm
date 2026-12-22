@@ -4,14 +4,14 @@ import { SecretInput } from "../ui/SecretInput.jsx";
 import "react/jsx-runtime";
 import { Trans } from "@lingui/react";
 import * as React from "react";
-import { ToolboxApi as ToolboxApiImport } from "../Toolbox.jsx";
+import { isMaskedSecret } from "../Toolbox.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { MutedCaptionBlock } from "../components/common/MutedCaptionBlock.jsx";
-import { Field } from "../components/ui/Field.jsx";
-var ToolboxApi = ToolboxApiImport;
+import { SelectField } from "../components/ui/SelectField.jsx";
 let text =
   "disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base sm:text-sm dark:placeholder:text-slate-400 px-3 py-2.5 focus:ring-blue-600 focus:ring-2 focus:ring-inset grow w-full border-none rounded-lg";
 function PluginUserSettingsForm({
@@ -37,18 +37,17 @@ function PluginUserSettingsForm({
   }, [entries]);
   let value = Object.keys(state).some((item) => state[item] !== entries[item]);
   return (
-    <Stack layout="column" gap="4">
+    <Column gap="4">
       {(userSettings || []).length === 0 ? (
-        <Text as="p" layout="center" tone="soft" padding="4">
+        <Paragraph layout="center" tone="soft" padding="4">
           <Trans id="saqKEO" />
-        </Text>
+        </Paragraph>
       ) : null}
       <Stack space="2">
         {(userSettings || []).map((item, index) => (
-          <Stack
+          <Column
             data-element-id="plugins-user-settings-item"
             data-element-key={item.name}
-            layout="column"
             gap="2"
             key={index}
           >
@@ -74,8 +73,7 @@ function PluginUserSettingsForm({
             {showInput ? (
               <>
                 {item.type === "enum" ? (
-                  <Field
-                    as="select"
+                  <SelectField
                     data-element-id="plugins-user-settings-select"
                     id="model"
                     variant="inset"
@@ -99,9 +97,9 @@ function PluginUserSettingsForm({
                         {item.valueLabels?.[item2] ?? item2}
                       </option>
                     ))}
-                  </Field>
+                  </SelectField>
                 ) : item.type === "password" ||
-                  (0, ToolboxApi.v)(entries[item.name]) ? (
+                  isMaskedSecret(entries[item.name]) ? (
                   <SecretInput
                     data-element-id="plugins-user-settings-secret-input"
                     type={item.type || "text"}
@@ -141,7 +139,7 @@ function PluginUserSettingsForm({
                 )}
               </>
             ) : null}
-          </Stack>
+          </Column>
         ))}
       </Stack>
       {readOnly || (userSettings || []).length === 0 ? null : (
@@ -159,7 +157,7 @@ function PluginUserSettingsForm({
           </span>
         </ThemedButton>
       )}
-    </Stack>
+    </Column>
   );
 }
 export { PluginUserSettingsForm };

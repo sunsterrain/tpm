@@ -2,11 +2,12 @@ import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
 import "../Plugins.jsx";
-import { ERROR_NOTICE_CLASS } from "../ui/AccountFormStyles.jsx";
+import { ErrorNotice } from "../components/ui/ErrorNotice.jsx";
 import PluginImportAndValidation from "../plugins/PluginImportAndValidation.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
 export const PluginsGithubImportFormView = ({ onSuccess }) => {
   let { _: _ } = useLingui(),
     [value, setValue] = React.useState(""),
@@ -17,9 +18,8 @@ export const PluginsGithubImportFormView = ({ onSuccess }) => {
       try {
         setText("");
         setIsDisabled(true);
-        let value2 = await (0, PluginImportAndValidation.fetchPluginFromGithub)(
-          value,
-        );
+        let value2 =
+          await PluginImportAndValidation.fetchPluginFromGithub(value);
         onSuccess(value2);
       } catch (error) {
         console.error(error);
@@ -40,7 +40,7 @@ export const PluginsGithubImportFormView = ({ onSuccess }) => {
       mt="2"
       space="2"
     >
-      <Stack layout="column" responsiveRow className="sm:items-center" gap="2">
+      <Column responsiveRow className="sm:items-center" gap="2">
         <StyledTextInput
           data-element-id="plugin-url-input"
           name="url"
@@ -64,8 +64,8 @@ export const PluginsGithubImportFormView = ({ onSuccess }) => {
             <Trans id="KhmHXQ" />
           </span>
         </ThemedButton>
-      </Stack>
-      {text ? <div className={ERROR_NOTICE_CLASS}>{text}</div> : null}
+      </Column>
+      {text ? <ErrorNotice>{text}</ErrorNotice> : null}
     </Stack>
   );
 };

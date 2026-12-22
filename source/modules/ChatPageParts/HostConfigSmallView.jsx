@@ -1,4 +1,4 @@
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import "../ChatPage.jsx";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
 import { LoginButtonView } from "./LoginButtonView.jsx";
@@ -10,7 +10,7 @@ export function HostConfigSmallView({
   setOpenOrgUserProfilePopup,
 }) {
   let { user, setUser, loading, loadUser } = useHostedUser();
-  (0, MountEffectHook)(() => {
+  (0, useMountEffect)(() => {
     hostConfig.currentUser && setUser(hostConfig.currentUser);
     loadUser();
   });

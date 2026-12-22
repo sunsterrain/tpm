@@ -24,6 +24,10 @@ import { Trans } from "@lingui/react";
 import { DialogTitle } from "@headlessui/react";
 import { AgentMemoriesPopoverView } from "./AgentMemoriesPopoverView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function CurrentCharacter({
   character,
@@ -257,10 +261,10 @@ export function CurrentCharacter({
             id: "ohUJJM",
           }),
           value: (
-            <Stack layout="column" gap="1">
-              <Stack layout="wrap" gapX="3" gapY="1">
+            <Column gap="1">
+              <WrappingRow gapX="3" gapY="1">
                 {mapped}
-              </Stack>
+              </WrappingRow>
               {items
                 .filter(({ available }) => !available)
                 .map(({ unsupportedModelNames, label: label2, key }) => (
@@ -286,7 +290,7 @@ export function CurrentCharacter({
                     )}
                   </div>
                 ))}
-            </Stack>
+            </Column>
           ),
         },
         {
@@ -365,7 +369,7 @@ export function CurrentCharacter({
       ].filter((item) => item.isVisible);
     return (
       <div data-element-id="current-character">
-        <Stack layout="row" align="start" gap="4">
+        <Row align="start" gap="4">
           <ResolvedImageAndCharacterAvatar
             character={character}
             size="default"
@@ -386,20 +390,13 @@ export function CurrentCharacter({
               </div>
             ) : null}
           </Stack>
-        </Stack>
+        </Row>
         {filtered.length ? (
-          <Stack mt="4" layout="column">
+          <Column mt="4">
             {filtered.map((item) => {
               let _Viewt2 = item.icon;
               return (
-                <Stack
-                  layout="row"
-                  align="start"
-                  gap="3"
-                  py="1.5"
-                  textSize="sm"
-                  key={item.id}
-                >
+                <Row align="start" gap="3" py="1.5" textSize="sm" key={item.id}>
                   <div className="flex min-h-6 w-36 shrink-0 items-center gap-2 text-slate-600 dark:text-slate-400">
                     <_Viewt2 className="h-4 w-4 shrink-0" />
                     <span>{item.label}</span>
@@ -407,10 +404,10 @@ export function CurrentCharacter({
                   <div className="flex min-h-6 min-w-0 flex-1 items-center text-slate-900 dark:text-white">
                     {item.value}
                   </div>
-                </Stack>
+                </Row>
               );
             })}
-          </Stack>
+          </Column>
         ) : null}
       </div>
     );
@@ -426,13 +423,7 @@ export function CurrentCharacter({
       className="max-w-lg"
       mx="auto"
     >
-      <Stack
-        layout="column"
-        align="center"
-        justify="center"
-        gap="4"
-        antialiased
-      >
+      <Column align="center" justify="center" gap="4" antialiased>
         <ResolvedImageAndCharacterAvatar character={character} size="default" />
         <Stack textAlign="center">
           <div className={showResetButtons ? "md:px-20" : ""}>
@@ -486,11 +477,8 @@ export function CurrentCharacter({
               {character.description}
             </div>
           ) : null}
-          <Stack
+          <CenteredRow
             mt="3"
-            layout="row"
-            align="center"
-            justify="center"
             gapX="4"
             gapY="1.5"
             wrapItems
@@ -518,9 +506,9 @@ export function CurrentCharacter({
             {length > 0 ? (
               <AgentMemoriesPopoverView memories={memories} showCount={true} />
             ) : null}
-          </Stack>
+          </CenteredRow>
         </Stack>
-      </Stack>
+      </Column>
     </Stack>
   );
 }

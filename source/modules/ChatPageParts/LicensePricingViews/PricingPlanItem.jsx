@@ -20,7 +20,14 @@ import { PromotionView } from "../PromotionView.jsx";
 import "react/jsx-runtime";
 import { PlansRenderBuyButtonView } from "../PlansRenderBuyButtonView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { Row } from "../../components/ui/Row.jsx";
+import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { DialogHeading } from "../../components/ui/DialogHeading.jsx";
+import { InlineRow } from "../../components/ui/InlineRow.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { MobileOnlyText } from "../../components/common/MobileOnlyText.jsx";
 export function PricingPlanItem({
@@ -37,20 +44,11 @@ export function PricingPlanItem({
 }) {
   return (
     <section>
-      <Stack
-        position="relative"
-        className="isolate"
-        pb="6"
-        layout="column"
-        gap="6"
-      >
+      <Column position="relative" className="isolate" pb="6" gap="6">
         <div className="absolute -inset-x-4 sm:-inset-x-6 top-0 -z-10 block h-full rounded-t-3xl bg-gradient-to-r from-cyan-50 via-blue-200/70 to-yellow-100/60 dark:from-purple-400/25 dark:via-blue-500/25 dark:to-yellow-300/15" />
         <div className="absolute -inset-x-4 sm:-inset-x-6 top-0 -z-10 block h-56 rounded-t-3xl bg-[linear-gradient(to_bottom,rgba(255,255,255,1)_0%,rgba(255,255,255,0.92)_25%,rgba(255,255,255,0.7)_45%,rgba(255,255,255,0.4)_65%,rgba(255,255,255,0.15)_82%,rgba(255,255,255,0)_100%)] dark:bg-[linear-gradient(to_bottom,rgba(9,9,11,1)_0%,rgba(9,9,11,0.92)_25%,rgba(9,9,11,0.7)_45%,rgba(9,9,11,0.4)_65%,rgba(9,9,11,0.15)_82%,rgba(9,9,11,0)_100%)]" />
         <div className="absolute -inset-x-4 sm:-inset-x-6 bottom-0 -z-10 block h-40 bg-[linear-gradient(to_top,rgba(255,255,255,1)_0%,rgba(255,255,255,0.92)_25%,rgba(255,255,255,0.7)_45%,rgba(255,255,255,0.4)_65%,rgba(255,255,255,0.15)_82%,rgba(255,255,255,0)_100%)] dark:bg-[linear-gradient(to_top,rgba(9,9,11,1)_0%,rgba(9,9,11,0.92)_25%,rgba(9,9,11,0.7)_45%,rgba(9,9,11,0.4)_65%,rgba(9,9,11,0.15)_82%,rgba(9,9,11,0)_100%)]" />
-        <Stack
-          layout="row"
-          align="center"
-          justify="center"
+        <CenteredRow
           className={joinClassNames(showBranding ? "sm:justify-between" : "")}
         >
           {showBranding ? (
@@ -68,9 +66,7 @@ export function PricingPlanItem({
               </Text>
             </Stack>
           ) : null}
-          <Stack
-            layout="row"
-            align="center"
+          <Row
             gap="2"
             rounded="full"
             textSize="xs"
@@ -96,7 +92,7 @@ export function PricingPlanItem({
                 }}
               />
             </span>
-            <Text layout="row" gap="1">
+            <InlineRow gap="1">
               <SpriteImage
                 src="/assets/landing-page/trustpilot-logo.svg"
                 alt={""}
@@ -108,19 +104,13 @@ export function PricingPlanItem({
               <Text weight="semibold" tone="strong">
                 Trustpilot
               </Text>
-            </Text>
-          </Stack>
-        </Stack>
+            </InlineRow>
+          </Row>
+        </CenteredRow>
         <Stack space="2">
-          <Text
-            as="h2"
-            scale="xl3"
-            className="sm:text-4xl"
-            weight="semibold"
-            layout="center"
-          >
+          <DialogHeading scale="xl3" className="sm:text-4xl">
             <Trans id="Wc4YZZ" />
-          </Text>
+          </DialogHeading>
           <div className="text-base text-center text-slate-600 dark:text-slate-300">
             <div>
               <Trans id="4KL39D" />
@@ -160,8 +150,7 @@ export function PricingPlanItem({
                     percent={discountPercentage(item)}
                   />
                 ) : null}
-                <Stack
-                  layout="column"
+                <Column
                   align="center"
                   justify="center"
                   gap="3"
@@ -170,12 +159,7 @@ export function PricingPlanItem({
                     "col-start-1 row-start-1 sm:col-auto sm:row-auto",
                   )}
                 >
-                  <Stack
-                    layout="row"
-                    align="center"
-                    className="sm:justify-center"
-                    gap="2"
-                  >
+                  <Row className="sm:justify-center" gap="2">
                     {item.icon}
                     <p className="text-slate-700 dark:text-slate-300 text-start sm:text-center text-lg sm:text-base font-semibold">
                       <Trans
@@ -185,12 +169,11 @@ export function PricingPlanItem({
                         }}
                       />
                     </p>
-                  </Stack>
+                  </Row>
                   <Stack space="2">
                     {item?.originalPrice ? (
                       <Stack space="1">
-                        <Stack
-                          layout="wrap"
+                        <WrappingRow
                           align="center"
                           justify="center"
                           gapX="1.5"
@@ -219,7 +202,7 @@ export function PricingPlanItem({
                             ${item.originalPrice}
                             <span className="w-full h-px bg-slate-500 -rotate-[10deg] absolute inset-x-0 top-1/2 dark:bg-slate-200" />
                           </Text>
-                        </Stack>
+                        </WrappingRow>
                       </Stack>
                     ) : (
                       <div className="text-center text-4xl font-extrabold">
@@ -228,14 +211,13 @@ export function PricingPlanItem({
                     )}
                   </Stack>
                   {item?.subtitle ? (
-                    <Text
-                      as="p"
+                    <Paragraph
                       layout="center"
                       scale="sm"
                       className="text-slate-600 dark:text-slate-300"
                     >
                       {i18n._(item.subtitle)}
-                    </Text>
+                    </Paragraph>
                   ) : null}
                   {item?.originalPrice ? (
                     <PromotionView
@@ -243,7 +225,7 @@ export function PricingPlanItem({
                       promotion={value2}
                     />
                   ) : null}
-                </Stack>
+                </Column>
                 <ThemedButton
                   data-element-id="pricing-plan-buy-button"
                   className="group col-span-2 row-start-2 sm:col-auto sm:row-auto"
@@ -255,8 +237,7 @@ export function PricingPlanItem({
                   {item.name}
                 </ThemedButton>
                 <div className="col-start-2 row-start-1 sm:col-auto sm:row-auto sm:space-y-2 sm:mt-2">
-                  <Text
-                    as="p"
+                  <Paragraph
                     className="sm:block"
                     hidden
                     scale="xs"
@@ -265,11 +246,11 @@ export function PricingPlanItem({
                     extraClassName="select-none"
                   >
                     {i18n._(item.featuresHeading)}
-                  </Text>
+                  </Paragraph>
                   <Stack as="ul" space="1">
                     {item.features.map((feature) => (
                       <Stack as="li" cursor="default" key={feature.name.id}>
-                        <Stack
+                        <Row
                           data-tooltip-id={
                             feature?.tooltip ? PRICING_TOOLTIP_ID : undefined
                           }
@@ -278,8 +259,6 @@ export function PricingPlanItem({
                               ? i18n._(feature.tooltip)
                               : undefined
                           }
-                          layout="row"
-                          align="center"
                           gap="1"
                           className={joinClassNames(
                             feature?.tooltip
@@ -288,7 +267,7 @@ export function PricingPlanItem({
                           )}
                         >
                           <CheckCircleFilledIcon className="text-blue-600 dark:text-blue-400 w-3 h-3 shrink-0" />
-                          <Text as="p" scale="sm">
+                          <Paragraph scale="sm">
                             {feature.shortName ? (
                               <>
                                 <MobileOnlyText>
@@ -301,11 +280,10 @@ export function PricingPlanItem({
                             ) : (
                               i18n._(feature.name)
                             )}
-                          </Text>
-                        </Stack>
+                          </Paragraph>
+                        </Row>
                         {feature?.logos ? (
-                          <Stack
-                            layout="wrap"
+                          <WrappingRow
                             align="center"
                             gap="1"
                             className="ps-4"
@@ -326,7 +304,7 @@ export function PricingPlanItem({
                                 />
                               </span>
                             ))}
-                          </Stack>
+                          </WrappingRow>
                         ) : null}
                       </Stack>
                     ))}
@@ -359,9 +337,9 @@ export function PricingPlanItem({
           </div>
         </Stack>
         <LicenseGuarantees />
-      </Stack>
+      </Column>
       <Stack fullWidth textAlign="center" space="4">
-        <Stack layout="wrap" align="center" justify="center" gap="2">
+        <WrappingRow align="center" justify="center" gap="2">
           {onChangeLicenseKey ? (
             <ThemedButton
               data-element-id="pricing-have-license-key-button"
@@ -390,7 +368,7 @@ export function PricingPlanItem({
             />
             <Trans id="qCo0Wf" />
           </ThemedButton>
-        </Stack>
+        </WrappingRow>
         {value3 ? (
           <PlansRenderBuyButtonView
             plans={items}

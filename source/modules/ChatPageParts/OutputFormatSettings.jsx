@@ -1,50 +1,35 @@
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import "react/jsx-runtime";
-import { Stack } from "../components/ui/Stack.jsx";
-import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+import { Column } from "../components/ui/Column.jsx";
 import { OrangeDot } from "../components/common/OrangeDot.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { Field } from "../components/ui/Field.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
+import { SelectField } from "../components/ui/SelectField.jsx";
+import { NameFieldLabel } from "../components/blocks/NameFieldLabel.jsx";
 export function OutputFormatSettings({ outputFormat, setOutputFormat }) {
   return (
-    <Stack
-      data-element-id="output-format-setting-container"
-      layout="column"
-      gapY="1"
-    >
-      <FieldLabel
+    <Column data-element-id="output-format-setting-container" gapY="1">
+      <NameFieldLabel
         data-element-id="output-format-setting-title"
-        htmlFor="name"
-        tone="strong"
-        scale="base"
-        weight="semibold"
-        layout="rowStart"
-        gap="2"
-        leading="normal"
+        label={<Trans id="kUi10t" />}
       >
-        <span>
-          <Trans id="kUi10t" />
-        </span>
         {outputFormat !== "" ? (
           <>
             <OrangeDot />
-            <Button
+            <LinkButton
               data-element-id="output-format-setting-reset-button"
               onClick={() => {
                 setOutputFormat("");
               }}
-              variant="link"
               weight="semibold"
               scale="sm"
             >
               <Trans id="OfhWJH" />
-            </Button>
+            </LinkButton>
           </>
         ) : null}
-      </FieldLabel>
-      <Field
-        as="select"
+      </NameFieldLabel>
+      <SelectField
         data-element-id="output-format-setting-options"
         value={outputFormat}
         onChange={(event) => {
@@ -340,7 +325,7 @@ export function OutputFormatSettings({ outputFormat, setOutputFormat }) {
         >
           <Trans id="z2HsPn" />
         </option>
-      </Field>
-    </Stack>
+      </SelectField>
+    </Column>
   );
 }

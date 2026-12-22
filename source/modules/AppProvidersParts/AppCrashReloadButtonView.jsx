@@ -3,7 +3,7 @@ import "../AppProviders.jsx";
 import { getAppStorage } from "../Storage.jsx";
 import { i18n } from "@lingui/core";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { ActionButton } from "../components/ui/ActionButton.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function AppCrashReloadButtonView() {
   let [flag, setFlag] = React.useState(false),
@@ -21,26 +21,20 @@ export function AppCrashReloadButtonView() {
   return (
     <Stack my="4" className="max-w-xl" mx="auto">
       <Stack textAlign="center">
-        <Button
+        <ActionButton
           data-element-id="app-crash-reload-button"
           onClick={() => {
             window.location.reload();
           }}
-          variant="primary"
-          rounded="md"
-          weight="medium"
-          layout="inlineRow"
           gap="2"
-          focusRing
           scale="base"
-          padding="md"
         >
           <span>
             {i18n._({
               id: "smuQPD",
             })}
           </span>
-        </Button>
+        </ActionButton>
         <Stack textSize="sm" my="2">
           {i18n._({
             id: "EsvvK6",
@@ -60,24 +54,18 @@ export function AppCrashReloadButtonView() {
           })}
         </summary>
         <div>
-          <Button
+          <ActionButton
             data-element-id="app-crash-dump-data-button"
             onClick={handleClick}
-            variant="primary"
-            rounded="md"
-            weight="medium"
-            layout="inlineRow"
             gap="2"
-            focusRing
             scale="base"
-            padding="md"
           >
             <span>
               {i18n._({
                 id: "hrHC9M",
               })}
             </span>
-          </Button>
+          </ActionButton>
           <Stack textSize="sm" my="2">
             {i18n._({
               id: "Yy58V6",
@@ -108,26 +96,21 @@ export function AppCrashReloadButtonView() {
           </Stack>
         ) : null}
         <div>
-          <Button
+          <ActionButton
             data-element-id="app-crash-clear-data-button"
             onClick={() => {
               setFlag(true);
             }}
             variant="danger"
-            rounded="md"
-            weight="medium"
-            layout="inlineRow"
             gap="2"
-            focusRing
             scale="base"
-            padding="md"
           >
             <span>
               {i18n._({
                 id: "IMaYoT",
               })}
             </span>
-          </Button>
+          </ActionButton>
           <Stack textSize="sm" my="2" className="text-red-500">
             {i18n._({
               id: "UNK4YR",
@@ -139,7 +122,7 @@ export function AppCrashReloadButtonView() {
                 id: "hDPtsF",
               })}
               <Stack my="2">
-                <Button
+                <ActionButton
                   data-element-id="app-crash-confirm-clear-data-button"
                   onClick={() => {
                     window.localStorage.clear();
@@ -149,20 +132,15 @@ export function AppCrashReloadButtonView() {
                     window.location.reload();
                   }}
                   variant="danger"
-                  rounded="md"
-                  weight="medium"
-                  layout="inlineRow"
                   gap="2"
-                  focusRing
                   scale="base"
-                  padding="md"
                 >
                   <span>
                     {i18n._({
                       id: "_InApI",
                     })}
                   </span>
-                </Button>
+                </ActionButton>
               </Stack>
             </Stack>
           ) : null}

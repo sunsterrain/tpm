@@ -19,9 +19,9 @@ import {
   NavSecuritySectionView,
 } from "../ChatPage.jsx";
 import { RightToLeftLayoutUtilities } from "../i18n/RightToLeftLayoutUtilities.jsx";
-import { uuidv4 } from "../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { MODEL_CATALOG } from "../ProviderCatalog.jsx";
-import { InstalledModelsHook } from "../providers/InstalledModelsHook.jsx";
+import { useInstalledModels } from "../providers/InstalledModelsHook.jsx";
 import {
   useDebouncedValue,
   useIsFirstRender,
@@ -35,7 +35,7 @@ import {
   isChatFeatureEnabled,
 } from "../ChatUtilities.jsx";
 import { FOLLOW_APP_THEME } from "../state/ApplicationConstants.jsx";
-import { SidebarThemeHook } from "../state/SidebarThemeHook.jsx";
+import { useResolvedSidebarTheme } from "../state/SidebarThemeHook.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import "react/jsx-runtime";
@@ -56,6 +56,7 @@ import { FolderSelectDialogView } from "./FolderSelectDialogView.jsx";
 import { FolderDeleteDialogView } from "./FolderDeleteDialogView.jsx";
 import { ChatTagsDialogView } from "./ChatTagsDialogView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export function createChatSidebar() {
   return React.memo(function ({
@@ -127,7 +128,7 @@ export function createChatSidebar() {
       [state4, setState4] = React.useState(null),
       [chat, setChat] = React.useState(null),
       [state5, setState5] = React.useState(new Set()),
-      [value] = SidebarThemeHook(FOLLOW_APP_THEME),
+      [value] = useResolvedSidebarTheme(FOLLOW_APP_THEME),
       [sidebarColorHue] = useSidebarColorHue(DEFAULT_SIDEBAR_COLOR_HUE),
       sidebarColorHue2 = Number.isInteger(hostConfig?.sidebarColorHue)
         ? hostConfig.sidebarColorHue
@@ -220,7 +221,7 @@ export function createChatSidebar() {
       debouncedValue = useDebouncedValue(text, 500),
       [tags, setTags] = React.useState([]),
       [selectedModelIDs, setSelectedModelIDs] = React.useState([]),
-      { allModels } = InstalledModelsHook(),
+      { allModels } = useInstalledModels(),
       value6 = React.useMemo(() => {
         let map = new Map();
         for (let item of items4)
@@ -844,12 +845,7 @@ export function createChatSidebar() {
         }}
         className="jsx-7078ffb922cb3c38 flex min-h-0 flex-1 flex-col bg-gray-800 max-w-[100vw] hide-when-print"
       >
-        <Stack
-          id="navbar"
-          layout="column"
-          grow
-          className="jsx-7078ffb922cb3c38"
-        >
+        <Column id="navbar" grow className="jsx-7078ffb922cb3c38">
           <nav
             data-element-id="side-bar-background"
             className={
@@ -956,7 +952,7 @@ export function createChatSidebar() {
               />
             </div>
           </nav>
-        </Stack>
+        </Column>
         <StyledJsxStyle.default id="7078ffb922cb3c38">
           {
             "#navbar.jsx-7078ffb922cb3c38{--lightningcss-light: ;--lightningcss-dark:initial;--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}"

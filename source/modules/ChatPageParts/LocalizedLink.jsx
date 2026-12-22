@@ -1,12 +1,12 @@
 import * as React from "react";
 import "../ChatPage.jsx";
 import PublicSiteRouting from "../i18n/PublicSiteRouting.jsx";
-import { SiteLocaleHook } from "../i18n/SiteLocaleHook.jsx";
+import { useSiteLocale } from "../i18n/SiteLocaleHook.jsx";
 import { useLocalizedPath } from "../state/SiteLocationContext.jsx";
 export function createLocalizedLink() {
   return React.forwardRef(function ({ href, onClick, children, ...rest }, ref) {
     let localizedPath = useLocalizedPath(),
-      { localizeHref, rememberPageLocale } = SiteLocaleHook(),
+      { localizeHref, rememberPageLocale } = useSiteLocale(),
       matches =
         typeof href == "string" &&
         href.startsWith("/") &&

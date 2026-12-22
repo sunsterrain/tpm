@@ -1,11 +1,11 @@
-import {
-  ChatUtilitiesApiBinding2,
-  AttachmentContentBuildersApiBinding2,
-} from "../ModelResponse.jsx";
+import "../ModelResponse.jsx";
 import {
   getAttachmentFormatFromMime,
   ATTACHMENT_FORMAT,
 } from "../ChatUtilities.jsx";
+import { sha256Hex } from "../ChatUtilitiesParts/helpers/sha256Hex.jsx";
+import { buildImageAttachment } from "../attachments/AttachmentContentBuildersParts/handleNameType2.jsx";
+import { buildFileAttachment } from "../attachments/AttachmentContentBuildersParts/handleNameType.jsx";
 export const buildSkillResourceContent = ({
   skillUUID,
   skillName,
@@ -24,9 +24,7 @@ export const buildSkillResourceContent = ({
   let base64Content = extracted?.base64Content ?? "",
     text = `data:${mimeType};base64,${base64Content}`,
     value = Math.floor((3 * base64Content.length) / 4),
-    value2 = (0, ChatUtilitiesApiBinding2.W)(
-      [resourcePath, mimeType, base64Content].join("\n"),
-    ),
+    value2 = sha256Hex([resourcePath, mimeType, base64Content].join("\n")),
     options = {
       id: `skill-${skillUUID}-${value2}`,
       name: last,
@@ -40,8 +38,8 @@ export const buildSkillResourceContent = ({
       text: `<skill_resource skill="${skillName}" path="${resourcePath}" mime="${mimeType}" size="${value}">`,
     },
     attachmentFormatFromMime === ATTACHMENT_FORMAT.IMAGE
-      ? (0, AttachmentContentBuildersApiBinding2.r)(options)
-      : (0, AttachmentContentBuildersApiBinding2.o)({
+      ? buildImageAttachment(options)
+      : buildFileAttachment({
           ...options,
           fileFormat:
             attachmentFormatFromMime === ATTACHMENT_FORMAT.BINARY

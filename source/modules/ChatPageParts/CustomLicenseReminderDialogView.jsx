@@ -4,8 +4,11 @@ import { KeyAngledIcon } from "../icons/ReactIconsThreeGlyphPack.jsx";
 import { AppDialog } from "../Dialog.jsx";
 import { Trans } from "@lingui/react";
 import { Text } from "../components/ui/Text.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+import { DialogHeading } from "../components/ui/DialogHeading.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
+import { CenteredActions } from "../components/ui/CenteredActions.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { ActionButton } from "../components/ui/ActionButton.jsx";
 export function CustomLicenseReminderDialogView({
   open,
   setOpen,
@@ -32,10 +35,10 @@ export function CustomLicenseReminderDialogView({
       }}
       showCloseButton={false}
     >
-      <Text as="h2" layout="center" scale="xl" weight="bold">
+      <DialogHeading weight="bold">
         <Trans id="R0g4gG" />
-      </Text>
-      <Text as="p" my="4" scale="sm" layout="center">
+      </DialogHeading>
+      <Paragraph my="4" scale="sm" layout="center">
         <b>
           <Trans
             id="pKmr0j"
@@ -44,16 +47,8 @@ export function CustomLicenseReminderDialogView({
             }}
           />
         </b>
-      </Text>
-      <Stack
-        my="4"
-        textAlign="center"
-        layout="row"
-        align="center"
-        justify="center"
-        wrapItems
-        gap="2"
-      >
+      </Paragraph>
+      <CenteredActions my="4" wrapItems gap="2">
         <Button
           data-element-id="custom-license-reminder-buy-button"
           onClick={() => {
@@ -77,20 +72,12 @@ export function CustomLicenseReminderDialogView({
             <Trans id="5B9kHs" />
           </span>
         </Button>
-      </Stack>
-      <Text as="p" mt="4" scale="xs" layout="center">
+      </CenteredActions>
+      <Paragraph mt="4" scale="xs" layout="center">
         <Trans id="Wkdy65" />
-      </Text>
-      <Stack
-        my="2"
-        textAlign="center"
-        layout="row"
-        align="center"
-        justify="center"
-        wrapItems
-        gap="2"
-      >
-        <Button
+      </Paragraph>
+      <CenteredActions my="2" wrapItems gap="2">
+        <ActionButton
           data-element-id="custom-license-reminder-enter-key-button"
           onClick={() => {
             count === 0 && setOpen(false);
@@ -99,13 +86,7 @@ export function CustomLicenseReminderDialogView({
             }, 1);
           }}
           variant="primaryFlat"
-          rounded="md"
-          weight="medium"
-          layout="inlineRow"
           gap="space1"
-          focusRing
-          scale="sm"
-          padding="md"
           border
           className="border-transparent shadow-sm focus:ring-blue-500 disabled:bg-gray-500"
         >
@@ -113,17 +94,10 @@ export function CustomLicenseReminderDialogView({
           <span>
             <Trans id="IRwH-C" />
           </span>
-        </Button>
-      </Stack>
-      <Stack
-        mt="4"
-        textAlign="center"
-        layout="row"
-        align="center"
-        justify="center"
-        spaceX="2"
-      >
-        <Button
+        </ActionButton>
+      </CenteredActions>
+      <CenteredActions mt="4" spaceX="2">
+        <ActionButton
           data-element-id="custom-license-reminder-later-button"
           onClick={() => {
             setOpen(false);
@@ -133,13 +107,7 @@ export function CustomLicenseReminderDialogView({
           }}
           disabled={count > 0}
           variant="field"
-          rounded="md"
-          weight="medium"
-          layout="inlineRow"
           gap="space1"
-          focusRing
-          scale="sm"
-          padding="md"
         >
           <span>
             <Trans
@@ -149,8 +117,8 @@ export function CustomLicenseReminderDialogView({
               }}
             />
           </span>
-        </Button>
-      </Stack>
+        </ActionButton>
+      </CenteredActions>
     </AppDialog>
   );
 }

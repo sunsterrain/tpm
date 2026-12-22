@@ -1,10 +1,10 @@
-import { Theme } from "../../Theme.jsx";
+import { useTheme } from "../../Theme.jsx";
 import { Button } from "../../components/ui/Button.jsx";
 import { MoonIcon, SunIcon } from "../../icons/ReactIconsSevenGlyphPack.jsx";
 import { i18n } from "@lingui/core";
 import { SystemThemeIcon } from "../SystemThemeIcon.jsx";
 export function DarkModeButtonView() {
-  let { themeMode, setThemeMode } = Theme();
+  let { themeMode, setThemeMode } = useTheme();
   return (
     <Button
       onClick={() =>

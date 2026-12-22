@@ -1,6 +1,6 @@
 import { ListLayoutIcon } from "../../icons/ListLayoutIcon.jsx";
 import { GridIcon } from "../../icons/GridIcon.jsx";
-export let items3 = [
+let CHAT_LAYOUT_OPTIONS = [
   {
     id: "list",
     icon: ListLayoutIcon,
@@ -10,3 +10,4 @@ export let items3 = [
     icon: GridIcon,
   },
 ];
+export { CHAT_LAYOUT_OPTIONS };

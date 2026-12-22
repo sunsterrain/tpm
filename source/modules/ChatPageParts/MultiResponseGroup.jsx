@@ -21,6 +21,7 @@ import { ResponseItem } from "./ResponseItem.jsx";
 import { ResponseDeltaMessageView } from "./ResponseDeltaMessageView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { IconButton } from "../components/ui/IconButton.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { RedCornerDot } from "../components/common/RedCornerDot.jsx";
 export function MultiResponseGroup({
@@ -372,7 +373,7 @@ export function MultiResponseGroup({
           >
             <div className="px-2 -ms-2 sm:rounded-b-xl bg-white dark:bg-[--main-dark-color] flex items-center justify-start gap-1 sm:gap-2 sm:flex-wrap w-fit max-w-full flex-wrap">
               {items.map((item) => (
-                <Button
+                <IconButton
                   data-element-id="multi-response-tab"
                   data-element-key={item.id}
                   data-tooltip-id="global"
@@ -432,7 +433,7 @@ export function MultiResponseGroup({
                       <span className="w-2 h-2 rounded-full absolute bg-green-500 bottom-0 end-0 animate-pulse" />
                     ) : null}
                   </Text>
-                </Button>
+                </IconButton>
               ))}
               {!readOnly && showModelSelection ? (
                 <div className="ps-4 border-s border-gray-300 dark:border-gray-600 flex items-center justify-center gap-4">

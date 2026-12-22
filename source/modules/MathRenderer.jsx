@@ -1,4 +1,7 @@
-import { ReactIconsSingleGlyph } from "./icons/ReactIconsSingleGlyph.jsx";
+import {
+  ReactIconsSingleGlyph,
+  RawContentPreview,
+} from "./icons/ReactIconsSingleGlyph.jsx";
 import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import ReactMarkdownReactMarkdown from "react-markdown";
@@ -7,17 +10,12 @@ import { joinClassNames } from "./ChatUtilities.jsx";
 import { EyeIcon } from "./icons/ReactIconsMediumPack.jsx";
 import { CodeSlashIcon } from "./icons/ReactIconsThreeGlyphPack.jsx";
 import { CopyIcon } from "./icons/ReactIconsLargeSolidPack.jsx";
-import * as HighlightPackage from "./Highlight.jsx";
-const HighlightImport = {
-  U: HighlightPackage["Highlight"],
-  g: HighlightPackage["languages"],
-};
-import { RawContentPreview } from "./icons/ReactIconsSingleGlyph.jsx";
+import "./Highlight.jsx";
 import { MarkdownMathDetector } from "./chat/MarkdownMathDetector.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
+import { Column } from "./components/ui/Column.jsx";
 import { Button } from "./components/ui/Button.jsx";
 let value;
-HighlightImport;
 const MathRenderer = (props) => {
   let { _: _ } = useLingui(),
     components = React.useMemo(
@@ -123,8 +121,7 @@ const MathRenderer = (props) => {
     );
   return showNavbar ? (
     <Stack mt="4">
-      <Stack
-        layout="column"
+      <Column
         align="end"
         justify="end"
         gap="2"
@@ -257,7 +254,7 @@ const MathRenderer = (props) => {
           ) : null}
           {navbarTrailingActions}
         </div>
-      </Stack>
+      </Column>
       <div>
         {flag3 ? value6 : <div className={markdownClassName}>{value5}</div>}
       </div>

@@ -1,4 +1,4 @@
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import { useUserProfiles6, LazyShareChatHtml } from "../ChatPage.jsx";
 import { IS_TYPINGMIND_MAC_APP } from "../ChatUtilities.jsx";
 import { JsonFileIcon } from "../agents/DynamicContextEndpointEditor.jsx";
@@ -10,17 +10,18 @@ import {
 import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.jsx";
 import { getAppStorage } from "../Storage.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import { InstalledModelsHook } from "../providers/InstalledModelsHook.jsx";
+import { useInstalledModels } from "../providers/InstalledModelsHook.jsx";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import { CloudShare } from "./CloudShare.jsx";
 import { TextShareCopyButtonView } from "./TextShareCopyButtonView.jsx";
 import { ShareFineTuneCopyButtonView } from "./ShareFineTuneCopyButtonView.jsx";
 import "react/jsx-runtime";
-import { Text } from "../components/ui/Text.jsx";
+import { DialogHeading } from "../components/ui/DialogHeading.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { ActionButton } from "../components/ui/ActionButton.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
 export function ShareChatLink({
   chatID,
@@ -32,10 +33,10 @@ export function ShareChatLink({
     found = (userProfiles6 || []).find((item) => item.isCurrent),
     [text, setText] = React.useState(""),
     [chatData, setChatData] = React.useState(null),
-    { getModelInfo } = InstalledModelsHook(),
+    { getModelInfo } = useInstalledModels(),
     chatRuntimeContext = useChatRuntimeContext(),
     { chatFeatures } = chatRuntimeContext.serverHostConfig;
-  MountEffectHook(() => {
+  useMountEffect(() => {
     (async () => {
       let value = await getAppStorage().get("CHAT_" + chatID);
       if (value) {
@@ -137,9 +138,9 @@ export function ShareChatLink({
       : null;
   return (
     <div>
-      <Text as="h2" scale="xl" weight="semibold" layout="center">
+      <DialogHeading>
         <Trans id="uD5_Z-" />
-      </Text>
+      </DialogHeading>
       {text === "typingmind" ? (
         <CloudShare
           chatData={chatData}
@@ -165,72 +166,51 @@ export function ShareChatLink({
           )}
           <Stack my="4">
             <ResponsiveGrid columns={2} gap={4} align="center">
-              <Stack layout="row" align="center" justify="end">
-                <Button
+              <Row justify="end">
+                <ActionButton
                   data-element-id="share-chat-secret-link-button"
                   disabled={isDisabled}
                   onClick={() => setText("typingmind")}
-                  variant="primary"
-                  rounded="md"
-                  weight="medium"
-                  layout="inlineRow"
                   gap="space1"
-                  focusRing
-                  scale="sm"
-                  padding="md"
                 >
                   <CloudIcon className="h-5 w-5" />
                   <span>
                     <Trans id="WNypG5" />
                   </span>
-                </Button>
-              </Stack>
+                </ActionButton>
+              </Row>
               <div>
                 <Trans id="qedMtm" />
               </div>
-              <Stack layout="row" align="center" justify="end">
-                <Button
+              <Row justify="end">
+                <ActionButton
                   data-element-id="share-chat-markdown-button"
                   disabled={isDisabled}
                   onClick={() => setText("text")}
-                  variant="primary"
-                  rounded="md"
-                  weight="medium"
-                  layout="inlineRow"
                   gap="space1"
-                  focusRing
-                  scale="sm"
-                  padding="md"
                 >
                   <DocumentTextIcon className="h-5 w-5" />
                   <span>
                     <Trans id="yJvxHg" />
                   </span>
-                </Button>
-              </Stack>
+                </ActionButton>
+              </Row>
               <div>
                 <Trans id="TwWdwu" />
               </div>
-              <Stack layout="row" align="center" justify="end">
-                <Button
+              <Row justify="end">
+                <ActionButton
                   data-element-id="share-chat-json-button"
                   disabled={isDisabled}
                   onClick={() => setText("json-fine-tune")}
-                  variant="primary"
-                  rounded="md"
-                  weight="medium"
-                  layout="inlineRow"
                   gap="space1"
-                  focusRing
-                  scale="sm"
-                  padding="md"
                 >
                   <JsonFileIcon className="h-5 w-5" />
                   <span>
                     <Trans id="B2Zb_F" />
                   </span>
-                </Button>
-              </Stack>
+                </ActionButton>
+              </Row>
               <div>
                 <Trans
                   id="XJyskP"
@@ -248,51 +228,37 @@ export function ShareChatLink({
                   }}
                 />
               </div>
-              <Stack layout="row" align="center" justify="end">
-                <Button
+              <Row justify="end">
+                <ActionButton
                   data-element-id="share-chat-html-button"
                   disabled={isDisabled}
                   onClick={() => setText("html")}
-                  variant="primary"
-                  rounded="md"
-                  weight="medium"
-                  layout="inlineRow"
                   gap="space1"
-                  focusRing
-                  scale="sm"
-                  padding="md"
                 >
                   <DocumentTextIcon className="h-5 w-5" />
                   <span>
                     <Trans id="94nlq2" />
                   </span>
-                </Button>
-              </Stack>
+                </ActionButton>
+              </Row>
               <div>
                 <Trans id="5zYChD" />
               </div>
               {!IS_TYPINGMIND_MAC_APP && (
                 <>
-                  <Stack layout="row" align="center" justify="end">
-                    <Button
+                  <Row justify="end">
+                    <ActionButton
                       data-element-id="share-chat-print-button"
                       disabled={isDisabled}
                       onClick={onPrint}
-                      variant="primary"
-                      rounded="md"
-                      weight="medium"
-                      layout="inlineRow"
                       gap="space1"
-                      focusRing
-                      scale="sm"
-                      padding="md"
                     >
                       <PdfFileIcon className="h-5 w-5" />
                       <span>
                         <Trans id="R3vQ4L" />
                       </span>
-                    </Button>
-                  </Stack>
+                    </ActionButton>
+                  </Row>
                   <div>
                     <Trans id="8AUk5H" />
                   </div>

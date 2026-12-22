@@ -1,4 +1,4 @@
-import { uuidv4 } from "../../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 export let createNewPlugin = () => {
   let text = "new_plugin_id_" + Math.floor(1e8 * Math.random());
   return {

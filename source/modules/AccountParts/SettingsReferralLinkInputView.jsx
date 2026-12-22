@@ -16,7 +16,10 @@ import { Trans } from "@lingui/react";
 import { TextIsDisabledView } from "./TextIsDisabledView.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
 import { SemiboldSlateSpan } from "../components/common/SemiboldSlateSpan.jsx";
 export function SettingsReferralLinkInputView() {
   let encodeURIComponentResult,
@@ -231,8 +234,8 @@ export function SettingsReferralLinkInputView() {
       </ResponsiveGrid>
       {recentReferrals && recentReferrals.length ? (
         <div>
-          <Text
-            as="h4"
+          <Heading
+            level={4}
             scale="xs"
             weight="semibold"
             className="uppercase tracking-wide"
@@ -240,20 +243,17 @@ export function SettingsReferralLinkInputView() {
             mb="2"
           >
             <Trans id="MVQNt0" />
-          </Text>
+          </Heading>
           <ul className="divide-y divide-slate-200 dark:divide-white/10 border border-slate-200 dark:border-white/10 rounded-2xl overflow-hidden">
             {recentReferrals.map((recentReferral, index) => (
-              <Stack
+              <SplitRow
                 as="li"
-                layout="row"
-                align="center"
-                justify="between"
                 px="4"
                 py="3"
                 className="bg-white dark:bg-zinc-900"
                 key={index}
               >
-                <Stack layout="row" align="center" gap="3" minZero>
+                <Row gap="3" minZero>
                   <span className="w-8 h-8 rounded-full bg-green-50 dark:bg-green-500/10 text-green-600 dark:text-green-400 flex items-center justify-center text-xs font-bold flex-shrink-0">
                     +0.5
                   </span>
@@ -264,13 +264,13 @@ export function SettingsReferralLinkInputView() {
                   >
                     {recentReferral.maskedEmail}
                   </Text>
-                </Stack>
+                </Row>
                 <Text scale="xs" tone="soft" className="ms-2 flex-shrink-0">
                   {recentReferral.createdAt
                     ? new Date(recentReferral.createdAt).toLocaleDateString()
                     : ""}
                 </Text>
-              </Stack>
+              </SplitRow>
             ))}
           </ul>
         </div>
@@ -297,8 +297,8 @@ export function SettingsReferralLinkInputView() {
         borderTop
         className="border-slate-200 dark:border-white/10"
       >
-        <Text
-          as="h4"
+        <Heading
+          level={4}
           scale="xs"
           weight="semibold"
           className="uppercase tracking-wide"
@@ -306,7 +306,7 @@ export function SettingsReferralLinkInputView() {
           mb="2"
         >
           <Trans id="4Y5H-g" />
-        </Text>
+        </Heading>
         <ul className="text-xs text-slate-500 dark:text-slate-400 space-y-1.5 list-disc ps-5">
           <li>
             <Trans

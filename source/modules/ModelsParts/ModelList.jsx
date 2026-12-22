@@ -14,9 +14,7 @@ import { ThemedButton } from "../ui/ThemedButton.jsx";
 import {
   messageFWsBTs2,
   SortDescendingIcon,
-  Dragging2,
   ShowCustomParamsIndicatorShowLimitsIndicatorView,
-  Dragging,
 } from "../Models.jsx";
 import { ModelCapabilityIndicators } from "../providers/ModelCapabilityIndicators.jsx";
 import { ModelAndProviderIcons } from "../providers/ModelAndProviderIcons.jsx";
@@ -33,8 +31,16 @@ import {
 import * as React from "react";
 import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
+import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
+import { IconButton } from "../components/ui/IconButton.jsx";
+import { MenuItemButton } from "../components/ui/MenuItemButton.jsx";
+import { Dragging as SharedDragging, Handle } from "../Dragging.jsx";
 export function ModelList({
   allModels,
   onToggleModelInstalled,
@@ -117,7 +123,7 @@ export function ModelList({
       [defaultModel],
     );
   return (
-    <Stack fullWidth layout="column" fullHeight className="max-h-full" gap="4">
+    <Column fullWidth fullHeight className="max-h-full" gap="4">
       {flag ? (
         <Stack layout="row" align="stretch" justify="end" gap="2">
           <ThemedButton
@@ -182,7 +188,7 @@ export function ModelList({
         </Stack>
       ) : (
         <Stack layout="column" gap="4">
-          <Stack layout="row" align="center" justify="center" gap="1">
+          <CenteredRow gap="1">
             <SearchInput
               data-element-id="models-list-search-input"
               type="search"
@@ -211,9 +217,9 @@ export function ModelList({
                       )}
                       disabled={updateModelSettingLoading}
                     >
-                      <Text srOnly>
+                      <ScreenReaderText>
                         <Trans id="aR3Jrq" />
-                      </Text>
+                      </ScreenReaderText>
                       <MoreVerticalIcon className="w-5 h-5 shrink-0" />
                     </MenuButton>
                     <MenuItems
@@ -222,18 +228,16 @@ export function ModelList({
                       className="rounded-xl bg-white shadow-lg p-2 ring-1 ring-slate-200 focus:outline-none absolute end-0 z-20 mt-1 dark:ring-white/[15%] dark:bg-[--main-dark-popup-color]"
                     >
                       <MenuItem>
-                        <Button
+                        <MenuItemButton
                           data-element-id="models-list-reorder-menu-item"
                           onClick={() => {
                             setFlag(true);
                             setValue("");
                           }}
-                          variant="menu"
                           mutedWhenDisabled
                           rounded="lg"
                           layout="rowStart"
                           gap="2"
-                          fullWidth
                           scale="base"
                           padding="md"
                           className="disabled:hover:bg-transparent"
@@ -242,21 +246,19 @@ export function ModelList({
                           <Text nowrap>
                             <Trans id="toJdZA" />
                           </Text>
-                        </Button>
+                        </MenuItemButton>
                       </MenuItem>
                       <MenuItem>
-                        <Button
+                        <MenuItemButton
                           data-element-id="models-list-bulk-select-menu-item"
                           onClick={() => {
                             setFlag2(true);
                             setState(new Set());
                           }}
-                          variant="menu"
                           mutedWhenDisabled
                           rounded="lg"
                           layout="rowStart"
                           gap="2"
-                          fullWidth
                           scale="base"
                           padding="md"
                           className="disabled:hover:bg-transparent"
@@ -266,16 +268,16 @@ export function ModelList({
                           <Text nowrap>
                             <Trans id="knMzjB" />
                           </Text>
-                        </Button>
+                        </MenuItemButton>
                       </MenuItem>
                     </MenuItems>
                   </>
                 )}
               </Menu>
             )}
-          </Stack>
+          </CenteredRow>
           {flag2 ? (
-            <Stack layout="row" align="center" justify="end" gap="2">
+            <Row justify="end" gap="2">
               <LabeledCheckbox
                 data-element-id="models-list-select-all-checkbox"
                 checked={size === items.length}
@@ -297,14 +299,14 @@ export function ModelList({
                   disabled={!size || _}
                   className="group focus-visible:outline-blue-600 w-full truncate rounded-xl bg-slate-100 text-slate-900 whitespace-nowrap py-2.5 p-2 gap-2 inline-flex justify-between items-center disabled:cursor-default disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 dark:bg-white/20 dark:text-white"
                 >
-                  <Text layout="row" gap="2" px="2" minZero>
+                  <InlineRow gap="2" px="2" minZero>
                     <Text truncate>
                       <Trans id="knMzjB" />
                     </Text>
                     <span className="flex items-center justify-center px-1.5 min-w-5 shrink-0 group-disabled:text-neutral-200 h-5 bg-slate-900/20 dark:bg-white/20 dark:group-disabled:text-neutral-400 rounded-full text-sm">
                       <span>{size}</span>
                     </span>
-                  </Text>
+                  </InlineRow>
                   <Text padding="0.5">
                     <ChevronDownIcon className="w-5 h-5" />
                   </Text>
@@ -315,7 +317,7 @@ export function ModelList({
                 >
                   <MenuItem>
                     {({ focus }) => (
-                      <Button
+                      <IconButton
                         data-element-id="models-list-bulk-delete-menu-item"
                         onClickCapture={(event) => {
                           if (flag3) callback2();
@@ -328,7 +330,6 @@ export function ModelList({
                         layout="row"
                         gap="2"
                         transition="colors"
-                        padding="iconMd"
                         className={joinClassNames(
                           "disabled:opacity-50 hover:bg-red-600 text-red-600 active:bg-red-600/25",
                           focus ? "bg-red-600 text-white" : "text-red-500",
@@ -346,7 +347,7 @@ export function ModelList({
                             <Trans id="cnGeoo" />
                           )}
                         </span>
-                      </Button>
+                      </IconButton>
                     )}
                   </MenuItem>
                 </MenuItems>
@@ -361,7 +362,7 @@ export function ModelList({
                 followSidebarTheme={false}
                 disabled={_}
               />
-            </Stack>
+            </Row>
           ) : null}
         </Stack>
       )}
@@ -379,12 +380,12 @@ export function ModelList({
         </Stack>
       ) : null}
       {items.length > 0 ? (
-        <Text as="p" tone="body" scale="xs" antialiased className="-mb-1">
+        <Paragraph tone="body" scale="xs" antialiased className="-mb-1">
           <Trans id="g7jwTg" /> {items.length} <Trans id="BwJKBw" />{" "}
           {allModels.length} <Trans id="1SZ1vp" />
-        </Text>
+        </Paragraph>
       ) : null}
-      <Dragging2.f
+      <SharedDragging
         onDragEnd={({ active, over }) => {
           let mapped = items.map((item) => item.id),
             index = mapped.findIndex((item) => item === active.id),
@@ -403,9 +404,8 @@ export function ModelList({
               flag ? "space-y-2" : "",
             )}
           >
-            <Stack
+            <Column
               data-element-id="models-list-list"
-              layout="column"
               fullWidth
               className={joinClassNames(
                 flag ? "gap-2" : " gap-1",
@@ -435,11 +435,9 @@ export function ModelList({
                           : {})}
                       >
                         <LazyRenderContainer minHeight={56}>
-                          <Stack
+                          <Row
                             data-element-id="models-list-model-item"
                             data-element-key={item.id}
-                            layout="row"
-                            align="center"
                             gap="4"
                             position="relative"
                             rounded="xl"
@@ -491,20 +489,19 @@ export function ModelList({
                               minZero
                               fullWidth
                             >
-                              <Stack layout="row" align="center" gap="2">
+                              <Row gap="2">
                                 <ModelAndProviderIcons
                                   model={item.id}
                                   defaultURL={item.iconUrl}
                                   size="rounded-small"
                                 />
-                                <Stack
-                                  layout="column"
+                                <Column
                                   gap="1"
                                   grow
                                   minZero
                                   className={joinClassNames()}
                                 >
-                                  <Stack layout="row" align="start" gap="1">
+                                  <Row align="start" gap="1">
                                     <Text
                                       title={item.title}
                                       minZero
@@ -528,13 +525,12 @@ export function ModelList({
                                       </Text>
                                     ) : null}
                                     {value3.includes(item.id) ? (
-                                      <Text
+                                      <InlineRow
                                         mt="0.5"
                                         noShrink
                                         padding="0.5"
                                         className="text-white bg-green-600 dark:bg-green-500"
                                         rounded="full"
-                                        layout="row"
                                         extraClassName="justify-center"
                                         data-tooltip-id="global"
                                         data-tooltip-content={_10({
@@ -542,10 +538,10 @@ export function ModelList({
                                         })}
                                       >
                                         <CheckIcon className="w-2.5 h-2.5" />
-                                      </Text>
+                                      </InlineRow>
                                     ) : null}
-                                  </Stack>
-                                  <Stack layout="row" align="center" gap="2">
+                                  </Row>
+                                  <Row gap="2">
                                     <ModelCapabilityIndicators
                                       modelInfo={item}
                                     />
@@ -559,13 +555,11 @@ export function ModelList({
                                         }
                                       />
                                     ) : null}
-                                  </Stack>
-                                </Stack>
-                              </Stack>
+                                  </Row>
+                                </Column>
+                              </Row>
                             </Stack>
-                            <Stack
-                              layout="row"
-                              align="center"
+                            <Row
                               position="relative"
                               spaceX="2"
                               className={joinClassNames(
@@ -574,7 +568,7 @@ export function ModelList({
                               )}
                             >
                               {flag ? (
-                                <Dragging.f className="w-5 h-5" />
+                                <Handle className="w-5 h-5" />
                               ) : showToggleInstalled ? (
                                 <ConfigurableToggleSwitch
                                   data-element-id="models-list-model-installed-toggle"
@@ -606,18 +600,18 @@ export function ModelList({
                                   }
                                 />
                               ) : null}
-                            </Stack>
-                          </Stack>
+                            </Row>
+                          </Row>
                         </LazyRenderContainer>
                       </div>
                     )}
                   </SortableItem>
                 );
               })}
-            </Stack>
+            </Column>
           </Stack>
         </SortableContext>
-      </Dragging2.f>
-    </Stack>
+      </SharedDragging>
+    </Column>
   );
 }

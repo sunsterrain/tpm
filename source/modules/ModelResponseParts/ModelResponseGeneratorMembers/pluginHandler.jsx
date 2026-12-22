@@ -15,7 +15,6 @@ import {
   parseContentBlocksHTTPResponse,
   PluginMCPConnectionError,
   AuthenticationRequiredError,
-  UuidUtilitiesApiBinding2,
   PluginOutputUploadError,
   PluginAuthRequiredError,
   toPluginAuthRequiredDescriptor,
@@ -24,6 +23,7 @@ import { BLOCK_SOURCE } from "../../ChatStorage.jsx";
 import { getExtensionFromMimeType } from "../../attachments/AttachmentContentBuilders.jsx";
 import { ATTACHMENT_REF_TYPE } from "../../chat/AttachmentReferenceResolver.jsx";
 import { formatAttachmentDescription } from "../../attachments/AttachmentPromptFormatter.jsx";
+import { v4 as uuidv4 } from "uuid";
 export async function pluginHandler({
   callID,
   plugin,
@@ -293,7 +293,7 @@ export async function pluginHandler({
                 getExtensionFromMimeType(lowerCased) ||
                 lowerCased.split("/")[1];
             return {
-              id: (0, UuidUtilitiesApiBinding2.f)(),
+              id: uuidv4(),
               type: "tm_image_file",
               metadata: {
                 name: `${text4}.${extensionFromMimeType}`,

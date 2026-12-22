@@ -1,9 +1,9 @@
 import { useServerHostConfig } from "../../state/ServerHostConfigContext.jsx";
 import * as React from "react";
-import { SyncResponseParser as SyncResponseParser_SyncResponseParser_f } from "../../state/SyncResponseParser.jsx";
-import { UserCharactersHook } from "../../agents/UserCharactersHook.jsx";
-import { InstalledPluginsHook } from "../../plugins/InstalledPluginsHook.jsx";
-import { UserMcpConnectionsHook } from "../../plugins/UserMcpConnectionsHook.jsx";
+import { useStoredUserPrompts as SyncResponseParser_SyncResponseParser_f } from "../../state/SyncResponseParser.jsx";
+import { useUserCharacters } from "../../agents/UserCharactersHook.jsx";
+import { useInstalledPlugins } from "../../plugins/InstalledPluginsHook.jsx";
+import { useUserMcpConnections } from "../../plugins/UserMcpConnectionsHook.jsx";
 import {
   EMPTY_MEMORIES,
   DEFAULT_MEMORY_SETTINGS,
@@ -20,16 +20,16 @@ import {
   DEFAULT_QUEUE_DELAY_SECONDS,
   DEFAULT_SIDEBAR_COLOR_HUE,
 } from "../../ChatUtilities.jsx";
-import { DefaultModelParametersHook } from "../../providers/DefaultModelParametersHook.jsx";
+import { useDefaultModelParameterSettings } from "../../providers/DefaultModelParametersHook.jsx";
 import {
   CONTEXT_LIMIT_SUMMARY_PROMPT,
   FINALIZE_RESPONSES_PROMPT,
   DEFAULT_CONTENT_WIDTH,
 } from "../../state/ApplicationConstants.jsx";
-import { EventEmitter } from "../../state/EventEmitterAdapter.jsx";
+import EventEmitter from "eventemitter3";
 import { sessionProviderMemo } from "../../SessionHandlers/sessionProviderMemo.jsx";
 import JsCookieJsCookie from "js-cookie";
-import { handleSyncQueueRefRerunRequestedRef } from "../handleSyncQueueRefRerunRequestedRef.jsx";
+import { startOrQueueSync } from "../handleSyncQueueRefRerunRequestedRef.jsx";
 import { sessionProviderCallback } from "../../SessionHandlers/sessionProviderCallback.jsx";
 import { sessionProviderCallback2 } from "../../SessionHandlers/sessionProviderCallback2.jsx";
 import { sessionProviderCallback3 } from "../../SessionHandlers/sessionProviderCallback3.jsx";
@@ -92,10 +92,10 @@ import {
   useModelsSettings,
   useDismissedNewModelIDs,
   useModelPresets,
-  SyncResponseParserSection2,
   value7,
 } from "../../Session.jsx";
 import { useUserMemories } from "../hooks/useUserMemories.jsx";
+import { useEventListener } from "../../LocalState.jsx";
 export function SessionProvider({ children }) {
   let serverHostConfig = useServerHostConfig(),
     [syncInitiatedOnDevice, setSyncInitiatedOnDevice] =
@@ -110,14 +110,14 @@ export function SessionProvider({ children }) {
     [record, setRecord] = React.useState({}),
     [value, callback] = SyncResponseParser_SyncResponseParser_f([]),
     [deletedPromptIDs, setDeletedPromptIDs] = useDeletedPromptIDs([]),
-    [value2, callback7] = UserCharactersHook(null),
+    [value2, callback7] = useUserCharacters(null),
     [deletedCharacterIDs, setDeletedCharacterIDs] = useDeletedCharacterIDs([]),
     [lastVerifiedToken, setLastVerifiedToken] = useLastVerifiedToken(null),
     [syncSettingsEnabledMap] = useSyncSettingsEnabledMap({}),
     [deletedPluginIDs, setDeletedPluginIDs] = useDeletedPluginIDs([]),
     [deletedMemoryIDs, setDeletedMemoryIDs] = useDeletedMemoryIDs([]),
-    [value3, callback8] = InstalledPluginsHook(null),
-    [value4, callback9] = UserMcpConnectionsHook(),
+    [value3, callback8] = useInstalledPlugins(null),
+    [value4, callback9] = useUserMcpConnections(),
     { setUserMemories } = useUserMemories(EMPTY_MEMORIES),
     [memorySettings, setMemorySettings] = useMemorySettings(
       DEFAULT_MEMORY_SETTINGS,
@@ -134,7 +134,7 @@ export function SessionProvider({ children }) {
     [defaultModel, setDefaultModel] = useDefaultModel(defaultModelId),
     [defaultSystemMessage, setDefaultSystemMessage] =
       useDefaultSystemMessage(defaultSystemPrompt),
-    { setDefaultModelParameters } = DefaultModelParametersHook(),
+    { setDefaultModelParameters } = useDefaultModelParameterSettings(),
     [streaming, setStreaming] = useStreaming(true),
     [automaticTitle, setAutomaticTitle] = useAutomaticTitle(true),
     [suggestKeywords, setSuggestKeywords] = useSuggestKeywords(true),
@@ -331,7 +331,7 @@ export function SessionProvider({ children }) {
         callback12();
       }
     };
-  (0, SyncResponseParserSection2.f)("local-storage", callback11);
+  useEventListener("local-storage", callback11);
   React.useEffect(() => {
     let helper2 = (value10) => {
       callback11({
@@ -354,7 +354,7 @@ export function SessionProvider({ children }) {
         if (JsCookieJsCookie.get("typingmindcloud_token")) {
           ref.current && clearTimeout(ref.current);
           ref.current = setTimeout(() => {
-            handleSyncQueueRefRerunRequestedRef({
+            startOrQueueSync({
               syncQueueRef: ref2,
               rerunRequestedRef: ref3,
               runSync: () => window.__SYNC_WITH_LATEST_VALUES(),
@@ -474,7 +474,7 @@ export function SessionProvider({ children }) {
     ),
     value21 = React.useCallback(
       () =>
-        handleSyncQueueRefRerunRequestedRef({
+        startOrQueueSync({
           syncQueueRef: ref2,
           rerunRequestedRef: ref3,
           runSync: () =>

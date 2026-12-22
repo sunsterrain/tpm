@@ -3,17 +3,16 @@ import "../ChatPage.jsx";
 import { SpriteImage } from "../i18n/SiteLocaleHook.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
-import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
 export const ConnectorSetupDemo = () => (
-  <Stack
+  <CenteredRow
     position="relative"
     cursor="default"
     padding="6"
     textSize="sm"
-    layout="row"
-    align="center"
-    justify="center"
     fullHeight
   >
     {[
@@ -66,9 +65,7 @@ export const ConnectorSetupDemo = () => (
         },
       },
     ].map((item) => (
-      <Stack
-        layout="row"
-        align="center"
+      <Row
         gap="1.5"
         position="absolute"
         className={joinClassNames(
@@ -107,14 +104,13 @@ export const ConnectorSetupDemo = () => (
             {item.name}
           </Text>
         </Text>
-      </Stack>
+      </Row>
     ))}
     <span className="absolute bg-transparent border-[1px] border-dashed rounded-full border-slate-200 left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-[240px] shrink-0 aspect-square" />
     <span className="absolute bg-transparent border-[1px] border-dashed rounded-full border-slate-200/80 left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-[350px] shrink-0 aspect-square" />
     <span className="absolute bg-transparent border-[1px] border-dashed rounded-full border-slate-200/60 left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-[450px] shrink-0 aspect-square" />
-    <Text
+    <InlineRow
       weight="medium"
-      layout="row"
       gap="2"
       px="3"
       py="2.5"
@@ -122,7 +118,7 @@ export const ConnectorSetupDemo = () => (
       className="shadow-2xl bg-slate-900 text-white rounded-xl z-10"
     >
       <WifiIcon className="w-4 h-4" /> <Trans id="CBXVBx" />
-    </Text>
+    </InlineRow>
     <span
       style={{
         background: "#3feefb",
@@ -131,5 +127,5 @@ export const ConnectorSetupDemo = () => (
       }}
       className="absolute inset-0 w-[400px] aspect-square shrink-0 rounded-full left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2"
     />
-  </Stack>
+  </CenteredRow>
 );

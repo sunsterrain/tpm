@@ -24,9 +24,13 @@ import { Trans } from "@lingui/react";
 import { format } from "date-fns";
 import sizeof from "object-sizeof";
 import stableStringify from "fast-json-stable-stringify";
-import { Text } from "../../components/ui/Text.jsx";
+import { Heading } from "../../components/ui/Heading.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Row } from "../../components/ui/Row.jsx";
+import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
 import { Button } from "../../components/ui/Button.jsx";
+import { ActionButton } from "../../components/ui/ActionButton.jsx";
+import { LinkButton } from "../../components/ui/LinkButton.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { RedBlock } from "../../components/common/RedBlock.jsx";
 import { TextLink } from "../../components/ui/TextLink.jsx";
@@ -71,9 +75,9 @@ export function SettingsDataCalculateButton({
   return (
     <div>
       {title ? (
-        <Text as="h3" scale="xl" weight="bold" mb="4">
+        <Heading level={3} scale="xl" weight="bold" mb="4">
           {title}
-        </Text>
+        </Heading>
       ) : null}
       {value ? (
         <Stack
@@ -88,7 +92,7 @@ export function SettingsDataCalculateButton({
           }}
         />
       ) : (
-        <Button
+        <LinkButton
           data-element-id="settings-data-calculate-button"
           onClick={() => {
             callback(true);
@@ -96,7 +100,6 @@ export function SettingsDataCalculateButton({
               eD2();
             }, 500);
           }}
-          variant="link"
           weight="semibold"
           layout="inlineRow"
           gap="2"
@@ -107,20 +110,14 @@ export function SettingsDataCalculateButton({
           <span>
             <Trans id="k4hw1m" />
           </span>
-        </Button>
+        </LinkButton>
       )}
-      <Stack my="4" layout="row" align="center" wrapItems gap="2">
-        <Button
+      <Row my="4" wrapItems gap="2">
+        <ActionButton
           data-element-id="settings-data-export-button"
           onClick={() => eg2((value4) => !value4)}
           type="button"
-          variant="primary"
-          rounded="md"
-          weight="medium"
-          layout="inlineRow"
-          focusRing
           transition="colors"
-          scale="sm"
           padding="mini"
           disabledCursor
           disabled={eC2}
@@ -129,8 +126,8 @@ export function SettingsDataCalculateButton({
           <span>
             <Trans id="GS-Mus" />
           </span>
-        </Button>
-        <Button
+        </ActionButton>
+        <ActionButton
           data-element-id="settings-data-import-button"
           type="button"
           onClick={() => {
@@ -215,13 +212,7 @@ export function SettingsDataCalculateButton({
             };
             element.click();
           }}
-          variant="primary"
-          rounded="md"
-          weight="medium"
-          layout="inlineRow"
-          focusRing
           transition="colors"
-          scale="sm"
           padding="mini"
           disabledCursor
           disabled={eC2}
@@ -230,7 +221,7 @@ export function SettingsDataCalculateButton({
           <span>
             <Trans id="l3s5ri" />
           </span>
-        </Button>
+        </ActionButton>
         <Button
           data-element-id="settings-data-delete-all-button"
           type="button"
@@ -253,8 +244,8 @@ export function SettingsDataCalculateButton({
           </span>
         </Button>
         {allowImportFromOpenAI ? (
-          <Stack fullWidth layout="row" align="center" gap="2" wrapItems>
-            <Button
+          <Row fullWidth gap="2" wrapItems>
+            <ActionButton
               data-element-id="settings-data-import-openai-button"
               type="button"
               onClick={() => {
@@ -353,13 +344,7 @@ export function SettingsDataCalculateButton({
                 };
                 element.click();
               }}
-              variant="primary"
-              rounded="md"
-              weight="medium"
-              layout="inlineRow"
-              focusRing
               transition="colors"
-              scale="sm"
               padding="mini"
               wrap="nowrap"
               disabledCursor
@@ -369,7 +354,7 @@ export function SettingsDataCalculateButton({
               <span>
                 <Trans id="-wwQdk" />
               </span>
-            </Button>
+            </ActionButton>
             <button
               data-element-id="settings-data-openai-guide-button"
               onClick={() => ej2((value4) => !value4)}
@@ -377,19 +362,19 @@ export function SettingsDataCalculateButton({
             >
               <Trans id="IHD_ra" />
             </button>
-          </Stack>
+          </Row>
         ) : null}
-      </Stack>
+      </Row>
       {eb2 && (
         <Stack my="4">
-          <Text as="h3" weight="bold">
+          <Heading level={3} weight="bold">
             <Trans id="7ONgDR" />
-          </Text>
-          <Stack mt="2" layout="wrap" align="center" gapX="6" gapY="2">
+          </Heading>
+          <WrappingRow mt="2" align="center" gapX="6" gapY="2">
             <img src="/assets/openai-guide/1.png" width={3136} height={1764} />
             <img src="/assets/openai-guide/2.png" width={3136} height={1764} />
             <img src="/assets/openai-guide/3.png" width={3136} height={1764} />
-          </Stack>
+          </WrappingRow>
         </Stack>
       )}
       {eC2 && eL2 ? (
@@ -399,9 +384,9 @@ export function SettingsDataCalculateButton({
       ) : null}
       {ef2 && (
         <Stack my="4">
-          <Text as="h3" weight="bold">
+          <Heading level={3} weight="bold">
             <Trans id="iTDzyV" />
-          </Text>
+          </Heading>
           <ResponsiveGrid
             columns={{
               base: 1,
@@ -437,7 +422,7 @@ export function SettingsDataCalculateButton({
               </label>
             ))}
           </ResponsiveGrid>
-          <Button
+          <ActionButton
             data-element-id="settings-data-download-button"
             onClick={() => {
               eS2(true);
@@ -640,13 +625,7 @@ export function SettingsDataCalculateButton({
               }, 100);
             }}
             type="button"
-            variant="primary"
-            rounded="md"
-            weight="medium"
-            layout="inlineRow"
-            focusRing
             transition="colors"
-            scale="sm"
             padding="mini"
             disabledCursor
             className="mt-3"
@@ -656,22 +635,16 @@ export function SettingsDataCalculateButton({
             <span>
               <Trans id="IFNYKF" />
             </span>
-          </Button>
+          </ActionButton>
           {ev2 ? (
             <Stack mt="4">
               <RedBlock>
                 <Trans id="oyye2v" />
               </RedBlock>
               <Stack mt="1">
-                <Button
+                <ActionButton
                   data-element-id="settings-data-copy-button"
-                  variant="primary"
-                  rounded="md"
-                  weight="medium"
-                  layout="inlineRow"
-                  focusRing
                   transition="colors"
-                  scale="sm"
                   padding="mini"
                   disabledCursor
                   onClick={() => {
@@ -692,7 +665,7 @@ export function SettingsDataCalculateButton({
                       <Trans id="CI0KMI" />
                     </span>
                   )}
-                </Button>
+                </ActionButton>
               </Stack>
             </Stack>
           ) : null}
@@ -700,9 +673,9 @@ export function SettingsDataCalculateButton({
       )}
       {e_2.length ? (
         <div>
-          <Text as="h3" weight="bold" className="text-orange-500">
+          <Heading level={3} weight="bold" className="text-orange-500">
             <Trans id="MggrI5" />
-          </Text>
+          </Heading>
           <Stack as="ul" mt="2" space="2">
             {e_2.map(({ url, fileName }, index) => (
               <li key={url}>
@@ -754,7 +727,7 @@ export function SettingsDataCalculateButton({
               onChange={(event) => em2(event.target.value)}
             />
           </Stack>
-          <Button
+          <ActionButton
             data-element-id="settings-data-delete-confirm-button"
             type="button"
             onClick={async () => {
@@ -762,12 +735,7 @@ export function SettingsDataCalculateButton({
               window.location.reload();
             }}
             variant="danger"
-            rounded="md"
-            weight="medium"
-            layout="inlineRow"
-            focusRing
             transition="colors"
-            scale="sm"
             padding="mini"
             disabledCursor
             disabled={ex2 !== e3}
@@ -776,7 +744,7 @@ export function SettingsDataCalculateButton({
             <span>
               <Trans id="lcqFCW" />
             </span>
-          </Button>
+          </ActionButton>
         </Stack>
       ) : null}
       {eE2 && <div className="text-red-500 my-4">{eE2}</div>}

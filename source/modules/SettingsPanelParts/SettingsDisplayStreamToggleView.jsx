@@ -13,6 +13,7 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { IndentedColumn } from "../components/common/IndentedColumn.jsx";
 import { BodyText } from "../components/common/BodyText.jsx";
 import { Field } from "../components/ui/Field.jsx";
+import { SelectField } from "../components/ui/SelectField.jsx";
 export function SettingsDisplayStreamToggleView() {
   let [streaming, setStreaming] = useStreaming(true),
     [enhancedRendering, setEnhancedRendering] = useEnhancedRendering(true),
@@ -116,8 +117,7 @@ export function SettingsDisplayStreamToggleView() {
             <BodyText>
               <Trans id="aVHK3q" />
             </BodyText>
-            <Field
-              as="select"
+            <SelectField
               data-element-id="settings-display-floating-toolbar-position-select"
               variant="insetSelect"
               scale="selectTall"
@@ -134,7 +134,7 @@ export function SettingsDisplayStreamToggleView() {
               <option value="bottom">
                 <Trans id="zsiX7I" />
               </option>
-            </Field>
+            </SelectField>
           </IndentedColumn>
         ) : null}
       </Stack>

@@ -1,8 +1,7 @@
 import * as React from "react";
-import { LocalStateApi as LocalStateApiImport } from "../LocalState.jsx";
+import "../LocalState.jsx";
 import { getAppStorage } from "../Storage.jsx";
-LocalStateApiImport;
-const UserCharactersHook = (value = []) => {
+const useUserCharacters = (value = []) => {
   let [state, setState] = React.useState(value);
   React.useEffect(() => {
     let callback = async () => {
@@ -28,4 +27,4 @@ const UserCharactersHook = (value = []) => {
     }, []),
   ];
 };
-export { UserCharactersHook };
+export { useUserCharacters };

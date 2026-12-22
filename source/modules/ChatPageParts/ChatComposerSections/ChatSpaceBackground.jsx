@@ -2,7 +2,7 @@ import { ContainerBox } from "../../components/ui/ContainerBox.jsx";
 import { isChatFeatureEnabled } from "../../ChatUtilities.jsx";
 import { ModelSettingsDialog } from "../ModelSettingsDialog.jsx";
 import { AppDialog } from "../../Dialog.jsx";
-import { Text } from "../../components/ui/Text.jsx";
+import { Heading } from "../../components/ui/Heading.jsx";
 import { Trans } from "@lingui/react";
 import {
   WebSearchSourcesDialogView,
@@ -14,11 +14,12 @@ import { ChatLimitsDialog } from "../ChatLimitsDialog.jsx";
 import { OutputSettingsDialogView } from "../OutputSettingsDialogView.jsx";
 import { ToolCallDetails } from "../ToolCallDetails.jsx";
 import { SelectionPanel } from "../SelectionPanel.jsx";
-import { uuidv4 } from "../../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { SideChat } from "../SideChat.jsx";
 import { toast } from "react-hot-toast";
 import { i18n as CoreI18n } from "@lingui/core";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Row } from "../../components/ui/Row.jsx";
 import { Button } from "../../components/ui/Button.jsx";
 import { ChatSnapshotViewerDialogView } from "../ChatSnapshotViewerDialogView.jsx";
 import { ShareArtifact } from "../ShareArtifact.jsx";
@@ -674,9 +675,9 @@ export function ChatSpaceBackground({
         setOpen={setIsOpen3}
         wide={true}
       >
-        <Text as="h3" scale="lg" weight="semibold" layout="center">
+        <Heading level={3} scale="lg" weight="semibold" layout="center">
           <Trans id="AURbCJ" />
-        </Text>
+        </Heading>
         <ChatComposerStack3
           allPlugins={allPlugins}
           callback46={callback46}
@@ -860,7 +861,7 @@ export function ChatSpaceBackground({
           <div className="whitespace-pre-wrap break-words text-sm">
             {state10?.prompt || ""}
           </div>
-          <Stack layout="row" align="center" justify="end" gap="2">
+          <Row justify="end" gap="2">
             <Button
               data-element-id="chat-prompt-preview-use-button"
               variant="solid"
@@ -903,7 +904,7 @@ export function ChatSpaceBackground({
             >
               <Trans id="yz7wBu" />
             </Button>
-          </Stack>
+          </Row>
         </Stack>
       </AppDialog>
       <ChatSnapshotViewerDialogView

@@ -1,23 +1,22 @@
 import { SettingsGearIcon } from "../icons/SettingsGearIcon.jsx";
 import { PlayIcon } from "../icons/PlayIcon.jsx";
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import { LocalState } from "../LocalState.jsx";
+import { createPersistedState } from "../LocalState.jsx";
 import "../icons/ReactIconsLargeSolidPack.jsx";
-import { AsyncPriorityQueue } from "../state/AsyncPriorityQueue.jsx";
-import { LoadingSpinnerApi as LoadingSpinnerApiImport } from "../icons/LoadingSpinner.jsx";
-import { ChatRuntimeContextApi as ChatRuntimeContextApiImport } from "../chat/ChatRuntimeContext.jsx";
+import PQueue from "p-queue";
+import "../icons/LoadingSpinner.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "../ChatUtilities.jsx";
-import { ChatStorageSection4 as ChatStorageSection4Import } from "../ChatStorage.jsx";
+import "../ChatUtilities.jsx";
+import "../ChatStorage.jsx";
 import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.jsx";
 import "../providers/ProviderSettingsHook.jsx";
-let speechRequestQueue = new AsyncPriorityQueue({
+let speechRequestQueue = new PQueue({
   concurrency: 1,
 });
-let useSpeechVolume = LocalState("useSpeechVolume");
+let useSpeechVolume = createPersistedState("useSpeechVolume");
 function useClampedSpeechVolume() {
   let NumberResult,
     [speechVolume, setSpeechVolume] = useSpeechVolume(1);
@@ -29,41 +28,37 @@ function useClampedSpeechVolume() {
   ];
 }
 const DEFAULT_SPEECH_VOLUME = 1;
-let useBrowserVoice = LocalState("useBrowserVoice");
-let useBrowserVoiceRate = LocalState("useBrowserVoiceRate");
-let useBrowserVoicePitch = LocalState("useBrowserVoicePitch");
+let useBrowserVoice = createPersistedState("useBrowserVoice");
+let useBrowserVoiceRate = createPersistedState("useBrowserVoiceRate");
+let useBrowserVoicePitch = createPersistedState("useBrowserVoicePitch");
 import { SpeechPlayerPauseButtonView } from "./SpeechPlayerParts/SpeechPlayerPauseButtonView.jsx";
-var LoadingSpinnerApi = LoadingSpinnerApiImport;
-var ChatRuntimeContextApi = ChatRuntimeContextApiImport;
 let messageFWsBTs = {
   id: "fWsBTs",
 };
 import "./SpeechPlayerParts/FetchedAudioPlayer.jsx";
-var ChatUtilitiesApi = ChatUtilitiesApiImport;
-var ChatStorageSection4 = ChatStorageSection4Import;
-let useElevenStability = LocalState("useElevenStability");
-let useElevenClarity = LocalState("useElevenClarity");
-let useElevenVoice = LocalState("useElevenVoice");
-let useElevenAPIKey = LocalState("useElevenAPIKey");
-let useElevenModelID = LocalState("useElevenModelID");
+let useElevenStability = createPersistedState("useElevenStability");
+let useElevenClarity = createPersistedState("useElevenClarity");
+let useElevenVoice = createPersistedState("useElevenVoice");
+let useElevenAPIKey = createPersistedState("useElevenAPIKey");
+let useElevenModelID = createPersistedState("useElevenModelID");
 import { ElevenLabsSpeechPlayer } from "./SpeechPlayerParts/ElevenLabsSpeechPlayer.jsx";
-let useOpenAISpeechVoice = LocalState("useOpenAISpeechVoice");
-let useOpenAISpeechModel = LocalState("useOpenAISpeechModel");
-let useOpenAISpeechSpeed = LocalState("useOpenAISpeechSpeed");
+let useOpenAISpeechVoice = createPersistedState("useOpenAISpeechVoice");
+let useOpenAISpeechModel = createPersistedState("useOpenAISpeechModel");
+let useOpenAISpeechSpeed = createPersistedState("useOpenAISpeechSpeed");
 import { OpenAISpeechPlayer } from "./SpeechPlayerParts/OpenAISpeechPlayer.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { RedBlock } from "../components/common/RedBlock.jsx";
 import { Button } from "../components/ui/Button.jsx";
-import { Text } from "../components/ui/Text.jsx";
-let useSpeechSource = LocalState("useSpeechSource");
-let useElevenAPIKey2 = LocalState("useElevenAPIKey");
-let useOpenAISpeechVoice2 = LocalState("useOpenAISpeechVoice");
-let useOpenAISpeechModel2 = LocalState("useOpenAISpeechModel");
-let useOpenAISpeechSpeed2 = LocalState("useOpenAISpeechSpeed");
-let useElevenStability2 = LocalState("useElevenStability");
-let callback = LocalState("useElevenClarity");
-let useElevenVoice2 = LocalState("useElevenVoice");
-let useElevenModelID2 = LocalState("useElevenModelID");
+import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
+let useSpeechSource = createPersistedState("useSpeechSource");
+let useElevenAPIKey2 = createPersistedState("useElevenAPIKey");
+let useOpenAISpeechVoice2 = createPersistedState("useOpenAISpeechVoice");
+let useOpenAISpeechModel2 = createPersistedState("useOpenAISpeechModel");
+let useOpenAISpeechSpeed2 = createPersistedState("useOpenAISpeechSpeed");
+let useElevenStability2 = createPersistedState("useElevenStability");
+let callback = createPersistedState("useElevenClarity");
+let useElevenVoice2 = createPersistedState("useElevenVoice");
+let useElevenModelID2 = createPersistedState("useElevenModelID");
 let SpeechPlayer = React.forwardRef(function (
   { content, onSettingClick, playOnMount, speechSettings, isOrgAdmin },
   value,
@@ -104,7 +99,7 @@ let SpeechPlayer = React.forwardRef(function (
     [openAISpeechSpeed2] = useOpenAISpeechSpeed2(),
     chatRuntimeContext = useChatRuntimeContext(),
     speechSource2 = speechSettings?.speechSource ?? speechSource;
-  MountEffectHook(() => {
+  useMountEffect(() => {
     playOnMount && !flag && handleClick();
     speechSource2 === "browser" &&
       window.speechSynthesis &&
@@ -158,15 +153,7 @@ let SpeechPlayer = React.forwardRef(function (
     play: handleClick,
   }));
   return (
-    <Stack
-      layout="row"
-      align="center"
-      justify="start"
-      gap="2"
-      wrapItems
-      fullWidth
-      group
-    >
+    <Row justify="start" gap="2" wrapItems fullWidth group>
       {flag ? null : (
         <button
           data-element-id="in-message-play-button"
@@ -226,13 +213,13 @@ let SpeechPlayer = React.forwardRef(function (
           box="9"
           className="focus-visible:outline-offset-4 group-hover:inline-flex sm:hidden"
         >
-          <Text srOnly>
+          <ScreenReaderText>
             <Trans id="Tz0i8g" />
-          </Text>
+          </ScreenReaderText>
           <SettingsGearIcon className="w-5 h-5" />
         </Button>
       ) : null}
-    </Stack>
+    </Row>
   );
 });
 export {
@@ -242,15 +229,11 @@ export {
   useClampedSpeechVolume as u,
   speechRequestQueue,
   messageFWsBTs,
-  LoadingSpinnerApi,
   useElevenStability,
   useElevenClarity,
   useElevenVoice,
   useElevenModelID,
-  ChatStorageSection4,
   useElevenAPIKey,
-  ChatRuntimeContextApi,
-  ChatUtilitiesApi,
   useOpenAISpeechVoice,
   useOpenAISpeechModel,
   useOpenAISpeechSpeed,

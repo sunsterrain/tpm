@@ -7,6 +7,8 @@ import {
 } from "../providers/UsageLimitUtilities.jsx";
 import { useLingui } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function EntityRuleView({ entity, rule, isFirstOfMetric }) {
   let { i18n, _: _ } = useLingui(),
@@ -44,13 +46,8 @@ export function EntityRuleView({ entity, rule, isFirstOfMetric }) {
       </td>
       <td className="p-3 text-sm text-slate-600 dark:text-slate-300">
         <Stack mx="auto" fullWidth className="max-w-2xl">
-          <Stack
-            layout="row"
-            className="items-baseline"
-            justify="between"
-            gap="3"
-          >
-            <Stack layout="row" minZero className="items-baseline" gapX="2">
+          <SplitRow className="items-baseline" gap="3" align="none">
+            <Row minZero className="items-baseline" gapX="2" align="none">
               <Text minZero truncate>
                 <Text weight="medium" tone="strong">
                   {rule.used.toLocaleString()}
@@ -86,7 +83,7 @@ export function EntityRuleView({ entity, rule, isFirstOfMetric }) {
                   i18n,
                 })}
               </Text>
-            </Stack>
+            </Row>
             <Text
               weight="medium"
               noShrink
@@ -98,7 +95,7 @@ export function EntityRuleView({ entity, rule, isFirstOfMetric }) {
             >
               {number > 0 ? `${Math.max(1, Math.floor(number))}%` : "0%"}
             </Text>
-          </Stack>
+          </SplitRow>
           <div
             className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/20"
             role="progressbar"

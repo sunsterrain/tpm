@@ -1,26 +1,18 @@
 import * as React from "react";
-import { createShortId, verifyLicenseToken } from "../../ChatUtilities.jsx";
+import { createShortId } from "../../ChatUtilities.jsx";
 import { i18n } from "@lingui/core";
 import { collectLocalBlobAttachments, deleteBlob } from "../../ChatStorage.jsx";
 import { chatWorkspaceCallback } from "../ChatWorkspaceHandlers/chatWorkspaceCallback.jsx";
 import { chatWorkspaceCallback2 } from "../ChatWorkspaceHandlers/chatWorkspaceCallback2.jsx";
 import { chatWorkspaceCallback3 } from "../ChatWorkspaceHandlers/chatWorkspaceCallback3.jsx";
 import { captureException } from "@sentry/browser";
-import { MountEffectHook } from "../../ui/MountEffectHook.jsx";
-import { chatWorkspaceMountEffect } from "../ChatWorkspaceHandlers/chatWorkspaceMountEffect.jsx";
-import { chatWorkspaceEffect } from "../ChatWorkspaceHandlers/chatWorkspaceEffect.jsx";
-import { isOwnAppUrl } from "../../state/RuntimeEnvironment.jsx";
-import {
-  getOrAssignAbVariant,
-  AB_LANDING_CTA_KEY,
-  LocalizationApi,
-} from "../../ChatPage.jsx";
-import { trackVercelEvent } from "../../Account.jsx";
-import {
-  resolveStoredLocale,
-  detectBrowserLocale,
-  syncSiteLocaleCookie,
-} from "../../LocaleCookie.jsx";
+import "../../ui/MountEffectHook.jsx";
+import "../ChatWorkspaceHandlers/chatWorkspaceMountEffect.jsx";
+import "../ChatWorkspaceHandlers/chatWorkspaceEffect.jsx";
+import "../../state/RuntimeEnvironment.jsx";
+import "../../ChatPage.jsx";
+import "../../Account.jsx";
+import "../../LocaleCookie.jsx";
 export function useChatWorkspaceHandleNewChatRequested({
   callback3,
   callback4,

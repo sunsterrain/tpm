@@ -10,12 +10,14 @@ function helper(value, number) {
   }
   return number;
 }
-let callback4 = (value) => ({
+let normaliseForComparison = (value) => ({
   ...JSON.parse(JSON.stringify(value, helper)),
   syncedAt: null,
   deletedAt: null,
 });
-export let callback5 = (value, value2) => ({
+let compareChatsForSync = (value, value2) => ({
   equal:
-    stableStringify(callback4(value)) === stableStringify(callback4(value2)),
+    stableStringify(normaliseForComparison(value)) ===
+    stableStringify(normaliseForComparison(value2)),
 });
+export { compareChatsForSync };

@@ -2,7 +2,7 @@ import {
   LOGIN_EVENT_REQUEST,
   LOGIN_EVENT_TOKEN_CHANGED,
 } from "../CloudLoginForm.jsx";
-export function handleIsQueuedIsReady({ isQueued, isReady, isBusy, event }) {
+function reduceQueuedSend({ isQueued, isReady, isBusy, event }) {
   return event === "cancel"
     ? {
         isQueued: false,
@@ -33,3 +33,4 @@ export function handleIsQueuedIsReady({ isQueued, isReady, isBusy, event }) {
             shouldSend: false,
           };
 }
+export { reduceQueuedSend };

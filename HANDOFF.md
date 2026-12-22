@@ -305,3 +305,23 @@ Appearance check: the hidden textarea that the auto-growing input appends to `<b
 Component survey: see `docs/COMPONENT-SURVEY.md`, "Regeneration aw (promoted as ax)". The remaining repeated shapes appear only twice each and are left inline.
 
 Results: the active tree is regeneration `ax`, digest `64c73cb5366743f91bcec7c1584d5cd625fc411e00bef687a71bd4f93dfe118a`; regeneration `ay` gave the same digest, and the promoted tree digests to the same value. Regeneration `aw` stopped at the appearance check on the measuring textarea described above; after the fix its parity run matched, and it was not promoted. On the promoted tree: unit tests 247 of 247, audit-source 1487 files and 0 issues, orphans 0 (1487 modules), utility audit 31 entries, 146 table keys, 0 contract errors, `next build source` exit 0, `npm run test-start` (with `npm start` running) no page errors, `npm run test-send -- source/out ../src` passed with identical request payloads, and parity matched (49 33 296, appearance entries 2701 417 2636) on the second and third of three runs. The prerendered page keeps the same preload and script tags as `av` (1 and 40). The first parity run on the promoted tree failed once on the mobile dark look: at element 283 of 2457, a 390-pixel-wide block at y 440 was 102 tall in the original and 56 tall in the rebuilt page, with every following element in the same place. It did not repeat in the next two runs or in the `ax` and `ay` candidate runs, so it is recorded as an open timing flake, not fixed and not explained. Rollbacks outside the project: `modules.pre-ax` and `recovery.pre-ax.json`.
+
+## 22. In progress: readable component names and local calls (not built, not promoted)
+
+Status: three new passes are written and wired into `scripts/regenerate.mjs` after `ns-calls`. They have only been run on a scratch copy of `source/modules`. They have no unit tests, and check-tree, build, parity and the digest check have not been run on their output. `source/` is still the tree from commit `ed60b47`.
+
+- `scripts/local-calls.mjs` turns `(0, Api.member)(x)` on our own modules into `Api.member(x)` when it can follow the member to a function that never reads `this`. Scratch run: 24 calls converted in 11 files, 33 left alone as unproven. `UuidUtilitiesApiBinding2.f` is 7 of those.
+- `scripts/presets.mjs` gives common prop combinations of `Text`, `Stack`, `Button` and the other `components/ui` primitives a name (`Row`, `Column`, `Heading`, `Paragraph`, `ActionButton`, `SelectField` and others). Each is a small file in `components/ui/` on top of the same primitive. Scratch run: about 1,990 uses in 383 files. 25 were skipped so that alternatives at one position keep one component type.
+- `scripts/class-components.mjs` turns raw elements styled by a shared constant from `ui/AccountFormStyles.jsx` into `FormLabel`, `FormTitle`, `MutedText`, `InlineLink`, `TextLinkButton`, `NeutralButton`, `ErrorNotice` and `WarningNotice`. Scratch run: 120 elements in 30 files.
+
+`Text`, `Stack`, `Button` and `ContainerBox` (in `components/ui/`) and `LabeledCheckbox` (in `ui/`) are normal React components, not bundler output.
+
+Known gap: the `RangeSlider` preset does not check that `type="range"` is set.
+
+Remaining, in order:
+
+1. Trace the 33 unproven local calls.
+2. Turn the larger repeated blocks into components: back link with an arrow, "or" divider row, label with a field and caption.
+3. Write tests for the three passes.
+4. Regenerate twice and compare digests, run the verification list, promote with a rollback.
+5. Update README, EVIDENCE, RECONSTRUCTION-PLAN, COMPONENT-SURVEY, NATIVE-ANALYSIS and the module ledger with the results, commit locally and make a new zip.

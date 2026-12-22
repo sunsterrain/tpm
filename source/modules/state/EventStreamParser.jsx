@@ -1,4 +1,4 @@
-import { EventEmitter } from "./EventEmitterAdapter.jsx";
+import EventEmitter from "eventemitter3";
 let value2 = /(?:^|\n+)data: ([\s\S]*?)\n\n/,
   options = {
     "{": "}",

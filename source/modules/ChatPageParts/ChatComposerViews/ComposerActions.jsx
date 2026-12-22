@@ -18,8 +18,9 @@ import { VoiceInputButtonView } from "../VoiceInputButtonView.jsx";
 import { ToggleKbButtonView } from "../ToggleKbButtonView.jsx";
 import { ThinkingEffortButton } from "../ThinkingEffortButton.jsx";
 import { BackgroundModeButton } from "../BackgroundModeButton.jsx";
-import { Stack } from "../../components/ui/Stack.jsx";
+import { Row } from "../../components/ui/Row.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { ScreenReaderText } from "../../components/ui/ScreenReaderText.jsx";
 export function ComposerActions({
   inert,
   edittingIndex,
@@ -77,10 +78,8 @@ export function ComposerActions({
   showEstimatedCost2,
 }) {
   return (
-    <Stack
+    <Row
       inert={inert}
-      layout="row"
-      align="center"
       justify="start"
       gap="2"
       grow
@@ -139,9 +138,9 @@ export function ComposerActions({
             className={composerActionButtonClasses.default}
           >
             <ChatbotIcon className="w-5 h-5" />
-            <Text srOnly>
+            <ScreenReaderText>
               <Trans id="uHkL3b" />
-            </Text>
+            </ScreenReaderText>
           </button>
         ) : null}
         {-1 === edittingIndex &&
@@ -166,9 +165,9 @@ export function ComposerActions({
             className={composerActionButtonClasses.default}
           >
             <BookmarkBookIcon className="w-5 h-5" />
-            <Text srOnly>
+            <ScreenReaderText>
               <Trans id="MqJtNb" />
-            </Text>
+            </ScreenReaderText>
           </button>
         ) : null}
         {-1 === edittingIndex &&
@@ -193,9 +192,9 @@ export function ComposerActions({
           >
             <Text position="relative">
               <MagicWandIcon className="w-5 h-5" />
-              <Text srOnly>
+              <ScreenReaderText>
                 <Trans id="WKm6XW" />
-              </Text>
+              </ScreenReaderText>
               {sC2 ? (
                 <span className="bg-orange-500 w-2 h-2 rounded-full inline-block absolute bottom-[0.9px] -end-[0.8px]" />
               ) : null}
@@ -368,6 +367,6 @@ export function ComposerActions({
           modelInfo={t_2}
         />
       ) : null}
-    </Stack>
+    </Row>
   );
 }

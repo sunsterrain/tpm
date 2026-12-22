@@ -4,16 +4,13 @@ import { AttachmentAndImageViewer } from "../chat/AttachmentAndImageViewer.jsx";
 import ReactTextareaAutosizeReactTextareaAutosize from "react-textarea-autosize";
 import { toast } from "react-hot-toast";
 import { useLingui, Trans } from "@lingui/react";
-import { AttachmentContentBuildersApi as AttachmentContentBuildersApiImport } from "./AttachmentContentBuilders.jsx";
 import { fileToAttachment } from "./AttachmentContentBuilders.jsx";
 import { estimateTokenCountMemoized } from "./TextRangeExtractor.jsx";
-import { ChatStorageSection8 as ChatStorageSection8Import } from "../ChatStorage.jsx";
 import { saveBlob as ChatStorage_y } from "../ChatStorage.jsx";
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "../ChatUtilities.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
-import { uuidv4 } from "../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import * as React from "react";
-import { LoadingSpinnerApi as LoadingSpinnerApiImport } from "../icons/LoadingSpinner.jsx";
+import "../icons/LoadingSpinner.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 function RepeatIcon({
   className = "",
@@ -52,12 +49,10 @@ function RepeatIcon({
     </SvgIcon>
   );
 }
-var AttachmentContentBuildersApi = AttachmentContentBuildersApiImport;
-var ChatStorageSection8 = ChatStorageSection8Import;
-var ChatUtilitiesApi = ChatUtilitiesApiImport;
-var LoadingSpinnerApi = LoadingSpinnerApiImport;
 import { createUploadDocumentButtonView } from "./DocumentUploadAndTextInputParts/UploadDocumentButtonView.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { StrokePath } from "../components/ui/StrokePath.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 let UploadDocumentButtonView = createUploadDocumentButtonView();
@@ -168,8 +163,7 @@ let DocumentUploadAndTextInput = React.forwardRef(function (
   return (
     <div>
       {items.length ? (
-        <Stack
-          layout="wrap"
+        <WrappingRow
           align="center"
           justify="start"
           gap="2"
@@ -219,21 +213,16 @@ let DocumentUploadAndTextInput = React.forwardRef(function (
               key={item.id}
             />
           ))}
-        </Stack>
+        </WrappingRow>
       ) : null}
-      <Stack layout="row" align="end" justify="center" gap="2">
-        <Stack
-          layout="row"
-          align="center"
-          justify="center"
-          className="h-[36px]"
-        >
+      <Row align="end" justify="center" gap="2">
+        <CenteredRow className="h-[36px]">
           <UploadDocumentButtonView
             onAttachmentsParsed={(event) => {
               setItems((previousItems) => [...previousItems, ...event]);
             }}
           />
-        </Stack>
+        </CenteredRow>
         <ReactTextareaAutosizeReactTextareaAutosize
           data-element-id="simple-chat-message-input"
           className="bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 text-base dark:placeholder:text-slate-400 px-4 focus:ring-blue-600 focus:ring-2 grow border-none rounded-xl w-full resize-none max-h-[200px] sm:text-sm"
@@ -281,15 +270,9 @@ let DocumentUploadAndTextInput = React.forwardRef(function (
             <RepeatIcon className="w-5 h-5" />
           </ThemedButton>
         ) : null}
-      </Stack>
+      </Row>
     </div>
   );
 });
-export {
-  AttachmentContentBuildersApi,
-  ChatStorageSection8,
-  ChatUtilitiesApi,
-  LoadingSpinnerApi,
-};
 export { UploadDocumentButtonView };
 export { DocumentUploadAndTextInput };

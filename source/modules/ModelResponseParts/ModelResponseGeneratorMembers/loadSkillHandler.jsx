@@ -1,9 +1,13 @@
-import { ChatUtilitiesSection1Binding2 } from "../../ModelResponse.jsx";
+import "../../ModelResponse.jsx";
+import {
+  LOAD_SKILL_FUNCTION,
+  SKILL_PLUGIN_UUID,
+} from "../../ChatUtilitiesParts/helpers/buildSkillPluginFunctions.jsx";
 export async function loadSkillHandler({ callID, params }) {
   let name,
     callback = (value) =>
       this._toolErrorMessage({
-        name: ChatUtilitiesSection1Binding2.S,
+        name: LOAD_SKILL_FUNCTION,
         callID,
         message: value,
       });
@@ -21,10 +25,10 @@ export async function loadSkillHandler({ callID, params }) {
     );
   let callback2 = async (value) =>
     this._toolMessage({
-      name: ChatUtilitiesSection1Binding2.S,
+      name: LOAD_SKILL_FUNCTION,
       callID,
       content: await this._concealSkillContent(value),
-      pluginUUID: ChatUtilitiesSection1Binding2.n,
+      pluginUUID: SKILL_PLUGIN_UUID,
       pluginResponse: {
         options: null,
         type: "respond_to_ai",

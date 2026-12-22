@@ -1,13 +1,11 @@
-import {
-  CONTEXT_SUMMARY_PERCENTAGE_THRESHOLD,
-  UuidUtilitiesApiBinding2,
-} from "../../ModelResponse.jsx";
+import { CONTEXT_SUMMARY_PERCENTAGE_THRESHOLD } from "../../ModelResponse.jsx";
 import {
   getMessageText,
   handleMessagesPercentageToCompress,
 } from "../../ChatUtilities.jsx";
 import { CONTEXT_LIMIT_SUMMARY_PROMPT } from "../../state/ApplicationConstants.jsx";
 import { readOVERRIDEHOSTEDCOMPLETIONENDPOINT } from "../../providers/GeminiRequestAdapter.jsx";
+import { v4 as uuidv4 } from "uuid";
 export async function checkAndSummarizeContextIfNeeded({
   messages,
   modelInfo,
@@ -105,7 +103,7 @@ export async function checkAndSummarizeContextIfNeeded({
   return {
     result: "context_summary_added",
     summaryMessage: {
-      uuid: (0, UuidUtilitiesApiBinding2.f)(),
+      uuid: uuidv4(),
       type: "tm_context_summary",
       contextSummary: {
         content: joined,

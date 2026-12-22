@@ -1,49 +1,34 @@
 import { Trans } from "@lingui/react";
 import "react/jsx-runtime";
-import { Stack } from "../components/ui/Stack.jsx";
-import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+import { Column } from "../components/ui/Column.jsx";
 import { OrangeDot } from "../components/common/OrangeDot.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { Field } from "../components/ui/Field.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
+import { SelectField } from "../components/ui/SelectField.jsx";
+import { NameFieldLabel } from "../components/blocks/NameFieldLabel.jsx";
 export function OutputLanguageSettings({ outputLanguage, setOutputLanguage }) {
   return (
-    <Stack
-      data-element-id="output-language-setting-container"
-      layout="column"
-      gapY="1"
-    >
-      <FieldLabel
+    <Column data-element-id="output-language-setting-container" gapY="1">
+      <NameFieldLabel
         data-element-id="output-language-setting-title"
-        htmlFor="name"
-        tone="strong"
-        scale="base"
-        weight="semibold"
-        layout="rowStart"
-        gap="2"
-        leading="normal"
+        label={<Trans id="vXIe7J" />}
       >
-        <span>
-          <Trans id="vXIe7J" />
-        </span>
         {outputLanguage !== "" ? (
           <>
             <OrangeDot />
-            <Button
+            <LinkButton
               data-element-id="output-language-setting-reset-button"
               onClick={() => {
                 setOutputLanguage("");
               }}
-              variant="link"
               weight="semibold"
               scale="sm"
             >
               Reset
-            </Button>
+            </LinkButton>
           </>
         ) : null}
-      </FieldLabel>
-      <Field
-        as="select"
+      </NameFieldLabel>
+      <SelectField
         data-element-id="output-language-setting-options"
         value={outputLanguage}
         onChange={(event) => {
@@ -165,7 +150,7 @@ export function OutputLanguageSettings({ outputLanguage, setOutputLanguage }) {
         <option value="Chinese">中文</option>
         <option value="Traditional Chinese">繁體中文</option>
         <option value="Japanese">日本語</option>
-      </Field>
-    </Stack>
+      </SelectField>
+    </Column>
   );
 }

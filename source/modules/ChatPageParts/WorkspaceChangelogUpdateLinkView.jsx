@@ -1,8 +1,9 @@
 import { changelogLabelMessages, changelogLabelClasses } from "../ChatPage.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { useLingui } from "@lingui/react";
-import { Stack } from "../components/ui/Stack.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 export function WorkspaceChangelogUpdateLinkView({ update }) {
   let { i18n } = useLingui(),
     [value] = update.tags,
@@ -25,7 +26,7 @@ export function WorkspaceChangelogUpdateLinkView({ update }) {
       rel="noopener noreferrer"
       className="group block rounded-xl px-2.5 py-2 transition-colors hover:bg-slate-900/5 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-500 dark:hover:bg-white/10"
     >
-      <Stack layout="row" align="start" justify="between" gap="3">
+      <SplitRow align="start" gap="3">
         <h3 className="line-clamp-2 text-sm font-semibold leading-5 text-slate-900 transition-colors group-hover:text-blue-600 dark:text-white dark:group-hover:text-blue-400">
           {update.title}
         </h3>
@@ -37,10 +38,9 @@ export function WorkspaceChangelogUpdateLinkView({ update }) {
             {value4}
           </time>
         ) : null}
-      </Stack>
+      </SplitRow>
       {value || update.summary ? (
-        <Text
-          as="p"
+        <Paragraph
           mt="0.5"
           layout="row"
           gap="1.5"
@@ -64,7 +64,7 @@ export function WorkspaceChangelogUpdateLinkView({ update }) {
             </Text>
           ) : null}
           <Text truncate>{update.summary}</Text>
-        </Text>
+        </Paragraph>
       ) : null}
     </a>
   );

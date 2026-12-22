@@ -11,8 +11,8 @@ import {
   onStaleVersionBanner,
 } from "../chat/ChatGenerationEvents.jsx";
 import { FOLLOW_APP_THEME } from "../state/ApplicationConstants.jsx";
-import { SidebarThemeHook } from "../state/SidebarThemeHook.jsx";
-import { TextDirectionHook } from "../i18n/TextDirectionHook.jsx";
+import { useResolvedSidebarTheme } from "../state/SidebarThemeHook.jsx";
+import { useTextDirection } from "../i18n/TextDirectionHook.jsx";
 import { useLingui } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import {
@@ -31,8 +31,8 @@ export function ChangelogButton({
   currentVersion,
   small = false,
 }) {
-  let { inlineEndPlace } = TextDirectionHook(),
-    [value] = SidebarThemeHook(FOLLOW_APP_THEME),
+  let { inlineEndPlace } = useTextDirection(),
+    [value] = useResolvedSidebarTheme(FOLLOW_APP_THEME),
     newVersionAvailable = (function (value2) {
       let [flag, setFlag] = React.useState(false);
       React.useEffect(

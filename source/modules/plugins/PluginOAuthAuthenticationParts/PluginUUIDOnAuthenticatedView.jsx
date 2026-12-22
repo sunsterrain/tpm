@@ -1,4 +1,4 @@
-import { MountEffectHook } from "../../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../../ui/MountEffectHook.jsx";
 import { messageLkE00_ } from "../PluginOAuthAuthentication.jsx";
 import { useLingui } from "@lingui/react";
 import * as React from "react";
@@ -73,7 +73,7 @@ export function PluginUUIDOnAuthenticatedView({ pluginUUID, onAuthenticated }) {
       }
       setLoading(false);
     };
-  MountEffectHook(() => {
+  useMountEffect(() => {
     callback();
   });
   return (

@@ -9,7 +9,7 @@ import { joinClassNames } from "../ChatUtilities.jsx";
 import { Tooltip } from "react-tooltip";
 import { OrganizationLogin } from "./OrganizationLogin.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { DialogHeading } from "../components/ui/DialogHeading.jsx";
 import { ProseBlock } from "../components/common/ProseBlock.jsx";
 export function LoginPageBgView({ hostConfig }) {
   let loginMessage = hostConfig?.metadata?.loginMessage,
@@ -34,10 +34,10 @@ export function LoginPageBgView({ hostConfig }) {
               alt={hostConfig.name}
             />
           </Stack>
-          <Text as="h2" scale="xl" layout="center" weight="semibold">
+          <DialogHeading>
             {"Login to "}
             {hostConfig.name}
-          </Text>
+          </DialogHeading>
         </Stack>
         <OrganizationLogin
           hostConfig={hostConfig}

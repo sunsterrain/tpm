@@ -1,5 +1,5 @@
-import { Stack } from "../../components/ui/Stack.jsx";
-import { Text } from "../../components/ui/Text.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { Trans } from "@lingui/react";
 import "react/jsx-runtime";
 import { LabeledToggleSwitch } from "../../ui/LabeledToggleSwitch.jsx";
@@ -23,9 +23,8 @@ export function AgentEditorStack({
   state11,
 }) {
   return (
-    <Stack layout="column" gap="1">
-      <Text
-        as="p"
+    <Column gap="1">
+      <Paragraph
         px="2"
         scale="sm"
         className="cursor-default"
@@ -33,7 +32,7 @@ export function AgentEditorStack({
         weight="semibold"
       >
         <Trans id="MjtRXA" />
-      </Text>
+      </Paragraph>
       {callback12({
         sectionCode: "model-parameters",
         title: allowSettingModelParameters
@@ -61,7 +60,7 @@ export function AgentEditorStack({
               state11={state11}
             />
             {enabled2 && allowSettingModelParameters ? (
-              <Stack layout="column" gap="2">
+              <Column gap="2">
                 <div>
                   <LabeledToggleSwitch
                     data-element-id="agents-editor-assign-model-params-checkbox"
@@ -83,11 +82,11 @@ export function AgentEditorStack({
                     />
                   </StartBorderedBlock>
                 ) : null}
-              </Stack>
+              </Column>
             ) : null}
           </>
         ),
       })}
-    </Stack>
+    </Column>
   );
 }

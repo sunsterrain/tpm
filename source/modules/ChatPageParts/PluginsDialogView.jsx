@@ -12,6 +12,8 @@ import { isPluginAllowed } from "../ChatUtilities.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import * as React from "react";
 import { Text } from "../components/ui/Text.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 export function PluginsDialogView({ open, setOpen, plugin }) {
   let [enabledPluginsMap4, setEnabledPluginsMap4] = useEnabledPluginsMap4({}),
@@ -51,22 +53,20 @@ export function PluginsDialogView({ open, setOpen, plugin }) {
               }
             }}
             label={
-              <Text
-                as="h2"
+              <Heading
                 minZero
                 scale="xl2"
                 weight="semibold"
                 layout="rowStart"
                 gap="2"
               >
-                <Text
+                <InlineRow
                   className="w-8 h-8"
                   noShrink
-                  layout="row"
                   extraClassName="justify-center"
                 >
                   <PluginIcon size="medium" plugin={plugin} />
-                </Text>
+                </InlineRow>
                 <Text minZero className="break-words">
                   {plugin?.title}
                 </Text>
@@ -84,7 +84,7 @@ export function PluginsDialogView({ open, setOpen, plugin }) {
                     MCP
                   </Text>
                 ) : null}
-              </Text>
+              </Heading>
             }
             labelOrder="last"
           />

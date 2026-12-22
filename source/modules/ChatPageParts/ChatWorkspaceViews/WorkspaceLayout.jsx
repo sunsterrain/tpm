@@ -49,7 +49,8 @@ import { UnsupportedBrowserDialogView } from "../UnsupportedBrowserDialogView.js
 import { ProfileSettings } from "../ProfileSettings.jsx";
 import { SidebarColorDialogView } from "../SidebarColorDialogView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { Text } from "../../components/ui/Text.jsx";
+import { Heading } from "../../components/ui/Heading.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { GrayNote } from "../../components/common/GrayNote.jsx";
 import { TextLink } from "../../components/ui/TextLink.jsx";
@@ -662,17 +663,17 @@ export function WorkspaceLayout({
             </div>
             <Stack padding="4">
               <Stack space="0.5" textAlign="center">
-                <Text
-                  as="h4"
+                <Heading
+                  level={4}
                   scale="lg"
                   weight="semibold"
                   className="text-slate-900"
                 >
                   <Trans id="-6l2KU" />
-                </Text>
-                <Text as="p" scale="sm" className="text-slate-600">
+                </Heading>
+                <Paragraph scale="sm" className="text-slate-600">
                   <Trans id="KwEfQq" />
-                </Text>
+                </Paragraph>
               </Stack>
               <ResponsiveGrid
                 columns={1}
@@ -750,9 +751,9 @@ export function WorkspaceLayout({
         showCloseButton={false}
         customZ="z-[110]"
       >
-        <Text as="h2" scale="xl" weight="semibold" tone="strong">
+        <Heading scale="xl" weight="semibold" tone="strong">
           <Trans id="x2eJEV" />
-        </Text>
+        </Heading>
         {B10 ? (
           <LinkedDeviceManagement
             licenseError={licenseError}

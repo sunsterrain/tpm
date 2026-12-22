@@ -16,9 +16,11 @@ import "react/jsx-runtime";
 import { ProjectInfo } from "../ProjectInfo.jsx";
 import { ChatTitleMenuContainerView } from "../ChatTitleMenuContainerView.jsx";
 import { Text } from "../../components/ui/Text.jsx";
-import { Stack } from "../../components/ui/Stack.jsx";
+import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { Row } from "../../components/ui/Row.jsx";
 import { Field } from "../../components/ui/Field.jsx";
-import { Button } from "../../components/ui/Button.jsx";
+import { IconButton } from "../../components/ui/IconButton.jsx";
 export function ChatHeader({
   chatFeatures,
   onSidebarMenuClick,
@@ -159,7 +161,7 @@ export function ChatHeader({
               })}
               showCloseButton={false}
             >
-              <Stack
+              <Column
                 as="form"
                 data-element-id="chat-edit-title-form"
                 onSubmit={(event) => {
@@ -168,10 +170,9 @@ export function ChatHeader({
                   onEditChatTitle?.(chatID, chatTitle);
                 }}
                 mt="4"
-                layout="column"
                 gap="4"
               >
-                <Stack layout="row" align="center" gap="2">
+                <Row gap="2">
                   <Field
                     data-element-id="chat-edit-title-input"
                     dir="auto"
@@ -188,7 +189,7 @@ export function ChatHeader({
                     text="base"
                     className="dark:disabled:bg-white/5 h-full py-3"
                   />
-                  <Button
+                  <IconButton
                     data-element-id="chat-edit-title-regenerate-button"
                     type="button"
                     aria-label={i18n._({
@@ -217,7 +218,6 @@ export function ChatHeader({
                       id: "X6WaFo",
                     })}
                     className="disabled:bg-transparent disabled:animate-spin disabled:opacity-50 disabled:cursor-not-allowed"
-                    padding="iconMd"
                     box="square"
                     rounded="lg"
                     extraClassName="hover:bg-slate-900/10 dark:hover:bg-white/10 active:bg-slate-900/15 dark:active:bg-white/15"
@@ -226,9 +226,9 @@ export function ChatHeader({
                     gap="1.5"
                   >
                     <RefreshIcon className="w-5 h-5" />
-                  </Button>
-                </Stack>
-                <Stack gap="2" layout="row" align="center" justify="center">
+                  </IconButton>
+                </Row>
+                <CenteredRow gap="2">
                   <ThemedButton
                     data-element-id="chat-edit-title-save-button"
                     type="submit"
@@ -250,8 +250,8 @@ export function ChatHeader({
                   >
                     <Trans id="dEgA5A" />
                   </ThemedButton>
-                </Stack>
-              </Stack>
+                </CenteredRow>
+              </Column>
             </AppDialog>
           </>
         ) : null}

@@ -14,8 +14,8 @@ import { modelPricing } from "../ProviderCatalog.jsx";
 import { useLingui } from "@lingui/react";
 import * as React from "react";
 import "react/jsx-runtime";
-import { Text } from "../components/ui/Text.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 export function ModelDetails({
   onEdit,
   onDelete,
@@ -57,8 +57,7 @@ export function ModelDetails({
     },
     modelPricingEntry = modelPricing[modelInfo?.id] || {},
     Component = ({ price, label: label2, tooltip, id: id }) => (
-      <Text
-        layout="row"
+      <InlineRow
         gap="1"
         className={joinClassNames(
           "cursor-default",
@@ -79,7 +78,7 @@ export function ModelDetails({
           <AddCircleDashedIcon className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
         ) : null}
         <span>${price}</span>
-      </Text>
+      </InlineRow>
     ),
     items2 = [
       {
@@ -141,9 +140,9 @@ export function ModelDetails({
       .filter(Boolean);
   if (flag3)
     return (
-      <Stack fullWidth layout="row" align="center" justify="center" fullHeight>
+      <CenteredRow fullWidth fullHeight>
         <LoadingSpinner />
-      </Stack>
+      </CenteredRow>
     );
   let isMissing = !enforceDefaultModel && !(isDefault && !multiModelsSelected);
   return (

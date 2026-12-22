@@ -1,8 +1,10 @@
 import { feedbackSupportItems } from "../ChatPage.jsx";
 import { useLingui } from "@lingui/react";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 export function FeedbackSupportItemView({ showContact = true }) {
   let { i18n } = useLingui();
   return (
@@ -18,17 +20,17 @@ export function FeedbackSupportItemView({ showContact = true }) {
               target="_blank"
               key={index}
             >
-              <Stack layout="row" align="center" spaceX="2">
+              <Row spaceX="2">
                 <Text scale="xl2">{feedbackSupportItem.emoji}</Text>
                 <div>
-                  <Text as="h2" scale="lg" weight="semibold">
+                  <Heading scale="lg" weight="semibold">
                     {i18n._(feedbackSupportItem.title)}
-                  </Text>
-                  <Text as="p" scale="sm" tone="captionGray">
+                  </Heading>
+                  <Paragraph scale="sm" tone="captionGray">
                     {i18n._(feedbackSupportItem.subtitle)}
-                  </Text>
+                  </Paragraph>
                 </div>
-              </Stack>
+              </Row>
             </a>
           ) : null,
         )}

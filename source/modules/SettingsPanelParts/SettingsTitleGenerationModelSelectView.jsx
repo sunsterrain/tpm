@@ -5,8 +5,9 @@ import * as React from "react";
 import { BlueSummary } from "../components/common/BlueSummary.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { BodyText } from "../components/common/BodyText.jsx";
-import { Field } from "../components/ui/Field.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { SelectField } from "../components/ui/SelectField.jsx";
+import { TextAreaField } from "../components/ui/TextAreaField.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
 export function SettingsTitleGenerationModelSelectView({
   modelOptions,
   initialValues,
@@ -42,8 +43,7 @@ export function SettingsTitleGenerationModelSelectView({
           >
             <Trans id="_WLkpC" />
           </Stack>
-          <Field
-            as="select"
+          <SelectField
             data-element-id="settings-title-generation-model-select"
             variant="insetSelect"
             scale="selectTall"
@@ -64,7 +64,7 @@ export function SettingsTitleGenerationModelSelectView({
                 {modelOption.title}
               </option>
             ))}
-          </Field>
+          </SelectField>
         </Stack>
         <Stack mt="4" fullWidth space="1">
           <Stack textSize="sm" spaceX="1">
@@ -72,21 +72,19 @@ export function SettingsTitleGenerationModelSelectView({
               <Trans id="p7xApR" />
             </span>
             {value !== chatTitlePrompt ? (
-              <Button
+              <LinkButton
                 data-element-id="settings-title-generation-reset-button"
                 onClick={() => {
                   setValue(chatTitlePrompt);
                   onUpdate("prompt", chatTitlePrompt);
                 }}
-                variant="link"
                 scale="xs"
               >
                 (<Trans id="L-rMC9" />)
-              </Button>
+              </LinkButton>
             ) : null}
           </Stack>
-          <Field
-            as="textarea"
+          <TextAreaField
             data-element-id="settings-title-generation-prompt-textarea"
             type="text"
             variant="insetSelect"

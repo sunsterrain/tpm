@@ -10,7 +10,7 @@ import {
   useSiteLocale,
   buildLocalizedUrl,
 } from "../state/SiteLocationContext.jsx";
-import { Theme } from "../Theme.jsx";
+import { useTheme } from "../Theme.jsx";
 import { useLingui } from "@lingui/react";
 import { useRouter } from "next/router";
 import * as NextHead from "next/head";
@@ -26,7 +26,7 @@ export function PageMetadata({
   darkMode = null,
 }) {
   let { _: _ } = useLingui(),
-    { isDarkMode } = Theme(),
+    { isDarkMode } = useTheme(),
     value = useRouter(),
     siteLocale2 = useSiteLocale(),
     value2 =
@@ -48,8 +48,8 @@ export function PageMetadata({
                   })(path2),
               localizedUrl = buildLocalizedUrl(value4, siteLocale),
               items =
-                (value3 = (0,
-                SiteLocaleAndPathUtilities.removeSiteLocaleFromPath)(path2)) &&
+                (value3 =
+                  SiteLocaleAndPathUtilities.removeSiteLocaleFromPath(path2)) &&
                 guidePagePatterns.some((guidePagePattern) =>
                   (function ({ route, path: path }) {
                     let items2 = splitRouteSegments(route),

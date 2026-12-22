@@ -1,6 +1,8 @@
-import { ChatUtilitiesApiBinding4 } from "../ModelResponse.jsx";
+import "../ModelResponse.jsx";
 import JsCookie from "js-cookie";
 import { captureException } from "@sentry/browser";
+import { resolveApiOrigin } from "../ChatUtilities.jsx";
+import { resourceTypes } from "../ChatUtilitiesParts/data/resourceTypes.jsx";
 export const deleteSyncedBlobsViaCloudStorage = async ({ blobIDs }) => {
   let list = [...new Set((blobIDs || []).filter(Boolean))];
   if (!list.length || typeof fetch != "function") return;
@@ -8,7 +10,7 @@ export const deleteSyncedBlobsViaCloudStorage = async ({ blobIDs }) => {
     JsCookie.get("typingmindcloud_token") || JsCookie.get("org_token");
   if (!value)
     return void console.warn("Skipping synced blob delete: not signed in");
-  let value2 = (0, ChatUtilitiesApiBinding4.resolveApiOrigin)();
+  let value2 = resolveApiOrigin();
   try {
     let response = await fetch(`${value2}/api/cloud/storage/delete`, {
       method: "POST",
@@ -18,7 +20,7 @@ export const deleteSyncedBlobsViaCloudStorage = async ({ blobIDs }) => {
       },
       body: JSON.stringify({
         ids: list,
-        type: ChatUtilitiesApiBinding4.resourceTypes.BLOB,
+        type: resourceTypes.BLOB,
       }),
     });
     if (!response.ok) throw Error(`HTTP ${response.status}`);

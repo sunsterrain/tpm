@@ -18,7 +18,9 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { ResponseDeltaMessageView } from "./ResponseDeltaMessageView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
+import { IconButton } from "../components/ui/IconButton.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { RedCornerDot } from "../components/common/RedCornerDot.jsx";
 export function ResponseItem({
@@ -101,15 +103,14 @@ export function ResponseItem({
             : "sm:border-gray-200 sm:dark:border-gray-600",
         )}
       >
-        <Stack layout="row" align="center" justify="between" mb="2">
-          <Button
+        <SplitRow mb="2">
+          <IconButton
             data-element-id="multi-response-title-button"
             onClick={onTitleClick}
             layout="row"
             gap="2"
             className="hover:bg-gray-100"
             rounded="lg"
-            padding="iconMd"
             transition="colors"
             extraClassName="active:bg-gray-200 dark:hover:bg-white/10"
           >
@@ -141,9 +142,9 @@ export function ResponseItem({
                   })
                 : modelInfo?.title}
             </Text>
-          </Button>
-          <Stack layout="row" align="center" justify="end" gap="1">
-            <Button
+          </IconButton>
+          <Row justify="end" gap="1">
+            <IconButton
               data-element-id="multi-response-width-button"
               onClick={() => setWidenResponse(!widenResponse)}
               rounded="md"
@@ -164,9 +165,9 @@ export function ResponseItem({
               ) : (
                 <WidenResponseIcon className="w-5 h-5" />
               )}
-            </Button>
+            </IconButton>
             {readOnly || finalized ? null : (
-              <Button
+              <IconButton
                 data-element-id="multi-response-set-primary-button"
                 onClick={onClickSetPrimary}
                 rounded="md"
@@ -196,7 +197,7 @@ export function ResponseItem({
                 ) : (
                   <CheckIcon className="w-5 h-5" />
                 )}
-              </Button>
+              </IconButton>
             )}
             {readOnly ? null : (
               <ConfirmationButton
@@ -222,7 +223,7 @@ export function ResponseItem({
               </ConfirmationButton>
             )}
             {!readOnly && showMultiResponseInfo ? (
-              <Button
+              <IconButton
                 data-element-id="multi-response-info-button"
                 onClick={onShowResponseInfo}
                 className="dark:hover:text-white/80 hover:bg-black/5 dark:hover:bg-white/20"
@@ -241,10 +242,10 @@ export function ResponseItem({
                 })}
               >
                 <InfoCircleIcon className="w-5 h-5" />
-              </Button>
+              </IconButton>
             ) : null}
-          </Stack>
-        </Stack>
+          </Row>
+        </SplitRow>
         <div data-element-id="multi-response-content">
           {response.combined ? (
             <PromptView prompt={response.finalizePrompt} />

@@ -10,11 +10,12 @@ import { authTypeOptions, PluginValidationError } from "../Plugins.jsx";
 import { RefreshIcon } from "../ChatStorage.jsx";
 import { PlusIcon } from "../ChatStorage.jsx";
 import {
-  INLINE_LINK_CLASS,
   ERROR_NOTICE_CLASS,
   WARNING_NOTICE_CLASS,
 } from "../ui/AccountFormStyles.jsx";
-import { uuidv4 } from "../state/UuidUtilities.jsx";
+import { ErrorNotice } from "../components/ui/ErrorNotice.jsx";
+import { InlineLink } from "../components/ui/InlineLink.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 import { validateUserSettings, joinClassNames } from "../ChatUtilities.jsx";
 import { getPluginFunctions } from "../ChatStorage.jsx";
@@ -33,6 +34,8 @@ import "./PluginFunctions.jsx";
 import "./PluginsJsonDocsLinkView.jsx";
 import { PluginsPreviewSettingsButtonView } from "./PluginsPreviewSettingsButtonView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 export function PluginEditor({
   plugin,
@@ -109,7 +112,7 @@ export function PluginEditor({
         ...resolveVariableDefaults({}, value3 || []),
         ...value2,
       };
-      return ((0, PluginImportAndValidation.validateHTTPAction)(value),
+      return (PluginImportAndValidation.validateHTTPAction(value),
       httpActionTestFunction)
         ? await httpActionTestFunction(value, options)
         : await runHTTPAction(value, options);
@@ -210,7 +213,7 @@ export function PluginEditor({
           }),
         );
       if (
-        (0, PluginImportAndValidation.parsedVariablesFromSpec)({}, userSettings)
+        PluginImportAndValidation.parsedVariablesFromSpec({}, userSettings)
           .map((item) => `{${item}}`)
           .some(
             (item) =>
@@ -286,7 +289,7 @@ export function PluginEditor({
       }
     },
     items2 = [
-      ...(0, PluginImportAndValidation.parsedVariablesFromSpec)(null, state6),
+      ...PluginImportAndValidation.parsedVariablesFromSpec(null, state6),
       ...extraHTTPActionVariables,
       ...(state7 === "AUTH_TYPE_OAUTH" ? ["OAUTH_PLUGIN_ACCESS_TOKEN"] : []),
     ],
@@ -325,9 +328,8 @@ export function PluginEditor({
     };
   return (
     <Stack space="6" px="0.5">
-      <Stack layout="wrap" align="center" justify="between" gap="3">
-        <Stack
-          layout="wrap"
+      <WrappingRow align="center" justify="between" gap="3">
+        <WrappingRow
           align="center"
           gapX="1.5"
           gapY="1"
@@ -338,20 +340,19 @@ export function PluginEditor({
           <span>
             <Trans id="KwhrYp" />
           </span>
-          <a
+          <InlineLink
             data-element-id="plugins-editor-docs-link"
-            className={INLINE_LINK_CLASS}
             href={links?.pluginsDocs || "/plugins-docs"}
             target="_blank"
             rel="noreferrer"
           >
             <Trans id="MWCRtg" />
-          </a>
-        </Stack>
+          </InlineLink>
+        </WrappingRow>
         {isAdmin ? (
-          <Stack layout="wrap" align="center" gap="2">
-            {error ? <div className={ERROR_NOTICE_CLASS}>{error}</div> : null}
-            <Stack layout="wrap" align="center" gap="2">
+          <WrappingRow align="center" gap="2">
+            {error ? <ErrorNotice>{error}</ErrorNotice> : null}
+            <WrappingRow align="center" gap="2">
               {plugin.system ? (
                 <span className={WARNING_NOTICE_CLASS}>
                   <Trans id="XmhWD2" />
@@ -391,11 +392,11 @@ export function PluginEditor({
                   </ThemedButton>
                 </>
               )}
-            </Stack>
-          </Stack>
+            </WrappingRow>
+          </WrappingRow>
         ) : (
           <>
-            <Stack layout="wrap" align="center" gap="2">
+            <WrappingRow align="center" gap="2">
               {isSystemPlugin && !plugin.internalPlugin ? (
                 <ConfirmationButton
                   data-element-id="plugins-editor-duplicate-button"
@@ -446,7 +447,7 @@ export function PluginEditor({
                   </span>
                 </ThemedButton>
               )}
-            </Stack>
+            </WrappingRow>
             {error ? (
               <Stack fullWidth className={joinClassNames(ERROR_NOTICE_CLASS)}>
                 {error}
@@ -454,7 +455,7 @@ export function PluginEditor({
             ) : null}
           </>
         )}
-      </Stack>
+      </WrappingRow>
       <ResponsiveGrid
         columns={{
           base: 1,
@@ -509,7 +510,7 @@ export function PluginEditor({
           extraHTTPActionVariables={extraHTTPActionVariables}
         />
         <Stack fullWidth className="min-h-[calc(100vh-50px)]" pb="2">
-          <Stack layout="column" fullHeight gap="4">
+          <Column fullHeight gap="4">
             <div className="text-base font-semibold text-slate-900 dark:text-white">
               <Trans id="A7RLct" />
             </div>
@@ -520,10 +521,9 @@ export function PluginEditor({
                 className="min-h-[calc(100vh-50px)]"
               >
                 {value8 ? (
-                  <Stack
+                  <WrappingRow
                     position="absolute"
                     className="inset-0 z-10"
-                    layout="wrap"
                     align="center"
                     justify="center"
                     gap="3"
@@ -544,7 +544,7 @@ export function PluginEditor({
                         <Trans id="HpK_8d" />
                       </span>
                     </ThemedButton>
-                  </Stack>
+                  </WrappingRow>
                 ) : null}
                 <PluginsPreviewSettingsButtonView
                   plugin={plugin2}
@@ -572,7 +572,7 @@ export function PluginEditor({
                 </ThemedButton>
               </Stack>
             )}
-          </Stack>
+          </Column>
         </Stack>
       </ResponsiveGrid>
     </Stack>

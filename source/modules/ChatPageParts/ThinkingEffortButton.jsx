@@ -15,6 +15,7 @@ import { EffortView } from "./EffortView.jsx";
 import * as React from "react";
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 export function ThinkingEffortButton({
   thinkingOptions,
@@ -55,9 +56,9 @@ export function ThinkingEffortButton({
         id: "aXYSXE",
       })}
     >
-      <Text srOnly>
+      <ScreenReaderText>
         <Trans id="mQepIa" />
-      </Text>
+      </ScreenReaderText>
       <RadialIndicatorIcon className="w-5 h-5 flex-shrink-0" />
       <EffortView effort={value ? reasoningEffort : null} />
     </Button>
@@ -78,9 +79,9 @@ export function ThinkingEffortButton({
           id: "aXYSXE",
         })}
       >
-        <Text srOnly>
+        <ScreenReaderText>
           <Trans id="9B5tBr" />
-        </Text>
+        </ScreenReaderText>
         <LightbulbIcon className="w-5 h-5 flex-shrink-0" />
       </MenuButton>
       <Transition

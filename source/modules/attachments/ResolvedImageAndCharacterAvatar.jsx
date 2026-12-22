@@ -4,8 +4,8 @@ import * as React from "react";
 import { getBlobPresignTokens } from "./SyncBlobPresigning.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { FOLLOW_APP_THEME } from "../state/ApplicationConstants.jsx";
-import { SidebarThemeHook } from "../state/SidebarThemeHook.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+import { useResolvedSidebarTheme } from "../state/SidebarThemeHook.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 function SrcView({ src, className, ...rest }) {
   let [src2, setSrc2] = React.useState(src);
   React.useEffect(() => {
@@ -68,7 +68,7 @@ function SrcView({ src, className, ...rest }) {
 }
 function ResolvedImageAndCharacterAvatar({ character, size }) {
   let avatarURL = character?.avatarURL,
-    [value] = SidebarThemeHook(FOLLOW_APP_THEME),
+    [value] = useResolvedSidebarTheme(FOLLOW_APP_THEME),
     value2 = {
       small: "w-5 h-5 rounded-sm",
       "rounded-small": "w-5 h-5 rounded-full",
@@ -93,11 +93,8 @@ function ResolvedImageAndCharacterAvatar({ character, size }) {
       )}
     />
   ) : (
-    <Stack
+    <CenteredRow
       data-element-id="current-character-avatar"
-      layout="row"
-      align="center"
-      justify="center"
       shrinkNone
       className={joinClassNames(
         value === "always-dark"
@@ -122,7 +119,7 @@ function ResolvedImageAndCharacterAvatar({ character, size }) {
           }[size || "default"],
         )}
       />
-    </Stack>
+    </CenteredRow>
   );
 }
 export { SrcView };

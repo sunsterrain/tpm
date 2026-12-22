@@ -3,11 +3,11 @@ import { handleUrlBlob } from "../attachments/PresignedResourceFetch.jsx";
 import { getBlobAsFile } from "../ChatStorage.jsx";
 import { dataUrlToFile } from "../attachments/AttachmentContentBuilders.jsx";
 import { handleTextFilename, uploadChatFile } from "../ChatUtilities.jsx";
-import { AsyncPriorityQueue } from "../state/AsyncPriorityQueue.jsx";
+import PQueue from "p-queue";
 export function createChatUploads() {
   return class ChatUploads {
     constructor({ chatID, uploadEndpoint }) {
-      this.queue = new AsyncPriorityQueue({
+      this.queue = new PQueue({
         concurrency: 3,
       });
       this.chatID = chatID;

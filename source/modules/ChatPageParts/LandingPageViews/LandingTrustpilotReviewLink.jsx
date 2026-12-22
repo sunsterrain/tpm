@@ -13,8 +13,12 @@ import { ConnectorSetupDemo } from "../ConnectorSetupDemo.jsx";
 import { AlternatingArrows } from "../AlternatingArrows.jsx";
 import { DeepResearchDemo } from "../DeepResearchDemo.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
+import { Column } from "../../components/ui/Column.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { Heading } from "../../components/ui/Heading.jsx";
+import { InlineRow } from "../../components/ui/InlineRow.jsx";
 export function LandingTrustpilotReviewLink({
   m: callback,
   p: value,
@@ -42,9 +46,8 @@ export function LandingTrustpilotReviewLink({
           className="max-w-6xl"
           mx="auto"
         >
-          <Stack layout="column" gap="4">
-            <Text
-              as="h2"
+          <Column gap="4">
+            <Heading
               layout="start"
               className="text-5xl sm:text-6xl"
               weight="semibold"
@@ -65,9 +68,9 @@ export function LandingTrustpilotReviewLink({
                   ),
                 }}
               />
-            </Text>
-          </Stack>
-          <Stack cursor="default" textAlign="start" layout="column" gap="2">
+            </Heading>
+          </Column>
+          <Column cursor="default" textAlign="start" gap="2">
             <Text className="w-24" block noShrink>
               <img
                 loading="lazy"
@@ -81,7 +84,7 @@ export function LandingTrustpilotReviewLink({
               }{" "}
               <b>has powerful features for advanced users.</b>
             </blockquote>
-            <Text layout="row" gap="2" scale="sm">
+            <InlineRow gap="2" scale="sm">
               <cite className="text-slate-600 not-italic">— Brad Nickel</cite>
               <a
                 data-element-id="landing-trustpilot-review-link"
@@ -96,8 +99,8 @@ export function LandingTrustpilotReviewLink({
                   />
                 </Text>
               </a>
-            </Text>
-          </Stack>
+            </InlineRow>
+          </Column>
         </ResponsiveGrid>
         <FeatureGrid className="grid-cols-1 @[600px]:grid-cols-2 @[1000px]:grid-cols-6 auto-rows-[23rem]">
           <ContentSectionClassNameTitleSectionClassNameView
@@ -186,7 +189,7 @@ export function LandingTrustpilotReviewLink({
           </ContentSectionClassNameTitleSectionClassNameView>
         </FeatureGrid>
       </Stack>
-      <Stack layout="row" align="center" justify="center" mx="auto" fullWidth>
+      <CenteredRow mx="auto" fullWidth>
         <ThemedButton
           data-element-id="landing-buy-license-button"
           data-element-key="deep-research"
@@ -199,7 +202,7 @@ export function LandingTrustpilotReviewLink({
             })}
           <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
         </ThemedButton>
-      </Stack>
+      </CenteredRow>
     </Stack>
   );
 }

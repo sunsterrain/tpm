@@ -2,10 +2,8 @@ import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
 import { StyledTextarea } from "../ui/StyledTextarea.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import "../Plugins.jsx";
-import {
-  MUTED_TEXT_CLASS,
-  INLINE_LINK_CLASS,
-} from "../ui/AccountFormStyles.jsx";
+import { InlineLink } from "../components/ui/InlineLink.jsx";
+import { MutedText } from "../components/ui/MutedText.jsx";
 import PluginImportAndValidation from "../plugins/PluginImportAndValidation.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
@@ -37,7 +35,7 @@ export function PluginsJsonDocsLinkView({
         setError("");
         setHttpAction(parsed.httpAction);
         setVariables([
-          ...(0, PluginImportAndValidation.parsedVariablesFromSpec)(
+          ...PluginImportAndValidation.parsedVariablesFromSpec(
             parsed.openaiSpec,
             parsed.userSettings,
           ),
@@ -55,16 +53,15 @@ export function PluginsJsonDocsLinkView({
   return (
     <Stack fullWidth>
       <div>
-        <div className={MUTED_TEXT_CLASS}>
+        <MutedText>
           <Trans
             id="VYIIuD"
             components={{
               0: (
-                <a
+                <InlineLink
                   data-element-id="plugins-json-docs-link"
                   target="_blank"
                   rel="noreferrer"
-                  className={INLINE_LINK_CLASS}
                   href={
                     serverHostConfig?.links?.sharePluginsViaGithub ||
                     "/guides/share-plugins-via-github"
@@ -73,7 +70,7 @@ export function PluginsJsonDocsLinkView({
               ),
             }}
           />
-        </div>
+        </MutedText>
       </div>
       <Stack mt="4">
         <ThemedButton

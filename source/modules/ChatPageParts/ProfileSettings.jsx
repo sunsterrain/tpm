@@ -14,18 +14,20 @@ import {
   ProfileLeafIcon,
 } from "../ChatPage.jsx";
 import { PlusIcon } from "../ChatStorage.jsx";
-import { uuidv4 } from "../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { KeyVerticalIcon } from "../i18n/AccountLocaleAndAuthIcons.jsx";
-import { ApiKeysEncryptCheckboxView } from "../ProviderSettings.jsx";
-import { ProvidersProviderSettingsView } from "../ProviderSettings.jsx";
+import {
+  ApiKeysEncryptCheckboxView,
+  ProvidersProviderSettingsView,
+} from "../ProviderSettings.jsx";
 import { ImageUploader } from "../attachments/ImageUploader.jsx";
 import {
   MUTED_TEXT_CLASS,
   LINK_BUTTON_CLASS,
-  FIELD_LABEL_CLASS,
-  NEUTRAL_BUTTON_CLASS,
-  WARNING_NOTICE_CLASS,
 } from "../ui/AccountFormStyles.jsx";
+import { FormLabel } from "../components/ui/FormLabel.jsx";
+import { NeutralButton } from "../components/ui/NeutralButton.jsx";
+import { WarningNotice } from "../components/ui/WarningNotice.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 import {
@@ -34,7 +36,7 @@ import {
   handleProviderInfoWithSettingsTestModel,
 } from "../ProviderCatalog.jsx";
 import { useGenerator } from "../ModelResponse.jsx";
-import { ProviderSettingsHook } from "../providers/ProviderSettingsHook.jsx";
+import { useProviders } from "../providers/ProviderSettingsHook.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import JsCookieJsCookie from "js-cookie";
 import { i18n as CoreI18n } from "@lingui/core";
@@ -42,7 +44,13 @@ import { toast } from "react-hot-toast";
 import * as React from "react";
 import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { DialogHeading } from "../components/ui/DialogHeading.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { FieldHeading } from "../components/common/FieldHeading.jsx";
@@ -51,7 +59,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
     [userProfiles5, setUserProfiles5] = useUserProfiles5([]),
     [flag, setFlag] = React.useState(false),
     { providers, getProviderInfoByID, getProviderWithSettingsByID } =
-      ProviderSettingsHook(),
+      useProviders(),
     { createGenerator } = useGenerator(),
     providers2 = React.useMemo(
       () =>
@@ -191,14 +199,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
     };
   return (
     <Stack antialiased>
-      <Text
-        as="h2"
-        data-element-id="profile-setting-title"
-        scale="xl"
-        layout="center"
-        weight="semibold"
-        tone="strong"
-      >
+      <DialogHeading data-element-id="profile-setting-title" tone="strong">
         {selectedProfile ? (
           flag ? (
             <Trans id="aoFVdB" />
@@ -208,7 +209,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
         ) : (
           <Trans id="rguv_K" />
         )}
-      </Text>
+      </DialogHeading>
       {selectedProfile ? (
         <>
           <Stack
@@ -236,13 +237,9 @@ export function ProfileSettings({ hostConfig, onDone }) {
               </span>
             </Button>
             <Stack space="2">
-              <label
-                data-element-id="profile-setting-name"
-                className={FIELD_LABEL_CLASS}
-                htmlFor={value}
-              >
+              <FormLabel data-element-id="profile-setting-name" htmlFor={value}>
                 <Trans id="q8yluz" />
-              </label>
+              </FormLabel>
               <StyledTextInput
                 data-element-id="profile-setting-name-input"
                 id={value}
@@ -255,7 +252,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
                 onChange={(event) => callback3("name", event.target.value)}
               />
             </Stack>
-            <Stack layout="row" align="start" gap="4">
+            <Row align="start" gap="4">
               <div className="w-[72px] h-[72px] shrink-0 rounded-xl bg-slate-100 dark:bg-white/10 overflow-hidden flex items-center justify-center text-slate-400">
                 {selectedProfile.picURL ? (
                   <img
@@ -268,13 +265,10 @@ export function ProfileSettings({ hostConfig, onDone }) {
                 )}
               </div>
               <Stack minZero grow space="2">
-                <label
-                  data-element-id="profile-setting-image"
-                  className={FIELD_LABEL_CLASS}
-                >
+                <FormLabel data-element-id="profile-setting-image">
                   <Trans id="evVq27" />
-                </label>
-                <Stack layout="wrap" align="center" gap="2">
+                </FormLabel>
+                <WrappingRow align="center" gap="2">
                   <ImageUploader
                     isPublic={true}
                     disabled={!isMissing}
@@ -282,27 +276,24 @@ export function ProfileSettings({ hostConfig, onDone }) {
                     onUploaded={(event) => callback3("picURL", event)}
                   />
                   {selectedProfile.picURL ? (
-                    <button
+                    <NeutralButton
                       data-element-id="profile-setting-remove-image-button"
                       type="button"
                       disabled={isDisabled}
-                      className={joinClassNames(
-                        NEUTRAL_BUTTON_CLASS,
-                        "disabled:text-neutral-400 disabled:hover:bg-transparent",
-                      )}
+                      className="disabled:text-neutral-400 disabled:hover:bg-transparent"
                       onClick={() => callback3("picURL", "")}
                     >
                       <Trans id="t_YqKh" />
-                    </button>
+                    </NeutralButton>
                   ) : null}
-                </Stack>
+                </WrappingRow>
                 {isMissing ? null : (
-                  <div className={WARNING_NOTICE_CLASS}>
+                  <WarningNotice>
                     <Trans id="H7F5bT" />
-                  </div>
+                  </WarningNotice>
                 )}
               </Stack>
-            </Stack>
+            </Row>
             <Stack space="2">
               <FieldHeading
                 data-element-id="profile-setting-information"
@@ -392,7 +383,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
                 ) : null}
               </Stack>
             ) : null}
-            <Stack layout="row" justify="end" pt="2">
+            <Row justify="end" pt="2" align="none">
               <ThemedButton
                 data-element-id="profile-setting-save-button"
                 disabled={isDisabled}
@@ -403,7 +394,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
               >
                 <Trans id="DPfwMq" />
               </ThemedButton>
-            </Stack>
+            </Row>
           </Stack>
         </>
       ) : (
@@ -442,10 +433,9 @@ export function ProfileSettings({ hostConfig, onDone }) {
                   id: "MEIAzV",
                 });
               return (
-                <Stack
+                <Column
                   data-element-id="profile-setting-profile-item"
                   data-element-key={item.id}
-                  layout="column"
                   gap="2"
                   key={item.id}
                 >
@@ -529,9 +519,8 @@ export function ProfileSettings({ hostConfig, onDone }) {
                       )}
                     </Button>
                   </Stack>
-                  <Stack layout="column" align="center" gap="1">
-                    <Text
-                      as="p"
+                  <Column align="center" gap="1">
+                    <Paragraph
                       tone="strong"
                       scale="sm"
                       weight="semibold"
@@ -555,8 +544,8 @@ export function ProfileSettings({ hostConfig, onDone }) {
                         </span>
                       ) : null}
                       <Text truncate>{name}</Text>
-                    </Text>
-                    <Stack layout="row" align="center" justify="center" gap="1">
+                    </Paragraph>
+                    <CenteredRow gap="1">
                       <Button
                         data-element-id="profile-setting-edit-profile-button"
                         type="button"
@@ -613,12 +602,12 @@ export function ProfileSettings({ hostConfig, onDone }) {
                       >
                         <TrashIcon className="w-[18px] h-[18px]" />
                       </ConfirmationButton>
-                    </Stack>
-                  </Stack>
-                </Stack>
+                    </CenteredRow>
+                  </Column>
+                </Column>
               );
             })}
-            <Stack layout="column" align="center" gap="2">
+            <Column align="center" gap="2">
               <Button
                 data-element-id="profile-setting-add-profile-button"
                 aria-label={CoreI18n._({
@@ -644,12 +633,12 @@ export function ProfileSettings({ hostConfig, onDone }) {
               >
                 <PlusIcon className="h-6 w-6 text-blue-600 dark:text-blue-400" />
               </Button>
-              <Text as="p" scale="sm" weight="semibold" tone="strong">
+              <Paragraph scale="sm" weight="semibold" tone="strong">
                 <Trans id="aoFVdB" />
-              </Text>
-            </Stack>
+              </Paragraph>
+            </Column>
           </ResponsiveGrid>
-          <Stack mt="6" layout="row" justify="end">
+          <Row mt="6" justify="end" align="none">
             <ThemedButton
               data-element-id="profile-setting-save-button"
               theme="slate"
@@ -659,7 +648,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
             >
               <Trans id="yz7wBu" />
             </ThemedButton>
-          </Stack>
+          </Row>
         </>
       )}
     </Stack>

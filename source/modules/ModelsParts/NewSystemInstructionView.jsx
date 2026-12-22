@@ -8,9 +8,9 @@ import {
 } from "../Models.jsx";
 import { ModelParametersEditor } from "../providers/ModelParametersEditor.jsx";
 import { ModelSelector } from "../providers/ModelSelector.jsx";
-import { InstalledModelsHook } from "../providers/InstalledModelsHook.jsx";
+import { useInstalledModels } from "../providers/InstalledModelsHook.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import { DefaultModelParametersHook } from "../providers/DefaultModelParametersHook.jsx";
+import { useDefaultModelParameterSettings } from "../providers/DefaultModelParametersHook.jsx";
 import {
   defaultModelId,
   defaultSystemPrompt,
@@ -21,8 +21,11 @@ import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { OrangeSmallNote } from "../components/common/OrangeSmallNote.jsx";
 import { NewSystemInstruction } from "../components/common/NewSystemInstruction.jsx";
 export function NewSystemInstructionView() {
@@ -31,7 +34,7 @@ export function NewSystemInstructionView() {
       useDefaultSystemMessage(defaultSystemPrompt),
     [streaming, setStreaming] = useStreaming(true),
     { defaultModelParameters, setDefaultModelParameters } =
-      DefaultModelParametersHook(),
+      useDefaultModelParameterSettings(),
     [value, setValue] = React.useState(defaultSystemMessage),
     serverHostConfig = useChatRuntimeContext().serverHostConfig,
     isChatFeatureEnabledResult = isChatFeatureEnabled(
@@ -42,14 +45,13 @@ export function NewSystemInstructionView() {
       "modelParametersSettings",
       serverHostConfig?.chatFeatures,
     ),
-    { installedModels } = InstalledModelsHook(),
+    { installedModels } = useInstalledModels(),
     value2 = Array.isArray(defaultModel),
     model = value2 ? defaultModel[0] : defaultModel;
   return (
-    <Stack layout="column" gap="4">
-      <Stack layout="column" gap="2">
-        <Text
-          as="p"
+    <Column gap="4">
+      <Column gap="2">
+        <Paragraph
           tone="strong"
           scale="sm"
           weight="semibold"
@@ -59,7 +61,7 @@ export function NewSystemInstructionView() {
           className="leading-5"
         >
           {value2 ? <Trans id="r_OXi2" /> : <Trans id="OtTlfU" />}
-        </Text>
+        </Paragraph>
         <div className="max-w-md w-full">
           <ModelSelector
             model={model}
@@ -73,13 +75,11 @@ export function NewSystemInstructionView() {
             allModels={installedModels}
           />
         </div>
-      </Stack>
+      </Column>
       {isChatFeatureEnabledResult ? (
-        <Stack layout="column" gap="2">
-          <Stack layout="row" align="center" justify="between" wrapItems>
-            <Stack
-              layout="row"
-              align="center"
+        <Column gap="2">
+          <SplitRow wrapItems>
+            <Row
               antialiased
               textSize="sm"
               weight="semibold"
@@ -87,21 +87,21 @@ export function NewSystemInstructionView() {
               className="text-slate-900 leading-5 dark:text-white"
             >
               <Trans id="WUMeSt" />{" "}
-              <Button
+              <LinkButton
                 data-element-id="model-settings-system-instruction-reset-button"
                 onClick={() => setValue(defaultSystemPrompt)}
                 variant="linkAuto"
                 scale="xs"
               >
                 (<Trans id="L-rMC9" />)
-              </Button>
-            </Stack>
+              </LinkButton>
+            </Row>
             {value !== defaultSystemMessage ? (
               <OrangeSmallNote>
                 <Trans id="TKppIR" />
               </OrangeSmallNote>
             ) : null}
-          </Stack>
+          </SplitRow>
           <NewSystemInstruction
             placeholder={i18n._({
               id: "rHUldn",
@@ -111,7 +111,7 @@ export function NewSystemInstructionView() {
             onChange={(event) => setValue(event.target.value)}
           />
           {value !== defaultSystemMessage ? (
-            <Stack layout="row" align="center" justify="end" gap="2">
+            <Row justify="end" gap="2">
               <ConfirmationButton
                 data-element-id="model-settings-system-instruction-revert-button"
                 onConfirmed={() => setValue(defaultSystemMessage)}
@@ -139,9 +139,9 @@ export function NewSystemInstructionView() {
               >
                 <Trans id="tfDRzk" />
               </ThemedButton>
-            </Stack>
+            </Row>
           ) : null}
-        </Stack>
+        </Column>
       ) : null}
       <ConfigurableToggleSwitch
         data-element-id="model-settings-streaming-toggle"
@@ -169,6 +169,6 @@ export function NewSystemInstructionView() {
           />
         </Stack>
       ) : null}
-    </Stack>
+    </Column>
   );
 }

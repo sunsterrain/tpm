@@ -1,5 +1,5 @@
 import { AppDialog } from "../../Dialog.jsx";
-import { Text } from "../../components/ui/Text.jsx";
+import { DialogHeading } from "../../components/ui/DialogHeading.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
@@ -12,9 +12,9 @@ export function KbWelcomeDialogView({ open, setOpen, onGotoKBClicked }) {
       showCloseButton={false}
       wide={true}
     >
-      <Text as="h2" layout="center" scale="xl" weight="semibold" mb="4">
+      <DialogHeading mb="4">
         <Trans id="hFjdEL" />
-      </Text>
+      </DialogHeading>
       <img
         src="/assets/search-kb-demo-light.png"
         className="dark:hidden w-full aspect-[1623/690]"

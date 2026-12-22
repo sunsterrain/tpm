@@ -1,5 +1,7 @@
 import * as React from "react";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
+import { Column } from "../../components/ui/Column.jsx";
 import { Trans } from "@lingui/react";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 export function ReloadAfterDelay() {
@@ -9,8 +11,7 @@ export function ReloadAfterDelay() {
     }, 1e4);
   }, []);
   return (
-    <Stack
-      layout="column"
+    <Column
       align="center"
       justify="center"
       gap="6"
@@ -27,13 +28,13 @@ export function ReloadAfterDelay() {
         <Trans id="rKxkPC" />
         <br />
         <br />
-        <Stack layout="row" align="center" justify="center">
+        <CenteredRow>
           <LoadingSpinner />
-        </Stack>
+        </CenteredRow>
         <br />
         <br />
         <Trans id="miBXnR" />
       </Stack>
-    </Stack>
+    </Column>
   );
 }

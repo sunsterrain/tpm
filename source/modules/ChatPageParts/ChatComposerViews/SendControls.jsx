@@ -13,8 +13,10 @@ import { i18n } from "@lingui/core";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Row } from "../../components/ui/Row.jsx";
 import { Button } from "../../components/ui/Button.jsx";
-import { Text } from "../../components/ui/Text.jsx";
+import { IconButton } from "../../components/ui/IconButton.jsx";
+import { ScreenReaderText } from "../../components/ui/ScreenReaderText.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 export function SendControls({
   loading,
@@ -38,7 +40,7 @@ export function SendControls({
   on: on2,
 }) {
   return (
-    <Stack layout="row" align="center" justify="end" gap="1">
+    <Row justify="end" gap="1">
       {loading && -1 === edittingIndex && !dF2 ? (
         <ThemedButton
           theme="red"
@@ -156,9 +158,9 @@ export function SendControls({
                   disabled={!dF2 || inert}
                   className="data-[open]:bg-blue-800 rounded-s-none !px-0 w-9 aspect-square border-s border-black/40 disabled:border-black/5"
                 >
-                  <Text srOnly>
+                  <ScreenReaderText>
                     <Trans id="aR3Jrq" />
-                  </Text>
+                  </ScreenReaderText>
                   <ChevronUpIcon aria-hidden="true" className="h-5 w-5" />
                 </ThemedButton>
                 <MenuItems
@@ -183,7 +185,7 @@ export function SendControls({
                       />
                     </MenuItem>
                     <MenuItem>
-                      <Button
+                      <IconButton
                         data-element-id="chat-input-insert-separator-button"
                         onClick={() => {
                           rt2((value2) => {
@@ -200,7 +202,6 @@ export function SendControls({
                           });
                         }}
                         antialiased
-                        padding="iconMd"
                         className="text-slate-900 dark:text-white"
                         rounded="lg"
                         scale="sm"
@@ -213,7 +214,7 @@ export function SendControls({
                         <span>
                           <Trans id="RQWuCs" />
                         </span>
-                      </Button>
+                      </IconButton>
                     </MenuItem>
                   </ResponsiveGrid>
                 </MenuItems>
@@ -261,6 +262,6 @@ export function SendControls({
           </ThemedButton>
         </>
       ) : null}
-    </Stack>
+    </Row>
   );
 }

@@ -4,9 +4,11 @@ import { AppDialog } from "../Dialog.jsx";
 import { useSession } from "../Session.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import { Text } from "../components/ui/Text.jsx";
+import { DialogHeading } from "../components/ui/DialogHeading.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { ActionButton } from "../components/ui/ActionButton.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
 export function SyncErrorDialogView({ onOpenSync }) {
   let { i18n, _: _ } = useLingui(),
     [isOpen, setIsOpen] = React.useState(false),
@@ -40,12 +42,12 @@ export function SyncErrorDialogView({ onOpenSync }) {
       setOpen={setIsOpen}
       showCloseButton={false}
     >
-      <Text as="h2" layout="center" scale="xl" weight="semibold">
+      <DialogHeading>
         <span className="me-1">⚠️</span>
         <span>
           <Trans id="O7hKeS" />
         </span>
-      </Text>
+      </DialogHeading>
       <Stack mt="4">
         <Trans
           id="CWC32N"
@@ -62,8 +64,8 @@ export function SyncErrorDialogView({ onOpenSync }) {
           }}
         />
       </Stack>
-      <Stack layout="row" align="center" justify="center" gap="2" mt="4">
-        <Button
+      <CenteredRow gap="2" mt="4">
+        <ActionButton
           data-element-id="sync-error-open-sync-button"
           onClick={() => {
             handleClick();
@@ -71,30 +73,23 @@ export function SyncErrorDialogView({ onOpenSync }) {
               onOpenSync();
             }, 300);
           }}
-          variant="primary"
-          rounded="md"
-          weight="medium"
-          layout="inlineRow"
           gap="2"
-          focusRing
-          scale="sm"
           padding="cozy"
         >
           <span>
             <Trans id="0Zv01M" />
           </span>
-        </Button>
-        <Button
+        </ActionButton>
+        <LinkButton
           data-element-id="sync-error-dismiss-button"
           onClick={handleClick}
-          variant="link"
           padding="cozy"
         >
           <span>
             <Trans id="y_AqEB" />
           </span>
-        </Button>
-      </Stack>
+        </LinkButton>
+      </CenteredRow>
     </AppDialog>
   );
 }

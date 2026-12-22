@@ -5,8 +5,9 @@ import { useAttachmentViewer } from "../chat/AttachmentAndImageViewer.jsx";
 import { i18n } from "@lingui/core";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { GrayDot } from "../components/common/GrayDot.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { IconButton } from "../components/ui/IconButton.jsx";
 export function SideChat({
   question,
   position,
@@ -102,13 +103,13 @@ export function SideChat({
         }}
         className="cursor-move select-none px-4 py-4 bg-gray-50 border-b border-gray-200 rounded-t-xl flex items-center justify-center relative shrink-0 w-full dark:bg-gray-900 dark:border-gray-700"
       >
-        <Stack layout="row" gap="1">
+        <Row gap="1" align="none">
           <GrayDot />
           <GrayDot />
           <GrayDot />
-        </Stack>
+        </Row>
         {onClose && (
-          <Button
+          <IconButton
             data-element-id="side-chat-close-button"
             onClick={(event) => {
               event.stopPropagation();
@@ -125,7 +126,7 @@ export function SideChat({
             })}
           >
             <CloseIcon />
-          </Button>
+          </IconButton>
         )}
       </div>
       <Stack textSize="sm" className="grow" fullWidth>

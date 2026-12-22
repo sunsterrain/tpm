@@ -10,7 +10,10 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import { Text } from "../components/ui/Text.jsx";
+import { DialogHeading } from "../components/ui/DialogHeading.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 export function UnsyncedChatsDialog({
   open,
   setOpen,
@@ -88,9 +91,9 @@ export function UnsyncedChatsDialog({
       setOpen={setOpen}
       showCloseButton={false}
     >
-      <Text as="h2" layout="center" scale="xl" weight="semibold">
+      <DialogHeading>
         <Trans id="VhCKOJ" />
-      </Text>
+      </DialogHeading>
       <Stack mt="4">
         <Trans
           id="vu7M43"
@@ -100,16 +103,16 @@ export function UnsyncedChatsDialog({
         />
       </Stack>
       {text ? (
-        <Text as="p" mt="2" tone="error">
+        <Paragraph mt="2" tone="error">
           {text}
-        </Text>
+        </Paragraph>
       ) : null}
       {list?.length ? (
         <Stack mt="2">
           {flag ? (
-            <Stack layout="row" justify="center">
+            <Row justify="center" align="none">
               <LoadingSpinner />
-            </Stack>
+            </Row>
           ) : (
             <div
               data-element-id="unsynced-chats-list"
@@ -157,14 +160,14 @@ export function UnsyncedChatsDialog({
           )}
         </Stack>
       ) : null}
-      <Stack
+      <Row
         mt="5"
         mtSm="6"
-        layout="row"
         className="flex-col-reverse"
         responsiveRow
         extraClassName="sm:justify-end"
         gap="2"
+        align="none"
       >
         <ThemedButton
           data-element-id="close-modal-button"
@@ -185,7 +188,7 @@ export function UnsyncedChatsDialog({
             </span>
           </ThemedButton>
         ) : null}
-      </Stack>
+      </Row>
     </AppDialog>
   );
 }

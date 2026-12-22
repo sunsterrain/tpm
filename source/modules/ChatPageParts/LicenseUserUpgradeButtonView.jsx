@@ -4,6 +4,8 @@ import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { CapitalizedText } from "../components/common/CapitalizedText.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export function LicenseUserUpgradeButtonView({
@@ -22,7 +24,7 @@ export function LicenseUserUpgradeButtonView({
         gap="2"
         wrapItems
       >
-        <Stack layout="row" align="center" justify="start" gap="2">
+        <Row justify="start" gap="2">
           {licensePayload?.payload?.plan ? (
             <Stack truncate>
               <CapitalizedText>
@@ -61,9 +63,9 @@ export function LicenseUserUpgradeButtonView({
               )}
             </>
           ) : null}
-        </Stack>
+        </Row>
         {cloudTokenPayload?.user ? null : (
-          <Stack
+          <CenteredRow
             data-tooltip-id="global"
             data-tooltip-content={i18n._({
               id: "F9qZ24",
@@ -76,9 +78,6 @@ export function LicenseUserUpgradeButtonView({
             py="0.5"
             cursor="default"
             extraClassName="hover:bg-red-600 transition-colors"
-            layout="row"
-            align="center"
-            justify="center"
             gap="1"
             truncate
           >
@@ -86,7 +85,7 @@ export function LicenseUserUpgradeButtonView({
             <span>
               <Trans id="xFL27l" />
             </span>
-          </Stack>
+          </CenteredRow>
         )}
       </Stack>
       {cloudTokenPayload?.user ? (

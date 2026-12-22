@@ -5,6 +5,7 @@ import { Trans } from "@lingui/react";
 import "../../components/ui/Text.jsx";
 import { CustomModelNameInput } from "./CustomModelNameInput.jsx";
 import { RequiredLabel } from "../../components/common/RequiredLabel.jsx";
+import { ModelFieldLabel } from "../../components/blocks/ModelFieldLabel.jsx";
 export function CustomModelIdInput({
   _,
   callback,
@@ -82,9 +83,9 @@ export function CustomModelIdInput({
       </ResponsiveGrid>
       {showDescriptionInput ? (
         <div>
-          <label className={formLabelClasses}>
+          <ModelFieldLabel>
             <Trans id="Nu4oKW" />{" "}
-          </label>
+          </ModelFieldLabel>
           <input
             data-element-id="custom-model-description-input"
             type="text"

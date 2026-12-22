@@ -2,7 +2,7 @@ import { SyncStatusIndicator } from "../ChatPage.jsx";
 import { WarningTriangleIcon } from "../Account.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { FOLLOW_APP_THEME } from "../state/ApplicationConstants.jsx";
-import { SidebarThemeHook } from "../state/SidebarThemeHook.jsx";
+import { useResolvedSidebarTheme } from "../state/SidebarThemeHook.jsx";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
 import { useSession } from "../Session.jsx";
 import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
@@ -11,8 +11,8 @@ import { Trans } from "@lingui/react";
 import "react/jsx-runtime";
 import { UserProfileImageView } from "./UserProfileImageView.jsx";
 import { UserPanel } from "./UserPanel.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
 export function WorkspaceProfileButtonView({
   hostConfig,
   setOpenBackupSync,
@@ -34,7 +34,7 @@ export function WorkspaceProfileButtonView({
     isMissing =
       value &&
       (!cloudTokenPayload?.user || (!syncLoading && syncError && amount > 5)),
-    [value2] = SidebarThemeHook(FOLLOW_APP_THEME);
+    [value2] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
   return (
     <Popover className="relative flex items-center justify-center">
       {({ open }) => (
@@ -53,10 +53,7 @@ export function WorkspaceProfileButtonView({
             )}
           >
             {isMissing ? (
-              <Stack
-                layout="row"
-                align="center"
-                justify="center"
+              <CenteredRow
                 gap="1"
                 position="absolute"
                 rounded="sm"
@@ -69,12 +66,12 @@ export function WorkspaceProfileButtonView({
                 className="text-white bg-red-700 hover:bg-red-600 transition-colors top-1 md:top-0 end-0"
               >
                 <WarningTriangleIcon className="w-3 h-3 inline" />
-              </Stack>
+              </CenteredRow>
             ) : null}
             <UserProfileImageView className={small ? "h-9 w-9 shrink-0" : ""} />
-            <Text srOnly>
+            <ScreenReaderText>
               <Trans id="WzMCru" />
-            </Text>
+            </ScreenReaderText>
             <div
               className={joinClassNames(
                 "absolute bottom-1",

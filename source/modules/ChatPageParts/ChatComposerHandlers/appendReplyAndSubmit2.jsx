@@ -1,6 +1,6 @@
 import * as Lodash from "lodash";
 import { pickOutputSettings } from "../../ChatUtilities.jsx";
-import { uuidv4 } from "../../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { trackVercelEvent } from "../../Account.jsx";
 export async function appendReplyAndSubmit2(
   {

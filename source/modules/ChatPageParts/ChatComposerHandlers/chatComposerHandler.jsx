@@ -1,7 +1,7 @@
 import * as React from "react";
 import { isHtmlOrMarkdownToolMessage } from "../../ChatUtilities.jsx";
 import { PluginIdentity } from "../../plugins/PluginIdentity.jsx";
-export function chatComposerHandler({
+function useArtifactSelection({
   messages: messages2,
   selectedArtifactID,
   autoOpenEnabled,
@@ -77,3 +77,4 @@ export function chatComposerHandler({
     showNextLatestArtifact: value17,
   };
 }
+export { useArtifactSelection };

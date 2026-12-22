@@ -2,10 +2,6 @@ import {
   MAX_EXECUTION_COUNT,
   getLastHumanMessage,
   resolveEffectiveAgentAndModel,
-  ChatUtilitiesSection1Binding2,
-  MemoryCommandRuntimeSection3Binding,
-  ToolboxSection6Binding,
-  UuidUtilitiesApiBinding2,
   PluginTimeoutError,
   PluginAuthRequiredError,
   toPluginAuthRequiredDescriptor,
@@ -23,6 +19,7 @@ import {
 import {
   getMemoryScopes,
   createMemoryPlugin,
+  getAllowedMemoryScopes,
 } from "../../agents/MemoryCommandRuntime.jsx";
 import { BLOCK_SOURCE } from "../../ChatStorage.jsx";
 import {
@@ -42,6 +39,11 @@ import {
 import { McpConnectorFetchError } from "../../plugins/McpConnectorClient.jsx";
 import { UsageLimitReachedError } from "../../providers/UsageLimitUtilities.jsx";
 import { captureException } from "@sentry/browser";
+import { isSkillPlugin } from "../../ChatUtilitiesParts/helpers/buildSkillCatalogueEntry.jsx";
+import { MAX_ENABLED_SKILLS } from "../../ChatUtilitiesParts/data/ChatUtilities_E.jsx";
+import { buildSkillPluginFunctions } from "../../ChatUtilitiesParts/helpers/buildSkillPluginFunctions.jsx";
+import { TOOLBOX_PLUGIN } from "../../Toolbox.jsx";
+import { v4 as uuidv4 } from "uuid";
 export async function run({
   model,
   agentID,
@@ -177,13 +179,11 @@ export async function run({
               )
             : items2
           : [],
-        filtered2 = items5
-          .filter(Boolean)
-          .filter(ChatUtilitiesSection1Binding2.Z);
-      if (filtered2.length > ChatUtilitiesSection1Binding2.E)
+        filtered2 = items5.filter(Boolean).filter(isSkillPlugin);
+      if (filtered2.length > MAX_ENABLED_SKILLS)
         return void this._sendEvent("error", {
           code: "skills_limit_exceeded",
-          message: `Too many skills enabled in this chat (${filtered2.length}/${ChatUtilitiesSection1Binding2.E}). Please disable some skills in the Plugins panel before sending another message.`,
+          message: `Too many skills enabled in this chat (${filtered2.length}/${MAX_ENABLED_SKILLS}). Please disable some skills in the Plugins panel before sending another message.`,
         });
       this._advertisedSkillsByName = new Map(
         filtered2.map((item) => [item.skill?.name, item]),
@@ -202,9 +202,7 @@ export async function run({
         found2 = items6.find(({ scope }) => scope === "agent");
       found?.entityID !== found2?.entityID && (this._memoryStore = null);
       this._memoryScopes = items6;
-      this._memoryAllowedScopes = (0, MemoryCommandRuntimeSection3Binding.i)(
-        this._memoryScopes,
-      );
+      this._memoryAllowedScopes = getAllowedMemoryScopes(this._memoryScopes);
       this._memoryAgentID = effectiveAgent?.id || null;
       let value7 = this._memoryScopes.length
         ? createMemoryPlugin({
@@ -216,9 +214,7 @@ export async function run({
           ...(await this.getChatAttachmentRegistry?.()),
           ...this._savedAttachments,
         }).filter((item) => item.source?.kind !== BLOCK_SOURCE.INTERNAL),
-        value8 = items5.some(
-          (item) => item?.uuid === ToolboxSection6Binding.f.uuid,
-        ),
+        value8 = items5.some((item) => item?.uuid === TOOLBOX_PLUGIN.uuid),
         items7 = [SEARCH_KB_PLUGIN.uuid, READ_KB_DOCUMENT_PLUGIN.uuid],
         items8 = effectiveModelInfo.pluginSupported
           ? [
@@ -226,7 +222,7 @@ export async function run({
               ...(value6 ? [SEARCH_KB_PLUGIN, READ_KB_DOCUMENT_PLUGIN] : []),
               ...(value8 && filtered3.length > 0 ? [ATTACHMENTS_PLUGIN] : []),
               ...(filtered2.length > 0
-                ? [(0, ChatUtilitiesSection1Binding2.v)(filtered2)]
+                ? [buildSkillPluginFunctions(filtered2)]
                 : []),
               ...(value7 ? [value7] : []),
             ].filter(Boolean)
@@ -639,7 +635,7 @@ export async function run({
         if (this.remainingQueuedMessages.length) {
           let options3 = {
               ...this.remainingQueuedMessages.shift(),
-              uuid: (0, UuidUtilitiesApiBinding2.f)(),
+              uuid: uuidv4(),
               createdAt: new Date(),
             },
             messageText = getMessageText(options3.content),

@@ -5,16 +5,9 @@ import {
   SYNC_FALLBACK_HEADER,
 } from "./state/ApplicationConstants.jsx";
 import JsCookieJsCookie from "js-cookie";
-import { WebCryptoUtilities } from "./account/WebCryptoUtilities.jsx";
-import { ChatStorageSection2 as ChatStorageSection2Import } from "./ChatStorage.jsx";
+import { decodeJwt } from "jose";
 import "./state/RuntimeEnvironment.jsx";
-import { SharedEnvironmentApi as SharedEnvironmentApiImport } from "./state/SharedEnvironment.jsx";
-let ToolboxSection11;
-let ToolboxSection10;
-let ToolboxSection6;
-let ToolboxApi;
-let ToolboxSection4;
-let ToolboxSection3;
+import "./state/SharedEnvironment.jsx";
 let TOOLBOX_BUILTIN_LIBRARIES = [
   "papaparse",
   "xlsx",
@@ -135,7 +128,7 @@ const Toolbox_W = (props) => {
         };
   });
 };
-let options2 = {
+let TOOLBOX_RUN_JS_FUNCTION = {
   id: "toolbox_run_js",
   name: "Run JavaScript",
   openaiSpec: {
@@ -357,11 +350,7 @@ ${value2}
     };
   }
 }`;
-ToolboxSection11 = {
-  i: TOOLBOX_RUN_JS_SOURCE,
-  h: options2,
-};
-let value6 = [
+let PYTHON_PACKAGES = [
   "numpy",
   "pandas",
   "matplotlib",
@@ -377,9 +366,6 @@ let value6 = [
   "jinja2",
   "jsonschema",
 ];
-ToolboxSection10 = {
-  f: value6,
-};
 let value7 = String.raw`
 async def _toolbox_execute(source, files_json, namespace, output_files):
     import base64
@@ -541,7 +527,7 @@ Network access is disabled by default and controlled by the Toolbox setting.
           type: "array",
           items: {
             type: "string",
-            enum: value6,
+            enum: PYTHON_PACKAGES,
           },
           description:
             "Required dependency list, loaded before code runs. Write this field before code. Choose numpy for arrays, pandas for tabular data, matplotlib or seaborn for static charts, plotly or bokeh for HTML charts, pillow for images (import PIL), openpyxl for Excel, pypdf2 for PDFs (import PyPDF2), python-docx for Word (import docx), requests for HTTP (requires network access), beautifulsoup4 for HTML (import bs4), jinja2 for templates, or jsonschema for JSON validation. Dependencies load automatically. Include each package the code needs unless the session response already lists it as loaded. Use [] for standard-library-only code or when all dependencies are already loaded.",
@@ -576,7 +562,7 @@ ${value2}
     });
     if (packages.length) await python.loadPackage(packages);
     session.packages = new Set(Object.keys(python.loadedPackages).map(name => name.toLowerCase()).filter(name =>
-      ${JSON.stringify(value6)}.includes(name)));
+      ${JSON.stringify(PYTHON_PACKAGES)}.includes(name)));
     stage = 'attachment preparation';
     const files = (resources.attachments || []).map(({ id, name, type, url }) => {
       const [header, base64] = url.split(';base64,');
@@ -628,7 +614,7 @@ function handleCodeLine({ code, line, column }) {
     .join("\n");
 }
 import { ErrorCodeView } from "./ToolboxParts/ErrorCodeView.jsx";
-let options3 = {
+let TOOLBOX_PLUGIN = {
   uuid: "43999a74-c4df-4e64-a1ea-c16d22b7a607",
   id: "toolbox_run_js",
   title: "Toolbox",
@@ -663,12 +649,9 @@ Network access is disabled by default.`,
         "Allow Toolbox to make network requests. Disabled by default.",
     },
   ],
-  pluginFunctions: [options2, TOOLBOX_RUN_PYTHON_TOOL],
+  pluginFunctions: [TOOLBOX_RUN_JS_FUNCTION, TOOLBOX_RUN_PYTHON_TOOL],
   system: true,
   internalPlugin: true,
-};
-ToolboxSection6 = {
-  f: options3,
 };
 let items2 = [
   {
@@ -716,53 +699,28 @@ const getPasswordVariableNames = (value3 = []) =>
   [...(value3 || []), ...items2]
     .filter((item) => item?.type === "password")
     .map((item) => item.name);
-let list2 = "__TM_MASKED_SECRET__";
-let callback2 = (value3) => {
+let MASKED_SECRET_PREFIX = "__TM_MASKED_SECRET__";
+let maskSecret = (value3) => {
   if (!value3) return value3;
   let StringResult = String(value3);
-  return list2 + (StringResult.length > 3 ? StringResult.slice(-3) : "");
+  return (
+    MASKED_SECRET_PREFIX +
+    (StringResult.length > 3 ? StringResult.slice(-3) : "")
+  );
 };
-let callback3 = (text5) => typeof text5 == "string" && text5.startsWith(list2);
+let isMaskedSecret = (text5) =>
+  typeof text5 == "string" && text5.startsWith(MASKED_SECRET_PREFIX);
 new Set(items3.map((item) => item.name));
-ToolboxApi = {
-  a: (text5) => (callback3(text5) ? text5.slice(list2.length) : ""),
-  v: callback3,
-  g: (value3) => {
-    let { clientID, clientSecret } = value3 || {};
-    return {
-      ...(clientID
-        ? {
-            clientID,
-          }
-        : {}),
-      ...(clientSecret
-        ? {
-            clientSecret: callback2(clientSecret),
-          }
-        : {}),
-    };
-  },
-  f: (value3) =>
-    Object.fromEntries(
-      Object.entries(value3 || {}).map(([value4, value32]) => [
-        value4,
-        callback2(value32),
-      ]),
-    ),
-};
-let callback4 = (value3) => {
+const getMaskedSecretSuffix = (text5) =>
+  isMaskedSecret(text5) ? text5.slice(MASKED_SECRET_PREFIX.length) : "";
+let decodeJwtOrNull = (value3) => {
   if (!value3) return null;
   try {
-    return WebCryptoUtilities(value3);
+    return decodeJwt(value3);
   } catch {
     return null;
   }
 };
-ToolboxSection4 = {
-  f: callback4,
-};
-var ChatStorageSection2 = ChatStorageSection2Import;
-var SharedEnvironmentApi = SharedEnvironmentApiImport;
 let clampPercent = (value3) => {
   let NumberResult = Number(value3);
   return Number.isFinite(NumberResult)
@@ -772,7 +730,7 @@ let clampPercent = (value3) => {
 let readCloudUserFromCookie = (value3) => {
   let value32 = JsCookieJsCookie.get(value3);
   if (!value32) return null;
-  let user = callback4(value32)?.user;
+  let user = decodeJwtOrNull(value32)?.user;
   return user?.id ? user : null;
 };
 let isAnonymousCloudUser = () =>
@@ -780,14 +738,9 @@ let isAnonymousCloudUser = () =>
   "anonymous";
 import { readOVERRIDESYNCENDPOINT } from "./ToolboxParts/readOVERRIDESYNCENDPOINT.jsx";
 const getOverrideSyncEndpoint = () => readOVERRIDESYNCENDPOINT().endpoint;
-ToolboxSection3 = {
-  r: getOverrideSyncEndpoint,
-  d: readOVERRIDESYNCENDPOINT,
-  V: isAnonymousCloudUser,
-};
 let set = new Set([502, 503, 504]);
 let number3 = 0;
-class value8 extends Error {
+class RequestFailureError extends Error {
   constructor(value3) {
     super(value3);
     this.reason = value3;
@@ -809,7 +762,7 @@ let callback5 = async (value3) => {
     clearTimeout(setTimeoutResult);
   }
 };
-let handlePathInit = ({ path, init, reason }) => {
+let fetchSyncFallback = ({ path, init, reason }) => {
   let headers = new Headers(init.headers);
   headers.set(SYNC_FALLBACK_HEADER, reason);
   return fetch(path, {
@@ -817,12 +770,12 @@ let handlePathInit = ({ path, init, reason }) => {
     headers: headers,
   });
 };
-let handlePathInit2 = async ({ path, init = {} }) => {
+let fetchSyncEndpoint = async ({ path, init = {} }) => {
   let text5,
     { endpoint, canFallBack } = readOVERRIDESYNCENDPOINT();
   if (!canFallBack) return fetch(endpoint + path, init);
   if (Date.now() < number3)
-    return handlePathInit({
+    return fetchSyncFallback({
       path,
       init,
       reason: "remembered",
@@ -851,7 +804,7 @@ let handlePathInit2 = async ({ path, init = {} }) => {
           ? abortController.abort(signal.reason)
           : signal?.addEventListener("abort", helper);
         let callback8 = (value9) => {
-            callback6(reject, new value8(value9));
+            callback6(reject, new RequestFailureError(value9));
             abortController.abort();
           },
           callback9 = () => {
@@ -881,7 +834,7 @@ let handlePathInit2 = async ({ path, init = {} }) => {
     text5 = `status_${value3.status}`;
     value3.body?.cancel().catch(() => {});
   } catch (error) {
-    if (error instanceof value8) text5 = error.reason;
+    if (error instanceof RequestFailureError) text5 = error.reason;
     else if (error instanceof TypeError) text5 = "network";
     else throw error;
   }
@@ -889,7 +842,7 @@ let handlePathInit2 = async ({ path, init = {} }) => {
   console.warn(
     `Sync host ${endpoint} failed (${text5}): using the current origin for 5 minutes`,
   );
-  return handlePathInit({
+  return fetchSyncFallback({
     path,
     init,
     reason: text5,
@@ -921,19 +874,9 @@ const Toolbox = class {
   }
 };
 export {
-  ToolboxSection3,
-  ToolboxSection4,
-  ToolboxApi,
-  ToolboxSection6,
-  ToolboxSection10,
-  ToolboxSection11,
-};
-export {
   handleCodeLine,
   truncateTextsToBudget,
   isAnonymousCloudUser as A,
-  SharedEnvironmentApi,
-  ChatStorageSection2,
   readCloudUserFromCookie,
   clampPercent,
 };
@@ -946,5 +889,11 @@ export { handleCodeFunctionBody };
 export { ErrorCodeView };
 export { resolveVariableDefaults, getPasswordVariableNames };
 export { isAnonymousCloudUser, getOverrideSyncEndpoint };
-export { handlePathInit2 };
+export { fetchSyncEndpoint };
 export { Toolbox };
+export { TOOLBOX_PLUGIN };
+export { decodeJwtOrNull };
+export { TOOLBOX_RUN_JS_FUNCTION };
+export { PYTHON_PACKAGES };
+export { isMaskedSecret };
+export { getMaskedSecretSuffix };

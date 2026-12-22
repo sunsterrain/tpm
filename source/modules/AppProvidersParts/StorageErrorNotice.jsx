@@ -5,6 +5,7 @@ import { i18n } from "@lingui/core";
 import { captureException } from "@sentry/browser";
 import { AppCrashReloadButtonView } from "./AppCrashReloadButtonView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
 export function createStorageErrorNotice() {
   return class StorageErrorNotice extends ea.default.Component {
     constructor(value) {
@@ -58,8 +59,7 @@ export function createStorageErrorNotice() {
     render() {
       return this.state.hasError ? (
         this.state.storageQuotaExceeded ? (
-          <Stack
-            layout="column"
+          <Column
             align="center"
             gap="4"
             padding="4"
@@ -111,10 +111,9 @@ export function createStorageErrorNotice() {
             <Stack fullWidth>
               <StorageDebug />
             </Stack>
-          </Stack>
+          </Column>
         ) : (
-          <Stack
-            layout="column"
+          <Column
             align="center"
             justify="center"
             padding="4"
@@ -149,7 +148,7 @@ export function createStorageErrorNotice() {
               </div>
             )}
             <AppCrashReloadButtonView />
-          </Stack>
+          </Column>
         )
       ) : (
         this.props.children

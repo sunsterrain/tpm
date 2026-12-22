@@ -7,49 +7,26 @@ import { TagIcon } from "./icons/TagIcon.jsx";
 import { ChatbotIcon } from "./icons/ChatbotIcon.jsx";
 import { AddPromptButton } from "./SettingsViews/AddPromptButton.jsx";
 import "react/jsx-runtime";
-import * as LinguiReactPackage from "@lingui/react";
-const LinguiReactImport = {
-  T: LinguiReactPackage["I18nProvider"],
-  O: LinguiReactPackage["Trans"],
-  z: LinguiReactPackage["useLingui"],
-};
-import * as LinguiCorePackage from "@lingui/core";
-const LinguiCoreImport = {
-  f: LinguiCorePackage["i18n"],
-};
-import * as HeadlessuiReactPackage from "@headlessui/react";
-const HeadlessuiReactImport = {
-  k: HeadlessuiReactPackage["Menu"],
-  b: HeadlessuiReactPackage["MenuButton"],
-  d: HeadlessuiReactPackage["MenuItem"],
-  e: HeadlessuiReactPackage["MenuItems"],
-};
+import { Trans, useLingui } from "@lingui/react";
+import { i18n as sharedI18n } from "@lingui/core";
+import "@headlessui/react";
 import "./ui/ThemedButton.jsx";
-import { LoadingSpinnerApi as LoadingSpinnerApiImport } from "./icons/LoadingSpinner.jsx";
+import "./icons/LoadingSpinner.jsx";
 import "./agents/PromptTagsInput.jsx";
 import * as React from "react";
-import * as ReactHotToastPackage from "react-hot-toast";
-const ReactHotToastImport = {
-  K: ReactHotToastPackage["Toaster"],
-  c: ReactHotToastPackage["toast"],
-  U: ReactHotToastPackage["toast"],
-};
-import * as ReactTextareaAutosizePackage from "react-textarea-autosize";
-const ReactTextareaAutosizeImport = {
-  f: ReactTextareaAutosizePackage["default"],
-};
+import { toast } from "react-hot-toast";
+import "react-textarea-autosize";
 import "./icons/ChevronRightIcon.jsx";
 import "./icons/SettingsGearIcon.jsx";
 import "./icons/MinusIcon.jsx";
 import "./ChatStorage.jsx";
 import "./icons/StarOutlineIcon.jsx";
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "./ChatUtilities.jsx";
 import { joinClassNames } from "./ChatUtilities.jsx";
 import { useChatRuntimeContext } from "./chat/ChatRuntimeContext.jsx";
 import { useSession } from "./Session.jsx";
 import { useHostedUser } from "./account/HostedUserProvider.jsx";
-import { OrganizationUsageMetricsHook } from "./account/OrganizationUsageMetricsHook.jsx";
-import { SyncResponseParser } from "./state/SyncResponseParser.jsx";
+import { useOrganizationUsageMetrics } from "./account/OrganizationUsageMetricsHook.jsx";
+import { useStoredUserPrompts } from "./state/SyncResponseParser.jsx";
 import "./icons/ListLayoutIcon.jsx";
 import "./icons/ChevronDownIcon.jsx";
 import "./icons/GridIcon.jsx";
@@ -57,20 +34,14 @@ import { SearchIcon } from "./icons/ClockSearchAndUtilityIcons.jsx";
 import "./icons/WarningTriangleIcon.jsx";
 import BuiltInPromptCatalog from "./data/BuiltInPromptCatalog.jsx";
 import "./state/ApplicationConstants.jsx";
-import { LocalState } from "./LocalState.jsx";
-import { uuidv4 } from "./state/UuidUtilities.jsx";
+import { createPersistedState } from "./LocalState.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { AppDialog } from "./Dialog.jsx";
 import "./ui/LabeledCheckbox.jsx";
 import "./icons/ChecklistIcon.jsx";
 import "./agents/BuiltInAgentRegistry.jsx";
 import "./ui/InteractionHooks.jsx";
 let SettingsApi;
-var LinguiReact = LinguiReactImport;
-var LinguiCore = LinguiCoreImport;
-var HeadlessuiReact = HeadlessuiReactImport;
-var LoadingSpinnerApi = LoadingSpinnerApiImport;
-var ReactHotToast = ReactHotToastImport;
-var ReactTextareaAutosize = ReactTextareaAutosizeImport;
 function PencilSparkleIcon({
   className = "",
   width = "18px",
@@ -111,7 +82,6 @@ function PencilSparkleIcon({
     </SvgIcon>
   );
 }
-var ChatUtilitiesApi = ChatUtilitiesApiImport;
 let EMPTY_TAGS = [];
 let EMPTY_USER_TAGS = [];
 let text2 = "{local_date}";
@@ -123,7 +93,7 @@ let promptEditorExamples = [
     },
     content: [
       <span key="1">
-        <LinguiReact.O
+        <Trans
           id="PP85h2"
           components={{
             0: <Text tone="success" />,
@@ -131,7 +101,7 @@ let promptEditorExamples = [
         />
       </span>,
       <>
-        <LinguiReact.O id="frYjym" />
+        <Trans id="frYjym" />
         <Text
           mt="2"
           className="border-s-2 ps-3"
@@ -140,11 +110,11 @@ let promptEditorExamples = [
           italic
         >
           <span>
-            <LinguiReact.O id="6cmFaV" />
+            <Trans id="6cmFaV" />
           </span>
           ----
           <span>
-            <LinguiReact.O id="Bl_oSd" />
+            <Trans id="Bl_oSd" />
           </span>
         </Text>
       </>,
@@ -157,7 +127,7 @@ let promptEditorExamples = [
     },
     content: [
       <>
-        <LinguiReact.O
+        <Trans
           id="xZQmAy"
           components={{
             0: <Text tone="success" />,
@@ -165,7 +135,7 @@ let promptEditorExamples = [
         />
       </>,
       <>
-        <LinguiReact.O id="frYjym" />
+        <Trans id="frYjym" />
         <Text
           mt="2"
           className="border-s-2 ps-3"
@@ -173,11 +143,11 @@ let promptEditorExamples = [
           extraClassName="flex-col"
           italic
         >
-          <LinguiReact.O id="nsvL1-" />
+          <Trans id="nsvL1-" />
         </Text>
       </>,
       <>
-        <LinguiReact.O id="pj8DgC" />
+        <Trans id="pj8DgC" />
         <Text
           mt="2"
           className="border-s-2 ps-3"
@@ -186,11 +156,11 @@ let promptEditorExamples = [
           italic
         >
           <span>
-            <LinguiReact.O id="vDaD-J" />
+            <Trans id="vDaD-J" />
           </span>
           ----
           <span>
-            <LinguiReact.O id="Kl0972" />
+            <Trans id="Kl0972" />
           </span>
         </Text>
       </>,
@@ -204,10 +174,10 @@ let promptEditorExamples = [
     content: [
       <>
         <span>
-          <LinguiReact.O id="KNAO8j" />
+          <Trans id="KNAO8j" />
         </span>
         <Text className="ps-3" block>
-          <LinguiReact.O
+          <Trans
             id="vA-O22"
             values={{
               CUSTOM_VARIABLE_SAMPLE: "{{variable name}}",
@@ -218,7 +188,7 @@ let promptEditorExamples = [
           />
         </Text>
         <Text className="ps-3" block>
-          <LinguiReact.O id="frYjym" />
+          <Trans id="frYjym" />
           <Text
             mt="2"
             className="border-s-2 ps-3"
@@ -226,7 +196,7 @@ let promptEditorExamples = [
             extraClassName="flex-col"
             italic
           >
-            <LinguiReact.O
+            <Trans
               id="fy8YiF"
               values={{
                 CUSTOM_VARIABLE_EXAMPLE: "{{your content}}",
@@ -240,10 +210,10 @@ let promptEditorExamples = [
       </>,
       <>
         <span>
-          <LinguiReact.O id="LUtQ1M" />
+          <Trans id="LUtQ1M" />
         </span>
         <Text className="ps-3" block>
-          <LinguiReact.O
+          <Trans
             id="Zi1WCC"
             values={{
               LOCAL_DATE_VARIABLE: text2,
@@ -254,7 +224,7 @@ let promptEditorExamples = [
           />
         </Text>
         <Text className="ps-3" block>
-          <LinguiReact.O id="frYjym" />
+          <Trans id="frYjym" />
           <Text
             mt="2"
             className="border-s-2 ps-3"
@@ -262,7 +232,7 @@ let promptEditorExamples = [
             extraClassName="flex-col"
             italic
           >
-            <LinguiReact.O
+            <Trans
               id="CWoc--"
               values={{
                 LOCAL_DATE_VARIABLE: text2,
@@ -390,22 +360,22 @@ function PromptStoreDialogView({ open, setOpen, onSelected }) {
 let promptLibraryEmptyActions = [
   {
     icon: WidthHeightView3,
-    label: <LinguiReact.O id="0BhNkX" />,
+    label: <Trans id="0BhNkX" />,
     gradient: "from-blue-500 to-indigo-600",
   },
   {
     icon: ChatbotIcon,
-    label: <LinguiReact.O id="0vfjkE" />,
+    label: <Trans id="0vfjkE" />,
     gradient: "from-violet-500 to-purple-600",
   },
   {
     icon: TagIcon,
-    label: <LinguiReact.O id="V6NfNx" />,
+    label: <Trans id="V6NfNx" />,
     gradient: "from-emerald-500 to-teal-600",
   },
   {
     icon: StarFilledIcon,
-    label: <LinguiReact.O id="1y5cY9" />,
+    label: <Trans id="1y5cY9" />,
     gradient: "from-amber-400 to-orange-500",
   },
 ];
@@ -414,10 +384,10 @@ import { Text } from "./components/ui/Text.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { StrokePath } from "./components/ui/StrokePath.jsx";
 import { SvgIcon } from "./components/ui/SvgIcon.jsx";
-let useDeletedPromptIDs = LocalState("useDeletedPromptIDs");
-let usePromptSettings = LocalState("usePromptSettings");
-let usePromptLibrarySortBy = LocalState("usePromptLibrarySortBy");
-let usePromptListLayout = LocalState("usePromptListLayout");
+let useDeletedPromptIDs = createPersistedState("useDeletedPromptIDs");
+let usePromptSettings = createPersistedState("usePromptSettings");
+let usePromptLibrarySortBy = createPersistedState("usePromptLibrarySortBy");
+let usePromptListLayout = createPersistedState("usePromptListLayout");
 let helper = (items, text) =>
   text === ""
     ? items
@@ -429,15 +399,15 @@ let helper = (items, text) =>
       );
 function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
   let { scheduleSync } = useSession(),
-    callback = OrganizationUsageMetricsHook(),
-    [items, callback2] = SyncResponseParser(null),
+    callback = useOrganizationUsageMetrics(),
+    [items, callback2] = useStoredUserPrompts(null),
     [promptItem, setPromptItem] = React.useState(null),
     [value, setValue] = React.useState(""),
     [show, setShow] = React.useState(false),
     [deletedPromptIDs, setDeletedPromptIDs] = useDeletedPromptIDs([]),
     { user, loading } = useHostedUser(),
     { chatFeatures } = useChatRuntimeContext().serverHostConfig,
-    { i18n } = (0, LinguiReact.z)(),
+    { i18n } = useLingui(),
     [promptLibrarySortBy, setPromptLibrarySortBy] =
       usePromptLibrarySortBy("title"),
     [promptSettings, setPromptSettings] = usePromptSettings({}),
@@ -579,14 +549,14 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
         }}
         className="whitespace-nowrap ms-auto text-xs font-medium text-gray-600 hover:text-black px-2.5 py-1 bg-gray-100 hover:bg-gray-200 transition-all dark:text-gray-200 dark:hover:text-white dark:hover:bg-gray-600 dark:bg-gray-700 rounded-full focus-visible:outline-blue-500 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:text-gray-200 disabled:select-none"
       >
-        <LinguiReact.O id="v5uSXR" />
+        <Trans id="v5uSXR" />
       </button>
     ),
     helper3 = ({ prompt }) =>
       callback3({
         elementId: "prompt-library-clone-button",
         icon: CopyIcon,
-        tooltipContent: LinguiCore.f._({
+        tooltipContent: sharedI18n._({
           id: "9UQ730",
         }),
         onClick: () => {
@@ -595,7 +565,7 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
               options2 = {
                 ...value2,
                 id: "pr-" + uuidv4(),
-                title: LinguiCore.f._({
+                title: sharedI18n._({
                   id: "d3xB1J",
                   values: {
                     originalTitle: title,
@@ -605,8 +575,8 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
                 lastUsedAt: new Date(),
                 syncedAt: null,
               };
-            ReactHotToast.U.success(
-              LinguiCore.f._({
+            toast.success(
+              sharedI18n._({
                 id: "-ZJAD0",
               }),
             );
@@ -619,7 +589,7 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
       callback3({
         elementId: "prompt-library-edit-button",
         icon: EditPencilIcon,
-        tooltipContent: LinguiCore.f._({
+        tooltipContent: sharedI18n._({
           id: "ePK91l",
         }),
         onClick: () => {
@@ -640,10 +610,10 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
         className="text-red-500 p-1.5 focus-visible:outline-red-500"
         confirmText={() => (
           <Text
-            aria-label={LinguiCore.f._({
+            aria-label={sharedI18n._({
               id: "BTpdhg",
             })}
-            data-tooltip-content={LinguiCore.f._({
+            data-tooltip-content={sharedI18n._({
               id: "BTpdhg",
             })}
             data-tooltip-id="global"
@@ -654,13 +624,13 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
             block
             extraClassName="leading-4"
           >
-            <LinguiReact.O id="Aqw8Kb" />
+            <Trans id="Aqw8Kb" />
           </Text>
         )}
       >
         <span
           data-tooltip-id="global"
-          data-tooltip-content={LinguiCore.f._({
+          data-tooltip-content={sharedI18n._({
             id: "cnGeoo",
           })}
           className="p-1.5 -m-1.5 block text-gray-400 hover:text-red-500 dark:hover:text-red-500"
@@ -674,7 +644,7 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
         <input
           data-element-id="prompt-library-search-input"
           type="text"
-          placeholder={LinguiCore.f._({
+          placeholder={sharedI18n._({
             id: "9Bfco2",
           })}
           className="sm:text-sm text-base w-full border border-gray-300 dark:border-gray-700 rounded-lg ps-9 pe-3 py-2 dark:bg-zinc-800"
@@ -738,17 +708,10 @@ SettingsApi = {
 };
 export { SettingsApi };
 export {
-  LinguiReact,
   EMPTY_TAGS,
   EMPTY_USER_TAGS,
-  ReactHotToast,
-  ChatUtilitiesApi,
-  LoadingSpinnerApi,
   PencilSparkleIcon,
-  ReactTextareaAutosize,
   promptEditorExamples,
-  HeadlessuiReact,
-  LinguiCore,
   getLocalePromptStore,
   promptLibraryEmptyActions,
 };

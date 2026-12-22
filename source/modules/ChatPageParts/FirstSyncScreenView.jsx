@@ -11,8 +11,8 @@ import { Trans } from "@lingui/react";
 import * as React from "react";
 import "react/jsx-runtime";
 import { InitialSync } from "./InitialSync.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
 export function FirstSyncScreenView({ open }) {
   let { user, logout } = useHostedUser(),
     { syncStatus } = useSession(),
@@ -56,14 +56,7 @@ export function FirstSyncScreenView({ open }) {
             <div className="fixed inset-0 bg-white dark:bg-gray-950 sm:bg-gray-50 sm:dark:bg-gray-900" />
           </TransitionChild>
           <div className="fixed inset-0 overflow-y-auto">
-            <Stack
-              layout="row"
-              className="min-h-full"
-              align="center"
-              justify="center"
-              padding="4"
-              paddingSm="6"
-            >
+            <CenteredRow className="min-h-full" padding="4" paddingSm="6">
               <TransitionChild
                 as={React.Fragment}
                 enter="transition duration-300 ease-out"
@@ -93,7 +86,7 @@ export function FirstSyncScreenView({ open }) {
                           ) : null}
                           {email && matches ? " · " : null}
                           {matches ? (
-                            <Button
+                            <LinkButton
                               data-element-id="org-first-sync-logout-button"
                               type="button"
                               onClick={logout}
@@ -101,7 +94,7 @@ export function FirstSyncScreenView({ open }) {
                               weight="medium"
                             >
                               <Trans id="FgAxTj" />
-                            </Button>
+                            </LinkButton>
                           ) : null}
                         </div>
                       ) : null
@@ -109,7 +102,7 @@ export function FirstSyncScreenView({ open }) {
                   />
                 </DialogPanel>
               </TransitionChild>
-            </Stack>
+            </CenteredRow>
           </div>
         </Dialog>
       </Transition>

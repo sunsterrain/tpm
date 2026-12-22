@@ -5,12 +5,14 @@ import {
   defaultApiEndpoints,
 } from "../../Models.jsx";
 import { HelpCircleOutlineIcon } from "../../icons/ReactIconsLargeSolidPack.jsx";
-import { uuidv4 } from "../../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Row } from "../../components/ui/Row.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { RequiredLabel } from "../../components/common/RequiredLabel.jsx";
+import { ModelFieldLabel } from "../../components/blocks/ModelFieldLabel.jsx";
 export function ModelApiOptions({
   eg: eg2,
   eM: eM2,
@@ -86,9 +88,9 @@ export function ModelApiOptions({
       </div>
       {eg2 !== "bedrock-claude" ? (
         <div>
-          <label className={formLabelClasses}>
+          <ModelFieldLabel>
             <Trans id="T3juzf" /> <Text tone="error">*</Text>
-          </label>
+          </ModelFieldLabel>
           <input
             data-element-id="custom-model-endpoint-input"
             dir="ltr"
@@ -106,9 +108,8 @@ export function ModelApiOptions({
             required={true}
           />
           {defaultApiEndpoints[eg2] ? (
-            <Stack
+            <Row
               mt="2"
-              layout="row"
               align="start"
               gap="1.5"
               textSize="xs"
@@ -123,14 +124,14 @@ export function ModelApiOptions({
                   }}
                 />
               </p>
-            </Stack>
+            </Row>
           ) : null}
         </div>
       ) : null}
       <div>
-        <label className={formLabelClasses}>
+        <ModelFieldLabel>
           <Trans id="K8IGKf" />
-        </label>
+        </ModelFieldLabel>
         <select
           data-element-id="custom-model-auth-type-select"
           className={modelInputClasses}
@@ -193,9 +194,9 @@ export function ModelApiOptions({
           gap={4}
         >
           <div>
-            <label className={formLabelClasses}>
+            <ModelFieldLabel>
               <Trans id="F6Go3M" />
-            </label>
+            </ModelFieldLabel>
             <input
               dir="ltr"
               data-element-id="custom-model-auth-header-key-input"
@@ -221,9 +222,9 @@ export function ModelApiOptions({
             />
           </div>
           <div>
-            <label className={formLabelClasses}>
+            <ModelFieldLabel>
               <Trans id="BCL8Ot" />
-            </label>
+            </ModelFieldLabel>
             <SecretInput
               data-element-id="custom-model-auth-header-value-input"
               placeholder={G10("Bearer sk-...")}
@@ -251,9 +252,9 @@ export function ModelApiOptions({
       {eC2 === "aws-credentials" ? (
         <Stack space="4">
           <div>
-            <label className={formLabelClasses}>
+            <ModelFieldLabel>
               <Trans id="J-3vI0" />
-            </label>
+            </ModelFieldLabel>
             <SecretInput
               data-element-id="custom-model-aws-access-key-input"
               type="text"
@@ -276,9 +277,9 @@ export function ModelApiOptions({
             />
           </div>
           <div>
-            <label className={formLabelClasses}>
+            <ModelFieldLabel>
               <Trans id="e6pKjo" />
-            </label>
+            </ModelFieldLabel>
             <SecretInput
               data-element-id="custom-model-aws-secret-key-input"
               placeholder={G10("wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY")}
@@ -300,9 +301,9 @@ export function ModelApiOptions({
             />
           </div>
           <div>
-            <label className={formLabelClasses}>
+            <ModelFieldLabel>
               <Trans id="EcVjJr" />
-            </label>
+            </ModelFieldLabel>
             <SecretInput
               data-element-id="custom-model-aws-region-input"
               type="text"

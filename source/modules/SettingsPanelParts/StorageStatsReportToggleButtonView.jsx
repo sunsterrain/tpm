@@ -5,8 +5,9 @@ import { LocalizedFileSizeFormatter } from "../attachments/LocalizedFileSizeForm
 import { StorageDebug } from "../StorageDebug.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { Trans } from "@lingui/react";
-import { Text } from "../components/ui/Text.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { UnderlineButton } from "../components/common/UnderlineButton.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
 export function StorageStatsReportToggleButtonView() {
@@ -38,9 +39,9 @@ export function StorageStatsReportToggleButtonView() {
   }, []);
   return (
     <div>
-      <Text as="h3" scale="xl" weight="bold">
+      <Heading level={3} scale="xl" weight="bold">
         <Trans id="RlyAC4" />
-      </Text>
+      </Heading>
       <Stack textSize="xs" my="2">
         <Trans id="9jrTB-" />
       </Stack>
@@ -75,7 +76,7 @@ export function StorageStatsReportToggleButtonView() {
                 className="h-4 w-full bg-red-500 absolute top-0 start-0 bottom-0"
               />
             </Stack>
-            <Stack layout="row" align="center" justify="between">
+            <SplitRow>
               <div>
                 <Trans id="2iTmdZ" />{" "}
                 <b>{(state.usedSpace / 1024 / 1024).toFixed(2) + " MB"}</b>
@@ -88,7 +89,7 @@ export function StorageStatsReportToggleButtonView() {
                   {(state.totalSpace / 1024 / 1024).toFixed(2) + " MB"}
                 </b>{" "}
               </div>
-            </Stack>
+            </SplitRow>
           </div>
         </Stack>
       ) : null}
@@ -114,7 +115,7 @@ export function StorageStatsReportToggleButtonView() {
                 className="h-4 w-full bg-red-500 absolute top-0 start-0 bottom-0"
               />
             </Stack>
-            <Stack layout="row" align="center" justify="between">
+            <SplitRow>
               <div>
                 <Trans id="bV4ePT" />{" "}
                 <b>
@@ -127,7 +128,7 @@ export function StorageStatsReportToggleButtonView() {
                 <Trans id="ml4bvW" />{" "}
                 <b>{LocalizedFileSizeFormatter(state2.quota || 0)}</b>{" "}
               </div>
-            </Stack>
+            </SplitRow>
           </div>
         </Stack>
       ) : null}

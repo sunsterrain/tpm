@@ -1,6 +1,7 @@
 import { LabeledToggleSwitch } from "../../ui/LabeledToggleSwitch.jsx";
 import { PluginIcon } from "../../plugins/PluginIcon.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Column } from "../../components/ui/Column.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { SpacedDisclosure } from "../../components/common/SpacedDisclosure.jsx";
 import { AgentsView2 } from "../../Agents.jsx";
@@ -94,9 +95,9 @@ export function runAgentEditorComponent({ setState12, state12 }) {
         {indicator ? indicator() : null}
       </summary>
       <div className="ps-7 pe-2">
-        <Stack pb="5" layout="column" gap="5">
+        <Column pb="5" gap="5">
           {children}
-        </Stack>
+        </Column>
       </div>
     </SpacedDisclosure>
   );

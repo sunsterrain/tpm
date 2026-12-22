@@ -5,7 +5,7 @@ import { useSession } from "../Session.jsx";
 import { Trans } from "@lingui/react";
 import { InitialSync } from "./InitialSync.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 export function FirstSyncDialogView({ open, onClose, onPutToBackground }) {
   let { syncStatus } = useSession();
   return (
@@ -56,9 +56,9 @@ export function FirstSyncDialogView({ open, onClose, onPutToBackground }) {
                     <Trans id="4bZkAM" />
                   </span>
                 </ThemedButton>
-                <Text as="p" mt="2" scale="xs" tone="grayMuted">
+                <Paragraph mt="2" scale="xs" tone="grayMuted">
                   <Trans id="OafbM3" />
-                </Text>
+                </Paragraph>
               </Stack>
             )
           }

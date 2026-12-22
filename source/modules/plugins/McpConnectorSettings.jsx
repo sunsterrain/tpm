@@ -9,12 +9,14 @@ import * as React from "react";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { GrayCaption } from "../components/common/GrayCaption.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { Field } from "../components/ui/Field.jsx";
 import { GreenSmallBlock } from "../components/common/GreenSmallBlock.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { ActionButton } from "../components/ui/ActionButton.jsx";
 function McpConnectorSettings({ type }) {
   return (
     <div className="w-8 h-8 shrink-0 rounded-full flex items-center justify-center bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-white">
@@ -157,21 +159,15 @@ function McpConnectorCredentialsForm({
           <div className="text-red-500 text-sm line-clamp-3">{text}</div>
         ) : null}
         {callback() ? (
-          <Stack layout="row" align="center" justify="between" gap="2" my="4">
-            <Stack layout="row" align="center" justify="start" gap="2">
+          <SplitRow gap="2" my="4">
+            <Row justify="start" gap="2">
               {connectionTestFunction ? (
-                <Button
+                <ActionButton
                   data-element-id="plugins-mcp-connector-test-button"
                   onClick={handleClick}
                   type="submit"
                   data-tooltip-id="global"
-                  variant="primary"
-                  rounded="md"
-                  weight="medium"
-                  layout="inlineRow"
                   gap="2"
-                  focusRing
-                  scale="sm"
                   padding="compact"
                   disabled={disabled || flag}
                 >
@@ -179,9 +175,9 @@ function McpConnectorCredentialsForm({
                   <span>
                     <Trans id="s7uMvM" />
                   </span>
-                </Button>
+                </ActionButton>
               ) : null}
-              <Button
+              <ActionButton
                 data-element-id="plugins-mcp-connector-save-button"
                 onClick={() => {
                   setCredentials({
@@ -192,21 +188,16 @@ function McpConnectorCredentialsForm({
                 }}
                 type="submit"
                 variant="success"
-                rounded="md"
-                weight="medium"
-                layout="inlineRow"
                 gap="2"
-                focusRing
-                scale="sm"
                 padding="compact"
                 disabled={disabled || !state || flag}
               >
                 <span>
                   <Trans id="tfDRzk" />
                 </span>
-              </Button>
-            </Stack>
-            <Button
+              </ActionButton>
+            </Row>
+            <ActionButton
               data-element-id="plugins-mcp-connector-discard-button"
               onClick={() => {
                 setState(!connectionTestFunction);
@@ -215,20 +206,15 @@ function McpConnectorCredentialsForm({
               }}
               type="submit"
               variant="danger"
-              rounded="md"
-              weight="medium"
-              layout="inlineRow"
               gap="2"
-              focusRing
-              scale="sm"
               padding="compact"
               disabled={disabled || flag}
             >
               <span>
                 <Trans id="9C6X7Q" />
               </span>
-            </Button>
-          </Stack>
+            </ActionButton>
+          </SplitRow>
         ) : null}
       </div>
     </Stack>

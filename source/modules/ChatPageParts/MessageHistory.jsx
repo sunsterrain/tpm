@@ -28,6 +28,7 @@ import { ForceRenderView } from "./ForceRenderView.jsx";
 import { RuleLine } from "../components/common/RuleLine.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 export function createMessageHistory() {
   return React.forwardRef(function (
     {
@@ -254,10 +255,7 @@ export function createMessageHistory() {
           </div>
         ) : null}
         {visibleRange.start > 0 ? (
-          <Stack
-            layout="row"
-            justify="center"
-            align="center"
+          <CenteredRow
             mx="auto"
             style={{
               maxWidth: contentWidth2,
@@ -282,7 +280,7 @@ export function createMessageHistory() {
                 />
               </span>
             </button>
-          </Stack>
+          </CenteredRow>
         ) : null}
         <ChatAvatarContainerView
           showThinkingBlock={showThinkingBlock}
@@ -526,10 +524,7 @@ export function createMessageHistory() {
           }}
         />
         {visibleRange.end < messages.length - 1 ? (
-          <Stack
-            layout="row"
-            justify="center"
-            align="center"
+          <CenteredRow
             mx="auto"
             style={{
               maxWidth: contentWidth2,
@@ -554,7 +549,7 @@ export function createMessageHistory() {
                 />
               </span>
             </button>
-          </Stack>
+          </CenteredRow>
         ) : null}
       </>
     );

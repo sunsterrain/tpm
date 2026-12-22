@@ -1,6 +1,6 @@
 import * as React from "react";
 import JsCookieJsCookie from "js-cookie";
-import { ChatSpaceBackground } from "../ChatComposerSections/ChatSpaceBackground.jsx";
+import "../ChatComposerSections/ChatSpaceBackground.jsx";
 export function useChatComposerHandleModelsSelected({
   _ViewlSRef,
   callback16,

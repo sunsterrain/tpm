@@ -9,10 +9,11 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import JsCookieJsCookie from "js-cookie";
 import { PluginsShareJsonCopyButtonView } from "./PluginsShareJsonCopyButtonView.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { DialogHeading } from "../components/ui/DialogHeading.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { ActionButton } from "../components/ui/ActionButton.jsx";
 export function PluginsShareLinkButtonView({
   plugin,
   onOpenManageSharedLinks,
@@ -74,14 +75,14 @@ export function PluginsShareLinkButtonView({
     };
   return (
     <div>
-      <Text as="h2" scale="xl" weight="semibold" layout="center">
+      <DialogHeading>
         <Trans
           id="_9EVpH"
           values={{
             0: plugin?.title,
           }}
         />
-      </Text>
+      </DialogHeading>
       {link ? (
         <PublicShareLinkPanel
           onOpenManageSharedLinks={onOpenManageSharedLinks}
@@ -104,49 +105,35 @@ export function PluginsShareLinkButtonView({
           )}
           <Stack my="4">
             <ResponsiveGrid columns={2} gap={4} align="center">
-              <Stack layout="row" align="center" justify="end">
-                <Button
+              <Row justify="end">
+                <ActionButton
                   data-element-id="plugins-share-link-button"
                   disabled={flag || isMissing}
                   onClick={handleClick}
-                  variant="primary"
-                  rounded="md"
-                  weight="medium"
-                  layout="inlineRow"
                   gap="space1"
-                  focusRing
-                  scale="sm"
-                  padding="md"
                 >
                   <CloudIcon className="h-5 w-5" />
                   <span>
                     <Trans id="WNypG5" />
                   </span>
-                </Button>
-              </Stack>
+                </ActionButton>
+              </Row>
               <div>
                 <Trans id="xGQeda" />
               </div>
-              <Stack layout="row" align="center" justify="end">
-                <Button
+              <Row justify="end">
+                <ActionButton
                   data-element-id="plugins-share-json-button"
                   disabled={flag || isMissing}
                   onClick={() => setFlag2(true)}
-                  variant="primary"
-                  rounded="md"
-                  weight="medium"
-                  layout="inlineRow"
                   gap="space1"
-                  focusRing
-                  scale="sm"
-                  padding="md"
                 >
                   <JsonFileIcon className="h-5 w-5" />
                   <span>
                     <Trans id="B2Zb_F" />
                   </span>
-                </Button>
-              </Stack>
+                </ActionButton>
+              </Row>
               <div>
                 <Trans id="nntTLt" />
               </div>

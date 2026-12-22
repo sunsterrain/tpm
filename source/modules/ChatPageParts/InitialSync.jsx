@@ -22,7 +22,12 @@ import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
 import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 export function InitialSync({ active, failedHint, footer: footer2 }) {
   let { i18n } = useLingui(),
     serverHostConfig = useServerHostConfig(),
@@ -88,7 +93,7 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
   return (
     <>
       {syncStatus === "error" ? (
-        <Stack layout="column" align="center" textAlign="center">
+        <Column align="center" textAlign="center">
           <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400">
             <AlertCircleIcon width="24px" height="24px" />
           </div>
@@ -98,18 +103,17 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
           >
             <Trans id="tRRJG0" />
           </DialogTitle>
-          <Text
-            as="p"
+          <Paragraph
             mt="2"
             scale="sm"
             className="text-gray-600 dark:text-gray-300"
           >
             {syncError}
-          </Text>
+          </Paragraph>
           {failedHint ? (
-            <Text as="p" mt="3" scale="sm" tone="grayMuted">
+            <Paragraph mt="3" scale="sm" tone="grayMuted">
               {failedHint}
-            </Text>
+            </Paragraph>
           ) : null}
           <ThemedButton
             data-element-id="first-sync-retry-button"
@@ -125,10 +129,10 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
               <Trans id="KDw4GX" />
             </span>
           </ThemedButton>
-        </Stack>
+        </Column>
       ) : (
         <>
-          <Stack layout="column" align="center" textAlign="center">
+          <Column align="center" textAlign="center">
             <img
               src={serverHostConfig.logoURL || "/logo.png"}
               alt={serverHostConfig.name}
@@ -140,18 +144,12 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
             >
               <Trans id="5g8jp2" />
             </DialogTitle>
-            <Text as="p" mt="2" scale="sm" tone="grayMuted">
+            <Paragraph mt="2" scale="sm" tone="grayMuted">
               <Trans id="f3iIx7" />
-            </Text>
-          </Stack>
+            </Paragraph>
+          </Column>
           <Stack mt="8">
-            <Stack
-              layout="row"
-              className="min-h-[30px]"
-              align="end"
-              justify="between"
-              gap="4"
-            >
+            <SplitRow className="min-h-[30px]" align="end" gap="4">
               <span className="text-3xl font-semibold leading-none tabular-nums text-gray-900 dark:text-white">
                 {matches2
                   ? i18n.number(value2 / 100, {
@@ -187,7 +185,7 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
                   );
                 })()}
               </Text>
-            </Stack>
+            </SplitRow>
             <div
               role="progressbar"
               aria-label={CoreI18n._({
@@ -223,19 +221,8 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
                 currentPhaseIndex: index,
               });
               return (
-                <Stack
-                  as="li"
-                  layout="row"
-                  align="center"
-                  gap="3"
-                  textSize="sm"
-                  key={visibleSyncPhase}
-                >
-                  <Text
-                    layout="row"
-                    noShrink
-                    className="h-5 w-5 justify-center"
-                  >
+                <Row as="li" gap="3" textSize="sm" key={visibleSyncPhase}>
+                  <InlineRow noShrink className="h-5 w-5 justify-center">
                     {value === "done" ? (
                       <CheckCircleFilledIcon
                         width="20px"
@@ -247,7 +234,7 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
                     ) : (
                       <span className="block h-[17px] w-[17px] rounded-full border-2 border-gray-200 dark:border-gray-700" />
                     )}
-                  </Text>
+                  </InlineRow>
                   <Text
                     grow
                     className={joinClassNames(
@@ -288,7 +275,7 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
                       })()}
                     </Text>
                   ) : null}
-                </Stack>
+                </Row>
               );
             })}
           </ol>

@@ -9,18 +9,21 @@ import {
   handleProviderInfoWithSettingsTestModel,
 } from "../ProviderCatalog.jsx";
 import { useGenerator } from "../ModelResponse.jsx";
-import { ProviderSettingsHook } from "../providers/ProviderSettingsHook.jsx";
+import { useProviders } from "../providers/ProviderSettingsHook.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import "react/jsx-runtime";
 import { ProviderFormField } from "./ProviderFormField.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { CenteredActions } from "../components/ui/CenteredActions.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { ActionButton } from "../components/ui/ActionButton.jsx";
 export const ApiKeyProviders = ({ providerID, onCompleted }) => {
-  let { getProviderInfoByID, getProviderSettingsByID } = ProviderSettingsHook(),
+  let { getProviderInfoByID, getProviderSettingsByID } = useProviders(),
     [autoFocus, setAutoFocus] = React.useState(false),
     [text, setText] = React.useState(""),
     [isDisabled, setIsDisabled] = React.useState(false),
@@ -116,7 +119,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
   return providerInfoByID ? (
     <>
       {flag ? (
-        <Stack layout="row" align="center" justify="center">
+        <CenteredRow>
           <Stack
             className="text-green-500"
             textSize="sm"
@@ -126,7 +129,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
             <Trans id="f0rbKh" />
           </Stack>
           <ConfettiExplosion />
-        </Stack>
+        </CenteredRow>
       ) : null}
       <button
         data-element-id="api-keys-provider-open-button"
@@ -141,8 +144,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
         showCloseButton={false}
       >
         <form data-element-id="api-keys-provider-form" onSubmit={handleSubmit}>
-          <Text
-            as="h2"
+          <Heading
             className="text-center"
             scale="xl"
             weight="bold"
@@ -160,7 +162,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
               />
               :
             </span>
-          </Text>
+          </Heading>
           <Stack mt="8">
             <Trans
               id="7Ejg2r"
@@ -214,25 +216,11 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
           {text ? (
             <div className="mt-4 text-sm text-red-500 break-all">{text}</div>
           ) : null}
-          <Stack
-            mt="4"
-            textAlign="center"
-            spaceX="2"
-            layout="row"
-            align="center"
-            justify="center"
-          >
-            <Button
+          <CenteredActions mt="4" spaceX="2">
+            <ActionButton
               data-element-id="api-keys-provider-save-button"
               disabled={isDisabled}
-              variant="primary"
-              rounded="md"
-              weight="medium"
-              layout="inlineRow"
               gap="space1"
-              focusRing
-              scale="sm"
-              padding="md"
             >
               {isDisabled ? (
                 <LoadingSpinner />
@@ -242,7 +230,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
               <span>
                 <Trans id="S7g7Xb" />
               </span>
-            </Button>
+            </ActionButton>
             <Button
               data-element-id="api-keys-provider-cancel-button"
               type="button"
@@ -262,7 +250,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
                 <Trans id="dEgA5A" />
               </span>
             </Button>
-          </Stack>
+          </CenteredActions>
           <Stack mt="4" textSize="xs" textAlign="center">
             <Trans
               id="KpxJap"

@@ -1,6 +1,6 @@
 import { CopyContentButton } from "../ui/CopyContentButton.jsx";
 import { CloseIcon } from "../icons/CloseIcon.jsx";
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import * as React from "react";
 import { useInstallMobileTipDismissed } from "../ChatPage.jsx";
 import { trackVercelEvent } from "../Account.jsx";
@@ -14,13 +14,15 @@ import { Transition } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 export function MobileAppTipDismissButtonView({ requestShowTip }) {
   let [show, setShow] = React.useState(false),
     [installMobileTipDismissed, setInstallMobileTipDismissed] =
       useInstallMobileTipDismissed(false),
     serverHostConfig = useServerHostConfig(),
     managed = serverHostConfig.managed && !serverHostConfig.allowUserAPIKey;
-  MountEffectHook(() => {
+  useMountEffect(() => {
     callback();
   });
   let callback = async () => {
@@ -47,7 +49,7 @@ export function MobileAppTipDismissButtonView({ requestShowTip }) {
         )}
       >
         <div className={""}>
-          <Stack layout="row" align="center" justify="between" mb="2">
+          <SplitRow mb="2">
             <div className="font-semibold text-gray-800">
               <Trans id="eWFzVe" />
             </div>
@@ -63,8 +65,8 @@ export function MobileAppTipDismissButtonView({ requestShowTip }) {
             >
               <CloseIcon className="w-5 h-5 text-gray-500 hover:text-gray-700" />
             </button>
-          </Stack>
-          <Stack layout="row" align="center" justify="center" gap="2" fullWidth>
+          </SplitRow>
+          <CenteredRow gap="2" fullWidth>
             <img
               src="/assets/mobile-qr.webp"
               alt={i18n._({
@@ -76,22 +78,19 @@ export function MobileAppTipDismissButtonView({ requestShowTip }) {
               <div className="text-sm text-gray-800">
                 <Trans id="VIBRY9" />
               </div>
-              <Stack
+              <SplitRow
                 className="bg-gray-100"
                 rounded="lg"
                 px="4"
                 py="2"
-                layout="row"
-                align="center"
-                justify="between"
                 gap="2"
                 extraClassName="text-gray-800"
               >
                 <span>typingmind.com/mobile</span>
                 <CopyContentButton content="https://www.typingmind.com/mobile" />
-              </Stack>
+              </SplitRow>
             </Stack>
-          </Stack>
+          </CenteredRow>
         </div>
       </div>
     </Transition>

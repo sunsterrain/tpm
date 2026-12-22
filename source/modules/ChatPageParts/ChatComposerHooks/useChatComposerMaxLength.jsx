@@ -2,8 +2,6 @@ import {
   isChatFeatureEnabled,
   defaultExportSelections,
   countOutputSettingsChars,
-  getMessageText,
-  _3 as ChatUtilities__3,
 } from "../../ChatUtilities.jsx";
 import * as React from "react";
 import JsCookieJsCookie from "js-cookie";
@@ -12,8 +10,8 @@ import { LIMIT_BY } from "../../providers/UsageLimitUtilities.jsx";
 import { getProviderApiType } from "../../ProviderCatalog.jsx";
 import { mergeByName } from "../../providers/OpenAIChatCompletionsAdapter.jsx";
 import * as Lodash from "lodash";
-import { useKeyboardShortcut } from "../useKeyboardShortcut.jsx";
-import { replaceFirstTextPart } from "../../ChatPage.jsx";
+import "../useKeyboardShortcut.jsx";
+import "../../ChatPage.jsx";
 export function useChatComposerMaxLength({
   _ViewlSRef,
   activatePlugins,

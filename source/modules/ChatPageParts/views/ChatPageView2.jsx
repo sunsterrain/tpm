@@ -1,15 +1,14 @@
-import { Stack } from "../../components/ui/Stack.jsx";
+import { Column } from "../../components/ui/Column.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { Trans } from "@lingui/react";
 import { SkeletonBarFaint } from "../../components/common/SkeletonBarFaint.jsx";
 import { SkeletonBar } from "../../components/common/SkeletonBar.jsx";
 import { SkeletonBarHalf } from "../../components/common/SkeletonBarHalf.jsx";
 export let ChatPageView2 = () => (
-  <Stack
+  <Column
     fullWidth
     fullHeight
     padding="6"
-    layout="column"
     gap="3"
     align="center"
     justify="center"
@@ -34,5 +33,5 @@ export let ChatPageView2 = () => (
       <SkeletonBar />
       <SkeletonBarHalf />
     </Text>
-  </Stack>
+  </Column>
 );

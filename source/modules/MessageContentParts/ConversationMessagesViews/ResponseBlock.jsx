@@ -31,6 +31,8 @@ import { ToolUseDetailsButtonView } from "../ToolUseDetailsButtonView.jsx";
 import { ResponseCitationsToggleButtonView } from "../ResponseCitationsToggleButtonView.jsx";
 import { WebsearchSourcesButtonView } from "../WebsearchSourcesButtonView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { Row } from "../../components/ui/Row.jsx";
 import { GrayCaptionBlock } from "../../components/common/GrayCaptionBlock.jsx";
 import { GrayItalicNote } from "../../components/common/GrayItalicNote.jsx";
 export function ResponseBlock({
@@ -219,10 +221,9 @@ export function ResponseBlock({
             <>
               {message.type === "attachment" ? (
                 <div>
-                  <Stack
+                  <Row
                     textSize="sm"
                     className="text-gray-500"
-                    layout="row"
                     align="start"
                     justify="start"
                     gap="2"
@@ -258,7 +259,7 @@ export function ResponseBlock({
                         </GrayCaptionBlock>
                       ) : null}
                     </div>
-                  </Stack>
+                  </Row>
                 </div>
               ) : (
                 <UserMessageView
@@ -457,22 +458,15 @@ export function ResponseBlock({
                   ) : message.function_call || message.tool_calls ? null : (
                     <GrayItalicNote> </GrayItalicNote>
                   )}
-                  <Stack
+                  <Column
                     data-element-id="additional-actions-of-response-container"
-                    layout="column"
                     align="start"
                     justify="center"
                     gap="4"
                     className="empty:min-h-0 min-h-8"
                   >
                     {eV2 && message.function_call ? (
-                      <Stack
-                        layout="row"
-                        align="start"
-                        justify="start"
-                        gap="2"
-                        fullWidth
-                      >
+                      <Row align="start" justify="start" gap="2" fullWidth>
                         <div className="w-9 h-9 bg-gray-200 rounded-md  flex-none flex items-center justify-center text-gray-500 transition-all group active:bg-gray-200 dark:bg-gray-700 overflow-hidden">
                           <PluginIcon size="regular" plugin={functionInfo} />
                         </div>
@@ -497,7 +491,7 @@ export function ResponseBlock({
                             <i>{ta2}</i>
                           </Stack>
                         </Stack>
-                      </Stack>
+                      </Row>
                     ) : null}
                     {eV2 &&
                     message.tool_calls &&
@@ -535,7 +529,7 @@ export function ResponseBlock({
                         speechSettings={speechSettings}
                       />
                     ) : null}
-                  </Stack>
+                  </Column>
                 </>
               )}
               {ez2 && message.citations?.length ? (
@@ -560,9 +554,7 @@ export function ResponseBlock({
             </div>
           )}
           {message.threads?.length ? (
-            <Stack
-              layout="row"
-              align="center"
+            <Row
               justify="start"
               gap="1"
               textSize="sm"
@@ -605,7 +597,7 @@ export function ResponseBlock({
               >
                 <ChevronRightIcon className="w-4 h-4" />
               </button>{" "}
-            </Stack>
+            </Row>
           ) : null}
         </Stack>
         {eW2 ? <ResponseTruncatedNotice reason={eW2} /> : null}

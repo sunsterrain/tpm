@@ -1,9 +1,10 @@
 import { Stack } from "../../components/ui/Stack.jsx";
+import { SplitRow } from "../../components/ui/SplitRow.jsx";
 import { Field } from "../../components/ui/Field.jsx";
 import { ConfirmationButton } from "../../ui/ConfirmationButton.jsx";
 import { Trans } from "@lingui/react";
-import { Button } from "../../components/ui/Button.jsx";
-import { uuidv4 } from "../../state/UuidUtilities.jsx";
+import { LinkButton } from "../../components/ui/LinkButton.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { PlusIcon } from "../../icons/ReactIconsLargeSolidPack.jsx";
 export function AgentsEditorConversationStarterAddButton({
   _,
@@ -15,13 +16,7 @@ export function AgentsEditorConversationStarterAddButton({
   return (
     <Stack space="4">
       {state6.map((item, index) => (
-        <Stack
-          layout="row"
-          align="center"
-          justify="between"
-          gap="2"
-          key={item.id}
-        >
+        <SplitRow gap="2" key={item.id}>
           <Field
             data-element-id="agents-editor-conversation-starter-input"
             data-element-key={item.id}
@@ -58,9 +53,9 @@ export function AgentsEditorConversationStarterAddButton({
           >
             <Trans id="t_YqKh" />
           </ConfirmationButton>
-        </Stack>
+        </SplitRow>
       ))}
-      <Button
+      <LinkButton
         data-element-id="agents-editor-conversation-starter-add-button"
         onClick={() => {
           setState6((previousState6) => [
@@ -71,7 +66,6 @@ export function AgentsEditorConversationStarterAddButton({
             },
           ]);
         }}
-        variant="link"
         weight="semibold"
         layout="rowCenter"
         gap="1"
@@ -80,7 +74,7 @@ export function AgentsEditorConversationStarterAddButton({
         <span>
           <Trans id="-7MTQz" />
         </span>
-      </Button>
+      </LinkButton>
     </Stack>
   );
 }

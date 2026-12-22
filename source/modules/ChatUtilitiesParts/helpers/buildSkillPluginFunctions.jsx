@@ -1,7 +1,10 @@
 export let SKILL_RUNTIME_ID = "tm_skill_runtime";
-export let text2 = "00000000-0000-4000-8000-0000000000sk";
-export let text3 = "load_skill";
-export let text4 = "read_skill_resource";
+let SKILL_PLUGIN_UUID = "00000000-0000-4000-8000-0000000000sk";
+export { SKILL_PLUGIN_UUID };
+let LOAD_SKILL_FUNCTION = "load_skill";
+export { LOAD_SKILL_FUNCTION };
+let READ_SKILL_RESOURCE_FUNCTION = "read_skill_resource";
+export { READ_SKILL_RESOURCE_FUNCTION };
 let callback3 = (value2) =>
   (value2 || [])
     .map((item) => item?.skill?.name)
@@ -20,7 +23,7 @@ export const buildSkillPluginFunctions = (value2) => {
         implementationType: "tm_internal",
         outputType: "respond_to_ai",
         openaiSpec: {
-          name: text3,
+          name: LOAD_SKILL_FUNCTION,
           description:
             "Load the full instructions and resource manifest for a specialized skill. The list of available skills and when to use each one is provided in the system prompt. Each skill loads at most once per conversation.",
           parameters: {
@@ -44,7 +47,7 @@ export const buildSkillPluginFunctions = (value2) => {
       implementationType: "tm_internal",
       outputType: "respond_to_ai",
       openaiSpec: {
-        name: text4,
+        name: READ_SKILL_RESOURCE_FUNCTION,
         description:
           "Read a bundled resource (script, reference doc, asset) from a skill that was previously activated via load_skill.",
         parameters: {
@@ -66,7 +69,7 @@ export const buildSkillPluginFunctions = (value2) => {
       },
     });
   return {
-    uuid: text2,
+    uuid: SKILL_PLUGIN_UUID,
     id: SKILL_RUNTIME_ID,
     title: "Skills",
     overviewMarkdown:

@@ -1,10 +1,8 @@
 import { captureException } from "@sentry/browser";
 import { EventStreamParser } from "./EventStreamParser.jsx";
-import { useEventListener } from "../LocalState.jsx";
+import "../LocalState.jsx";
 import * as React from "react";
-import { LocalStateApi as LocalStateApiImport } from "../LocalState.jsx";
 import { getAppStorage } from "../Storage.jsx";
-let SyncResponseParserSection2;
 let parseSyncResponse = async (value, { onItem } = {}) => {
   let value2, value3;
   if ((value.headers.get("content-type") || "").includes("application/json"))
@@ -157,13 +155,7 @@ const estimateSyncEta = (list) => {
     ? null
     : ((1 - listEntry2.fraction) * amount) / amount2 / 1e3;
 };
-SyncResponseParserSection2 = {
-  get f() {
-    return useEventListener;
-  },
-};
-LocalStateApiImport;
-const SyncResponseParser = (value = []) => {
+const useStoredUserPrompts = (value = []) => {
   let [state, setState] = React.useState(value);
   React.useEffect(() => {
     let callback2 = async () => {
@@ -189,7 +181,6 @@ const SyncResponseParser = (value = []) => {
     }, []),
   ];
 };
-export { SyncResponseParserSection2 };
 export { parseSyncResponse };
 export {
   SYNC_PHASE,
@@ -197,4 +188,4 @@ export {
   appendProgressSample,
   estimateSyncEta,
 };
-export { SyncResponseParser };
+export { useStoredUserPrompts };

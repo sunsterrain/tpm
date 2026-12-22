@@ -1,9 +1,9 @@
-import { SidebarThemeHook } from "../../state/SidebarThemeHook.jsx";
+import { useResolvedSidebarTheme } from "../../state/SidebarThemeHook.jsx";
 import { FOLLOW_APP_THEME } from "../../state/ApplicationConstants.jsx";
 import "react/jsx-runtime";
 import { joinClassNames } from "../../ChatUtilities.jsx";
 export function DepthView({ depth = 0 }) {
-  let [value] = SidebarThemeHook(FOLLOW_APP_THEME);
+  let [value] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
   return (
     <>
       {Array.from({

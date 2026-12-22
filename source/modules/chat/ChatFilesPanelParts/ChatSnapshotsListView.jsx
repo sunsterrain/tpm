@@ -10,8 +10,13 @@ import JsCookieJsCookie from "js-cookie";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { SplitRow } from "../../components/ui/SplitRow.jsx";
+import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { ErrorMessage } from "../../components/ui/ErrorMessage.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { Button } from "../../components/ui/Button.jsx";
+import { LinkButton } from "../../components/ui/LinkButton.jsx";
 export function ChatSnapshotsListView({
   chatID,
   onRequestCloudLogin,
@@ -82,9 +87,7 @@ export function ChatSnapshotsListView({
         py="8"
         textAlign="center"
       >
-        <Text as="p" scale="sm" tone="error">
-          {state}
-        </Text>
+        <ErrorMessage>{state}</ErrorMessage>
       </Stack>
     ) : items.length === 0 ? (
       <Stack
@@ -95,12 +98,12 @@ export function ChatSnapshotsListView({
         py="8"
         textAlign="center"
       >
-        <Text as="p" scale="sm" tone="soft">
+        <Paragraph scale="sm" tone="soft">
           <Trans id="GPB6W-" />
-        </Text>
-        <Text as="p" scale="xs" tone="faint">
+        </Paragraph>
+        <Paragraph scale="xs" tone="faint">
           <Trans id="S1f7ll" />
-        </Text>
+        </Paragraph>
       </Stack>
     ) : (
       <Stack space="2">
@@ -117,22 +120,18 @@ export function ChatSnapshotsListView({
           className="flex flex-col divide-y divide-slate-900/5 dark:divide-white/5 max-h-[300px] overflow-y-auto"
         >
           {items.map((item) => (
-            <Stack
+            <SplitRow
               data-element-id="chat-snapshots-item"
               data-element-key={item.id}
               py="2"
               px="2"
-              layout="row"
-              align="center"
-              justify="between"
               gap="4"
               className="hover:bg-slate-50 dark:hover:bg-white/5"
               rounded="lg"
               extraClassName="transition-colors"
               key={item.id}
             >
-              <Stack
-                layout="wrap"
+              <WrappingRow
                 align="center"
                 gapX="3"
                 gapY="1"
@@ -154,8 +153,8 @@ export function ChatSnapshotsListView({
                 </Text>
                 <Text tone="faint">•</Text>
                 <Text tone="soft">{formatBytes(item.size || 0)}</Text>
-              </Stack>
-              <Button
+              </WrappingRow>
+              <LinkButton
                 data-element-id="chat-snapshots-view-button"
                 type="button"
                 onClick={() => onViewSnapshot?.(item.id)}
@@ -167,8 +166,8 @@ export function ChatSnapshotsListView({
                 className="dark:hover:text-blue-300"
               >
                 <Trans id="jpctdh" />
-              </Button>
-            </Stack>
+              </LinkButton>
+            </SplitRow>
           ))}
         </div>
       </Stack>
@@ -186,12 +185,12 @@ export function ChatSnapshotsListView({
         <CloudFilledIcon className="w-8 h-8 text-slate-400 dark:text-slate-500" />
       </div>
       <Stack space="2">
-        <Text as="p" weight="medium" tone="strong">
+        <Paragraph weight="medium" tone="strong">
           <Trans id="j1yyns" />
-        </Text>
-        <Text as="p" scale="sm" tone="soft" className="max-w-xs">
+        </Paragraph>
+        <Paragraph scale="sm" tone="soft" className="max-w-xs">
           <Trans id="-sVqkY" />
-        </Text>
+        </Paragraph>
       </Stack>
       {onRequestCloudLogin ? (
         <Button

@@ -9,7 +9,6 @@ import {
   parseGithubSkillUrl,
   PENDING_INSTALL_SKILL_URL_KEY,
   setPendingInstallSkillUrl,
-  ToolboxSection4,
   initializePaddle,
 } from "../../ChatPage.jsx";
 import { captureAttributionFromUrl } from "../../Localization.jsx";
@@ -23,6 +22,7 @@ import {
   isOwnAppUrl,
   getBillingEnvironment,
 } from "../../state/RuntimeEnvironment.jsx";
+import { decodeJwtOrNull } from "../../Toolbox.jsx";
 export function chatWorkspaceMountEffect({
   autoArchiveOldChats,
   autoDeleteArchivedChats,
@@ -324,7 +324,7 @@ export function chatWorkspaceMountEffect({
       if (value) {
         let orgID;
         try {
-          orgID = (0, ToolboxSection4.f)(value).orgID;
+          orgID = decodeJwtOrNull(value).orgID;
         } catch (error) {
           console.error(error);
         }

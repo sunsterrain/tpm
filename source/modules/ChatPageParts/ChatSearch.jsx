@@ -1,12 +1,12 @@
 import { SearchInput } from "./ChatSearchViews/SearchInput.jsx";
 import { useCustomModels } from "../ChatPage.jsx";
 import { isChatFeatureEnabled, SIDEBAR_NAV_ITEMS } from "../ChatUtilities.jsx";
-import { InstalledModelsHook } from "../providers/InstalledModelsHook.jsx";
+import { useInstalledModels } from "../providers/InstalledModelsHook.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useDebouncedValue } from "../ui/InteractionHooks.jsx";
-import { UserCharactersHook } from "../agents/UserCharactersHook.jsx";
-import { SyncResponseParser } from "../state/SyncResponseParser.jsx";
-import { OrganizationUsageMetricsHook } from "../account/OrganizationUsageMetricsHook.jsx";
+import { useUserCharacters } from "../agents/UserCharactersHook.jsx";
+import { useStoredUserPrompts } from "../state/SyncResponseParser.jsx";
+import { useOrganizationUsageMetrics } from "../account/OrganizationUsageMetricsHook.jsx";
 import { useLingui } from "@lingui/react";
 import * as React from "react";
 import { filterAndHighlightResults } from "./filterAndHighlightResults.jsx";
@@ -33,15 +33,15 @@ export function ChatSearch({
   toggleActions,
   renderShortcut,
 }) {
-  let OrganizationUsageMetricsHookResult = OrganizationUsageMetricsHook(),
+  let OrganizationUsageMetricsHookResult = useOrganizationUsageMetrics(),
     [text, setText] = React.useState(""),
-    [_] = SyncResponseParser([]),
-    [value] = UserCharactersHook(null),
+    [_] = useStoredUserPrompts([]),
+    [value] = useUserCharacters(null),
     ref = React.useRef(),
     debouncedValue = useDebouncedValue(text, 500),
     chatRuntimeContext = useChatRuntimeContext(),
     { chatFeatures } = chatRuntimeContext.serverHostConfig,
-    { installedModels } = InstalledModelsHook(),
+    { installedModels } = useInstalledModels(),
     [customModels, setCustomModels] = useCustomModels([]),
     userDataStoreRef = chatRuntimeContext.userDataStoreRef,
     items = React.useMemo(

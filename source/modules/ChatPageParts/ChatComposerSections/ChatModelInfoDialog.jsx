@@ -2,6 +2,7 @@ import { AppDialog } from "../../Dialog.jsx";
 import { CurrentCharacter } from "../CurrentCharacter.jsx";
 import { isChatFeatureEnabled } from "../../ChatUtilities.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
 import { ModelAndProviderIcons } from "../../providers/ModelAndProviderIcons.jsx";
 import { GrayCaption } from "../../components/common/GrayCaption.jsx";
 import { Trans } from "@lingui/react";
@@ -44,7 +45,7 @@ export function ChatModelInfoDialog({
             <div>
               {value5 && isChatFeatureEnabled("modelSettings", chatFeatures) ? (
                 <div>
-                  <Stack layout="row" align="center" justify="center" gap="2">
+                  <CenteredRow gap="2">
                     <div>
                       <ModelAndProviderIcons
                         size="medium"
@@ -58,7 +59,7 @@ export function ChatModelInfoDialog({
                       </Stack>
                       <GrayCaption>{value5.modelID}</GrayCaption>
                     </div>
-                  </Stack>
+                  </CenteredRow>
                   <Stack mt="4">{value5?.details}</Stack>
                 </div>
               ) : (

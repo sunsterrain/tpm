@@ -1,25 +1,13 @@
 import { AttachmentViewerPanel } from "./DocumentPreviewViews/AttachmentViewerPanel.jsx";
 import "react/jsx-runtime";
-import * as LinguiReactPackage from "@lingui/react";
-const LinguiReactImport = {
-  T: LinguiReactPackage["I18nProvider"],
-  O: LinguiReactPackage["Trans"],
-  z: LinguiReactPackage["useLingui"],
-};
-import * as LinguiCorePackage from "@lingui/core";
-const LinguiCoreImport = {
-  f: LinguiCorePackage["i18n"],
-};
+import "@lingui/react";
+import { i18n } from "@lingui/core";
 import * as React from "react";
 import "./attachments/AttachmentTypeIcon.jsx";
 import "./MathRenderer.jsx";
-import * as HighlightPackage from "./Highlight.jsx";
-const HighlightImport = {
-  U: HighlightPackage["Highlight"],
-  g: HighlightPackage["languages"],
-};
+import "./Highlight.jsx";
 import "./MessageRendering.jsx";
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "./ChatUtilities.jsx";
+import "./ChatUtilities.jsx";
 import { useAttachmentBlobUrl } from "./attachments/AttachmentBlobUrlHook.jsx";
 import "./ui/ThemedButton.jsx";
 import {
@@ -39,8 +27,6 @@ import "./icons/CodeFileIcon.jsx";
 import "./icons/EyeIcon.jsx";
 import "./ui/TabButtonStyles.jsx";
 let DocumentPreviewApi;
-var LinguiReact = LinguiReactImport;
-var LinguiCore = LinguiCoreImport;
 let VIEWER_READY_EVENT = "tm-document-viewer-ready";
 let VIEWER_LOADED_EVENT = "tm-document-viewer-loaded";
 let VIEWER_PAGE_EVENT = "tm-document-viewer-page";
@@ -51,7 +37,7 @@ let COUNT_VALUE_PLACEHOLDER = "{value}";
 let renderCountFormatCache = new Map();
 function handleLocaleRenderCount({ locale, renderCount }) {
   let value = new Intl.PluralRules(locale),
-    value2 = new Intl.NumberFormat([LinguiCore.f.locale || "en", "en"]),
+    value2 = new Intl.NumberFormat([i18n.locale || "en", "en"]),
     result = {};
   for (let index = 0; index <= 200; index++) {
     let value3 = value.select(index);
@@ -81,7 +67,7 @@ function BlobNameView({ blob, name, onLoad }) {
   src) ? (
     <iframe
       src={src}
-      title={LinguiCore.f._({
+      title={i18n._({
         id: "KmmyNb",
         values: {
           name,
@@ -93,8 +79,6 @@ function BlobNameView({ blob, name, onLoad }) {
     />
   ) : null;
 }
-var Highlight = HighlightImport;
-var ChatUtilitiesApi = ChatUtilitiesApiImport;
 import "./DocumentPreviewParts/BlobIsMarkdownView.jsx";
 let options = {
   [FILE_FORMAT.PDF]: () =>
@@ -130,11 +114,15 @@ async function DocumentPreviewView2(props) {
   return `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-${joined}'; worker-src blob:; style-src 'unsafe-inline'; img-src blob: data:; font-src blob: data:; base-uri 'none'; form-action 'none'"></head><body><script type="application/json" id="viewer-bundle">${JSON.stringify(default2).replace(/</g, "\\u003c")}</script><script nonce="${joined}">{ const script = document.createElement('script'); script.nonce = '${joined}'; script.textContent = JSON.parse(document.getElementById('viewer-bundle').textContent); document.body.append(script); }</script></body></html>`;
 }
 let map = new Map();
-let options2 = {
+let HIGHLIGHT_LANGUAGES = {
   [FILE_FORMAT.HTML]: "markup",
   [FILE_FORMAT.MARKDOWN]: "markdown",
 };
-let set = new Set([FILE_FORMAT.TEXT, FILE_FORMAT.CODE, FILE_FORMAT.MARKDOWN]);
+let TEXT_PREVIEW_FORMATS = new Set([
+  FILE_FORMAT.TEXT,
+  FILE_FORMAT.CODE,
+  FILE_FORMAT.MARKDOWN,
+]);
 async function callback({ url, signal }) {
   let response = await fetch(url, {
     signal,
@@ -163,10 +151,10 @@ function DocumentPreview({ attachment, onClose }) {
     el =
       attachment.metadata?.name ||
       (isImageAttachmentResult
-        ? LinguiCore.f._({
+        ? i18n._({
             id: "kH-aRv",
           })
-        : LinguiCore.f._({
+        : i18n._({
             id: "UY1vmE",
           })),
     metadata = attachment.metadata || {},
@@ -178,14 +166,14 @@ function DocumentPreview({ attachment, onClose }) {
       classifyPreviewFormatResult === FILE_FORMAT.AUDIO ||
       classifyPreviewFormatResult === FILE_FORMAT.VIDEO,
     isMissing2 = !!value3 && !isImageAttachmentResult && !matches3,
-    isMissing3 = !!options2[value3],
+    isMissing3 = !!HIGHLIGHT_LANGUAGES[value3],
     value5 = isMissing3 && flag3,
     matches4 = value3 === FILE_FORMAT.HTML && !value5,
-    value6 = value5 || set.has(value3),
+    value6 = value5 || TEXT_PREVIEW_FORMATS.has(value3),
     matches5 = value3 === FILE_FORMAT.MARKDOWN && !value5,
     value7 = (function ({ attachment: attachment2, format, isSourceView }) {
       return isSourceView
-        ? options2[format]
+        ? HIGHLIGHT_LANGUAGES[format]
         : format === FILE_FORMAT.CODE
           ? hasCodeExtension(attachment2)
           : null;
@@ -344,11 +332,7 @@ export {
   VIEWER_LOADED_EVENT,
   toPositivePageCount,
   VIEWER_PAGE_EVENT,
-  LinguiCore,
   renderCountFormatCache,
   COUNT_VALUE_PLACEHOLDER,
   handleLocaleRenderCount,
-  LinguiReact,
-  ChatUtilitiesApi,
-  Highlight,
 };

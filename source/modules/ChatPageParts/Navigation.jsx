@@ -1,4 +1,4 @@
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import {
   useSavedSidebarOpen,
   useSavedSidebarWidth,
@@ -28,7 +28,7 @@ export function Navigation({
     [flag3, setFlag3] = React.useState(false),
     ref = React.useRef(384),
     [keyboardShortcuts8] = useKeyboardShortcuts8(keyboardShortcuts);
-  (0, MountEffectHook)(() => {
+  (0, useMountEffect)(() => {
     isWideViewport() ? setFlag(!!value) : setFlag(false);
     ref.current =
       typeof savedSidebarWidth == "number" && savedSidebarWidth > 0

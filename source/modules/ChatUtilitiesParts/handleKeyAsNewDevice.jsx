@@ -1,17 +1,15 @@
-import {
-  ChatStorageSection3,
-  getDeviceInstanceName,
-} from "../ChatUtilities.jsx";
+import { getDeviceInstanceName } from "../ChatUtilities.jsx";
 import {
   getIndividualAppBaseUrl,
   getLicenseFallbackUrl,
 } from "../state/RuntimeEnvironment.jsx";
 import { getAppStorage } from "../Storage.jsx";
+import { fetchWithTimeout } from "../ChatStorage.jsx";
 export async function handleKeyAsNewDevice({ key, asNewDevice = false }) {
   let value = asNewDevice ? null : await getAppStorage().get("INSTANCE_ID");
   try {
     let individualAppBaseUrl = getIndividualAppBaseUrl(),
-      value2 = await (0, ChatStorageSection3.q)(
+      value2 = await fetchWithTimeout(
         individualAppBaseUrl + "/api/license",
         {
           method: "POST",
@@ -35,7 +33,7 @@ export async function handleKeyAsNewDevice({ key, asNewDevice = false }) {
   } catch (error) {
     console.error("checking license failed on the first try", error);
   }
-  return await (0, ChatStorageSection3.q)(
+  return await fetchWithTimeout(
     getLicenseFallbackUrl() + "/api/license",
     {
       method: "POST",

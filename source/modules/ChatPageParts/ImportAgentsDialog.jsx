@@ -9,7 +9,7 @@ import {
   isChatFeatureEnabled,
 } from "../ChatUtilities.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import { UserCharactersHook } from "../agents/UserCharactersHook.jsx";
+import { useUserCharacters } from "../agents/UserCharactersHook.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
@@ -18,11 +18,12 @@ import * as React from "react";
 import { useRouter } from "next/router";
 import { CurrentCharacter } from "./CurrentCharacter.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { CenteredActions } from "../components/ui/CenteredActions.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { ActionButton } from "../components/ui/ActionButton.jsx";
 export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
-  let [value, callback] = UserCharactersHook(null),
+  let [value, callback] = useUserCharacters(null),
     [flag, setFlag] = React.useState(false),
     [flag2, setFlag2] = React.useState(false),
     [state, setState] = React.useState(null),
@@ -150,8 +151,7 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
     >
       <Stack padding="4">
         {flag ? (
-          <Text
-            as="h2"
+          <Heading
             scale="lg"
             className="text-center"
             my="10"
@@ -163,12 +163,12 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
             <span>
               <Trans id="JcNZht" />
             </span>
-          </Text>
+          </Heading>
         ) : null}
         {state2 ? (
-          <Text as="h2" scale="lg" tone="error" layout="center" my="10">
+          <Heading scale="lg" tone="error" layout="center" my="10">
             {state2}
-          </Text>
+          </Heading>
         ) : null}
         {state ? (
           <Stack textSize="lg" textAlign="center">
@@ -195,15 +195,8 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
                 <Trans id="SZw9tS" />
               </TextLink>
             </Stack>
-            <Stack
-              textAlign="center"
-              layout="row"
-              align="center"
-              justify="center"
-              wrapItems
-              gap="2"
-            >
-              <Button
+            <CenteredActions wrapItems gap="2">
+              <ActionButton
                 data-element-id="agents-import-use-button"
                 onClick={() =>
                   callback4({
@@ -211,40 +204,29 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
                   })
                 }
                 variant="success"
-                rounded="md"
-                weight="medium"
-                layout="inlineRow"
                 gap="2"
-                focusRing
                 scale="base"
-                padding="md"
                 disabled={flag || flag2}
               >
                 <Trans id="a_CfFR" />
-              </Button>
-              <Button
+              </ActionButton>
+              <ActionButton
                 data-element-id="agents-import-save-button"
                 onClick={() =>
                   callback4({
                     saveForLater: true,
                   })
                 }
-                variant="primary"
-                rounded="md"
-                weight="medium"
-                layout="inlineRow"
                 gap="2"
-                focusRing
                 scale="base"
-                padding="md"
                 disabled={flag || flag2}
               >
                 <SaveIcon className="w-4 h-4" />
                 <span>
                   <Trans id="n89h5a" />
                 </span>
-              </Button>
-            </Stack>
+              </ActionButton>
+            </CenteredActions>
           </Stack>
         ) : null}
       </Stack>

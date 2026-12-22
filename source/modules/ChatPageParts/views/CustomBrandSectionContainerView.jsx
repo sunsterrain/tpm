@@ -1,14 +1,11 @@
-import { Theme } from "../../Theme.jsx";
-import { Stack } from "../../components/ui/Stack.jsx";
+import { useTheme } from "../../Theme.jsx";
+import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
 import { joinClassNames } from "../../ChatUtilities.jsx";
 export function CustomBrandSectionContainerView({ hostConfig, align = "top" }) {
-  let { isDarkMode } = Theme();
+  let { isDarkMode } = useTheme();
   return (
-    <Stack
+    <CenteredRow
       data-element-id="custom-brand-section-container"
-      layout="row"
-      align="center"
-      justify="center"
       pb="6"
       px="6"
       className={joinClassNames(
@@ -24,7 +21,7 @@ export function CustomBrandSectionContainerView({ hostConfig, align = "top" }) {
         />
       ) : (
         <div>
-          <Stack layout="row" align="center" justify="center" spaceX="2">
+          <CenteredRow spaceX="2">
             <img
               src={
                 (isDarkMode && hostConfig.darkLogoURL) ||
@@ -41,7 +38,7 @@ export function CustomBrandSectionContainerView({ hostConfig, align = "top" }) {
             >
               <span>{hostConfig.brand}</span>
             </div>
-          </Stack>
+          </CenteredRow>
           <div
             data-element-id="brand-tagline"
             className="text-center my-4 font-light text-base sm:text-xl sm:my-6 text-black dark:text-white"
@@ -50,6 +47,6 @@ export function CustomBrandSectionContainerView({ hostConfig, align = "top" }) {
           </div>
         </div>
       )}
-    </Stack>
+    </CenteredRow>
   );
 }

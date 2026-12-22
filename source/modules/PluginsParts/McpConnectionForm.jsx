@@ -6,15 +6,21 @@ import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
 import "../Plugins.jsx";
 import { ImageUploader } from "../attachments/ImageUploader.jsx";
-import { uuidv4 } from "../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { Field } from "../components/ui/Field.jsx";
+import { TextAreaField } from "../components/ui/TextAreaField.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
 export function McpConnectionForm({
   onClose,
   onSubmit,
@@ -139,8 +145,8 @@ export function McpConnectionForm({
     };
   return (
     <Stack space="4" fullWidth className="max-w-xl" mx="auto">
-      <Text
-        as="h3"
+      <Heading
+        level={3}
         scale="lg"
         weight="semibold"
         className="text-gray-900 dark:text-gray-100"
@@ -153,7 +159,7 @@ export function McpConnectionForm({
           : _10({
               id: "V57Qz9",
             })}
-      </Text>
+      </Heading>
       {text ? (
         <p className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 px-4 py-3 rounded text-sm">
           {text}
@@ -165,8 +171,8 @@ export function McpConnectionForm({
         onSubmit={handleSubmit}
         space="4"
       >
-        <Stack layout="row" className="flex-row" gap="2" align="center">
-          <Stack layout="row" align="center" gap="4">
+        <Row className="flex-row" gap="2">
+          <Row gap="4">
             {src ? (
               <img
                 src={src}
@@ -195,8 +201,8 @@ export function McpConnectionForm({
                 <Trans id="t_YqKh" />
               </button>
             )}
-          </Stack>
-        </Stack>
+          </Row>
+        </Row>
         <div>
           <FieldLabel
             htmlFor="mcp-url"
@@ -260,8 +266,7 @@ export function McpConnectionForm({
           >
             <Trans id="m1x-M6" />
           </FieldLabel>
-          <Field
-            as="textarea"
+          <TextAreaField
             data-element-id="mcp-new-description-textarea"
             id="mcp-description"
             value={value3}
@@ -323,10 +328,9 @@ export function McpConnectionForm({
                 {enabled && (
                   <Stack space="2">
                     {items.map((item, index) => (
-                      <Stack
+                      <Column
                         data-element-id="mcp-new-header-item"
                         data-element-key={item.id}
-                        layout="column"
                         responsiveRow
                         gap="2"
                         className="sm:items-center"
@@ -376,9 +380,9 @@ export function McpConnectionForm({
                             <Trans id="t_YqKh" />
                           </button>
                         )}
-                      </Stack>
+                      </Column>
                     ))}
-                    <Button
+                    <LinkButton
                       data-element-id="mcp-new-header-add-button"
                       type="button"
                       onClick={() => {
@@ -397,7 +401,7 @@ export function McpConnectionForm({
                       disabled={locked}
                     >
                       <Trans id="zB4Ej1" />
-                    </Button>
+                    </LinkButton>
                   </Stack>
                 )}
               </Stack>
@@ -419,10 +423,10 @@ export function McpConnectionForm({
                   <Stack space="3">
                     {callbackURL ? (
                       <>
-                        <Text as="p" scale="sm" tone="body">
+                        <Paragraph scale="sm" tone="body">
                           <Trans id="QXR8CD" />
-                        </Text>
-                        <Stack layout="row" align="center" gap="2">
+                        </Paragraph>
+                        <Row gap="2">
                           <Text
                             scale="xs"
                             rounded="md"
@@ -434,7 +438,7 @@ export function McpConnectionForm({
                             {callbackURL}
                           </Text>
                           <CopyContentButton content={callbackURL} />
-                        </Stack>
+                        </Row>
                       </>
                     ) : null}
                     <div>
@@ -494,7 +498,7 @@ export function McpConnectionForm({
             </Stack>
           )}
         </div>
-        <Stack layout="row" justify="end" gap="3" pt="4">
+        <Row justify="end" gap="3" pt="4" align="none">
           <ThemedButton
             data-element-id="mcp-new-cancel-button"
             type="button"
@@ -522,7 +526,7 @@ export function McpConnectionForm({
               <Trans id="O7sXbf" />
             )}
           </ThemedButton>
-        </Stack>
+        </Row>
       </Stack>
     </Stack>
   );

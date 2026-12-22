@@ -16,11 +16,10 @@ import {
 } from "../ChatPage.jsx";
 import { REVIEW_SITE_BADGES } from "../ChatUtilities.jsx";
 import { StarIcon } from "../icons/ReactIconsLargeSolidPack.jsx";
-import { SpriteImage } from "../i18n/SiteLocaleHook.jsx";
+import { SpriteImage, useSiteLocale } from "../i18n/SiteLocaleHook.jsx";
 import { COMPLIANCE_BADGES } from "../state/ApplicationConstants.jsx";
 import { TeamPromotionPanel } from "../marketing/TeamPromotionPanel.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
-import { SiteLocaleHook } from "../i18n/SiteLocaleHook.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import "react/jsx-runtime";
@@ -28,8 +27,14 @@ import { OnVerifyRefreshKeyView } from "./OnVerifyRefreshKeyView.jsx";
 import { PageFooterLinkView } from "./PageFooterLinkView.jsx";
 import { MarketingLanguageSwitcherView } from "./MarketingLanguageSwitcherView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
+import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
 export function MarketingFooter({
   handleBuyLicenseKey,
   handleTryForFree,
@@ -42,7 +47,7 @@ export function MarketingFooter({
     [refreshKey, setRefreshKey] = React.useState(0),
     [flag2, setFlag2] = React.useState(false),
     { i18n, _: _ } = useLingui(),
-    { localizeHref, rememberPageLocale } = SiteLocaleHook(),
+    { localizeHref, rememberPageLocale } = useSiteLocale(),
     handleSubmit = async (event) => {
       event.preventDefault();
       if (!flag && text)
@@ -133,13 +138,7 @@ export function MarketingFooter({
                       }}
                     />
                   </h2>
-                  <Stack
-                    justify="center"
-                    className="md:justify-start"
-                    layout="row"
-                    align="center"
-                    gap="2"
-                  >
+                  <CenteredRow className="md:justify-start" gap="2">
                     <ThemedButton
                       data-element-id="page-footer-buy-license-button"
                       onClick={() => {
@@ -160,27 +159,20 @@ export function MarketingFooter({
                         <Trans id="XjMylT" />
                       </ThemedButton>
                     ) : null}
-                  </Stack>
+                  </CenteredRow>
                 </div>
-                <Stack
-                  className="md:col-span-2"
-                  layout="column"
-                  gap="2"
-                  gapLg="4"
-                >
-                  <Text
-                    as="p"
+                <Column className="md:col-span-2" gap="2" gapLg="4">
+                  <Paragraph
                     layout="start"
                     scale="sm"
                     className="text-slate-200"
                   >
                     <Trans id="1eJWrj" />
-                  </Text>
-                  <Stack
+                  </Paragraph>
+                  <WrappingRow
                     as="form"
                     data-element-id="page-footer-newsletter-form"
                     onSubmit={handleSubmit}
-                    layout="wrap"
                     gap="2"
                     align="center"
                     fullWidth
@@ -219,8 +211,8 @@ export function MarketingFooter({
                         refreshKey={refreshKey}
                       />
                     ) : null}
-                  </Stack>
-                </Stack>
+                  </WrappingRow>
+                </Column>
               </ResponsiveGrid>
               <div className="absolute top-0 -end-10 md:-top-10">
                 <img
@@ -245,12 +237,10 @@ export function MarketingFooter({
             }}
             gap={8}
           >
-            <Stack className="col-span-1" gap="6" layout="column">
-              <Stack layout="column" gap="2">
-                <Stack
+            <Column className="col-span-1" gap="6">
+              <Column gap="2">
+                <Row
                   cursor="default"
-                  layout="row"
-                  align="center"
                   gap="2"
                   px="2"
                   py="1.5"
@@ -275,23 +265,16 @@ export function MarketingFooter({
                   <span>
                     Typing<span className="text-blue-500">Mind</span>
                   </span>
-                </Stack>
-                <Text
-                  as="p"
-                  layout="start"
-                  className="text-gray-300"
-                  scale="sm"
-                >
+                </Row>
+                <Paragraph layout="start" className="text-gray-300" scale="sm">
                   <Trans id="Y5Q-jJ" />
-                </Text>
-              </Stack>
-              <Stack
+                </Paragraph>
+              </Column>
+              <Row
                 as="ul"
                 position="relative"
                 className="z-10"
-                layout="row"
                 extraClassName="flex-row"
-                align="center"
               >
                 {socialLinks.map((socialLink) => (
                   <li className="-ms-2" key={socialLink.name}>
@@ -304,11 +287,11 @@ export function MarketingFooter({
                     >
                       <socialLink.icon className="h-5 w-5" />
                     </a>
-                    <Text srOnly>{socialLink.name}</Text>
+                    <ScreenReaderText>{socialLink.name}</ScreenReaderText>
                   </li>
                 ))}
-              </Stack>
-              <Stack as="ul" layout="row" align="center" gap="2">
+              </Row>
+              <Row as="ul" gap="2">
                 {COMPLIANCE_BADGES.map((item) => (
                   <li className="h-14 w-14 aspect-square" key={item.name}>
                     <SpriteImage
@@ -318,8 +301,8 @@ export function MarketingFooter({
                     />
                   </li>
                 ))}
-              </Stack>
-              <Stack as="ul" layout="column" gap="4">
+              </Row>
+              <Column as="ul" gap="4">
                 <li>
                   <Text layout="rowStart" className="text-yellow-400">
                     {[...[, , , , ,].keys()].map((item) => (
@@ -328,10 +311,8 @@ export function MarketingFooter({
                   </Text>
                 </li>
                 {REVIEW_SITE_BADGES.map(({ name, stars, smallLogo }) => (
-                  <Stack
+                  <Row
                     as="li"
-                    layout="row"
-                    align="center"
                     gap="2"
                     textSize="sm"
                     cursor="default"
@@ -352,10 +333,10 @@ export function MarketingFooter({
                         }}
                       />
                     </p>
-                  </Stack>
+                  </Row>
                 ))}
-              </Stack>
-            </Stack>
+              </Column>
+            </Column>
             <div className="col-span-3 xl:col-span-4 columns-2 sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {PageFooterLinkView({
                 name: _({
@@ -438,25 +419,24 @@ export function MarketingFooter({
               })}
             </div>
           </ResponsiveGrid>
-          <Stack
+          <Column
             borderTop
             className="border-gray-700"
             pt="8"
             gap="2"
-            layout="column"
             extraClassName="md:flex-row"
             justify="between"
             align="center"
           >
             <MarketingLanguageSwitcherView tone="dark" anchor="top start" />
-            <Text as="p" className="text-gray-300" scale="sm">
+            <Paragraph className="text-gray-300" scale="sm">
               <Trans
                 id="M3uJX7"
                 values={{
                   currentYear: xl,
                 }}
               />
-            </Text>
+            </Paragraph>
             <a
               data-element-id="page-footer-status-link"
               target="_blank"
@@ -482,7 +462,7 @@ export function MarketingFooter({
                 <Trans id="UQbwrz" />
               </Text>
             </a>
-          </Stack>
+          </Column>
         </Stack>
       </footer>
     </>

@@ -2,7 +2,7 @@ import { JoinClassNames } from "../ui/JoinClassNames.jsx";
 import "react/jsx-runtime";
 import { Trans } from "@lingui/react";
 import "../ui/ConfirmationButton.jsx";
-import { LoadingSpinnerApi as LoadingSpinnerApiImport } from "../icons/LoadingSpinner.jsx";
+import "../icons/LoadingSpinner.jsx";
 import "../ui/MountEffectHook.jsx";
 import "react";
 import "../ui/ThemedBadge.jsx";
@@ -12,24 +12,20 @@ import "../icons/ArrowRightIcon.jsx";
 import "../icons/ChevronRightIcon.jsx";
 import "../icons/ChevronUpIcon.jsx";
 import "../icons/TrashIcon.jsx";
-import { PrefixedSelectApi as PrefixedSelectApiImport } from "../ui/PrefixedSelect.jsx";
+import "../ui/PrefixedSelect.jsx";
 import "../ui/StyledTextInput.jsx";
 import "../ui/StyledTextarea.jsx";
-import {
-  MUTED_TEXT_CLASS,
-  INLINE_LINK_CLASS,
-  LINK_BUTTON_CLASS,
-} from "../ui/AccountFormStyles.jsx";
+import { LINK_BUTTON_CLASS } from "../ui/AccountFormStyles.jsx";
+import { InlineLink } from "../components/ui/InlineLink.jsx";
+import { MutedText } from "../components/ui/MutedText.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { PlusIcon } from "../ChatStorage.jsx";
 import {
   handleEndpointVariables,
   MAX_DYNAMIC_CONTEXT_ENDPOINTS,
 } from "../plugins/DynamicContextManager.jsx";
-import { uuidv4 } from "../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { GenIcon } from "react-icons";
-var LoadingSpinnerApi = LoadingSpinnerApiImport;
-var PrefixedSelectApi = PrefixedSelectApiImport;
 let endpointMethodOptions = [
   {
     value: "GET",
@@ -73,21 +69,20 @@ function DynamicContextEndpointEditor({
   return (
     <div>
       {readOnly || !showTips ? null : (
-        <div className={MUTED_TEXT_CLASS}>
+        <MutedText>
           <Trans id="k2RpBx" />{" "}
-          <a
+          <InlineLink
             data-element-id="dynamic-context-docs-link"
             target="_blank"
             rel="noreferrer"
-            className={INLINE_LINK_CLASS}
             href={
               chatRuntimeContext?.serverHostConfig?.links?.docsDynamicContext ||
               "/guides/dynamic-context"
             }
           >
             <Trans id="cer5ho" />
-          </a>
-        </div>
+          </InlineLink>
+        </MutedText>
       )}
       <Stack space="4">
         {dynamicContextEndpoints.map((dynamicContextEndpoint) => (
@@ -157,9 +152,9 @@ function DynamicContextEndpointEditor({
               </span>
             </Button>
           ) : (
-            <div className={MUTED_TEXT_CLASS}>
+            <MutedText>
               <Trans id="hzwvwf" />
-            </div>
+            </MutedText>
           )}
         </div>
       </Stack>
@@ -318,7 +313,7 @@ function LinkIcon(props) {
     ],
   })(props);
 }
-export { PrefixedSelectApi, endpointMethodOptions, LoadingSpinnerApi };
+export { endpointMethodOptions };
 export { DynamicContextEndpointEditor };
 export {
   ChevronDownIcon,

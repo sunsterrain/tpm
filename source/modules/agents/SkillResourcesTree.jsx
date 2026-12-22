@@ -9,7 +9,10 @@ import { PluginSkillOverview } from "../plugins/PluginDetailsAndSettings.jsx";
 import * as React from "react";
 import { joinClassNames, formatBytes } from "../ChatUtilities.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
 let callback = (value) => {
   let length = value.files.length;
   for (let item of value.dirs.values()) length += callback(item);
@@ -48,10 +51,8 @@ function SkillResourcesDirItemView({ name, node, depth, expanded, onToggle }) {
 function FileDepthView({ file, depth }) {
   return (
     <li>
-      <Stack
+      <Row
         fullWidth
-        layout="row"
-        align="center"
         gap="2.5"
         textSize="sm"
         className="font-mono"
@@ -70,7 +71,7 @@ function FileDepthView({ file, depth }) {
             {formatBytes(file.size)}
           </span>
         ) : null}
-      </Stack>
+      </Row>
     </li>
   );
 }
@@ -178,9 +179,9 @@ function PluginView({ plugin }) {
       />
     </Stack>
   ) : (
-    <Text as="p" scale="sm" italic tone="soft" padding="4" layout="center">
+    <Paragraph scale="sm" italic tone="soft" padding="4" layout="center">
       <Trans id="bYVlQk" />
-    </Text>
+    </Paragraph>
   );
 }
 function SkillResourcesTree({ plugin }) {
@@ -216,7 +217,7 @@ function SkillResourcesTree({ plugin }) {
     [text, setText] = React.useState("Overview"),
     found = tabList.find((item) => item.id === text) || tabList[0];
   return (
-    <Stack layout="column" fullHeight minHeightZero>
+    <Column fullHeight minHeightZero>
       <Stack noShrink>
         <TabBar
           data-element-id="skills-detail-tab"
@@ -234,7 +235,7 @@ function SkillResourcesTree({ plugin }) {
         ) : null}
         {found.id === "Resources" ? <PluginView plugin={plugin} /> : null}
       </Stack>
-    </Stack>
+    </Column>
   );
 }
 export { SkillResourcesTree };

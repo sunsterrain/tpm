@@ -8,6 +8,7 @@ import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import "react/jsx-runtime";
 import { Text } from "../components/ui/Text.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export function AgentMemoriesPopoverView({ memories = [], showCount = false }) {
@@ -61,8 +62,7 @@ export function AgentMemoriesPopoverView({ memories = [], showCount = false }) {
           anchor="bottom"
           className="z-[60] w-[280px] rounded-xl bg-white p-2 text-sm shadow-lg ring-1 ring-slate-200 [--anchor-gap:8px] focus:outline-none dark:bg-[--main-dark-popup-color] dark:ring-white/[15%]"
         >
-          <Text
-            as="p"
+          <Paragraph
             layout="row"
             gap="1"
             px="2"
@@ -78,10 +78,9 @@ export function AgentMemoriesPopoverView({ memories = [], showCount = false }) {
             {items.length > 0 ? (
               <Text tone="faint">({items.length})</Text>
             ) : null}
-          </Text>
+          </Paragraph>
           {items.length === 0 ? (
-            <Text
-              as="p"
+            <Paragraph
               px="2"
               py="6"
               layout="center"
@@ -90,7 +89,7 @@ export function AgentMemoriesPopoverView({ memories = [], showCount = false }) {
               tone="soft"
             >
               <Trans id="bzsFGp" />
-            </Text>
+            </Paragraph>
           ) : (
             <Stack
               as="ul"

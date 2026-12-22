@@ -1,6 +1,6 @@
 import { UserFilledIcon } from "../icons/UserFilledIcon.jsx";
 import { LazyRenderContainer } from "../ui/LazyRenderContainer.jsx";
-import { DebouncedValueHook } from "../ui/DebouncedValueHook.jsx";
+import { useDebouncedState } from "../ui/DebouncedValueHook.jsx";
 import "../ChatPage.jsx";
 import { DEFAULT_FAVICON_URL } from "../state/ApplicationConstants.jsx";
 import { ModelAndProviderIcons } from "../providers/ModelAndProviderIcons.jsx";
@@ -10,15 +10,17 @@ import {
   joinClassNames,
   formatLocalizedDate,
 } from "../ChatUtilities.jsx";
-import { InstalledModelsHook } from "../providers/InstalledModelsHook.jsx";
+import { useInstalledModels } from "../providers/InstalledModelsHook.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Field } from "../components/ui/Field.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { IconButton } from "../components/ui/IconButton.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 export function ChatMinimap({
   chatTitle,
   messages,
@@ -28,11 +30,11 @@ export function ChatMinimap({
   buttonRef,
   onRegenerateTitleClicked,
 }) {
-  let { getModelInfo } = InstalledModelsHook(),
+  let { getModelInfo } = useInstalledModels(),
     divRef = React.useRef(null),
     ref = React.useRef(onClose),
     [value, setValue] = React.useState(""),
-    text = DebouncedValueHook(value, 300, "");
+    text = useDebouncedState(value, 300, "");
   React.useEffect(() => {
     ref.current = onClose;
   }, [onClose]);
@@ -177,7 +179,7 @@ export function ChatMinimap({
                 minHeight={56}
                 key={item.uuid}
               >
-                <Button
+                <IconButton
                   data-element-id="chat-minimap-message-button"
                   data-element-key={item.uuid}
                   className="text-slate-700 dark:text-slate-100 hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/20 dark:hover:bg-white/20 active:bg-slate-900/25 dark:active:bg-white/25"
@@ -186,7 +188,6 @@ export function ChatMinimap({
                   fullWidth
                   align="start"
                   layout="row"
-                  padding="iconMd"
                   scale="sm"
                   cursor="pointer"
                   truncate
@@ -197,10 +198,7 @@ export function ChatMinimap({
                   }}
                   type="button"
                 >
-                  <Stack
-                    layout="row"
-                    align="center"
-                    justify="center"
+                  <CenteredRow
                     rounded="full"
                     overflow="hidden"
                     noShrink
@@ -232,16 +230,15 @@ export function ChatMinimap({
                         }
                       />
                     )}
-                  </Stack>
-                  <Text as="p" minZero truncate className="grow">
+                  </CenteredRow>
+                  <Paragraph minZero truncate className="grow">
                     {item.highlightedContent}
-                  </Text>
+                  </Paragraph>
                   {item.updatedAt || item.createdAt ? (
-                    <Text
+                    <InlineRow
                       noShrink
                       scale="xs"
                       className="self-stretch"
-                      layout="row"
                       extraClassName="justify-center"
                       data-tooltip-id="global"
                       data-tooltip-content={formatLocalizedDate(
@@ -253,9 +250,9 @@ export function ChatMinimap({
                         new Date(item.updatedAt || item.createdAt),
                         "HH:mm",
                       )}
-                    </Text>
+                    </InlineRow>
                   ) : null}
-                </Button>
+                </IconButton>
               </LazyRenderContainer>
             ))
           )}

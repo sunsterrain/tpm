@@ -7,14 +7,14 @@ import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { MathRenderer } from "../MathRenderer.jsx";
-import { ChatRuntimeContextApi as ChatRuntimeContextApiImport } from "../chat/ChatRuntimeContext.jsx";
+import "../chat/ChatRuntimeContext.jsx";
 import "../icons/OpenPackageIcon.jsx";
 import { StackedCopyIcon } from "../icons/ClockSearchAndUtilityIcons.jsx";
 import "../icons/ShieldIcon.jsx";
 import { TableIcon } from "../icons/VideoAndSpreadsheetIcons.jsx";
 import RemarkBreaksRemarkBreaks from "remark-breaks";
 import RemarkGfmRemarkGfm from "remark-gfm";
-import { ToolboxSection6 as ToolboxSection6Import } from "../Toolbox.jsx";
+import { TOOLBOX_PLUGIN } from "../Toolbox.jsx";
 let text =
   "disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base sm:text-sm dark:placeholder:text-slate-400 px-3 py-2.5 focus:ring-blue-600 focus:ring-2 focus:ring-inset grow w-full border-none rounded-lg";
 function PluginOAuthCredentialsForm({
@@ -32,7 +32,7 @@ function PluginOAuthCredentialsForm({
     isMissing =
       !sharedOAuthConnection && (value !== clientID || value2 !== clientSecret);
   return (
-    <Stack layout="column" gap="4">
+    <Column gap="4">
       {sharedOAuthConnection ? (
         <p className="text-sm text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-white/5 rounded-xl p-4">
           <Trans id="Uq12gN" />
@@ -40,15 +40,10 @@ function PluginOAuthCredentialsForm({
       ) : null}
       <Stack space="2">
         {getCallbackURL ? (
-          <Stack layout="column" gap="2">
-            <div>
-              <FieldLabel layout="block" scale="sm" weight="medium" leading="6">
-                <Trans id="cPsPnt" />
-              </FieldLabel>
-              <MutedCaptionBlock>
-                <Trans id="0WKTdg" />
-              </MutedCaptionBlock>
-            </div>
+          <Column gap="2">
+            <FieldTitle label={<Trans id="cPsPnt" />}>
+              <Trans id="0WKTdg" />
+            </FieldTitle>
             <input
               data-element-id="plugins-oauth-credentials-redirect-url-input"
               className={text}
@@ -56,17 +51,12 @@ function PluginOAuthCredentialsForm({
               value={getCallbackURL()}
               readOnly={true}
             />
-          </Stack>
+          </Column>
         ) : null}
-        <Stack layout="column" gap="2">
-          <div>
-            <FieldLabel layout="block" scale="sm" weight="medium" leading="6">
-              <Trans id="FHJMtd" />
-            </FieldLabel>
-            <MutedCaptionBlock>
-              <Trans id="adLo0Q" />
-            </MutedCaptionBlock>
-          </div>
+        <Column gap="2">
+          <FieldTitle label={<Trans id="FHJMtd" />}>
+            <Trans id="adLo0Q" />
+          </FieldTitle>
           <input
             data-element-id="plugins-oauth-credentials-client-id-input"
             className={text}
@@ -80,16 +70,11 @@ function PluginOAuthCredentialsForm({
             value={value}
             onChange={(event) => setValue(event.target.value)}
           />
-        </Stack>
-        <Stack layout="column" gap="2">
-          <div>
-            <FieldLabel layout="block" scale="sm" weight="medium" leading="6">
-              <Trans id="EAEmSC" />
-            </FieldLabel>
-            <MutedCaptionBlock>
-              <Trans id="oKCuHn" />
-            </MutedCaptionBlock>
-          </div>
+        </Column>
+        <Column gap="2">
+          <FieldTitle label={<Trans id="EAEmSC" />}>
+            <Trans id="oKCuHn" />
+          </FieldTitle>
           <SecretInput
             data-element-id="plugins-oauth-credentials-client-secret-input"
             className={text}
@@ -100,9 +85,9 @@ function PluginOAuthCredentialsForm({
             value={value2}
             onChange={setValue2}
           />
-        </Stack>
+        </Column>
       </Stack>
-      <Stack layout="row" align="center" gap="2">
+      <Row gap="2">
         <ThemedButton
           data-element-id="plugins-oauth-credentials-save-button"
           onClick={() => {
@@ -130,11 +115,10 @@ function PluginOAuthCredentialsForm({
             <Trans id="3EbjfR" />
           </ThemedButton>
         ) : null}
-      </Stack>
-    </Stack>
+      </Row>
+    </Column>
   );
 }
-var ChatRuntimeContextApi = ChatRuntimeContextApiImport;
 let options = {
   Word: "word",
   Excel: "excel",
@@ -293,13 +277,13 @@ let documentFormatFeatures = [
 ];
 import { PluginOAuthCredentialsFormView } from "./PluginOAuthCredentialsFormParts/PluginOAuthCredentialsFormView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { FieldLabel } from "../components/ui/FieldLabel.jsx";
-import { MutedCaptionBlock } from "../components/common/MutedCaptionBlock.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { ProseBlock } from "../components/common/ProseBlock.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
-var ToolboxSection6 = ToolboxSection6Import;
+import { FieldTitle } from "../components/blocks/FieldTitle.jsx";
 function PluginOverview({ plugin }) {
-  let matches = plugin.uuid === ToolboxSection6.f.uuid,
+  let matches = plugin.uuid === TOOLBOX_PLUGIN.uuid,
     remarkPlugins = React.useMemo(
       () => [RemarkGfmRemarkGfm, RemarkBreaksRemarkBreaks],
       [],
@@ -355,6 +339,6 @@ function PluginOverview({ plugin }) {
     </div>
   );
 }
-export { ChatRuntimeContextApi, documentFormatFeatures, NameView };
+export { documentFormatFeatures, NameView };
 export { PluginOAuthCredentialsForm };
 export { PluginOverview };

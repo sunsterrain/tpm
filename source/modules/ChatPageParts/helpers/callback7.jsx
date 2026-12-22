@@ -1,11 +1,12 @@
-import { map2 } from "../../ChatPage.jsx";
-export let callback7 = ({ feedURL, fetchFeed }) => {
-  if (!map2.has(feedURL)) {
+import { pendingFeeds } from "../../ChatPage.jsx";
+let fetchFeedOnce = ({ feedURL, fetchFeed }) => {
+  if (!pendingFeeds.has(feedURL)) {
     let value = fetchFeed(feedURL).catch((error) => {
-      map2.get(feedURL) === value && map2.delete(feedURL);
+      pendingFeeds.get(feedURL) === value && pendingFeeds.delete(feedURL);
       throw error;
     });
-    map2.set(feedURL, value);
+    pendingFeeds.set(feedURL, value);
   }
-  return map2.get(feedURL);
+  return pendingFeeds.get(feedURL);
 };
+export { fetchFeedOnce };

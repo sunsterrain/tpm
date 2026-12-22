@@ -1,28 +1,14 @@
 import { ChatInfoPanel } from "./ChatFilesPanelViews/ChatInfoPanel.jsx";
 import "react/jsx-runtime";
-import * as LinguiReactPackage from "@lingui/react";
-const LinguiReactImport = {
-  T: LinguiReactPackage["I18nProvider"],
-  O: LinguiReactPackage["Trans"],
-  z: LinguiReactPackage["useLingui"],
-};
-import * as LinguiCorePackage from "@lingui/core";
-const LinguiCoreImport = {
-  f: LinguiCorePackage["i18n"],
-};
+import { useLingui } from "@lingui/react";
+import { i18n as sharedI18n } from "@lingui/core";
 import * as React from "react";
 import { toast } from "react-hot-toast";
-import * as HeadlessuiReactPackage from "@headlessui/react";
-const HeadlessuiReactImport = {
-  k: HeadlessuiReactPackage["Menu"],
-  b: HeadlessuiReactPackage["MenuButton"],
-  d: HeadlessuiReactPackage["MenuItem"],
-  e: HeadlessuiReactPackage["MenuItems"],
-};
+import "@headlessui/react";
 import "../attachments/AttachmentTypeIcon.jsx";
 import "../attachments/AttachmentBlobUrlHook.jsx";
 import "../ui/ConfirmationButton.jsx";
-import { LoadingSpinnerApi as LoadingSpinnerApiImport } from "../icons/LoadingSpinner.jsx";
+import "../icons/LoadingSpinner.jsx";
 import "../Session.jsx";
 import "../icons/CloudFilledIcon.jsx";
 import "../icons/DatabaseIcon.jsx";
@@ -33,37 +19,30 @@ import "../icons/ClockSearchAndUtilityIcons.jsx";
 import "../icons/TrashIcon.jsx";
 import "../ui/SearchInput.jsx";
 import "../attachments/FileFormatAndMimeUtilities.jsx";
-import { LocalState } from "../LocalState.jsx";
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "../ChatUtilities.jsx";
+import { createPersistedState } from "../LocalState.jsx";
+import "../ChatUtilities.jsx";
 import "../account/HostedUserProvider.jsx";
-import * as JsCookiePackage from "js-cookie";
-const JsCookieImport = {
-  f: JsCookiePackage["default"],
-};
+import "js-cookie";
 import "../i18n/SnapshotErrorTranslations.jsx";
-import { ToolboxSection3 as ToolboxSection3Import } from "../Toolbox.jsx";
+import "../Toolbox.jsx";
 import "./ChatTitleRegeneration.jsx";
-import { InstalledModelsHook } from "../providers/InstalledModelsHook.jsx";
+import { useInstalledModels } from "../providers/InstalledModelsHook.jsx";
 import "../icons/AlertCircleIcon.jsx";
 import "../icons/CloseIcon.jsx";
 import "../ui/TabBar.jsx";
 import "../ui/ConfigurableToggleSwitch.jsx";
-import { BLOCK_SOURCE } from "../ChatStorage.jsx";
-import { getBlobObjectURL } from "../ChatStorage.jsx";
-import "./AttachmentReferenceResolver.jsx";
 import {
+  BLOCK_SOURCE,
+  getBlobObjectURL,
   collectLocalBlobAttachments,
   collectSyncedBlobs,
 } from "../ChatStorage.jsx";
+import "./AttachmentReferenceResolver.jsx";
 import { getAppStorage } from "../Storage.jsx";
 import { ContextUsageCalculator } from "./ContextUsageCalculator.jsx";
 import "../providers/ModelAndProviderIcons.jsx";
 import "./ExamplesFolderLocalization.jsx";
 let ChatFilesPanelApi;
-var LinguiReact = LinguiReactImport;
-var LinguiCore = LinguiCoreImport;
-var HeadlessuiReact = HeadlessuiReactImport;
-var LoadingSpinnerApi = LoadingSpinnerApiImport;
 function ChatBubbleIcon({
   className = "",
   width = "18px",
@@ -84,8 +63,9 @@ function ChatBubbleIcon({
     </SvgIcon>
   );
 }
-var ChatUtilitiesApi = ChatUtilitiesApiImport;
-let useSyncSettingsEnabledMap = LocalState("useSyncSettingsEnabledMap");
+let useSyncSettingsEnabledMap = createPersistedState(
+  "useSyncSettingsEnabledMap",
+);
 let FILE_FILTER = {
   ALL: "all",
   MEDIA: "media",
@@ -100,17 +80,17 @@ let toTimestamp = (value) => {
   return Number.isNaN(amount) ? 0 : amount;
 };
 import "./ChatFilesPanelParts/ChatFileActions.jsx";
-var JsCookie = JsCookieImport;
-var ToolboxSection3 = ToolboxSection3Import;
 let messageFWsBTs = {
   id: "fWsBTs",
 };
 import "./ChatFilesPanelParts/ChatSnapshotsListView.jsx";
 import { StrokePath } from "../components/ui/StrokePath.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
-let callback = LocalState("useShowEstimatedCost");
-let useShowContextLengthIndicator = LocalState("useShowContextLengthIndicator");
-let useShowNextMessageContentTokens = LocalState(
+let callback = createPersistedState("useShowEstimatedCost");
+let useShowContextLengthIndicator = createPersistedState(
+  "useShowContextLengthIndicator",
+);
+let useShowNextMessageContentTokens = createPersistedState(
   "useShowNextMessageContentTokens",
 );
 let messageFWsBTs2 = {
@@ -136,8 +116,8 @@ function ChatFilesPanel({
   onViewSnapshot,
   onClose,
 }) {
-  let { i18n } = (0, LinguiReact.z)(),
-    { getModelInfo } = InstalledModelsHook(),
+  let { i18n } = useLingui(),
+    { getModelInfo } = useInstalledModels(),
     [enabled, setEnabled] = callback(false),
     [showContextLengthIndicator, setShowContextLengthIndicator] =
       useShowContextLengthIndicator(true),
@@ -157,25 +137,25 @@ function ChatFilesPanel({
     createdAt = messages.find((message) => message.role === "user")?.createdAt,
     el = [
       {
-        label: LinguiCore.f._({
+        label: sharedI18n._({
           id: "URmyfc",
         }),
         id: "about-this-chat",
       },
       {
-        label: LinguiCore.f._({
+        label: sharedI18n._({
           id: "sER-bs",
         }),
         id: "files",
       },
       {
-        label: LinguiCore.f._({
+        label: sharedI18n._({
           id: "Tz0i8g",
         }),
         id: "settings",
       },
       {
-        label: LinguiCore.f._({
+        label: sharedI18n._({
           id: "0caMy7",
         }),
         id: "history",
@@ -294,7 +274,7 @@ function ChatFilesPanel({
           } catch (error) {
             toast.error(
               i18n._(
-                LinguiCore.f._({
+                sharedI18n._({
                   id: "fCIzix",
                 }),
               ),
@@ -309,7 +289,7 @@ function ChatFilesPanel({
         if (!text)
           return void toast.error(
             i18n._(
-              LinguiCore.f._({
+              sharedI18n._({
                 id: "IQJp7q",
               }),
             ),
@@ -379,19 +359,12 @@ ChatFilesPanelApi = {
 };
 export { ChatFilesPanelApi };
 export {
-  LinguiCore,
   FILE_FILTER,
   useSyncSettingsEnabledMap,
-  ChatUtilitiesApi,
   VIEW_LIST,
   isMediaMimeType,
   toTimestamp,
-  LoadingSpinnerApi,
-  HeadlessuiReact,
   ChatBubbleIcon,
-  LinguiReact,
   VIEW_GRID,
-  JsCookie,
-  ToolboxSection3,
   messageFWsBTs,
 };

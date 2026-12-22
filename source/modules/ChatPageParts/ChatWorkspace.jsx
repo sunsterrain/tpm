@@ -26,10 +26,8 @@ import "../state/SharedEnvironment.jsx";
 import "../Account.jsx";
 import "../Localization.jsx";
 import "../Storage.jsx";
-import "../state/AsyncPriorityQueue.jsx";
 import "../attachments/PresignedResourceFetch.jsx";
 import "../attachments/SyncBlobPresigning.jsx";
-import "../state/UuidUtilities.jsx";
 import "../ChatStorage.jsx";
 import "../ChatStorage.jsx";
 import "../agents/MemoryCommandRuntime.jsx";
@@ -100,10 +98,14 @@ import { ReviewWidget } from "./ReviewWidget.jsx";
 import { MobileAppTipDismissButtonView } from "./MobileAppTipDismissButtonView.jsx";
 import { CloudUserIDHasSentFirstMessageView } from "./CloudUserIDHasSentFirstMessageView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredActions } from "../components/ui/CenteredActions.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { DialogHeading } from "../components/ui/DialogHeading.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
 import "../components/ui/TextLink.jsx";
-import "./ChatWorkspaceHandlers/chatWorkspaceHandler.jsx";
 import "./ChatWorkspaceHandlers/chatWorkspaceCallback.jsx";
 import "./ChatWorkspaceHandlers/chatWorkspaceCallback2.jsx";
 import "./ChatWorkspaceHandlers/chatWorkspaceCallback3.jsx";
@@ -261,8 +263,7 @@ export function ChatWorkspace({ fatalError = false }) {
         id: "rtir7c",
       });
     return (
-      <Stack
-        layout="column"
+      <Column
         align="center"
         justify="center"
         gap="2"
@@ -270,9 +271,9 @@ export function ChatWorkspace({ fatalError = false }) {
         className="min-h-screen bg-[#f2edeb]"
       >
         {hostConfig.externalAuthConfig?.type === "setapp" ? (
-          <Stack layout="row" align="center" justify="center" gap="2">
+          <CenteredRow gap="2">
             <img src="/assets/setapp-logo-vector.svg" className="h-48" />
-          </Stack>
+          </CenteredRow>
         ) : null}
         <div className="font-semibold text-gray-500 text-center tracking-wide">
           <span>
@@ -309,12 +310,10 @@ export function ChatWorkspace({ fatalError = false }) {
               {hostConfig.externalAuthError?.message}
             </Stack>
             {hostConfig.externalAuthError?.endpoint ? (
-              <Stack
+              <Row
                 textSize="xs"
                 weight="semibold"
                 className="tracking-wide"
-                layout="row"
-                align="center"
                 justify="start"
                 gap="2"
               >
@@ -326,7 +325,7 @@ export function ChatWorkspace({ fatalError = false }) {
                   {" ("}
                   {hostConfig.externalAuthError?.status})
                 </div>
-              </Stack>
+              </Row>
             ) : null}
             <pre className="bg-gray-200 font-mono overflow-auto max-h-[200px] text-xs p-2">
               {hostConfig.externalAuthError?.reason}
@@ -347,13 +346,12 @@ export function ChatWorkspace({ fatalError = false }) {
             <SetappReloadButton />
           </Stack>
         ) : null}
-      </Stack>
+      </Column>
     );
   }
   if (flag19)
     return (
-      <Stack
-        layout="column"
+      <Column
         align="center"
         justify="center"
         gap="4"
@@ -363,7 +361,7 @@ export function ChatWorkspace({ fatalError = false }) {
         <Stack weight="medium" textAlign="center" className="text-gray-700">
           <Trans id="F7-g6U" />
         </Stack>
-        <Button
+        <LinkButton
           data-element-id="embed-open-popup-button"
           onClick={() => {
             window.open(
@@ -372,32 +370,29 @@ export function ChatWorkspace({ fatalError = false }) {
               `width=${window.innerWidth},height=${window.innerHeight}`,
             );
           }}
-          variant="link"
           weight="medium"
           scale="sm"
           align="center"
         >
           <Trans id="EItKmT" />
-        </Button>
-        <Button
+        </LinkButton>
+        <LinkButton
           data-element-id="embed-open-tab-button"
           onClick={() => {
             window.open(window.location.href, "_blank");
           }}
-          variant="link"
           weight="medium"
           scale="sm"
           align="center"
         >
           <Trans id="3b_hU4" />
-        </Button>
-      </Stack>
+        </LinkButton>
+      </Column>
     );
   if (flag20) {
     let { protocol, hostname } = window.location;
     return (
-      <Stack
-        layout="column"
+      <Column
         align="center"
         justify="center"
         gap="4"
@@ -435,7 +430,7 @@ export function ChatWorkspace({ fatalError = false }) {
             />
           </div>
         </Stack>
-      </Stack>
+      </Column>
     );
   }
   return isMfaRequirementBannerState(hostConfig.mfaRequirement) ? (
@@ -707,21 +702,12 @@ export function ChatWorkspace({ fatalError = false }) {
             </>
           ) : (
             <>
-              <Stack
-                textSize="xl"
-                weight="semibold"
-                mb="4"
-                textAlign="center"
-                layout="row"
-                align="center"
-                justify="center"
-                gap="4"
-              >
+              <CenteredActions textSize="xl" weight="semibold" mb="4" gap="4">
                 <LoadingSpinner />
                 <span>
                   <Trans id="WG6tc6" />
                 </span>
-              </Stack>
+              </CenteredActions>
               <div>
                 <Trans
                   id="8jBuvz"
@@ -786,9 +772,9 @@ export function ChatWorkspace({ fatalError = false }) {
         showCloseButton={false}
         wide2={true}
       >
-        <Text as="h2" layout="center" scale="xl" weight="bold">
+        <DialogHeading weight="bold">
           <Trans id="faXgrj" />
-        </Text>
+        </DialogHeading>
         <ProviderSettings
           isAPIKeyOptional={hostConfig?.isAPIKeyOptional}
           onCompleted={() => {
@@ -825,23 +811,11 @@ export function ChatWorkspace({ fatalError = false }) {
         max={true}
         padding={false}
       >
-        <Stack
-          layout="column"
-          align="stretch"
-          justify="center"
-          fullWidth
-          responsiveRow
-        >
+        <Column align="stretch" justify="center" fullWidth responsiveRow>
           <div className="sm:w-1/2">
             <CloudLoginPrivacyLink />
           </div>
-          <Stack
-            className="sm:w-1/2"
-            padding="4"
-            layout="row"
-            align="center"
-            justify="center"
-          >
+          <CenteredRow className="sm:w-1/2" padding="4">
             <CloudLoginForm
               defaultEmail={licensePayload?.payload?.email}
               onLoggedIn={() => {
@@ -852,8 +826,8 @@ export function ChatWorkspace({ fatalError = false }) {
                 });
               }}
             />
-          </Stack>
-        </Stack>
+          </CenteredRow>
+        </Column>
       </AppDialog>
       {isChatFeatureEnabled("useProjectSettings", hostConfig.chatFeatures) ? (
         <ProjectSettingsDialogView

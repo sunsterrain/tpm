@@ -1,5 +1,5 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import * as React from "react";
 import {
   useGroqAPIKey,
@@ -24,14 +24,18 @@ import {
   isChatFeatureEnabled,
   uploadChatFile,
 } from "../ChatUtilities.jsx";
-import { ProviderSettingsHook } from "../providers/ProviderSettingsHook.jsx";
+import { useProviders } from "../providers/ProviderSettingsHook.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Column } from "../components/ui/Column.jsx";
 import { RedSmallNote } from "../components/common/RedSmallNote.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { ActionButton } from "../components/ui/ActionButton.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { HiddenInput } from "../components/common/HiddenInput.jsx";
 export function WhisperRecorderDownloadLinkView({
   onTextAvailable,
@@ -51,7 +55,7 @@ export function WhisperRecorderDownloadLinkView({
     ref3 = React.useRef(true),
     inputRef = React.useRef(null),
     chatRuntimeContext = useChatRuntimeContext(),
-    { getProviderSettingsByID } = ProviderSettingsHook(),
+    { getProviderSettingsByID } = useProviders(),
     [groqAPIKey] = useGroqAPIKey(),
     [whisperPrompt] = useWhisperPrompt(""),
     [groqWhisperPrompt] = useGroqWhisperPrompt(""),
@@ -69,7 +73,7 @@ export function WhisperRecorderDownloadLinkView({
       ref3.current = false;
     };
   }, []);
-  MountEffectHook(() => {
+  useMountEffect(() => {
     (async () => {
       await callback();
       startRecordOnMount && callback2();
@@ -289,14 +293,7 @@ export function WhisperRecorderDownloadLinkView({
     }
   }
   return (
-    <Stack
-      layout="column"
-      align="center"
-      justify="center"
-      gap="4"
-      fullWidth
-      padding="2"
-    >
+    <Column align="center" justify="center" gap="4" fullWidth padding="2">
       {flag2 || text ? null : flag ? (
         <div className="text-gray-500 text-lg font-light p-4">
           <Stack
@@ -354,21 +351,18 @@ export function WhisperRecorderDownloadLinkView({
         </Stack>
       )}
       {flag2 ? (
-        <Stack
+        <CenteredRow
           className="text-gray-500"
           textSize="lg"
           extraClassName="font-light"
           padding="4"
-          layout="row"
-          align="center"
-          justify="center"
           gap="2"
         >
           <LoadingSpinner />
           <span>
             <Trans id="fp5rKh" />
           </span>
-        </Stack>
+        </CenteredRow>
       ) : null}
       {text ? (
         <Stack
@@ -396,19 +390,14 @@ export function WhisperRecorderDownloadLinkView({
           </span>
         </a>
       )}
-      <Stack layout="row" align="center" justify="center" gap="2" wrapItems>
+      <CenteredRow gap="2" wrapItems>
         {flag ? (
           <>
-            <Button
+            <ActionButton
               data-element-id="whisper-recorder-finish-button"
               variant="danger"
-              rounded="md"
-              weight="medium"
-              layout="inlineRow"
               gap="2"
-              focusRing
               scale="base"
-              padding="md"
               onClick={() => {
                 callback3();
               }}
@@ -419,7 +408,7 @@ export function WhisperRecorderDownloadLinkView({
               <span>
                 <Trans id="JmZ_-d" />
               </span>
-            </Button>
+            </ActionButton>
             <Button
               data-element-id="whisper-recorder-cancel-button"
               rounded="md"
@@ -440,16 +429,10 @@ export function WhisperRecorderDownloadLinkView({
             </Button>
           </>
         ) : flag2 ? null : (
-          <Button
+          <ActionButton
             data-element-id="whisper-recorder-start-button"
-            variant="primary"
-            rounded="md"
-            weight="medium"
-            layout="inlineRow"
             gap="2"
-            focusRing
             scale="base"
-            padding="md"
             onClick={() => {
               setText("");
               setHref(null);
@@ -468,18 +451,17 @@ export function WhisperRecorderDownloadLinkView({
                     id: "w80YWM",
                   })}
             </span>
-          </Button>
+          </ActionButton>
         )}
-      </Stack>
+      </CenteredRow>
       {!flag2 && !flag && (
         <div>
           <Trans
             id="mp5yqd"
             components={{
               0: (
-                <Button
+                <LinkButton
                   data-element-id="whisper-recorder-upload-button"
-                  variant="link"
                   cursor="pointer"
                   disabledCursor
                   className="disabled:no-underline"
@@ -509,6 +491,6 @@ export function WhisperRecorderDownloadLinkView({
           />
         </div>
       )}
-    </Stack>
+    </Column>
   );
 }

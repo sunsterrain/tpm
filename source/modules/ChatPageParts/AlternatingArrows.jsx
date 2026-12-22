@@ -3,8 +3,9 @@ import { ChevronLeftIcon } from "../icons/ChevronLeftIcon.jsx";
 import * as React from "react";
 import "../ChatPage.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
 export const AlternatingArrows = () => {
   let [text, setText] = React.useState("left");
   React.useEffect(() => {
@@ -14,17 +15,9 @@ export const AlternatingArrows = () => {
     return () => clearInterval(setIntervalResult);
   }, []);
   return (
-    <Stack
-      fullWidth
-      fullHeight
-      padding="6"
-      layout="row"
-      align="center"
-      justify="center"
-    >
+    <CenteredRow fullWidth fullHeight padding="6">
       <Text flex className="flex-col" gap="2" fullWidth>
-        <Text
-          layout="row"
+        <InlineRow
           gap="2"
           padding="3"
           className={joinClassNames(
@@ -58,9 +51,8 @@ export const AlternatingArrows = () => {
               )}
             />
           </Text>
-        </Text>
-        <Text
-          layout="row"
+        </InlineRow>
+        <InlineRow
           gap="1"
           className="text-slate-900 text-start"
           scale="sm"
@@ -90,7 +82,7 @@ export const AlternatingArrows = () => {
           >
             <ChevronRightIcon className="w-4 h-4" />
           </Text>
-        </Text>
+        </InlineRow>
         <Text
           mt="2"
           padding="3"
@@ -138,6 +130,6 @@ export const AlternatingArrows = () => {
           </Text>
         </Text>
       </Text>
-    </Stack>
+    </CenteredRow>
   );
 };

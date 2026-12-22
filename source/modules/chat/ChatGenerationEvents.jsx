@@ -1,4 +1,4 @@
-import { EventEmitter } from "../state/EventEmitterAdapter.jsx";
+import EventEmitter from "eventemitter3";
 let eventEmitter = new EventEmitter(),
   set = new Set(),
   flag = false;

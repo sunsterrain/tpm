@@ -10,9 +10,10 @@ import { AppDialog } from "../Dialog.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import "react/jsx-runtime";
-import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { CenteredActions } from "../components/ui/CenteredActions.jsx";
+import { ActionButton } from "../components/ui/ActionButton.jsx";
+import { CenteredTitle } from "../components/blocks/CenteredTitle.jsx";
 export function InitialContextErrorDialogView({
   findCharacterByID,
   userCharactersLoaded,
@@ -116,48 +117,26 @@ export function InitialContextErrorDialogView({
         showCloseButton={false}
         wide={true}
       >
-        <Text
-          as="h2"
-          className="text-center"
-          scale="xl"
-          weight="bold"
-          layout="row"
-          extraClassName="justify-center space-x-2"
-        >
-          <span>
-            <Trans id="O7Pt9v" />
-          </span>
-        </Text>
+        <CenteredTitle>
+          <Trans id="O7Pt9v" />
+        </CenteredTitle>
         <Stack my="2" textAlign="center" textSize="sm">
           <Trans id="W4JNTJ" />
         </Stack>
-        <Stack
-          mt="6"
-          textAlign="center"
-          gap="2"
-          layout="row"
-          align="center"
-          justify="center"
-        >
-          <Button
+        <CenteredActions mt="6" gap="2">
+          <ActionButton
             data-element-id="initial-context-error-close-button"
             onClick={() => setIsOpen(false)}
             variant="primaryFlat"
-            rounded="md"
-            weight="medium"
-            layout="inlineRow"
             gap="space1"
-            focusRing
-            scale="sm"
-            padding="md"
             border
             className="border-transparent shadow-sm focus:ring-blue-500 disabled:bg-gray-500"
           >
             <span>
               <Trans id="76gPWk" />
             </span>
-          </Button>
-        </Stack>
+          </ActionButton>
+        </CenteredActions>
       </AppDialog>
     </>
   );

@@ -3,9 +3,10 @@ import "../ChatPage.jsx";
 import { SpriteImage } from "../i18n/SiteLocaleHook.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
-import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
 import { RoundAvatar } from "../components/common/RoundAvatar.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { PulsingHint } from "../components/common/PulsingHint.jsx";
 export const DeepResearchDemo = () => {
   let [state, setState] = React.useState(new Set()),
@@ -35,12 +36,11 @@ export const DeepResearchDemo = () => {
         : "invisible max-h-0 translate-y-2 overflow-hidden",
     );
   return (
-    <Stack
+    <Column
       cursor="default"
       fullWidth
       fullHeight
       padding="6"
-      layout="column"
       gap="3"
       justify="center"
     >
@@ -98,7 +98,7 @@ export const DeepResearchDemo = () => {
               src="https://custom.typingmind.com/assets/models/openrouterai.png"
             />
           </span>
-          <Text layout="row" gap="1">
+          <InlineRow gap="1">
             <Text
               className="w-5 h-5"
               block
@@ -120,7 +120,7 @@ export const DeepResearchDemo = () => {
                 }}
               />
             </Text>
-          </Text>
+          </InlineRow>
         </span>
         <span className={callback(4, "ms-8")}>
           <Trans id="lPYh4j" />
@@ -196,6 +196,6 @@ export const DeepResearchDemo = () => {
           </Text>
         </span>
       </Text>
-    </Stack>
+    </Column>
   );
 };

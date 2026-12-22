@@ -1,4 +1,4 @@
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import * as React from "react";
 import { useVoiceLanguage2, VoiceLanguageSelectView } from "../Recording.jsx";
 import {
@@ -11,7 +11,9 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { ActionButton } from "../components/ui/ActionButton.jsx";
 export function VoiceRecordingIconIndicatorView({
   startRecordOnMount,
   onCancel,
@@ -81,7 +83,7 @@ export function VoiceRecordingIconIndicatorView({
       };
     } else setFlag2(true);
   }, [voiceLanguage2]);
-  MountEffectHook(() => {
+  useMountEffect(() => {
     startRecordOnMount && handleClick();
     return () => {
       callback(true);
@@ -151,19 +153,14 @@ export function VoiceRecordingIconIndicatorView({
               )}
             </div>
           ) : null}
-          <Stack layout="row" align="center" justify="center" gap="2">
+          <CenteredRow gap="2">
             {flag ? (
               <>
-                <Button
+                <ActionButton
                   data-element-id="finish-voice-record-button"
                   variant="danger"
-                  rounded="md"
-                  weight="medium"
-                  layout="inlineRow"
                   gap="2"
-                  focusRing
                   scale="base"
-                  padding="md"
                   onClick={() => {
                     callback(false);
                   }}
@@ -174,7 +171,7 @@ export function VoiceRecordingIconIndicatorView({
                   <span>
                     <Trans id="JmZ_-d" />
                   </span>
-                </Button>
+                </ActionButton>
                 <Button
                   data-element-id="cancel-voice-record-button"
                   rounded="md"
@@ -196,17 +193,11 @@ export function VoiceRecordingIconIndicatorView({
               </>
             ) : (
               <Stack textAlign="center" my="2">
-                <Button
+                <ActionButton
                   data-element-id="voice-recorder-start-button"
                   onClick={handleClick}
-                  variant="primary"
-                  rounded="md"
-                  weight="medium"
-                  layout="inlineRow"
                   gap="2"
-                  focusRing
                   scale="base"
-                  padding="md"
                   autoFocus={true}
                   data-autofocus={true}
                 >
@@ -214,10 +205,10 @@ export function VoiceRecordingIconIndicatorView({
                   <span>
                     <Trans id="w80YWM" />
                   </span>
-                </Button>
+                </ActionButton>
               </Stack>
             )}
-          </Stack>
+          </CenteredRow>
         </div>
       )}
     </div>

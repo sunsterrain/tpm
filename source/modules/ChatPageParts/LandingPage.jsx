@@ -18,10 +18,9 @@ import {
 } from "../ChatPage.jsx";
 import { SmallCloseIcon } from "../icons/ReactIconsFiveGlyphPack.jsx";
 import { WidgetsIcon } from "../icons/CloudOffAndGridIcons.jsx";
-import { SpriteImage } from "../i18n/SiteLocaleHook.jsx";
+import { SpriteImage, useSiteLocale } from "../i18n/SiteLocaleHook.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { trackVercelEvent } from "../Account.jsx";
-import { SiteLocaleHook } from "../i18n/SiteLocaleHook.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import {
   Transition,
@@ -49,12 +48,18 @@ import { WebSearchDemo } from "./WebSearchDemo.jsx";
 import { TestimonialsCarousel } from "./TestimonialsCarousel.jsx";
 import { MarketingFooter } from "./MarketingFooter.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { GradientDot } from "../components/common/GradientDot.jsx";
 import { BottomBannerImage } from "../components/common/BottomBannerImage.jsx";
 import { ContainerBox } from "../components/ui/ContainerBox.jsx";
+import { GradientDotBadge } from "../components/blocks/GradientDotBadge.jsx";
 export function LandingPage({
   open,
   setOpen,
@@ -70,7 +75,7 @@ export function LandingPage({
   ctaText,
 }) {
   let { _: _ } = useLingui(),
-    { localizeHref } = SiteLocaleHook(),
+    { localizeHref } = useSiteLocale(),
     helper = () => {
       trackVercelEvent("landing-get-lifetime-license-clicked");
       setOpenBuy(true);
@@ -90,8 +95,7 @@ export function LandingPage({
           columns="1"
           className={joinClassNames(className)}
         >
-          <Stack
-            layout="column"
+          <Column
             gapY="2"
             className={joinClassNames(
               showImageFirst ? "sm:order-2" : "sm:order-1",
@@ -174,7 +178,7 @@ export function LandingPage({
                 )}
               </Stack>
             ))}
-          </Stack>
+          </Column>
           <div
             className={joinClassNames(
               showImageFirst ? "sm:order-1" : "sm:order-2",
@@ -213,7 +217,7 @@ export function LandingPage({
             ))}
           </div>
         </Stack>
-        <Stack layout="row" align="center" justify="center" mx="auto" fullWidth>
+        <CenteredRow mx="auto" fullWidth>
           <ThemedButton
             data-element-id="landing-buy-license-button"
             data-element-key="feature-showcase"
@@ -226,7 +230,7 @@ export function LandingPage({
               })}
             <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
           </ThemedButton>
-        </Stack>
+        </CenteredRow>
       </Stack>
     );
   }
@@ -247,14 +251,13 @@ export function LandingPage({
         extraClassName="text-white"
         overflow="hidden"
       >
-        <Text
-          as="h2"
+        <Heading
           layout="center"
           className="text-4xl sm:text-5xl"
           weight="semibold"
         >
           <Trans id="hN9FU1" />
-        </Text>
+        </Heading>
         <Stack
           style={{
             scrollbarWidth: "thin",
@@ -267,9 +270,8 @@ export function LandingPage({
         >
           <ul className="mx-auto w-[1600px] @[970px]:max-w-[950px] columns-6 @[970px]:columns-3 cursor-default">
             {featureGroups.map((featureGroup, index) => (
-              <Stack
+              <Row
                 as="li"
-                layout="row"
                 align="start"
                 mb="1"
                 className={joinClassNames(
@@ -286,7 +288,7 @@ export function LandingPage({
                 key={index}
               >
                 {i18n._(featureGroup.name)}
-              </Stack>
+              </Row>
             ))}
           </ul>
         </Stack>
@@ -360,13 +362,12 @@ export function LandingPage({
             </Stack>
           </Stack>
           <div className="relative sm:mx-auto rounded-t-2xl sm:rounded-t-[45px]">
-            <Stack
+            <Column
               px="4"
               pxSm="6"
               pxLg="8"
               pt="4"
               mx="auto"
-              layout="column"
               gapY="6"
               gapYSm="10"
             >
@@ -440,8 +441,7 @@ export function LandingPage({
                   </Button>
                 ) : null}
               </ResponsiveGrid>
-              <Stack
-                layout="column"
+              <Column
                 align="center"
                 justify="center"
                 gap="2"
@@ -458,23 +458,18 @@ export function LandingPage({
                     })}
                   />
                 </div>
-                <Text
-                  as="p"
-                  scale="sm"
-                  className="text-slate-600"
-                  layout="start"
-                >
+                <Paragraph scale="sm" className="text-slate-600" layout="start">
                   <Trans
                     id="POlfVr"
                     components={{
                       0: <b className="text-slate-900" />,
                     }}
                   />
-                </Text>
-              </Stack>
+                </Paragraph>
+              </Column>
               <IncludeDarkModeView />
               <GradientBackdrop />
-            </Stack>
+            </Column>
           </div>
           <LandingSectionSpacer />
         </>
@@ -493,26 +488,20 @@ export function LandingPage({
         spaceSm="16"
         extraClassName="text-white"
       >
-        <Stack
-          space="3"
-          mx="auto"
-          className="max-w-2xl"
-          layout="column"
-          gap="1"
-        >
-          <Text
-            as="h3"
+        <Column space="3" mx="auto" className="max-w-2xl" gap="1">
+          <Heading
+            level={3}
             scale="xl2"
             className="sm:text-3xl"
             weight="semibold"
             layout="center"
           >
             <Trans id="EWYcuO" />
-          </Text>
-          <Text as="p" scale="sm" className="text-slate-100">
+          </Heading>
+          <Paragraph scale="sm" className="text-slate-100">
             <Trans id="qjExl5" />
-          </Text>
-        </Stack>
+          </Paragraph>
+        </Column>
         <ResponsiveGrid
           columns={{
             base: 2,
@@ -523,13 +512,7 @@ export function LandingPage({
           mx="auto"
         >
           {landingCustomerLogos.map((landingCustomerLogo, index) => (
-            <Stack
-              layout="row"
-              align="center"
-              justify="center"
-              className="-m-2 md:-m-4"
-              key={index}
-            >
+            <CenteredRow className="-m-2 md:-m-4" key={index}>
               <div className="w-24 sm:w-28 grayscale aspect-square">
                 <SpriteImage
                   src={landingCustomerLogo.src}
@@ -537,7 +520,7 @@ export function LandingPage({
                   className="block w-24 sm:w-28 aspect-square"
                 />
               </div>
-            </Stack>
+            </CenteredRow>
           ))}
         </ResponsiveGrid>
         <ThemedButton
@@ -563,23 +546,10 @@ export function LandingPage({
         space="10"
         spaceSm="16"
       >
-        <Stack gap="4" layout="column" align="center" justify="center">
-          <Stack
-            fitWidth
-            layout="row"
-            align="center"
-            justify="center"
-            gap="2"
-            px="3"
-            py="1"
-            rounded="full"
-            className="ring-1 ring-slate-300"
-            textSize="sm"
-            weight="medium"
-          >
-            <GradientDot />
+        <Column gap="4" align="center" justify="center">
+          <GradientDotBadge>
             <Trans id="I-dkiT" />
-          </Stack>
+          </GradientDotBadge>
           <h2 className="text-4xl sm:text-6xl font-semibold">
             <Trans
               id="z2hWhS"
@@ -598,10 +568,10 @@ export function LandingPage({
               }}
             />
           </h2>
-          <Text as="p" className="text-slate-700" scale="base">
+          <Paragraph className="text-slate-700" scale="base">
             <Trans id="CtE3I_" />
-          </Text>
-        </Stack>
+          </Paragraph>
+        </Column>
         <FeatureGrid className="@[1000px]:auto-rows-[7.2rem] !gap-6">
           <ContentSectionClassNameTitleSectionClassNameView
             title={_({
@@ -844,12 +814,9 @@ export function LandingPage({
       <LandingTrustpilotReviewLink m={_} p={helper} ctaText={ctaText} />
       <LandingSectionSpacer />
       <Stack px="4" pxSm="6" pxLg="8" mx="auto" space="8">
-        <Stack
+        <CenteredRow
           mx="auto"
           fitWidth
-          layout="row"
-          align="center"
-          justify="center"
           gap="2"
           px="3"
           py="1"
@@ -860,7 +827,7 @@ export function LandingPage({
         >
           <GradientDot />
           <Trans id="qbgW-C" />
-        </Stack>
+        </CenteredRow>
         <_Viewf
           title={
             <>
@@ -951,16 +918,13 @@ export function LandingPage({
             }}
           />
         </h2>
-        <Stack
+        <CenteredRow
           px="4"
           pxSm="6"
           pxLg="8"
           fullWidth
           className="max-w-none xl:max-w-5xl"
           mx="auto"
-          layout="row"
-          align="center"
-          justify="center"
         >
           <ResponsiveGrid
             as="ul"
@@ -1009,16 +973,16 @@ export function LandingPage({
                 icon: ShareIcon,
               },
             ].map((item, index) => (
-              <Stack
+              <Row
                 as="li"
                 textAlign="start"
                 className="md:text-center"
-                layout="row"
                 extraClassName="md:items-center md:justify-center"
                 gap="2"
                 textSize="sm"
                 weight="medium"
                 key={index}
+                align="none"
               >
                 <item.icon className="text-blue-600 w-4 h-4 shrink-0 md:w-5 md:h-5" />
                 <Text className="sm:block" hidden>
@@ -1027,10 +991,10 @@ export function LandingPage({
                 <Text block className="sm:hidden">
                   {item.shorterText}
                 </Text>
-              </Stack>
+              </Row>
             ))}
           </ResponsiveGrid>
-        </Stack>
+        </CenteredRow>
         <WebSearchDemo />
         <ThemedButton
           data-element-id="landing-buy-license-button"
@@ -1064,25 +1028,11 @@ export function LandingPage({
             sm: 16,
           }}
         >
-          <Stack gap="4" layout="column">
-            <Stack
-              fitWidth
-              layout="row"
-              align="center"
-              justify="center"
-              gap="2"
-              px="3"
-              py="1"
-              rounded="full"
-              className="ring-1 ring-slate-300"
-              textSize="sm"
-              weight="medium"
-            >
-              <GradientDot />
+          <Column gap="4">
+            <GradientDotBadge>
               <Trans id="nKiOIS" />
-            </Stack>
-            <Text
-              as="h2"
+            </GradientDotBadge>
+            <Heading
               layout="start"
               className="text-5xl sm:text-6xl"
               weight="semibold"
@@ -1093,7 +1043,7 @@ export function LandingPage({
                   0: <Text inlineBlock />,
                 }}
               />
-            </Text>
+            </Heading>
             <div className="ms-8 @[860px]:block hidden w-[300px] aspect-square">
               <img
                 loading="lazy"
@@ -1101,8 +1051,8 @@ export function LandingPage({
                 src="/assets/landing-page/McnjaoL.webp"
               />
             </div>
-          </Stack>
-          <Stack layout="column" gap="8" mtAt860="16">
+          </Column>
+          <Column gap="8" mtAt860="16">
             {[
               {
                 title: _({
@@ -1132,15 +1082,15 @@ export function LandingPage({
                 }),
               },
             ].map((item, index) => (
-              <Stack textAlign="start" layout="column" gap="1" key={index}>
+              <Column textAlign="start" gap="1" key={index}>
                 <item.icon className="text-slate-500 w-5 h-5 shrink-0" />
                 <h5 className="text-2xl sm:text-3xl font-medium">
                   {item.title}
                 </h5>
                 <p className="text-slate-600">{item.description}</p>
-              </Stack>
+              </Column>
             ))}
-          </Stack>
+          </Column>
         </ResponsiveGrid>
         <ThemedButton
           data-element-id="landing-buy-license-button"
@@ -1165,23 +1115,10 @@ export function LandingPage({
         space="10"
         className="max-w-6xl"
       >
-        <Stack textAlign="start" gap="4" layout="column">
-          <Stack
-            fitWidth
-            layout="row"
-            align="center"
-            justify="center"
-            gap="2"
-            px="3"
-            py="1"
-            rounded="full"
-            className="ring-1 ring-slate-300"
-            textSize="sm"
-            weight="medium"
-          >
-            <GradientDot />
+        <Column textAlign="start" gap="4">
+          <GradientDotBadge>
             <Trans id="VUZDlr" />
-          </Stack>
+          </GradientDotBadge>
           <ResponsiveGrid
             columns={{
               base: 1,
@@ -1198,13 +1135,13 @@ export function LandingPage({
               <h2 className="text-5xl sm:text-6xl font-semibold">
                 <Trans id="43OfE5" />
               </h2>
-              <Text as="p" className="text-slate-700" scale="base">
+              <Paragraph className="text-slate-700" scale="base">
                 <Trans id="xigP7E" />
-              </Text>
+              </Paragraph>
             </Stack>
             <IncludeDarkModeView size="small" />
           </ResponsiveGrid>
-        </Stack>
+        </Column>
         <TestimonialsCarousel />
         <ThemedButton
           data-element-id="landing-buy-license-button"
@@ -1250,9 +1187,8 @@ export function LandingPage({
             <div className="fixed inset-0 bg-black bg-opacity-60 transition-opacity" />
           </TransitionChild>
           <ContainerBox className="antialiased fixed inset-0">
-            <Stack
+            <Row
               className="text-slate-900"
-              layout="row"
               align="end"
               justify="center"
               textAlign="center"
@@ -1292,7 +1228,7 @@ export function LandingPage({
                   </ScrollAreaScrollbar>
                 </Root>
               </TransitionChild>
-            </Stack>
+            </Row>
           </ContainerBox>
         </Dialog>
       </Transition>

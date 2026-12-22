@@ -8,11 +8,12 @@ import { Trans } from "@lingui/react";
 import { RadioGroup, Radio } from "@headlessui/react";
 import * as React from "react";
 import { Text } from "../components/ui/Text.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { BulletList } from "../components/common/BulletList.jsx";
 import { RedStrong } from "../components/common/RedStrong.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { ActionButton } from "../components/ui/ActionButton.jsx";
 export function DataModeSelection({
   licensePayload,
   savedLicenseKey,
@@ -96,9 +97,9 @@ export function DataModeSelection({
                     {item.icon()}
                     <span>{item.title}</span>
                   </Text>
-                  <Text mt="1" layout="row" scale="sm" tone="captionGray">
+                  <InlineRow mt="1" scale="sm" tone="captionGray">
                     {item.description}
-                  </Text>
+                  </InlineRow>
                   {item.recommended ? (
                     <Text
                       scale="xs"
@@ -279,28 +280,21 @@ export function DataModeSelection({
             </FieldLabel>
           </Stack>
           <Stack my="2" textAlign="center">
-            <Button
+            <ActionButton
               data-element-id="data-mode-local-confirm-button"
               onClick={() => {
                 callback();
                 onLocalOnlyModeConfirmed();
               }}
               type="submit"
-              variant="primary"
-              rounded="md"
-              weight="medium"
-              layout="inlineRow"
               gap="2"
-              focusRing
-              scale="sm"
-              padding="md"
               disabled={!isChecked}
             >
               {flag ? <LoadingSpinner /> : "→"}
               <span>
                 <Trans id="xGVfLh" />
               </span>
-            </Button>
+            </ActionButton>
           </Stack>
         </Stack>
       ) : (

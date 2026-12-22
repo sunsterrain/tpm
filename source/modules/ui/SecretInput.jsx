@@ -4,11 +4,11 @@ import { TrashIcon } from "../icons/TrashIcon.jsx";
 import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import { ToolboxApi as ToolboxApiImport } from "../Toolbox.jsx";
+import { isMaskedSecret, getMaskedSecretSuffix } from "../Toolbox.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
-var ToolboxApi = ToolboxApiImport;
 let text =
     "-my-1 p-1 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 disabled:opacity-50",
   text2 =
@@ -26,7 +26,7 @@ export function SecretInput({
   let { _: _ } = useLingui(),
     [flag, setFlag] = React.useState(false),
     [state, setState] = React.useState(null),
-    value2 = (0, ToolboxApi.v)(value),
+    value2 = isMaskedSecret(value),
     autoFocus = state !== null && state.lastSentValue === value,
     matches = type === "password" && !!value && !value2;
   return value2 && !autoFocus ? (
@@ -38,7 +38,7 @@ export function SecretInput({
       className={joinClassNames(className)}
     >
       <Text className="grow" truncate>
-        ••••••••{(0, ToolboxApi.a)(value)}
+        ••••••••{getMaskedSecretSuffix(value)}
       </Text>
       <button
         data-element-id="secret-input-change-button"
@@ -108,13 +108,7 @@ export function SecretInput({
           })(event.target.value)
         }
       />
-      <Stack
-        position="absolute"
-        className="inset-y-0 end-4"
-        layout="row"
-        align="center"
-        gap="2"
-      >
+      <Row position="absolute" className="inset-y-0 end-4" gap="2">
         {matches ? (
           <button
             data-element-id="secret-input-reveal-button"
@@ -153,7 +147,7 @@ export function SecretInput({
             <Trans id="dEgA5A" />
           </button>
         ) : null}
-      </Stack>
+      </Row>
     </Stack>
   );
 }

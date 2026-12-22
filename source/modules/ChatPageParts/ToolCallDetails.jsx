@@ -1,7 +1,7 @@
 import { CopyContentButton } from "../ui/CopyContentButton.jsx";
 import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { AlertCircleIcon } from "../icons/AlertCircleIcon.jsx";
-import { ToolboxSection6 } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
 import { BlockView } from "../MessageContent.jsx";
 import { PluginIcon } from "../plugins/PluginIcon.jsx";
 import { ATTACHMENT_REF_TYPE } from "../chat/AttachmentReferenceResolver.jsx";
@@ -15,7 +15,15 @@ import { useLingui, Trans } from "@lingui/react";
 import "react/jsx-runtime";
 import { InputLanguageView } from "./InputLanguageView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
+import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
+import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
+import { TOOLBOX_PLUGIN } from "../Toolbox.jsx";
 export function ToolCallDetails({
   toolCall,
   lookupPluginByCallParam,
@@ -56,7 +64,7 @@ export function ToolCallDetails({
     arguments2 = toolCall.function?.arguments || "{}",
     input = tryParseJson(arguments2),
     language =
-      plugin?.uuid === ToolboxSection6.f.uuid
+      plugin?.uuid === TOOLBOX_PLUGIN.uuid
         ? {
             toolbox_run_js: "javascript",
             toolbox_run_python: "python",
@@ -85,11 +93,11 @@ export function ToolCallDetails({
       "p-4 text-xs leading-relaxed font-mono whitespace-pre-wrap break-words max-h-64 overflow-auto bg-gray-50 dark:bg-gray-900/50";
   return (
     <Stack space="5" minZero>
-      <Stack as="header" layout="wrap" align="center" gapX="4" gapY="2">
-        <Stack layout="row" minZero grow align="center" gap="3">
-          <Text tone="soft" layout="row" noShrink>
+      <WrappingRow as="header" align="center" gapX="4" gapY="2">
+        <Row minZero grow gap="3">
+          <InlineRow tone="soft" noShrink>
             <PluginIcon size="medium" plugin={plugin} />
-          </Text>
+          </InlineRow>
           <Stack minZero>
             <h3 className="break-words text-base leading-5 font-medium text-gray-900 dark:text-white">
               {plugin?.title ||
@@ -104,7 +112,7 @@ export function ToolCallDetails({
               </code>
             ) : null}
           </Stack>
-        </Stack>
+        </Row>
         <Text
           scale="xs"
           layout="inlineFlex"
@@ -137,16 +145,16 @@ export function ToolCallDetails({
                   id: "ZBRgS8",
                 })}
               >
-                <Text srOnly>
+                <ScreenReaderText>
                   <Trans id="ZBRgS8" />
                   {":"}{" "}
-                </Text>
+                </ScreenReaderText>
                 {value3}s
               </Text>
             </>
           ) : null}
         </Text>
-      </Stack>
+      </WrappingRow>
       <section
         className={text}
         aria-label={_10({
@@ -154,9 +162,9 @@ export function ToolCallDetails({
         })}
       >
         <div className={text2}>
-          <Text as="h4" scale="sm" weight="medium">
+          <Heading level={4} scale="sm" weight="medium">
             <Trans id="XU5AOg" />
-          </Text>
+          </Heading>
           <CopyContentButton
             data-element-id="tool-call-input-copy-button"
             content={content}
@@ -176,9 +184,9 @@ export function ToolCallDetails({
           })}
         >
           <div className={text2}>
-            <Text as="h4" scale="sm" weight="medium">
+            <Heading level={4} scale="sm" weight="medium">
               <Trans id="gh06VD" />
-            </Text>
+            </Heading>
             {_ ? (
               <CopyContentButton
                 data-element-id="tool-call-output-copy-button"
@@ -190,9 +198,9 @@ export function ToolCallDetails({
             ? (value = <Trans id="bj7dDK" />)
             : toolResultMessage || (value = <Trans id="Du-Agp" />),
           value) ? (
-            <Text as="p" px="4" py="4" scale="xs" tone="grayMuted">
+            <Paragraph px="4" py="4" scale="xs" tone="grayMuted">
               {value}
-            </Text>
+            </Paragraph>
           ) : matches3 ? (
             <Stack padding="4" space="3" className="max-h-80" overflow="auto">
               {items.map((item) => (
@@ -208,9 +216,9 @@ export function ToolCallDetails({
           ) : messageText ? (
             <pre className={text3}>{callback(messageText)}</pre>
           ) : (
-            <Text as="p" padding="4" scale="xs" tone="captionGray">
+            <Paragraph padding="4" scale="xs" tone="captionGray">
               <Trans id="3wtgHN" />
-            </Text>
+            </Paragraph>
           )}
         </section>
       ) : null}
@@ -225,18 +233,15 @@ export function ToolCallDetails({
             id: "SlfejT",
           })}
         >
-          <Stack
-            layout="row"
-            align="center"
-            justify="between"
+          <SplitRow
             gap="3"
             px="4"
             py="2"
             borderBottom
             className="border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/30"
           >
-            <Text
-              as="h4"
+            <Heading
+              level={4}
               layout="row"
               gap="2"
               scale="sm"
@@ -245,12 +250,12 @@ export function ToolCallDetails({
             >
               <AlertCircleIcon className="w-4 h-4" />
               <Trans id="SlfejT" />
-            </Text>
+            </Heading>
             <CopyContentButton
               data-element-id="tool-call-error-copy-button"
               content={content2}
             />
-          </Stack>
+          </SplitRow>
           <pre className={`${text3} text-red-700 dark:text-red-300`}>
             {content2}
           </pre>

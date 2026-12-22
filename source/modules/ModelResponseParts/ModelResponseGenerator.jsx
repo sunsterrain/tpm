@@ -1,11 +1,8 @@
 import {
   DynamicContextManager,
-  ChatUtilitiesSection1Binding2,
-  UuidUtilitiesApiBinding2,
   PluginAuthRequiredError,
   PluginMCPConnectionError,
   INTERNAL_MESSAGES_ADDED,
-  PluginVariableInterpolationApiBinding2,
 } from "../ModelResponse.jsx";
 import "../attachments/TextRangeExtractor.jsx";
 import "../attachments/FileFormatAndMimeUtilities.jsx";
@@ -17,27 +14,21 @@ import "../state/PublicNetworkAddressValidation.jsx";
 import { resolveVariableDefaults } from "../Toolbox.jsx";
 import { handleMessagesGetAttachmentsByIDs } from "../chat/AttachmentReferenceResolver.jsx";
 import "../attachments/AttachmentContentBuilders.jsx";
-import "../Toolbox.jsx";
-import "../Toolbox.jsx";
-import "../Toolbox.jsx";
-import "../ToolboxPayloads.jsx";
-import "../ToolboxPayloads.jsx";
 import "../attachments/AttachmentCommandRuntime.jsx";
-import { getPluginFunctions } from "../ChatStorage.jsx";
+import { getPluginFunctions, BLOCK_SOURCE } from "../ChatStorage.jsx";
 import "../providers/UsageLimitUtilities.jsx";
 import { McpConnectorClient } from "../plugins/McpConnectorClient.jsx";
 import "../providers/GeminiRequestAdapter.jsx";
-import "../providers/GeminiRequestAdapter.jsx";
 import "../chat/SystemInstructionBuilder.jsx";
 import "../plugins/AttachmentParameterUtilities.jsx";
-import { BLOCK_SOURCE } from "../ChatStorage.jsx";
-import "../agents/MemoryCommandRuntime.jsx";
-import { handleGetMemoriesByEntityScopes } from "../agents/MemoryCommandRuntime.jsx";
+import {
+  handleGetMemoriesByEntityScopes,
+  MEMORY_PLUGIN_UUID,
+} from "../agents/MemoryCommandRuntime.jsx";
 import {
   appendTextToMessage,
   getOutputCustomInstructions,
 } from "../ChatUtilities.jsx";
-import { MEMORY_PLUGIN_UUID } from "../agents/MemoryCommandRuntime.jsx";
 import {
   CONTEXT_LIMIT_SUMMARY_PROMPT,
   SEARCH_KB_PLUGIN,
@@ -45,7 +36,7 @@ import {
   ATTACHMENTS_PLUGIN,
   SKILL_RESOURCE_TYPE,
 } from "../state/ApplicationConstants.jsx";
-import { EventEmitter } from "../state/EventEmitterAdapter.jsx";
+import EventEmitter from "eventemitter3";
 import "@sentry/browser";
 import { createModelResponseStreamEmitter } from "./createModelResponseStreamEmitter.jsx";
 import { buildSkillResourceContent } from "./buildSkillResourceContent.jsx";
@@ -74,6 +65,9 @@ import { pollBackgroundMessageResult } from "./ModelResponseGeneratorMembers/pol
 import { processMessageResult } from "./ModelResponseGeneratorMembers/processMessageResult.jsx";
 import { processToolContentBlocks } from "./ModelResponseGeneratorMembers/processToolContentBlocks.jsx";
 import { checkAndSummarizeContextIfNeeded } from "./ModelResponseGeneratorMembers/checkAndSummarizeContextIfNeeded.jsx";
+import { LOAD_SKILL_FUNCTION } from "../ChatUtilitiesParts/helpers/buildSkillPluginFunctions.jsx";
+import { v4 as uuidv4 } from "uuid";
+import { parseAndReplaceJSON } from "../plugins/PluginVariableInterpolation.jsx";
 export function createModelResponseGenerator() {
   return class ModelResponseGenerator extends EventEmitter {
     constructor({
@@ -263,7 +257,7 @@ export function createModelResponseGenerator() {
           }
           let matches =
             item?.role === "tool" &&
-            item?.name === ChatUtilitiesSection1Binding2.S &&
+            item?.name === LOAD_SKILL_FUNCTION &&
             item?.pluginResponse?.inputParams?.name;
           matches && this.activatedSkillNames.add(matches);
         }
@@ -279,7 +273,7 @@ export function createModelResponseGenerator() {
       type: "tool-response",
       name,
       format: "error",
-      uuid: (0, UuidUtilitiesApiBinding2.f)(),
+      uuid: uuidv4(),
       createdAt: new Date(),
       ...(pluginUUID
         ? {
@@ -304,7 +298,7 @@ export function createModelResponseGenerator() {
           }
         : {}),
       createdAt: new Date(),
-      uuid: (0, UuidUtilitiesApiBinding2.f)(),
+      uuid: uuidv4(),
     });
     _concealSkillContent = async (value) =>
       this.getConcealPluginOutputID
@@ -516,7 +510,7 @@ export function createModelResponseGenerator() {
         : [
             ...filtered,
             {
-              uuid: (0, UuidUtilitiesApiBinding2.f)(),
+              uuid: uuidv4(),
               role: "user",
               content: value.contextSummary.content,
               appliedContextSummary: value.contextSummary,
@@ -629,10 +623,7 @@ export function createModelResponseGenerator() {
               }
             : {}),
         };
-      return (0, PluginVariableInterpolationApiBinding2.parseAndReplaceJSON)(
-        JSON.stringify(value),
-        options,
-      );
+      return parseAndReplaceJSON(JSON.stringify(value), options);
     };
     _pollBackgroundMessageResult = () => pollBackgroundMessageResult.call(this);
     _processMessageResult = (...args) =>

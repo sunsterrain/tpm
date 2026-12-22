@@ -3,6 +3,7 @@ import { joinClassNames, REVIEW_SITE_BADGES } from "../ChatUtilities.jsx";
 import { useLingui } from "@lingui/react";
 import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 export function IncludeDarkModeView({
   size = "medium",
   includeDarkMode = false,
@@ -24,10 +25,7 @@ export function IncludeDarkModeView({
         )}
       >
         {REVIEW_SITE_BADGES.map(({ name, badge, darkBadge }, index) => (
-          <Stack
-            layout="row"
-            align="center"
-            justify="between"
+          <SplitRow
             className={joinClassNames(
               "aspect-[572/506]",
               size === "medium" ? "w-[145px] @[420px]:w-[160px]" : "w-[120px]",
@@ -59,7 +57,7 @@ export function IncludeDarkModeView({
                 },
               })}
             />
-          </Stack>
+          </SplitRow>
         ))}
       </Stack>
     </ContainerBox>

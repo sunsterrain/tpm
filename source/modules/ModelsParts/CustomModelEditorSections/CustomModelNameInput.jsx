@@ -2,7 +2,7 @@ import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { formLabelClasses, modelInputClasses } from "../../Models.jsx";
 import { Trans } from "@lingui/react";
 import "../../components/ui/Text.jsx";
-import { Stack } from "../../components/ui/Stack.jsx";
+import { Row } from "../../components/ui/Row.jsx";
 import { ImageUploader } from "../../attachments/ImageUploader.jsx";
 import { RequiredLabel } from "../../components/common/RequiredLabel.jsx";
 export function CustomModelNameInput({
@@ -35,7 +35,7 @@ export function CustomModelNameInput({
         />
       </div>
       {showIconInput ? (
-        <Stack layout="row" align="center" gap="2">
+        <Row gap="2">
           {src ? (
             <img
               src={src}
@@ -64,7 +64,7 @@ export function CustomModelNameInput({
               <Trans id="t_YqKh" />
             </button>
           ) : null}
-        </Stack>
+        </Row>
       ) : null}
     </ResponsiveGrid>
   );

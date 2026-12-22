@@ -1,5 +1,5 @@
 import * as React from "react";
-export function DebouncedValueHook(props, value, value2) {
+function useDebouncedState(props, value, value2) {
   let [state, setState] = React.useState(value2);
   React.useEffect(() => {
     let setTimeoutResult = setTimeout(() => {
@@ -9,3 +9,4 @@ export function DebouncedValueHook(props, value, value2) {
   }, [props, value]);
   return state;
 }
+export { useDebouncedState };

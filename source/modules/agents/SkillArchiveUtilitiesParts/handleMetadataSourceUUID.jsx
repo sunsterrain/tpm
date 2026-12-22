@@ -1,5 +1,5 @@
 import "../SkillArchiveUtilities.jsx";
-import { uuidv4 } from "../../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 export const handleMetadataSourceUUID = ({
   metadata,
   sourceUUID,

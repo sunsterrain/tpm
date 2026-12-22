@@ -10,7 +10,9 @@ import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
 import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { IconButton } from "../components/ui/IconButton.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function DynamicContextResultsExpandButtonView({ results }) {
   let { i18n } = useLingui(),
@@ -72,13 +74,7 @@ export function DynamicContextResultsExpandButtonView({ results }) {
                 result2.details?.result?.length || 0
               ).toLocaleString();
               return (
-                <Stack
-                  layout="row"
-                  align="center"
-                  justify="start"
-                  gap="2"
-                  key={result2.source.id}
-                >
+                <Row justify="start" gap="2" key={result2.source.id}>
                   {result2.status === "pending" ? (
                     <LoadingSpinner />
                   ) : result2.status === "done" ? (
@@ -91,7 +87,7 @@ export function DynamicContextResultsExpandButtonView({ results }) {
                       ? i18n._(dynamicContextSourceLabels[result2.source.type])
                       : result2.source.type}
                   </span>
-                  <Button
+                  <IconButton
                     data-element-id="dynamic-context-result-details-button"
                     data-element-key={result2.source.id}
                     onClick={() => setResult(result2)}
@@ -117,8 +113,8 @@ export function DynamicContextResultsExpandButtonView({ results }) {
                         />
                       </span>
                     ) : null}
-                  </Button>
-                </Stack>
+                  </IconButton>
+                </Row>
               );
             })}
           </Stack>

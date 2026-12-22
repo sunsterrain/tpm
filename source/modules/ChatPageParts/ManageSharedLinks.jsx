@@ -11,8 +11,13 @@ import { toast } from "react-hot-toast";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { RelativePaddedHeaderCell } from "../components/common/RelativePaddedHeaderCell.jsx";
 import { RelativeHeaderCell } from "../components/common/RelativeHeaderCell.jsx";
 import { RelativePaddedCell } from "../components/common/RelativePaddedCell.jsx";
@@ -178,16 +183,15 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
       {flag && (
         <div className="absolute top-0 start-0 w-full h-full bg-opacity-5 bg-black flex items-center justify-center z-10" />
       )}
-      <Stack
-        layout="row"
+      <Row
         fullWidth
         mb="4"
         mt="6"
         className={joinClassNames(flag ? "opacity-70" : "")}
+        align="none"
       >
         <Stack mx="auto" overflow="hidden">
-          <Stack
-            layout="row"
+          <Row
             align="start"
             justify="start"
             gap="2"
@@ -234,14 +238,14 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                 disabled={isDisabled}
                 key={item.value}
               >
-                <Text layout="row" className="justify-center" gap="2">
+                <InlineRow className="justify-center" gap="2">
                   {item.label}
-                </Text>
+                </InlineRow>
               </Button>
             ))}
-          </Stack>
+          </Row>
         </Stack>
-      </Stack>
+      </Row>
       {state && (
         <Stack textSize="sm" textAlign="center" className="text-red-500" my="4">
           {state}
@@ -249,11 +253,9 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
       )}
       {items.length > 0 ? (
         <div className={joinClassNames(flag ? "opacity-70" : "")}>
-          <Stack layout="row" align="center" justify="between">
-            <Stack layout="row" position="relative" align="center">
-              <Stack
-                layout="row"
-                align="center"
+          <SplitRow>
+            <Row position="relative">
+              <Row
                 position="absolute"
                 fullHeight
                 className={joinClassNames(
@@ -261,7 +263,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                   length > 0 ? "opacity-0 -z-10" : "",
                 )}
               >
-                <Stack layout="row" align="center" spaceX="1">
+                <Row spaceX="1">
                   <Text weight="semibold">
                     <Trans id="Dil_yn" />
                   </Text>{" "}
@@ -270,11 +272,9 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                   ) : (
                     <span>{items.length}</span>
                   )}
-                </Stack>
-              </Stack>
-              <Stack
-                layout="row"
-                align="center"
+                </Row>
+              </Row>
+              <Row
                 rounded="full"
                 textSize="sm"
                 px="2"
@@ -291,7 +291,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                 >
                   <SmallCloseIcon className="text-gray-500 dark:text-zinc-100 w-6 h-6" />
                 </div>
-                <Text as="p" tone="captionGray" className="dark:text-zinc-100">
+                <Paragraph tone="captionGray" className="dark:text-zinc-100">
                   <Trans
                     id="7HsnfO"
                     values={{
@@ -302,7 +302,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                     }}
                   />
                   :
-                </Text>
+                </Paragraph>
                 {flag && !state2 ? (
                   <Stack mx="4" className="text-gray-500" weight="semibold">
                     <LoadingSpinner />
@@ -322,9 +322,9 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                     <Trans id="cnGeoo" />
                   </ConfirmationButton>
                 )}
-              </Stack>
-            </Stack>
-            <Stack layout="row" align="center" justify="between">
+              </Row>
+            </Row>
+            <SplitRow>
               <ConfirmationButton
                 data-element-id="manage-shared-links-delete-all-button"
                 className="text-red-500 mx-2 font-semibold hover:underline disabled:pointer-events-none disabled:text-gray-400"
@@ -336,8 +336,8 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
               >
                 <Trans id="KZN4Lc" />
               </ConfirmationButton>
-            </Stack>
-          </Stack>
+            </SplitRow>
+          </SplitRow>
           <Stack overflow="auto" mt="3">
             <table className="w-full min-w-[540px] divide-y divide-gray-300 dark:divide-gray-600">
               <thead>
@@ -449,12 +449,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                       {new Date(item.createdAt).toLocaleString()}
                     </td>
                     <NarrowTableCell>
-                      <Stack
-                        layout="row"
-                        justify="end"
-                        align="center"
-                        spaceX="4"
-                      >
+                      <Row justify="end" spaceX="4">
                         <div>
                           <a
                             data-element-id="manage-shared-links-item-open-link"
@@ -476,17 +471,14 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                         </div>
                         <Stack position="relative">
                           {state2 === item.id && (
-                            <Stack
-                              layout="row"
-                              align="center"
-                              justify="center"
+                            <CenteredRow
                               fullWidth
                               position="absolute"
                               fullHeight
                               className={joinClassNames("start-0 top-0")}
                             >
                               <LoadingSpinner />
-                            </Stack>
+                            </CenteredRow>
                           )}
                           <ConfirmationButton
                             data-element-id="manage-shared-links-item-delete-button"
@@ -505,7 +497,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                             <Trans id="cnGeoo" />
                           </ConfirmationButton>
                         </Stack>
-                      </Stack>
+                      </Row>
                     </NarrowTableCell>
                   </tr>
                 ))}

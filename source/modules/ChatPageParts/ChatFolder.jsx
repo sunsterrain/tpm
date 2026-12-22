@@ -12,15 +12,14 @@ import {
   FolderPlusIcon,
   FolderMoveIcon,
 } from "../ChatPage.jsx";
-import { PlusIcon } from "../ChatStorage.jsx";
+import { PlusIcon, PaperclipIcon } from "../ChatStorage.jsx";
 import { SidebarThemedIconButton } from "../ui/SidebarIconButton.jsx";
-import { PaperclipIcon } from "../ChatStorage.jsx";
 import { ModelAndProviderIcons } from "../providers/ModelAndProviderIcons.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import { FolderFilledIcon } from "../agents/MemoryDetailDialog.jsx";
 import { localizeExamplesFolderTitle } from "../chat/ExamplesFolderLocalization.jsx";
 import { FOLLOW_APP_THEME } from "../state/ApplicationConstants.jsx";
-import { SidebarThemeHook } from "../state/SidebarThemeHook.jsx";
+import { useResolvedSidebarTheme } from "../state/SidebarThemeHook.jsx";
 import { isChatFeatureEnabled, joinClassNames } from "../ChatUtilities.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { i18n } from "@lingui/core";
@@ -34,8 +33,12 @@ import {
 } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredActions } from "../components/ui/CenteredActions.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { Button } from "../components/ui/Button.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
 export const ChatFolder = ({
   onEdit,
   onDeleteFolder,
@@ -71,7 +74,7 @@ export const ChatFolder = ({
     )
       ? folder.settings?.model
       : null,
-    [value] = SidebarThemeHook(FOLLOW_APP_THEME),
+    [value] = useResolvedSidebarTheme(FOLLOW_APP_THEME),
     handleClick = () => {
       onEdit({
         ...folder,
@@ -154,11 +157,10 @@ export const ChatFolder = ({
           ) : (
             <FolderFilledIcon className="text-slate-400 h-6 w-6 flex-shrink-0" />
           )}
-          <Text
+          <InlineRow
             className="space-y-1 text-start"
             fullWidth
             minZero
-            layout="row"
             extraClassName="justify-center"
           >
             {flag ? (
@@ -187,7 +189,7 @@ export const ChatFolder = ({
                 )}
               />
             ) : (
-              <Text scale="sm" weight="medium" fullWidth layout="row">
+              <InlineRow scale="sm" weight="medium" fullWidth>
                 <span
                   ref={spanRef}
                   className="truncate min-w-0 [unicode-bidi:plaintext]"
@@ -207,9 +209,8 @@ export const ChatFolder = ({
                       id: "e43Ana",
                     })}
                 </span>
-                <Text
+                <InlineRow
                   scale="xs"
-                  layout="row"
                   nowrap
                   rounded="full"
                   px="1"
@@ -221,17 +222,12 @@ export const ChatFolder = ({
                   )}
                 >
                   {folder.childrenCount ?? 0}
-                </Text>
+                </InlineRow>
                 {folder.settings?.assignedAgentID ||
                 model ||
                 folder.settings?.systemMessage?.length ||
                 folder.settings?.files?.length ? (
-                  <Stack
-                    layout="row"
-                    align="center"
-                    gap="0.5"
-                    className="ms-2 opacity-70"
-                  >
+                  <Row gap="0.5" className="ms-2 opacity-70">
                     {folder.settings?.assignedAgentID ? (
                       <ResolvedImageAndCharacterAvatar
                         character={getAgentByID(
@@ -259,22 +255,15 @@ export const ChatFolder = ({
                         })}
                       />
                     ) : null}
-                  </Stack>
+                  </Row>
                 ) : null}
-              </Text>
+              </InlineRow>
             )}
-          </Text>
+          </InlineRow>
         </Button>
         <div>
           {flag ? (
-            <Stack
-              layout="row"
-              align="center"
-              justify="center"
-              gapX="0"
-              gapXSm="0.5"
-              className="pe-2"
-            >
+            <CenteredRow gapX="0" gapXSm="0.5" className="pe-2">
               <SidebarThemedIconButton
                 data-element-id="chat-folder-title-confirm-button"
                 onClick={handleClick}
@@ -293,7 +282,7 @@ export const ChatFolder = ({
                 })}
                 size="small"
               />
-            </Stack>
+            </CenteredRow>
           ) : (
             <div className="flex items-center justify-center gap-x-0.5 pe-2 sm:opacity-0 group-hover:opacity-100 transition">
               <SidebarThemedIconButton
@@ -474,22 +463,17 @@ export const ChatFolder = ({
         </div>
       </div>
       {open && folder.childrenCount === 0 ? (
-        <Stack
+        <Column
           data-element-id="chat-folder-empty-panel"
-          layout="column"
           position="relative"
           mt="1"
           className={joinClassNames("ps-6", compactStyle ? "" : "gap-y-2")}
         >
           <DepthView depth={1} />
-          <Stack
-            layout="row"
-            align="center"
-            justify="center"
+          <CenteredActions
             padding="2"
             rounded="md"
             textSize="sm"
-            textAlign="center"
             weight="normal"
             mb="2"
             mt="2"
@@ -504,8 +488,8 @@ export const ChatFolder = ({
             <span>
               <Trans id="lUveJD" />
             </span>
-          </Stack>
-        </Stack>
+          </CenteredActions>
+        </Column>
       ) : null}
     </Stack>
   );

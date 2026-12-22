@@ -22,7 +22,7 @@ import {
   startAuthentication,
   WebAuthnAbortService,
 } from "@simplewebauthn/browser";
-import { handlePathBody2 } from "./handlePathBody2.jsx";
+import { postPasskeyLogin } from "./handlePathBody2.jsx";
 import { TrustConnection } from "./TrustConnection.jsx";
 import { MfaLogin } from "./MfaLogin.jsx";
 import "./OrgLoginSsoConnectionButtonView.jsx";
@@ -334,7 +334,7 @@ export function OrganizationLogin({
             setFlag10(true);
             setText3("");
             ref7.current?.();
-            let { ok: ok, json } = await handlePathBody2({
+            let { ok: ok, json } = await postPasskeyLogin({
               path: "/verify",
               body: {
                 credential: value3,

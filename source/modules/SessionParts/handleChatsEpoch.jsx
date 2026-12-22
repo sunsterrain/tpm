@@ -1,18 +1,15 @@
+import { getChatId, handleUploadsPatchesEnabled } from "../Session.jsx";
 import {
-  ChatStorageSection5,
-  getChatId,
-  handleUploadsPatchesEnabled,
-} from "../Session.jsx";
-import { chatStorage } from "../ChatStorage.jsx";
-import {
+  chatStorage,
+  isValidSyncEpoch,
   appendRandomHexSuffix,
   MAX_PATCHES_PER_EPOCH,
   isRevisionDerivedFrom,
   MAX_DELTA_UPLOADS_BEFORE_FULL,
   buildChatPatch,
 } from "../ChatStorage.jsx";
-export const handleChatsEpoch = async ({ chats, epoch, resync }) => {
-  let value = (0, ChatStorageSection5.O)(epoch);
+const prepareChatUploads = async ({ chats, epoch, resync }) => {
+  let value = isValidSyncEpoch(epoch);
   if (!value) {
     let mapped = chats.map((chat) => ({
       chat: chat,
@@ -102,3 +99,4 @@ export const handleChatsEpoch = async ({ chats, epoch, resync }) => {
     }),
   };
 };
+export { prepareChatUploads };

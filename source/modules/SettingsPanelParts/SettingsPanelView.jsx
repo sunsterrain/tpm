@@ -8,7 +8,7 @@ import {
   useSideChatSettings,
 } from "../SettingsPanel.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import { InstalledModelsHook } from "../providers/InstalledModelsHook.jsx";
+import { useInstalledModels } from "../providers/InstalledModelsHook.jsx";
 import {
   CONTEXT_LIMIT_SUMMARY_PROMPT,
   FINALIZE_RESPONSES_PROMPT,
@@ -20,6 +20,8 @@ import { SettingsContextSummaryResetButtonView } from "./SettingsContextSummaryR
 import { SettingsFinalizeResponseResetButtonView } from "./SettingsFinalizeResponseResetButtonView.jsx";
 import { SettingsInternalPromptsSideChatModelSelectView } from "./SettingsInternalPromptsSideChatModelSelectView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { SmallSlateCaptionLight } from "../components/common/SmallSlateCaptionLight.jsx";
 import { NestedNote } from "../components/common/NestedNote.jsx";
 import { DisclosureGroup } from "../components/common/DisclosureGroup.jsx";
@@ -43,7 +45,7 @@ export function SettingsPanelView() {
     [sideChatSettings, setSideChatSettings] = useSideChatSettings({
       model: "",
     }),
-    { installedModels } = InstalledModelsHook(),
+    { installedModels } = useInstalledModels(),
     chatRuntimeContext = useChatRuntimeContext();
   return (
     <Stack space="4">
@@ -140,20 +142,14 @@ export function SettingsPanelView() {
       ) ? (
         <DisclosureGroup>
           <summary className="cursor-pointer">
-            <Stack layout="row" align="center" gapX="2">
-              <Stack
-                layout="row"
-                className="h-6 w-10"
-                shrinkNone
-                align="center"
-                justify="center"
-              >
+            <Row gapX="2">
+              <CenteredRow className="h-6 w-10" shrinkNone>
                 <ChevronRightIcon
                   className="h-4 w-4 text-slate-500 transition-transform group-open:rotate-90 rtl:group-open:-rotate-90 dark:text-slate-400"
                   width="16px"
                   height="16px"
                 />
-              </Stack>
+              </CenteredRow>
               <div className="flex w-full flex-col gap-0.5 text-slate-900 leading-5 dark:text-white">
                 <Text scale="sm" weight="medium">
                   {i18n._({
@@ -166,7 +162,7 @@ export function SettingsPanelView() {
                   })}
                 </Text>
               </div>
-            </Stack>
+            </Row>
           </summary>
           <NestedNote>
             <SettingsFinalizeResponseResetButtonView

@@ -6,17 +6,17 @@ import {
   useUserProfiles,
   LockIcon,
 } from "../ProviderSettings.jsx";
-import {
-  MUTED_TEXT_CLASS,
-  WARNING_NOTICE_CLASS,
-  ERROR_NOTICE_CLASS,
-} from "../ui/AccountFormStyles.jsx";
+import { ErrorNotice } from "../components/ui/ErrorNotice.jsx";
+import { MutedText } from "../components/ui/MutedText.jsx";
+import { WarningNotice } from "../components/ui/WarningNotice.jsx";
 import { encryptSecret, decryptPayload } from "../ChatUtilities.jsx";
-import { ProviderSettingsHook } from "../providers/ProviderSettingsHook.jsx";
+import { useProviders } from "../providers/ProviderSettingsHook.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { FieldHeading } from "../components/common/FieldHeading.jsx";
 export function ApiKeysEncryptCheckboxView({
   selectedProfile,
@@ -24,7 +24,7 @@ export function ApiKeysEncryptCheckboxView({
 }) {
   let [providerSettings, setProviderSettings] = useProviderSettings({}),
     [userProfiles, setUserProfiles] = useUserProfiles([]),
-    { providers } = ProviderSettingsHook(),
+    { providers } = useProviders(),
     items = providers.flatMap((provider) => {
       let settingDefinitions = provider.settingDefinitions || [];
       return settingDefinitions.length
@@ -164,10 +164,7 @@ export function ApiKeysEncryptCheckboxView({
   matches) ? (
     matches3 ? (
       <Stack space="1" textAlign="center">
-        <Stack
-          layout="row"
-          align="center"
-          justify="center"
+        <CenteredRow
           gap="1"
           textSize="sm"
           weight="semibold"
@@ -175,22 +172,22 @@ export function ApiKeysEncryptCheckboxView({
         >
           <LockIcon className="h-4 w-4 shrink-0" />
           <Trans id="uxcgu1" />
-        </Stack>
-        <div className={MUTED_TEXT_CLASS}>
+        </CenteredRow>
+        <MutedText>
           <Trans id="iK_LRS" />
-        </div>
+        </MutedText>
       </Stack>
     ) : (
       <Stack space="4">
         {matches2 && matches4 ? (
-          <div className={WARNING_NOTICE_CLASS}>
+          <WarningNotice>
             <Trans
               id="Ud2w4n"
               values={{
                 unencryptedKeys: length,
               }}
             />
-          </div>
+          </WarningNotice>
         ) : null}
         {matches2 ? null : (
           <LabeledCheckbox
@@ -225,12 +222,8 @@ export function ApiKeysEncryptCheckboxView({
                 }
               }}
             />
-            {text ? (
-              <div role="alert" className={ERROR_NOTICE_CLASS}>
-                {text}
-              </div>
-            ) : null}
-            <Stack layout="row" justify="center">
+            {text ? <ErrorNotice role="alert">{text}</ErrorNotice> : null}
+            <Row justify="center" align="none">
               <ThemedButton
                 data-element-id="api-keys-encrypt-lock-button"
                 onClick={handleClick}
@@ -242,7 +235,7 @@ export function ApiKeysEncryptCheckboxView({
                   <Trans id="HD2Tiz" />
                 </span>
               </ThemedButton>
-            </Stack>
+            </Row>
           </Stack>
         ) : null}
       </Stack>

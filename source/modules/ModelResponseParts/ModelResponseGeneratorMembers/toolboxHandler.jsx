@@ -1,4 +1,4 @@
-import { ToolboxSection6Binding } from "../../ModelResponse.jsx";
+import "../../ModelResponse.jsx";
 import {
   handleFunctionNameParams,
   estimateExecutionPayloadLength,
@@ -10,6 +10,7 @@ import {
   Toolbox_W,
   wrapToolboxSession,
   ErrorCodeView,
+  TOOLBOX_PLUGIN,
 } from "../../Toolbox.jsx";
 import { BLOCK_SOURCE } from "../../ChatStorage.jsx";
 export async function toolboxHandler({
@@ -38,9 +39,7 @@ export async function toolboxHandler({
         ))
     )
       throw Error("attachmentIDs must be an array of attachment IDs.");
-    let value2 = await this.getPluginSettingValuesByUUID?.(
-        ToolboxSection6Binding.f.uuid,
-      ),
+    let value2 = await this.getPluginSettingValuesByUUID?.(TOOLBOX_PLUGIN.uuid),
       { libraries } = (handleFunctionNameParamsResult =
         await handleFunctionNameParams({
           functionName: targetPluginFunction.openaiSpec.name,
@@ -104,7 +103,7 @@ export async function toolboxHandler({
     let items = await this._processToolContentBlocks({
       content: Toolbox_W(_.response.content),
       callID,
-      pluginItem: ToolboxSection6Binding.f,
+      pluginItem: TOOLBOX_PLUGIN,
       source: {
         kind: BLOCK_SOURCE.ASSISTANT_OUTPUT,
         model: modelInfo?.id,
@@ -120,7 +119,7 @@ export async function toolboxHandler({
       name: targetPluginFunction.openaiSpec.name,
       callID,
       content: items,
-      pluginUUID: ToolboxSection6Binding.f.uuid,
+      pluginUUID: TOOLBOX_PLUGIN.uuid,
       pluginResponse: {
         type: "respond_to_ai",
         inputParams: value,
@@ -145,7 +144,7 @@ ${wrapToolboxSession(describeToolboxSessionResult)}`);
       name: targetPluginFunction.openaiSpec.name,
       callID,
       message: ErrorCodeViewResult,
-      pluginUUID: ToolboxSection6Binding.f.uuid,
+      pluginUUID: TOOLBOX_PLUGIN.uuid,
     });
   }
 }

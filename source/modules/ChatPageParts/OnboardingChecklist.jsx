@@ -13,13 +13,16 @@ import { SidebarThemedIconButton } from "../ui/SidebarIconButton.jsx";
 import { isWideViewport } from "../ChatUtilities.jsx";
 import { useIsFirstRender } from "../ui/InteractionHooks.jsx";
 import { FOLLOW_APP_THEME } from "../state/ApplicationConstants.jsx";
-import { SidebarThemeHook } from "../state/SidebarThemeHook.jsx";
+import { useResolvedSidebarTheme } from "../state/SidebarThemeHook.jsx";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
-import { ProviderSettingsHook } from "../providers/ProviderSettingsHook.jsx";
+import { useProviders } from "../providers/ProviderSettingsHook.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { Button } from "../components/ui/Button.jsx";
@@ -30,13 +33,13 @@ export function OnboardingChecklist({
   licenseVerified,
   setSidebarOpen,
 }) {
-  let { hasValidActiveProvider } = ProviderSettingsHook(),
+  let { hasValidActiveProvider } = useProviders(),
     [sentFirstMessage, setSentFirstMessage] = useSentFirstMessage(false),
     [dismissedOnboarding, setDismissedOnboarding] =
       useDismissedOnboarding(false),
     { cloudTokenPayload } = useHostedUser(),
     [flag, setFlag] = React.useState(false),
-    [value] = SidebarThemeHook(FOLLOW_APP_THEME),
+    [value] = useResolvedSidebarTheme(FOLLOW_APP_THEME),
     isMissing = !!cloudTokenPayload?.user,
     [flag2, setFlag2] = React.useState(false),
     isFirstRender = useIsFirstRender(),
@@ -107,14 +110,14 @@ export function OnboardingChecklist({
             : "text-white bg-[--workspace-color]",
         )}
       >
-        <Stack layout="column" align="center" justify="start" gap="2">
+        <Column align="center" justify="start" gap="2">
           <span className="rounded-full h-12 w-12 flex items-center justify-center bg-green-500">
             <CheckIcon className="w-8 h-8 text-white" />
           </span>
           <Text scale="base" weight="bold">
             <Trans id="Ooe1lZ" />
           </Text>
-        </Stack>
+        </Column>
         <div
           className={joinClassNames5(
             "text-sm text-center my-2",
@@ -177,14 +180,7 @@ export function OnboardingChecklist({
             layout="inline"
             className="overflow-visible"
           >
-            <Stack
-              layout="row"
-              align="center"
-              justify="start"
-              gap="2"
-              className="flex-shrink"
-              minZero
-            >
+            <Row justify="start" gap="2" className="flex-shrink" minZero>
               <div className="text-3xl flex-shrink-0">👋</div>
               <Stack fullWidth space="1" minZero>
                 <div
@@ -204,15 +200,8 @@ export function OnboardingChecklist({
                   <Trans id="EYsqrj" />
                 </div>
               </Stack>
-            </Stack>
-            <Stack
-              layout="row"
-              align="center"
-              justify="center"
-              gapX="0.5"
-              shrinkNone
-              className="overflow-visible"
-            >
+            </Row>
+            <CenteredRow gapX="0.5" shrinkNone className="overflow-visible">
               <SidebarThemedIconButton
                 data-element-id="onboarding-checklist-minimize-button"
                 onClick={() => setFlag(!flag)}
@@ -237,10 +226,10 @@ export function OnboardingChecklist({
               >
                 <CloseIcon className="w-5 h-5 md:w-4 md:h-4" />
               </ConfirmationButton>
-            </Stack>
+            </CenteredRow>
           </Stack>
         )}
-        <Stack layout="row" align="center" justify="center" gap="2">
+        <CenteredRow gap="2">
           <div
             className={joinClassNames5(
               "rounded-full w-full h-2",
@@ -254,15 +243,9 @@ export function OnboardingChecklist({
               className="bg-green-600 rounded-full h-2 transition-all duration-[4000ms]"
             >
               {flag2 ? (
-                <Stack
-                  layout="row"
-                  align="center"
-                  justify="center"
-                  fullWidth
-                  className="h-0"
-                >
+                <CenteredRow fullWidth className="h-0">
                   <ConfettiExplosion zIndex="1000" />
-                </Stack>
+                </CenteredRow>
               ) : null}
             </div>
           </div>
@@ -278,7 +261,7 @@ export function OnboardingChecklist({
               className="cursor-default"
             />
           ) : null}
-        </Stack>
+        </CenteredRow>
         {flag ? null : (
           <div>
             {items.map((item, index) => (

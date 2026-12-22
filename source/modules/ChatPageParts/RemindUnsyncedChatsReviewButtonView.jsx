@@ -4,8 +4,10 @@ import { useSession } from "../Session.jsx";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { WrappingRow } from "../components/ui/WrappingRow.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { ActionButton } from "../components/ui/ActionButton.jsx";
 export function RemindUnsyncedChatsReviewButtonView({
   cloudTokenPayload,
   onReview,
@@ -23,25 +25,20 @@ export function RemindUnsyncedChatsReviewButtonView({
     syncDetails?.unsyncedChats?.length &&
     flag ? (
     <Stack padding="2" textSize="xs">
-      <Stack layout="wrap" align="center" gap="2">
+      <WrappingRow align="center" gap="2">
         <span>⚠️</span>
-        <Text as="p" className="text-orange-500" minZero grow>
+        <Paragraph className="text-orange-500" minZero grow>
           <Trans
             id="vu7M43"
             values={{
               0: syncDetails.unsyncedChats.length,
             }}
           />{" "}
-        </Text>
-        <Button
+        </Paragraph>
+        <ActionButton
           data-element-id="remind-unsynced-chats-review-button"
           onClick={onReview}
-          variant="primary"
-          rounded="md"
-          weight="medium"
-          layout="inlineRow"
           gap="2"
-          focusRing
           transition="colors"
           scale="xs"
           padding="mini"
@@ -51,7 +48,7 @@ export function RemindUnsyncedChatsReviewButtonView({
           <span>
             <Trans id="qIFm9t" />
           </span>
-        </Button>
+        </ActionButton>
         <Button
           data-element-id="remind-unsynced-chats-dismiss-button"
           onClick={() => {
@@ -65,7 +62,7 @@ export function RemindUnsyncedChatsReviewButtonView({
         >
           <CloseIcon className="w-4 h-4" />
         </Button>
-      </Stack>
+      </WrappingRow>
     </Stack>
   ) : null;
 }

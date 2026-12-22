@@ -1,12 +1,10 @@
-import {
-  readResponseText,
-  ToolboxPayloadsSection1Binding2,
-} from "../ModelResponse.jsx";
+import { readResponseText } from "../ModelResponse.jsx";
 import { fetchUrl } from "../state/PublicNetworkAddressValidation.jsx";
 import {
   parseURLAndReplaceVariables,
   parseAndReplaceJSON,
 } from "../plugins/PluginVariableInterpolation.jsx";
+import { ToolboxPayloads } from "../ToolboxPayloads.jsx";
 export const runHTTPAction = async (
   value,
   value2,
@@ -86,7 +84,7 @@ export const runHTTPAction = async (
     console.error(
       "HTTP Request:",
       method,
-      (0, ToolboxPayloadsSection1Binding2.f)(uRLAndReplaceVariables),
+      ToolboxPayloads(uRLAndReplaceVariables),
     );
     throw Error(`Error: ${url2.status} ${url2.statusText}
 Error response: ${value5}`);

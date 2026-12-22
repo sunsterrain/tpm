@@ -1,1 +1,2 @@
-export const ChatUtilities_E = 50;
+const MAX_ENABLED_SKILLS = 50;
+export { MAX_ENABLED_SKILLS };

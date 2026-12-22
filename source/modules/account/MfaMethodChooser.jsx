@@ -4,10 +4,13 @@ import "react/jsx-runtime";
 import { Description, Label, RadioGroup, Radio } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import * as React from "react";
-import { MUTED_TEXT_CLASS } from "../ui/AccountFormStyles.jsx";
+import { MutedText } from "../components/ui/MutedText.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
 function MfaMethodChooser({
   passkeyDomain,
   onChoose,
@@ -36,14 +39,14 @@ function MfaMethodChooser({
       },
     ];
   return (
-    <Stack data-element-id="mfa-method-chooser" layout="column">
+    <Column data-element-id="mfa-method-chooser">
       <Stack space="0.5" mb="4">
         <DialogSectionHeading inDialog={inDialog}>
           <Trans id="T65b7l" />
         </DialogSectionHeading>
-        <p className={MUTED_TEXT_CLASS}>
+        <MutedText as="p">
           <Trans id="z-X1I-" />
-        </p>
+        </MutedText>
       </Stack>
       <RadioGroup
         data-element-id="mfa-method-options"
@@ -71,9 +74,8 @@ function MfaMethodChooser({
           >
             {({ checked }) => (
               <>
-                <Text
+                <InlineRow
                   aria-hidden="true"
-                  layout="row"
                   noShrink
                   rounded="full"
                   mt="0.5"
@@ -87,7 +89,7 @@ function MfaMethodChooser({
                   {checked ? (
                     <span className="h-2 w-2 rounded-full bg-white" />
                   ) : null}
-                </Text>
+                </InlineRow>
                 <Text minZero grow>
                   <Label
                     as="span"
@@ -107,13 +109,13 @@ function MfaMethodChooser({
           </Radio>
         ))}
       </RadioGroup>
-      <Stack
+      <Row
         mt="5"
-        layout="row"
         className="flex-col-reverse"
         gap="2"
         responsiveRow
         extraClassName="sm:justify-end"
+        align="none"
       >
         <ThemedButton
           data-element-id="mfa-method-cancel-button"
@@ -128,8 +130,8 @@ function MfaMethodChooser({
         >
           <Trans id="xGVfLh" />
         </ThemedButton>
-      </Stack>
-    </Stack>
+      </Row>
+    </Column>
   );
 }
 export { MfaMethodChooser };

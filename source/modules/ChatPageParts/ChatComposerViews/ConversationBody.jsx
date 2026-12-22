@@ -38,7 +38,10 @@ import { ApiKeyProviders } from "../ApiKeyProviders.jsx";
 import * as Lodash from "lodash";
 import { CorsErrorEnableProxyButtonView } from "../CorsErrorEnableProxyButtonView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { Row } from "../../components/ui/Row.jsx";
 import { Button } from "../../components/ui/Button.jsx";
+import { IconButton } from "../../components/ui/IconButton.jsx";
 import { GrayNote } from "../../components/common/GrayNote.jsx";
 export function ConversationBody({
   divRef3,
@@ -188,14 +191,13 @@ export function ConversationBody({
                   <AlignView align={td2} />
                 )}
                 {welcomeMessage && value && showWelcomeMessage && (
-                  <Stack className="max-w-full" layout="row" justify="center">
-                    <Stack
+                  <Row className="max-w-full" justify="center" align="none">
+                    <Column
                       className="prose prose-sm dark:prose-invert"
                       px="10"
                       mb="10"
                       extraClassName="org-welcome-message"
                       textAlign="center"
-                      layout="column"
                       align="center"
                       style={{
                         maxWidth: contentWidth3,
@@ -208,8 +210,8 @@ export function ConversationBody({
                       >
                         {welcomeMessage}
                       </MathRenderer>
-                    </Stack>
-                  </Stack>
+                    </Column>
+                  </Row>
                 )}
               </>
             )}
@@ -268,15 +270,14 @@ export function ConversationBody({
           />
         ) : null}
         {initialChatSystemMessage ? (
-          <Stack px="6" layout="row" justify="center">
-            <Button
+          <Row px="6" justify="center" align="none">
+            <IconButton
               data-element-id="chat-initial-context-button"
               onClick={() => sI2(true)}
               rounded="md"
               layout="inlineRow"
               gap="2"
               scale="sm"
-              padding="iconMd"
               cursor="pointer"
               className={joinClassNames4(
                 "justify-start bg-gray-100 hover:bg-gray-200 text-gray-500 dark:bg-gray-800 dark:hover:bg-gray-700 dark:text-gray-400",
@@ -286,8 +287,8 @@ export function ConversationBody({
               <span>
                 <Trans id="BjFC8p" />
               </span>
-            </Button>
-          </Stack>
+            </IconButton>
+          </Row>
         ) : null}
         {results.length ? (
           <Stack
@@ -413,7 +414,7 @@ export function ConversationBody({
               >
                 <ReactIconsFiveGlyphPack_t className="w-6 h-6 text-gray-500 hover:opacity-50" />
               </button>
-              <Stack layout="row" align="center" justify="start" gap="4" mb="2">
+              <Row justify="start" gap="4" mb="2">
                 <PluginIcon size="regular" plugin={plugin} />
                 <Stack weight="bold">
                   <Trans
@@ -423,7 +424,7 @@ export function ConversationBody({
                     }}
                   />
                 </Stack>
-              </Stack>
+              </Row>
               <PluginOAuthAuthentication
                 onAuthenticated={() => {
                   setPlugin(null);
@@ -460,14 +461,7 @@ export function ConversationBody({
             <Stack textSize="xs" weight="semibold" my="2">
               <Trans id="50DcYA" />
             </Stack>
-            <Stack
-              layout="row"
-              align="start"
-              justify="center"
-              wrapItems
-              gap="2"
-              px="4"
-            >
+            <Row align="start" justify="center" wrapItems gap="2" px="4">
               {messages[messages.length - 1]?.keywords?.map((item, index) => (
                 <Button
                   data-element-id="chat-search-keyword-button"
@@ -517,7 +511,7 @@ export function ConversationBody({
                   <span>{item}</span>
                 </Button>
               ))}
-            </Stack>
+            </Row>
           </Stack>
         ) : null}
         {dv2() ? (

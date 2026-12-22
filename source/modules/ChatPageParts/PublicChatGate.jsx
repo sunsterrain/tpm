@@ -4,7 +4,8 @@ import * as React from "react";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import "react/jsx-runtime";
-import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
 export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
   let [flag, setFlag] = React.useState(false),
     [flag2, setFlag2] = React.useState(false),
@@ -78,10 +79,9 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
   flag || flag2) ? (
     children
   ) : (
-    <Stack
+    <Column
       as="main"
       data-element-id="public-chat-session-gate"
-      layout="column"
       align="center"
       justify="center"
       gap="4"
@@ -106,17 +106,10 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
           </ThemedButton>
         </>
       ) : (
-        <Stack
-          role="status"
-          layout="row"
-          align="center"
-          gap="2"
-          textSize="sm"
-          className="text-slate-600"
-        >
+        <Row role="status" gap="2" textSize="sm" className="text-slate-600">
           <LoadingSpinner className="h-4 w-4" />
           <Trans id="N4vnGT" />
-        </Stack>
+        </Row>
       )}
       {allowMemberLogin ? (
         <button
@@ -139,6 +132,6 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
           key={count}
         />
       ) : null}
-    </Stack>
+    </Column>
   );
 }

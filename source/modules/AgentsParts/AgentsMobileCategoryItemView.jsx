@@ -8,6 +8,7 @@ import {
 } from "../i18n/RightToLeftLayoutUtilities.jsx";
 import { i18n } from "@lingui/core";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 export function AgentsMobileCategoryItemView({
   items,
   onClick,
@@ -49,9 +50,8 @@ export function AgentsMobileCategoryItemView({
   };
   return (
     <Stack position="relative" fullWidth className="max-w-screen-xl">
-      <Stack
+      <Row
         ref={divRef}
-        layout="row"
         gap="5"
         overflow="xAuto"
         className={joinClassNames(
@@ -62,6 +62,7 @@ export function AgentsMobileCategoryItemView({
           scrollbarWidth: "none",
           msOverflowStyle: "none",
         }}
+        align="none"
       >
         {items.map((item, index) => (
           <button
@@ -79,7 +80,7 @@ export function AgentsMobileCategoryItemView({
             {item.title}
           </button>
         ))}
-      </Stack>
+      </Row>
       {flag && (
         <button
           data-element-id="agents-mobile-category-scroll-left-button"

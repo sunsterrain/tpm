@@ -1,7 +1,7 @@
 import { JoinClassNames } from "./JoinClassNames.jsx";
 import "react/jsx-runtime";
 import "react";
-import { SidebarThemeHook } from "../state/SidebarThemeHook.jsx";
+import { useResolvedSidebarTheme } from "../state/SidebarThemeHook.jsx";
 import { FOLLOW_APP_THEME } from "../state/ApplicationConstants.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function SidebarIconButton(props) {
@@ -44,7 +44,7 @@ function SidebarThemedIconButton({
   followSidebarTheme = true,
   ...rest
 }) {
-  let [value] = SidebarThemeHook(FOLLOW_APP_THEME);
+  let [value] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
   return (
     <button
       {...(tooltipContent && {

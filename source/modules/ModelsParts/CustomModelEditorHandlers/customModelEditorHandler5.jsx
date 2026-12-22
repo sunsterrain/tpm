@@ -1,5 +1,5 @@
 import { Button } from "../../components/ui/Button.jsx";
-import { uuidv4 } from "../../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { joinClassNames } from "../../ChatUtilities.jsx";
 export function customModelEditorHandler5(
   {

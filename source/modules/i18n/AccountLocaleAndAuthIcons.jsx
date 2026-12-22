@@ -2,12 +2,11 @@ import JsCookieJsCookie from "js-cookie";
 import SupportedLocaleCatalog from "../data/SupportedLocaleCatalog.jsx";
 import { setSharedLocaleCookie } from "../LocaleCookie.jsx";
 import { resolveApiOrigin } from "../ChatUtilities.jsx";
-import { LocalizationApi as LocalizationApiImport } from "../Localization.jsx";
+import { loadLocale } from "../Localization.jsx";
 import "react/jsx-runtime";
 import "react";
 import { StrokePath } from "../components/ui/StrokePath.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
-var LocalizationApi = LocalizationApiImport;
 let set = new Set(SupportedLocaleCatalog.map(({ locale }) => locale));
 function setLocaleCookie(sharedLocaleCookie) {
   JsCookieJsCookie.set("locale", sharedLocaleCookie, {
@@ -40,7 +39,7 @@ async function saveAccountLocale(value) {
 async function changeLocale(text) {
   if (typeof text == "string" && set.has(text)) {
     setLocaleCookie(text);
-    await (0, LocalizationApi.f)(text);
+    await loadLocale(text);
   }
 }
 function AccountLocaleAndAuthIcons({

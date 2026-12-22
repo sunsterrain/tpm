@@ -17,8 +17,15 @@ import * as React from "react";
 import { McpConnectionForm } from "./McpConnectionForm.jsx";
 import "react/jsx-runtime";
 import { Button } from "../components/ui/Button.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { EmptyStateText } from "../components/common/EmptyStateText.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
@@ -129,17 +136,10 @@ export function McpStore({
     );
   if (flag3)
     return (
-      <Stack layout="column" fullHeight minHeightZero>
+      <Column fullHeight minHeightZero>
         <LeadingHiddenView leading={headerLeading} />
-        <Stack
-          layout="row"
-          align="center"
-          gap="2"
-          textSize="base"
-          noShrink
-          pb="4"
-        >
-          <Button
+        <Row gap="2" textSize="base" noShrink pb="4">
+          <LinkButton
             data-element-id="mcps-store-new-breadcrumb-button"
             onClick={() => {
               setFlag3(false);
@@ -147,12 +147,12 @@ export function McpStore({
             variant="linkMuted"
           >
             <Trans id="-45XiS" />
-          </Button>
+          </LinkButton>
           <Text tone="body">/</Text>
-          <Text as="p" tone="strong" weight="semibold">
+          <Paragraph tone="strong" weight="semibold">
             <Trans id="dn-x7E" />
-          </Text>
-        </Stack>
+          </Paragraph>
+        </Row>
         <Stack
           grow
           overflow="yAuto"
@@ -171,7 +171,7 @@ export function McpStore({
             }}
           />
         </Stack>
-      </Stack>
+      </Column>
     );
   if (state) {
     let { name } = state,
@@ -197,10 +197,7 @@ export function McpStore({
   }
   let length2 = items.length;
   return (
-    <Stack
-      layout="column"
-      className={JoinClassNames(embedded ? "" : "h-full min-h-0")}
-    >
+    <Column className={JoinClassNames(embedded ? "" : "h-full min-h-0")}>
       <LeadingHiddenView
         hidden={embedded}
         title={hideTitle ? null : <Trans id="-45XiS" />}
@@ -222,16 +219,9 @@ export function McpStore({
         {value3}
         {value4}
       </LeadingHiddenView>
-      <Stack
-        grow
-        overflow="yAuto"
-        minHeightZero
-        scrollbar
-        layout="column"
-        gap="4"
-      >
+      <Column grow overflow="yAuto" minHeightZero scrollbar gap="4">
         {flag2 ? (
-          <Stack layout="row" align="center" gap="8">
+          <Row gap="8">
             <LabeledCheckbox
               data-element-id="mcps-store-select-all-checkbox"
               checked={isChecked}
@@ -247,13 +237,7 @@ export function McpStore({
                 id: "wgNoIs",
               })}
             />
-            <Stack
-              layout="row"
-              align="center"
-              justify="center"
-              gap="2"
-              className="whitespace-nowrap"
-            >
+            <CenteredRow gap="2" className="whitespace-nowrap">
               <ThemedButton
                 data-element-id="mcps-store-install-selected-button"
                 onClick={() => {
@@ -289,8 +273,8 @@ export function McpStore({
                   <Trans id="dEgA5A" />
                 </span>
               </ThemedButton>
-            </Stack>
-          </Stack>
+            </CenteredRow>
+          </Row>
         ) : null}
         <ContainerBox overflow="auto">
           {value && items2.length === 0 ? (
@@ -313,15 +297,12 @@ export function McpStore({
             gap={4}
           >
             {items2.map((item) => (
-              <Stack
+              <SplitRow
                 data-element-id="mcps-store-item"
                 data-element-key={item.url}
                 fullWidth
-                justify="between"
                 padding="4"
                 gap="2"
-                layout="row"
-                align="center"
                 rounded="xl"
                 bordered
                 className="border-slate-200 dark:border-slate-700 hover:bg-slate-900/10 dark:hover:bg-white/20"
@@ -333,20 +314,8 @@ export function McpStore({
                 }}
                 key={item.url}
               >
-                <Stack
-                  layout="row"
-                  align="center"
-                  justify="between"
-                  overflow="hidden"
-                  gap="4"
-                >
-                  <Stack
-                    layout="row"
-                    align="center"
-                    justify="start"
-                    gap="4"
-                    fullWidth
-                  >
+                <SplitRow overflow="hidden" gap="4">
+                  <Row justify="start" gap="4" fullWidth>
                     <Stack shrinkNone>
                       {getPluginIconUrl(item) ? (
                         <img
@@ -360,25 +329,24 @@ export function McpStore({
                       ) : null}
                     </Stack>
                     <Stack fullWidth space="1">
-                      <Text
-                        as="h3"
+                      <Heading
+                        level={3}
                         weight="semibold"
                         scale="sm"
                         className="line-clamp-2"
                       >
                         {item.name}
-                      </Text>
-                      <Text
-                        as="p"
+                      </Heading>
+                      <Paragraph
                         scale="xs"
                         tone="soft"
                         className="line-clamp-2"
                       >
                         {item.oneLiner}
-                      </Text>
+                      </Paragraph>
                     </Stack>
-                  </Stack>
-                </Stack>
+                  </Row>
+                </SplitRow>
                 {flag2 ? (
                   <div
                     data-element-id="mcps-store-item-select-panel"
@@ -424,7 +392,7 @@ export function McpStore({
                     </Button>
                   </div>
                 )}
-              </Stack>
+              </SplitRow>
             ))}
             {onAddNew && !flag2 ? (
               <PluginsView
@@ -437,7 +405,7 @@ export function McpStore({
             ) : null}
           </ResponsiveGrid>
         </ContainerBox>
-      </Stack>
-    </Stack>
+      </Column>
+    </Column>
   );
 }

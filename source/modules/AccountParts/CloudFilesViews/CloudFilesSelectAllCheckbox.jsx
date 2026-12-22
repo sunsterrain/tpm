@@ -18,6 +18,9 @@ import { Tooltip } from "react-tooltip";
 import "react/jsx-runtime";
 import range from "lodash/range";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
+import { Row } from "../../components/ui/Row.jsx";
+import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
 import { DividedTable } from "../../components/common/DividedTable.jsx";
 import { RelativePaddedHeaderCell } from "../../components/common/RelativePaddedHeaderCell.jsx";
 import { SemiboldHeaderCell } from "../../components/common/SemiboldHeaderCell.jsx";
@@ -26,6 +29,7 @@ import { RelativeHeaderCell } from "../../components/common/RelativeHeaderCell.j
 import { DividedTableBody } from "../../components/common/DividedTableBody.jsx";
 import { RelativePaddedCell } from "../../components/common/RelativePaddedCell.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { MutedTableCell } from "../../components/common/MutedTableCell.jsx";
 import { SlateBodyParagraph } from "../../components/common/SlateBodyParagraph.jsx";
 import { TextButton } from "../../components/common/TextButton.jsx";
@@ -154,12 +158,12 @@ export function CloudFilesSelectAllCheckbox({
                 </RelativePaddedCell>
                 <td className="p-3 text-sm">
                   {dataType !== resourceTypes.BLOB ? (
-                    <Text as="p" scale="sm" tone="strong">
+                    <Paragraph scale="sm" tone="strong">
                       {item.chatTitle ||
                         item.data?.title ||
                         item.data?.name ||
                         "-"}
-                    </Text>
+                    </Paragraph>
                   ) : (
                     <AttachmentBlobUrlHook
                       attachment={{
@@ -173,7 +177,7 @@ export function CloudFilesSelectAllCheckbox({
                       {({ blobURL }) => {
                         let value5;
                         return (
-                          <Stack layout="row" align="center" gapX="3">
+                          <Row gapX="3">
                             <button
                               data-element-id="cloud-files-open-button"
                               onClick={(event) => {
@@ -213,17 +217,12 @@ export function CloudFilesSelectAllCheckbox({
                               <>
                                 <Tooltip id={"expired-file" + item.id}>
                                   <Stack textSize="xs" space="2" mb="2">
-                                    <Stack
-                                      layout="row"
-                                      align="center"
-                                      justify="start"
-                                      gap="2"
-                                    >
+                                    <Row justify="start" gap="2">
                                       <WarningTriangleIcon className="w-5 h-5" />
                                       <Stack weight="medium">
                                         <Trans id="lyLs7B" />
                                       </Stack>
-                                    </Stack>
+                                    </Row>
                                     <div>
                                       <Trans id="13rt0y" />
                                     </div>
@@ -243,7 +242,7 @@ export function CloudFilesSelectAllCheckbox({
                                 />
                               </>
                             ) : null}
-                          </Stack>
+                          </Row>
                         );
                       }}
                     </AttachmentBlobUrlHook>
@@ -259,12 +258,12 @@ export function CloudFilesSelectAllCheckbox({
                 </MutedTableCell>
                 {eb2 ? (
                   <td className="whitespace-nowrap p-3 text-sm text-slate-500 dark:text-slate-400 min-w-[160px]">
-                    <Stack layout="row" justify="end" align="center" gap="3">
+                    <Row justify="end" gap="3">
                       <Stack position="relative">
                         {value2 === item.id ? (
-                          <Stack layout="row" align="center" justify="center">
+                          <CenteredRow>
                             <LoadingSpinner />
-                          </Stack>
+                          </CenteredRow>
                         ) : (
                           <ConfirmationButton
                             data-element-id="cloud-files-permanent-delete-button"
@@ -297,9 +296,9 @@ export function CloudFilesSelectAllCheckbox({
                       </Stack>
                       <Stack position="relative">
                         {value3 === item.id ? (
-                          <Stack layout="row" align="center" justify="center">
+                          <CenteredRow>
                             <LoadingSpinner />
-                          </Stack>
+                          </CenteredRow>
                         ) : (
                           <button
                             data-element-id="cloud-files-restore-button"
@@ -318,24 +317,21 @@ export function CloudFilesSelectAllCheckbox({
                           </button>
                         )}
                       </Stack>
-                    </Stack>
+                    </Row>
                   </td>
                 ) : (
                   <td className="whitespace-nowrap p-3 text-sm text-slate-500 dark:text-slate-400 min-w-[80px]">
-                    <Stack layout="row" justify="end" align="center">
+                    <Row justify="end">
                       <Stack position="relative">
                         {value4 === item.id && (
-                          <Stack
-                            layout="row"
-                            align="center"
-                            justify="center"
+                          <CenteredRow
                             fullWidth
                             position="absolute"
                             fullHeight
                             className={joinClassNames("start-0 top-0")}
                           >
                             <LoadingSpinner />
-                          </Stack>
+                          </CenteredRow>
                         )}
                         <ConfirmationButton
                           data-element-id="cloud-files-delete-button"
@@ -353,7 +349,7 @@ export function CloudFilesSelectAllCheckbox({
                           <Trans id="cnGeoo" />
                         </ConfirmationButton>
                       </Stack>
-                    </Stack>
+                    </Row>
                   </td>
                 )}
               </tr>
@@ -361,8 +357,7 @@ export function CloudFilesSelectAllCheckbox({
           </DividedTableBody>
         </DividedTable>
       </Stack>
-      <Stack
-        layout="wrap"
+      <WrappingRow
         gap="2"
         align="center"
         justify="between"
@@ -432,7 +427,7 @@ export function CloudFilesSelectAllCheckbox({
             <DoubleChevronRightIcon className="h-3.5 w-3.5 shrink-0" />
           </TextButton>
         </div>
-      </Stack>
+      </WrappingRow>
     </div>
   );
 }

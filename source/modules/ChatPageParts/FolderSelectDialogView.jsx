@@ -3,9 +3,10 @@ import { localizeExamplesFolderTitle } from "../chat/ExamplesFolderLocalization.
 import { AppDialog } from "../Dialog.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { IconButton } from "../components/ui/IconButton.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
 export function FolderSelectDialogView({
   open,
   setOpen,
@@ -24,28 +25,26 @@ export function FolderSelectDialogView({
       setOpen={setOpen}
       title={<Trans id="JCPOml" />}
     >
-      <Stack
+      <Column
         data-element-id="folder-select-list"
         mt="4"
-        layout="column"
         className="max-h-[calc(100vh-400px)]"
         overflow="yAuto"
       >
-        <Button
+        <IconButton
           data-element-id="folder-select-root-button"
           className="hover:bg-gray-300 hover:dark:bg-gray-700 duration-300"
-          padding="iconMd"
           rounded="md"
           align="start"
           onClick={() => callback("ROOT")}
         >
-          <Text fullWidth layout="row" className="space-x-2">
+          <InlineRow fullWidth className="space-x-2">
             <FolderOptionIcon className="w-6 h-6 shrink-0" />
             <Text truncate minZero>
               <Trans id="8uJpao" />
             </Text>
-          </Text>
-        </Button>
+          </InlineRow>
+        </IconButton>
         {folders.map((folder) => {
           let isDisabled = excludedFolderIDs.includes(folder.id);
           return (
@@ -77,7 +76,7 @@ export function FolderSelectDialogView({
                   paddingInlineStart: `calc(0.5rem + ${16 * folder.depth}px)`,
                 }}
               >
-                <Text fullWidth layout="row" className="space-x-2">
+                <InlineRow fullWidth className="space-x-2">
                   <FolderOptionIcon className="w-6 h-6 shrink-0" />
                   <Text truncate minZero>
                     {localizeExamplesFolderTitle(folder) ||
@@ -85,12 +84,12 @@ export function FolderSelectDialogView({
                         id: "e43Ana",
                       })}
                   </Text>
-                </Text>
+                </InlineRow>
               </button>
             </div>
           );
         })}
-      </Stack>
+      </Column>
     </AppDialog>
   );
 }

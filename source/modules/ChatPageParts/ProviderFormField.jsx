@@ -11,8 +11,11 @@ import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Field } from "../components/ui/Field.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export function ProviderFormField({
@@ -74,7 +77,7 @@ export function ProviderFormField({
           py="2"
           key={setting.name}
         >
-          <Stack layout="column" grow>
+          <Column grow>
             <FieldLabel
               htmlFor={provider.id + setting.name}
               tone="strong"
@@ -94,8 +97,7 @@ export function ProviderFormField({
               ) : null}
             </FieldLabel>
             {setting.description ? (
-              <Text
-                as="p"
+              <Paragraph
                 scale="xs"
                 tone="body"
                 className="leading-5 text-balance"
@@ -104,9 +106,9 @@ export function ProviderFormField({
                   i18n,
                   text: setting.description,
                 })}
-              </Text>
+              </Paragraph>
             ) : null}
-          </Stack>
+          </Column>
           <ConfigurableToggleSwitch
             data-element-id="provider-settings-form-field-toggle"
             ariaLabel={setting.label}
@@ -169,12 +171,12 @@ export function ProviderFormField({
           ) : null}
         </FieldLabel>
         {setting.description ? (
-          <Text as="p" scale="xs" tone="body" className="leading-5">
+          <Paragraph scale="xs" tone="body" className="leading-5">
             {handleI18nText({
               i18n,
               text: setting.description,
             })}
-          </Text>
+          </Paragraph>
         ) : null}
         {isMissing ? (
           <div className="mt-2 rounded-xl h-11 w-full overflow-hidden text-start cursor-text bg-slate-200/60 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 text-base dark:placeholder:text-slate-400 px-3 focus:ring-blue-600 focus:ring-2 grow border-none focus:ring-inset py-2 border border-gray-300  sm:text-sm dark:border-gray-500 dark:bg-zinc-700  flex items-center gap-2 min-w-0">
@@ -207,7 +209,7 @@ export function ProviderFormField({
             ) : null}
           </div>
         ) : (
-          <Stack mt="2" layout="row" gap="2">
+          <Row mt="2" gap="2" align="none">
             <Field
               dir="ltr"
               data-element-id="provider-settings-form-field-input"
@@ -251,7 +253,7 @@ export function ProviderFormField({
                 <Trans id="dEgA5A" />
               </ThemedButton>
             ) : null}
-          </Stack>
+          </Row>
         )}
       </Stack>
     );

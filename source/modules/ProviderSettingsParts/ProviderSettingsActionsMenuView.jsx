@@ -8,7 +8,7 @@ import {
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import { Trans } from "@lingui/react";
-import { Text } from "../components/ui/Text.jsx";
+import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
 export function ProviderSettingsActionsMenuView({
   disabled = false,
   canTestConnection = false,
@@ -39,9 +39,9 @@ export function ProviderSettingsActionsMenuView({
         className={secretEditButtonClasses}
         disabled={disabled}
       >
-        <Text srOnly>
+        <ScreenReaderText>
           <Trans id="cMq8Ah" />
-        </Text>
+        </ScreenReaderText>
         <MoreVerticalIcon className="w-5 h-5" />
       </MenuButton>
       <MenuItems

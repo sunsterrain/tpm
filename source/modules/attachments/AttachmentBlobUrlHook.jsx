@@ -6,7 +6,7 @@ import { SYNCABLE_BLOCK_TYPES } from "../state/ApplicationConstants.jsx";
 import { readCachedFileBlob } from "./PresignedResourceFetch.jsx";
 import { getBlobPresignTokens } from "./SyncBlobPresigning.jsx";
 import { getBlobObjectURL } from "../ChatStorage.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
 function useAttachmentBlobUrl(value) {
   let [state, setState] = React.useState(null),
     [flag, setFlag] = React.useState(false),
@@ -114,8 +114,8 @@ function AttachmentBlobUrlHook({
         <div className="dark:text-slate-400 dark:bg-white/10 text-slate-600 h-[44px] aspect-square bg-slate-100 rounded flex items-center justify-center flex-shrink-0">
           <WarningTriangleIcon className="w-5 h-5 text-red-500" />
         </div>
-        <Stack layout="column">
-          <Stack layout="column" align="start" className="max-w-[300px]">
+        <Column>
+          <Column align="start" className="max-w-[300px]">
             <div className="dark:text-white text-slate-900 text-sm font-medium leading-5 truncate">
               {attachment.metadata?.name ? (
                 <span>{attachment.metadata?.name}</span>
@@ -128,8 +128,8 @@ function AttachmentBlobUrlHook({
             <div className="dark:text-white text-slate-900 text-xs leading-tight">
               <Trans id="_p3htb" />
             </div>
-          </Stack>
-        </Stack>
+          </Column>
+        </Column>
       </div>
     </div>
   ) : (

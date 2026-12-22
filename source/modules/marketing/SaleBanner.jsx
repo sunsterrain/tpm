@@ -3,21 +3,20 @@ import { ArrowRightIcon } from "../icons/ArrowRightIcon.jsx";
 import "react/jsx-runtime";
 import { useLocalizedPath } from "../state/SiteLocationContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import { SaleCouponButton } from "./SaleCouponButton.jsx";
-import { CouponCodeCopyButton } from "./SaleCouponButton.jsx";
-import { ActivePromotionHook } from "./ActivePromotionHook.jsx";
+import { SaleCouponButton, CouponCodeCopyButton } from "./SaleCouponButton.jsx";
+import { useActivePromotion } from "./ActivePromotionHook.jsx";
 import * as React from "react";
 import {
   getSaleBannerDismissedKey,
   BUY_PATH,
 } from "../i18n/MarketingRouteCatalog.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
 let SaleBannerApi;
 let text = "--sale-banner-height";
 function SaleBanner() {
   let { _: _ } = useLingui(),
-    campaign = ActivePromotionHook(),
+    campaign = useActivePromotion(),
     localizedPath = useLocalizedPath(),
     value = campaign ? getSaleBannerDismissedKey(campaign.promotionId) : null,
     [state, setState] = React.useState(null);
@@ -52,9 +51,7 @@ function SaleBanner() {
       data-element-id="marketing-sale-banner-panel"
       className="sticky top-0 z-[60] flex h-9 items-center bg-gradient-to-r from-pink-500 to-red-600 text-white"
     >
-      <Stack
-        layout="row"
-        align="center"
+      <Row
         grow
         minZero
         textSize="xs"
@@ -115,7 +112,7 @@ function SaleBanner() {
           <Trans id="ADdmVT" />
           <ArrowRightIcon className="h-3 w-3" />
         </a>
-      </Stack>
+      </Row>
       <button
         type="button"
         onClick={() => {

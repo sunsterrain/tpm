@@ -14,7 +14,7 @@ import {
 } from "../ChatUtilities.jsx";
 import { useLingui } from "@lingui/react";
 import { useKeyboardShortcut } from "./useKeyboardShortcut.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function createConversationActions() {
@@ -111,12 +111,10 @@ export function createConversationActions() {
         );
     return !isChatFeatureEnabled("actionButtons", chatFeatures) ||
       messages.length <= 1 ? null : (
-      <Stack
+      <Row
         id="elements-in-action-buttons"
         textAlign="center"
         fullWidth
-        layout="row"
-        align="center"
         justify="end"
         gap="1"
       >
@@ -168,7 +166,7 @@ export function createConversationActions() {
             </span>
           </Button>
         ))}
-      </Stack>
+      </Row>
     );
   });
 }

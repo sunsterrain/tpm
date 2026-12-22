@@ -1,14 +1,6 @@
-import { Stack } from "../../components/ui/Stack.jsx";
+import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
 export let ChatPageView3 = () => (
-  <Stack
-    fullWidth
-    fullHeight
-    padding="6"
-    mt="5"
-    layout="row"
-    align="center"
-    justify="center"
-  >
+  <CenteredRow fullWidth fullHeight padding="6" mt="5">
     <span className="w-[250px] aspect-[498/160]">
       <img
         loading="lazy"
@@ -16,5 +8,5 @@ export let ChatPageView3 = () => (
         src="/assets/landing-page/prompt-caching.webp"
       />
     </span>
-  </Stack>
+  </CenteredRow>
 );

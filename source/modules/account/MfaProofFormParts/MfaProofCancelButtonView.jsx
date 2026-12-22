@@ -6,10 +6,10 @@ import "../MfaProofForm.jsx";
 import { MfaCodeForm } from "../MfaVerificationForm.jsx";
 import {
   WARNING_NOTICE_CLASS,
-  LINK_BUTTON_CLASS,
-  MUTED_TEXT_CLASS,
   ERROR_NOTICE_CLASS,
 } from "../../ui/AccountFormStyles.jsx";
+import { MutedText } from "../../components/ui/MutedText.jsx";
+import { TextLinkButton } from "../../components/ui/TextLinkButton.jsx";
 import { joinClassNames } from "../../ChatUtilities.jsx";
 import {
   authenticateWithPasskey,
@@ -17,6 +17,9 @@ import {
 } from "../MfaVerificationForm.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { Row } from "../../components/ui/Row.jsx";
+import { WarningAlert } from "../../components/blocks/WarningAlert.jsx";
 export function MfaProofCancelButtonView({
   submitLabel,
   submitTheme = "blue",
@@ -64,21 +67,14 @@ export function MfaProofCancelButtonView({
     };
   if (!canUsePasskey && !value2)
     return (
-      <Stack data-element-id={value} layout="column" gap="3">
-        <Stack
-          role="alert"
-          layout="row"
-          align="start"
-          gap="2"
-          className={joinClassNames(WARNING_NOTICE_CLASS)}
-        >
-          <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
+      <Column data-element-id={value} gap="3">
+        <WarningAlert className={joinClassNames(WARNING_NOTICE_CLASS)}>
           <Stack minZero grow>
             {unavailableMessage}
           </Stack>
-        </Stack>
+        </WarningAlert>
         {onCancel ? (
-          <Stack layout="row" justify="end">
+          <Row justify="end" align="none">
             <ThemedButton
               data-element-id="mfa-proof-cancel-button"
               theme="light-slate"
@@ -86,9 +82,9 @@ export function MfaProofCancelButtonView({
             >
               <Trans id="dEgA5A" />
             </ThemedButton>
-          </Stack>
+          </Row>
         ) : null}
-      </Stack>
+      </Column>
     );
   if (_ === "code" || !canUsePasskey)
     return (
@@ -109,15 +105,15 @@ export function MfaProofCancelButtonView({
         disabled={disabled}
         extraMethodAction={
           canUsePasskey ? (
-            <button
+            <TextLinkButton
               type="button"
               data-element-id="mfa-use-passkey-button"
-              className={joinClassNames(LINK_BUTTON_CLASS, "py-1")}
+              className="py-1"
               disabled={loading || disabled}
               onClick={() => callback2("passkey")}
             >
               <Trans id="IPYRha" />
-            </button>
+            </TextLinkButton>
           ) : null
         }
       />
@@ -125,29 +121,28 @@ export function MfaProofCancelButtonView({
   let isDisabled = loading || flag,
     value4 = state || error2;
   return (
-    <Stack data-element-id={value} layout="column" gap="2">
+    <Column data-element-id={value} gap="2">
       {showHelp ? (
-        <p className={MUTED_TEXT_CLASS}>
+        <MutedText as="p">
           <Trans id="5gGH3B" />
-        </p>
+        </MutedText>
       ) : null}
       {value2 ? (
-        <Stack layout="column" align="start">
-          <button
+        <Column align="start">
+          <TextLinkButton
             type="button"
             data-element-id="mfa-use-code-button"
-            className={joinClassNames(LINK_BUTTON_CLASS, "-my-2.5 py-2.5")}
+            className="-my-2.5 py-2.5"
             disabled={isDisabled || disabled}
             onClick={() => callback2("code")}
           >
             {hasAuthenticator ? <Trans id="ThpfvJ" /> : <Trans id="8wYUzl" />}
-          </button>
-        </Stack>
+          </TextLinkButton>
+        </Column>
       ) : null}
       {value4 ? (
-        <Stack
+        <Row
           role="alert"
-          layout="row"
           align="start"
           gap="2"
           mt="2"
@@ -158,10 +153,9 @@ export function MfaProofCancelButtonView({
             <div>{value4}</div>
             {errorAction && !state ? <Stack mt="2">{errorAction}</Stack> : null}
           </Stack>
-        </Stack>
+        </Row>
       ) : null}
-      <Stack
-        layout="row"
+      <Row
         gap="2"
         mt="2"
         className={joinClassNames(
@@ -169,6 +163,7 @@ export function MfaProofCancelButtonView({
             ? "flex-col"
             : "flex-col-reverse sm:flex-row sm:justify-end",
         )}
+        align="none"
       >
         {onCancel && !fullWidthSubmit ? (
           <ThemedButton
@@ -201,7 +196,7 @@ export function MfaProofCancelButtonView({
             <Trans id="dEgA5A" />
           </ThemedButton>
         ) : null}
-      </Stack>
-    </Stack>
+      </Row>
+    </Column>
   );
 }

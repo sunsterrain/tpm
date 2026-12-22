@@ -12,7 +12,7 @@ import { ShareIcon } from "../../icons/ClockSearchAndUtilityIcons.jsx";
 import { isSkillPlugin } from "../../ChatUtilities.jsx";
 import { getPluginFunctions } from "../../ChatStorage.jsx";
 import { PluginIcon } from "../../plugins/PluginIcon.jsx";
-import { uuidv4 } from "../../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import {
   getOAuthClientMetadata,
   cloneValue,
@@ -27,7 +27,13 @@ import { McpStore } from "../McpStore.jsx";
 import { PluginEditor } from "../PluginEditor.jsx";
 import "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { Row } from "../../components/ui/Row.jsx";
+import { SplitRow } from "../../components/ui/SplitRow.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { Heading } from "../../components/ui/Heading.jsx";
+import { InlineRow } from "../../components/ui/InlineRow.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { Button } from "../../components/ui/Button.jsx";
 export function PluginsManagerBackButton({
   selectedUUID,
@@ -87,9 +93,9 @@ export function PluginsManagerBackButton({
           <div className="w-20 aspect-square dark:opacity-80">
             <img src="/assets/modellist-icon.webp" />
           </div>
-          <Text as="p" tone="soft" scale="xs" antialiased>
+          <Paragraph tone="soft" scale="xs" antialiased>
             <Trans id="DDexfM" />
-          </Text>
+          </Paragraph>
         </Stack>
       )}
       {selectedUUID === "STORE" && showPluginsStore ? (
@@ -133,7 +139,7 @@ export function PluginsManagerBackButton({
         />
       ) : null}
       {en2 ? (
-        <Stack layout="column" fullHeight minHeightZero>
+        <Column fullHeight minHeightZero>
           {isEditMode ? (
             <Stack grow minHeightZero overflow="yAuto" scrollbar>
               <PluginEditor
@@ -180,14 +186,7 @@ export function PluginsManagerBackButton({
             </Stack>
           ) : (
             <>
-              <Stack
-                layout="row"
-                align="center"
-                justify="between"
-                gap="4"
-                wrapItems
-                noShrink
-              >
+              <SplitRow gap="4" wrapItems noShrink>
                 <ConfigurableToggleSwitch
                   data-element-id="plugins-manager-enable-toggle"
                   allowShrink={true}
@@ -212,22 +211,20 @@ export function PluginsManagerBackButton({
                     }
                   }}
                   label={
-                    <Text
-                      as="h2"
+                    <Heading
                       scale="xl2"
                       weight="semibold"
                       layout="rowStart"
                       gap="2"
                       minZero
                     >
-                      <Text
+                      <InlineRow
                         className="w-8 h-8"
-                        layout="row"
                         extraClassName="justify-center"
                         noShrink
                       >
                         <PluginIcon size="medium" plugin={en2} />
-                      </Text>
+                      </InlineRow>
                       <Text truncate>{en2.title}</Text>
                       {getPluginFunctions(en2).find(
                         (item) => item.implementationType === "mcp",
@@ -244,7 +241,7 @@ export function PluginsManagerBackButton({
                           MCP
                         </Text>
                       ) : null}
-                    </Text>
+                    </Heading>
                   }
                   labelOrder="last"
                   key={en2.id}
@@ -253,13 +250,7 @@ export function PluginsManagerBackButton({
                 en2.internalPlugin ||
                 en2.isOrgPlugin ||
                 !isChatFeatureEnabled("addNewPlugins", chatFeatures) ? null : (
-                  <Stack
-                    className="ms-auto"
-                    layout="row"
-                    align="center"
-                    justify="end"
-                    gap="2"
-                  >
+                  <Row className="ms-auto" justify="end" gap="2">
                     {en2.system ||
                     en2.mcpHttpPlugin ||
                     isSkillPlugin(en2) ? null : (
@@ -341,9 +332,9 @@ export function PluginsManagerBackButton({
                         </ThemedButton>
                       </ConfirmationButton>
                     )}
-                  </Stack>
+                  </Row>
                 )}
-              </Stack>
+              </SplitRow>
               {value ? (
                 <Stack my="4" noShrink>
                   <FeatureUpgradeNotice name={`"${en2.title}" plugin`} />
@@ -358,7 +349,7 @@ export function PluginsManagerBackButton({
               </Stack>
             </>
           )}
-        </Stack>
+        </Column>
       ) : null}
     </div>
   );

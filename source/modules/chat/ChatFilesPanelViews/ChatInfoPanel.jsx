@@ -14,10 +14,18 @@ import { localizeExamplesFolderTitle } from "../ExamplesFolderLocalization.jsx";
 import { formatBytes } from "../../ChatUtilities.jsx";
 import { ModelAndProviderIcons } from "../../providers/ModelAndProviderIcons.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { Panel } from "../../components/ui/Panel.jsx";
+import { Row } from "../../components/ui/Row.jsx";
+import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
 import { Button } from "../../components/ui/Button.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { Heading } from "../../components/ui/Heading.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { DividedColumn } from "../../components/common/DividedColumn.jsx";
+import { StatPanel } from "../../components/blocks/StatPanel.jsx";
 export function ChatInfoPanel({
   el,
   selectedTab,
@@ -61,18 +69,17 @@ export function ChatInfoPanel({
   setEnabled,
 }) {
   return (
-    <Stack
+    <Column
       as="section"
       data-element-id="chat-info-panel"
       aria-label={CoreI18n._({
         id: "B8fJxx",
       })}
-      layout="column"
       fullHeight
       minHeightZero
       className="text-slate-900 dark:text-white"
     >
-      <Stack noShrink layout="row" align="center" gap="2" px="4" pt="2">
+      <Row noShrink gap="2" px="4" pt="2">
         <TabBar
           data-element-id="chat-info-tab-list"
           tabList={el}
@@ -95,7 +102,7 @@ export function ChatInfoPanel({
         >
           <CloseIcon className="h-5 w-5" />
         </Button>
-      </Stack>
+      </Row>
       <Stack minHeightZero grow overflow="yAuto" scrollbar padding="4">
         {selectedTab.id === "history" ? (
           <ChatSnapshotsListView
@@ -160,17 +167,16 @@ export function ChatInfoPanel({
             }}
           />
         ) : selectedTab.id === "about-this-chat" ? (
-          <Stack layout="column" align="start" justify="center" gap="8">
-            <Stack layout="column" gap="2" textSize="sm">
+          <Column align="start" justify="center" gap="8">
+            <Column gap="2" textSize="sm">
               <ChatTitleRegeneration
                 chatTitle={chatTitle}
                 onRegenerateTitleClicked={onRegenerateTitleClicked}
                 containerClassName="leading-6 text-base font-semibold flex items-center gap-2"
               />
               {currentFolder ? (
-                <Stack
+                <WrappingRow
                   textSize="sm"
-                  layout="wrap"
                   align="center"
                   gap="2"
                   className="text-slate-500 dark:text-slate-400"
@@ -178,15 +184,14 @@ export function ChatInfoPanel({
                   <span>
                     <Trans id="kNqMMd" />:
                   </span>
-                  <Text as="p" weight="medium" tone="strong">
+                  <Paragraph weight="medium" tone="strong">
                     {localizeExamplesFolderTitle(currentFolder)}
-                  </Text>
-                </Stack>
+                  </Paragraph>
+                </WrappingRow>
               ) : null}
               {U10 ? (
-                <Stack
+                <WrappingRow
                   className="text-slate-500 dark:text-slate-400"
-                  layout="wrap"
                   align="center"
                   gap="2"
                 >
@@ -196,12 +201,11 @@ export function ChatInfoPanel({
                   <Text weight="medium" tone="strong">
                     {new Date(U10).toLocaleString()}
                   </Text>
-                </Stack>
+                </WrappingRow>
               ) : null}
               {lastAssistantMessage?.createdAt ? (
-                <Stack
+                <WrappingRow
                   className="text-slate-500 dark:text-slate-400"
-                  layout="wrap"
                   align="center"
                   gap="2"
                 >
@@ -211,12 +215,11 @@ export function ChatInfoPanel({
                   <Text weight="medium" tone="strong">
                     {new Date(lastAssistantMessage?.createdAt).toLocaleString()}
                   </Text>
-                </Stack>
+                </WrappingRow>
               ) : null}
               {selectedMultimodelIDs.length > 1 ? null : (
-                <Stack
+                <WrappingRow
                   textSize="sm"
-                  layout="wrap"
                   align="center"
                   gap="2"
                   className="text-slate-500 dark:text-slate-400"
@@ -224,14 +227,12 @@ export function ChatInfoPanel({
                   <p>
                     <Trans id="Xi_nPV" />:
                   </p>
-                  <Stack
+                  <Row
                     className="text-slate-900 dark:text-white"
-                    layout="row"
-                    align="center"
                     gap="1"
                     weight="medium"
                   >
-                    <Stack
+                    <CenteredRow
                       style={
                         showContextLengthIndicator
                           ? {
@@ -242,9 +243,6 @@ export function ChatInfoPanel({
                       rounded="full"
                       padding="1"
                       className="bg-slate-300 w-4 h-4"
-                      layout="row"
-                      align="center"
-                      justify="center"
                     />
                     <Trans
                       id="BnhXW8"
@@ -255,65 +253,50 @@ export function ChatInfoPanel({
                     <Text scale="xs" className="font-normal" tone="soft">
                       ({currentContextLengthPercent}%)
                     </Text>
-                  </Stack>
-                </Stack>
+                  </Row>
+                </WrappingRow>
               )}
-            </Stack>
+            </Column>
             <Stack fullWidth space="2">
-              <Text as="h2" className="tracking-tight" weight="medium">
+              <Heading className="tracking-tight" weight="medium">
                 <Trans id="2NbyY_" />
-              </Text>
+              </Heading>
               <ResponsiveGrid columns={2} gap={2}>
-                <Stack surface="panel" layout="column" gap="2">
-                  <Text as="p" scale="sm" tone="soft" layout="row" gap="1">
-                    <Trans id="X4STYl" />
+                <StatPanel title={<Trans id="X4STYl" />}>
+                  {(ex2 || []).filter((item) => item.role !== "system").length}
+                </StatPanel>
+                <StatPanel title={<Trans id="vXYLWC" />}>
+                  {es2(B10)}{" "}
+                  <Text scale="xs" className="font-normal" tone="soft">
+                    <Trans id="RMz1kh" />
                   </Text>
-                  <Text as="p" tone="strong" weight="semibold" scale="base">
-                    {
-                      (ex2 || []).filter((item) => item.role !== "system")
-                        .length
-                    }
-                  </Text>
-                </Stack>
-                <Stack surface="panel" layout="column" gap="2">
-                  <Text as="p" scale="sm" tone="soft" layout="row" gap="1">
-                    <Trans id="vXYLWC" />
-                  </Text>
-                  <Text as="p" tone="strong" weight="semibold" scale="base">
-                    {es2(B10)}{" "}
-                    <Text scale="xs" className="font-normal" tone="soft">
-                      <Trans id="RMz1kh" />
-                    </Text>
-                  </Text>
-                </Stack>
-                <Stack surface="panel" layout="column" gap="2">
-                  <Text as="p" scale="sm" tone="soft" layout="row" gap="1">
+                </StatPanel>
+                <Panel layout="column" gap="2">
+                  <Paragraph scale="sm" tone="soft" layout="row" gap="1">
                     <Trans id="22YcmH" />
-                  </Text>
+                  </Paragraph>
                   {estimatedCost?.totalCachedTokens ? (
-                    <Text as="p" tone="strong" weight="semibold" scale="base">
+                    <Paragraph tone="strong" weight="semibold" scale="base">
                       {es2(estimatedCost?.totalCachedTokens)}
-                    </Text>
+                    </Paragraph>
                   ) : modelInfo.promptCachingSupported ? (
                     promptCachingEnabled ? (
-                      <Stack
+                      <Row
                         data-tooltip-id="global"
                         data-tooltip-content={CoreI18n._({
                           id: "V-yWeE",
                         })}
                         fitWidth
                         cursor="default"
-                        layout="row"
-                        align="center"
                         justify="start"
                         gap="1"
                         className="text-slate-500 dark:text-slate-400"
                       >
                         <Trans id="NoNwIX" />
                         <AlertCircleIcon className="sm:inline-block hidden w-4 h-4 shrink-0" />
-                      </Stack>
+                      </Row>
                     ) : (
-                      <Stack
+                      <Row
                         data-tooltip-id="global"
                         data-tooltip-content={CoreI18n._({
                           id: "offBHa",
@@ -322,18 +305,16 @@ export function ChatInfoPanel({
                         cursor="default"
                         weight="semibold"
                         textSize="base"
-                        layout="row"
-                        align="center"
                         justify="start"
                         gap="1"
                         className="text-slate-500 dark:text-slate-400"
                       >
                         0
                         <AlertCircleIcon className="sm:inline-block hidden w-4 h-4 shrink-0" />
-                      </Stack>
+                      </Row>
                     )
                   ) : (
-                    <Stack
+                    <Row
                       data-tooltip-id="global"
                       data-tooltip-content={CoreI18n._({
                         id: "WoAd6M",
@@ -342,49 +323,40 @@ export function ChatInfoPanel({
                       cursor="default"
                       weight="semibold"
                       textSize="base"
-                      layout="row"
-                      align="center"
                       justify="start"
                       gap="1"
                       className="text-slate-500 dark:text-slate-400"
                     >
                       0
                       <AlertCircleIcon className="sm:inline-block hidden w-3.5 h-3.5 shrink-0" />
-                    </Stack>
+                    </Row>
                   )}
-                </Stack>
+                </Panel>
                 {estimatedCost?.totalReasoningTokens ? (
-                  <Stack surface="panel" layout="column" gap="2">
-                    <Text as="p" scale="sm" tone="soft" layout="row" gap="1">
-                      <Trans id="uv692r" />
-                    </Text>
-                    <Text as="p" tone="strong" weight="semibold" scale="base">
-                      {es2(estimatedCost?.totalReasoningTokens)}
-                    </Text>
-                  </Stack>
+                  <StatPanel title={<Trans id="uv692r" />}>
+                    {es2(estimatedCost?.totalReasoningTokens)}
+                  </StatPanel>
                 ) : null}
                 {isTemporaryChat ? null : (
-                  <Stack surface="panel" layout="column" gap="2">
-                    <Text as="p" scale="sm" tone="soft" layout="row" gap="1">
+                  <Panel layout="column" gap="2">
+                    <Paragraph scale="sm" tone="soft" layout="row" gap="1">
                       <Trans id="ytTeWV" />
-                    </Text>
+                    </Paragraph>
                     <div className="font-semibold text-base text-slate-900 dark:text-white">
                       {ec2 ? formatBytes(ec2) : 0}
                     </div>
-                  </Stack>
+                  </Panel>
                 )}
                 {showCostEstimation && estimatedCost?.totalCostUSD > 0 ? (
-                  <Stack surface="panel" layout="column" gap="2">
-                    <Text as="p" scale="sm" tone="soft" layout="row" gap="1">
+                  <Panel layout="column" gap="2">
+                    <Paragraph scale="sm" tone="soft" layout="row" gap="1">
                       <Trans id="OPndva" />
-                    </Text>
-                    <Stack
+                    </Paragraph>
+                    <Row
                       data-tooltip-id="global"
                       data-tooltip-content={CoreI18n._({
                         id: "8MKAc9",
                       })}
-                      layout="row"
-                      align="center"
                       gap="1"
                       fitWidth
                       cursor="default"
@@ -393,28 +365,22 @@ export function ChatInfoPanel({
                     >
                       <Text tone="strong">{`$${(estimatedCost?.totalCostUSD || 0).toFixed(4).toLocaleString()}`}</Text>
                       <AlertCircleIcon className="sm:inline-block hidden w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400" />
-                    </Stack>
-                  </Stack>
+                    </Row>
+                  </Panel>
                 ) : null}
               </ResponsiveGrid>
             </Stack>
             {U10 ? (
               <Stack fullWidth space="2">
-                <Text as="h2" className="tracking-tight" weight="medium">
+                <Heading className="tracking-tight" weight="medium">
                   <Trans id="__nm2_" />
                   <Text className="ms-1" scale="sm" tone="soft">
                     ({em2?.length})
                   </Text>
-                </Text>
+                </Heading>
                 <DividedColumn>
                   {em2.map((item) => (
-                    <Stack
-                      padding="2"
-                      gap="2"
-                      layout="row"
-                      align="center"
-                      key={item.id}
-                    >
+                    <Row padding="2" gap="2" key={item.id}>
                       <ModelAndProviderIcons
                         model={item.id}
                         size="size6"
@@ -434,23 +400,23 @@ export function ChatInfoPanel({
                           ({item?.modelID || item?.id})
                         </Text>
                       </Text>
-                    </Stack>
+                    </Row>
                   ))}
                 </DividedColumn>
               </Stack>
             ) : null}
-          </Stack>
+          </Column>
         ) : (
-          <Stack layout="column" gap="6">
-            <Stack layout="column" gap="1">
+          <Column gap="6">
+            <Column gap="1">
               <h1 className="leading-6 w-full text-base font-semibold flex items-center justify-between gap-2">
                 <Trans id="lLeEP7" />
               </h1>
-              <Text as="p" scale="sm" tone="soft">
+              <Paragraph scale="sm" tone="soft">
                 <Trans id="nPWFGn" />
-              </Text>
-            </Stack>
-            <Stack layout="column" gap="2">
+              </Paragraph>
+            </Column>
+            <Column gap="2">
               <ConfigurableToggleSwitch
                 data-element-id="chat-info-context-indicator-toggle"
                 label={CoreI18n._({
@@ -480,10 +446,10 @@ export function ChatInfoPanel({
                   setEnabled={setEnabled}
                 />
               ) : null}
-            </Stack>
-          </Stack>
+            </Column>
+          </Column>
         )}
       </Stack>
-    </Stack>
+    </Column>
   );
 }

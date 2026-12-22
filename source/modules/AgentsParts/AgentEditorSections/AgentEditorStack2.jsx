@@ -1,5 +1,5 @@
-import { Stack } from "../../components/ui/Stack.jsx";
-import { Text } from "../../components/ui/Text.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { Trans } from "@lingui/react";
 import "react/jsx-runtime";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
@@ -31,9 +31,8 @@ export function AgentEditorStack2({
   state9,
 }) {
   return (
-    <Stack layout="column" gap="1">
-      <Text
-        as="p"
+    <Column gap="1">
+      <Paragraph
         px="2"
         scale="sm"
         className="cursor-default"
@@ -41,7 +40,7 @@ export function AgentEditorStack2({
         weight="semibold"
       >
         <Trans id="7FaY4u" />
-      </Text>
+      </Paragraph>
       {showUserTags
         ? callback12({
             sectionCode: "visibility",
@@ -130,6 +129,6 @@ export function AgentEditorStack2({
             ),
           })
         : null}
-    </Stack>
+    </Column>
   );
 }

@@ -6,6 +6,7 @@ import { genericErrorMessage } from "../ChatPage.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 export function OrgLoginSsoConnectionButtonView({ hostConfig }) {
   let { _: _ } = useLingui(),
     [flag, setFlag] = React.useState(false),
@@ -82,13 +83,7 @@ export function OrgLoginSsoConnectionButtonView({ hostConfig }) {
                     {item.name}
                   </ThemedButton>
                 ))}
-                <Stack
-                  my="2"
-                  layout="row"
-                  align="center"
-                  justify="center"
-                  gap="1.5"
-                >
+                <CenteredRow my="2" gap="1.5">
                   <LabeledCheckbox
                     data-element-id="org-login-force-relogin-checkbox"
                     checked={isChecked}
@@ -114,7 +109,7 @@ export function OrgLoginSsoConnectionButtonView({ hostConfig }) {
                   >
                     <InfoCircleIcon className="h-4 w-4" />
                   </button>
-                </Stack>
+                </CenteredRow>
               </Stack>
             ) : (
               <div className="text-sm text-slate-600 dark:text-slate-400 mt-2">

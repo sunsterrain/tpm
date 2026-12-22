@@ -9,7 +9,9 @@ import { AttachmentTypeIcon } from "../../attachments/AttachmentTypeIcon.jsx";
 import { Trans } from "@lingui/react";
 import "react/jsx-runtime";
 import { Button } from "../../components/ui/Button.jsx";
+import { LinkButton } from "../../components/ui/LinkButton.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Row } from "../../components/ui/Row.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { AttachmentRemoveButton } from "../../components/Attachments/AttachmentRemoveButton.jsx";
 export function AttachmentItem({
@@ -106,7 +108,7 @@ export function AttachmentItem({
         )}
       </div>
       <Stack minZero grow>
-        <Stack layout="row" minZero align="center" gap="1">
+        <Row minZero gap="1">
           {D10 ? (
             <input
               data-element-id="attachment-name-input"
@@ -174,7 +176,7 @@ export function AttachmentItem({
           onPasteAsText &&
           $10.source === "clipboard" &&
           !D10 ? (
-            <Button
+            <LinkButton
               data-element-id="attachment-paste-as-text-button"
               type="button"
               onClick={onPasteAsText}
@@ -187,9 +189,9 @@ export function AttachmentItem({
               className="z-20"
             >
               <Trans id="U42vrt" />
-            </Button>
+            </LinkButton>
           ) : null}
-        </Stack>
+        </Row>
         <div className="mt-0.5 truncate text-xs leading-5 text-slate-500 dark:text-slate-400">
           {error ? (
             value2

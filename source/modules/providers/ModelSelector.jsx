@@ -12,7 +12,8 @@ import { ModelAndProviderIcons } from "./ModelAndProviderIcons.jsx";
 import * as React from "react";
 import { filterByTitleSearch } from "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 function WidthHeightView({
   className = "",
@@ -79,11 +80,11 @@ function ModelSelector({
       onClose={() => setText("")}
       disabled={disabled || allModels.length === 0}
     >
-      <Stack
+      <Row
         data-element-id="model-select"
-        layout="row"
         position="relative"
         fullWidth
+        align="none"
       >
         <div className="ps-0.5 absolute start-2 top-1/2 transform -translate-y-1/2 pointer-events-none">
           {found ? (
@@ -101,9 +102,9 @@ function ModelSelector({
           disabled={disabled || allModels.length === 0}
           className="absolute end-2 top-1/2 transform -translate-y-1/2 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500"
         >
-          <Text srOnly>
+          <ScreenReaderText>
             <Trans id="9cUjxN" />
-          </Text>
+          </ScreenReaderText>
           <WidthHeightView className="w-5 h-5" />
         </ComboboxButton>
         <ComboboxInput
@@ -126,7 +127,7 @@ function ModelSelector({
             inputClassName,
           )}
         />
-      </Stack>
+      </Row>
       <ComboboxOptions
         data-element-id="model-select-options"
         anchor={{
@@ -156,7 +157,7 @@ function ModelSelector({
                       "group-hover:bg-slate-900/10 group-active:bg-slate-900/20 dark:group-hover:bg-white/20 dark:group-active:bg-white/25 rounded-xl -z-0 w-full absolute inset-y-0 end-0 flex items-center pe-2",
                     )}
                   />
-                  <Stack layout="row" align="center" gap="2">
+                  <Row gap="2">
                     <ModelAndProviderIcons
                       model={item.id}
                       defaultURL={item.iconUrl}
@@ -171,7 +172,7 @@ function ModelSelector({
                     >
                       {item.title}
                     </span>
-                  </Stack>
+                  </Row>
                   {selected ? (
                     <span className="text-blue-600 dark:text-blue-500 absolute inset-y-0 end-0 flex items-center pe-2">
                       <CheckIcon className="h-5 w-5" aria-hidden="true" />

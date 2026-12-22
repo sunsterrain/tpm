@@ -11,8 +11,13 @@ import { Trans } from "@lingui/react";
 import ReactTextareaAutosizeReactTextareaAutosize from "react-textarea-autosize";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
+import { Row } from "../../components/ui/Row.jsx";
+import { SplitRow } from "../../components/ui/SplitRow.jsx";
+import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { Field } from "../../components/ui/Field.jsx";
+import { TextAreaField } from "../../components/ui/TextAreaField.jsx";
 import { GrayCaptionBlock } from "../../components/common/GrayCaptionBlock.jsx";
 import { OrangeNote } from "../../components/common/OrangeNote.jsx";
 import { CaptionedHeading } from "../../components/common/CaptionedHeading.jsx";
@@ -81,14 +86,14 @@ export function AgentIdentity({
                 />
               </Stack>
               <Stack space="2">
-                <Stack layout="row" align="center" justify="between" gap="4">
+                <SplitRow gap="4">
                   <CaptionedHeading
                     data-element-id="ai-characters-description"
                     title={<Trans id="Nu4oKW" />}
                     caption={<Trans id="w3qvqD" />}
                   />
                   <div>{callback("description")}</div>
-                </Stack>
+                </SplitRow>
                 <ReactTextareaAutosizeReactTextareaAutosize
                   data-element-id="ai-characters-description-input"
                   disabled={en2 || isUpdating}
@@ -123,13 +128,7 @@ export function AgentIdentity({
                   />
                 </div>
               </Stack>
-              <Stack
-                layout="row"
-                align="center"
-                justify="start"
-                gap="2"
-                fullWidth
-              >
+              <Row justify="start" gap="2" fullWidth>
                 <div className="relative group/avatar w-20 h-20 shrink-0">
                   <ResolvedImageAndCharacterAvatar
                     character={{
@@ -182,13 +181,7 @@ export function AgentIdentity({
                     title={<Trans id="Szskbr" />}
                     caption={<Trans id="DLjqVh" />}
                   />
-                  <Stack
-                    layout="row"
-                    align="center"
-                    justify="center"
-                    fullWidth
-                    gap="2"
-                  >
+                  <CenteredRow fullWidth gap="2">
                     <input
                       dir="ltr"
                       data-element-id="ai-characters-pictureurl-input"
@@ -210,9 +203,9 @@ export function AgentIdentity({
                       onUploaded={(event) => V10(event)}
                       isPublic={uploadAvatarAsPublic}
                     />
-                  </Stack>
+                  </CenteredRow>
                 </Stack>
-              </Stack>
+              </Row>
             </>
           ),
         })}
@@ -238,14 +231,8 @@ export function AgentIdentity({
           children: (
             <Stack space="3">
               <Stack space="2">
-                <Stack
-                  layout="row"
-                  align="center"
-                  gap="5"
-                  fullWidth
-                  justify="between"
-                >
-                  <Stack layout="wrap" gap="1">
+                <SplitRow gap="5" fullWidth>
+                  <WrappingRow gap="1">
                     <GrayCaptionBlock>
                       <Trans id="BHoBQr" />
                     </GrayCaptionBlock>
@@ -254,11 +241,10 @@ export function AgentIdentity({
                         <Trans id="t03RMp" />
                       </OrangeNote>
                     ) : null}
-                  </Stack>
+                  </WrappingRow>
                   {callback("system-instruction")}
-                </Stack>
-                <Field
-                  as="textarea"
+                </SplitRow>
+                <TextAreaField
                   ref={textareaRef}
                   data-element-id="ai-characters-system-instruction-input"
                   disabled={en2 || isUpdating}

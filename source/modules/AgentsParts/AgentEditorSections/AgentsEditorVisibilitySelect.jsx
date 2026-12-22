@@ -1,10 +1,10 @@
 import "react/jsx-runtime";
-import { Field } from "../../components/ui/Field.jsx";
+import { SelectField } from "../../components/ui/SelectField.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { PromptTagsInput } from "../../agents/PromptTagsInput.jsx";
 import { handleTagsOrgUserGroups } from "../../Agents.jsx";
-import { Text } from "../../components/ui/Text.jsx";
+import { ErrorMessage } from "../../components/ui/ErrorMessage.jsx";
 export function AgentsEditorVisibilitySelect({
   _,
   orgUserGroups,
@@ -17,8 +17,7 @@ export function AgentsEditorVisibilitySelect({
 }) {
   return (
     <>
-      <Field
-        as="select"
+      <SelectField
         data-element-id="agents-editor-visibility-select"
         variant="raisedLight"
         scale="selectLoose"
@@ -43,7 +42,7 @@ export function AgentsEditorVisibilitySelect({
         <option value="exceptTags">
           <Trans id="wZORIX" />
         </option>
-      </Field>
+      </SelectField>
       {state8 ? (
         <Stack space="3">
           <Stack weight="semibold">
@@ -68,9 +67,9 @@ export function AgentsEditorVisibilitySelect({
             />
           </div>
           {orgUserGroups?.length ? null : (
-            <Text as="p" tone="error" scale="sm" mt="1">
+            <ErrorMessage mt="1">
               <Trans id="lhVh7O" />
-            </Text>
+            </ErrorMessage>
           )}
         </Stack>
       ) : null}

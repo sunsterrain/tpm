@@ -1,4 +1,6 @@
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
 import { joinClassNames4 } from "../../ChatPage.jsx";
 import { chatComposerHandler5 } from "../ChatComposerHandlers/chatComposerHandler5.jsx";
 import { InfoCircleIcon } from "../../icons/InfoCircleIcon.jsx";
@@ -29,9 +31,8 @@ export function ChatInputAttachmentList({
   return (
     <div inert={inert} className={inert ? "opacity-50" : ""}>
       {state3.length ? (
-        <Stack
+        <WrappingRow
           data-element-id="chat-input-attachment-list"
-          layout="wrap"
           align="center"
           justify="start"
           gap="2"
@@ -63,12 +64,12 @@ export function ChatInputAttachmentList({
               index,
             ),
           )}
-        </Stack>
+        </WrappingRow>
       ) : null}
       {flag11 && (content || "").indexOf("\n----") > -1 ? (
         <div className="w-full antialiased dark:text-white text-slate-900 p-3 mb-2 bg-white dark:bg-[--main-dark-color] rounded-xl ring-inset ring-1 ring-slate-400 dark:ring-slate-600 justify-start inline-flex gap-2">
           <InfoCircleIcon className="w-5 h-5 flex-shrink-0" />
-          <Stack layout="column" gap="1">
+          <Column gap="1">
             <Stack textSize="sm" weight="semibold" className="leading-5">
               <Trans
                 id="A8sVYP"
@@ -87,7 +88,7 @@ export function ChatInputAttachmentList({
             <Stack textSize="sm" weight="normal" className="leading-5">
               <Trans id="7fH3I5" />
             </Stack>
-          </Stack>
+          </Column>
         </div>
       ) : null}
     </div>

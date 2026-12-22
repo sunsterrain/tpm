@@ -4,7 +4,9 @@ import { filterByTitleSearch } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
 export function ModelSearchInputView({
   onSelected,
   allModels,
@@ -19,7 +21,7 @@ export function ModelSearchInputView({
     );
   return (
     <Stack space="2">
-      <Stack layout="row" position="relative" fullWidth>
+      <Row position="relative" fullWidth align="none">
         <input
           data-element-id="model-search-input"
           disabled={disabled || allModels.length === 0}
@@ -32,7 +34,7 @@ export function ModelSearchInputView({
             size === "small" ? "text-base sm:text-sm py-3" : "text-base py-2.5",
           )}
         />
-      </Stack>
+      </Row>
       <Stack overflow="auto" scrollbar className="max-h-[300px]">
         {items.map((item) => (
           <button
@@ -50,7 +52,7 @@ export function ModelSearchInputView({
                 "group-hover:bg-slate-900/10 group-active:bg-slate-900/20 dark:group-hover:bg-white/20 dark:group-active:bg-white/25 rounded-xl -z-0 w-full absolute inset-y-0 end-0 flex items-center pe-2",
               )}
             />
-            <Text layout="row" gap="2">
+            <InlineRow gap="2">
               <ModelAndProviderIcons
                 model={item.id}
                 defaultURL={item.iconUrl}
@@ -67,7 +69,7 @@ export function ModelSearchInputView({
               >
                 {item.title}
               </Text>
-            </Text>
+            </InlineRow>
           </button>
         ))}
         {items.length === 0 && text !== "" && (

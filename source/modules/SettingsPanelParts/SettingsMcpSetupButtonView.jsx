@@ -8,12 +8,13 @@ import { Trans } from "@lingui/react";
 import * as React from "react";
 import { McpServersSetupConnectorButtonView } from "./McpServersSetupConnectorButtonView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
 import { GraySmallNote } from "../components/common/GraySmallNote.jsx";
 export function SettingsMcpSetupButtonView({ onPluginShortcutClick }) {
   let { savedMCPConnectorDetails } = useMcpConnector(),
     [isOpen, setIsOpen] = React.useState(false);
   return (
-    <Stack layout="column" align="start" justify="start" gap="4" fullHeight>
+    <Column align="start" justify="start" gap="4" fullHeight>
       <GraySmallNote>
         <Trans id="cBimSo" />
       </GraySmallNote>
@@ -59,6 +60,6 @@ export function SettingsMcpSetupButtonView({ onPluginShortcutClick }) {
           }}
         />
       </AppDialog>
-    </Stack>
+    </Column>
   );
 }

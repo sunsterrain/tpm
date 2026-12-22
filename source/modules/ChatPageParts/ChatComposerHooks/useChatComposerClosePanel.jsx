@@ -1,46 +1,18 @@
 import * as React from "react";
-import {
-  hasRoomForSidePanel,
-  ChatUploads,
-  usePluginOAuthTokens,
-  useTitleGenerationSettings,
-  useSideChatSettings,
-  useEnableBackgroundMode,
-  useEnableKB,
-  useMemorySettings,
-  useContentWidth3,
-  useCustomNumberMessagesToLoad2,
-  useQueueDelaySeconds,
-  useHiddenInputActions,
-  useShortcutRenderer,
-  useEnableFloatingToolbar2,
-  mergeIntoMessageField,
-  useDropzone,
-} from "../../ChatPage.jsx";
+import { hasRoomForSidePanel } from "../../ChatPage.jsx";
 import { isImageAttachment } from "../../attachments/FileFormatAndMimeUtilities.jsx";
-import { chatComposerHandler } from "../ChatComposerHandlers/chatComposerHandler.jsx";
-import { SkillArchiveUtilities } from "../../agents/SkillArchiveUtilities.jsx";
-import {
-  chatTitlePrompt,
-  DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD,
-  DEFAULT_QUEUE_DELAY_SECONDS,
-  DEFAULT_HIDDEN_INPUT_ACTIONS,
-  isChatFeatureEnabled,
-  keyboardShortcuts,
-  isWideViewport,
-} from "../../ChatUtilities.jsx";
-import { DEFAULT_MEMORY_SETTINGS } from "../../agents/MemoryCommandRuntime.jsx";
-import { useUserMemories } from "../../Session.jsx";
-import { DEFAULT_CONTENT_WIDTH } from "../../state/ApplicationConstants.jsx";
-import { OAuthClient } from "../../plugins/OAuthClient.jsx";
-import {
-  useClickOutside,
-  useIsFirstRender,
-} from "../../ui/InteractionHooks.jsx";
-import * as Lodash from "lodash";
-import { chatComposerCallback } from "../ChatComposerHandlers/chatComposerCallback.jsx";
-import { useLingui } from "@lingui/react";
-import * as NextRouter from "next/router";
+import "../ChatComposerHandlers/chatComposerHandler.jsx";
+import "../../agents/SkillArchiveUtilities.jsx";
+import "../../ChatUtilities.jsx";
+import "../../agents/MemoryCommandRuntime.jsx";
+import "../../Session.jsx";
+import "../../state/ApplicationConstants.jsx";
+import "../../plugins/OAuthClient.jsx";
+import "../../ui/InteractionHooks.jsx";
+import "lodash";
+import "../ChatComposerHandlers/chatComposerCallback.jsx";
+import "@lingui/react";
+import "next/router";
 export function useChatComposerClosePanel({
   edittingIndex,
   onCloseDesktopSidebar,

@@ -2,24 +2,16 @@ import * as Lodash from "lodash";
 import "../attachments/Base64DataUrlParser.jsx";
 import "../chat/ContextWindowTruncation.jsx";
 import "../attachments/AttachmentPromptFormatter.jsx";
-import { AttachmentTextExtractionApi as AttachmentTextExtractionApiImport } from "../attachments/AttachmentTextExtraction.jsx";
-import { PresignedResourceFetchApi as PresignedResourceFetchApiImport } from "../attachments/PresignedResourceFetch.jsx";
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "../ChatUtilities.jsx";
+import "../attachments/AttachmentTextExtraction.jsx";
+import "../attachments/PresignedResourceFetch.jsx";
 import { resolveApiOrigin } from "../ChatUtilities.jsx";
-import { UuidUtilitiesApi as UuidUtilitiesApiImport } from "../state/UuidUtilities.jsx";
-import { PublicNetworkAddressValidationApi as PublicNetworkAddressValidationApiImport } from "../state/PublicNetworkAddressValidation.jsx";
-import { AttachmentContentBuildersApi as AttachmentContentBuildersApiImport } from "../attachments/AttachmentContentBuilders.jsx";
+import "../state/PublicNetworkAddressValidation.jsx";
+import "../attachments/AttachmentContentBuilders.jsx";
 import {
   PROVIDER_TOOL_CALL_TYPE,
   PROVIDER_TOOL_IDS,
   PROVIDER_TOOL_CALL_RESULT_TYPE,
 } from "./ProviderToolConstants.jsx";
-var AttachmentTextExtractionApi = AttachmentTextExtractionApiImport;
-var PresignedResourceFetchApi = PresignedResourceFetchApiImport;
-var ChatUtilitiesApi = ChatUtilitiesApiImport;
-var UuidUtilitiesApi = UuidUtilitiesApiImport;
-var PublicNetworkAddressValidationApi = PublicNetworkAddressValidationApiImport;
-var AttachmentContentBuildersApi = AttachmentContentBuildersApiImport;
 let _ = ["bash_code_execution", "text_editor_code_execution"];
 let items = [
   "bash_code_execution_tool_result",
@@ -309,13 +301,7 @@ const ProviderToolMessageConversion = (
 };
 export {
   buildClaudeFileContentUrl,
-  PublicNetworkAddressValidationApi,
-  AttachmentContentBuildersApi,
-  UuidUtilitiesApi,
-  PresignedResourceFetchApi,
-  AttachmentTextExtractionApi,
   getAnthropicCodeExecutionOriginalCall,
-  ChatUtilitiesApi,
   claudeMessageFields,
   sanitizeClaudeContentBlocks,
 };

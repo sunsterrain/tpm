@@ -3,7 +3,7 @@ import {
   useOpenAISpeechModel,
   useOpenAISpeechSpeed,
 } from "../SpeechPlayer.jsx";
-import { ProviderSettingsHook } from "../../providers/ProviderSettingsHook.jsx";
+import { useProviders } from "../../providers/ProviderSettingsHook.jsx";
 import { useChatRuntimeContext } from "../../chat/ChatRuntimeContext.jsx";
 import {
   OPENAI_SPEECH_VOICES,
@@ -26,7 +26,7 @@ export function OpenAISpeechPlayer({
     [openAISpeechSpeed, setOpenAISpeechSpeed] = useOpenAISpeechSpeed(1),
     chatRuntimeContext = useChatRuntimeContext(),
     { chatFeatures } = chatRuntimeContext.serverHostConfig,
-    { getProviderSettingsByID } = ProviderSettingsHook(),
+    { getProviderSettingsByID } = useProviders(),
     apiKey = getProviderSettingsByID("openai")?.apiKey;
   return (
     <FetchedAudioPlayer

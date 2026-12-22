@@ -4,7 +4,7 @@ import { joinClassNames } from "../ChatUtilities.jsx";
 import { maskSecret } from "../ProviderCatalog.jsx";
 import { useLingui } from "@lingui/react";
 import * as React from "react";
-import { handleI18nText } from "./handleI18nText.jsx";
+import { translateApiSettingText } from "./handleI18nText.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function ProviderSettingsSecretEditButtonView({
   provider,
@@ -62,7 +62,7 @@ export function ProviderSettingsSecretEditButtonView({
       placeholder={_({
         id: "tp5ZaW",
         values: {
-          0: handleI18nText({
+          0: translateApiSettingText({
             i18n,
             text: setting.label,
           }),

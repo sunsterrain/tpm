@@ -1,14 +1,17 @@
 import "react/jsx-runtime";
 import { Trans } from "@lingui/react";
 import * as React from "react";
-import { LocalState } from "../LocalState.jsx";
+import { createPersistedState } from "../LocalState.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
-import { Field } from "../components/ui/Field.jsx";
+import { RangeSlider } from "../components/ui/RangeSlider.jsx";
+import { SelectField } from "../components/ui/SelectField.jsx";
 import { UnderlineButton } from "../components/common/UnderlineButton.jsx";
-let useBrowserVoice = LocalState("useBrowserVoice"),
-  useBrowserVoiceRate = LocalState("useBrowserVoiceRate"),
-  useBrowserVoicePitch = LocalState("useBrowserVoicePitch");
+import { RangeEndLabels } from "../components/blocks/RangeEndLabels.jsx";
+let useBrowserVoice = createPersistedState("useBrowserVoice"),
+  useBrowserVoiceRate = createPersistedState("useBrowserVoiceRate"),
+  useBrowserVoicePitch = createPersistedState("useBrowserVoicePitch");
 function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
   let [flag, setFlag] = React.useState(false),
     [items, setItems] = React.useState([]),
@@ -47,12 +50,11 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
   return flag ? (
     <Stack space="4">
       <Stack space="2">
-        <Stack layout="row" align="center" justify="center" gap="2">
+        <CenteredRow gap="2">
           <FieldLabel weight="semibold" fixed>
             <Trans id="cKuv8v" />
           </FieldLabel>
-          <Field
-            as="select"
+          <SelectField
             data-element-id="settings-browser-speech-voice-select"
             id="model"
             variant="ringGrayDim"
@@ -75,8 +77,8 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
                 {item.lang})
               </option>
             ))}
-          </Field>
-        </Stack>
+          </SelectField>
+        </CenteredRow>
         <Stack textSize="xs">
           <Trans id="CvvaRA" />
         </Stack>
@@ -105,12 +107,9 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
           </UnderlineButton>
         </FieldLabel>
         <Stack fullWidth>
-          <Field
+          <RangeSlider
             data-element-id="settings-browser-speech-rate-input"
             type="range"
-            variant="filled"
-            scale="slider"
-            rounded="lg"
             className="transparent cursor-pointer appearance-none"
             min={0}
             max={2}
@@ -124,20 +123,10 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
                 : setBrowserVoiceRate(event.target.value)
             }
           />
-          <Stack
-            className="text-gray-500"
-            textSize="xs"
-            layout="row"
-            align="center"
-            justify="between"
-          >
-            <div>
-              <Trans id="w625t8" />
-            </div>
-            <div>
-              <Trans id="qmIOJX" />
-            </div>
-          </Stack>
+          <RangeEndLabels
+            start={<Trans id="w625t8" />}
+            end={<Trans id="qmIOJX" />}
+          />
         </Stack>
       </Stack>
       <Stack space="2">
@@ -162,12 +151,9 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
           </UnderlineButton>
         </FieldLabel>
         <Stack fullWidth>
-          <Field
+          <RangeSlider
             data-element-id="settings-browser-speech-pitch-input"
             type="range"
-            variant="filled"
-            scale="slider"
-            rounded="lg"
             className="transparent cursor-pointer appearance-none"
             min={0}
             max={2}
@@ -181,20 +167,10 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
                 : setBrowserVoicePitch(event.target.value)
             }
           />
-          <Stack
-            className="text-gray-500"
-            textSize="xs"
-            layout="row"
-            align="center"
-            justify="between"
-          >
-            <div>
-              <Trans id="pdO539" />
-            </div>
-            <div>
-              <Trans id="bgYTxy" />
-            </div>
-          </Stack>
+          <RangeEndLabels
+            start={<Trans id="pdO539" />}
+            end={<Trans id="bgYTxy" />}
+          />
         </Stack>
       </Stack>
     </Stack>

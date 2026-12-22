@@ -1,12 +1,11 @@
 import "react/jsx-runtime";
 import { joinClassNames } from "../ChatUtilities.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
 export function ThemedBadge({ children, className, theme = "default-dark" }) {
   return (
-    <Text
+    <InlineRow
       scale="xs"
       weight="semibold"
-      layout="row"
       rounded="full"
       px="2"
       py="1"
@@ -23,6 +22,6 @@ export function ThemedBadge({ children, className, theme = "default-dark" }) {
       )}
     >
       {children}
-    </Text>
+    </InlineRow>
   );
 }

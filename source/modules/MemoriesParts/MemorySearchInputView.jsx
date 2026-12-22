@@ -14,25 +14,27 @@ import { MemoryDetailDialog } from "../agents/MemoryDetailDialog.jsx";
 import {
   filterMemoriesByScopes,
   handleStore2,
+  getMemoryTitleAndDescription,
+  EMPTY_MEMORIES,
 } from "../agents/MemoryCommandRuntime.jsx";
-import { getMemoryTitleAndDescription } from "../agents/MemoryCommandRuntime.jsx";
-import { EMPTY_MEMORIES } from "../agents/MemoryCommandRuntime.jsx";
 import { localizeExamplesFolderTitle } from "../chat/ExamplesFolderLocalization.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import { UserCharactersHook } from "../agents/UserCharactersHook.jsx";
-import { useSession } from "../Session.jsx";
-import { useUserMemories } from "../Session.jsx";
+import { useUserCharacters } from "../agents/UserCharactersHook.jsx";
+import { useSession, useUserMemories } from "../Session.jsx";
 import { i18n } from "@lingui/core";
 import { formatDistanceToNow } from "date-fns";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function MemorySearchInputView() {
   let { userMemories, setUserMemories } = useUserMemories(),
     [, callback] = useDeletedMemoryIDs([]),
     { scheduleSync } = useSession(),
-    [value] = UserCharactersHook(null),
+    [value] = useUserCharacters(null),
     [folderList] = useFolderList([]),
     chatRuntimeContext = useChatRuntimeContext(),
     [value2, setValue2] = React.useState("all"),
@@ -240,7 +242,7 @@ export function MemorySearchInputView() {
           });
   return (
     <Stack space="5">
-      <Stack layout="row" fullWidth minZero align="center" gap="2">
+      <Row fullWidth minZero gap="2">
         <SearchInput
           data-element-id="memory-search-input"
           containerClassName="min-w-0 flex-1"
@@ -258,7 +260,7 @@ export function MemorySearchInputView() {
           containerClassName="!w-auto !min-w-0 !grow-0 shrink-0"
           className="!w-auto"
         />
-      </Stack>
+      </Row>
       {items5.length === 0 ? (
         <div className="text-slate-500 dark:text-slate-400 text-sm w-full py-8 px-4 text-center border-2 border-slate-300 border-dashed rounded-xl dark:border-slate-600">
           {value10}
@@ -286,12 +288,10 @@ export function MemorySearchInputView() {
                 memoryScopeStyles[item.scope] || memoryScopeStyles.global,
               _Viewr = memoryScopeStyle.Icon;
             return (
-              <Stack
+              <Row
                 as="li"
                 data-element-id="memory-item"
                 data-element-key={item.id}
-                layout="row"
-                align="center"
                 gap="3"
                 rounded="xl"
                 px="2"
@@ -305,28 +305,19 @@ export function MemorySearchInputView() {
                   onClick={() => setMemory(item)}
                   className="flex min-w-0 flex-1 cursor-pointer items-start gap-3 text-start"
                 >
-                  <Stack
-                    layout="row"
-                    align="center"
-                    justify="center"
+                  <CenteredRow
                     noShrink
                     rounded="lg"
                     mt="0.5"
                     className={`h-8 w-8 ${memoryScopeStyle.className}`}
                   >
                     <_Viewr className="h-4 w-4" aria-hidden="true" />
-                  </Stack>
+                  </CenteredRow>
                   <Stack minZero>
                     <div className="truncate font-semibold text-slate-900 dark:text-slate-100">
                       {value6.get(item.id).title}
                     </div>
-                    <Stack
-                      mt="1"
-                      layout="wrap"
-                      align="center"
-                      gapX="2"
-                      gapY="1"
-                    >
+                    <WrappingRow mt="1" align="center" gapX="2" gapY="1">
                       <Text
                         scale="xs"
                         weight="medium"
@@ -348,7 +339,7 @@ export function MemorySearchInputView() {
                           />
                         </Text>
                       ) : null}
-                    </Stack>
+                    </WrappingRow>
                   </Stack>
                 </button>
                 <ConfirmationButton
@@ -358,7 +349,7 @@ export function MemorySearchInputView() {
                 >
                   <Trans id="cnGeoo" />
                 </ConfirmationButton>
-              </Stack>
+              </Row>
             );
           })}
         </Stack>

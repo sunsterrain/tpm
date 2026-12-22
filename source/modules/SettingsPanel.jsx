@@ -1,24 +1,16 @@
 import "react/jsx-runtime";
-import * as LinguiReactPackage from "@lingui/react";
-const LinguiReactImport = {
-  T: LinguiReactPackage["I18nProvider"],
-  O: LinguiReactPackage["Trans"],
-  z: LinguiReactPackage["useLingui"],
-};
-import * as LinguiCorePackage from "@lingui/core";
-const LinguiCoreImport = {
-  f: LinguiCorePackage["i18n"],
-};
+import { Trans } from "@lingui/react";
+import "@lingui/core";
 import "./Theme.jsx";
 import "./state/ApplicationConstants.jsx";
-import { LocalState } from "./LocalState.jsx";
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "./ChatUtilities.jsx";
+import { createPersistedState } from "./LocalState.jsx";
+import "./ChatUtilities.jsx";
 import "./state/SidebarThemeHook.jsx";
-import { LoadingSpinnerApi as LoadingSpinnerApiImport } from "./icons/LoadingSpinner.jsx";
+import "./icons/LoadingSpinner.jsx";
 import "./ui/ConfirmationButton.jsx";
 import "react";
 import "./ui/ConfigurableToggleSwitch.jsx";
-import { ChatRuntimeContextApi as ChatRuntimeContextApiImport } from "./chat/ChatRuntimeContext.jsx";
+import "./chat/ChatRuntimeContext.jsx";
 import "./providers/InstalledModelsHook.jsx";
 import "./icons/ChevronRightIcon.jsx";
 import "./account/LinkedDeviceManagement.jsx";
@@ -42,12 +34,7 @@ import "./attachments/LocalizedFileSizeFormatter.jsx";
 import "./Account.jsx";
 import "./Recording.jsx";
 import "./account/HostedUserProvider.jsx";
-import * as ReactHotToastPackage from "react-hot-toast";
-const ReactHotToastImport = {
-  K: ReactHotToastPackage["Toaster"],
-  c: ReactHotToastPackage["toast"],
-  U: ReactHotToastPackage["toast"],
-};
+import "react-hot-toast";
 import "./icons/ReactIconsMediumPack.jsx";
 import { GenIcon } from "react-icons";
 import "./icons/CloudOutlineIcon.jsx";
@@ -62,59 +49,58 @@ import "./icons/QuotationAndChatIcons.jsx";
 import "./icons/PaletteIcon.jsx";
 import "./icons/PuzzlePieceIcon.jsx";
 import "./icons/UserOutlineIcon.jsx";
-import * as DateFnsPackage from "date-fns";
-const DateFnsImport = {
-  f: DateFnsPackage["format"],
-};
+import "date-fns";
 import "./plugins/InstalledPluginsHook.jsx";
 import "./agents/UserCharactersHook.jsx";
 import "./state/SyncResponseParser.jsx";
 import "fast-json-stable-stringify";
 import { ArchiveIcon } from "./icons/ReactIconsLargeSolidPack.jsx";
 import * as Jszip from "jszip";
-import { PresignedResourceFetchApi as PresignedResourceFetchApiImport } from "./attachments/PresignedResourceFetch.jsx";
+import "./attachments/PresignedResourceFetch.jsx";
 import { getBlobPresignTokens } from "./attachments/SyncBlobPresigning.jsx";
-import { ChatStorageSection8 as ChatStorageSection8Import } from "./ChatStorage.jsx";
 import { collectSyncedBlobs } from "./ChatStorage.jsx";
 import "object-sizeof";
 import "./providers/DefaultModelParametersHook.jsx";
-import { uuidv4 } from "./state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import "./ui/ObjectPathPatcher.jsx";
 import "./ui/InlineErrorMessage.jsx";
-import { UsageLimitUtilitiesSection1 as UsageLimitUtilitiesSection1Import } from "./providers/UsageLimitUtilities.jsx";
+import "./providers/UsageLimitUtilities.jsx";
 import "./ui/SidebarIconButton.jsx";
 let SettingsPanelApi;
-var LinguiReact = LinguiReactImport;
-var LinguiCore = LinguiCoreImport;
-var ChatUtilitiesApi = ChatUtilitiesApiImport;
-let useSidebarColorHue = LocalState("useSidebarColorHue");
-let useCompactSidebarLine = LocalState("useCompactSidebarLine");
-let useFontSize = LocalState("useFontSize");
-let useContentWidth = LocalState("useContentWidth");
+let useSidebarColorHue = createPersistedState("useSidebarColorHue");
+let useCompactSidebarLine = createPersistedState("useCompactSidebarLine");
+let useFontSize = createPersistedState("useFontSize");
+let useContentWidth = createPersistedState("useContentWidth");
 import "./SettingsPanelParts/SettingsAppearanceThemeSelectView.jsx";
-var LoadingSpinnerApi = LoadingSpinnerApiImport;
-let useExtensionURLs = LocalState("useExtensionURLs");
+let useExtensionURLs = createPersistedState("useExtensionURLs");
 import "./SettingsPanelParts/SettingsExtensionsLearnMoreLinkView.jsx";
-let useSearchEngine = LocalState("useSearchEngine");
-let useSoundMode = LocalState("useSoundMode");
-let useEnterToSend = LocalState("useEnterToSend");
-let useReopenPreviousChat = LocalState("useReopenPreviousChat");
-let useAutoArchiveOldChats = LocalState("useAutoArchiveOldChats");
-let useAutoDeleteArchivedChats = LocalState("useAutoDeleteArchivedChats");
-let useQueueDelaySeconds = LocalState("useQueueDelaySeconds");
+let useSearchEngine = createPersistedState("useSearchEngine");
+let useSoundMode = createPersistedState("useSoundMode");
+let useEnterToSend = createPersistedState("useEnterToSend");
+let useReopenPreviousChat = createPersistedState("useReopenPreviousChat");
+let useAutoArchiveOldChats = createPersistedState("useAutoArchiveOldChats");
+let useAutoDeleteArchivedChats = createPersistedState(
+  "useAutoDeleteArchivedChats",
+);
+let useQueueDelaySeconds = createPersistedState("useQueueDelaySeconds");
 import "./SettingsPanelParts/SettingsGeneralSoundNotificationsToggleView.jsx";
-var ChatRuntimeContextApi = ChatRuntimeContextApiImport;
 import "./SettingsPanelParts/SettingsTitleGenerationModelSelectView.jsx";
 import "./SettingsPanelParts/SettingsContextSummaryResetButtonView.jsx";
 import "./SettingsPanelParts/SettingsFinalizeResponseResetButtonView.jsx";
 import "./SettingsPanelParts/SettingsInternalPromptsSideChatModelSelectView.jsx";
-let useAutomaticTitle = LocalState("useAutomaticTitle");
-let useTitleGenerationSettings = LocalState("useTitleGenerationSettings");
-let useContextSummarySettings = LocalState("useContextSummarySettings");
-let useFinalizeResponseSettings = LocalState("useFinalizeResponseSettings");
-let useSideChatSettings = LocalState("useSideChatSettings");
+let useAutomaticTitle = createPersistedState("useAutomaticTitle");
+let useTitleGenerationSettings = createPersistedState(
+  "useTitleGenerationSettings",
+);
+let useContextSummarySettings = createPersistedState(
+  "useContextSummarySettings",
+);
+let useFinalizeResponseSettings = createPersistedState(
+  "useFinalizeResponseSettings",
+);
+let useSideChatSettings = createPersistedState("useSideChatSettings");
 import "./SettingsPanelParts/SettingsPanelView.jsx";
-let useDraftMCPServersJSON = LocalState("useDraftMCPServersJSON");
+let useDraftMCPServersJSON = createPersistedState("useDraftMCPServersJSON");
 let mcpServersConfigExample = `{
   "mcpServers": {
     "my_mcp_server": {
@@ -125,15 +111,18 @@ let mcpServersConfigExample = `{
 }`;
 import "./SettingsPanelParts/McpServersSetupConnectorButtonView.jsx";
 import "./SettingsPanelParts/SettingsMcpSetupButtonView.jsx";
-let useStreaming = LocalState("useStreaming");
-let useEnhancedRendering = LocalState("useEnhancedRendering");
-let useCustomNumberMessagesToLoad = LocalState("useCustomNumberMessagesToLoad");
-let useEnableFloatingToolbar = LocalState("useEnableFloatingToolbar");
-let useFloatingToolbarPosition = LocalState("useFloatingToolbarPosition");
+let useStreaming = createPersistedState("useStreaming");
+let useEnhancedRendering = createPersistedState("useEnhancedRendering");
+let useCustomNumberMessagesToLoad = createPersistedState(
+  "useCustomNumberMessagesToLoad",
+);
+let useEnableFloatingToolbar = createPersistedState("useEnableFloatingToolbar");
+let useFloatingToolbarPosition = createPersistedState(
+  "useFloatingToolbarPosition",
+);
 import "./SettingsPanelParts/SettingsDisplayStreamToggleView.jsx";
 import "./SettingsPanelParts/SettingsNavigation.jsx";
 import "./SettingsPanelParts/StorageStatsReportToggleButtonView.jsx";
-var ReactHotToast = ReactHotToastImport;
 function SettingsPanelIcon(props) {
   return GenIcon({
     tag: "svg",
@@ -178,24 +167,16 @@ function DocumentSpeakerIcon({
     </SvgIcon>
   );
 }
-var LinguiCoreAlias = LinguiCore;
-var DateFns = DateFnsImport;
 function SettingsArchivedChatsViewButtonView({ onViewArchivedChats }) {
   return (
     <Stack my="4">
-      <Text as="h3" scale="xl" weight="bold">
-        <LinguiReact.O id="-Lpf4M" />
-      </Text>
-      <Button
+      <Heading level={3} scale="xl" weight="bold">
+        <Trans id="-Lpf4M" />
+      </Heading>
+      <ActionButton
         data-element-id="settings-archived-chats-view-button"
         type="button"
-        variant="primary"
-        rounded="md"
-        weight="medium"
-        layout="inlineRow"
-        focusRing
         transition="colors"
-        scale="sm"
         padding="mini"
         disabledCursor
         className="mt-3"
@@ -206,9 +187,9 @@ function SettingsArchivedChatsViewButtonView({ onViewArchivedChats }) {
           aria-hidden="true"
         />
         <span>
-          <LinguiReact.O id="f9_4E5" />
+          <Trans id="f9_4E5" />
         </span>
-      </Button>
+      </ActionButton>
     </Stack>
   );
 }
@@ -367,77 +348,75 @@ class ZipBatchWriter {
     };
   }
 }
-var PresignedResourceFetchApi = PresignedResourceFetchApiImport;
-var ChatStorageSection8 = ChatStorageSection8Import;
 let message_nDSZq = {
   id: "_nDSZq",
 };
 let DELETE_ALL_CONFIRM_TEXT = "delete all";
-let useFolderList = LocalState("useFolderList");
-let useExportSelections = LocalState("useExportSelections");
-let useKeyboardShortcuts = LocalState("useKeyboardShortcuts");
-let useDefaultModel = LocalState("useDefaultModel");
-let useDefaultSystemMessage = LocalState("useDefaultSystemMessage");
-let useStreaming2 = LocalState("useStreaming");
-let useAutomaticTitle2 = LocalState("useAutomaticTitle");
-let useSuggestKeywords = LocalState("useSuggestKeywords");
-let useSearchEngine2 = LocalState("useSearchEngine");
-let useUserProfiles = LocalState("useUserProfiles");
-let useCustomModels = LocalState("useCustomModels");
-let useLatestSeenUpdate = LocalState("useLatestSeenUpdate");
-let useHiddenButtons = LocalState("useHiddenButtons");
-let useActionButtonsLabel = LocalState("useActionButtonsLabel");
-let useCustomSearchEngineID = LocalState("useCustomSearchEngineID");
-let useCustomSearchAPIKey = LocalState("useCustomSearchAPIKey");
-let useUserPluginSettings = LocalState("useUserPluginSettings");
-let usePluginPresets = LocalState("usePluginPresets");
-let useCharacterSettings = LocalState("useCharacterSettings");
-let usePromptSettings = LocalState("usePromptSettings");
-let useUserInstalledModelIDs = LocalState("useUserInstalledModelIDs");
+let useFolderList = createPersistedState("useFolderList");
+let useExportSelections = createPersistedState("useExportSelections");
+let useKeyboardShortcuts = createPersistedState("useKeyboardShortcuts");
+let useDefaultModel = createPersistedState("useDefaultModel");
+let useDefaultSystemMessage = createPersistedState("useDefaultSystemMessage");
+let useStreaming2 = createPersistedState("useStreaming");
+let useAutomaticTitle2 = createPersistedState("useAutomaticTitle");
+let useSuggestKeywords = createPersistedState("useSuggestKeywords");
+let useSearchEngine2 = createPersistedState("useSearchEngine");
+let useUserProfiles = createPersistedState("useUserProfiles");
+let useCustomModels = createPersistedState("useCustomModels");
+let useLatestSeenUpdate = createPersistedState("useLatestSeenUpdate");
+let useHiddenButtons = createPersistedState("useHiddenButtons");
+let useActionButtonsLabel = createPersistedState("useActionButtonsLabel");
+let useCustomSearchEngineID = createPersistedState("useCustomSearchEngineID");
+let useCustomSearchAPIKey = createPersistedState("useCustomSearchAPIKey");
+let useUserPluginSettings = createPersistedState("useUserPluginSettings");
+let usePluginPresets = createPersistedState("usePluginPresets");
+let useCharacterSettings = createPersistedState("useCharacterSettings");
+let usePromptSettings = createPersistedState("usePromptSettings");
+let useUserInstalledModelIDs = createPersistedState("useUserInstalledModelIDs");
 let exportSectionOptions = [
   {
     id: "chats",
-    label: <LinguiReact.O id="8Q-lLG" />,
+    label: <Trans id="8Q-lLG" />,
   },
   {
     id: "folders",
-    label: <LinguiReact.O id="HSh8u_" />,
+    label: <Trans id="HSh8u_" />,
   },
   {
     id: "prompts",
-    label: <LinguiReact.O id="Qmr3jO" />,
+    label: <Trans id="Qmr3jO" />,
   },
   {
     id: "characters",
-    label: <LinguiReact.O id="8Uv5e6" />,
+    label: <Trans id="8Uv5e6" />,
   },
   {
     id: "plugins",
-    label: <LinguiReact.O id="ohUJJM" />,
+    label: <Trans id="ohUJJM" />,
   },
   {
     id: "profile",
-    label: <LinguiReact.O id="vrQQgz" />,
+    label: <Trans id="vrQQgz" />,
   },
   {
     id: "preferences",
-    label: <LinguiReact.O id="Q6hhn8" />,
+    label: <Trans id="Q6hhn8" />,
   },
   {
     id: "modelSettings",
-    label: <LinguiReact.O id="VdtyvK" />,
+    label: <Trans id="VdtyvK" />,
   },
   {
     id: "keyboardShortcuts",
-    label: <LinguiReact.O id="h7MgpO" />,
+    label: <Trans id="h7MgpO" />,
   },
   {
     id: "customModels",
-    label: <LinguiReact.O id="4OzRwX" />,
+    label: <Trans id="4OzRwX" />,
   },
   {
     id: "attachments",
-    label: <LinguiReact.O id="w_Sphq" />,
+    label: <Trans id="w_Sphq" />,
   },
 ];
 let exportSectionDataGroups = [
@@ -586,7 +565,7 @@ let collectBlobEntries = async (value) => {
   }));
 };
 import "./SettingsPanelParts/DataSettings.jsx";
-let useKeyboardShortcuts2 = LocalState("useKeyboardShortcuts");
+let useKeyboardShortcuts2 = createPersistedState("useKeyboardShortcuts");
 let KEYBOARD_SHORTCUT_LETTERS = [
   "A",
   "B",
@@ -619,7 +598,6 @@ import "./SettingsPanelParts/SettingsShortcutsKeySelectView.jsx";
 let messageFWsBTs = {
   id: "fWsBTs",
 };
-var UsageLimitUtilitiesSection1 = UsageLimitUtilitiesSection1Import;
 let adminTableHeaderClasses =
   "font-semibold px-3 py-3.5 text-sm text-slate-900 dark:text-white";
 import "./SettingsPanelParts/EntityView.jsx";
@@ -628,8 +606,8 @@ import "./SettingsPanelParts/AdminLimitsProgressListView.jsx";
 import "./SettingsPanelParts/UserIDView.jsx";
 import { UserDataStoreRefOnStartChangeApparanceSettingsView } from "./SettingsPanelParts/UserDataStoreRefOnStartChangeApparanceSettingsView.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
-import { Text } from "./components/ui/Text.jsx";
-import { Button } from "./components/ui/Button.jsx";
+import { Heading } from "./components/ui/Heading.jsx";
+import { ActionButton } from "./components/ui/ActionButton.jsx";
 import { StrokePath } from "./components/ui/StrokePath.jsx";
 import { SvgIcon } from "./components/ui/SvgIcon.jsx";
 function SettingsPanel({
@@ -679,14 +657,10 @@ SettingsPanelApi = {
 export { SettingsPanelApi };
 export {
   useSidebarColorHue,
-  ChatUtilitiesApi,
   useCompactSidebarLine,
   useFontSize,
   useContentWidth,
-  LinguiReact,
   useExtensionURLs,
-  LinguiCore,
-  LoadingSpinnerApi,
   useSearchEngine,
   useSoundMode,
   useEnterToSend,
@@ -699,7 +673,6 @@ export {
   useContextSummarySettings,
   useFinalizeResponseSettings,
   useSideChatSettings,
-  ChatRuntimeContextApi,
   useDraftMCPServersJSON,
   mcpServersConfigExample,
   useStreaming,
@@ -707,7 +680,6 @@ export {
   useCustomNumberMessagesToLoad,
   useEnableFloatingToolbar,
   useFloatingToolbarPosition,
-  LinguiCoreAlias,
   useFolderList,
   useKeyboardShortcuts,
   useDefaultModel,
@@ -732,19 +704,14 @@ export {
   message_nDSZq,
   exportSectionOptions,
   exportSectionDataGroups,
-  DateFns,
   ZipBatchWriter,
-  ChatStorageSection8,
   collectBlobEntries,
-  PresignedResourceFetchApi,
   DELETE_ALL_CONFIRM_TEXT,
   SettingsArchivedChatsViewButtonView,
   useKeyboardShortcuts2,
   KEYBOARD_SHORTCUT_LETTERS,
-  UsageLimitUtilitiesSection1,
   adminTableHeaderClasses,
   messageFWsBTs,
-  ReactHotToast,
   DocumentSpeakerIcon,
   SettingsPanelIcon,
 };

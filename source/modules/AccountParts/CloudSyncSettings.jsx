@@ -25,8 +25,17 @@ import { useLingui, Trans } from "@lingui/react";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
+import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { ErrorMessage } from "../components/ui/ErrorMessage.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
+import { MenuItemButton } from "../components/ui/MenuItemButton.jsx";
 import { DividedColumn } from "../components/common/DividedColumn.jsx";
 import { DarkIconBadge } from "../components/common/DarkIconBadge.jsx";
 export function CloudSyncSettings({
@@ -53,22 +62,20 @@ export function CloudSyncSettings({
     { sync, reSyncEverything, syncError, syncDetails, syncLoading, syncStats } =
       useSession();
   return (
-    <Stack layout="column" gap="5">
-      <Stack
+    <Column gap="5">
+      <Column
         gap="5"
         padding="4"
         className="bg-slate-50 dark:bg-white/5"
-        layout="column"
         rounded="xl"
       >
         <div className="flex flex-row sm:items-center sm:justify-between gap-4">
-          <Stack layout="column" gap="2">
-            <Text as="p" className="leading-none" scale="base" weight="medium">
+          <Column gap="2">
+            <Paragraph className="leading-none" scale="base" weight="medium">
               <Trans id="moZ0VP" />
-            </Text>
+            </Paragraph>
             {syncStats ? (
-              <Text
-                as="p"
+              <Paragraph
                 flex
                 className="flex-wrap items-center"
                 gap="1"
@@ -92,18 +99,17 @@ export function CloudSyncSettings({
                     )
                   </Text>
                 </span>
-              </Text>
+              </Paragraph>
             ) : (
-              <Text
-                as="p"
+              <Paragraph
                 scale="xs"
                 className="text-slate-600 dark:text-slate-300"
                 layout="start"
               >
                 <Trans id="JtXkID" />
-              </Text>
+              </Paragraph>
             )}
-          </Stack>
+          </Column>
           <Stack
             className="ms-auto"
             layout="inline"
@@ -171,7 +177,7 @@ export function CloudSyncSettings({
                   </Button>
                 </MenuItem>
                 <MenuItem>
-                  <Button
+                  <MenuItemButton
                     data-element-id="settings-cloud-sync-clear-menu-item"
                     onClick={() => setShowClearAllWarning(true)}
                     variant="menuDanger"
@@ -179,7 +185,6 @@ export function CloudSyncSettings({
                     rounded="tenPx"
                     layout="row"
                     gap="2"
-                    fullWidth
                     scale="sm"
                     padding="slim"
                     cursor="pointer"
@@ -189,27 +194,24 @@ export function CloudSyncSettings({
                   >
                     <TrashIcon className="w-4 h-4" />
                     <Trans id="k_1j8x" />
-                  </Button>
+                  </MenuItemButton>
                 </MenuItem>
               </MenuItems>
             </Menu>
           </Stack>
         </div>
         {syncStats && showSyncStorageStats ? (
-          <Stack layout="column" gap="2">
-            <Stack
-              layout="row"
-              align="center"
+          <Column gap="2">
+            <Row
               gap="2"
               className={JoinClassNames(
                 cloudUser?.orgID ? "" : "justify-between",
               )}
             >
-              <Stack layout="row" align="center" gap="2">
-                <Text
+              <Row gap="2">
+                <InlineRow
                   scale="xs"
                   weight="medium"
-                  layout="row"
                   gap="1"
                   className={JoinClassNames(syncLoading ? "opacity-50" : "")}
                 >
@@ -234,10 +236,10 @@ export function CloudSyncSettings({
                       )
                     </Text>
                   ) : null}
-                </Text>
-              </Stack>
+                </InlineRow>
+              </Row>
               {syncStats?.isPaid || cloudUser?.orgID ? null : (
-                <Button
+                <LinkButton
                   data-element-id="settings-cloud-sync-account-settings-button"
                   onClick={() => {
                     if (onSwitchToAccountSettings) {
@@ -262,10 +264,10 @@ export function CloudSyncSettings({
                 >
                   {"→ "}
                   <Trans id="ENL1AG" />
-                </Button>
+                </LinkButton>
               )}
-            </Stack>
-            <Stack layout="row" align="center" justify="between" gap="2">
+            </Row>
+            <SplitRow gap="2">
               {cloudUser?.orgID || !syncStats.storageBreakdown ? null : (
                 <StorageBreakdownLimitUsageBytesView
                   storageBreakdown={syncStats.storageBreakdown}
@@ -273,20 +275,17 @@ export function CloudSyncSettings({
                   syncLoading={syncLoading}
                 />
               )}
-            </Stack>
-          </Stack>
+            </SplitRow>
+          </Column>
         ) : null}
         {syncDetails?.unsyncedChats?.length ||
         (!syncLoading && (syncError || syncDetails?.pendingChangesCount)) ? (
-          <Stack layout="column" gap="2">
+          <Column gap="2">
             {!syncLoading && syncError ? (
-              <Text as="p" tone="error" scale="sm">
-                {syncError}
-              </Text>
+              <ErrorMessage>{syncError}</ErrorMessage>
             ) : null}
             {syncDetails.unsyncedChats?.length ? (
-              <Stack
-                layout="wrap"
+              <WrappingRow
                 align="center"
                 gapX="3"
                 gapY="2"
@@ -298,8 +297,7 @@ export function CloudSyncSettings({
               >
                 <WarningTriangleIcon className="w-5 h-5 shrink-0 text-red-500" />
                 <div className="flex-1 min-w-[12rem]">
-                  <Text
-                    as="p"
+                  <Paragraph
                     scale="sm"
                     weight="semibold"
                     className="text-red-700 dark:text-red-400"
@@ -310,7 +308,7 @@ export function CloudSyncSettings({
                         0: syncDetails.unsyncedChats.length,
                       }}
                     />
-                  </Text>
+                  </Paragraph>
                   <p className="text-xs text-red-700/80 dark:text-red-300/80">
                     <Trans id="b2Rfvo" />
                   </p>
@@ -335,7 +333,7 @@ export function CloudSyncSettings({
                 >
                   <Trans id="5k0NLb" />
                 </Button>
-              </Stack>
+              </WrappingRow>
             ) : null}
             {!syncLoading && syncError && syncDetails.pendingChangesCount ? (
               <button
@@ -349,14 +347,13 @@ export function CloudSyncSettings({
                 {syncDetails.pendingChangesCount} <Trans id="MOzDZS" />
               </button>
             ) : null}
-          </Stack>
+          </Column>
         ) : null}
         {syncDetails.blobUploadStatus?.pending ? (
-          <Stack
+          <Column
             className="text-orange-500"
             textSize="xs"
             textAlign="start"
-            layout="column"
             gap="2"
           >
             <span>
@@ -378,36 +375,29 @@ export function CloudSyncSettings({
                 />
               </span>
             ) : null}
-          </Stack>
+          </Column>
         ) : null}
-      </Stack>
+      </Column>
       {syncStats ? (
-        <Stack
+        <Column
           gap="5"
           px="4"
           py="2"
           className="bg-slate-50 dark:bg-white/5"
-          layout="column"
           rounded="xl"
         >
-          <Text
-            as="p"
-            className="pt-2 leading-none"
-            scale="base"
-            weight="medium"
-          >
+          <Paragraph className="pt-2 leading-none" scale="base" weight="medium">
             <Trans id="e8D3h2" />
-          </Text>
-          <Stack layout="column" gap="4">
+          </Paragraph>
+          <Column gap="4">
             <div>
-              <Text
-                as="p"
+              <Paragraph
                 tone="soft"
                 weight="medium"
                 className="text-[10px] tracking-tight"
               >
                 <Trans id="a8bOgs" />
-              </Text>
+              </Paragraph>
               <DividedColumn>
                 {[
                   {
@@ -465,16 +455,15 @@ export function CloudSyncSettings({
                       className="-mx-2 hover:rounded-lg"
                       key={item.value}
                     >
-                      <Text layout="row" gap="2">
+                      <InlineRow gap="2">
                         <DarkIconBadge>
                           <_Views className="w-3.5 h-3.5" />
                         </DarkIconBadge>
                         <span>
                           {i18n._(DATA_TYPE_LABEL_MESSAGES[item.value])}
                         </span>
-                      </Text>
-                      <Text
-                        layout="row"
+                      </InlineRow>
+                      <InlineRow
                         gap="2"
                         className={JoinClassNames(
                           "text-slate-600 dark:text-slate-300",
@@ -503,21 +492,20 @@ export function CloudSyncSettings({
                           </>
                         ) : null}
                         <ChevronRightIcon className="w-3.5 h-3.5 shrink-0" />
-                      </Text>
+                      </InlineRow>
                     </Button>
                   );
                 })}
               </DividedColumn>
             </div>
             <div>
-              <Text
-                as="p"
+              <Paragraph
                 tone="soft"
                 weight="medium"
                 className="text-[10px] tracking-tight"
               >
                 <Trans id="lM3ekR" />
-              </Text>
+              </Paragraph>
               <DividedColumn>
                 <Button
                   data-element-id="settings-cloud-sync-shared-links-button"
@@ -529,21 +517,20 @@ export function CloudSyncSettings({
                   padding="slim"
                   className="-mx-2 hover:rounded-lg"
                 >
-                  <Text layout="row" gap="2">
+                  <InlineRow gap="2">
                     <DarkIconBadge>
                       <ShareIcon className="w-3.5 h-3.5" />
                     </DarkIconBadge>
                     <span>
                       <Trans id="4-XAJf" />
                     </span>
-                  </Text>
-                  <Text
+                  </InlineRow>
+                  <InlineRow
                     className="text-slate-600 dark:text-slate-300"
-                    layout="row"
                     gap="2"
                   >
                     <ChevronRightIcon className="w-3.5 h-3.5 shrink-0" />
-                  </Text>
+                  </InlineRow>
                 </Button>
                 <Button
                   data-element-id="settings-cloud-sync-recently-deleted-button"
@@ -555,27 +542,26 @@ export function CloudSyncSettings({
                   padding="slim"
                   className="-mx-2 hover:rounded-lg"
                 >
-                  <Text layout="row" gap="2">
+                  <InlineRow gap="2">
                     <DarkIconBadge>
                       <TrashIcon className="w-3.5 h-3.5" />
                     </DarkIconBadge>
                     <span>
                       <Trans id="0TGy7N" />
                     </span>
-                  </Text>
-                  <Text
+                  </InlineRow>
+                  <InlineRow
                     className="text-slate-600 dark:text-slate-300"
-                    layout="row"
                     gap="2"
                   >
                     <ChevronRightIcon className="w-3.5 h-3.5 shrink-0" />
-                  </Text>
+                  </InlineRow>
                 </Button>
               </DividedColumn>
             </div>
-          </Stack>
-        </Stack>
+          </Column>
+        </Column>
       ) : null}
-    </Stack>
+    </Column>
   );
 }

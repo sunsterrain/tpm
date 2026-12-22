@@ -1,5 +1,5 @@
 import { buildClaudeFileContentUrl } from "../ProviderToolMessageConversion.jsx";
-import { uuidv4 } from "../../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import {
   getMimeTypeFromExtension,
   arrayBufferToBase64,

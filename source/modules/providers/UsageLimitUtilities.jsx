@@ -1,6 +1,5 @@
 import "../state/RuntimeEnvironment.jsx";
-import { uuidv4 } from "../state/UuidUtilities.jsx";
-let UsageLimitUtilitiesSection1;
+import { v4 as uuidv4 } from "uuid";
 const UsageLimitUtilities_w = 1e10;
 const REFERRAL_FRIENDS_PURCHASED_THRESHOLD = 3;
 const TWO_WEEKS_MS = 12096e5;
@@ -95,20 +94,6 @@ const normalizeRuleNumbers = (items) =>
     timeValue: item.timeValue && Number(item.timeValue),
     quantity: Number(item.quantity),
   }));
-UsageLimitUtilitiesSection1 = {
-  W: LIMIT_RULE_TYPE,
-  o: LIMIT_CHECK_IN,
-  p: LIMIT_BY,
-  N: LIMIT_TIME_UNIT,
-  $: UsageLimitReachedError,
-  P: MAX_TIME_VALUE_BY_UNIT,
-  V: createLimitRule,
-  A: buildLimitGroupOptions,
-  k: getNextRulesetName,
-  Q: isNamedLimitGroup,
-  s: normalizeRuleNumbers,
-};
-export { UsageLimitUtilitiesSection1 };
 export {
   roundToBillions,
   UsageLimitUtilities_w,
@@ -127,3 +112,4 @@ export {
   LIMIT_BY,
   UsageLimitReachedError,
 };
+export { normalizeRuleNumbers };

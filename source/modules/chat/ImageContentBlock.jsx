@@ -12,6 +12,7 @@ import {
 } from "../attachments/FileFormatAndMimeUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
 let handleWidthHeight = ({ width, height }) => ({
   ...(width
     ? {
@@ -130,7 +131,7 @@ function ImageContentBlock({
             : undefined
         }
       >
-        <Text aria-hidden="true" layout="row" noShrink>
+        <InlineRow aria-hidden="true" noShrink>
           {attachment ? (
             <AttachmentTypeIcon
               attachment={attachment}
@@ -139,7 +140,7 @@ function ImageContentBlock({
           ) : (
             <PaperclipIcon className="h-3.5 w-3.5" />
           )}
-        </Text>
+        </InlineRow>
         <Text minZero truncate>
           {name}
         </Text>

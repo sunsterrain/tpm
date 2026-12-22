@@ -1,4 +1,5 @@
-import { Stack } from "../../components/ui/Stack.jsx";
+import { Row } from "../../components/ui/Row.jsx";
+import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
 import {
   joinClassNames4,
   ModelPicker,
@@ -31,9 +32,8 @@ export function ChatComposerStack({
   showBuyButton,
 }) {
   return (
-    <Stack
+    <WrappingRow
       inert={inert}
-      layout="wrap"
       align="center"
       justify="between"
       gapX="4"
@@ -43,7 +43,7 @@ export function ChatComposerStack({
     >
       {isChatFeatureEnabled("modelSettings", chatFeatures) ||
       isChatFeatureEnabled("usePlugins", chatFeatures) ? (
-        <Stack layout="row" align="center" gap="1">
+        <Row gap="1">
           {isChatFeatureEnabled("modelSettings", chatFeatures) ? (
             <ModelPicker
               onModelSettingsClick={handleModelSettingsClick}
@@ -78,7 +78,7 @@ export function ChatComposerStack({
               }
             />
           ) : null}
-        </Stack>
+        </Row>
       ) : null}
       <div
         className={joinClassNames4(
@@ -96,6 +96,6 @@ export function ChatComposerStack({
           appendReplyAndSubmit={appendReplyAndSubmit}
         />
       </div>
-    </Stack>
+    </WrappingRow>
   );
 }

@@ -17,11 +17,16 @@ import { i18n as CoreI18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { Row } from "../../components/ui/Row.jsx";
 import { Text } from "../../components/ui/Text.jsx";
-import { StickyListHeader } from "../../components/common/StickyListHeader.jsx";
+import { InlineRow } from "../../components/ui/InlineRow.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
+import { ScreenReaderText } from "../../components/ui/ScreenReaderText.jsx";
 import { OrangeDot } from "../../components/common/OrangeDot.jsx";
-import { Button } from "../../components/ui/Button.jsx";
+import { IconButton } from "../../components/ui/IconButton.jsx";
 import { KeyboardKey } from "../../components/common/KeyboardKey.jsx";
+import { ResultGroup } from "../../components/blocks/ResultGroup.jsx";
 export function SearchInput({
   G: G10,
   onSelected,
@@ -61,16 +66,14 @@ export function SearchInput({
       }}
     >
       {({ activeOption }) => (
-        <Stack layout="column" gap="2" className="max-h-[calc(100vh-200px)]">
+        <Column gap="2" className="max-h-[calc(100vh-200px)]">
           {isChatFeatureEnabled("commandK", chatFeatures) ? (
-            <Stack
+            <Row
               shrinkNone
               antialiased
               rounded="xl"
               position="relative"
               className="h-11"
-              layout="row"
-              align="center"
             >
               <ComboboxInput
                 data-element-id="search-input"
@@ -93,7 +96,7 @@ export function SearchInput({
                 ref={S10}
               />
               <SearchIcon className="h-5 w-5 absolute start-2.5 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-400" />
-            </Stack>
+            </Row>
           ) : null}
           <Stack overflow="yAuto" scrollbar>
             <ComboboxOptions
@@ -105,154 +108,133 @@ export function SearchInput({
               {N10.length >= 1 ? (
                 <div className="h-[300px] mt-2">
                   {N10.length < 2 ? (
-                    <Text as="p" layout="center" tone="soft">
+                    <Paragraph layout="center" tone="soft">
                       <Trans id="4elSI1" />
-                    </Text>
+                    </Paragraph>
                   ) : value.filteredChats?.length ||
                     value2.prompts?.length ||
                     value2.characters?.length ||
                     R10.length ? (
                     <Stack space="4">
                       {R10.length > 0 && (
-                        <div>
-                          <StickyListHeader>
-                            <Trans id="__nm2_" />
-                          </StickyListHeader>
-                          <Stack space="1">
-                            {R10.map((item) => (
-                              <div key={item.id}>
-                                <ComboboxOption
-                                  data-element-id="search-model-option"
-                                  data-element-key={item.id}
-                                  as="div"
-                                  className="cursor-default text-slate-900 dark:text-white data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 rounded-[10px] px-2 py-2.5 sm:text-sm font-normal text-base gap-2 active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 transition-colors"
-                                  value={item}
-                                >
-                                  <DescriptionActiveView
-                                    title={CoreI18n._({
-                                      id: "1-P9RR",
-                                      values: {
-                                        0: item.title,
-                                      },
-                                    })}
-                                  />
-                                </ComboboxOption>
-                              </div>
-                            ))}
-                          </Stack>
-                        </div>
+                        <ResultGroup title={<Trans id="__nm2_" />}>
+                          {R10.map((item) => (
+                            <div key={item.id}>
+                              <ComboboxOption
+                                data-element-id="search-model-option"
+                                data-element-key={item.id}
+                                as="div"
+                                className="cursor-default text-slate-900 dark:text-white data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 rounded-[10px] px-2 py-2.5 sm:text-sm font-normal text-base gap-2 active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 transition-colors"
+                                value={item}
+                              >
+                                <DescriptionActiveView
+                                  title={CoreI18n._({
+                                    id: "1-P9RR",
+                                    values: {
+                                      0: item.title,
+                                    },
+                                  })}
+                                />
+                              </ComboboxOption>
+                            </div>
+                          ))}
+                        </ResultGroup>
                       )}
                       {value2.prompts?.length > 0 && (
-                        <div>
-                          <StickyListHeader>
-                            <Trans id="Qmr3jO" />
-                          </StickyListHeader>
-                          <Stack space="1">
-                            {value2.prompts.map((prompt) => (
-                              <div key={prompt.id}>
-                                <ComboboxOption
-                                  data-element-id="search-prompt-option"
-                                  data-element-key={prompt.id}
-                                  as="div"
-                                  className="cursor-default text-slate-900 dark:text-white data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 rounded-[10px] px-2 py-2.5 sm:text-sm font-normal text-base gap-2 active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 transition-colors"
-                                  value={{
-                                    ...prompt,
-                                    type: "prompt",
-                                  }}
-                                >
-                                  <DescriptionActiveView
-                                    title={
-                                      value2.highlighted[prompt.id]?.title ||
-                                      prompt.title
-                                    }
-                                    description={
-                                      value2.highlighted[prompt.id]
-                                        ?.description ||
-                                      prompt.description?.substring(0, 50)
-                                    }
-                                  />
-                                </ComboboxOption>
-                              </div>
-                            ))}
-                          </Stack>
-                        </div>
+                        <ResultGroup title={<Trans id="Qmr3jO" />}>
+                          {value2.prompts.map((prompt) => (
+                            <div key={prompt.id}>
+                              <ComboboxOption
+                                data-element-id="search-prompt-option"
+                                data-element-key={prompt.id}
+                                as="div"
+                                className="cursor-default text-slate-900 dark:text-white data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 rounded-[10px] px-2 py-2.5 sm:text-sm font-normal text-base gap-2 active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 transition-colors"
+                                value={{
+                                  ...prompt,
+                                  type: "prompt",
+                                }}
+                              >
+                                <DescriptionActiveView
+                                  title={
+                                    value2.highlighted[prompt.id]?.title ||
+                                    prompt.title
+                                  }
+                                  description={
+                                    value2.highlighted[prompt.id]
+                                      ?.description ||
+                                    prompt.description?.substring(0, 50)
+                                  }
+                                />
+                              </ComboboxOption>
+                            </div>
+                          ))}
+                        </ResultGroup>
                       )}
                       {value2.characters?.length > 0 && (
-                        <div>
-                          <StickyListHeader>
-                            <Trans id="uHkL3b" />
-                          </StickyListHeader>
-                          <Stack space="1">
-                            {value2.characters.map((character) => (
-                              <div key={character.id}>
-                                <ComboboxOption
-                                  data-element-id="search-agent-option"
-                                  data-element-key={character.id}
-                                  as="div"
-                                  className="cursor-default text-slate-900 dark:text-white data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 rounded-[10px] px-2 py-2.5 sm:text-sm font-normal text-base gap-2 active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 transition-colors"
-                                  value={{
-                                    ...character,
-                                    type: "character",
-                                  }}
-                                >
-                                  <DescriptionActiveView
-                                    title={
-                                      value2.highlighted[character.id]?.title ||
-                                      character.title
-                                    }
-                                    description={
-                                      value2.highlighted[character.id]
-                                        ?.description ||
-                                      character.description?.substring(0, 50)
-                                    }
-                                  />
-                                </ComboboxOption>
-                              </div>
-                            ))}
-                          </Stack>
-                        </div>
+                        <ResultGroup title={<Trans id="uHkL3b" />}>
+                          {value2.characters.map((character) => (
+                            <div key={character.id}>
+                              <ComboboxOption
+                                data-element-id="search-agent-option"
+                                data-element-key={character.id}
+                                as="div"
+                                className="cursor-default text-slate-900 dark:text-white data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 rounded-[10px] px-2 py-2.5 sm:text-sm font-normal text-base gap-2 active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 transition-colors"
+                                value={{
+                                  ...character,
+                                  type: "character",
+                                }}
+                              >
+                                <DescriptionActiveView
+                                  title={
+                                    value2.highlighted[character.id]?.title ||
+                                    character.title
+                                  }
+                                  description={
+                                    value2.highlighted[character.id]
+                                      ?.description ||
+                                    character.description?.substring(0, 50)
+                                  }
+                                />
+                              </ComboboxOption>
+                            </div>
+                          ))}
+                        </ResultGroup>
                       )}
                       {value.filteredChats?.length > 0 && (
-                        <div>
-                          <StickyListHeader>
-                            <Trans id="8Q-lLG" />
-                          </StickyListHeader>
-                          <Stack space="1">
-                            {value.filteredChats.map((filteredChat) => (
-                              <div key={filteredChat.id}>
-                                <ComboboxOption
-                                  data-element-id="search-chat-option"
-                                  data-element-key={filteredChat.id}
-                                  as="div"
-                                  className="cursor-default text-slate-900 dark:text-white data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 rounded-[10px] px-2 py-2.5 sm:text-sm font-normal text-base gap-2 active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 transition-colors"
-                                  value={filteredChat}
-                                >
-                                  <DescriptionActiveView
-                                    title={
-                                      value.highlighted[filteredChat.id]
-                                        ?.title ||
-                                      filteredChat.title ||
-                                      CoreI18n._({
-                                        id: "q2-WzE",
-                                      })
-                                    }
-                                    description={
-                                      value.highlighted[filteredChat.id]
-                                        ?.preview ||
-                                      filteredChat.preview?.substring(0, 50)
-                                    }
-                                  />
-                                </ComboboxOption>
-                              </div>
-                            ))}
-                          </Stack>
-                        </div>
+                        <ResultGroup title={<Trans id="8Q-lLG" />}>
+                          {value.filteredChats.map((filteredChat) => (
+                            <div key={filteredChat.id}>
+                              <ComboboxOption
+                                data-element-id="search-chat-option"
+                                data-element-key={filteredChat.id}
+                                as="div"
+                                className="cursor-default text-slate-900 dark:text-white data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 rounded-[10px] px-2 py-2.5 sm:text-sm font-normal text-base gap-2 active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 transition-colors"
+                                value={filteredChat}
+                              >
+                                <DescriptionActiveView
+                                  title={
+                                    value.highlighted[filteredChat.id]?.title ||
+                                    filteredChat.title ||
+                                    CoreI18n._({
+                                      id: "q2-WzE",
+                                    })
+                                  }
+                                  description={
+                                    value.highlighted[filteredChat.id]
+                                      ?.preview ||
+                                    filteredChat.preview?.substring(0, 50)
+                                  }
+                                />
+                              </ComboboxOption>
+                            </div>
+                          ))}
+                        </ResultGroup>
                       )}
                     </Stack>
                   ) : (
-                    <Text as="p" layout="center" tone="soft">
+                    <Paragraph layout="center" tone="soft">
                       <Trans id="ow3fug" />
-                    </Text>
+                    </Paragraph>
                   )}
                 </div>
               ) : null}
@@ -271,11 +253,10 @@ export function SearchInput({
                           }}
                           key={item.id}
                         >
-                          <Text
+                          <InlineRow
                             px="2"
                             py="2.5"
                             gap="2"
-                            layout="row"
                             className="text-start"
                             grow
                             scale="sm"
@@ -297,9 +278,9 @@ export function SearchInput({
                                 {renderShortcut(item.shortcutID)}
                               </Text>
                             ) : null}
-                          </Text>
+                          </InlineRow>
                           <Stack px="1" py="1" fitWidth>
-                            <Button
+                            <IconButton
                               data-element-id="search-action-pin-button"
                               aria-label={
                                 hiddenInputActions.includes(item.id)
@@ -336,7 +317,6 @@ export function SearchInput({
                               rounded="lg"
                               layout="inlineCenter"
                               transition="colors"
-                              padding="iconMd"
                               outlineOffset
                             >
                               {hiddenInputActions.includes(item.id) ? (
@@ -344,7 +324,7 @@ export function SearchInput({
                               ) : (
                                 <PinFilledIcon className="w-[18px] h-[18px] shrink-0" />
                               )}
-                            </Button>
+                            </IconButton>
                           </Stack>
                         </ComboboxOption>
                       ))}
@@ -402,7 +382,7 @@ export function SearchInput({
                                   : "plugins-switch-disabled"
                               }
                             >
-                              <Text srOnly>
+                              <ScreenReaderText>
                                 {toggleActions[item.id].enabled
                                   ? CoreI18n._({
                                       id: "cO9-2L",
@@ -411,7 +391,7 @@ export function SearchInput({
                                       id: "PaQ3df",
                                     })}{" "}
                                 {i18n._(item.titleMsg)}
-                              </Text>
+                              </ScreenReaderText>
                               <span
                                 aria-hidden="true"
                                 style={{
@@ -429,7 +409,7 @@ export function SearchInput({
                             </Switch>
                           </Field>
                           <Stack px="1" py="1" fitWidth>
-                            <Button
+                            <IconButton
                               data-element-id="search-toggle-action-pin-button"
                               aria-label={
                                 hiddenInputActions.includes(item.id)
@@ -466,7 +446,6 @@ export function SearchInput({
                               rounded="lg"
                               layout="inlineCenter"
                               transition="colors"
-                              padding="iconMd"
                               outlineOffset
                               className="w-fit"
                             >
@@ -475,7 +454,7 @@ export function SearchInput({
                               ) : (
                                 <PinFilledIcon className="w-[18px] h-[18px] shrink-0" />
                               )}
-                            </Button>
+                            </IconButton>
                           </Stack>
                         </div>
                       ))}
@@ -537,7 +516,7 @@ export function SearchInput({
               </Stack>
             </Stack>
           )}
-        </Stack>
+        </Column>
       )}
     </Combobox>
   );

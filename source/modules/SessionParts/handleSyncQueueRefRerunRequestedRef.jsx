@@ -1,4 +1,4 @@
-export const handleSyncQueueRefRerunRequestedRef = ({
+const startOrQueueSync = ({
   syncQueueRef,
   rerunRequestedRef,
   runSync,
@@ -29,3 +29,4 @@ export const handleSyncQueueRefRerunRequestedRef = ({
   syncQueueRef.current = value;
   return value;
 };
+export { startOrQueueSync };

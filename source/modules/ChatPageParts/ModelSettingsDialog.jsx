@@ -11,17 +11,23 @@ import {
   defaultSystemPrompt,
   parameterGroups,
 } from "../ChatUtilities.jsx";
-import { InstalledModelsHook } from "../providers/InstalledModelsHook.jsx";
+import { useInstalledModels } from "../providers/InstalledModelsHook.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { DialogHeading } from "../components/ui/DialogHeading.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredActions } from "../components/ui/CenteredActions.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { YellowNoticeColumn } from "../components/common/YellowNoticeColumn.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { ActionButton } from "../components/ui/ActionButton.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
 export function ModelSettingsDialog({
   open,
@@ -48,7 +54,7 @@ export function ModelSettingsDialog({
     [flag, setFlag] = React.useState(false),
     chatRuntimeContext = useChatRuntimeContext(),
     { links } = chatRuntimeContext.serverHostConfig || {},
-    { installedModels } = InstalledModelsHook(),
+    { installedModels } = useInstalledModels(),
     isChatFeatureEnabledResult = isChatFeatureEnabled(
       "modelParametersSettings",
       chatRuntimeContext.serverHostConfig?.chatFeatures,
@@ -86,21 +92,12 @@ export function ModelSettingsDialog({
         >
           {showHeader ? (
             <div>
-              <Text
-                as="h2"
-                data-element-id="model-settings-modal-title"
-                layout="center"
-                scale="xl"
-                weight="semibold"
-              >
+              <DialogHeading data-element-id="model-settings-modal-title">
                 <span>
                   <Trans id="VdtyvK" />
                 </span>
-              </Text>
-              <Stack
-                layout="row"
-                align="center"
-                justify="center"
+              </DialogHeading>
+              <CenteredRow
                 mx="auto"
                 px="3"
                 py="1"
@@ -112,13 +109,13 @@ export function ModelSettingsDialog({
                 mt="2"
               >
                 <Trans id="P-2e0U" />
-              </Stack>
+              </CenteredRow>
             </div>
           ) : null}
           <Stack space="4" mt="4">
             {isMultiModelMode ? (
               <div className="border border-yellow-400 dark:border-yellow-400/60 bg-yellow-50 dark:bg-yellow-900/30 p-4 rounded-xl">
-                <Stack layout="row" align="center" gap="2">
+                <Row gap="2">
                   <InfoCircleIcon
                     className="h-5 w-5 text-yellow-500 shrink-0"
                     aria-hidden="true"
@@ -128,12 +125,12 @@ export function ModelSettingsDialog({
                       <Trans id="5qctn8" />
                     </p>
                   </YellowNoticeColumn>
-                </Stack>
+                </Row>
               </div>
             ) : null}
             {allowChangeModel ? (
               <Stack space="2">
-                <Stack layout="row" align="center" justify="between">
+                <SplitRow>
                   <FieldLabel
                     layout="block"
                     scale="sm"
@@ -142,7 +139,7 @@ export function ModelSettingsDialog({
                   >
                     <Trans id="scu3wk" />
                   </FieldLabel>
-                </Stack>
+                </SplitRow>
                 <ModelSelector
                   allModels={installedModels}
                   model={model}
@@ -153,17 +150,16 @@ export function ModelSettingsDialog({
             ) : null}
             {showSystemMessage ? (
               <div>
-                <Stack layout="row" align="center" justify="between">
+                <SplitRow>
                   <div className="block text-sm font-medium leading-6">
                     <Trans id="MfdckZ" />{" "}
-                    <Button
+                    <LinkButton
                       data-element-id="model-settings-system-instruction-reset-button"
                       onClick={() => setValue(defaultSystemPrompt)}
-                      variant="link"
                       scale="xs"
                     >
                       (<Trans id="L-rMC9" />)
-                    </Button>
+                    </LinkButton>
                   </div>
                   <TextLink
                     data-element-id="model-settings-system-instruction-help-link"
@@ -179,7 +175,7 @@ export function ModelSettingsDialog({
                     <Trans id="zwWKhA" />
                     {" →"}
                   </TextLink>
-                </Stack>
+                </SplitRow>
                 <textarea
                   data-element-id="new-system-instruction"
                   placeholder={i18n._({
@@ -214,15 +210,14 @@ export function ModelSettingsDialog({
             />
             {isChatFeatureEnabledResult ? (
               <div>
-                <Button
+                <LinkButton
                   data-element-id="model-settings-advanced-toggle-button"
                   onClick={() => setFlag((previousFlag) => !previousFlag)}
-                  variant="link"
                   weight="semibold"
                   cursor="pointer"
                 >
                   {flag ? "⏷" : "⏵"} <Trans id="mGLgVd" />
-                </Button>
+                </LinkButton>
                 {flag ? (
                   <Stack mt="2">
                     <ModelParametersEditor
@@ -247,28 +242,15 @@ export function ModelSettingsDialog({
               {_}
             </Stack>
           ) : null}
-          <Stack
-            textAlign="center"
-            layout="row"
-            align="center"
-            justify="center"
-            gap="2"
-          >
-            <Button
+          <CenteredActions gap="2">
+            <ActionButton
               data-element-id="save-model-settings-button"
               onClick={() => {
                 callback2();
                 setOpen(false);
               }}
-              variant="primary"
-              rounded="md"
-              weight="medium"
-              layout="inlineRow"
               gap="space1"
-              focusRing
               transition="colors"
-              scale="sm"
-              padding="md"
               wrap="nowrap"
               disabledCursor
             >
@@ -276,7 +258,7 @@ export function ModelSettingsDialog({
               <span>
                 <Trans id="5zTU9p" />
               </span>
-            </Button>
+            </ActionButton>
             <Button
               data-element-id="model-settings-cancel-button"
               onClick={() => {
@@ -301,7 +283,7 @@ export function ModelSettingsDialog({
             >
               <Trans id="dEgA5A" />
             </Button>
-          </Stack>
+          </CenteredActions>
         </ResponsiveGrid>
       </ContainerBox>
     </AppDialog>

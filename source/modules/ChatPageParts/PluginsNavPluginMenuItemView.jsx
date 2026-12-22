@@ -8,6 +8,8 @@ import {
 } from "../ChatUtilities.jsx";
 import { MenuItem } from "@headlessui/react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function PluginsNavPluginMenuItemView({
   plugin,
@@ -22,14 +24,11 @@ export function PluginsNavPluginMenuItemView({
   let enabled = enabledPluginsMap[plugin.id]?.enabled || false;
   return (
     <MenuItem>
-      <Stack
+      <SplitRow
         data-element-id="plugins-nav-plugin-menu-item"
         data-element-key={plugin.uuid}
         data-tooltip-id={disabled ? "global" : undefined}
         data-tooltip-content={disabled ? disabledReason : undefined}
-        layout="row"
-        align="center"
-        justify="between"
         gap="2"
         fullWidth
         textSize="base"
@@ -46,8 +45,8 @@ export function PluginsNavPluginMenuItemView({
           disabled || onOpenPluginSettings(plugin);
         }}
       >
-        <Stack layout="row" align="center" justify="between" gap="2" fullWidth>
-          <Stack layout="row" align="center" justify="center" gap="2" truncate>
+        <SplitRow gap="2" fullWidth>
+          <CenteredRow gap="2" truncate>
             <PluginIcon plugin={plugin} size="size6" />
             <Stack truncate>{plugin.title}</Stack>
             {getPluginFunctions(plugin).find(
@@ -71,7 +70,7 @@ export function PluginsNavPluginMenuItemView({
             }) ? null : (
               <span className="w-2 h-2 bg-red-600 dark:bg-red-500 rounded-full" />
             )}
-          </Stack>
+          </CenteredRow>
           <ConfigurableToggleSwitch
             data-element-id="plugins-nav-plugin-toggle"
             locked={!activatePlugins || disabled}
@@ -86,8 +85,8 @@ export function PluginsNavPluginMenuItemView({
                 }));
             }}
           />
-        </Stack>
-      </Stack>
+        </SplitRow>
+      </SplitRow>
     </MenuItem>
   );
 }

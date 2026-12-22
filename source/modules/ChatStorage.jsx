@@ -6,18 +6,13 @@ import {
   tryParseJson,
 } from "./ChatUtilities.jsx";
 import * as Lodash from "lodash";
-import { uuidv4 } from "./state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { fetchUrl } from "./state/PublicNetworkAddressValidation.jsx";
 import { StrokePath } from "./components/ui/StrokePath.jsx";
 import { SvgIcon } from "./components/ui/SvgIcon.jsx";
 import { searchChats } from "./ChatStorageMembers/searchChats.jsx";
 import { scanAllLocalBlobs } from "./ChatStorageMembers/scanAllLocalBlobs.jsx";
 import { MagicWandIconSection } from "./ChatStorageSections/MagicWandIconSection.jsx";
-let ChatStorageSection8;
-let ChatStorageSection5;
-let ChatStorageSection4;
-let ChatStorageSection3;
-let ChatStorageSection2;
 function BookmarkBookIcon({
   className = "",
   width = "18px",
@@ -246,15 +241,6 @@ let getBlobAsFile = async (value, value2) => {
 let deleteBlob = async (value) => {
   map.delete(value);
   await getAppStorage().del("BLOB_" + value);
-};
-ChatStorageSection8 = {
-  I: deleteBlob,
-  A: getBlobAsFile,
-  v: getBlobAsDataURL,
-  G: getAllBlobIDs,
-  E: getBlobObjectURL,
-  W: getBlob,
-  y: saveBlob,
 };
 let BLOCK_SOURCE = {
   USER_UPLOAD: "user_upload",
@@ -523,13 +509,13 @@ let collectLocalBlobAttachments = (value) => {
   });
   return items2;
 };
-class value7 extends Error {}
-let callback11 = (chat, value) => {
+class InvalidBlobPathError extends Error {}
+let getTargetAtPath = (chat, value) => {
   let value2 = chat;
   for (let index = 0; index < value.length; index++) {
     let valueEntry = value[index];
     if (!value2?.[valueEntry])
-      throw new value7(
+      throw new InvalidBlobPathError(
         "Invalid blobPath, cannot find target at path:" +
           value.slice(0, index + 1),
       );
@@ -548,9 +534,9 @@ const recordBlobUploadOnChat = ({
   let callback11Result;
   if (!chat || !blobPath?.length || !localBlobID || !blobURL) return false;
   try {
-    callback11Result = callback11(chat, blobPath);
+    callback11Result = getTargetAtPath(chat, blobPath);
   } catch (error) {
-    if (error instanceof value7) {
+    if (error instanceof InvalidBlobPathError) {
       console.error(error.message, localBlobID, chat.chatID);
       callback11Result = null;
     } else throw error;
@@ -583,7 +569,7 @@ const recordBlobUploadOnChat = ({
   callback11Result.metadata.localBlobID = undefined;
   callback11Result.sync = options;
   if (Array.isArray(duplicateBlobPath) && duplicateBlobPath.length) {
-    let callback11Result2 = callback11(chat, duplicateBlobPath);
+    let callback11Result2 = getTargetAtPath(chat, duplicateBlobPath);
     if (callback11Result2?.metadata?.localBlobID === localBlobID) {
       callback11Result2.metadata.localBlobID = undefined;
       callback11Result2.sync = options;
@@ -676,7 +662,7 @@ const collectSyncedBlobs = (value) => {
 let text4 = "SYNC_BASE_";
 let _ = /^[A-Za-z0-9_-]{1,24}$/;
 let callback12 = (value) => text4 + value;
-let callback13 = (text) => typeof text == "string" && _.test(text);
+let isValidSyncEpoch = (text) => typeof text == "string" && _.test(text);
 let callback14 = (text) => {
   let number = 0xdeadbeef,
     number2 = 0x41c6ce57;
@@ -749,7 +735,7 @@ const buildChatPatch = ({
 };
 const hashMessages = (items) => items.map(helper);
 const isRevisionDerivedFrom = (text, text2) =>
-  callback13(text2) &&
+  isValidSyncEpoch(text2) &&
   typeof text == "string" &&
   text.length <= 48 &&
   text.length > text2.length + 1 &&
@@ -759,18 +745,6 @@ const appendRandomHexSuffix = (value) => {
     item.toString(16).padStart(2, "0"),
   ).join("");
   return `${value}.${joined}`;
-};
-ChatStorageSection5 = {
-  C: MAX_CHATS_PER_DELTA_UPLOAD,
-  P: MAX_PATCHES_PER_EPOCH,
-  $: MAX_DELTA_UPLOADS_BEFORE_FULL,
-  q: text4,
-  S: buildChatPatch,
-  r: hashMessages,
-  g: callback12,
-  Y: isRevisionDerivedFrom,
-  O: callback13,
-  a: appendRandomHexSuffix,
 };
 let callback17 = async (value, value2) =>
   window.navigator.locks
@@ -946,18 +920,14 @@ let chatStorage = new (class {
       }
   };
 })();
-let text5 = "eleven_flash_v2";
+let DEFAULT_ELEVEN_MODEL_ID = "eleven_flash_v2";
 let options3 = {
-  eleven_monolingual_v1: text5,
+  eleven_monolingual_v1: DEFAULT_ELEVEN_MODEL_ID,
   eleven_multilingual_v1: "eleven_multilingual_v2",
 };
 function resolveElevenModelID(value) {
-  return value ? (options3[value] ?? value) : text5;
+  return value ? (options3[value] ?? value) : DEFAULT_ELEVEN_MODEL_ID;
 }
-ChatStorageSection4 = {
-  z: text5,
-  Y: resolveElevenModelID,
-};
 let handleFetchFnUrl = async ({ fetchFn, url, options, timeout }) => {
   let abortController = new AbortController(),
     setTimeoutResult = setTimeout(
@@ -977,7 +947,7 @@ let handleFetchFnUrl = async ({ fetchFn, url, options, timeout }) => {
       throw error;
     });
 };
-async function helper3(value, value2, value3 = 7e3) {
+async function fetchWithTimeout(value, value2, value3 = 7e3) {
   return await handleFetchFnUrl({
     fetchFn: fetch,
     url: value,
@@ -992,15 +962,7 @@ const fetchPublicUrl = ({ url, options, timeout }) =>
     options,
     timeout,
   });
-ChatStorageSection3 = {
-  A: fetchPublicUrl,
-  q: helper3,
-};
-let flag = true;
-flag = false;
-ChatStorageSection2 = {
-  f: flag,
-};
+const IS_SELF_HOSTED_BUILD = false;
 const getPluginFunctions = (value) => {
   if (!value) return [];
   let isMissing = !value.implementationType;
@@ -1024,13 +986,6 @@ const getPluginFunctions = (value) => {
         ]),
     ...(value.pluginFunctions || []),
   ];
-};
-export {
-  ChatStorageSection2,
-  ChatStorageSection3,
-  ChatStorageSection4,
-  ChatStorageSection5,
-  ChatStorageSection8,
 };
 export { chatStorage, withChatLock };
 export { findSearchMatchInChat, createSearchRegex };
@@ -1071,3 +1026,7 @@ export { resolveElevenModelID };
 export { fetchPublicUrl };
 export { getPluginFunctions };
 export { callback6 };
+export { IS_SELF_HOSTED_BUILD };
+export { DEFAULT_ELEVEN_MODEL_ID };
+export { fetchWithTimeout };
+export { isValidSyncEpoch };

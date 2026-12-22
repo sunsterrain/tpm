@@ -12,8 +12,8 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { AccountDialogView } from "./AccountDialogView.jsx";
 import "react/jsx-runtime";
-import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export function MfaRequiredBannerView({
   requirement,
@@ -70,10 +70,9 @@ export function MfaRequiredBannerView({
             : undefined
         }
       >
-        <Stack
+        <Row
           data-element-id="mfa-required-banner"
           role="status"
-          layout="row"
           align="start"
           gap="2"
           textSize="sm"
@@ -85,16 +84,8 @@ export function MfaRequiredBannerView({
           )}
         >
           <ShieldIcon aria-hidden="true" className="mt-2 h-4 w-4 shrink-0" />
-          <Stack
-            layout="row"
-            minZero
-            grow
-            wrapItems
-            align="center"
-            gapX="3"
-            gapY="1"
-          >
-            <Text as="p" minZero className="break-words" py="1.5">
+          <Row minZero grow wrapItems gapX="3" gapY="1">
+            <Paragraph minZero className="break-words" py="1.5">
               {workspaceName && formatMfaRequirementDateResult ? (
                 <Trans
                   id="zReXaF"
@@ -113,7 +104,7 @@ export function MfaRequiredBannerView({
               ) : (
                 <Trans id="7806dL" />
               )}
-            </Text>
+            </Paragraph>
             <ThemedButton
               data-element-id="mfa-required-banner-set-up-button"
               theme="slate"
@@ -124,7 +115,7 @@ export function MfaRequiredBannerView({
             >
               <Trans id="TqD3H5" />
             </ThemedButton>
-          </Stack>
+          </Row>
           <Button
             type="button"
             data-element-id="mfa-required-banner-dismiss-button"
@@ -147,7 +138,7 @@ export function MfaRequiredBannerView({
           >
             <CloseIcon aria-hidden="true" className="h-4 w-4" />
           </Button>
-        </Stack>
+        </Row>
       </div>
       {value2}
     </>

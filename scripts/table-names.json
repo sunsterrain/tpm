@@ -1,0 +1,277 @@
+{
+  "Localization.jsx": {
+    "helper": "loadLocale",
+    "items": "UTM_KEYS",
+    "text": "FIRST_TOUCH_PREFIX",
+    "callback": "withFirstTouchPrefix",
+    "items3": "FIRST_TOUCH_UTM_KEYS",
+    "items4": "FIRST_TOUCH_REF_KEYS",
+    "text2": "FIRST_TOUCH_STORAGE_KEY",
+    "value3": "ATTRIBUTION_VALUE_PATTERN",
+    "items5": "TRACKED_PATHS",
+    "items6": "PATH_TEMPLATES",
+    "record": "ATTRIBUTION_PATTERNS",
+    "callback2": "sanitizeAttribution",
+    "callback3": "toTrackedPath",
+    "callback4": "isTrackedOrigin",
+    "text4": "LAST_UTM_STORAGE_KEY",
+    "text5": "FIRST_UTM_STORAGE_KEY",
+    "items4Entry": "FIRST_TOUCH_REF_KEY",
+    "_": "pickAttribution",
+    "callback5": "attributionFromSearchParams",
+    "callback6": "readStorage",
+    "callback7": "writeStorage",
+    "callback8": "readStoredUtm",
+    "callback9": "clearLegacyUtmKeys",
+    "callback10": "readStoredParam"
+  },
+  "Toolbox.jsx": {
+    "options3": "TOOLBOX_PLUGIN",
+    "callback4": "decodeJwtOrNull",
+    "options2": "TOOLBOX_RUN_JS_FUNCTION",
+    "value6": "PYTHON_PACKAGES",
+    "callback3": "isMaskedSecret",
+    "list2": "MASKED_SECRET_PREFIX",
+    "callback2": "maskSecret",
+    "ToolboxApi.a": "getMaskedSecretSuffix",
+    "value8": "RequestFailureError",
+    "handlePathInit": "fetchSyncFallback",
+    "handlePathInit2": "fetchSyncEndpoint"
+  },
+  "ChatStorage.jsx": {
+    "text5": "DEFAULT_ELEVEN_MODEL_ID",
+    "helper3": "fetchWithTimeout",
+    "callback13": "isValidSyncEpoch",
+    "flag": "IS_SELF_HOSTED_BUILD",
+    "value7": "InvalidBlobPathError",
+    "callback11": "getTargetAtPath"
+  },
+  "agents/MemoryCommandRuntime.jsx": {
+    "record": "MEMORY_COMMAND",
+    "callback": "getAllowedMemoryScopes"
+  },
+  "ChatUtilitiesParts/helpers/helper3.jsx": {
+    "helper3": "stripFileAttachmentTags"
+  },
+  "ChatUtilitiesParts/helpers/buildSkillPluginFunctions.jsx": {
+    "text2": "SKILL_PLUGIN_UUID",
+    "text3": "LOAD_SKILL_FUNCTION",
+    "text4": "READ_SKILL_RESOURCE_FUNCTION"
+  },
+  "ChatUtilitiesParts/data/ChatUtilities_E.jsx": {
+    "ChatUtilities_E": "MAX_ENABLED_SKILLS"
+  },
+  "ChatUtilities.jsx": {
+    "ChatUtilitiesApi.aj": "isDeepEqual"
+  },
+  "LocalState.jsx": {
+    "LocalState": "createPersistedState",
+    "options2": "sharedStates",
+    "options3": "initialStates",
+    "callback": "getLocalStorage"
+  },
+  "Theme.jsx": {
+    "Theme": "useTheme"
+  },
+  "ChatPageParts/handleEnabled.jsx": {
+    "handleEnabled": "useMfaVerificationStatus"
+  },
+  "account/CloudLoginFormParts/handleIsReadyIsBusy.jsx": {
+    "handleIsReadyIsBusy": "useQueuedSend"
+  },
+  "account/CloudLoginFormParts/handleIsQueuedIsReady.jsx": {
+    "handleIsQueuedIsReady": "reduceQueuedSend"
+  },
+  "account/CloudTokenHook.jsx": {
+    "CloudTokenHook": "useCloudToken"
+  },
+  "account/OrganizationUsageMetricsHook.jsx": {
+    "OrganizationUsageMetricsHook": "useOrganizationUsageMetrics"
+  },
+  "agents/SkillArchiveUtilities.jsx": {
+    "SkillArchiveUtilities": "useAvailablePlugins",
+    "handleFile": "readSkillMarkdownFile"
+  },
+  "agents/UserCharactersHook.jsx": {
+    "UserCharactersHook": "useUserCharacters"
+  },
+  "i18n/SiteLocaleHook.jsx": {
+    "SiteLocaleHook": "useSiteLocale"
+  },
+  "i18n/TextDirectionHook.jsx": {
+    "TextDirectionHook": "useTextDirection"
+  },
+  "marketing/ActivePromotionHook.jsx": {
+    "ActivePromotionHook": "useActivePromotion"
+  },
+  "plugins/InstalledPluginsHook.jsx": {
+    "InstalledPluginsHook": "useInstalledPlugins"
+  },
+  "plugins/OAuthClient.jsx": {
+    "OAuthClient": "useMcpClients"
+  },
+  "plugins/UserMcpConnectionsHook.jsx": {
+    "UserMcpConnectionsHook": "useUserMcpConnections"
+  },
+  "providers/DefaultModelParametersHook.jsx": {
+    "DefaultModelParametersHook": "useDefaultModelParameterSettings"
+  },
+  "providers/InstalledModelsHook.jsx": {
+    "InstalledModelsHook": "useInstalledModels"
+  },
+  "providers/ProviderSettingsHook.jsx": {
+    "ProviderSettingsHook": "useProviders"
+  },
+  "state/ScreenWakeLockAndIcon.jsx": {
+    "ScreenWakeLockAndIcon": "useScreenWakeLock"
+  },
+  "state/SidebarThemeHook.jsx": {
+    "SidebarThemeHook": "useResolvedSidebarTheme"
+  },
+  "state/SyncResponseParser.jsx": {
+    "SyncResponseParser": "useStoredUserPrompts"
+  },
+  "ui/DebouncedValueHook.jsx": {
+    "DebouncedValueHook": "useDebouncedState"
+  },
+  "ui/MountEffectHook.jsx": {
+    "MountEffectHook": "useMountEffect"
+  },
+  "ChatPageParts/ChatComposerHandlers/chatComposerHandler.jsx": {
+    "chatComposerHandler": "useArtifactSelection"
+  },
+  "ui/ObjectPathPatcher.jsx": {
+    "value": "InvalidPathError"
+  },
+  "Session.jsx": {
+    "value8": "SyncUploadError",
+    "value9": "UnexpectedUploadError"
+  },
+  "plugins/PluginImportAndValidation.jsx": {
+    "value": "PluginFunctionValidationError"
+  },
+  "attachments/AttachmentTextExtraction.jsx": {
+    "value4": "AttachmentExtractionError"
+  },
+  "state/ClientCache.jsx": {
+    "text": "CLIENT_CACHE_PREFIX",
+    "map": "pendingCacheCalls",
+    "handleCacheKeyCacheGroup": "setCachedValue",
+    "handleCacheKeyCacheGroup2": "getOrCreateCachedValue"
+  },
+  "state/PendingCallDeduplication.jsx": {
+    "PendingCallDeduplication": "dedupePendingCall"
+  },
+  "SessionParts/data/text2.jsx": {
+    "text2": "UPDATE_USER_MEMORIES_EVENT"
+  },
+  "SessionParts/data/text.jsx": {
+    "text": "USER_MEMORIES_STORAGE_KEY"
+  },
+  "SessionParts/helpers/callback5.jsx": {
+    "callback4": "normaliseForComparison",
+    "callback5": "compareChatsForSync"
+  },
+  "SessionParts/helpers/callback2.jsx": {
+    "callback2": "deleteAllSyncBases"
+  },
+  "SessionParts/helpers/callback6.jsx": {
+    "callback6": "logResolvedChatConflict"
+  },
+  "SessionParts/helpers/handleUploadsPatchesEnabled.jsx": {},
+  "SessionParts/handleRemoteMessagesLocalMessages.jsx": {
+    "handleRemoteMessagesLocalMessages": "mergeMessages"
+  },
+  "SessionParts/handleRemoteResponsesLocalResponses.jsx": {
+    "handleRemoteResponsesLocalResponses": "mergeResponses"
+  },
+  "SessionParts/handleChatsEpoch.jsx": {
+    "handleChatsEpoch": "prepareChatUploads"
+  },
+  "SessionParts/handleEpochUpdatedChats.jsx": {
+    "handleEpochUpdatedChats": "saveSyncBases"
+  },
+  "SessionParts/handleChatUploadsAckedChatIDs.jsx": {
+    "handleChatUploadsAckedChatIDs": "settleChatUploads"
+  },
+  "SessionParts/handleSyncQueueRefRerunRequestedRef.jsx": {
+    "handleSyncQueueRefRerunRequestedRef": "startOrQueueSync"
+  },
+  "ProviderSettingsParts/handleI18nText.jsx": {
+    "handleI18nText": "translateApiSettingText"
+  },
+  "ChatPageParts/data/items3.jsx": {
+    "items3": "CHAT_LAYOUT_OPTIONS"
+  },
+  "ChatPageParts/data/items2.jsx": {
+    "items2": "CHAT_TOOLBAR_ACTIONS"
+  },
+  "ChatPageParts/data/items5.jsx": {
+    "items5": "AUTH_COOKIES"
+  },
+  "ChatPageParts/data/text8.jsx": {
+    "text8": "COOKIE_SAMESITE_MIGRATED_KEY"
+  },
+  "ChatPageParts/data/options4.jsx": {
+    "options4": "LOCALE_FLAG_WIDTHS"
+  },
+  "ChatPageParts/data/options3.jsx": {
+    "options3": "FEED_LOCALE_ALIASES"
+  },
+  "ChatPageParts/helpers/callback8.jsx": {
+    "callback8": "loadChangelogFeed"
+  },
+  "ChatPageParts/helpers/callback7.jsx": {
+    "callback7": "fetchFeedOnce"
+  },
+  "ChatPageParts/helpers/helper.jsx": {
+    "callback6": "fetchChangelogFeed",
+    "callback4": "safeChangelogUrl",
+    "callback5": "keepStrings"
+  },
+  "ChatPage.jsx": {
+    "text6": "CHANGELOG_FEED_URL",
+    "map2": "pendingFeeds"
+  },
+  "ChatPageParts/helpers/sortChatsBySelectedOption.jsx": {
+    "text3": "SORT_OLDEST_FIRST",
+    "text4": "SORT_TITLE_A_Z",
+    "text5": "SORT_TITLE_Z_A"
+  },
+  "ChatUtilitiesParts/data/text6.jsx": {
+    "text6": "AGENT_UUID_NAMESPACE"
+  },
+  "ChatPageParts/helpers/handlePathBody.jsx": {},
+  "ChatPageParts/handlePathBody2.jsx": {
+    "handlePathBody2": "postPasskeyLogin"
+  },
+  "attachments/AttachmentContentBuildersParts/handleNameType2.jsx": {
+    "handleNameType2": "buildImageAttachment"
+  },
+  "attachments/AttachmentContentBuildersParts/handleNameType.jsx": {
+    "handleNameType": "buildFileAttachment"
+  },
+  "agents/SkillArchiveUtilitiesParts/handleMetadataSourceUUID2.jsx": {
+    "handleMetadataSourceUUID2": "installSkill"
+  },
+  "agents/SkillArchiveUtilitiesParts/handleFile2.jsx": {
+    "handleFile2": "readSkillArchive"
+  },
+  "agents/SkillArchiveUtilitiesParts/handleUrls.jsx": {
+    "handleUrls": "fetchSkillsFromGithub"
+  },
+  "MessageContent.jsx": {
+    "callback2": "ensureActivityGroup",
+    "callback3": "pushContentMessage",
+    "value5": "CODE_FENCE_OPEN_PATTERN",
+    "value6": "CODE_FENCE_CLOSE_PATTERN",
+    "value7": "INLINE_CODE_PATTERN",
+    "value8": "BLOCK_MATH_PATTERN",
+    "value9": "INLINE_MATH_PATTERN",
+    "callback5": "toDollarMath"
+  },
+  "DocumentPreview.jsx": {
+    "options2": "HIGHLIGHT_LANGUAGES",
+    "set": "TEXT_PREVIEW_FORMATS"
+  }
+}

@@ -1,5 +1,5 @@
 import { PrefixedSelect } from "../../ui/PrefixedSelect.jsx";
-import { ThemedBadge } from "../../ui/ThemedBadge.jsx";
+import "../../ui/ThemedBadge.jsx";
 import { StyledTextarea } from "../../ui/StyledTextarea.jsx";
 import { StyledTextInput } from "../../ui/StyledTextInput.jsx";
 import { ChevronRightIcon } from "../../icons/ChevronRightIcon.jsx";
@@ -18,23 +18,30 @@ import { ImageUploader } from "../../attachments/ImageUploader.jsx";
 import { PluginIcon } from "../../plugins/PluginIcon.jsx";
 import {
   WARNING_NOTICE_CLASS,
-  FIELD_LABEL_CLASS,
   MUTED_TEXT_CLASS,
-  INLINE_LINK_CLASS,
   LINK_BUTTON_CLASS,
 } from "../../ui/AccountFormStyles.jsx";
+import { FormLabel } from "../../components/ui/FormLabel.jsx";
+import { InlineLink } from "../../components/ui/InlineLink.jsx";
+import { MutedText } from "../../components/ui/MutedText.jsx";
+import { TextLinkButton } from "../../components/ui/TextLinkButton.jsx";
+import { WarningNotice } from "../../components/ui/WarningNotice.jsx";
 import { Trans } from "@lingui/react";
 import { ParserOverridingErrorMessageView } from "../ParserOverridingErrorMessageView.jsx";
 import { PluginsOauthDocsLinkView } from "../PluginsOauthDocsLinkView.jsx";
 import { PluginFunctions } from "../PluginFunctions.jsx";
 import { PluginsJsonDocsLinkView } from "../PluginsJsonDocsLinkView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { Text } from "../../components/ui/Text.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { Row } from "../../components/ui/Row.jsx";
+import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { PluginsEditorSectionItem } from "../../components/Plugins/PluginsEditorSectionItem.jsx";
 import { PluginsEditorSectionToggleButton } from "../../components/Plugins/PluginsEditorSectionToggleButton.jsx";
 import { CoverImage } from "../../components/common/CoverImage.jsx";
 import { HairlineSpan } from "../../components/common/HairlineSpan.jsx";
 import { Button } from "../../components/ui/Button.jsx";
+import { SettingsSectionSummary } from "../../components/blocks/SettingsSectionSummary.jsx";
 export function PluginsEditorModeTab({
   isSystemPlugin,
   plugin,
@@ -83,9 +90,9 @@ export function PluginsEditorModeTab({
   return (
     <Stack space="6">
       {isSystemPlugin ? (
-        <div className={WARNING_NOTICE_CLASS}>
+        <WarningNotice>
           <Trans id="aLYsEA" />
-        </div>
+        </WarningNotice>
       ) : null}
       {plugin.system ? null : (
         <TabBar
@@ -98,16 +105,15 @@ export function PluginsEditorModeTab({
       )}
       {value === "manually" ? (
         <Stack space="4">
-          <Stack antialiased layout="column" gap="1">
-            <Text
-              as="p"
+          <Column antialiased gap="1">
+            <Paragraph
               px="2"
               scale="sm"
               weight="semibold"
               className="text-slate-500"
             >
               <Trans id="a-arkZ" />
-            </Text>
+            </Paragraph>
             <PluginsEditorSectionItem
               data-element-key="name-description"
               open={true}
@@ -120,15 +126,15 @@ export function PluginsEditorModeTab({
               </PluginsEditorSectionToggleButton>
               <Stack className="ps-7 pe-2" pt="2" pb="2" space="4">
                 <Stack space="2">
-                  <Stack layout="wrap" className="items-baseline" gapX="2">
-                    <label htmlFor="plugin-name" className={FIELD_LABEL_CLASS}>
+                  <WrappingRow className="items-baseline" gapX="2">
+                    <FormLabel htmlFor="plugin-name">
                       <Trans id="OQiR6L" />
                       {" *"}
-                    </label>
-                    <span className={MUTED_TEXT_CLASS}>
+                    </FormLabel>
+                    <MutedText as="span">
                       (<Trans id="Cq1WP6" />)
-                    </span>
-                  </Stack>
+                    </MutedText>
+                  </WrappingRow>
                   <StyledTextInput
                     data-element-id="plugins-editor-name-input"
                     id="plugin-name"
@@ -141,7 +147,7 @@ export function PluginsEditorModeTab({
                     onChange={(event) => ep2(event.target.value)}
                   />
                 </Stack>
-                <Stack layout="row" align="start" gap="4">
+                <Row align="start" gap="4">
                   <div className="w-[72px] h-[72px] shrink-0 rounded-xl bg-slate-100 dark:bg-white/10 overflow-hidden flex items-center justify-center text-slate-400">
                     {eh2 ? (
                       <CoverImage
@@ -155,23 +161,15 @@ export function PluginsEditorModeTab({
                     )}
                   </div>
                   <Stack minZero grow space="2">
-                    <Stack layout="wrap" className="items-baseline" gapX="2">
-                      <label
-                        htmlFor="plugin-icon-url"
-                        className={FIELD_LABEL_CLASS}
-                      >
+                    <WrappingRow className="items-baseline" gapX="2">
+                      <FormLabel htmlFor="plugin-icon-url">
                         <Trans id="bd1Kuw" />
-                      </label>
-                      <span className={MUTED_TEXT_CLASS}>
+                      </FormLabel>
+                      <MutedText as="span">
                         <Trans id="aBx50I" />
-                      </span>
-                    </Stack>
-                    <Stack
-                      layout="column"
-                      responsiveRow
-                      className="sm:items-center"
-                      gap="2"
-                    >
+                      </MutedText>
+                    </WrappingRow>
+                    <Column responsiveRow className="sm:items-center" gap="2">
                       <StyledTextInput
                         data-element-id="plugins-editor-icon-url-input"
                         id="plugin-icon-url"
@@ -187,22 +185,19 @@ export function PluginsEditorModeTab({
                         onUploaded={eg2}
                         disabled={loading || readOnly}
                       />
-                    </Stack>
+                    </Column>
                   </Stack>
-                </Stack>
+                </Row>
                 <Stack space="2">
                   <div>
-                    <Stack layout="wrap" className="items-baseline" gapX="2">
-                      <label
-                        htmlFor="plugin-overview"
-                        className={FIELD_LABEL_CLASS}
-                      >
+                    <WrappingRow className="items-baseline" gapX="2">
+                      <FormLabel htmlFor="plugin-overview">
                         <Trans id="6_dCYd" />
-                      </label>
-                      <span className={MUTED_TEXT_CLASS}>
+                      </FormLabel>
+                      <MutedText as="span">
                         <Trans id="qz2cv8" />
-                      </span>
-                    </Stack>
+                      </MutedText>
+                    </WrappingRow>
                     <Stack mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
                       <Trans id="i5udnt" />
                     </Stack>
@@ -222,51 +217,40 @@ export function PluginsEditorModeTab({
                 </Stack>
               </Stack>
             </PluginsEditorSectionItem>
-          </Stack>
+          </Column>
           <HairlineSpan />
-          <Stack antialiased layout="column" gap="1">
-            <Text
-              as="p"
+          <Column antialiased gap="1">
+            <Paragraph
               px="2"
               scale="sm"
               weight="semibold"
               className="text-slate-500"
             >
               <Trans id="tEYN0-" />
-            </Text>
+            </Paragraph>
             <PluginsEditorSectionItem data-element-key="user-settings">
-              <PluginsEditorSectionToggleButton>
-                <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 transition-transform group-open:rotate-90 rtl:group-open:-rotate-90" />
-                <span>
-                  <Trans id="lcDO4m" />
-                </span>
-                <ThemedBadge
-                  theme="default-light"
-                  className="ms-1 dark:bg-white/10 dark:text-white"
-                >
-                  {tryParseJson(eb2)?.length ? (
-                    <Trans
-                      id="OgxyfT"
-                      values={{
-                        0: tryParseJson(eb2).length,
-                      }}
-                    />
-                  ) : (
-                    U10({
-                      id: "EdQY6l",
-                    })
-                  )}
-                </ThemedBadge>
-              </PluginsEditorSectionToggleButton>
+              <SettingsSectionSummary title={<Trans id="lcDO4m" />}>
+                {tryParseJson(eb2)?.length ? (
+                  <Trans
+                    id="OgxyfT"
+                    values={{
+                      0: tryParseJson(eb2).length,
+                    }}
+                  />
+                ) : (
+                  U10({
+                    id: "EdQY6l",
+                  })
+                )}
+              </SettingsSectionSummary>
               <Stack className="ps-7 pe-2" pt="2" pb="2" space="4">
-                <div className={MUTED_TEXT_CLASS}>
+                <MutedText>
                   <Trans
                     id="ikLQLQ"
                     components={{
                       0: (
-                        <a
+                        <InlineLink
                           data-element-id="plugins-editor-user-settings-docs-link"
-                          className={INLINE_LINK_CLASS}
                           href={links?.pluginsDocs || "/plugins-docs"}
                           target="_blank"
                           rel="noreferrer"
@@ -274,9 +258,9 @@ export function PluginsEditorModeTab({
                       ),
                     }}
                   />
-                </div>
+                </MutedText>
                 <div>
-                  <button
+                  <TextLinkButton
                     data-element-id="plugins-editor-fill-example-settings-button"
                     type="button"
                     onClick={() => {
@@ -288,14 +272,11 @@ export function PluginsEditorModeTab({
                         )) &&
                         ev2(JSON.stringify(EXAMPLE_USER_SETTINGS, null, 2));
                     }}
-                    className={joinClassNames(
-                      LINK_BUTTON_CLASS,
-                      "ms-auto flex items-end mb-2",
-                    )}
+                    className="ms-auto flex items-end mb-2"
                     disabled={loading || readOnly}
                   >
                     <Trans id="GSpCHF" />
-                  </button>
+                  </TextLinkButton>
                   <StyledTextarea
                     data-element-id="plugins-editor-user-settings-textarea"
                     id="plugin-user-settings"
@@ -316,21 +297,12 @@ export function PluginsEditorModeTab({
               </Stack>
             </PluginsEditorSectionItem>
             <PluginsEditorSectionItem data-element-key="authentication">
-              <PluginsEditorSectionToggleButton>
-                <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 transition-transform group-open:rotate-90 rtl:group-open:-rotate-90" />
-                <span>
-                  <Trans id="P8fBlG" />
-                </span>
-                <ThemedBadge
-                  theme="default-light"
-                  className="ms-1 dark:bg-white/10 dark:text-white"
-                >
-                  {D10.find((item) => item.value === ey2)?.label ||
-                    U10({
-                      id: "EdQY6l",
-                    })}
-                </ThemedBadge>
-              </PluginsEditorSectionToggleButton>
+              <SettingsSectionSummary title={<Trans id="P8fBlG" />}>
+                {D10.find((item) => item.value === ey2)?.label ||
+                  U10({
+                    id: "EdQY6l",
+                  })}
+              </SettingsSectionSummary>
               <Stack className="ps-7 pe-2" pt="2" pb="2" space="4">
                 <PrefixedSelect
                   data-element-id="plugins-editor-auth-type-select"
@@ -378,9 +350,8 @@ export function PluginsEditorModeTab({
                               0: <b />,
                               1: <b />,
                               2: (
-                                <a
+                                <InlineLink
                                   data-element-id="plugins-editor-api-key-docs-link"
-                                  className={INLINE_LINK_CLASS}
                                   target="_blank"
                                   rel="noreferrer"
                                   href="https://docs.typingmind.com/plugins/build-a-typingmind-plugin#0e3d2ca8c78f4b62b1a8504957bbb268"
@@ -394,18 +365,16 @@ export function PluginsEditorModeTab({
                                 id="C15I8F"
                                 components={{
                                   0: (
-                                    <a
+                                    <InlineLink
                                       data-element-id="plugins-editor-teams-link"
                                       href="https://custom.typingmind.com/?utm_source=plugin_oauth"
-                                      className={INLINE_LINK_CLASS}
                                       target="_blank"
                                       rel="noreferrer"
                                     />
                                   ),
                                   1: (
-                                    <a
+                                    <InlineLink
                                       data-element-id="plugins-editor-oauth-docs-link"
-                                      className={INLINE_LINK_CLASS}
                                       target="_blank"
                                       rel="noreferrer"
                                       href="https://docs.typingmind.com/plugins/build-a-typingmind-plugin#0e3d2ca8c78f4b62b1a8504957bbb268"
@@ -423,33 +392,24 @@ export function PluginsEditorModeTab({
               </Stack>
             </PluginsEditorSectionItem>
             <PluginsEditorSectionItem data-element-key="permissions">
-              <PluginsEditorSectionToggleButton>
-                <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 transition-transform group-open:rotate-90 rtl:group-open:-rotate-90" />
-                <span>
-                  <Trans id="9cDpsw" />
-                </span>
-                <ThemedBadge
-                  theme="default-light"
-                  className="ms-1 dark:bg-white/10 dark:text-white"
-                >
-                  {permissions.length ? (
-                    <Trans
-                      id="dB_Iw4"
-                      values={{
-                        0: permissions.length,
-                      }}
-                    />
-                  ) : (
-                    U10({
-                      id: "EdQY6l",
-                    })
-                  )}
-                </ThemedBadge>
-              </PluginsEditorSectionToggleButton>
+              <SettingsSectionSummary title={<Trans id="9cDpsw" />}>
+                {permissions.length ? (
+                  <Trans
+                    id="dB_Iw4"
+                    values={{
+                      0: permissions.length,
+                    }}
+                  />
+                ) : (
+                  U10({
+                    id: "EdQY6l",
+                  })
+                )}
+              </SettingsSectionSummary>
               <Stack className="ps-7 pe-2" pt="2" pb="2" space="4">
-                <div className={MUTED_TEXT_CLASS}>
+                <MutedText>
                   <Trans id="iYKV2o" />
-                </div>
+                </MutedText>
                 <PluginsPermissionCheckboxView
                   permissions={permissions}
                   setPermissions={setPermissions}
@@ -457,46 +417,36 @@ export function PluginsEditorModeTab({
                 />
               </Stack>
             </PluginsEditorSectionItem>
-          </Stack>
+          </Column>
           <HairlineSpan />
-          <Stack antialiased layout="column" gap="1">
-            <Text
-              as="p"
+          <Column antialiased gap="1">
+            <Paragraph
               px="2"
               scale="sm"
               weight="semibold"
               className="text-slate-500"
             >
               <Trans id="TwnPwd" />
-            </Text>
+            </Paragraph>
             <PluginsEditorSectionItem data-element-key="context">
-              <PluginsEditorSectionToggleButton>
-                <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 transition-transform group-open:rotate-90 rtl:group-open:-rotate-90" />
-                <span>
-                  <Trans id="M73whl" />
-                </span>
-                <ThemedBadge
-                  theme="default-light"
-                  className="ms-1 dark:bg-white/10 dark:text-white"
-                >
-                  {dynamicContextEndpoints.length ? (
-                    <Trans
-                      id="6ki7F2"
-                      values={{
-                        0: dynamicContextEndpoints.length,
-                      }}
-                    />
-                  ) : (
-                    U10({
-                      id: "EdQY6l",
-                    })
-                  )}
-                </ThemedBadge>
-              </PluginsEditorSectionToggleButton>
+              <SettingsSectionSummary title={<Trans id="M73whl" />}>
+                {dynamicContextEndpoints.length ? (
+                  <Trans
+                    id="6ki7F2"
+                    values={{
+                      0: dynamicContextEndpoints.length,
+                    }}
+                  />
+                ) : (
+                  U10({
+                    id: "EdQY6l",
+                  })
+                )}
+              </SettingsSectionSummary>
               <Stack className="ps-7 pe-2" pt="2" pb="2" space="4">
-                <div className={MUTED_TEXT_CLASS}>
+                <MutedText>
                   <Trans id="ChOctX" />
-                </div>
+                </MutedText>
                 <DynamicContextEndpointEditor
                   showTips={false}
                   defaultSource="static"
@@ -509,27 +459,18 @@ export function PluginsEditorModeTab({
               </Stack>
             </PluginsEditorSectionItem>
             <PluginsEditorSectionItem data-element-key="functions">
-              <PluginsEditorSectionToggleButton>
-                <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 transition-transform group-open:rotate-90 rtl:group-open:-rotate-90" />
-                <span>
-                  <Trans id="xbRJgw" />
-                </span>
-                <ThemedBadge
-                  theme="default-light"
-                  className="ms-1 dark:bg-white/10 dark:text-white"
-                >
-                  <Trans
-                    id="EXq5NQ"
-                    values={{
-                      0: eM2.length,
-                    }}
-                  />
-                </ThemedBadge>
-              </PluginsEditorSectionToggleButton>
+              <SettingsSectionSummary title={<Trans id="xbRJgw" />}>
+                <Trans
+                  id="EXq5NQ"
+                  values={{
+                    0: eM2.length,
+                  }}
+                />
+              </SettingsSectionSummary>
               <Stack className="ps-7 pe-2" pt="2" pb="2" space="4">
-                <div className={MUTED_TEXT_CLASS}>
+                <MutedText>
                   <Trans id="2xo_Qy" />
-                </div>
+                </MutedText>
                 <Stack space="4">
                   {eM2.map((item) => (
                     <PluginFunctions
@@ -581,7 +522,7 @@ export function PluginsEditorModeTab({
                 </Button>
               </Stack>
             </PluginsEditorSectionItem>
-          </Stack>
+          </Column>
         </Stack>
       ) : value === "json" ? (
         <PluginsJsonDocsLinkView

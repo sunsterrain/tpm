@@ -6,6 +6,8 @@ import { FolderFilledIcon } from "../agents/MemoryDetailDialog.jsx";
 import { DEFAULT_MEMORY_SETTINGS } from "../agents/MemoryCommandRuntime.jsx";
 import { i18n } from "@lingui/core";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { ShrinkableStartBox } from "../components/common/ShrinkableStartBox.jsx";
 import { ContainedImage } from "../components/common/ContainedImage.jsx";
@@ -50,7 +52,7 @@ export function SettingsMemoryGlobalToggleView() {
               size="small"
               labelClassName="text-base font-semibold min-w-[220px]"
               label={
-                <Stack layout="row" align="center" gapX="2" className="pe-2">
+                <Row gapX="2" className="pe-2">
                   <GlobeIcon
                     className="h-6 w-6 shrink-0 text-green-500"
                     aria-hidden="true"
@@ -60,7 +62,7 @@ export function SettingsMemoryGlobalToggleView() {
                       id: "MqHdML",
                     })}
                   </div>
-                </Stack>
+                </Row>
               }
               enabled={options.enableGlobal}
               setEnabled={(value) =>
@@ -80,10 +82,7 @@ export function SettingsMemoryGlobalToggleView() {
               })}
             </Stack>
           </ShrinkableStartBox>
-          <Stack
-            layout="row"
-            align="center"
-            justify="center"
+          <CenteredRow
             fullWidth
             noShrink
             rounded="xl"
@@ -97,7 +96,7 @@ export function SettingsMemoryGlobalToggleView() {
               alt={""}
               aria-hidden="true"
             />
-          </Stack>
+          </CenteredRow>
         </ResponsiveGrid>
       </Stack>
       <Stack
@@ -124,7 +123,7 @@ export function SettingsMemoryGlobalToggleView() {
               size="small"
               labelClassName="text-base font-semibold min-w-[220px]"
               label={
-                <Stack layout="row" align="center" gapX="2" className="pe-2">
+                <Row gapX="2" className="pe-2">
                   <ChatbotIcon
                     className="h-6 w-6 shrink-0 text-purple-600 dark:text-purple-400"
                     aria-hidden="true"
@@ -134,7 +133,7 @@ export function SettingsMemoryGlobalToggleView() {
                       id: "Ly46Ke",
                     })}
                   </div>
-                </Stack>
+                </Row>
               }
               enabled={options.enableAgent}
               setEnabled={(value) =>
@@ -154,10 +153,7 @@ export function SettingsMemoryGlobalToggleView() {
               })}
             </Stack>
           </ShrinkableStartBox>
-          <Stack
-            layout="row"
-            align="center"
-            justify="center"
+          <CenteredRow
             fullWidth
             noShrink
             rounded="xl"
@@ -171,7 +167,7 @@ export function SettingsMemoryGlobalToggleView() {
               alt={""}
               aria-hidden="true"
             />
-          </Stack>
+          </CenteredRow>
         </ResponsiveGrid>
       </Stack>
       <Stack
@@ -198,7 +194,7 @@ export function SettingsMemoryGlobalToggleView() {
               size="small"
               labelClassName="text-base font-semibold min-w-[220px]"
               label={
-                <Stack layout="row" align="center" gapX="2" className="pe-2">
+                <Row gapX="2" className="pe-2">
                   <FolderFilledIcon
                     className="h-6 w-6 shrink-0 text-amber-600 dark:text-amber-400"
                     aria-hidden="true"
@@ -208,7 +204,7 @@ export function SettingsMemoryGlobalToggleView() {
                       id: "S57Hbx",
                     })}
                   </div>
-                </Stack>
+                </Row>
               }
               enabled={options.enableProject}
               setEnabled={(value) =>
@@ -228,10 +224,7 @@ export function SettingsMemoryGlobalToggleView() {
               })}
             </Stack>
           </ShrinkableStartBox>
-          <Stack
-            layout="row"
-            align="center"
-            justify="center"
+          <CenteredRow
             fullWidth
             noShrink
             rounded="xl"
@@ -245,7 +238,7 @@ export function SettingsMemoryGlobalToggleView() {
               alt={""}
               aria-hidden="true"
             />
-          </Stack>
+          </CenteredRow>
         </ResponsiveGrid>
       </Stack>
     </Stack>

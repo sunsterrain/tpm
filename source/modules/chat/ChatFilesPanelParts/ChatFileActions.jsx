@@ -35,6 +35,9 @@ import * as React from "react";
 import "react/jsx-runtime";
 import { Text } from "../../components/ui/Text.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { Row } from "../../components/ui/Row.jsx";
 import { CoverImage } from "../../components/common/CoverImage.jsx";
 import { Button } from "../../components/ui/Button.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
@@ -249,15 +252,9 @@ export function ChatFileActions({
     ),
     callback5 = (value3, { iconClassName }) =>
       value3.internal ? (
-        <Stack
-          fullWidth
-          fullHeight
-          layout="row"
-          align="center"
-          justify="center"
-        >
+        <CenteredRow fullWidth fullHeight>
           <DatabaseIcon className={iconClassName} />
-        </Stack>
+        </CenteredRow>
       ) : isImageAttachment(value3) ? (
         <AttachmentBlobUrlHook
           attachment={{
@@ -285,31 +282,19 @@ export function ChatFileActions({
             blobURL && !error ? (
               <CoverImage src={blobURL} alt={value3.metadata?.name || ""} />
             ) : (
-              <Stack
-                fullWidth
-                fullHeight
-                layout="row"
-                align="center"
-                justify="center"
-              >
+              <CenteredRow fullWidth fullHeight>
                 <AttachmentTypeIcon
                   attachment={value3}
                   className={iconClassName}
                 />
-              </Stack>
+              </CenteredRow>
             )
           }
         </AttachmentBlobUrlHook>
       ) : (
-        <Stack
-          fullWidth
-          fullHeight
-          layout="row"
-          align="center"
-          justify="center"
-        >
+        <CenteredRow fullWidth fullHeight>
           <AttachmentTypeIcon attachment={value3} className={iconClassName} />
-        </Stack>
+        </CenteredRow>
       ),
     el = (value3) =>
       joinClassNames(
@@ -323,15 +308,9 @@ export function ChatFileActions({
       setValue("");
     };
   return (
-    <Stack data-element-id="chat-files-filter-list" layout="column" gap="4">
-      <Stack layout="row" align="center" gap="2">
-        <Stack
-          layout="row"
-          align="center"
-          gap="1.5"
-          overflow="xAuto"
-          className="no-scrollbar grow"
-        >
+    <Column data-element-id="chat-files-filter-list" gap="4">
+      <Row gap="2">
+        <Row gap="1.5" overflow="xAuto" className="no-scrollbar grow">
           {items.map((item) => {
             let matches = state === item.id;
             return (
@@ -362,8 +341,8 @@ export function ChatFileActions({
               </Button>
             );
           })}
-        </Stack>
-        <Stack layout="row" align="center" gap="0.5" noShrink>
+        </Row>
+        <Row gap="0.5" noShrink>
           <button
             data-element-id="chat-files-search-button"
             type="button"
@@ -411,8 +390,8 @@ export function ChatFileActions({
           >
             <EqualsIcon className="w-4 h-4" />
           </button>
-        </Stack>
-      </Stack>
+        </Row>
+      </Row>
       {flag ? (
         <SearchInput
           data-element-id="chat-files-search-input"
@@ -568,18 +547,18 @@ export function ChatFileActions({
                 </Text>
               </button>
               {item.internal ? null : (
-                <Stack layout="row" align="center" gap="1" px="2">
+                <Row gap="1" px="2">
                   {callback3(item, "p-2")}
                   {callback4(
                     item,
                     "hover:bg-slate-900/10 dark:hover:bg-white/10 active:bg-slate-900/15 dark:active:bg-white/15",
                   )}
-                </Stack>
+                </Row>
               )}
             </div>
           ))}
         </DividedColumn>
       )}
-    </Stack>
+    </Column>
   );
 }

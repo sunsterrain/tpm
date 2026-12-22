@@ -14,7 +14,9 @@ import {
 import { useLingui, Trans } from "@lingui/react";
 import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
+import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export function AdminLimitsRuleItemView({
@@ -44,10 +46,9 @@ export function AdminLimitsRuleItemView({
   return (
     <Stack space="2">
       {filtered2.map((item) => (
-        <Stack
+        <WrappingRow
           data-element-id="admin-limits-rule-item"
           data-element-key={item.id}
-          layout="wrap"
           align="center"
           gap="2"
           key={item.id}
@@ -72,9 +73,9 @@ export function AdminLimitsRuleItemView({
             />
           </div>
           <label className="grow min-w-0 w-36">
-            <Text srOnly>
+            <ScreenReaderText>
               <Trans id="CgohER" />
-            </Text>
+            </ScreenReaderText>
             <PrefixedSelect
               data-element-id="admin-limits-rule-type-select"
               value={item.limitBy}
@@ -128,9 +129,9 @@ export function AdminLimitsRuleItemView({
                 />
               </div>
               <FieldLabel className="w-28" fixed>
-                <Text srOnly>
+                <ScreenReaderText>
                   <Trans id="D6Omt7" />
-                </Text>
+                </ScreenReaderText>
                 <PrefixedSelect
                   data-element-id="admin-limits-rule-period-unit-select"
                   value={item.timeUnit}
@@ -199,11 +200,11 @@ export function AdminLimitsRuleItemView({
             })}
           >
             <TrashIcon className="w-5 h-5" aria-hidden="true" />
-            <Text srOnly>
+            <ScreenReaderText>
               <Trans id="cnGeoo" />
-            </Text>
+            </ScreenReaderText>
           </Button>
-        </Stack>
+        </WrappingRow>
       ))}
       <Button
         data-element-id="admin-limits-rule-add-button"

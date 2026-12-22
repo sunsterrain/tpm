@@ -1,16 +1,16 @@
 import * as React from "react";
-import { LocalStateApi as LocalStateApiImport } from "../LocalState.jsx";
+import "../LocalState.jsx";
 import { getAppStorage } from "../Storage.jsx";
 import BuiltInPluginCatalog from "../data/BuiltInPluginCatalog.jsx";
-import { isSkillPlugin } from "../ChatUtilities.jsx";
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "../ChatUtilities.jsx";
-import { createSerialQueue } from "../ChatUtilities.jsx";
-LocalStateApiImport;
-var ChatUtilitiesApi = ChatUtilitiesApiImport;
+import {
+  isSkillPlugin,
+  isDeepEqual,
+  createSerialQueue,
+} from "../ChatUtilities.jsx";
 let text = "TM_useInstalledPlugins",
   text2 = "update-user-installed-plugins",
   serialQueue = createSerialQueue();
-const InstalledPluginsHook = (value = []) => {
+const useInstalledPlugins = (value = []) => {
   let [state, setState] = React.useState(value),
     [flag, setFlag] = React.useState(false);
   React.useEffect(() => {
@@ -34,9 +34,7 @@ const InstalledPluginsHook = (value = []) => {
                   : item;
               }) || [];
           setState((previousState) =>
-            (0, ChatUtilitiesApi.aj)(previousState, mapped)
-              ? previousState
-              : mapped,
+            isDeepEqual(previousState, mapped) ? previousState : mapped,
           );
           setFlag(true);
         });
@@ -63,4 +61,4 @@ const InstalledPluginsHook = (value = []) => {
     flag,
   ];
 };
-export { InstalledPluginsHook };
+export { useInstalledPlugins };

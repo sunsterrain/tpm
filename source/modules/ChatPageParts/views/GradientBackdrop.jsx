@@ -1,15 +1,16 @@
 import { Stack } from "../../components/ui/Stack.jsx";
+import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
+import { Column } from "../../components/ui/Column.jsx";
 import { joinClassNames } from "../../ChatUtilities.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 let alt2 = "Mirel Vasile";
 export function GradientBackdrop({ className }) {
   return (
-    <Stack
+    <Column
       style={{
         backgroundImage:
           "linear-gradient(239deg,rgba(50,197,255,.08),rgba(224,32,32,.07) 50%,rgba(247,181,0,.07))",
       }}
-      layout="column"
       align="center"
       gap="6"
       position="relative"
@@ -27,7 +28,7 @@ export function GradientBackdrop({ className }) {
         <b>I tested so many!</b>
         {" So much better than the OpenAI user interface.❞"}
       </blockquote>
-      <Stack align="center" justify="center" layout="row" gap="3">
+      <CenteredRow gap="3">
         <Stack
           className="w-9 sm:w-12"
           rounded="full"
@@ -41,10 +42,9 @@ export function GradientBackdrop({ className }) {
             alt={alt2}
           />
         </Stack>
-        <Stack
+        <Column
           textSize="sm"
           className="sm:text-base"
-          layout="column"
           textAlign="start"
           extraClassName="text-slate-900"
         >
@@ -52,8 +52,8 @@ export function GradientBackdrop({ className }) {
           <Text scale="xs" className="sm:text-base">
             Co-founder Nextasee and Anticipal
           </Text>
-        </Stack>
-      </Stack>
-    </Stack>
+        </Column>
+      </CenteredRow>
+    </Column>
   );
 }

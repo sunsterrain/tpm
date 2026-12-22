@@ -4,6 +4,7 @@ import {
 } from "../ChatPage.jsx";
 import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 export function WorkspaceTabSkeletonView({ tab, error, pastDelay }) {
   if (error)
@@ -71,11 +72,11 @@ export function WorkspaceTabSkeletonView({ tab, error, pastDelay }) {
           </ResponsiveGrid>
         ) : (
           <>
-            <Stack layout="row" gap="3">
+            <Row gap="3" align="none">
               <div className={`${skeletonBlockClasses} h-9 w-full max-w-sm`} />
               <div className={`${skeletonBlockClasses} h-9 w-20 shrink-0`} />
-            </Stack>
-            <Stack layout="row" gap="6">
+            </Row>
+            <Row gap="6" align="none">
               {tab === "models" ? (
                 <Stack
                   hidden
@@ -85,12 +86,12 @@ export function WorkspaceTabSkeletonView({ tab, error, pastDelay }) {
                   extraClassName="lg:block"
                 >
                   {[0, 1, 2, 3, 4, 5].map((item) => (
-                    <Stack layout="row" align="center" gap="3" key={item}>
+                    <Row gap="3" key={item}>
                       <div
                         className={`${skeletonBlockClasses} h-8 w-8 shrink-0 rounded-full`}
                       />
                       <div className={`${skeletonBlockClasses} h-3 w-28`} />
-                    </Stack>
+                    </Row>
                   ))}
                 </Stack>
               ) : null}
@@ -100,8 +101,7 @@ export function WorkspaceTabSkeletonView({ tab, error, pastDelay }) {
                 className={`${value ? "grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3" : "space-y-3"}`}
               >
                 {[0, 1, 2, 3, 4, 5].map((item) => (
-                  <Stack
-                    layout="row"
+                  <Row
                     align="start"
                     gap="4"
                     rounded="xl"
@@ -134,10 +134,10 @@ export function WorkspaceTabSkeletonView({ tab, error, pastDelay }) {
                         className={`${skeletonBlockClasses} h-6 w-10 shrink-0 rounded-full`}
                       />
                     ) : null}
-                  </Stack>
+                  </Row>
                 ))}
               </Stack>
-            </Stack>
+            </Row>
           </>
         )}
       </div>

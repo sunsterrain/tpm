@@ -16,8 +16,11 @@ import { initiateOAuthAndWaitForCallback } from "../ModelResponse.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { ExpirationInfoView } from "./McpConnectionAuthenticationParts/ExpirationInfoView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
 function McpConnectionAuthentication({
   connection,
   isConnected,
@@ -159,10 +162,7 @@ function McpConnectionAuthentication({
   return (
     <>
       {!isConnected || authURL ? (
-        <Stack
-          layout="row"
-          align="center"
-          justify="between"
+        <SplitRow
           gap="4"
           padding="4"
           rounded="xl"
@@ -178,14 +178,13 @@ function McpConnectionAuthentication({
                 <p className="text-yellow-900 dark:text-yellow-200 font-medium">
                   <Trans id="TOWTDS" />
                 </p>
-                <Text
-                  as="p"
+                <Paragraph
                   className="text-yellow-800 dark:text-yellow-200"
                   scale="xs"
                   mt="1"
                 >
                   <Trans id="zoFe7D" />
-                </Text>
+                </Paragraph>
               </Stack>
             ) : isConnected ? null : (
               <Stack textSize="sm">
@@ -222,14 +221,13 @@ function McpConnectionAuthentication({
                     <Trans id="uy_Hat" />
                   )}
                 </p>
-                <Text
-                  as="p"
+                <Paragraph
                   className="text-slate-700 dark:text-slate-200"
                   scale="xs"
                   mt="1"
                 >
                   <Trans id="iF3hpY" />
-                </Text>
+                </Paragraph>
               </Stack>
             )}
           </Stack>
@@ -274,19 +272,16 @@ function McpConnectionAuthentication({
               )}
             </ThemedButton>
           )}
-        </Stack>
+        </SplitRow>
       ) : null}
       {isConnected ? (
-        <Stack
-          layout="row"
-          align="center"
-          justify="between"
+        <SplitRow
           gap="4"
           className="bg-slate-50 dark:bg-white/5"
           padding="4"
           rounded="xl"
         >
-          <Stack grow layout="row" align="start" gap="3">
+          <Row grow align="start" gap="3">
             {connection.openID?.picture ? (
               <img
                 src={connection.openID.picture}
@@ -303,7 +298,7 @@ function McpConnectionAuthentication({
               />
             ) : null}
             <div className="text-slate-700 dark:text-slate-200 text-sm flex-1">
-              <Text as="p" layout="row" gap="1">
+              <Paragraph layout="row" gap="1">
                 <SidebarIconButton className="w-4 h-4 text-green-600 dark:text-green-400" />
                 {via ? (
                   onViaTextClicked ? (
@@ -314,7 +309,7 @@ function McpConnectionAuthentication({
                       }}
                       components={{
                         0: (
-                          <Button
+                          <LinkButton
                             data-element-id="mcp-connection-connector-button"
                             onClick={onViaTextClicked}
                             variant="linkSoft"
@@ -340,9 +335,9 @@ function McpConnectionAuthentication({
                 ) : (
                   <Trans id="QHcLEN" />
                 )}
-              </Text>
+              </Paragraph>
               {connection.openID ? (
-                <Text as="p" scale="xs" mt="1">
+                <Paragraph scale="xs" mt="1">
                   {[
                     connection.openID.name && (
                       <span key="name">
@@ -402,9 +397,9 @@ function McpConnectionAuthentication({
                       </span>
                     ))}
                   <ExpirationInfoView expirationInfo={expirationInfo} />
-                </Text>
+                </Paragraph>
               ) : connection.connectedAccountName ? (
-                <Text as="p" scale="xs" mt="1">
+                <Paragraph scale="xs" mt="1">
                   <Trans
                     id="HWWO9J"
                     values={{
@@ -412,11 +407,11 @@ function McpConnectionAuthentication({
                     }}
                   />
                   <ExpirationInfoView expirationInfo={expirationInfo} />
-                </Text>
+                </Paragraph>
               ) : null}
             </div>
-          </Stack>
-          <Stack layout="row" align="center" gap="2">
+          </Row>
+          <Row gap="2">
             <SidebarThemedIconButton
               data-element-id="mcp-connection-refresh-button"
               onClick={handleClick2}
@@ -479,8 +474,8 @@ function McpConnectionAuthentication({
                 </>
               )}
             </Popover>
-          </Stack>
-        </Stack>
+          </Row>
+        </SplitRow>
       ) : null}
     </>
   );

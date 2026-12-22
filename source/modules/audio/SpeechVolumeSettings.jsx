@@ -1,24 +1,28 @@
 import { LabeledToggleSwitch } from "../ui/LabeledToggleSwitch.jsx";
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import "react/jsx-runtime";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as React from "react";
-import { SpeechPlayer } from "./SpeechPlayer.jsx";
-import { BrowserSpeechSettings } from "./BrowserSpeechSettings.jsx";
-import { OpenAISpeechSettings } from "./OpenAISpeechSettings.jsx";
-import { ElevenLabsSpeechSettings } from "./ElevenLabsSpeechSettings.jsx";
 import {
+  SpeechPlayer,
   useClampedSpeechVolume,
   DEFAULT_SPEECH_VOLUME,
 } from "./SpeechPlayer.jsx";
-import { LocalState } from "../LocalState.jsx";
+import { BrowserSpeechSettings } from "./BrowserSpeechSettings.jsx";
+import { OpenAISpeechSettings } from "./OpenAISpeechSettings.jsx";
+import { ElevenLabsSpeechSettings } from "./ElevenLabsSpeechSettings.jsx";
+import { createPersistedState } from "../LocalState.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { UnderlineButton } from "../components/common/UnderlineButton.jsx";
 import { Field } from "../components/ui/Field.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { RangeSlider } from "../components/ui/RangeSlider.jsx";
+import { SelectField } from "../components/ui/SelectField.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
 import { StartBorderedBlock } from "../components/common/StartBorderedBlock.jsx";
+import { RangeEndLabels } from "../components/blocks/RangeEndLabels.jsx";
 function SpeechVolumeSettingView() {
   let [value, callback] = useClampedSpeechVolume(),
     value2 = Math.round(100 * value);
@@ -42,15 +46,12 @@ function SpeechVolumeSettingView() {
         </UnderlineButton>
       </FieldLabel>
       <Stack fullWidth>
-        <Field
+        <RangeSlider
           data-element-id="settings-speech-volume-input"
           type="range"
           aria-label={i18n._({
             id: "tmbEZW",
           })}
-          variant="filled"
-          scale="slider"
-          rounded="lg"
           className="transparent cursor-pointer appearance-none"
           min={0}
           max={1}
@@ -58,27 +59,17 @@ function SpeechVolumeSettingView() {
           value={value}
           onChange={(event) => callback(Number(event.target.value))}
         />
-        <Stack
-          className="text-gray-500"
-          textSize="xs"
-          layout="row"
-          align="center"
-          justify="between"
-        >
-          <div>
-            <Trans id="Su3rKN" />
-          </div>
-          <div>
-            <Trans id="HOcUcI" />
-          </div>
-        </Stack>
+        <RangeEndLabels
+          start={<Trans id="Su3rKN" />}
+          end={<Trans id="HOcUcI" />}
+        />
       </Stack>
     </Stack>
   );
 }
-let useSpeechSource = LocalState("useSpeechSource"),
-  useAutoSpeech = LocalState("useAutoSpeech"),
-  useShowPlayButton = LocalState("useShowPlayButton");
+let useSpeechSource = createPersistedState("useSpeechSource"),
+  useAutoSpeech = createPersistedState("useAutoSpeech"),
+  useShowPlayButton = createPersistedState("useShowPlayButton");
 function SpeechVolumeSettings({ showOpenAI = true, showElevenLabs = true }) {
   let [speechSource, setSpeechSource] = useSpeechSource("disabled"),
     [showAdvanced, setShowAdvanced] = React.useState(false),
@@ -89,7 +80,7 @@ function SpeechVolumeSettings({ showOpenAI = true, showElevenLabs = true }) {
     ),
     [showPlayButton, setShowPlayButton] = useShowPlayButton(false),
     [autoSpeech, setAutoSpeech] = useAutoSpeech(false);
-  MountEffectHook(() => {
+  useMountEffect(() => {
     speechSource !== "openai-text-to-speech" ||
       showOpenAI ||
       setSpeechSource("disabled");
@@ -99,12 +90,11 @@ function SpeechVolumeSettings({ showOpenAI = true, showElevenLabs = true }) {
   });
   return (
     <Stack space="4">
-      <Stack layout="row" align="center" justify="center" gap="2">
+      <CenteredRow gap="2">
         <FieldLabel weight="semibold" fixed>
           <Trans id="GPIMoy" />
         </FieldLabel>
-        <Field
-          as="select"
+        <SelectField
           data-element-id="settings-speech-source-select"
           id="model"
           variant="ringGray"
@@ -130,11 +120,11 @@ function SpeechVolumeSettings({ showOpenAI = true, showElevenLabs = true }) {
           <option value="disabled">
             <Trans id="E_QGRL" />
           </option>
-        </Field>
-      </Stack>
-      <Text as="h3" scale="lg" weight="semibold">
+        </SelectField>
+      </CenteredRow>
+      <Heading level={3} scale="lg" weight="semibold">
         <Trans id="M7vN5_" />
-      </Text>
+      </Heading>
       {speechSource === "elevenlabs" ? (
         <ElevenLabsSpeechSettings
           showAdvanced={showAdvanced}

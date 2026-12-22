@@ -1,8 +1,8 @@
 import { useServerHostConfig } from "./ServerHostConfigContext.jsx";
 import { FOLLOW_APP_THEME } from "./ApplicationConstants.jsx";
-import { LocalState } from "../LocalState.jsx";
-let useSidebarTheme = LocalState("useSidebarTheme");
-const SidebarThemeHook = (value = FOLLOW_APP_THEME) => {
+import { createPersistedState } from "../LocalState.jsx";
+let useSidebarTheme = createPersistedState("useSidebarTheme");
+const useResolvedSidebarTheme = (value = FOLLOW_APP_THEME) => {
   let serverHostConfig = useServerHostConfig(),
     [sidebarTheme, setSidebarTheme] = useSidebarTheme(value),
     selected = serverHostConfig?.themeSettings?.selected;
@@ -13,4 +13,4 @@ const SidebarThemeHook = (value = FOLLOW_APP_THEME) => {
         setSidebarTheme,
       ];
 };
-export { SidebarThemeHook };
+export { useResolvedSidebarTheme };

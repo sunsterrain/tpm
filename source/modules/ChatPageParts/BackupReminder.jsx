@@ -1,4 +1,4 @@
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import { useRemindBackupDone, useLastReminded } from "../ChatPage.jsx";
 import { WarningTriangleIcon } from "../icons/ReactIconsFiveGlyphPack.jsx";
 import {
@@ -10,7 +10,9 @@ import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as React from "react";
 import { Text } from "../components/ui/Text.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
@@ -20,7 +22,7 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
     [isChecked, setIsChecked] = React.useState(false),
     [isChecked2, setIsChecked2] = React.useState(false),
     [flag, setFlag] = React.useState(false);
-  MountEffectHook(() => {
+  useMountEffect(() => {
     remindBackupDone &&
       Date.now() - (lastReminded || 0) > 2592e6 &&
       setRemindBackupDone(false);
@@ -34,8 +36,7 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
       max={true}
       position="top"
     >
-      <Text
-        as="h2"
+      <Heading
         scale="xl3"
         weight="bold"
         layout="row"
@@ -45,14 +46,8 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
       >
         <ShieldHalfIcon className="inline-block text-green-500" />
         <Trans id="y-HKwM" />
-      </Text>
-      <Stack
-        layout="column"
-        align="center"
-        justify="start"
-        gap="2"
-        responsiveRow
-      >
+      </Heading>
+      <Column align="center" justify="start" gap="2" responsiveRow>
         <img
           src="/assets/privacy-badge.png"
           alt={i18n._({
@@ -61,10 +56,10 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
           className="w-48 h-48"
         />
         <Stack my="4" space="2">
-          <Text as="h3" scale="lg" weight="semibold">
+          <Heading level={3} scale="lg" weight="semibold">
             <WarningTriangleIcon className="w-5 h-5 text-orange-500 me-2 inline-block" />
             <Trans id="24snR-" />
-          </Text>
+          </Heading>
           <p>
             <Trans
               id="6nDmw9"
@@ -88,9 +83,8 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
             />
           </p>
         </Stack>
-      </Stack>
-      <Stack
-        layout="column"
+      </Column>
+      <Column
         align="center"
         justify="center"
         gap="2"
@@ -143,7 +137,7 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
             </span>
           </Button>
         </ResponsiveGrid>
-      </Stack>
+      </Column>
       {flag ? (
         <Stack mt="4">
           <div className="text-orange-600 text-xs">

@@ -1,4 +1,4 @@
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import { useReviewMetrics, WidthHeightView33 } from "../ChatPage.jsx";
 import {
   CloseThinIcon,
@@ -17,8 +17,13 @@ import { Transition } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
+import { IconButton } from "../components/ui/IconButton.jsx";
 export const ReviewWidget = ({ requestShowTip }) => {
   let chatRuntimeContext = useChatRuntimeContext(),
     [reviewMetrics, setReviewMetrics] = useReviewMetrics({}),
@@ -28,7 +33,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
     [flag3, setFlag3] = React.useState(false),
     serverHostConfig = useServerHostConfig(),
     managed = serverHostConfig.managed && !serverHostConfig.allowUserAPIKey;
-  return (MountEffectHook(() => {
+  return (useMountEffect(() => {
     let abortController = new AbortController();
     (async () => {
       if (
@@ -107,13 +112,13 @@ export const ReviewWidget = ({ requestShowTip }) => {
         )}
       >
         <div className="shadow-xl rounded-xl bg-[#4380FF] p-4 text-white relative">
-          <Stack layout="row" align="center" justify="between">
+          <SplitRow>
             {flag2 ? (
-              <Text as="h3" scale="lg" fullWidth layout="center">
+              <Heading level={3} scale="lg" fullWidth layout="center">
                 <Trans id="I5kQvS" />
-              </Text>
+              </Heading>
             ) : (
-              <Stack layout="row" align="center">
+              <Row>
                 <img
                   src="/assets/testimonials/tonydinh.png"
                   width={40}
@@ -128,7 +133,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
                     <Trans id="7A7bWo" />
                   </div>
                 </div>
-              </Stack>
+              </Row>
             )}
             <button
               data-element-id="review-widget-close-button"
@@ -143,10 +148,10 @@ export const ReviewWidget = ({ requestShowTip }) => {
             >
               <CloseThinIcon size={20} />
             </button>
-          </Stack>
-          <Stack layout="row" justify="center">
+          </SplitRow>
+          <Row justify="center" align="none">
             <div className="border-t border-gray-300 w-1/4 my-4 opacity-50" />
-          </Stack>
+          </Row>
           <Stack
             rounded="lg"
             overflow="hidden"
@@ -162,8 +167,8 @@ export const ReviewWidget = ({ requestShowTip }) => {
               }}
             />
             {flag2 && (
-              <Stack layout="row" justify="center" mt="2">
-                <Button
+              <Row justify="center" mt="2" align="none">
+                <IconButton
                   data-element-id="review-widget-snooze-button"
                   onClick={async () => {
                     setReviewMetrics((previousReviewMetrics) => ({
@@ -174,7 +179,6 @@ export const ReviewWidget = ({ requestShowTip }) => {
                     trackVercelEvent("snooze-review-widget");
                   }}
                   type="button"
-                  padding="iconMd"
                   className="text-white/80 hover:text-white"
                   layout="row"
                   gap="1"
@@ -183,20 +187,20 @@ export const ReviewWidget = ({ requestShowTip }) => {
                   <span>
                     <Trans id="y_AqEB" />
                   </span>
-                </Button>
-              </Stack>
+                </IconButton>
+              </Row>
             )}
           </Stack>
           {flag2 || flag3 ? null : (
             <Stack textAlign="center">
-              <Text as="p" scale="sm" className="opacity-75">
+              <Paragraph scale="sm" className="opacity-75">
                 <Trans id="kIKiOK" />
-              </Text>
-              <Text as="h3" mt="1" scale="lg" weight="medium">
+              </Paragraph>
+              <Heading level={3} mt="1" scale="lg" weight="medium">
                 <Trans id="N3Bw7K" />
-              </Text>
-              <Stack layout="row" justify="center" gap="4" mt="4">
-                <Stack layout="column" align="center" gap="1">
+              </Heading>
+              <Row justify="center" gap="4" mt="4" align="none">
+                <Column align="center" gap="1">
                   <button
                     data-element-id="review-widget-good-experience-button"
                     onClick={() => {
@@ -210,8 +214,8 @@ export const ReviewWidget = ({ requestShowTip }) => {
                   <Text scale="sm">
                     <Trans id="OEEQKT" />
                   </Text>
-                </Stack>
-                <Stack layout="column" align="center" gap="1">
+                </Column>
+                <Column align="center" gap="1">
                   <button
                     data-element-id="review-widget-bad-experience-button"
                     onClick={() => {
@@ -225,18 +229,18 @@ export const ReviewWidget = ({ requestShowTip }) => {
                   <Text scale="sm">
                     <Trans id="-f5Tkb" />
                   </Text>
-                </Stack>
-              </Stack>
+                </Column>
+              </Row>
             </Stack>
           )}
           {flag3 ? (
-            <Stack textAlign="center" layout="column" align="center">
-              <Text as="h3" scale="lg" weight="medium">
+            <Column textAlign="center" align="center">
+              <Heading level={3} scale="lg" weight="medium">
                 <Trans id="n8BVEC" />
-              </Text>
-              <Text as="p" mt="1" scale="sm" className="opacity-75">
+              </Heading>
+              <Paragraph mt="1" scale="sm" className="opacity-75">
                 <Trans id="J59eBU" />
-              </Text>
+              </Paragraph>
               <a
                 data-element-id="review-widget-ideas-link"
                 onClick={() => {
@@ -248,7 +252,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
               >
                 <Trans id="LDzfVJ" />
               </a>
-            </Stack>
+            </Column>
           ) : null}
         </div>
       </div>

@@ -19,14 +19,19 @@ import {
   MenuItems,
   MenuItem,
   Disclosure,
-  DisclosureButton,
   DisclosurePanel,
 } from "@headlessui/react";
 import "react/jsx-runtime";
 import { PluginsListItemView } from "../PluginsListItemView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { Row } from "../../components/ui/Row.jsx";
 import { Button } from "../../components/ui/Button.jsx";
+import { MenuItemButton } from "../../components/ui/MenuItemButton.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { InlineRow } from "../../components/ui/InlineRow.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
+import { ListSectionToggle } from "../../components/blocks/ListSectionToggle.jsx";
 export function PluginsManagerStoreTab({
   selectedUUID,
   preSelectedPlugin,
@@ -59,8 +64,7 @@ export function PluginsManagerStoreTab({
   et: et2,
 }) {
   return (
-    <Stack
-      layout="column"
+    <Column
       fullWidth
       className={joinClassNames(
         "sm:max-w-[250px] sm:h-full",
@@ -69,11 +73,10 @@ export function PluginsManagerStoreTab({
       )}
     >
       {showPluginsStore ? (
-        <Stack
+        <Column
           borderBottom
           className="border-slate-200 dark:border-slate-800"
           pb="2"
-          layout="column"
           gap="1"
         >
           <div className="dark:text-slate-400 text-sm text-slate-500 font-medium">
@@ -113,13 +116,13 @@ export function PluginsManagerStoreTab({
               />
             </Button>
           ))}
-        </Stack>
+        </Column>
       ) : null}
-      <Stack my="2" layout="column" gap="2" className="sm:flex-shrink-0">
-        <Text as="p" tone="soft" scale="sm" weight="medium">
+      <Column my="2" gap="2" className="sm:flex-shrink-0">
+        <Paragraph tone="soft" scale="sm" weight="medium">
           <Trans id="eQkgKV" />
-        </Text>
-        <Stack layout="row" align="center" gap="1">
+        </Paragraph>
+        <Row gap="1">
           <Stack grow>
             <SearchInput
               data-element-id="plugins-manager-search-input"
@@ -143,14 +146,12 @@ export function PluginsManagerStoreTab({
               className="w-[160px] rounded-xl bg-white shadow-lg p-2 ring-1 ring-slate-200 focus:outline-none absolute end-0 z-20 mt-1 dark:ring-white/[15%] dark:bg-[--main-dark-popup-color]"
             >
               <MenuItem>
-                <Button
+                <MenuItemButton
                   data-element-id="plugins-manager-bulk-mode-menu-item"
-                  variant="menu"
                   mutedWhenDisabled
                   rounded="lg"
                   layout="rowStart"
                   gap="2"
-                  fullWidth
                   scale="base"
                   padding="slim"
                   className="disabled:hover:bg-transparent"
@@ -158,13 +159,13 @@ export function PluginsManagerStoreTab({
                 >
                   <ListLayoutIcon className="w-4 h-4" />
                   <Trans id="knMzjB" />
-                </Button>
+                </MenuItemButton>
               </MenuItem>
             </MenuItems>
           </Menu>
-        </Stack>
+        </Row>
         {isBulkActionMode ? (
-          <Stack layout="row" align="center" justify="end" gap="2">
+          <Row justify="end" gap="2">
             <LabeledCheckbox
               data-element-id="plugins-manager-select-all-checkbox"
               checked={ef2.length > 0 && G10.size === ef2.length}
@@ -184,12 +185,12 @@ export function PluginsManagerStoreTab({
                 disabled={!G10.size}
                 className="group focus-visible:outline-blue-600 w-full truncate rounded-xl bg-slate-100 text-slate-900 whitespace-nowrap py-2.5 p-2 gap-2 inline-flex justify-between items-center disabled:cursor-default disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 dark:bg-white/20 dark:text-white"
               >
-                <Text layout="row" gap="2" px="2">
+                <InlineRow gap="2" px="2">
                   <Trans id="knMzjB" />
                   <span className="flex items-center justify-center px-1.5 min-w-5 group-disabled:text-neutral-200 h-5 bg-slate-900/20 dark:bg-white/20 dark:group-disabled:text-neutral-400 rounded-full text-sm">
                     <span>{G10.size}</span>
                   </span>
-                </Text>
+                </InlineRow>
                 <Text padding="0.5">
                   <ChevronDownIcon className="w-5 h-5" />
                 </Text>
@@ -199,14 +200,12 @@ export function PluginsManagerStoreTab({
                 className="dark:ring-white/[15%] dark:bg-[--main-dark-popup-color] overflow-hidden custom-scrollbar mt-1 rounded-xl bg-white shadow-lg p-2 ring-1 ring-slate-200 absolute z-20 w-[220px] max-h-72 flex flex-col gap-1 focus:outline-none"
               >
                 <MenuItem>
-                  <Button
+                  <MenuItemButton
                     data-element-id="plugins-manager-bulk-enable-menu-item"
-                    variant="menu"
                     mutedWhenDisabled
                     rounded="lg"
                     layout="rowStart"
                     gap="2"
-                    fullWidth
                     scale="base"
                     padding="md"
                     className="disabled:hover:bg-transparent"
@@ -231,17 +230,15 @@ export function PluginsManagerStoreTab({
                   >
                     <CheckIcon className="w-4 h-4" />
                     <Trans id="PaQ3df" />
-                  </Button>
+                  </MenuItemButton>
                 </MenuItem>
                 <MenuItem>
-                  <Button
+                  <MenuItemButton
                     data-element-id="plugins-manager-bulk-disable-menu-item"
-                    variant="menu"
                     mutedWhenDisabled
                     rounded="lg"
                     layout="rowStart"
                     gap="2"
-                    fullWidth
                     scale="base"
                     padding="md"
                     className="disabled:hover:bg-transparent"
@@ -266,7 +263,7 @@ export function PluginsManagerStoreTab({
                   >
                     <ProhibitedAndGridIcons className="w-4 h-4" />
                     <Trans id="cO9-2L" />
-                  </Button>
+                  </MenuItemButton>
                 </MenuItem>
                 {value ||
                 W10 ||
@@ -282,8 +279,7 @@ export function PluginsManagerStoreTab({
                     onConfirmed={ej2}
                     className="w-full"
                     confirmText={() => (
-                      <Text
-                        layout="row"
+                      <InlineRow
                         gap="2"
                         px="4"
                         py="2"
@@ -292,12 +288,11 @@ export function PluginsManagerStoreTab({
                       >
                         <TrashIcon className="w-4 h-4" />
                         <Trans id="Aqw8Kb" />
-                      </Text>
+                      </InlineRow>
                     )}
                   >
-                    <Text
+                    <InlineRow
                       tone="danger"
-                      layout="row"
                       gap="2"
                       px="4"
                       py="2"
@@ -306,7 +301,7 @@ export function PluginsManagerStoreTab({
                     >
                       <TrashIcon className="w-4 h-4" />
                       <Trans id="fo0VXg" />
-                    </Text>
+                    </InlineRow>
                   </ConfirmationButton>
                 )}
               </MenuItems>
@@ -317,9 +312,9 @@ export function PluginsManagerStoreTab({
               icon={CloseIcon}
               followSidebarTheme={false}
             />
-          </Stack>
+          </Row>
         ) : null}
-      </Stack>
+      </Column>
       <div className="sm:overflow-x-hidden custom-scrollbar sm:flex-1 sm:overflow-y-auto sm:min-h-0 flex flex-col gap-1">
         {allPlugins.length === 0 ? (
           <Stack
@@ -346,22 +341,12 @@ export function PluginsManagerStoreTab({
           <Disclosure defaultOpen={true}>
             {({ open }) => (
               <>
-                <DisclosureButton
+                <ListSectionToggle
                   data-element-id="plugins-manager-plugins-section-button"
-                  className="flex w-full items-center justify-between py-2.5 pe-1 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"
-                >
-                  <span>
-                    <Trans id="ohUJJM" />
-                    {" ("}
-                    {el.length})
-                  </span>
-                  <ChevronDownIcon
-                    className={joinClassNames(
-                      "w-3 h-3 transition-transform",
-                      open ? "rotate-180" : "",
-                    )}
-                  />
-                </DisclosureButton>
+                  title={<Trans id="ohUJJM" />}
+                  count={el.length}
+                  open={open}
+                />
                 <DisclosurePanel className="flex flex-col gap-1">
                   {el.map((item) => (
                     <PluginsListItemView
@@ -387,22 +372,12 @@ export function PluginsManagerStoreTab({
           <Disclosure defaultOpen={true}>
             {({ open }) => (
               <>
-                <DisclosureButton
+                <ListSectionToggle
                   data-element-id="plugins-manager-mcp-section-button"
-                  className="flex w-full items-center justify-between py-2.5 pe-1 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"
-                >
-                  <span>
-                    <Trans id="nA8kxD" />
-                    {" ("}
-                    {es2.length})
-                  </span>
-                  <ChevronDownIcon
-                    className={joinClassNames(
-                      "w-3 h-3 transition-transform",
-                      open ? "rotate-180" : "",
-                    )}
-                  />
-                </DisclosureButton>
+                  title={<Trans id="nA8kxD" />}
+                  count={es2.length}
+                  open={open}
+                />
                 <DisclosurePanel className="flex flex-col gap-1">
                   {es2.map((item) => (
                     <PluginsListItemView
@@ -428,22 +403,12 @@ export function PluginsManagerStoreTab({
           <Disclosure defaultOpen={true}>
             {({ open }) => (
               <>
-                <DisclosureButton
+                <ListSectionToggle
                   data-element-id="plugins-manager-skills-section-button"
-                  className="flex w-full items-center justify-between py-2.5 pe-1 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"
-                >
-                  <span>
-                    <Trans id="PCSkw2" />
-                    {" ("}
-                    {ea2.length})
-                  </span>
-                  <ChevronDownIcon
-                    className={joinClassNames(
-                      "w-3 h-3 transition-transform",
-                      open ? "rotate-180" : "",
-                    )}
-                  />
-                </DisclosureButton>
+                  title={<Trans id="PCSkw2" />}
+                  count={ea2.length}
+                  open={open}
+                />
                 <DisclosurePanel className="flex flex-col gap-1">
                   {ea2.map((item) => (
                     <PluginsListItemView
@@ -469,22 +434,12 @@ export function PluginsManagerStoreTab({
           <Disclosure defaultOpen={true}>
             {({ open }) => (
               <>
-                <DisclosureButton
+                <ListSectionToggle
                   data-element-id="plugins-manager-model-tools-section-button"
-                  className="flex w-full items-center justify-between py-2.5 pe-1 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"
-                >
-                  <span>
-                    <Trans id="7vG7kF" />
-                    {" ("}
-                    {et2.length})
-                  </span>
-                  <ChevronDownIcon
-                    className={joinClassNames(
-                      "w-3 h-3 transition-transform",
-                      open ? "rotate-180" : "",
-                    )}
-                  />
-                </DisclosureButton>
+                  title={<Trans id="7vG7kF" />}
+                  count={et2.length}
+                  open={open}
+                />
                 <DisclosurePanel className="flex flex-col gap-1">
                   {et2.map((item) => (
                     <PluginsListItemView
@@ -507,6 +462,6 @@ export function PluginsManagerStoreTab({
           </Disclosure>
         ) : null}
       </div>
-    </Stack>
+    </Column>
   );
 }

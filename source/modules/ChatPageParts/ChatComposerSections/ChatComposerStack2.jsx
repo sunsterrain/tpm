@@ -1,4 +1,4 @@
-import { Stack } from "../../components/ui/Stack.jsx";
+import { Column } from "../../components/ui/Column.jsx";
 import { ChatHeader } from "../ChatComposerViews/ChatHeader.jsx";
 import { ConversationBody } from "../ChatComposerViews/ConversationBody.jsx";
 import { joinClassNames4 } from "../../ChatPage.jsx";
@@ -254,7 +254,7 @@ export function ChatComposerStack2({
   welcomeMessage,
 }) {
   return (
-    <Stack fullHeight layout="column" grow minZero>
+    <Column fullHeight grow minZero>
       <ChatHeader
         chatFeatures={chatFeatures}
         onSidebarMenuClick={onSidebarMenuClick}
@@ -568,6 +568,6 @@ export function ChatComposerStack2({
           voiceAutoSend={voiceAutoSend}
         />
       </div>
-    </Stack>
+    </Column>
   );
 }

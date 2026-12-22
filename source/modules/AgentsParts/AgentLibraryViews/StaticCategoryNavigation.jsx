@@ -8,7 +8,7 @@ import { GridIcon } from "../../icons/GridIcon.jsx";
 import { ListLayoutIcon } from "../../icons/ListLayoutIcon.jsx";
 import { sx, LockFilledIcon, FolderSearchIcon } from "../../Agents.jsx";
 import { ShareIcon } from "../../icons/ClockSearchAndUtilityIcons.jsx";
-import { uuidv4 } from "../../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { cloneValue, isAgentPinned } from "../../ChatUtilities.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import { sortAgents } from "../../agents/BuiltInAgentRegistry.jsx";
@@ -24,6 +24,10 @@ import { toast } from "react-hot-toast";
 import "react/jsx-runtime";
 import { AgentsEmptyCreateButtonView } from "../AgentsEmptyCreateButtonView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { Row } from "../../components/ui/Row.jsx";
+import { SplitRow } from "../../components/ui/SplitRow.jsx";
 import { ContainerBox } from "../../components/ui/ContainerBox.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 export function StaticCategoryNavigation({
@@ -57,13 +61,12 @@ export function StaticCategoryNavigation({
   setShowAddCharacter,
 }) {
   return (
-    <Stack position="relative" layout="row" fullWidth pt="2" pb="8">
+    <Row position="relative" fullWidth pt="2" pb="8" align="none">
       {em2 || !F10 || ej2.length === 0 ? null : (
         <nav className="h-5/6 fixed ms-6 w-48 lg:block hidden">
           <Root className="h-full w-full -ms-3 ps-1" type="hover">
             <Viewport className="h-full w-full">
-              <Stack
-                layout="column"
+              <Column
                 gap="0.5"
                 className="min-h-[600px]"
                 pb="6"
@@ -91,7 +94,7 @@ export function StaticCategoryNavigation({
                     />
                   </button>
                 ))}
-              </Stack>
+              </Column>
             </Viewport>
             <ScrollAreaScrollbar
               className="flex select-none p-0.5 transition-colors ease-out dark:hover:bg-gray-800 hover:bg-gray-50 data-[orientation=vertical]:w-2 data-[orientation=horizontal]:flex-col data-[orientation=horizontal]:h-2"
@@ -107,13 +110,7 @@ export function StaticCategoryNavigation({
           <ContainerBox px="6">
             {ej2?.length > 0 ? (
               <>
-                <Stack
-                  layout="row"
-                  align="center"
-                  justify="end"
-                  spaceX="4"
-                  mb="2"
-                >
+                <Row justify="end" spaceX="4" mb="2">
                   <div className="text-gray-500 opacity-0 pointer-events-none @[640px]:pointer-events-auto @[640px]:opacity-100 hover:bg-gray-100 group flex sm:justify-center rounded transition-colors w-fit dark:hover:bg-zinc-700">
                     {[
                       {
@@ -160,7 +157,7 @@ export function StaticCategoryNavigation({
                       <Trans id="JwWiPD" />
                     </option>
                   </select>
-                </Stack>
+                </Row>
                 <Stack space="10" spaceMd="12">
                   {ej2.map((item, index) => (
                     <div
@@ -168,11 +165,11 @@ export function StaticCategoryNavigation({
                       id={item.id}
                       key={item.id}
                     >
-                      <Stack layout="row" align="center" group mb="4">
+                      <Row group mb="4">
                         <div className="text-2xl font-semibold">
                           {item.title}
                         </div>
-                      </Stack>
+                      </Row>
                       {((
                         value2,
                         {
@@ -211,8 +208,7 @@ export function StaticCategoryNavigation({
                                   )}
                                   key={item2.id}
                                 >
-                                  <Stack
-                                    layout="row"
+                                  <Row
                                     align="start"
                                     justify="start"
                                     gap="4"
@@ -224,20 +220,16 @@ export function StaticCategoryNavigation({
                                         size="medium"
                                       />
                                     </Stack>
-                                    <Stack
-                                      layout="column"
+                                    <Column
                                       align="start"
                                       justify="start"
                                       gap="1"
                                     >
-                                      <Stack
+                                      <SplitRow
                                         className="leading-5"
                                         textSize="lg"
                                         weight="semibold"
-                                        layout="row"
                                         fullWidth
-                                        align="center"
-                                        justify="between"
                                         gapX="2"
                                       >
                                         <div className="line-clamp-1 [unicode-bidi:plaintext]">
@@ -254,16 +246,13 @@ export function StaticCategoryNavigation({
                                             <LockFilledIcon className="h-4 w-4 shrink-0" />
                                           </span>
                                         ) : null}
-                                      </Stack>
+                                      </SplitRow>
                                       <div className="text-xs text-gray-500 mb-auto whitespace-pre-line line-clamp-2">
                                         {item2.description}
                                       </div>
-                                    </Stack>
-                                  </Stack>
-                                  <Stack
-                                    layout="row"
-                                    align="center"
-                                    justify="between"
+                                    </Column>
+                                  </Row>
+                                  <SplitRow
                                     gap="5"
                                     mt="5"
                                     pt="3.5"
@@ -272,11 +261,9 @@ export function StaticCategoryNavigation({
                                     className="border-gray-100 dark:border-zinc-800"
                                   >
                                     {showButtons && showButtons.length ? (
-                                      <Stack
+                                      <Row
                                         data-element-id="agents-card-actions-panel"
                                         data-element-key={item2.id}
-                                        layout="row"
-                                        align="center"
                                         onClick={(event) => {
                                           event.stopPropagation();
                                         }}
@@ -502,7 +489,7 @@ export function StaticCategoryNavigation({
                                             )}
                                           </button>
                                         )}
-                                      </Stack>
+                                      </Row>
                                     ) : null}
                                     <button
                                       data-element-id="chat-with-agent-button"
@@ -529,7 +516,7 @@ export function StaticCategoryNavigation({
                                     >
                                       <Trans id="Qy8_Ab" />
                                     </button>
-                                  </Stack>
+                                  </SplitRow>
                                 </div>
                               );
                             })}
@@ -549,12 +536,11 @@ export function StaticCategoryNavigation({
         ) : null}
       </div>
       {F10 && ej2?.length === 0 ? (
-        <Stack
+        <Column
           className="-ms-[50%]"
           pt="10"
           fullWidth
           mx="auto"
-          layout="column"
           align="center"
           justify="center"
           gap="2"
@@ -571,21 +557,15 @@ export function StaticCategoryNavigation({
               />
             </>
           ) : (
-            <Stack
-              className="min-h-[70vh]"
-              py="8"
-              layout="row"
-              align="center"
-              justify="center"
-            >
+            <CenteredRow className="min-h-[70vh]" py="8">
               <AgentsEmptyCreateButtonView
                 canAddNew={eh2}
                 onCreateClick={() => setShowAddCharacter(true)}
               />
-            </Stack>
+            </CenteredRow>
           )}
-        </Stack>
+        </Column>
       ) : null}
-    </Stack>
+    </Row>
   );
 }

@@ -1,32 +1,26 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
 import { DialogSectionHeading } from "../ui/DialogSectionHeading.jsx";
 import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
-import * as SimplewebauthnBrowserImport from "@simplewebauthn/browser";
 import { browserSupportsWebAuthnAutofill } from "@simplewebauthn/browser";
-import { LoadingSpinnerApi as LoadingSpinnerApiImport } from "../icons/LoadingSpinner.jsx";
 import * as React from "react";
-import {
-  MUTED_TEXT_CLASS,
-  ERROR_NOTICE_CLASS,
-} from "../ui/AccountFormStyles.jsx";
+import { ERROR_NOTICE_CLASS } from "../ui/AccountFormStyles.jsx";
+import { MutedText } from "../components/ui/MutedText.jsx";
 import {
   getMfaErrorMessage,
   handlePathBody,
   getPasskeyErrorCode,
   detectBrowserName,
 } from "./MfaVerificationForm.jsx";
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "../ChatUtilities.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import "../ui/StyledTextInput.jsx";
-SimplewebauthnBrowserImport;
-var LoadingSpinnerApi = LoadingSpinnerApiImport;
-var ChatUtilitiesApi = ChatUtilitiesApiImport;
 import { MfaProofCancelButtonView } from "./MfaProofFormParts/MfaProofCancelButtonView.jsx";
 import { UserSecurityPasskeyNameFormView } from "./MfaProofFormParts/UserSecurityPasskeyNameFormView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { WarningAlert } from "../components/blocks/WarningAlert.jsx";
 let items = [
   "setup_expired",
   "passkey_not_verified",
@@ -172,7 +166,7 @@ function MfaProofForm({
             <Trans id="Oa4IM-" />
           )}
         </DialogSectionHeading>
-        <p className={MUTED_TEXT_CLASS}>
+        <MutedText as="p">
           {state === "name" && isFirstFactor && domain ? (
             <Trans
               id="MYXSnN"
@@ -187,7 +181,7 @@ function MfaProofForm({
           ) : (
             <Trans id="T0RvWL" />
           )}
-        </p>
+        </MutedText>
       </Stack>
       {state === "code" ? (
         <MfaProofCancelButtonView
@@ -204,27 +198,20 @@ function MfaProofForm({
         />
       ) : null}
       {state === "intro" || state === "prompt" ? (
-        <Stack layout="column" gap="3">
+        <Column gap="3">
           {error ? (
-            <Stack
-              role="alert"
-              layout="row"
-              align="start"
-              gap="2"
-              className={joinClassNames(ERROR_NOTICE_CLASS)}
-            >
-              <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
+            <WarningAlert className={joinClassNames(ERROR_NOTICE_CLASS)}>
               <Stack minZero grow>
                 {error}
               </Stack>
-            </Stack>
+            </WarningAlert>
           ) : null}
-          <Stack
-            layout="row"
+          <Row
             className="flex-col-reverse"
             gap="2"
             responsiveRow
             extraClassName="sm:justify-end"
+            align="none"
           >
             <ThemedButton
               data-element-id="user-security-add-passkey-cancel-button"
@@ -242,8 +229,8 @@ function MfaProofForm({
               {loading ? <LoadingSpinner /> : null}
               {error ? <Trans id="KDw4GX" /> : <Trans id="xGVfLh" />}
             </ThemedButton>
-          </Stack>
-        </Stack>
+          </Row>
+        </Column>
       ) : null}
       {state === "name" ? (
         <UserSecurityPasskeyNameFormView
@@ -269,7 +256,6 @@ function MfaProofForm({
     </div>
   );
 }
-export { ChatUtilitiesApi, LoadingSpinnerApi };
 export { MfaProofCancelButtonView };
 export { UserSecurityPasskeyNameFormView };
 export { MfaProofForm };

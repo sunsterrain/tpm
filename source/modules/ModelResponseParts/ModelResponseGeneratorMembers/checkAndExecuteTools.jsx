@@ -5,8 +5,6 @@ import {
 import {
   PluginTimeoutError,
   UnsupportedPluginModelError,
-  ToolboxSection6Binding,
-  ChatUtilitiesSection1Binding2,
 } from "../../ModelResponse.jsx";
 import {
   SEARCH_KB_PLUGIN,
@@ -18,6 +16,12 @@ import {
   MEMORY_COMMAND_FUNCTION_ID,
 } from "../../agents/MemoryCommandRuntime.jsx";
 import { getPluginFunctions } from "../../ChatStorage.jsx";
+import { TOOLBOX_PLUGIN } from "../../Toolbox.jsx";
+import {
+  SKILL_PLUGIN_UUID,
+  LOAD_SKILL_FUNCTION,
+  READ_SKILL_RESOURCE_FUNCTION,
+} from "../../ChatUtilitiesParts/helpers/buildSkillPluginFunctions.jsx";
 export async function checkAndExecuteTools({
   message,
   plugins,
@@ -82,17 +86,15 @@ export async function checkAndExecuteTools({
                   [ATTACHMENTS_PLUGIN.uuid]: {
                     [ATTACHMENTS_PLUGIN.id]: this._attachmentCmdHandler,
                   },
-                  [ToolboxSection6Binding.f.uuid]: Object.fromEntries(
-                    ToolboxSection6Binding.f.pluginFunctions.map(
-                      (pluginFunction) => [
-                        pluginFunction.openaiSpec.name,
-                        this._toolboxHandler,
-                      ],
-                    ),
+                  [TOOLBOX_PLUGIN.uuid]: Object.fromEntries(
+                    TOOLBOX_PLUGIN.pluginFunctions.map((pluginFunction) => [
+                      pluginFunction.openaiSpec.name,
+                      this._toolboxHandler,
+                    ]),
                   ),
-                  [ChatUtilitiesSection1Binding2.n]: {
-                    [ChatUtilitiesSection1Binding2.S]: this._loadSkillHandler,
-                    [ChatUtilitiesSection1Binding2.t]:
+                  [SKILL_PLUGIN_UUID]: {
+                    [LOAD_SKILL_FUNCTION]: this._loadSkillHandler,
+                    [READ_SKILL_RESOURCE_FUNCTION]:
                       this._readSkillResourceHandler,
                   },
                   [MEMORY_PLUGIN_UUID]: {

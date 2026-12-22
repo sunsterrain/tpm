@@ -11,7 +11,7 @@ import {
   uniqueTagsByName,
 } from "../../ChatUtilities.jsx";
 import { captureException } from "@sentry/browser";
-import JsCookieJsCookie from "js-cookie";
+import "js-cookie";
 export function useChatWorkspaceRecord({
   callback,
   chatStoreRef,

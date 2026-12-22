@@ -1,13 +1,8 @@
 import { LabeledToggleSwitch } from "../../ui/LabeledToggleSwitch.jsx";
 import { ConfirmationButton } from "../../ui/ConfirmationButton.jsx";
 import { SecretInput } from "../../ui/SecretInput.jsx";
-import {
-  modelSectionHeadingClasses,
-  modelInputClasses,
-  customParamTypeOptions,
-  formLabelClasses,
-} from "../../Models.jsx";
-import { uuidv4 } from "../../state/UuidUtilities.jsx";
+import { modelInputClasses, customParamTypeOptions } from "../../Models.jsx";
+import { v4 as uuidv4 } from "uuid";
 import {
   CloseBoldIcon,
   PlusIcon,
@@ -16,9 +11,13 @@ import { joinClassNames } from "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Row } from "../../components/ui/Row.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
-import { Button } from "../../components/ui/Button.jsx";
+import { LinkButton } from "../../components/ui/LinkButton.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
+import { ModelFieldLabel } from "../../components/blocks/ModelFieldLabel.jsx";
+import { ModelSectionHeading } from "../../components/blocks/ModelSectionHeading.jsx";
 export function ModelHeaders({
   ek: ek2,
   Z: Z10,
@@ -35,11 +34,11 @@ export function ModelHeaders({
   return (
     <Stack space="6">
       <section>
-        <Stack layout="row" align="center" gap="2">
-          <h4 className={modelSectionHeadingClasses}>
+        <Row gap="2">
+          <ModelSectionHeading>
             <Trans id="GnfGTT" />
-          </h4>
-        </Stack>
+          </ModelSectionHeading>
+        </Row>
         <Stack mt="3" space="2">
           {ek2.map((item, index) => (
             <ResponsiveGrid
@@ -100,7 +99,7 @@ export function ModelHeaders({
               </ConfirmationButton>
             </ResponsiveGrid>
           ))}
-          <Button
+          <LinkButton
             data-element-id="custom-model-header-add-button"
             type="button"
             onClick={() =>
@@ -124,13 +123,13 @@ export function ModelHeaders({
           >
             <PlusIcon className="h-3 w-3" />
             <Trans id="IFU7Nm" />
-          </Button>
+          </LinkButton>
         </Stack>
       </section>
       <section>
-        <h4 className={modelSectionHeadingClasses}>
+        <ModelSectionHeading>
           <Trans id="pC7150" />
-        </h4>
+        </ModelSectionHeading>
         <Stack mt="3" space="2">
           {eS2.map((item, index) => (
             <ResponsiveGrid
@@ -216,7 +215,7 @@ export function ModelHeaders({
               </ConfirmationButton>
             </ResponsiveGrid>
           ))}
-          <Button
+          <LinkButton
             data-element-id="custom-model-body-param-add-button"
             type="button"
             onClick={() =>
@@ -241,17 +240,17 @@ export function ModelHeaders({
           >
             <PlusIcon className="h-3 w-3" />
             <Trans id="2tuwGz" />
-          </Button>
+          </LinkButton>
         </Stack>
       </section>
       {showProxyOptions ? (
         <section>
-          <h4 className={modelSectionHeadingClasses}>
+          <ModelSectionHeading>
             <Trans id="JXMFn1" />
-          </h4>
-          <Text as="p" mt="0.5" scale="xs" tone="soft">
+          </ModelSectionHeading>
+          <Paragraph mt="0.5" scale="xs" tone="soft">
             <Trans id="4iAz2V" />
-          </Text>
+          </Paragraph>
           <Stack mt="3" space="3">
             <LabeledToggleSwitch
               data-element-id="custom-model-proxy-checkbox"
@@ -263,10 +262,10 @@ export function ModelHeaders({
             />
             {enabled ? (
               <div className="ms-12 ps-1 space-y-2">
-                <label className={formLabelClasses}>
+                <ModelFieldLabel>
                   <Trans id="1x1o1C" />
-                </label>
-                <Stack layout="row" align="center" gap="2" wrapItems>
+                </ModelFieldLabel>
+                <Row gap="2" wrapItems>
                   <select
                     data-element-id="custom-model-proxy-expiration-select"
                     className={joinClassNames(
@@ -314,10 +313,10 @@ export function ModelHeaders({
                       </Text>
                     </>
                   ) : null}
-                </Stack>
-                <Text as="p" scale="xs" tone="soft">
+                </Row>
+                <Paragraph scale="xs" tone="soft">
                   {eQ2 !== null ? <Trans id="YRSh_F" /> : <Trans id="XwEYI2" />}
-                </Text>
+                </Paragraph>
               </div>
             ) : null}
           </Stack>

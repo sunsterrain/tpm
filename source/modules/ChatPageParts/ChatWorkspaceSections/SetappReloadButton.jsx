@@ -1,10 +1,11 @@
-import { Stack } from "../../components/ui/Stack.jsx";
+import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
 import { Button } from "../../components/ui/Button.jsx";
+import { ActionButton } from "../../components/ui/ActionButton.jsx";
 import { Trans } from "@lingui/react";
 export function SetappReloadButton() {
   return (
-    <Stack layout="row" align="center" justify="center" gap="2" wrapItems>
-      <Button
+    <CenteredRow gap="2" wrapItems>
+      <ActionButton
         data-element-id="setapp-reload-button"
         onClick={(event) => {
           event.currentTarget.disabled = true;
@@ -20,19 +21,13 @@ export function SetappReloadButton() {
           }, 100);
         }}
         type="submit"
-        variant="primary"
-        rounded="md"
-        weight="medium"
-        layout="inlineRow"
         gap="2"
-        focusRing
         scale="base"
-        padding="md"
       >
         <span>
           <Trans id="SkV4Zk" />
         </span>
-      </Button>
+      </ActionButton>
       <Button
         data-element-id="setapp-continue-without-models-button"
         onClick={(event) => {
@@ -58,6 +53,6 @@ export function SetappReloadButton() {
           <Trans id="2DF-3B" />
         </span>
       </Button>
-    </Stack>
+    </CenteredRow>
   );
 }

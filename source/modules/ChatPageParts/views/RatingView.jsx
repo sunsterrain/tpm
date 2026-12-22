@@ -1,7 +1,7 @@
 import { SvgIcon } from "../../components/ui/SvgIcon.jsx";
 import { joinClassNames } from "../../ChatUtilities.jsx";
 import { StarFilledIcon } from "../../icons/StarFilledIcon.jsx";
-import { Stack } from "../../components/ui/Stack.jsx";
+import { Row } from "../../components/ui/Row.jsx";
 function HalfStarIcon({
   className = "",
   width = "18px",
@@ -46,9 +46,5 @@ export let RatingView = ({ rating, size = "h-4 w-4", ...rest }) => {
           )}
         </span>,
       );
-  return (
-    <Stack layout="row" align="center" gapX="0.5">
-      {items}
-    </Stack>
-  );
+  return <Row gapX="0.5">{items}</Row>;
 };

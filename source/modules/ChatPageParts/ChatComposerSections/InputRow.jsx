@@ -1,6 +1,6 @@
 import { Stack } from "../../components/ui/Stack.jsx";
 import { joinClassNames4 } from "../../ChatPage.jsx";
-import { Text } from "../../components/ui/Text.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { Trans } from "@lingui/react";
 import { ComposerTextArea } from "../ChatComposerViews/ComposerTextArea.jsx";
 import { ChatInputActions } from "./ChatInputActions.jsx";
@@ -107,9 +107,9 @@ export function InputRow({
       {showFirstMsgTooltip ? (
         <div className="up-down-animation absolute -top-14 start-1/3 z-[100]">
           <div className="relative rounded-xl bg-blue-600 px-5 py-3 text-white z-50">
-            <Text as="p" scale="sm" weight="medium">
+            <Paragraph scale="sm" weight="medium">
               <Trans id="irQm94" />
-            </Text>
+            </Paragraph>
             <div className="absolute -bottom-1 left-1/2 h-3 w-3 -translate-x-1/2 transform rotate-45 bg-blue-600" />
           </div>
         </div>

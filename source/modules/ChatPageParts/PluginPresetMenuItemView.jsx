@@ -5,7 +5,8 @@ import "../ChatPage.jsx";
 import { PluginIcon } from "../plugins/PluginIcon.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { i18n } from "@lingui/core";
-import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { OverlapRow } from "../components/common/OverlapRow.jsx";
 export function PluginPresetMenuItemView({
@@ -18,7 +19,7 @@ export function PluginPresetMenuItemView({
   onEdit,
 }) {
   return (
-    <Stack
+    <SplitRow
       role="menuitemradio"
       aria-checked={active}
       aria-disabled={disabled}
@@ -27,9 +28,6 @@ export function PluginPresetMenuItemView({
       data-element-key={preset.id}
       data-tooltip-id={disabled && disabledReason ? "global" : undefined}
       data-tooltip-content={disabled ? disabledReason : undefined}
-      layout="row"
-      align="center"
-      justify="between"
       gap="2"
       fullWidth
       textSize="base"
@@ -54,11 +52,11 @@ export function PluginPresetMenuItemView({
         }
       }}
     >
-      <Stack layout="row" align="center" gap="2" minZero>
+      <Row gap="2" minZero>
         <ConnectedSquaresIcon className="w-6 h-6 p-0.5 flex-none text-slate-600 dark:text-slate-400" />
         <Text truncate>{preset.title}</Text>
-      </Stack>
-      <Stack layout="row" align="center" gap="1" className="flex-none">
+      </Row>
+      <Row gap="1" className="flex-none">
         <OverlapRow>
           {members.slice(0, 3).map((item) => (
             <div
@@ -98,7 +96,7 @@ export function PluginPresetMenuItemView({
         >
           <EditPencilIcon className="w-4 h-4" />
         </button>
-      </Stack>
-    </Stack>
+      </Row>
+    </SplitRow>
   );
 }

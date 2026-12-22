@@ -17,19 +17,17 @@ import "./icons/StarFilledIcon.jsx";
 import "./icons/LoadingSpinner.jsx";
 import "react/jsx-runtime";
 import "./LocaleCookie.jsx";
-import { LocalizationApi as LocalizationApiImport } from "./Localization.jsx";
+import "./Localization.jsx";
 import "@lingui/core";
 import "@lingui/react";
 import * as PaddlePaddleJsImport from "@paddle/paddle-js";
 import "@sentry/browser";
 import * as React from "react";
-import { LoadingSpinnerApi as LoadingSpinnerApiImport } from "./icons/LoadingSpinner.jsx";
 import "./Dialog.jsx";
 import "./Account.jsx";
 import "./Session.jsx";
 import "./icons/ChevronLeftIcon.jsx";
-import { LocalState } from "./LocalState.jsx";
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "./ChatUtilities.jsx";
+import { createPersistedState } from "./LocalState.jsx";
 import {
   messageActions,
   migrateDefaultModel,
@@ -65,7 +63,6 @@ import "./marketing/ActivePromotionHook.jsx";
 import "./icons/ArrowRightIcon.jsx";
 import "./state/RuntimeEnvironment.jsx";
 import "./i18n/ApiErrorTranslations.jsx";
-import { SharedEnvironmentApi as SharedEnvironmentApiImport } from "./state/SharedEnvironment.jsx";
 import SharedEnvironment from "./state/SharedEnvironment.jsx";
 import "react-tooltip";
 import "./icons/AlertCircleIcon.jsx";
@@ -95,12 +92,10 @@ import "./icons/ShareIcon.jsx";
 import "./icons/UserGroupIcon.jsx";
 import "./ChatStorage.jsx";
 import "./icons/SidebarLayoutIcon.jsx";
-import "./Account.jsx";
-import { ChatRuntimeContextApi as ChatRuntimeContextApiImport } from "./chat/ChatRuntimeContext.jsx";
 import "./chat/ChatRuntimeContext.jsx";
 import "./agents/UserCharactersHook.jsx";
 import "./ui/InteractionHooks.jsx";
-import { MemoryCommandRuntimeApi as MemoryCommandRuntimeApiImport } from "./agents/MemoryCommandRuntime.jsx";
+import "./agents/MemoryCommandRuntime.jsx";
 import "./plugins/PluginIcon.jsx";
 import "./icons/HistoryRefreshIcon.jsx";
 import "./providers/ModelAndProviderIcons.jsx";
@@ -109,14 +104,10 @@ import "./icons/WarningTriangleIcon.jsx";
 import "./i18n/RightToLeftLayoutUtilities.jsx";
 import "./MessageContent.jsx";
 import "./state/ApplicationConstants.jsx";
-import { ToolboxSection6 as ToolboxSection6Import } from "./Toolbox.jsx";
+import "./Toolbox.jsx";
 import "./ui/CopyContentButton.jsx";
 import "./chat/ImageContentBlock.jsx";
-import * as HighlightPackage from "./Highlight.jsx";
-const HighlightImport = {
-  U: HighlightPackage["Highlight"],
-  g: HighlightPackage["languages"],
-};
+import "./Highlight.jsx";
 import "classnames";
 import "./icons/UserFilledIcon.jsx";
 import "./attachments/ResolvedImageAndCharacterAvatar.jsx";
@@ -129,21 +120,17 @@ import "./icons/ReactIconsStrokePack.jsx";
 import "./icons/InfoCircleIcon.jsx";
 import "./icons/TrashIcon.jsx";
 import "./attachments/DocumentUploadAndTextInput.jsx";
-import { BuiltInPluginCatalogApi as BuiltInPluginCatalogApiImport } from "./data/BuiltInPluginCatalog.jsx";
+import "./data/BuiltInPluginCatalog.jsx";
 import JsCookieJsCookie from "js-cookie";
-import "./ChatStorage.jsx";
 import "./icons/CloseIcon.jsx";
 import "./i18n/SnapshotErrorTranslations.jsx";
-import { ToolboxSection3 as ToolboxSection3Import } from "./Toolbox.jsx";
 import "./ui/StyledTextInput.jsx";
 import "./ui/AccountFormStyles.jsx";
 import "./account/MfaVerificationForm.jsx";
-import * as SimplewebauthnBrowserImport from "@simplewebauthn/browser";
+import "@simplewebauthn/browser";
 import "./ui/LabeledCheckbox.jsx";
 import "./account/HostedUserProvider.jsx";
-import { MailIcon as Account_WidthHeightView8 } from "./Account.jsx";
 import "./icons/ReactIconsLargeSolidPack.jsx";
-import "./Dialog.jsx";
 import "./icons/PinFilledIcon.jsx";
 import "./chat/ContextUsageCalculator.jsx";
 import "./ui/LazyRenderContainer.jsx";
@@ -151,17 +138,10 @@ import "./ui/DebouncedValueHook.jsx";
 import "./chat/ChatTitleRegeneration.jsx";
 import "@dnd-kit/sortable";
 import "lodash/sortBy";
-import * as DraggingPackage from "./Dragging.jsx";
-const DraggingImport = {
-  f: DraggingPackage["Handle"],
-};
-import * as DraggingPackage2 from "./Dragging.jsx";
-const DraggingImport2 = {
-  f: DraggingPackage2["Dragging"],
-};
+import "./Dragging.jsx";
 import "./ui/SortableItem.jsx";
 import "./MathRenderer.jsx";
-import { LabeledToggleSwitchApi as LabeledToggleSwitchApiImport } from "./ui/LabeledToggleSwitch.jsx";
+import "./ui/LabeledToggleSwitch.jsx";
 import "./icons/ReactIconsMediumPack.jsx";
 import "./providers/ModelParametersEditor.jsx";
 import "./ui/StyledTextarea.jsx";
@@ -172,8 +152,7 @@ import "./account/OrganizationUsageMetricsHook.jsx";
 import "./icons/EyeOffIcon.jsx";
 import "./i18n/TextDirectionHook.jsx";
 import "./chat/AttachmentReferenceResolver.jsx";
-import { ChatStorageSection8 as ChatStorageSection8Import } from "./ChatStorage.jsx";
-import { AttachmentContentBuildersApi as AttachmentContentBuildersApiImport } from "./attachments/AttachmentContentBuilders.jsx";
+import "./attachments/AttachmentContentBuilders.jsx";
 import "./account/FeatureUpgradeNotice.jsx";
 import "./icons/LinkIcon.jsx";
 import "./icons/CopyIcon.jsx";
@@ -188,7 +167,6 @@ import "./Recording.jsx";
 import "./icons/MicrophoneIcon.jsx";
 import "./chat/ArtifactCardsAndSearchSources.jsx";
 import "./data/ExampleChatData.jsx";
-import { SupportedLocaleCatalogApi as SupportedLocaleCatalogApiImport } from "./data/SupportedLocaleCatalog.jsx";
 import SupportedLocaleCatalog from "./data/SupportedLocaleCatalog.jsx";
 import "./plugins/PluginIdentity.jsx";
 import "./plugins/OAuthClient.jsx";
@@ -199,27 +177,22 @@ import "lodash";
 import dynamic from "next/dynamic";
 import "next/router";
 import "prop-types";
-import "./attachments/FileAcceptMatcher.jsx";
 import "./icons/ReactIconsSevenGlyphPack.jsx";
 import "./icons/ReactIconsFiveGlyphPack.jsx";
 import "react-textarea-autosize";
 import "./icons/ChatbotIcon.jsx";
 import "./ui/ConfigurableToggleSwitch.jsx";
 import "./attachments/FileFormatAndMimeUtilities.jsx";
-import "./state/AsyncPriorityQueue.jsx";
-import { PresignedResourceFetchApi as PresignedResourceFetchApiImport } from "./attachments/PresignedResourceFetch.jsx";
+import "./attachments/PresignedResourceFetch.jsx";
 import "./state/ClientCache.jsx";
-import { UsageLimitUtilitiesSection1 as UsageLimitUtilitiesSection1Import } from "./providers/UsageLimitUtilities.jsx";
+import "./providers/UsageLimitUtilities.jsx";
 import "./attachments/SyncBlobPresigning.jsx";
 import "./attachments/TextRangeExtractor.jsx";
 import "./MessageRendering.jsx";
 import "./providers/OpenAIChatCompletionsAdapter.jsx";
-import { ProviderCatalogApi as ProviderCatalogApiImport } from "./ProviderCatalog.jsx";
-import { ChatUtilitiesSection1 as ChatUtilitiesSection1Import } from "./ChatUtilities.jsx";
-import { UuidUtilitiesApi as UuidUtilitiesApiImport } from "./state/UuidUtilities.jsx";
+import "./ProviderCatalog.jsx";
 import "./providers/EndpointReachabilityCheck.jsx";
 import "./icons/ClockSearchAndUtilityIcons.jsx";
-import "./ui/IntersectionObserverUtilities.jsx";
 import "react-dom";
 import "./icons/ExternalLinkIcon.jsx";
 import "./providers/ModelCapabilityIndicators.jsx";
@@ -249,7 +222,6 @@ import "./icons/OverlappingSquaresIcon.jsx";
 import "./icons/StarOutlineIcon.jsx";
 import "./i18n/DateTimeFormatting.jsx";
 import "./agents/PromptTagsInput.jsx";
-import { ChatStorageSection2 as ChatStorageSection2Import } from "./ChatStorage.jsx";
 import "./MermaidView.jsx";
 import "./chat/AttachmentAndImageViewer.jsx";
 import "./icons/RadialSpinnerIcon.jsx";
@@ -260,12 +232,10 @@ import "./plugins/PluginDetailsAndSettings.jsx";
 import "./plugins/PluginOAuthCredentialsForm.jsx";
 import "./agents/SkillResourcesTree.jsx";
 import "./providers/ModelSelector.jsx";
-import "./Account.jsx";
 import "./chat/PublicShareLinkPanel.jsx";
 import "./agents/DynamicContextEndpointEditor.jsx";
 import "lodash/snakeCase";
 import "next/head";
-import { SiteLocaleAndPathUtilitiesApi as SiteLocaleAndPathUtilitiesApiImport } from "./i18n/SiteLocaleAndPathUtilities.jsx";
 import "./i18n/SiteLocaleAndPathUtilities.jsx";
 import "react-color";
 import "./audio/SpeechVolumeSettings.jsx";
@@ -278,8 +248,6 @@ import "./icons/BookmarkRibbonIcon.jsx";
 import "./attachments/TrainingDataFileUploader.jsx";
 import "date-fns";
 import "./state/ScreenWakeLockAndIcon.jsx";
-import { EventEmitterAdapterApi as EventEmitterAdapterApiImport } from "./state/EventEmitterAdapter.jsx";
-import { ToolboxSection4 as ToolboxSection4Import } from "./Toolbox.jsx";
 import "./icons/ArrowUpIcon.jsx";
 import "./icons/OpenBookIcon.jsx";
 import "./marketing/TeamPromotionPanel.jsx";
@@ -295,11 +263,10 @@ import "lodash/omit";
 import "./providers/ProviderToolConstants.jsx";
 let map;
 let promise;
-var LocalizationApi = LocalizationApiImport;
 const initializePaddle = PaddlePaddleJsImport.initializePaddle;
-var LoadingSpinnerApi = LoadingSpinnerApiImport;
-var ChatUtilitiesApi = ChatUtilitiesApiImport;
-let useDontShowStorageLimitPopup = LocalState("useDontShowStorageLimitPopup");
+let useDontShowStorageLimitPopup = createPersistedState(
+  "useDontShowStorageLimitPopup",
+);
 import "./ChatPageParts/CloudStorageLimitDialog.jsx";
 import { createLocalizedLink } from "./ChatPageParts/LocalizedLink.jsx";
 let LocalizedLink = createLocalizedLink();
@@ -309,8 +276,7 @@ import "./ChatPageParts/PricingSaleHeadlinePanelView.jsx";
 import { createFrequentlyAskedQuestions } from "./ChatPageParts/frequentlyAskedQuestions.jsx";
 let frequentlyAskedQuestions = createFrequentlyAskedQuestions();
 import "./ChatPageParts/ShowTitleView.jsx";
-var SharedEnvironmentApi = SharedEnvironmentApiImport;
-let useLicenseKey = LocalState("useLicenseKey");
+let useLicenseKey = createPersistedState("useLicenseKey");
 import "./ChatPageParts/UpgradeLicenseButtonView.jsx";
 import { createReviewAvatarPositions } from "./ChatPageParts/reviewAvatarPositions.jsx";
 let reviewAvatarPositions = createReviewAvatarPositions();
@@ -320,7 +286,7 @@ let customerReviews = createCustomerReviews();
 import "./ChatPageParts/CoinsIcon.jsx";
 import "./ChatPageParts/ApiKeyIcon.jsx";
 import "./ChatPageParts/ChatBubbleIcon.jsx";
-let useLicenseKey2 = LocalState("useLicenseKey");
+let useLicenseKey2 = createPersistedState("useLicenseKey");
 import { createLicensePlans } from "./ChatPageParts/licensePlans.jsx";
 let licensePlans = createLicensePlans();
 import { createPlanFeatures } from "./ChatPageParts/planFeatures.jsx";
@@ -330,47 +296,44 @@ let pricingSections = createPricingSections();
 import "./ChatPageParts/LicensePricing.jsx";
 import "./ChatPageParts/LicenseCostComparison.jsx";
 import "./ChatPageParts/PlansRenderBuyButtonView.jsx";
-let useNewBackgroundBadgeClosed = LocalState("useNewBackgroundBadgeClosed");
+let useNewBackgroundBadgeClosed = createPersistedState(
+  "useNewBackgroundBadgeClosed",
+);
 import "./ChatPageParts/BackgroundModeButton.jsx";
 import "./ChatPageParts/BingSearchIcon.jsx";
-var ChatRuntimeContextApi = ChatRuntimeContextApiImport;
 import "./ChatPageParts/AgentCombobox.jsx";
-MemoryCommandRuntimeApiImport;
 import "./ChatPageParts/AgentMemoriesPopoverView.jsx";
 import "./ChatPageParts/CurrentCharacter.jsx";
-let useChatRightPanelWidth = LocalState("useChatRightPanelWidth");
+let useChatRightPanelWidth = createPersistedState("useChatRightPanelWidth");
 import "./ChatPageParts/ChatRightPanelView.jsx";
-var ToolboxSection6 = ToolboxSection6Import;
-var Highlight = HighlightImport;
 import "./ChatPageParts/InputLanguageView.jsx";
 import "./ChatPageParts/ToolCallDetails.jsx";
 import "./ChatPageParts/MessageUserAvatarButtonView.jsx";
 import "./ChatPageParts/GroupExpandedView.jsx";
 import "./ChatPageParts/ChatAvatarContainerView.jsx";
 import "./ChatPageParts/ModelSearchInputView.jsx";
-let useFinalizeResponseSettings = LocalState("useFinalizeResponseSettings");
+let useFinalizeResponseSettings = createPersistedState(
+  "useFinalizeResponseSettings",
+);
 import "./ChatPageParts/FinalizeResponseResetPromptButtonView.jsx";
 import "./ChatPageParts/LoadingIsAssistantTypingView.jsx";
 import "./ChatPageParts/ResponseDeltaMessageView.jsx";
 import "./ChatPageParts/ResponseItem.jsx";
-let useContentWidth = LocalState("useContentWidth");
-let useWidenMultiResponse = LocalState("useWidenMultiResponse");
+let useContentWidth = createPersistedState("useContentWidth");
+let useWidenMultiResponse = createPersistedState("useWidenMultiResponse");
 import "./ChatPageParts/MultiResponseGroup.jsx";
-var BuiltInPluginCatalogApi = BuiltInPluginCatalogApiImport;
 import "./ChatPageParts/CharacterSummary.jsx";
-var ToolboxSection3 = ToolboxSection3Import;
 import "./ChatPageParts/ChatSnapshotViewerDialogView.jsx";
 import "./ChatPageParts/ContextLengthLimitButtonView.jsx";
 import "./ChatPageParts/TrustConnection.jsx";
-SimplewebauthnBrowserImport;
 import "./ChatPageParts/MfaLogin.jsx";
 import "./ChatPageParts/OrgLoginGoogleButtonView.jsx";
 import "./ChatPageParts/OrgLoginSsoConnectionButtonView.jsx";
-import { handlePathBody2 } from "./ChatPageParts/handlePathBody2.jsx";
+import { postPasskeyLogin } from "./ChatPageParts/handlePathBody2.jsx";
 let promise2 = Promise.resolve();
 function requestLoginOptions() {
   let list = promise2.then(() =>
-    handlePathBody2({
+    postPasskeyLogin({
       path: "/options",
       body: {},
     }),
@@ -383,14 +346,16 @@ import "./ChatPageParts/LoginButtonView.jsx";
 import "./ChatPageParts/AdminAccountMenuButtonView.jsx";
 import "./ChatPageParts/HostConfigSmallView.jsx";
 import "./ChatPageParts/useKeyboardShortcut.jsx";
-let useKeyboardShortcuts = LocalState("useKeyboardShortcuts");
+let useKeyboardShortcuts = createPersistedState("useKeyboardShortcuts");
 import "./ChatPageParts/ChatMinimap.jsx";
-let useShowEstimatedCost = LocalState("useShowEstimatedCost");
-let useShowContextLengthIndicator = LocalState("useShowContextLengthIndicator");
-let useKeyboardShortcuts2 = LocalState("useKeyboardShortcuts");
-let useHiddenButtons = LocalState("useHiddenButtons");
+let useShowEstimatedCost = createPersistedState("useShowEstimatedCost");
+let useShowContextLengthIndicator = createPersistedState(
+  "useShowContextLengthIndicator",
+);
+let useKeyboardShortcuts2 = createPersistedState("useKeyboardShortcuts");
+let useHiddenButtons = createPersistedState("useHiddenButtons");
 let conversationStartActions = messageActions
-  .filter((messageAction) => items2.includes(messageAction.id))
+  .filter((messageAction) => CHAT_TOOLBAR_ACTIONS.includes(messageAction.id))
   .concat({
     id: "chat-info",
     label: "About this chat",
@@ -401,13 +366,10 @@ import { createConversationStart } from "./ChatPageParts/ConversationStart.jsx";
 let ConversationStart = createConversationStart();
 import "./ChatPageParts/DynamicContextResultsExpandButtonView.jsx";
 import "./ChatPageParts/ToggleKbButtonView.jsx";
-var Dragging = DraggingImport;
-var Dragging2 = DraggingImport2;
-let useCharacterSettings = LocalState("useCharacterSettings");
-let usePinnedCharacterLayout = LocalState("usePinnedCharacterLayout");
-let usePinnedCharacterOrder = LocalState("usePinnedCharacterOrder");
+let useCharacterSettings = createPersistedState("useCharacterSettings");
+let usePinnedCharacterLayout = createPersistedState("usePinnedCharacterLayout");
+let usePinnedCharacterOrder = createPersistedState("usePinnedCharacterOrder");
 import "./ChatPageParts/PinnedCharacters.jsx";
-var LabeledToggleSwitchApi = LabeledToggleSwitchApiImport;
 import "./ChatPageParts/ModelSettingsDialog.jsx";
 import "./ChatPageParts/ResponseStatsDialog.jsx";
 import "./ChatPageParts/OutputCustomInstructionsSettingContainerView.jsx";
@@ -417,70 +379,66 @@ import "./ChatPageParts/OutputToneSettingContainerView.jsx";
 import "./ChatPageParts/OutputWritingSettingContainerView.jsx";
 import "./ChatPageParts/OutputSettingsDialogView.jsx";
 import "./ChatPageParts/ProjectInfo.jsx";
-let useKeyboardShortcuts3 = LocalState("useKeyboardShortcuts");
-let useCustomModels = LocalState("useCustomModels");
+let useKeyboardShortcuts3 = createPersistedState("useKeyboardShortcuts");
+let useCustomModels = createPersistedState("useCustomModels");
 import "./ChatPageParts/filterAndHighlightResults.jsx";
 import "./ChatPageParts/ChatSearch.jsx";
 import "./ChatPageParts/BulkChatActions.jsx";
-var ChatStorageSection8 = ChatStorageSection8Import;
-var AttachmentContentBuildersApi = AttachmentContentBuildersApiImport;
 import "./ChatPageParts/ShareArtifact.jsx";
 import "./ChatPageParts/SideChat.jsx";
-let useFloatingToolbarPosition = LocalState("useFloatingToolbarPosition");
-let useEnableFloatingToolbar = LocalState("useEnableFloatingToolbar");
+let useFloatingToolbarPosition = createPersistedState(
+  "useFloatingToolbarPosition",
+);
+let useEnableFloatingToolbar = createPersistedState("useEnableFloatingToolbar");
 import "./ChatPageParts/SelectionPanel.jsx";
 import "./ChatPageParts/EffortView.jsx";
 import "./ChatPageParts/ThinkingEffortButton.jsx";
 import "./ChatPageParts/DelayEnterView.jsx";
 import "./ChatPageParts/VoiceInputButtonView.jsx";
-var SupportedLocaleCatalogApi = SupportedLocaleCatalogApiImport;
 import { useDropzone } from "react-dropzone";
-var PresignedResourceFetchApi = PresignedResourceFetchApiImport;
 class ChatUploadError extends Error {}
 import { createChatUploads } from "./ChatPageParts/ChatUploads.jsx";
 const ChatUploads = createChatUploads();
-var UsageLimitUtilitiesSection1 = UsageLimitUtilitiesSection1Import;
-var ProviderCatalogApi = ProviderCatalogApiImport;
-var ChatUtilitiesSection1 = ChatUtilitiesSection1Import;
-var UuidUtilitiesApi = UuidUtilitiesApiImport;
-let useModelsSettings = LocalState("useModelsSettings");
+let useModelsSettings = createPersistedState("useModelsSettings");
 import "./ChatPageParts/CorsErrorEnableProxyButtonView.jsx";
 import "./ChatPageParts/ChatTitleMenuContainerView.jsx";
 import "./ChatPageParts/ChatLimitsDialog.jsx";
 import "./ChatPageParts/ForceRenderView.jsx";
-let useFontSize = LocalState("useFontSize");
-let useContentWidth2 = LocalState("useContentWidth");
-let useCustomNumberMessagesToLoad = LocalState("useCustomNumberMessagesToLoad");
+let useFontSize = createPersistedState("useFontSize");
+let useContentWidth2 = createPersistedState("useContentWidth");
+let useCustomNumberMessagesToLoad = createPersistedState(
+  "useCustomNumberMessagesToLoad",
+);
 import { createMessageHistory } from "./ChatPageParts/MessageHistory.jsx";
 let MessageHistory = createMessageHistory();
 let MemoizedMessageHistory = React.memo(MessageHistory);
 import ConfettiExplosion from "react-confetti-explosion";
 import "./ChatPageParts/ProviderFormField.jsx";
-let useProviderSettings = LocalState("useProviderSettings");
+let useProviderSettings = createPersistedState("useProviderSettings");
 import "./ChatPageParts/ApiKeyProviders.jsx";
 import "./ChatPageParts/FallbackSearchIcon.jsx";
-let useKeyboardShortcuts4 = LocalState("useKeyboardShortcuts");
+let useKeyboardShortcuts4 = createPersistedState("useKeyboardShortcuts");
 let compactMessageActions = messageActions.filter((messageAction) =>
   ["regenerate", "new-chat", "list-more"].includes(messageAction.id),
 );
 import { createConversationActions } from "./ChatPageParts/ConversationActions.jsx";
 let ConversationActions = createConversationActions();
-let useShowNextMessageContentTokens = LocalState(
+let useShowNextMessageContentTokens = createPersistedState(
   "useShowNextMessageContentTokens",
 );
 import "./ChatPageParts/ModelSettingsPresetNameInputView.jsx";
-let useDismissedNewModelIDs = LocalState("useDismissedNewModelIDs");
-let useModelPresets = LocalState("useModelPresets");
+let useDismissedNewModelIDs = createPersistedState("useDismissedNewModelIDs");
+let useModelPresets = createPersistedState("useModelPresets");
 import { createModelPicker } from "./ChatPageParts/ModelPicker.jsx";
 let ModelPicker = createModelPicker();
 import "./ChatPageParts/PluginPresetMenuItemView.jsx";
 import "./ChatPageParts/PluginPresetDialog.jsx";
 import "./ChatPageParts/PluginsNavPluginMenuItemView.jsx";
-let usePluginPresets = LocalState("usePluginPresets");
-let useEnabledPluginsMap = LocalState("useEnabledPluginsMap");
-let useKeyboardShortcuts5 = LocalState("useKeyboardShortcuts");
+let usePluginPresets = createPersistedState("usePluginPresets");
+let useEnabledPluginsMap = createPersistedState("useEnabledPluginsMap");
+let useKeyboardShortcuts5 = createPersistedState("useKeyboardShortcuts");
 import "./ChatPageParts/EnabledPlugins.jsx";
-let usePromptSettings = LocalState("usePromptSettings");
+let usePromptSettings = createPersistedState("usePromptSettings");
 import "./ChatPageParts/PromptCombobox.jsx";
 let LazyCanvas = dynamic(
   () => import("./Canvas.jsx").then((result) => result.CanvasApi),
@@ -513,58 +471,68 @@ let LazyChatFilesPanel = dynamic(
     loading: DynamicImportReloadButtonView,
   },
 );
-let useDefaultModel = LocalState("useDefaultModel");
-let useDefaultSystemMessage = LocalState("useDefaultSystemMessage");
-let useStreaming = LocalState("useStreaming");
-let useUserProfiles = LocalState("useUserProfiles");
-let useEnterToSend = LocalState("useEnterToSend");
-let useSoundMode = LocalState("useSoundMode");
-let useVoiceAutoSend = LocalState("useVoiceAutoSend");
-let useDraftContent = LocalState("useDraftContent");
-let useAutomaticTitle = LocalState("useAutomaticTitle");
-let useSearchEngine = LocalState("useSearchEngine");
-let useKeyboardShortcuts6 = LocalState("useKeyboardShortcuts");
-let useShowPlayButton = LocalState("useShowPlayButton");
-let useAutoSpeech = LocalState("useAutoSpeech");
-let useCustomModels2 = LocalState("useCustomModels");
-let useEnabledPluginsMap2 = LocalState("useEnabledPluginsMap");
-let useActivatePlugins = LocalState("useActivatePlugins");
-let useUserPluginSettings = LocalState("useUserPluginSettings");
-let useFontSize2 = LocalState("useFontSize");
-let useSyncSettingsEnabledMap = LocalState("useSyncSettingsEnabledMap");
-let useShowEstimatedCost2 = LocalState("useShowEstimatedCost");
-let usePinArtifacts = LocalState("usePinArtifacts");
-let usePluginOAuthTokens = LocalState("usePluginOAuthTokens");
-let useModelsSettings2 = LocalState("useModelsSettings");
-let useFolderList = LocalState("useFolderList");
-let useTitleGenerationSettings = LocalState("useTitleGenerationSettings");
-let useSideChatSettings = LocalState("useSideChatSettings");
-let useContextSummarySettings = LocalState("useContextSummarySettings");
-let useEnhancedRendering = LocalState("useEnhancedRendering");
-let useFinalizeResponseSettings2 = LocalState("useFinalizeResponseSettings");
-let useThinkingOptions = LocalState("useThinkingOptions");
-let useEnableBackgroundMode = LocalState("useEnableBackgroundMode");
-let useEnableKB = LocalState("useEnableKB");
-let useMemorySettings = LocalState("useMemorySettings");
-let useContentWidth3 = LocalState("useContentWidth");
-let useCustomNumberMessagesToLoad2 = LocalState(
+let useDefaultModel = createPersistedState("useDefaultModel");
+let useDefaultSystemMessage = createPersistedState("useDefaultSystemMessage");
+let useStreaming = createPersistedState("useStreaming");
+let useUserProfiles = createPersistedState("useUserProfiles");
+let useEnterToSend = createPersistedState("useEnterToSend");
+let useSoundMode = createPersistedState("useSoundMode");
+let useVoiceAutoSend = createPersistedState("useVoiceAutoSend");
+let useDraftContent = createPersistedState("useDraftContent");
+let useAutomaticTitle = createPersistedState("useAutomaticTitle");
+let useSearchEngine = createPersistedState("useSearchEngine");
+let useKeyboardShortcuts6 = createPersistedState("useKeyboardShortcuts");
+let useShowPlayButton = createPersistedState("useShowPlayButton");
+let useAutoSpeech = createPersistedState("useAutoSpeech");
+let useCustomModels2 = createPersistedState("useCustomModels");
+let useEnabledPluginsMap2 = createPersistedState("useEnabledPluginsMap");
+let useActivatePlugins = createPersistedState("useActivatePlugins");
+let useUserPluginSettings = createPersistedState("useUserPluginSettings");
+let useFontSize2 = createPersistedState("useFontSize");
+let useSyncSettingsEnabledMap = createPersistedState(
+  "useSyncSettingsEnabledMap",
+);
+let useShowEstimatedCost2 = createPersistedState("useShowEstimatedCost");
+let usePinArtifacts = createPersistedState("usePinArtifacts");
+let usePluginOAuthTokens = createPersistedState("usePluginOAuthTokens");
+let useModelsSettings2 = createPersistedState("useModelsSettings");
+let useFolderList = createPersistedState("useFolderList");
+let useTitleGenerationSettings = createPersistedState(
+  "useTitleGenerationSettings",
+);
+let useSideChatSettings = createPersistedState("useSideChatSettings");
+let useContextSummarySettings = createPersistedState(
+  "useContextSummarySettings",
+);
+let useEnhancedRendering = createPersistedState("useEnhancedRendering");
+let useFinalizeResponseSettings2 = createPersistedState(
+  "useFinalizeResponseSettings",
+);
+let useThinkingOptions = createPersistedState("useThinkingOptions");
+let useEnableBackgroundMode = createPersistedState("useEnableBackgroundMode");
+let useEnableKB = createPersistedState("useEnableKB");
+let useMemorySettings = createPersistedState("useMemorySettings");
+let useContentWidth3 = createPersistedState("useContentWidth");
+let useCustomNumberMessagesToLoad2 = createPersistedState(
   "useCustomNumberMessagesToLoad",
 );
-let useQueueDelaySeconds = LocalState("useQueueDelaySeconds");
-let useHiddenInputActions = LocalState("useHiddenInputActions");
-let useOpenEditorClicked = LocalState("useOpenEditorClicked");
-let useEnableFloatingToolbar2 = LocalState("useEnableFloatingToolbar");
-let useCharacterSettings2 = LocalState("useCharacterSettings");
+let useQueueDelaySeconds = createPersistedState("useQueueDelaySeconds");
+let useHiddenInputActions = createPersistedState("useHiddenInputActions");
+let useOpenEditorClicked = createPersistedState("useOpenEditorClicked");
+let useEnableFloatingToolbar2 = createPersistedState(
+  "useEnableFloatingToolbar",
+);
+let useCharacterSettings2 = createPersistedState("useCharacterSettings");
 import "./ChatPageParts/ChatComposer.jsx";
 import "./ChatPageParts/ChatIDUserDataStoreRefView.jsx";
-let useLicenseKey3 = LocalState("useLicenseKey");
+let useLicenseKey3 = createPersistedState("useLicenseKey");
 import "./ChatPageParts/CustomLicenseBuyDialogView.jsx";
 import "./ChatPageParts/CustomLicenseReminderDialogView.jsx";
-LocalState("useLicenseKey");
+createPersistedState("useLicenseKey");
 import { createDataModeSelectionIcon } from "./ChatPageParts/DataModeSelectionIcon.jsx";
 let DataModeSelectionIcon = createDataModeSelectionIcon();
 import "./ChatPageParts/DataModeSelection.jsx";
-let useUserProfiles2 = LocalState("useUserProfiles");
+let useUserProfiles2 = createPersistedState("useUserProfiles");
 import "./ChatPageParts/DecryptKeysDialog.jsx";
 import { WorkspaceTabSkeletonView } from "./ChatPageParts/WorkspaceTabSkeletonView.jsx";
 let NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY =
@@ -573,12 +541,12 @@ let NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY =
 import "./ChatPageParts/OnVerifyRefreshKeyView.jsx";
 import "./ChatPageParts/ExitIntentDialogView.jsx";
 import "./ChatPageParts/FeedbackSupportItemView.jsx";
-let usePluginsFilled = LocalState("usePluginsFilled");
-let useUserPluginSettings2 = LocalState("useUserPluginSettings");
-let useEnabledPluginsMap3 = LocalState("useEnabledPluginsMap");
+let usePluginsFilled = createPersistedState("usePluginsFilled");
+let useUserPluginSettings2 = createPersistedState("useUserPluginSettings");
+let useEnabledPluginsMap3 = createPersistedState("useEnabledPluginsMap");
 import "./ChatPageParts/InitializeDefaultPlugins.jsx";
-let useExampleFilled = LocalState("useExampleFilled");
-let useFolderList2 = LocalState("useFolderList");
+let useExampleFilled = createPersistedState("useExampleFilled");
+let useFolderList2 = createPersistedState("useFolderList");
 import "./ChatPageParts/OnLoadedView.jsx";
 let initialSyncProgress = {
   phase: SYNC_PHASE.preparing,
@@ -601,29 +569,29 @@ import "./ChatPageParts/InitialSync.jsx";
 import "./ChatPageParts/FirstSyncDialogView.jsx";
 import "./ChatPageParts/OauthCallbackDialogView.jsx";
 import "./ChatPageParts/ImportAgentsDialog.jsx";
-let useFolderList3 = LocalState("useFolderList");
-let useKeyboardShortcuts7 = LocalState("useKeyboardShortcuts");
-let useDefaultModel2 = LocalState("useDefaultModel");
-let useDefaultSystemMessage2 = LocalState("useDefaultSystemMessage");
-let useStreaming2 = LocalState("useStreaming");
-let useAutomaticTitle2 = LocalState("useAutomaticTitle");
-let useSuggestKeywords = LocalState("useSuggestKeywords");
-let useSearchEngine2 = LocalState("useSearchEngine");
-let useUserProfiles3 = LocalState("useUserProfiles");
-let useCustomModels3 = LocalState("useCustomModels");
-let useHiddenButtons2 = LocalState("useHiddenButtons");
-let useActionButtonsLabel = LocalState("useActionButtonsLabel");
-let useCustomSearchEngineID = LocalState("useCustomSearchEngineID");
-let useCustomSearchAPIKey = LocalState("useCustomSearchAPIKey");
-let useUserPluginSettings3 = LocalState("useUserPluginSettings");
-let usePluginPresets2 = LocalState("usePluginPresets");
-let useCharacterSettings3 = LocalState("useCharacterSettings");
-let usePromptSettings2 = LocalState("usePromptSettings");
-let useUserInstalledModelIDs = LocalState("useUserInstalledModelIDs");
+let useFolderList3 = createPersistedState("useFolderList");
+let useKeyboardShortcuts7 = createPersistedState("useKeyboardShortcuts");
+let useDefaultModel2 = createPersistedState("useDefaultModel");
+let useDefaultSystemMessage2 = createPersistedState("useDefaultSystemMessage");
+let useStreaming2 = createPersistedState("useStreaming");
+let useAutomaticTitle2 = createPersistedState("useAutomaticTitle");
+let useSuggestKeywords = createPersistedState("useSuggestKeywords");
+let useSearchEngine2 = createPersistedState("useSearchEngine");
+let useUserProfiles3 = createPersistedState("useUserProfiles");
+let useCustomModels3 = createPersistedState("useCustomModels");
+let useHiddenButtons2 = createPersistedState("useHiddenButtons");
+let useActionButtonsLabel = createPersistedState("useActionButtonsLabel");
+let useCustomSearchEngineID = createPersistedState("useCustomSearchEngineID");
+let useCustomSearchAPIKey = createPersistedState("useCustomSearchAPIKey");
+let useUserPluginSettings3 = createPersistedState("useUserPluginSettings");
+let usePluginPresets2 = createPersistedState("usePluginPresets");
+let useCharacterSettings3 = createPersistedState("useCharacterSettings");
+let usePromptSettings2 = createPersistedState("usePromptSettings");
+let useUserInstalledModelIDs = createPersistedState("useUserInstalledModelIDs");
 import "./ChatPageParts/ImportDataDialog.jsx";
-let useKeyboardShortcuts8 = LocalState("useKeyboardShortcuts");
-let useSavedSidebarOpen = LocalState("usedSavedSidebarOpen");
-let useSavedSidebarWidth = LocalState("useSavedSidebarWidth");
+let useKeyboardShortcuts8 = createPersistedState("useKeyboardShortcuts");
+let useSavedSidebarOpen = createPersistedState("usedSavedSidebarOpen");
+let useSavedSidebarWidth = createPersistedState("useSavedSidebarWidth");
 import "./ChatPageParts/Navigation.jsx";
 import "./ChatPageParts/MacAppDialogView.jsx";
 import "./ChatPageParts/ChatFolder.jsx";
@@ -631,72 +599,82 @@ import { createSidebarChatItem } from "./ChatPageParts/SidebarChatItem.jsx";
 let SidebarChatItem = createSidebarChatItem();
 import "./ChatPageParts/SetFolderOpenStateSetFolderListView.jsx";
 import "./ChatPageParts/FolderRenderHeaderView.jsx";
-let c$ = LocalState("useChatUniqeTags");
+let c$ = createPersistedState("useChatUniqeTags");
 import "./ChatPageParts/ChatTagsDialogView.jsx";
-let useUserProfiles4 = LocalState("useUserProfiles");
+let useUserProfiles4 = createPersistedState("useUserProfiles");
 import "./ChatPageParts/UserProfileImageView.jsx";
 import "./ChatPageParts/DataCustomHandlePositionView.jsx";
-var ChatStorageSection2 = ChatStorageSection2Import;
-let useDismissedUpgradeOfferPromotionIDs = LocalState(
+let useDismissedUpgradeOfferPromotionIDs = createPersistedState(
   "useDismissedUpgradeOfferPromotionIDs",
 );
 import "./ChatPageParts/UpgradeOfferBadgeView.jsx";
-let useSentFirstMessage = LocalState("useSentFirstMessage");
-let useDismissedOnboarding = LocalState("useDismissedOnboarding");
+let useSentFirstMessage = createPersistedState("useSentFirstMessage");
+let useDismissedOnboarding = createPersistedState("useDismissedOnboarding");
 import "./ChatPageParts/OnboardingChecklist.jsx";
 import "./ChatPageParts/ApiKeysUnlockButtonView.jsx";
 import "./ChatPageParts/handleEnabled.jsx";
 import "./ChatPageParts/IconIconPositionView.jsx";
-let useChatUniqeTags = LocalState("useChatUniqeTags");
+let useChatUniqeTags = createPersistedState("useChatUniqeTags");
 import "./ChatPageParts/ChatFilterSort.jsx";
 import "./ChatPageParts/FolderDeleteDialogView.jsx";
 import "./ChatPageParts/FolderSelectDialogView.jsx";
-let useLastRemindedUnsyncedChats = LocalState("useLastRemindedUnsyncedChats");
+let useLastRemindedUnsyncedChats = createPersistedState(
+  "useLastRemindedUnsyncedChats",
+);
 import "./ChatPageParts/RemindUnsyncedChatsReviewButtonView.jsx";
-let useFolderList4 = LocalState("useFolderList");
-let useSidebarColorHue = LocalState("useSidebarColorHue");
-let useDeletedFolderIDs = LocalState("useDeletedFolderIDs");
-let useCompactSidebarLine = LocalState("useCompactSidebarLine");
-let useSelectedChatSortOption = LocalState("useSelectedChatSortOption");
-let useFolderCategoryExpanded = LocalState("useFolderCategoryExpanded");
-let useSavedFolderOpenState = LocalState("useSavedFolderOpenState");
+let useFolderList4 = createPersistedState("useFolderList");
+let useSidebarColorHue = createPersistedState("useSidebarColorHue");
+let useDeletedFolderIDs = createPersistedState("useDeletedFolderIDs");
+let useCompactSidebarLine = createPersistedState("useCompactSidebarLine");
+let useSelectedChatSortOption = createPersistedState(
+  "useSelectedChatSortOption",
+);
+let useFolderCategoryExpanded = createPersistedState(
+  "useFolderCategoryExpanded",
+);
+let useSavedFolderOpenState = createPersistedState("useSavedFolderOpenState");
 import { createChatSidebar } from "./ChatPageParts/ChatSidebar.jsx";
 let ChatSidebar = createChatSidebar();
 import "./ChatPageParts/FirstSyncScreenView.jsx";
 import "./ChatPageParts/AdminSessionExpiredDialogView.jsx";
 import "./ChatPageParts/AdminAuthDialog.jsx";
-let useEnabledPluginsMap4 = LocalState("useEnabledPluginsMap");
+let useEnabledPluginsMap4 = createPersistedState("useEnabledPluginsMap");
 import "./ChatPageParts/PluginsDialogView.jsx";
 import "./ChatPageParts/AgentSelector.jsx";
-let useSyncSettingsEnabledMap2 = LocalState("useSyncSettingsEnabledMap");
-let useMemorySettings2 = LocalState("useMemorySettings");
+let useSyncSettingsEnabledMap2 = createPersistedState(
+  "useSyncSettingsEnabledMap",
+);
+let useMemorySettings2 = createPersistedState("useMemorySettings");
 import "./ChatPageParts/ProjectSettings.jsx";
-let useFolderList5 = LocalState("useFolderList");
+let useFolderList5 = createPersistedState("useFolderList");
 import "./ChatPageParts/ProjectSettingsDialogView.jsx";
-let useReferralModalState = LocalState("useReferralModalState");
+let useReferralModalState = createPersistedState("useReferralModalState");
 import "./ChatPageParts/ReferralDialog.jsx";
 import "./ChatPageParts/CloudUserIDHasSentFirstMessageView.jsx";
-let useRemindBackupDone = LocalState("useRemindBackupDone");
-let useLastReminded = LocalState("useLastReminded");
+let useRemindBackupDone = createPersistedState("useRemindBackupDone");
+let useLastReminded = createPersistedState("useLastReminded");
 import "./ChatPageParts/BackupReminder.jsx";
 import "./ChatPageParts/LicenseReminderDialogView.jsx";
-LocalState("useLicenseKey");
+createPersistedState("useLicenseKey");
 import "./ChatPageParts/ShareAgent.jsx";
-var SiteLocaleAndPathUtilitiesApi = SiteLocaleAndPathUtilitiesApiImport;
 import "./ChatPageParts/PageMetadata.jsx";
-let useSidebarColorHue2 = LocalState("useSidebarColorHue");
+let useSidebarColorHue2 = createPersistedState("useSidebarColorHue");
 import "./ChatPageParts/SidebarColorDialogView.jsx";
-let useLastDismissedSyncErrorAt = LocalState("useLastDismissedSyncErrorAt");
+let useLastDismissedSyncErrorAt = createPersistedState(
+  "useLastDismissedSyncErrorAt",
+);
 import "./ChatPageParts/SyncErrorDialogView.jsx";
-let useInstallMobileTipDismissed = LocalState("useInstallMobileTipDismissed");
+let useInstallMobileTipDismissed = createPersistedState(
+  "useInstallMobileTipDismissed",
+);
 import "./ChatPageParts/MobileAppTipDismissButtonView.jsx";
-let useUserProfiles5 = LocalState("useUserProfiles");
+let useUserProfiles5 = createPersistedState("useUserProfiles");
 import "./ChatPageParts/ProfileSettings.jsx";
 import "./ChatPageParts/WorkspaceChangelogUpdateLinkView.jsx";
 import "./ChatPageParts/VisibleView.jsx";
 import "./ChatPageParts/WorkspaceUpdates.jsx";
-let text6 = `${CHANGELOG_URL}feed.json`;
-let map2 = new Map();
+let CHANGELOG_FEED_URL = `${CHANGELOG_URL}feed.json`;
+let pendingFeeds = new Map();
 import "./ChatPageParts/ChangelogButton.jsx";
 import "./ChatPageParts/LicenseUserUpgradeButtonView.jsx";
 import "./ChatPageParts/SystemThemeIcon.jsx";
@@ -713,99 +691,6 @@ import "./ChatPageParts/LanguageButtonView.jsx";
 import "./ChatPageParts/UserPanel.jsx";
 import "./ChatPageParts/WorkspaceProfileButtonView.jsx";
 import "./ChatPageParts/WorkspaceBar.jsx";
-var jsCookie = (function e(record, record2) {
-  function callback10(text, value, value2) {
-    if (!(typeof document > "u")) {
-      typeof (value2 = callback9({}, record2, value2)).expires == "number" &&
-        (value2.expires = new Date(Date.now() + 864e5 * value2.expires));
-      value2.expires && (value2.expires = value2.expires.toUTCString());
-      text = encodeURIComponent(text)
-        .replace(/%(2[346B]|5E|60|7C)/g, decodeURIComponent)
-        .replace(/[()]/g, escape);
-      var text7 = "";
-      for (var key in value2)
-        if (value2[key]) {
-          text7 += "; " + key;
-          value2[key] !== true && (text7 += "=" + value2[key].split(";")[0]);
-        }
-      return (document.cookie = text + "=" + record.write(value, text) + text7);
-    }
-  }
-  return Object.create(
-    {
-      set: callback10,
-      get: function (value) {
-        if (!(typeof document > "u" || (arguments.length && !value))) {
-          for (
-            var index = document.cookie ? document.cookie.split("; ") : [],
-              index2 = {},
-              index3 = 0;
-            index3 < index.length;
-            index3++
-          ) {
-            var parts = index[index3].split("="),
-              joined = parts.slice(1).join("=");
-            try {
-              var decodeURIComponentResult = decodeURIComponent(parts[0]);
-              index2[decodeURIComponentResult] = record.read(
-                joined,
-                decodeURIComponentResult,
-              );
-              if (value === decodeURIComponentResult) break;
-            } catch {}
-          }
-          return value ? index2[value] : index2;
-        }
-      },
-      remove: function (text, value) {
-        callback10(
-          text,
-          "",
-          callback9({}, value, {
-            expires: -1,
-          }),
-        );
-      },
-      withAttributes: function (value) {
-        return e(this.converter, callback9({}, this.attributes, value));
-      },
-      withConverter: function (value) {
-        return e(callback9({}, this.converter, value), this.attributes);
-      },
-    },
-    {
-      attributes: {
-        value: Object.freeze(record2),
-      },
-      converter: {
-        value: Object.freeze(record),
-      },
-    },
-  );
-})(
-  {
-    read: function (text) {
-      text[0] === '"' && (text = text.slice(1, -1));
-      return text.replace(/(%[\dA-F]{2})+/gi, decodeURIComponent);
-    },
-    write: function (text) {
-      return encodeURIComponent(text).replace(
-        /%(2[346BF]|3[AC-F]|40|5[BDE]|60|7[BCD])/g,
-        decodeURIComponent,
-      );
-    },
-  },
-  {
-    path: "/",
-  },
-);
-var defineProperty = Object.defineProperty;
-var defineProperties = Object.defineProperties;
-var getOwnPropertyDescriptors = Object.getOwnPropertyDescriptors;
-var getOwnPropertySymbols = Object.getOwnPropertySymbols;
-var hasOwnProperty = Object.prototype.hasOwnProperty;
-var propertyIsEnumerable = Object.prototype.propertyIsEnumerable;
-var EventEmitterAdapterApi = EventEmitterAdapterApiImport;
 import { createChatController } from "./ChatPageParts/ChatController.jsx";
 const ChatController = createChatController();
 map = new Map();
@@ -851,8 +736,9 @@ let chatControllers = {
     for (let item of items) map.delete(item);
   },
 };
-var ToolboxSection4 = ToolboxSection4Import;
-let useLastRemindedUnsyncedChats2 = LocalState("useLastRemindedUnsyncedChats");
+let useLastRemindedUnsyncedChats2 = createPersistedState(
+  "useLastRemindedUnsyncedChats",
+);
 import "./ChatPageParts/UnsyncedChatsDialog.jsx";
 import "./ChatPageParts/ModelComparisonDemo.jsx";
 import "./ChatPageParts/MarketingLanguageSwitcherView.jsx";
@@ -860,7 +746,6 @@ import { createTeamExamples } from "./ChatPageParts/teamExamples.jsx";
 let teamExamples = createTeamExamples();
 import { createIndustryExamples } from "./ChatPageParts/industryExamples.jsx";
 let industryExamples = createIndustryExamples();
-Account_WidthHeightView8;
 import { createGuideLinks } from "./ChatPageParts/guideLinks.jsx";
 let guideLinks = createGuideLinks();
 let currentYear = new Date().getFullYear();
@@ -890,13 +775,13 @@ import "./ChatPageParts/LoginPageBgView.jsx";
 import "./ChatPageParts/MfaRequired.jsx";
 import "./ChatPageParts/AccountDialogView.jsx";
 import "./ChatPageParts/MfaRequiredBannerView.jsx";
-let useReviewMetrics = LocalState("useReviewMetrics");
+let useReviewMetrics = createPersistedState("useReviewMetrics");
 import "./ChatPageParts/ReviewWidget.jsx";
 import "./ChatPageParts/ShareFineTuneCopyButtonView.jsx";
 import "./ChatPageParts/TextShareCopyButtonView.jsx";
 import "./ChatPageParts/handleMessagesIsHiddenToolCall.jsx";
 import "./ChatPageParts/CloudShare.jsx";
-let useUserProfiles6 = LocalState("useUserProfiles");
+let useUserProfiles6 = createPersistedState("useUserProfiles");
 let LazyShareChatHtml = dynamic(
   () =>
     import("./chat/ShareChatHtml.jsx").then(
@@ -964,24 +849,28 @@ let LazySettings = dynamic(
     loading: (value) => <WorkspaceTabSkeletonView {...value} tab="prompts" />,
   },
 );
-let useLicenseKey4 = LocalState("useLicenseKey");
-let useDeletedChatIDs = LocalState("useDeletedChatIDs");
-let useDeletedMemoryIDs = LocalState("useDeletedMemoryIDs");
-let useLastVerifiedToken = LocalState("useLastVerifiedToken");
-let useEnabledPluginsMap5 = LocalState("useEnabledPluginsMap");
-let useActivatePlugins2 = LocalState("useActivatePlugins");
-let useChatUniqeTags2 = LocalState("useChatUniqeTags");
-let useLastOpenedChatID = LocalState("useLastOpenedChatID");
-let useReopenPreviousChat = LocalState("useReopenPreviousChat");
-let useExtensionURLs = LocalState("useExtensionURLs");
-let useAutoArchiveOldChats = LocalState("useAutoArchiveOldChats");
-let useAutoDeleteArchivedChats = LocalState("useAutoDeleteArchivedChats");
-let useRemindBackupDone2 = LocalState("useRemindBackupDone");
-let useSyncInitiatedOnDevice = LocalState("useSyncInitiatedOnDevice");
-let useSentFirstMessage2 = LocalState("useSentFirstMessage");
-let p$ = LocalState("useSidebarColorHue");
-let useResetOpenAIProxyAt = LocalState("useResetOpenAIProxyAt");
-let useCurrentCompletionEndpoint = LocalState("useCurrentCompletionEndpoint");
+let useLicenseKey4 = createPersistedState("useLicenseKey");
+let useDeletedChatIDs = createPersistedState("useDeletedChatIDs");
+let useDeletedMemoryIDs = createPersistedState("useDeletedMemoryIDs");
+let useLastVerifiedToken = createPersistedState("useLastVerifiedToken");
+let useEnabledPluginsMap5 = createPersistedState("useEnabledPluginsMap");
+let useActivatePlugins2 = createPersistedState("useActivatePlugins");
+let useChatUniqeTags2 = createPersistedState("useChatUniqeTags");
+let useLastOpenedChatID = createPersistedState("useLastOpenedChatID");
+let useReopenPreviousChat = createPersistedState("useReopenPreviousChat");
+let useExtensionURLs = createPersistedState("useExtensionURLs");
+let useAutoArchiveOldChats = createPersistedState("useAutoArchiveOldChats");
+let useAutoDeleteArchivedChats = createPersistedState(
+  "useAutoDeleteArchivedChats",
+);
+let useRemindBackupDone2 = createPersistedState("useRemindBackupDone");
+let useSyncInitiatedOnDevice = createPersistedState("useSyncInitiatedOnDevice");
+let useSentFirstMessage2 = createPersistedState("useSentFirstMessage");
+let p$ = createPersistedState("useSidebarColorHue");
+let useResetOpenAIProxyAt = createPersistedState("useResetOpenAIProxyAt");
+let useCurrentCompletionEndpoint = createPersistedState(
+  "useCurrentCompletionEndpoint",
+);
 import { ChatWorkspace } from "./ChatPageParts/ChatWorkspace.jsx";
 import { PublicChatGate } from "./ChatPageParts/PublicChatGate.jsx";
 import "./components/ui/Stack.jsx";
@@ -996,17 +885,16 @@ import "./components/common/SkeletonBarHalf.jsx";
 import "./components/ui/ContainerBox.jsx";
 import "./components/ui/StrokePath.jsx";
 import "./components/ui/SvgIcon.jsx";
-import { items2 } from "./ChatPageParts/data/items2.jsx";
+import { CHAT_TOOLBAR_ACTIONS } from "./ChatPageParts/data/items2.jsx";
 import { CommentAlertIcon } from "./ChatPageParts/views/CommentAlertIcon.jsx";
 import { DynamicImportReloadButtonView } from "./ChatPageParts/views/DynamicImportReloadButtonView.jsx";
 import "./ChatPageParts/helpers/sortChatsBySelectedOption.jsx";
 import { CHANGELOG_URL } from "./ChatPageParts/helpers/helper.jsx";
 import "./ChatPageParts/data/options3.jsx";
 import "./ChatPageParts/data/options4.jsx";
-import { callback9 } from "./ChatPageParts/helpers/callback9.jsx";
 import "./ChatPageParts/views/NewspaperIcon.jsx";
-import { text8 } from "./ChatPageParts/data/text8.jsx";
-import { items5 } from "./ChatPageParts/data/items5.jsx";
+import { COOKIE_SAMESITE_MIGRATED_KEY } from "./ChatPageParts/data/text8.jsx";
+import { AUTH_COOKIES } from "./ChatPageParts/data/items5.jsx";
 import { HandleAltView } from "./ChatPageParts/views/HandleAltView.jsx";
 import { useShortcutRenderer } from "./ChatPageParts/hooks/useShortcutRenderer.jsx";
 import "./ChatPageParts/data/items3.jsx";
@@ -1018,8 +906,6 @@ import "./ChatPageParts/helpers/callback7.jsx";
 import "./ChatPageParts/helpers/callback8.jsx";
 import { fetchChangelogFeed } from "./ChatPageParts/helpers/fetchChangelogFeed.jsx";
 import { LocaleView } from "./ChatPageParts/views/LocaleView.jsx";
-import "./ChatPageParts/helpers/callback12.jsx";
-import { spreadValues } from "./ChatPageParts/helpers/spreadValues.jsx";
 import { iconEntries } from "./ChatPageParts/data/iconEntries.jsx";
 import { footerBlogLinks } from "./ChatPageParts/data/footerBlogLinks.jsx";
 import { socialLinks } from "./ChatPageParts/data/socialLinks.jsx";
@@ -1064,8 +950,8 @@ if (typeof window !== "undefined") {
   migrateMessageAnnotations();
   (function () {
     try {
-      if (localStorage.getItem(text8)) return;
-      for (let { name, expires } of items5) {
+      if (localStorage.getItem(COOKIE_SAMESITE_MIGRATED_KEY)) return;
+      for (let { name, expires } of AUTH_COOKIES) {
         let value = JsCookieJsCookie.get(name);
         value &&
           JsCookieJsCookie.set(name, value, {
@@ -1074,7 +960,7 @@ if (typeof window !== "undefined") {
             secure: true,
           });
       }
-      localStorage.setItem(text8, "1");
+      localStorage.setItem(COOKIE_SAMESITE_MIGRATED_KEY, "1");
     } catch {}
   })();
   removeUnusedOpenRouterImages();
@@ -1082,12 +968,9 @@ if (typeof window !== "undefined") {
 export { ChatWorkspace, PublicChatGate };
 export {
   useDontShowStorageLimitPopup,
-  ChatUtilitiesApi,
   frequentlyAskedQuestions,
   useLicenseKey,
   initializePaddle,
-  SharedEnvironmentApi,
-  LoadingSpinnerApi,
   HandleAltView,
   useLicenseKey2,
   licensePlans,
@@ -1096,15 +979,10 @@ export {
   pricingSections,
   planFeatures,
   useNewBackgroundBadgeClosed,
-  ChatRuntimeContextApi,
   useChatRightPanelWidth,
-  Highlight,
-  ToolboxSection6,
   useFinalizeResponseSettings,
   useWidenMultiResponse,
   useContentWidth,
-  BuiltInPluginCatalogApi,
-  ToolboxSection3,
   requestLoginOptions,
   useKeyboardShortcuts2,
   useHiddenButtons,
@@ -1116,19 +994,11 @@ export {
   usePinnedCharacterLayout,
   usePinnedCharacterOrder,
   LayoutSwitcherOptionButtonView,
-  Dragging2,
-  Dragging,
-  LabeledToggleSwitchApi,
   useCustomModels,
-  ChatStorageSection8,
-  AttachmentContentBuildersApi,
   useFloatingToolbarPosition,
   useEnableFloatingToolbar,
   ChatUploadError,
-  PresignedResourceFetchApi,
   useModelsSettings,
-  ProviderCatalogApi,
-  UsageLimitUtilitiesSection1,
   useFontSize,
   useContentWidth2,
   useCustomNumberMessagesToLoad,
@@ -1138,11 +1008,9 @@ export {
   compactMessageActions,
   useDismissedNewModelIDs,
   useModelPresets,
-  UuidUtilitiesApi,
   useKeyboardShortcuts5,
   usePluginPresets,
   useEnabledPluginsMap,
-  ChatUtilitiesSection1,
   usePromptSettings,
   useDraftContent,
   useFolderList,
@@ -1186,7 +1054,6 @@ export {
   useHiddenInputActions,
   useEnableFloatingToolbar2,
   useDropzone,
-  SupportedLocaleCatalogApi,
   ConversationStart,
   MemoizedMessageHistory,
   ModelPicker,
@@ -1235,7 +1102,6 @@ export {
   c$,
   useUserProfiles4,
   useDismissedUpgradeOfferPromotionIDs,
-  ChatStorageSection2,
   useSentFirstMessage,
   useDismissedOnboarding,
   useChatUniqeTags,
@@ -1255,7 +1121,6 @@ export {
   useReferralModalState,
   useRemindBackupDone,
   useLastReminded,
-  SiteLocaleAndPathUtilitiesApi,
   useSidebarColorHue2,
   useLastDismissedSyncErrorAt,
   useInstallMobileTipDismissed,
@@ -1264,7 +1129,6 @@ export {
   LocaleView,
   localeNativeNames,
   getLocaleFlag,
-  EventEmitterAdapterApi,
   useLastRemindedUnsyncedChats2,
   socialLinks,
   iconEntries,
@@ -1286,10 +1150,6 @@ export {
   useDeletedChatIDs,
   useLastVerifiedToken,
   useDeletedMemoryIDs,
-  defineProperties,
-  spreadValues,
-  getOwnPropertyDescriptors,
-  jsCookie,
   useEnabledPluginsMap5,
   useActivatePlugins2,
   useChatUniqeTags2,
@@ -1302,8 +1162,6 @@ export {
   p$,
   useResetOpenAIProxyAt,
   useCurrentCompletionEndpoint,
-  ToolboxSection4,
-  LocalizationApi,
   ChatSidebar,
   ChatController,
   LazyAgents,
@@ -1317,13 +1175,9 @@ export {
   LazySettings,
 };
 export {
-  defineProperty,
-  getOwnPropertySymbols,
-  hasOwnProperty,
-  map2,
-  propertyIsEnumerable,
+  pendingFeeds,
   reviewAvatarPositions,
-  text6,
+  CHANGELOG_FEED_URL,
   useKeyboardShortcuts,
   useKeyboardShortcuts3,
   useShowNextMessageContentTokens,

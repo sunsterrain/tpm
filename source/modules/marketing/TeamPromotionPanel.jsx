@@ -12,7 +12,7 @@ import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { joinClassNames } from "../ChatUtilities.jsx";
-import { SiteLocaleHook } from "../i18n/SiteLocaleHook.jsx";
+import { useSiteLocale } from "../i18n/SiteLocaleHook.jsx";
 let trustedBrandLogos = [
   {
     name: "Devon Energy",
@@ -85,6 +85,9 @@ let trustedBrandLogos = [
 ];
 import { TeamPromotionPanelView } from "./TeamPromotionPanelParts/TeamPromotionPanelView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
 let items = [
   {
@@ -155,7 +158,7 @@ let items = [
 function TeamPromotionPanel({ inApp = false }) {
   let [state, setState] = React.useState(items[0]),
     { i18n, _: _ } = useLingui(),
-    { localizeHref } = SiteLocaleHook();
+    { localizeHref } = useSiteLocale();
   return (
     <Stack
       as="section"
@@ -171,7 +174,7 @@ function TeamPromotionPanel({ inApp = false }) {
       antialiased
       className={joinClassNames(inApp ? "sm:min-h-screen py-20" : "py-28")}
     >
-      <Stack px="4" pxSm="6" layout="column" align="center" gap="5" mx="auto">
+      <Column px="4" pxSm="6" align="center" gap="5" mx="auto">
         <div className="text-white leading-none w-fit flex items-center rounded-xl font-semibold bg-gradient-to-br from-blue-500 to-cyan-500 whitespace-nowrap text-sm px-3 py-1.5">
           <Trans id="CUhBpp" />
         </div>
@@ -206,9 +209,9 @@ function TeamPromotionPanel({ inApp = false }) {
           <Trans id="zwWKhA" />
           <ArrowRightIcon className="h-4 w-4 shrink-0" />
         </ThemedButton>
-      </Stack>
+      </Column>
       <Stack fullWidth overflow="hidden">
-        <Stack
+        <Row
           as="ul"
           data-element-id="team-ad-tab-list"
           style={{
@@ -219,7 +222,6 @@ function TeamPromotionPanel({ inApp = false }) {
           role="tablist"
           mb="8"
           mbSm="12"
-          layout="row"
           overflow="xAuto"
           gap="2"
           gapSm="4"
@@ -227,16 +229,16 @@ function TeamPromotionPanel({ inApp = false }) {
           px="4"
           fullWidth
           className="max-w-full xl:justify-center"
+          align="none"
         >
           {items.map((item) => {
             let matches = state.name === item.name;
             return (
-              <Stack
+              <Column
                 as="li"
                 data-element-id="team-ad-tab"
                 data-element-key={item.image}
                 position="relative"
-                layout="column"
                 align="center"
                 px="2"
                 py="3"
@@ -277,23 +279,20 @@ function TeamPromotionPanel({ inApp = false }) {
                 </Text>
                 {matches ? (
                   <div className="absolute top-[0.4rem] overflow-hidden flex justify-center items-center w-[3.5rem] h-[3.5rem] rounded-[18px] p-[1px] bg-gradient-to-b from-white to-blue-600 shadow-sm z-10">
-                    <Stack
+                    <CenteredRow
                       className="bg-blue-600"
                       fullWidth
                       fullHeight
                       extraClassName="rounded-[18px]"
-                      layout="row"
-                      align="center"
-                      justify="center"
                     >
                       <item.icon className="h-[1.6rem] w-[1.6rem] shrink-0 text-white" />
-                    </Stack>
+                    </CenteredRow>
                   </div>
                 ) : null}
-              </Stack>
+              </Column>
             );
           })}
-        </Stack>
+        </Row>
         <Stack fullWidth px="4" pxSm="6" position="relative">
           <Stack
             position="relative"
@@ -302,17 +301,12 @@ function TeamPromotionPanel({ inApp = false }) {
           >
             <div className="p-1.5 md:p-2.5 rounded-xl md:rounded-3xl  bg-white/30 backdrop-blur border border-white shadow-xl">
               <div className="hidden md:flex items-center gap-2.5 px-3.5 py-1.5 bg-gray-50/80 backdrop-blur-xl rounded-t-2xl border-b border-gray-100">
-                <Stack layout="row" align="center" gap="1.5">
+                <Row gap="1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
                   <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
                   <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
-                </Stack>
-                <Stack
-                  layout="row"
-                  align="center"
-                  gap="1"
-                  className="ms-0.5 text-gray-400/70"
-                >
+                </Row>
+                <Row gap="1" className="ms-0.5 text-gray-400/70">
                   <svg
                     className="w-3.5 h-3.5"
                     fill="none"
@@ -336,13 +330,8 @@ function TeamPromotionPanel({ inApp = false }) {
                       clipRule="evenodd"
                     />
                   </svg>
-                </Stack>
-                <Stack
-                  layout="row"
-                  align="center"
-                  gap="2.5"
-                  className="ms-0.5 text-gray-300/70"
-                >
+                </Row>
+                <Row gap="2.5" className="ms-0.5 text-gray-300/70">
                   <svg
                     className="w-3.5 h-3.5"
                     fill="none"
@@ -369,12 +358,9 @@ function TeamPromotionPanel({ inApp = false }) {
                       d="M9 5l7 7-7 7"
                     />
                   </svg>
-                </Stack>
-                <Stack grow layout="row" justify="center">
-                  <Stack
-                    layout="row"
-                    align="center"
-                    justify="center"
+                </Row>
+                <Row grow justify="center" align="none">
+                  <CenteredRow
                     gap="1.5"
                     rounded="md"
                     textSize="xs"
@@ -396,8 +382,8 @@ function TeamPromotionPanel({ inApp = false }) {
                     <span className="text-gray-600 font-normal">
                       ai.company.com
                     </span>
-                  </Stack>
-                </Stack>
+                  </CenteredRow>
+                </Row>
               </div>
               <div
                 className="relative w-full rounded-b-lg overflow-hidden md:rounded-b-2xl md:rounded-t-none rounded-lg md:rounded-2xl"

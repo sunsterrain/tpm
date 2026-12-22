@@ -2,7 +2,8 @@ import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { Field } from "../components/ui/Field.jsx";
 function PublicShareLinkPanel({
   link,
@@ -25,10 +26,9 @@ function PublicShareLinkPanel({
               id="V5qHtW"
               components={{
                 0: (
-                  <Button
+                  <LinkButton
                     data-element-id="share-link-manage-shared-links-button"
                     onClick={onOpenManageSharedLinks}
-                    variant="link"
                     weight="semibold"
                     layout="inlineCenter"
                     gap="1"
@@ -43,7 +43,7 @@ function PublicShareLinkPanel({
           </Stack>
         )}
         <Stack my="4">
-          <Stack layout="row" align="center" justify="between">
+          <SplitRow>
             <Stack textSize="sm" weight="semibold" my="2">
               <Trans id="uYL3GC" />
             </Stack>
@@ -54,7 +54,7 @@ function PublicShareLinkPanel({
                   })
                 : ""}
             </div>
-          </Stack>
+          </SplitRow>
           <Field
             data-element-id="share-link-public-link-input"
             onClick={() => {
@@ -70,7 +70,7 @@ function PublicShareLinkPanel({
           />
         </Stack>
         <Stack my="4">
-          <Stack layout="row" align="center" justify="between">
+          <SplitRow>
             <Stack
               textSize="sm"
               weight="semibold"
@@ -86,7 +86,7 @@ function PublicShareLinkPanel({
                   })
                 : ""}
             </div>
-          </Stack>
+          </SplitRow>
           <Field
             data-element-id="share-link-delete-link-input"
             onClick={() => {

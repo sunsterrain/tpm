@@ -5,13 +5,12 @@ import {
   isRuleMissingUserTags,
   messageX2knav,
   emptyAgentDefaults,
-  ChatUtilitiesApi,
 } from "../../Agents.jsx";
 import { agentEditorHandler3 } from "../AgentEditorHandlers/agentEditorHandler3.jsx";
 import * as React from "react";
 import { DEFAULT_PROMPT_CATEGORIES } from "../../state/ApplicationConstants.jsx";
 import { Button } from "../../components/ui/Button.jsx";
-import { joinClassNames } from "../../ChatUtilities.jsx";
+import { joinClassNames, isDeepEqual } from "../../ChatUtilities.jsx";
 import { SpinnerIcon } from "../../icons/ReactIconsStrokePack.jsx";
 import { MagicWandIcon } from "../MagicWandIcon.jsx";
 import { Trans } from "@lingui/react";
@@ -197,7 +196,7 @@ export function useAgentEditorHandleKeyDownHandleKeyDown({
         ) &&
         (typeof value[item] != "object" ||
           typeof record[item] != "object" ||
-          !(0, ChatUtilitiesApi.aj)(value[item], record[item])),
+          !isDeepEqual(value[item], record[item])),
     );
   };
   let callback8 = () => {

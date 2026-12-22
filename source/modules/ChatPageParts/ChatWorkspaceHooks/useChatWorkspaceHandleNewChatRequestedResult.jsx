@@ -4,7 +4,6 @@ import {
   useCurrentCompletionEndpoint,
   getOrAssignAbVariant,
   AB_LANDING_CTA_KEY,
-  LocalizationApi,
 } from "../../ChatPage.jsx";
 import {
   DEFAULT_SIDEBAR_COLOR_HUE,
@@ -14,7 +13,7 @@ import * as React from "react";
 import { useChatWorkspaceRecord } from "./useChatWorkspaceRecord.jsx";
 import JsCookieJsCookie from "js-cookie";
 import { useChatWorkspaceHandleNewChatRequested } from "./useChatWorkspaceHandleNewChatRequested.jsx";
-import { MountEffectHook } from "../../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../../ui/MountEffectHook.jsx";
 import { chatWorkspaceMountEffect } from "../ChatWorkspaceHandlers/chatWorkspaceMountEffect.jsx";
 import { chatWorkspaceEffect } from "../ChatWorkspaceHandlers/chatWorkspaceEffect.jsx";
 import { isOwnAppUrl } from "../../state/RuntimeEnvironment.jsx";
@@ -27,8 +26,9 @@ import {
 import { i18n } from "@lingui/core";
 import { chatWorkspaceCallback4 } from "../ChatWorkspaceHandlers/chatWorkspaceCallback4.jsx";
 import { setUser } from "@sentry/browser";
-import { useChatWorkspacePart } from "./useChatWorkspacePart.jsx";
-import { useChatWorkspaceHandleExportChats } from "./useChatWorkspaceHandleExportChats.jsx";
+import "./useChatWorkspacePart.jsx";
+import "./useChatWorkspaceHandleExportChats.jsx";
+import { loadLocale } from "../../Localization.jsx";
 export function useChatWorkspaceHandleNewChatRequestedResult({
   autoArchiveOldChats,
   autoDeleteArchivedChats,
@@ -171,7 +171,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
     setText,
     setViewArchivedChats,
   });
-  MountEffectHook(() =>
+  useMountEffect(() =>
     chatWorkspaceMountEffect({
       autoArchiveOldChats,
       autoDeleteArchivedChats,
@@ -308,7 +308,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
           syncSiteLocaleCookie(detectBrowserLocaleResult);
           if (detectBrowserLocaleResult === i18n.locale)
             return void callback2();
-          (0, LocalizationApi.f)(detectBrowserLocaleResult)
+          loadLocale(detectBrowserLocaleResult)
             .then(() => {
               document.documentElement.setAttribute("lang", i18n.locale);
             })

@@ -1,4 +1,6 @@
 import { Stack } from "../../components/ui/Stack.jsx";
+import { CenteredActions } from "../../components/ui/CenteredActions.jsx";
+import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
 import { Trans } from "@lingui/react";
 import { PencilFilledIcon, joinClassNames4 } from "../../ChatPage.jsx";
 import { CaretDownIcon } from "../../icons/ReactIconsMediumPack.jsx";
@@ -139,23 +141,19 @@ export function ChatSpaceEndPart({
         )}
       >
         {isDragActive ? (
-          <Stack
+          <CenteredActions
             className="border-dashed border-2 border-gray-500"
             rounded="lg"
             padding="4"
-            textAlign="center"
             extraClassName="text-gray-500"
             weight="medium"
-            layout="row"
-            align="center"
-            justify="center"
             gap="2"
           >
             <CaretDownIcon className="w-6 h-6 animate-bounce" />
             <span>
               <Trans id="jZbL7w" />
             </span>
-          </Stack>
+          </CenteredActions>
         ) : null}
         <Stack data-element-id="message-input" fullWidth>
           <InputRow
@@ -272,16 +270,7 @@ export function ChatSpaceEndPart({
       {value22 ||
       footerMessage ||
       isChatFeatureEnabled("showUsageLimitsMessage", chatFeatures) ? (
-        <Stack
-          layout="row"
-          align="center"
-          justify="center"
-          wrapItems
-          className="text-gray-500"
-          gap="2"
-          px="4"
-          pb="2"
-        >
+        <CenteredRow wrapItems className="text-gray-500" gap="2" px="4" pb="2">
           {isMissing10 && value22 ? (
             <Stack textSize="xs" textAlign="center">
               ({content?.length || 0}/{maxLength})
@@ -310,7 +299,7 @@ export function ChatSpaceEndPart({
               />
             </Text>
           ) : null}
-        </Stack>
+        </CenteredRow>
       ) : null}
     </div>
   );

@@ -1,5 +1,4 @@
 import "lodash";
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "../ChatUtilities.jsx";
 import { md5Hash } from "../ChatUtilities.jsx";
 import "../attachments/TextRangeExtractor.jsx";
 import { captureException } from "@sentry/browser";
@@ -7,17 +6,16 @@ import {
   formatSearchLabel,
   formatReadPageLabel,
 } from "../chat/WebSearchActionLabels.jsx";
-import { PublicNetworkAddressValidationApi as PublicNetworkAddressValidationApiImport } from "../state/PublicNetworkAddressValidation.jsx";
+import "../state/PublicNetworkAddressValidation.jsx";
 import { convertAnthropicCodeExecutionContent } from "./ProviderToolMessageConversion.jsx";
 import "../chat/ContextWindowTruncation.jsx";
 import { ApplicationConstants } from "../state/ApplicationConstants.jsx";
-import { ProviderCatalogApi as ProviderCatalogApiImport } from "../ProviderCatalog.jsx";
+import "../ProviderCatalog.jsx";
 import "./OpenAIChatCompletionsAdapter.jsx";
-import { uuidv4 } from "../state/UuidUtilities.jsx";
-import { ToolboxSection6 as ToolboxSection6Import } from "../Toolbox.jsx";
+import { v4 as uuidv4 } from "uuid";
+import "../Toolbox.jsx";
 import "../attachments/Base64DataUrlParser.jsx";
-import { PresignedResourceFetchApi as PresignedResourceFetchApiImport } from "../attachments/PresignedResourceFetch.jsx";
-import { AttachmentTextExtractionApi as AttachmentTextExtractionApiImport } from "../attachments/AttachmentTextExtraction.jsx";
+import "../attachments/PresignedResourceFetch.jsx";
 import { parseAttachmentWithCache } from "../attachments/AttachmentTextExtraction.jsx";
 import "../attachments/AttachmentPromptFormatter.jsx";
 import {
@@ -31,9 +29,6 @@ import {
 } from "../attachments/AttachmentContentBuilders.jsx";
 import stableStringify from "fast-json-stable-stringify";
 import "../agents/MemoryCommandRuntime.jsx";
-var ChatUtilitiesApi = ChatUtilitiesApiImport;
-var PublicNetworkAddressValidationApi = PublicNetworkAddressValidationApiImport;
-var ProviderCatalogApi = ProviderCatalogApiImport;
 let claudeNetworkErrorMessage =
   "Something went wrong. This could be a temporary network connection issue. Please try again or contact support. Opening the console might help clarifying the issue.";
 let claudeParameterDefinitions = [
@@ -178,9 +173,6 @@ let mergeTextContentsWithCitations = (value) => {
   }
 };
 import { requestClaudeCompletion } from "./ClaudeRequestAdapterParts/requestClaudeCompletion.jsx";
-var ToolboxSection6 = ToolboxSection6Import;
-var PresignedResourceFetchApi = PresignedResourceFetchApiImport;
-var AttachmentTextExtractionApi = AttachmentTextExtractionApiImport;
 let mediaMimePrefixes = ["image/", "audio/", "video/"];
 let documentMimeTypes = new Set([
   "application/rtf",
@@ -626,21 +618,15 @@ const parseGeminiCandidates = (value) => {
   };
 };
 export {
-  ChatUtilitiesApi,
-  ProviderCatalogApi,
   claudeParameterDefinitions,
-  PublicNetworkAddressValidationApi,
   claudeNetworkErrorMessage,
   buildAnthropicWebSearchCalls,
   mergeTextContentsWithCitations,
   transformAnthropicCodeExecution,
-  AttachmentTextExtractionApi,
   resolveMetaBlobText,
   handleMessageCacheController,
-  PresignedResourceFetchApi,
   documentMimeTypes,
   mediaMimePrefixes,
-  ToolboxSection6,
   normalizeToolParametersSchema,
 };
 export { requestClaudeCompletion };

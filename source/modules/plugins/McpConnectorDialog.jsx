@@ -3,18 +3,22 @@ import "react/jsx-runtime";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { captureException } from "@sentry/browser";
-import { LoadingSpinnerApi as LoadingSpinnerApiImport } from "../icons/LoadingSpinner.jsx";
 import { McpConnectionAuthentication } from "./McpConnectionAuthentication.jsx";
 import * as React from "react";
 import "../Dialog.jsx";
 import "../ui/ThemedButton.jsx";
 import "../ui/LabeledCheckbox.jsx";
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "../ChatUtilities.jsx";
 import {
   getOAuthClientMetadata,
   computeTokenExpiryDate,
 } from "../ChatUtilities.jsx";
-import { OAuthClient } from "./OAuthClient.jsx";
+import {
+  useMcpClients,
+  needsOAuthAuthorization,
+  OAuthClientRequiredError,
+  OAuthClientRegistrationError,
+  OAuthRefreshTokenError,
+} from "./OAuthClient.jsx";
 import "../ChatStorage.jsx";
 import "../icons/SidebarLayoutIcon.jsx";
 import "../icons/DisconnectedPlugIcon.jsx";
@@ -31,16 +35,9 @@ import {
   MCPClientError,
 } from "../ModelResponse.jsx";
 import { McpConnectorUpgradeRequiredError } from "./McpConnectorClient.jsx";
-import {
-  needsOAuthAuthorization,
-  OAuthClientRequiredError,
-  OAuthClientRegistrationError,
-  OAuthRefreshTokenError,
-} from "./OAuthClient.jsx";
-var LoadingSpinnerApi = LoadingSpinnerApiImport;
-var ChatUtilitiesApi = ChatUtilitiesApiImport;
 import { ConnectorDialog } from "./McpConnectorDialogParts/ConnectorDialog.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 function McpConnectorDialog({ connectionID }) {
   let [authURL, setAuthURL] = React.useState(null),
     [isOpen, setIsOpen] = React.useState(false),
@@ -53,7 +50,7 @@ function McpConnectorDialog({ connectionID }) {
       userPreferredConnector,
       getConnectorByID,
       setUserPreferredConnectorID,
-    } = OAuthClient(),
+    } = useMcpClients(),
     [flag2, setFlag2] = React.useState(false),
     found = mcpConnections.find(
       (mcpConnection) => mcpConnection.id === connectionID,
@@ -282,9 +279,7 @@ function McpConnectorDialog({ connectionID }) {
       {found ? (
         <Stack mt="4">
           {flag ? (
-            <Stack
-              layout="row"
-              align="center"
+            <Row
               justify="end"
               gap="2"
               textSize="sm"
@@ -295,7 +290,7 @@ function McpConnectorDialog({ connectionID }) {
               <span>
                 <Trans id="7AVlR_" />
               </span>
-            </Stack>
+            </Row>
           ) : null}
           <McpConnectionAuthentication
             connection={found}
@@ -342,5 +337,4 @@ function McpConnectorDialog({ connectionID }) {
     </>
   );
 }
-export { ChatUtilitiesApi, LoadingSpinnerApi };
 export { McpConnectorDialog };

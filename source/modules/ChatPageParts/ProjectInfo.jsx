@@ -1,24 +1,31 @@
 import { EditPencilIcon } from "../icons/EditPencilIcon.jsx";
 import { FolderOpenIcon } from "../ChatPage.jsx";
-import { MemoryDetailDialog } from "../agents/MemoryDetailDialog.jsx";
+import {
+  MemoryDetailDialog,
+  FolderFilledIcon,
+} from "../agents/MemoryDetailDialog.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import { ModelAndProviderIcons } from "../providers/ModelAndProviderIcons.jsx";
 import { PlusIcon } from "../ChatStorage.jsx";
 import { localizeExamplesFolderTitle } from "../chat/ExamplesFolderLocalization.jsx";
-import { FolderFilledIcon } from "../agents/MemoryDetailDialog.jsx";
 import { getMemoryTitleAndDescription } from "../agents/MemoryCommandRuntime.jsx";
 import { useUserMemories } from "../Session.jsx";
 import { isChatFeatureEnabled } from "../ChatUtilities.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import { InstalledModelsHook } from "../providers/InstalledModelsHook.jsx";
+import { useInstalledModels } from "../providers/InstalledModelsHook.jsx";
 import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import "react/jsx-runtime";
 import { Text } from "../components/ui/Text.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { MenuItemButton } from "../components/ui/MenuItemButton.jsx";
 export function ProjectInfo({
   folder,
   onEditFolderName,
@@ -27,7 +34,7 @@ export function ProjectInfo({
   showSettingsAndDetails = true,
   showMemories = false,
 }) {
-  let { getModelInfo } = InstalledModelsHook(),
+  let { getModelInfo } = useInstalledModels(),
     chatRuntimeContext = useChatRuntimeContext(),
     isChatFeatureEnabledResult = isChatFeatureEnabled(
       "modelSettings",
@@ -101,18 +108,16 @@ export function ProjectInfo({
               anchor="bottom start"
               className="z-[60] w-[320px] text-sm p-2 ring-1 ring-slate-200 dark:ring-white/[15%] [--anchor-gap:4px] dark:bg-[--main-dark-popup-color] rounded-xl bg-white shadow-lg focus:outline-none"
             >
-              <Stack layout="column" justify="center">
+              <Column justify="center">
                 {showSettingsAndDetails ? (
-                  <Button
+                  <MenuItemButton
                     data-element-id="project-info-settings-button"
-                    variant="menu"
                     mutedWhenDisabled
                     slateOutline
                     menuFocus
                     rounded="lg"
                     weight="normal"
                     layout="row"
-                    fullWidth
                     scale="sm"
                     padding="slim"
                     align="start"
@@ -131,18 +136,16 @@ export function ProjectInfo({
                     <span>
                       <Trans id="jXsah0" />
                     </span>
-                  </Button>
+                  </MenuItemButton>
                 ) : null}
-                <Button
+                <MenuItemButton
                   data-element-id="project-info-new-chat-button"
-                  variant="menu"
                   mutedWhenDisabled
                   slateOutline
                   menuFocus
                   rounded="lg"
                   weight="normal"
                   layout="row"
-                  fullWidth
                   scale="sm"
                   padding="slim"
                   align="start"
@@ -161,8 +164,8 @@ export function ProjectInfo({
                   <span>
                     <Trans id="j7PcTp" />
                   </span>
-                </Button>
-              </Stack>
+                </MenuItemButton>
+              </Column>
               {showSettingsAndDetails ? (
                 <>
                   <Text
@@ -172,8 +175,7 @@ export function ProjectInfo({
                     flex
                     extraClassName="bg-slate-200 dark:bg-slate-700"
                   />
-                  <Text
-                    as="p"
+                  <Paragraph
                     tone="soft"
                     scale="xs"
                     weight="medium"
@@ -181,11 +183,11 @@ export function ProjectInfo({
                     className="pt-2 tracking-tight"
                   >
                     <Trans id="URmyfc" />
-                  </Text>
+                  </Paragraph>
                   {_ ? (
-                    <Stack layout="column" gap="3" padding="2">
+                    <Column gap="3" padding="2">
                       {systemMessage ? (
-                        <Stack cursor="default" layout="column" gap="1.5">
+                        <Column cursor="default" gap="1.5">
                           <Text
                             scale="xs"
                             weight="semibold"
@@ -198,10 +200,10 @@ export function ProjectInfo({
                               {systemMessage}
                             </span>
                           </div>
-                        </Stack>
+                        </Column>
                       ) : null}
                       {model ? (
-                        <Stack layout="column" gap="1.5">
+                        <Column gap="1.5">
                           <Text
                             scale="xs"
                             weight="semibold"
@@ -209,20 +211,18 @@ export function ProjectInfo({
                           >
                             <Trans id="473JrP" />
                           </Text>
-                          <Stack
-                            layout="row"
-                            align="center"
+                          <Row
                             gap="2"
                             className="text-slate-700 dark:text-slate-300"
                             textSize="xs"
                           >
                             <ModelAndProviderIcons model={model} size="size4" />
                             <Text truncate>{value2?.title || model}</Text>
-                          </Stack>
-                        </Stack>
+                          </Row>
+                        </Column>
                       ) : null}
                       {character ? (
-                        <Stack layout="column" gap="1.5">
+                        <Column gap="1.5">
                           <Text
                             scale="xs"
                             weight="semibold"
@@ -230,9 +230,7 @@ export function ProjectInfo({
                           >
                             <Trans id="c8gY9W" />
                           </Text>
-                          <Stack
-                            layout="row"
-                            align="center"
+                          <Row
                             gap="2"
                             className="text-slate-700 dark:text-slate-300"
                             textSize="xs"
@@ -248,14 +246,12 @@ export function ProjectInfo({
                                   id: "NXcIL1",
                                 })}
                             </Text>
-                          </Stack>
-                        </Stack>
+                          </Row>
+                        </Column>
                       ) : null}
                       {files.length > 0 ? (
                         <div>
-                          <Stack
-                            layout="row"
-                            align="center"
+                          <Row
                             gap="1"
                             textSize="xs"
                             weight="semibold"
@@ -270,8 +266,8 @@ export function ProjectInfo({
                               <Trans id="IK1rrU" />
                             </Text>
                             <Text tone="faint">({files.length})</Text>
-                          </Stack>
-                          <Stack layout="wrap" gap="1">
+                          </Row>
+                          <WrappingRow gap="1">
                             {files.slice(0, 3).map((item, index) => (
                               <Text
                                 inlineBlock
@@ -306,14 +302,12 @@ export function ProjectInfo({
                                 +{files.length - 3}
                               </Text>
                             ) : null}
-                          </Stack>
+                          </WrappingRow>
                         </div>
                       ) : null}
                       {items.length > 0 ? (
                         <div>
-                          <Stack
-                            layout="row"
-                            align="center"
+                          <Row
                             gap="1"
                             textSize="xs"
                             weight="semibold"
@@ -324,7 +318,7 @@ export function ProjectInfo({
                               <Trans id="QCEzof" />
                             </span>
                             <Text tone="faint">({items.length})</Text>
-                          </Stack>
+                          </Row>
                           <Stack
                             as="ul"
                             data-element-id="project-info-memory-list"
@@ -362,9 +356,7 @@ export function ProjectInfo({
                       ) : null}
                       {dynamicContextEndpoints.length > 0 ? (
                         <div>
-                          <Stack
-                            layout="row"
-                            align="center"
+                          <Row
                             gap="1"
                             textSize="xs"
                             weight="semibold"
@@ -381,8 +373,8 @@ export function ProjectInfo({
                             <Text tone="faint">
                               ({dynamicContextEndpoints.length})
                             </Text>
-                          </Stack>
-                          <Stack layout="wrap" gap="1">
+                          </Row>
+                          <WrappingRow gap="1">
                             {dynamicContextEndpoints
                               .slice(0, 3)
                               .map((item, index) => (
@@ -418,13 +410,12 @@ export function ProjectInfo({
                                 +{dynamicContextEndpoints.length - 3}
                               </Text>
                             ) : null}
-                          </Stack>
+                          </WrappingRow>
                         </div>
                       ) : null}
-                    </Stack>
+                    </Column>
                   ) : (
-                    <Text
-                      as="p"
+                    <Paragraph
                       italic
                       px="2"
                       py="6"
@@ -433,7 +424,7 @@ export function ProjectInfo({
                       layout="center"
                     >
                       <Trans id="notA-r" />
-                    </Text>
+                    </Paragraph>
                   )}
                 </>
               ) : null}

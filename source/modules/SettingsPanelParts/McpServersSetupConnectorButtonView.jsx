@@ -7,21 +7,24 @@ import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { WifiIcon } from "../icons/WifiIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import {
   useDraftMCPServersJSON,
   mcpServersConfigExample,
 } from "../SettingsPanel.jsx";
-import { MagicWandIcon } from "../ChatStorage.jsx";
-import { RefreshIcon } from "../ChatStorage.jsx";
+import { MagicWandIcon, RefreshIcon } from "../ChatStorage.jsx";
 import { tryParseJson, joinClassNames } from "../ChatUtilities.jsx";
-import { SkillArchiveUtilities } from "../agents/SkillArchiveUtilities.jsx";
+import { useAvailablePlugins } from "../agents/SkillArchiveUtilities.jsx";
 import { useMcpConnector } from "../plugins/McpConnectorProvider.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
+import { IconButton } from "../components/ui/IconButton.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { GrayCaption } from "../components/common/GrayCaption.jsx";
 export function McpServersSetupConnectorButtonView({
@@ -40,7 +43,7 @@ export function McpServersSetupConnectorButtonView({
     } = useMcpConnector(),
     [draftMCPServersJSON, setDraftMCPServersJSON] =
       useDraftMCPServersJSON(savedMCPServersJSON),
-    { allPlugins } = SkillArchiveUtilities(),
+    { allPlugins } = useAvailablePlugins(),
     [value] = React.useState(savedMCPServersJSON),
     [text, setText] = React.useState(""),
     [isDisabled, setIsDisabled] = React.useState(false),
@@ -56,7 +59,7 @@ export function McpServersSetupConnectorButtonView({
       () => mcpServers.filter((mcpServer) => value2.has(mcpServer.id)),
       [mcpServers, value2],
     );
-  MountEffectHook(() => {
+  useMountEffect(() => {
     callback();
   });
   let callback = async (value3) => {
@@ -130,15 +133,9 @@ export function McpServersSetupConnectorButtonView({
       setDraftMCPServersJSON(savedMCPServersJSON);
     };
   return (
-    <Stack
-      layout="column"
-      align="start"
-      justify="start"
-      gap="4"
-      className="grow"
-    >
+    <Column align="start" justify="start" gap="4" className="grow">
       {flag ? (
-        <Stack layout="row" align="center" justify="between" gap="2" fullWidth>
+        <SplitRow gap="2" fullWidth>
           <div>
             <ThemedButton
               data-element-id="mcp-servers-setup-connector-button"
@@ -150,7 +147,7 @@ export function McpServersSetupConnectorButtonView({
               <Trans id="cJN_mG" />
             </ThemedButton>
           </div>
-          <Stack layout="row" align="center" justify="end" gap="2">
+          <Row justify="end" gap="2">
             <ThemedButton
               data-element-id="mcp-servers-cancel-button"
               theme="red"
@@ -172,10 +169,10 @@ export function McpServersSetupConnectorButtonView({
               )}
               <Trans id="IUwGEM" />
             </ThemedButton>
-          </Stack>
-        </Stack>
+          </Row>
+        </SplitRow>
       ) : (
-        <Stack layout="row" align="center" justify="between" gap="2" fullWidth>
+        <SplitRow gap="2" fullWidth>
           <Stack shrinkNone>
             {text ? (
               <ThemedButton
@@ -189,7 +186,7 @@ export function McpServersSetupConnectorButtonView({
               </ThemedButton>
             ) : null}
           </Stack>
-          <Stack layout="row" align="center" justify="end" gap="2" fullWidth>
+          <Row justify="end" gap="2" fullWidth>
             <ThemedButton
               data-element-id="mcp-servers-refresh-button"
               disabled={isDisabled}
@@ -215,20 +212,19 @@ export function McpServersSetupConnectorButtonView({
               <EditPencilIcon className="w-4 h-4" />
               <Trans id="OxG7d7" />
             </ThemedButton>
-          </Stack>
-        </Stack>
+          </Row>
+        </SplitRow>
       )}
       {!value && flag ? (
-        <Button
+        <LinkButton
           data-element-id="mcp-servers-example-button"
           onClick={() => {
             setDraftMCPServersJSON(mcpServersConfigExample);
           }}
-          variant="link"
           weight="semibold"
         >
           <Trans id="rBufMP" />
-        </Button>
+        </LinkButton>
       ) : null}
       {text ? (
         <Stack className="text-red-500" textSize="sm" fullWidth>
@@ -296,24 +292,17 @@ export function McpServersSetupConnectorButtonView({
                 <Trans id="lVU8r2" />
               </div>
             ) : (
-              <Stack
-                layout="row"
-                align="center"
-                justify="between"
-                gap="2"
-                wrapItems
-              >
-                <Stack layout="row" align="center" justify="start" gap="2">
+              <SplitRow gap="2" wrapItems>
+                <Row justify="start" gap="2">
                   <div>
                     <Trans id="YRCl6R" />
                   </div>
-                  <Button
+                  <IconButton
                     data-element-id="mcp-servers-plugins-shortcut-button"
                     onClick={onPluginShortcutClick}
                     layout="inlineRow"
                     className="justify-start"
                     gap="2"
-                    padding="iconMd"
                     rounded="xl"
                     extraClassName="hover:bg-slate-200 dark:hover:bg-white/10 active:bg-slate-300 dark:active:bg-white/20"
                   >
@@ -321,8 +310,8 @@ export function McpServersSetupConnectorButtonView({
                     <Text weight="medium" scale="sm">
                       <Trans id="ohUJJM" />
                     </Text>
-                  </Button>
-                </Stack>
+                  </IconButton>
+                </Row>
                 {savedMCPConnectorDetails?.url ? (
                   <GrayCaption>
                     <Trans
@@ -333,7 +322,7 @@ export function McpServersSetupConnectorButtonView({
                     />
                   </GrayCaption>
                 ) : null}
-              </Stack>
+              </SplitRow>
             )}
             {_.map((item) => {
               let found = allPlugins.find(
@@ -346,7 +335,7 @@ export function McpServersSetupConnectorButtonView({
                   className="p-4 border border-slate-300 rounded-lg bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white flex items-center justify-between gap-2"
                   key={item.id}
                 >
-                  <Stack layout="row" align="center" justify="start" gap="2">
+                  <Row justify="start" gap="2">
                     <HammerIcon className="w-5 h-5" />
                     {found ? (
                       <span>{found.title}</span>
@@ -363,7 +352,7 @@ export function McpServersSetupConnectorButtonView({
                       />
                       )
                     </span>
-                  </Stack>
+                  </Row>
                   {mcpAsPlugins.find(
                     (mcpAsPlugin) =>
                       mcpAsPlugin.mcpDetails?.staticServerID === item.id,
@@ -386,6 +375,6 @@ export function McpServersSetupConnectorButtonView({
           </Stack>
         </Stack>
       )}
-    </Stack>
+    </Column>
   );
 }

@@ -10,15 +10,15 @@ import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
 import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
 import { pluginFunctionTypeOptions } from "../Plugins.jsx";
-import { uuidv4 } from "../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import {
-  NEUTRAL_BUTTON_CLASS,
   DANGER_BUTTON_CLASS,
   MUTED_TEXT_CLASS,
-  INLINE_LINK_CLASS,
-  LINK_BUTTON_CLASS,
-  WARNING_NOTICE_CLASS,
 } from "../ui/AccountFormStyles.jsx";
+import { InlineLink } from "../components/ui/InlineLink.jsx";
+import { NeutralButton } from "../components/ui/NeutralButton.jsx";
+import { TextLinkButton } from "../components/ui/TextLinkButton.jsx";
+import { WarningNotice } from "../components/ui/WarningNotice.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 import { McpConnectorSettings } from "../plugins/McpConnectorSettings.jsx";
 import PluginImportAndValidation from "../plugins/PluginImportAndValidation.jsx";
@@ -39,6 +39,8 @@ import { PluginsActionVariablesDocsLinkView } from "./PluginsActionVariablesDocs
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { FieldHeading } from "../components/common/FieldHeading.jsx";
 export function PluginFunctions({
   pluginFunction,
@@ -108,7 +110,7 @@ export function PluginFunctions({
   React.useEffect(() => {
     if (stableStringify(debouncedValue) !== stableStringify(pluginFunction))
       try {
-        (0, PluginImportAndValidation.validatePluginFunction)(debouncedValue);
+        PluginImportAndValidation.validatePluginFunction(debouncedValue);
         onChange(debouncedValue);
       } catch (error) {
         if (
@@ -122,7 +124,7 @@ export function PluginFunctions({
   }, [debouncedValue]);
   let variables = [
       ...availableVariables,
-      ...(0, PluginImportAndValidation.parsedVariablesFromSpec)(value2),
+      ...PluginImportAndValidation.parsedVariablesFromSpec(value2),
     ],
     options = [
       {
@@ -197,14 +199,14 @@ export function PluginFunctions({
       padding="4"
       space="4"
     >
-      <Stack layout="wrap" align="center" justify="between" gap="3">
-        <Stack layout="row" align="center" gap="3" minZero>
+      <WrappingRow align="center" justify="between" gap="3">
+        <Row gap="3" minZero>
           <McpConnectorSettings type={type} />
           <Text scale="sm" weight="semibold" tone="strong" truncate>
             {value || pluginFunction.name}
           </Text>
-        </Stack>
-        <Stack layout="wrap" align="center" gap="2">
+        </Row>
+        <WrappingRow align="center" gap="2">
           {matches ? (
             <>
               <ConfirmationButton
@@ -254,9 +256,7 @@ export function PluginFunctions({
                 onClick={() => {
                   (() => {
                     try {
-                      (0, PluginImportAndValidation.validatePluginFunction)(
-                        value5,
-                      );
+                      PluginImportAndValidation.validatePluginFunction(value5);
                     } catch (error) {
                       if (
                         error instanceof
@@ -285,19 +285,18 @@ export function PluginFunctions({
             </>
           ) : (
             <>
-              <button
+              <NeutralButton
                 data-element-id="plugins-function-collapse-button"
                 type="button"
                 onClick={() => {
                   callback(true);
                 }}
-                className={NEUTRAL_BUTTON_CLASS}
               >
                 <ChevronUpIcon className="w-4 h-4" />
                 <span>
                   <Trans id="H86f9p" />
                 </span>
-              </button>
+              </NeutralButton>
               {disabled || !showDeleteButton ? null : (
                 <ConfirmationButton
                   data-element-id="plugins-function-remove-button"
@@ -322,8 +321,8 @@ export function PluginFunctions({
               )}
             </>
           )}
-        </Stack>
-      </Stack>
+        </WrappingRow>
+      </WrappingRow>
       <Stack space="4">
         <Stack space="2">
           <FieldHeading
@@ -401,9 +400,8 @@ export function PluginFunctions({
                   id="i39oBj"
                   components={{
                     0: (
-                      <a
+                      <InlineLink
                         data-element-id="plugins-function-spec-docs-link"
-                        className={INLINE_LINK_CLASS}
                         href="https://platform.openai.com/docs/guides/function-calling"
                         target="_blank"
                         rel="noreferrer"
@@ -413,7 +411,7 @@ export function PluginFunctions({
                 />
               }
             />
-            <button
+            <TextLinkButton
               data-element-id="plugins-function-fill-example-spec-button"
               type="button"
               onClick={() => {
@@ -427,14 +425,11 @@ export function PluginFunctions({
                     )) &&
                     setValue2(JSON.stringify(DEFAULT_FUNCTION_SPEC, null, 2)));
               }}
-              className={joinClassNames(
-                LINK_BUTTON_CLASS,
-                "flex items-end ms-auto",
-              )}
+              className="flex items-end ms-auto"
               disabled={disabled}
             >
               <Trans id="Ft7ytC" />
-            </button>
+            </TextLinkButton>
             <div>
               <StyledTextarea
                 dir="ltr"
@@ -472,9 +467,8 @@ export function PluginFunctions({
                   id="LKCY1R"
                   components={{
                     0: (
-                      <a
+                      <InlineLink
                         data-element-id="plugins-function-code-docs-link"
-                        className={INLINE_LINK_CLASS}
                         href={links?.pluginsDocs || "/plugins-docs"}
                         target="_blank"
                         rel="noreferrer"
@@ -575,9 +569,9 @@ export function PluginFunctions({
         )}
       </Stack>
       {matches ? (
-        <div className={WARNING_NOTICE_CLASS}>
+        <WarningNotice>
           <Trans id="L6Mhe6" />
-        </div>
+        </WarningNotice>
       ) : null}
     </Stack>
   );

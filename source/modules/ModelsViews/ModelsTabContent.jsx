@@ -11,13 +11,17 @@ import {
   defaultModelId,
   cloneValue,
 } from "../ChatUtilities.jsx";
-import { uuidv4 } from "../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { i18n } from "@lingui/core";
 import { ProviderSettings } from "../ProviderSettings.jsx";
 import { AppDialog } from "../Dialog.jsx";
 import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 export function ModelsTabContent({
   H: H10,
   _,
@@ -64,20 +68,14 @@ export function ModelsTabContent({
       className="h-[calc(100svh-var(--workspace-height))] sm:h-[100svh]"
       overflow="auto"
     >
-      <Stack gap="4" layout="column" className="sm:h-full">
+      <Column gap="4" className="sm:h-full">
         <Stack space="2">
           <div>
-            <Stack
-              layout="row"
-              align="start"
-              justify="between"
-              gap="2"
-              className="ps-2"
-            >
+            <SplitRow align="start" gap="2" className="ps-2">
               <div>
-                <Text as="h2" scale="xl3" weight="bold">
+                <Heading scale="xl3" weight="bold">
                   <Trans id="__nm2_" />
-                </Text>
+                </Heading>
               </div>
               <div>
                 {H10 ? (
@@ -92,7 +90,7 @@ export function ModelsTabContent({
                   </ThemedButton>
                 ) : null}
               </div>
-            </Stack>
+            </SplitRow>
             <div className="text-slate-600 dark:text-slate-400 text-sm ps-2 sm:mt-0 mt-2">
               <Trans id="V7tkSw" />
             </div>
@@ -105,8 +103,7 @@ export function ModelsTabContent({
           />
         </Stack>
         {selectedTab?.id === "model-list" ? (
-          <Stack
-            layout="column"
+          <Column
             className="lg:flex-row flex-grow"
             gap="6"
             minHeightZero
@@ -149,15 +146,14 @@ export function ModelsTabContent({
                 />
               </aside>
             )}
-            <Stack
-              layout="row"
+            <Row
               gap="6"
               className="flex-grow"
               minHeightZero
               fullWidth
+              align="none"
             >
-              <Stack
-                layout="column"
+              <Column
                 fullWidth
                 fullHeight
                 shrinkNone
@@ -203,7 +199,7 @@ export function ModelsTabContent({
                   modelsWithCustomParams={G10}
                   key={selectedProviderID}
                 />
-              </Stack>
+              </Column>
               {selectedModelID ? (
                 <ModelDetails
                   modelID={selectedModelID}
@@ -358,13 +354,13 @@ export function ModelsTabContent({
                   <div className="w-20 aspect-square dark:opacity-80">
                     <img src="/assets/modellist-icon.webp" />
                   </div>
-                  <Text as="p" tone="soft" scale="xs" antialiased>
+                  <Paragraph tone="soft" scale="xs" antialiased>
                     <Trans id="yJwuqX" />
-                  </Text>
+                  </Paragraph>
                 </Stack>
               )}
-            </Stack>
-          </Stack>
+            </Row>
+          </Column>
         ) : null}
         {selectedTab?.id !== "api-keys" || value2 ? null : (
           <div className="max-w-3xl">
@@ -378,7 +374,7 @@ export function ModelsTabContent({
             <NewSystemInstructionView />
           </div>
         ) : null}
-      </Stack>
+      </Column>
       <AppDialog
         data-element-id="models-add-custom-model-dialog"
         position="top"

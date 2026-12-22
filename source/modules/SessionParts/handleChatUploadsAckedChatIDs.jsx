@@ -1,7 +1,10 @@
 import { getUnackedPatchChatIds } from "../Session.jsx";
-import { chatStorage } from "../ChatStorage.jsx";
-import { MAX_CHATS_PER_DELTA_UPLOAD, hashMessages } from "../ChatStorage.jsx";
-export const handleChatUploadsAckedChatIDs = async ({
+import {
+  chatStorage,
+  MAX_CHATS_PER_DELTA_UPLOAD,
+  hashMessages,
+} from "../ChatStorage.jsx";
+const settleChatUploads = async ({
   chatUploads,
   ackedChatIDs,
   retryChatIDs,
@@ -52,3 +55,4 @@ export const handleChatUploadsAckedChatIDs = async ({
     droppedBasesDeleted: flag,
   };
 };
+export { settleChatUploads };

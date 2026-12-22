@@ -5,8 +5,10 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { Trans } from "@lingui/react";
 import { LicensePricing } from "./LicensePricing.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { ActionButton } from "../components/ui/ActionButton.jsx";
 export function LicenseReminderDialogView({
   open,
   setOpen,
@@ -35,10 +37,10 @@ export function LicenseReminderDialogView({
       showCloseButton={false}
     >
       <div className="mb-4 p-4 border-4 border-red-500 shadow rounded-xl">
-        <Text as="h2" scale="xl" weight="bold">
+        <Heading scale="xl" weight="bold">
           <Trans id="SXr4Up" />
-        </Text>
-        <Text as="p" my="2">
+        </Heading>
+        <Paragraph my="2">
           <Trans
             id="Ny0rdk"
             components={{
@@ -46,8 +48,8 @@ export function LicenseReminderDialogView({
               1: <b />,
             }}
           />
-        </Text>
-        <Text as="p" my="4" scale="sm">
+        </Paragraph>
+        <Paragraph my="4" scale="sm">
           <b>
             <Trans
               id="iUALO0"
@@ -56,22 +58,16 @@ export function LicenseReminderDialogView({
               }}
             />
           </b>
-        </Text>
-        <Stack mt="4" layout="row" align="center" justify="center" spaceX="2">
-          <Button
+        </Paragraph>
+        <CenteredRow mt="4" spaceX="2">
+          <ActionButton
             data-element-id="license-reminder-later-button"
             onClick={() => {
               setOpen(false);
             }}
             disabled={count > 0}
             variant="field"
-            rounded="md"
-            weight="medium"
-            layout="inlineRow"
             gap="space1"
-            focusRing
-            scale="sm"
-            padding="md"
             border
             className="shadow border-gray-200 dark:border-gray-700"
           >
@@ -83,8 +79,8 @@ export function LicenseReminderDialogView({
                 }}
               />
             </span>
-          </Button>
-        </Stack>
+          </ActionButton>
+        </CenteredRow>
       </div>
       <LicensePricing
         onChangeLicenseKey={() => {

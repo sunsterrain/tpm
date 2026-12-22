@@ -1,20 +1,17 @@
 import { CloseIcon } from "../icons/CloseIcon.jsx";
-import {
-  useDismissedUpgradeOfferPromotionIDs,
-  ChatStorageSection2,
-  GemIcon,
-} from "../ChatPage.jsx";
+import { useDismissedUpgradeOfferPromotionIDs, GemIcon } from "../ChatPage.jsx";
 import {
   getPromotionUpgradePrice,
   getActivePromotion,
   formatPrice,
 } from "../marketing/PromotionPricingRules.jsx";
 import { isOwnAppUrl } from "../state/RuntimeEnvironment.jsx";
-import { ActivePromotionHook } from "../marketing/ActivePromotionHook.jsx";
+import { useActivePromotion } from "../marketing/ActivePromotionHook.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { IS_SELF_HOSTED_BUILD } from "../ChatStorage.jsx";
 export function UpgradeOfferBadgeView({
   hostConfig,
   licenseVerified,
@@ -22,7 +19,7 @@ export function UpgradeOfferBadgeView({
   setOpenBuy,
 }) {
   let { _: _ } = useLingui(),
-    ActivePromotionHookResult = ActivePromotionHook(),
+    ActivePromotionHookResult = useActivePromotion(),
     [flag, setFlag] = React.useState(false),
     [dismissedUpgradeOfferPromotionIDs, setDismissedUpgradeOfferPromotionIDs] =
       useDismissedUpgradeOfferPromotionIDs({});
@@ -37,7 +34,7 @@ export function UpgradeOfferBadgeView({
             plan: licensePlan,
           })
         : null,
-    value2 = ChatStorageSection2.f || hostConfig.hosted || hostConfig.managed,
+    value2 = IS_SELF_HOSTED_BUILD || hostConfig.hosted || hostConfig.managed,
     isMissing = !!dismissedUpgradeOfferPromotionIDs?.[promotionId];
   if (!(value && licenseVerified === true && flag && !value2 && !isMissing))
     return null;

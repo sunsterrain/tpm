@@ -7,11 +7,16 @@ import { CopyContentButton } from "../../ui/CopyContentButton.jsx";
 import { Trans } from "@lingui/react";
 import { joinClassNames } from "../../ChatUtilities.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { Heading } from "../../components/ui/Heading.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { Row } from "../../components/ui/Row.jsx";
+import { SplitRow } from "../../components/ui/SplitRow.jsx";
 import { TextLink } from "../../components/ui/TextLink.jsx";
 import { FieldLabel } from "../../components/ui/FieldLabel.jsx";
 import { MonoBlock } from "../../components/common/MonoBlock.jsx";
-import { Button } from "../../components/ui/Button.jsx";
+import { LinkButton } from "../../components/ui/LinkButton.jsx";
 import { GrayCaptionBlock } from "../../components/common/GrayCaptionBlock.jsx";
 export function McpSetupLearnMoreLink({
   savedMCPConnectorDetails,
@@ -46,9 +51,9 @@ export function McpSetupLearnMoreLink({
 }) {
   return (
     <div>
-      <Text as="h3" scale="xl" weight="semibold">
+      <Heading level={3} scale="xl" weight="semibold">
         <Trans id="8jseD1" />
-      </Text>
+      </Heading>
       <Stack my="2" textSize="sm">
         <Trans id="FrJa45" />{" "}
         <TextLink
@@ -84,7 +89,7 @@ export function McpSetupLearnMoreLink({
               <FieldLabel weight="semibold" scale="sm">
                 <Trans id="s6wXWY" />
               </FieldLabel>
-              <Stack
+              <SplitRow
                 weight="semibold"
                 className="font-mono"
                 textSize="sm"
@@ -92,9 +97,6 @@ export function McpSetupLearnMoreLink({
                 padding="2"
                 rounded="md"
                 my="2"
-                layout="row"
-                align="center"
-                justify="between"
                 gap="2"
               >
                 <Text truncate className="ps-2">
@@ -109,7 +111,7 @@ export function McpSetupLearnMoreLink({
                     authToken: savedMCPConnectorDetails.token,
                   })}
                 />
-              </Stack>
+              </SplitRow>
             </Stack>
           ) : savedMCPConnectorDetails.lastSetupServerMode === "remote" ? (
             <Stack space="2">
@@ -124,7 +126,7 @@ export function McpSetupLearnMoreLink({
               <span>
                 <Trans id="uAQUqI" />
               </span>
-              <Button
+              <LinkButton
                 data-element-id="mcp-setup-status-check-button"
                 onClick={async () => {
                   N10 ||
@@ -133,14 +135,13 @@ export function McpSetupLearnMoreLink({
                       authToken: savedMCPConnectorDetails.token,
                     });
                 }}
-                variant="link"
                 weight="semibold"
                 padding="iconMd"
               >
                 <Trans id="vVs0rW" />
-              </Button>
+              </LinkButton>
             </FieldLabel>
-            <Stack layout="row" align="center" justify="start" gap="2">
+            <Row justify="start" gap="2">
               {N10 ? (
                 <LoadingSpinner />
               ) : lastConnectorChecked ? (
@@ -173,9 +174,9 @@ export function McpSetupLearnMoreLink({
                   </div>
                 )
               ) : null}
-            </Stack>
+            </Row>
           </div>
-          <Stack layout="row" align="center" justify="between" gap="2">
+          <SplitRow gap="2">
             <ConfirmationButton
               data-element-id="mcp-setup-reset-button"
               confirmText={() => (
@@ -207,16 +208,11 @@ export function McpSetupLearnMoreLink({
             >
               <Trans id="DPfwMq" />
             </ThemedButton>
-          </Stack>
+          </SplitRow>
         </Stack>
       ) : (
         <div>
-          <Stack
-            layout="row"
-            className="items-baseline"
-            justify="start"
-            gap="2"
-          >
+          <Row className="items-baseline" justify="start" gap="2" align="none">
             <Stack weight="semibold" textSize="sm" mb="2">
               <Trans id="Xg-9kK" />
             </Stack>
@@ -237,9 +233,9 @@ export function McpSetupLearnMoreLink({
                     })}
               </Stack>
             ) : null}
-          </Stack>
+          </Row>
           {S10 === "" ? (
-            <Stack layout="column" gap="4">
+            <Column gap="4">
               {[
                 {
                   id: "local",
@@ -301,17 +297,14 @@ export function McpSetupLearnMoreLink({
                   )}
                   key={item.label}
                 >
-                  <Stack
+                  <SplitRow
                     borderBottom
                     className="dark:border-zinc-400 border-gray-200"
-                    layout="row"
-                    align="center"
-                    justify="between"
                     gap="2"
                     py="3"
                     px="4"
                   >
-                    <Stack layout="row" align="center" justify="start" gap="2">
+                    <Row justify="start" gap="2">
                       <input
                         data-element-id="mcp-setup-mode-radio-input"
                         data-element-key={item.id}
@@ -319,13 +312,11 @@ export function McpSetupLearnMoreLink({
                         checked={item.id === value}
                         onChange={() => callback2(item.id)}
                       />
-                      <Text as="p" weight="bold" nowrap>
+                      <Paragraph weight="bold" nowrap>
                         {item.label}
-                      </Text>
-                    </Stack>
-                    <Stack
-                      layout="row"
-                      align="center"
+                      </Paragraph>
+                    </Row>
+                    <Row
                       justify="end"
                       className="sm:justify-center"
                       gap="2"
@@ -345,8 +336,8 @@ export function McpSetupLearnMoreLink({
                           {tag}
                         </Text>
                       ))}
-                    </Stack>
-                  </Stack>
+                    </Row>
+                  </SplitRow>
                   <Stack space="2" padding="4" textSize="sm" weight="normal">
                     {item.features.map((feature) => (
                       <div className={""} key={feature}>
@@ -369,7 +360,7 @@ export function McpSetupLearnMoreLink({
                   <Trans id="hXzOVo" />
                 </ThemedButton>
               </div>
-            </Stack>
+            </Column>
           ) : null}
           {S10 === "remote" ? (
             <Stack
@@ -399,7 +390,7 @@ export function McpSetupLearnMoreLink({
                 <Stack my="1" className="text-gray-500" textSize="sm">
                   <Trans id="fH9oBd" />
                 </Stack>
-                <Stack
+                <SplitRow
                   weight="semibold"
                   className="font-mono"
                   textSize="sm"
@@ -407,16 +398,13 @@ export function McpSetupLearnMoreLink({
                   padding="2"
                   rounded="md"
                   my="2"
-                  layout="row"
-                  align="center"
-                  justify="between"
                   gap="2"
                 >
                   <Text truncate className="ps-2">
                     {Y10}
                   </Text>
                   <CopyContentButton content={Y10} />
-                </Stack>
+                </SplitRow>
               </div>
               <Stack space="1">
                 <FieldLabel weight="semibold" scale="sm">
@@ -446,7 +434,7 @@ export function McpSetupLearnMoreLink({
                   />
                 </div>
               </Stack>
-              <Stack layout="row" align="center" justify="between" gap="2">
+              <SplitRow gap="2">
                 {S10 !== "" ? (
                   <ThemedButton
                     data-element-id="mcp-setup-back-button"
@@ -459,18 +447,12 @@ export function McpSetupLearnMoreLink({
                   </ThemedButton>
                 ) : null}
                 {T10 === "waiting" ? (
-                  <Stack
-                    layout="row"
-                    align="center"
-                    justify="start"
-                    gap="2"
-                    textSize="sm"
-                  >
+                  <Row justify="start" gap="2" textSize="sm">
                     <LoadingSpinner />{" "}
                     <span>
                       <Trans id="_BBXeA" />
                     </span>
-                  </Stack>
+                  </Row>
                 ) : (
                   <div />
                 )}
@@ -481,22 +463,15 @@ export function McpSetupLearnMoreLink({
                 >
                   <Trans id="iSLIjg" />
                 </ThemedButton>
-              </Stack>
+              </SplitRow>
               {T10 === "connected" && (
                 <div>
-                  <Stack
-                    layout="row"
-                    align="center"
-                    justify="start"
-                    gap="2"
-                    mt="4"
-                    textSize="sm"
-                  >
+                  <Row justify="start" gap="2" mt="4" textSize="sm">
                     <CheckIcon className="w-4 h-4 text-green-500" />{" "}
                     <span>
                       <Trans id="aW2EC2" />
                     </span>
-                  </Stack>
+                  </Row>
                   <Stack mt="4">
                     <ThemedButton
                       data-element-id="mcp-setup-get-started-button"
@@ -512,9 +487,7 @@ export function McpSetupLearnMoreLink({
                 </div>
               )}
               {T10 === "error" && (
-                <Stack
-                  layout="row"
-                  align="center"
+                <Row
                   justify="start"
                   gap="2"
                   mt="4"
@@ -529,7 +502,7 @@ export function McpSetupLearnMoreLink({
                       }}
                     />
                   </span>
-                </Stack>
+                </Row>
               )}
             </Stack>
           ) : S10 === "local" ? (
@@ -550,7 +523,7 @@ export function McpSetupLearnMoreLink({
               <Stack my="1" className="text-gray-500" textSize="xs">
                 <Trans id="JrVd8v" />
               </Stack>
-              <Stack
+              <SplitRow
                 weight="semibold"
                 className="font-mono"
                 textSize="sm"
@@ -558,39 +531,27 @@ export function McpSetupLearnMoreLink({
                 padding="2"
                 rounded="md"
                 my="2"
-                layout="row"
-                align="center"
-                justify="between"
                 gap="2"
               >
                 <Text truncate className="ps-2">
                   {K10}
                 </Text>
                 <CopyContentButton content={K10} />
-              </Stack>
+              </SplitRow>
               <GrayCaptionBlock>
                 <Trans id="oBPgv1" />
               </GrayCaptionBlock>
               {T10 === "waiting" ? (
-                <Stack
-                  layout="row"
-                  align="center"
-                  justify="start"
-                  gap="2"
-                  mt="4"
-                  textSize="sm"
-                >
+                <Row justify="start" gap="2" mt="4" textSize="sm">
                   <LoadingSpinner />{" "}
                   <span className="text-orange-500">
                     <Trans id="dLkENx" />
                   </span>
-                </Stack>
+                </Row>
               ) : null}
               {T10 === "connected" ? (
                 <Stack my="4" space="1">
-                  <Stack
-                    layout="row"
-                    align="center"
+                  <Row
                     justify="start"
                     gap="2"
                     textSize="base"
@@ -601,16 +562,14 @@ export function McpSetupLearnMoreLink({
                     <span>
                       <Trans id="fdmJ32" />
                     </span>
-                  </Stack>
+                  </Row>
                   <div className="font-mono bg-gray-100 dark:bg-slate-700 p-2 rounded-md text-xs">
                     {value2}
                   </div>
                 </Stack>
               ) : null}
               {T10 === "error" ? (
-                <Stack
-                  layout="row"
-                  align="center"
+                <Row
                   justify="start"
                   gap="2"
                   mt="4"
@@ -625,18 +584,12 @@ export function McpSetupLearnMoreLink({
                       }}
                     />
                   </span>
-                </Stack>
+                </Row>
               ) : null}
               <Stack textSize="sm" weight="semibold" mt="2">
                 <Trans id="XVvkuS" />
               </Stack>
-              <Stack
-                mt="4"
-                layout="row"
-                align="center"
-                justify="between"
-                gap="2"
-              >
+              <SplitRow mt="4" gap="2">
                 {S10 !== "" ? (
                   <ThemedButton
                     data-element-id="mcp-setup-back-button"
@@ -660,7 +613,7 @@ export function McpSetupLearnMoreLink({
                     </span>
                   </ThemedButton>
                 ) : null}
-              </Stack>
+              </SplitRow>
             </Stack>
           ) : null}
         </div>

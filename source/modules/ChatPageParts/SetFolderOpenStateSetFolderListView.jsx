@@ -2,13 +2,13 @@ import * as React from "react";
 import {
   normalizeFolderOrder,
   SidebarChatItem,
-  Dragging2,
   folderCollisionDetection,
 } from "../ChatPage.jsx";
 import { toast } from "react-hot-toast";
 import { i18n } from "@lingui/core";
 import { DragOverlay } from "@dnd-kit/core";
 import { ChatFolder } from "./ChatFolder.jsx";
+import { Dragging } from "../Dragging.jsx";
 export const SetFolderOpenStateSetFolderListView = ({
   children,
   setFolderOpenState,
@@ -132,7 +132,7 @@ export const SetFolderOpenStateSetFolderListView = ({
       ) : null;
     }, [state]);
   return (
-    <Dragging2.f
+    <Dragging
       onDragStart={({ active }) => setState(active)}
       onDragEnd={handleDragEnd}
       onDragCancel={handleDragCancel}
@@ -158,6 +158,6 @@ export const SetFolderOpenStateSetFolderListView = ({
           {value3}
         </div>
       </DragOverlay>
-    </Dragging2.f>
+    </Dragging>
   );
 };

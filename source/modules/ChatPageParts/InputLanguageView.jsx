@@ -1,10 +1,12 @@
 import { CopyContentButton } from "../ui/CopyContentButton.jsx";
 import "react/jsx-runtime";
-import { Highlight } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
 import { ImageContentBlock } from "../chat/ImageContentBlock.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Highlight as SharedHighlight } from "../Highlight.jsx";
 export function InputLanguageView({ input: input2, language }) {
   let value = language === "python" ? input2.packages : input2.libraries,
     items = Array.isArray(value)
@@ -76,10 +78,7 @@ export function InputLanguageView({ input: input2, language }) {
           ) : null}
         </dl>
       </Stack>
-      <Stack
-        layout="row"
-        align="center"
-        justify="between"
+      <SplitRow
         borderTop
         className="border-gray-200"
         px="4"
@@ -90,12 +89,12 @@ export function InputLanguageView({ input: input2, language }) {
           {language === "python" ? "Python" : "JavaScript"}
         </Text>
         <CopyContentButton content={input2.code} />
-      </Stack>
+      </SplitRow>
       <div
         className="max-h-96 overflow-auto bg-gray-50 dark:bg-gray-900/50"
         dir="ltr"
       >
-        <Highlight.U
+        <SharedHighlight
           language={language}
           showLineNumbers={true}
           wrapLongLines={true}
@@ -121,7 +120,7 @@ export function InputLanguageView({ input: input2, language }) {
           }}
         >
           {input2.code}
-        </Highlight.U>
+        </SharedHighlight>
       </div>
     </Stack>
   );

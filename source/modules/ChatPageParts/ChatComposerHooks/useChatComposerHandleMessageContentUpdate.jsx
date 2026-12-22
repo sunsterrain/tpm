@@ -1,7 +1,7 @@
 import { isChatFeatureEnabled } from "../../ChatUtilities.jsx";
 import * as React from "react";
 import { mergeIntoMessageField } from "../../ChatPage.jsx";
-import { useClickOutside } from "../../ui/InteractionHooks.jsx";
+import "../../ui/InteractionHooks.jsx";
 export function useChatComposerHandleMessageContentUpdate({
   chatController,
   chatFeatures,

@@ -1,10 +1,11 @@
 import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
 import { useLingui } from "@lingui/react";
-import { handleI18nText } from "./handleI18nText.jsx";
+import { translateApiSettingText } from "./handleI18nText.jsx";
 import { ProviderSettingsSecretEditButtonView } from "./ProviderSettingsSecretEditButtonView.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
 export function ProviderSettingsFieldToggleView({
   provider,
   setting,
@@ -25,29 +26,29 @@ export function ProviderSettingsFieldToggleView({
         leading="5"
         className="antialiased"
       >
-        {handleI18nText({
+        {translateApiSettingText({
           i18n,
           text: setting.label,
         })}
       </FieldLabel>
     ),
     value2 = setting.description ? (
-      <Text as="p" scale="xs" className="leading-5" tone="body">
-        {handleI18nText({
+      <Paragraph scale="xs" className="leading-5" tone="body">
+        {translateApiSettingText({
           i18n,
           text: setting.description,
         })}
-      </Text>
+      </Paragraph>
     ) : null;
   if (setting.type === "boolean") {
     let isMissing =
       typeof savedValue == "boolean" ? savedValue : !!setting.defaultValue;
     return (
       <Stack layout="row" align="center" gap="3">
-        <Stack layout="column" grow>
+        <Column grow>
           {value}
           {value2}
-        </Stack>
+        </Column>
         <ConfigurableToggleSwitch
           data-element-id="provider-settings-field-toggle"
           data-element-key={setting.name}
@@ -61,10 +62,10 @@ export function ProviderSettingsFieldToggleView({
   }
   return setting.type === "password" ? (
     <Stack layout="column" gap="2">
-      <Stack layout="column">
+      <Column>
         {value}
         {value2}
-      </Stack>
+      </Column>
       <ProviderSettingsSecretEditButtonView
         provider={provider}
         setting={setting}

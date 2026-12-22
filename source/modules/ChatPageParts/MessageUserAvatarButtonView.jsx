@@ -8,7 +8,7 @@ import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAnd
 import { useLingui } from "@lingui/react";
 import classNames from "classnames";
 import "react/jsx-runtime";
-import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export function MessageUserAvatarButtonView({
   message,
@@ -66,13 +66,10 @@ export function MessageUserAvatarButtonView({
           </>
         )}
         {avatarURL !== undefined ? (
-          <Stack
+          <CenteredRow
             position="absolute"
             className="-bottom-1 -end-1 w-5 h-5"
             rounded="full"
-            layout="row"
-            align="center"
-            justify="center"
             overflow="hidden"
           >
             <ResolvedImageAndCharacterAvatar
@@ -81,7 +78,7 @@ export function MessageUserAvatarButtonView({
                 avatarURL: avatarURL,
               }}
             />
-          </Stack>
+          </CenteredRow>
         ) : null}
       </button>
     );

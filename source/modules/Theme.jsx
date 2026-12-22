@@ -1,8 +1,8 @@
 import * as React from "react";
-import { LocalState } from "./LocalState.jsx";
+import { createPersistedState } from "./LocalState.jsx";
 import { captureException } from "@sentry/browser";
-let useThemeMode = LocalState("useThemeMode");
-const Theme = () => {
+let useThemeMode = createPersistedState("useThemeMode");
+const useTheme = () => {
   let [themeMode, setThemeMode] = useThemeMode("system"),
     [state, setState] = React.useState(
       typeof window !== "undefined" &&
@@ -36,4 +36,4 @@ const Theme = () => {
     themeMode,
   };
 };
-export { Theme };
+export { useTheme };

@@ -15,17 +15,21 @@ import {
 import { GearIcon } from "../attachments/TrainingDataFileUploader.jsx";
 import { BookmarkRibbonIcon } from "../icons/BookmarkRibbonIcon.jsx";
 import { ChipIcon } from "../providers/ModelAndProviderIcons.jsx";
-import { BookmarkBookIcon } from "../Account.jsx";
-import { BookmarkBookIcon as ChatStorage_f } from "../ChatStorage.jsx";
-import { RobotChatIcon } from "../Account.jsx";
-import { ChatBubbleDotsIcon } from "../Account.jsx";
-import { PlusIcon } from "../ChatStorage.jsx";
-import { FillSecondaryfillView as Account_FillSecondaryfillView } from "../Account.jsx";
-import { Theme } from "../Theme.jsx";
+import {
+  BookmarkBookIcon,
+  RobotChatIcon,
+  ChatBubbleDotsIcon,
+  FillSecondaryfillView as Account_FillSecondaryfillView,
+} from "../Account.jsx";
+import {
+  BookmarkBookIcon as ChatStorage_f,
+  PlusIcon,
+} from "../ChatStorage.jsx";
+import { useTheme } from "../Theme.jsx";
 import { FOLLOW_APP_THEME } from "../state/ApplicationConstants.jsx";
-import { SidebarThemeHook } from "../state/SidebarThemeHook.jsx";
+import { useResolvedSidebarTheme } from "../state/SidebarThemeHook.jsx";
 import { isChatFeatureEnabled, joinClassNames } from "../ChatUtilities.jsx";
-import { TextDirectionHook } from "../i18n/TextDirectionHook.jsx";
+import { useTextDirection } from "../i18n/TextDirectionHook.jsx";
 import { useLingui } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import "react/jsx-runtime";
@@ -33,7 +37,7 @@ import { ChatBubbleIcon } from "./ChatBubbleIcon.jsx";
 import { ChangelogButton } from "./ChangelogButton.jsx";
 import { WorkspaceProfileButtonView } from "./WorkspaceProfileButtonView.jsx";
 import { Button } from "../components/ui/Button.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { CoverImage } from "../components/common/CoverImage.jsx";
 export function WorkspaceBar({
   onNewChatRequested,
@@ -62,7 +66,7 @@ export function WorkspaceBar({
   setOpenPrompts,
   onExpand,
 }) {
-  let { inlineEndPlace } = TextDirectionHook(),
+  let { inlineEndPlace } = useTextDirection(),
     { i18n } = useLingui(),
     workspaceTabTextOverride = workspaceTabTextOverrides[i18n.locale] || {},
     isChatFeatureEnabledResult = isChatFeatureEnabled(
@@ -70,8 +74,8 @@ export function WorkspaceBar({
       hostConfig.chatFeatures,
     ),
     showChangelog = !hostConfig.hosted && !hostConfig.managed,
-    [value] = SidebarThemeHook(FOLLOW_APP_THEME),
-    { isDarkMode } = Theme(),
+    [value] = useResolvedSidebarTheme(FOLLOW_APP_THEME),
+    { isDarkMode } = useTheme(),
     callback = ({
       icon: icon2,
       activeIcon,
@@ -154,13 +158,11 @@ export function WorkspaceBar({
           : "hidden md:flex cursor-e-resize md:pt-2 md:pb-0.5 ",
       )}
     >
-      <Stack
+      <Row
         style={{
           msOverflowStyle: "none",
           scrollbarWidth: "none",
         }}
-        layout="row"
-        align="center"
         justify="start"
         grow
         overflow="xAuto"
@@ -355,14 +357,8 @@ export function WorkspaceBar({
             elementID: "workspace-tab-settings",
           })}
         </div>
-      </Stack>
-      <Stack
-        layout="row"
-        noShrink
-        align="center"
-        gap="1"
-        className="md:flex-col"
-      >
+      </Row>
+      <Row noShrink gap="1" className="md:flex-col">
         <ChangelogButton
           showChangelog={showChangelog}
           currentVersion={hostConfig.vercelGitSHA}
@@ -380,7 +376,7 @@ export function WorkspaceBar({
           hasAPIKey={hasAPIKey}
           small={!expandedMode}
         />
-      </Stack>
+      </Row>
     </div>
   );
 }

@@ -7,16 +7,19 @@ import { JoinClassNames } from "../ui/JoinClassNames.jsx";
 import { oauthBodyFormatOptions } from "../Plugins.jsx";
 import {
   CARD_BORDER_CLASS,
-  WARNING_NOTICE_CLASS,
   MUTED_TEXT_CLASS,
-  INLINE_LINK_CLASS,
-  FIELD_LABEL_CLASS,
 } from "../ui/AccountFormStyles.jsx";
+import { FormLabel } from "../components/ui/FormLabel.jsx";
+import { InlineLink } from "../components/ui/InlineLink.jsx";
+import { MutedText } from "../components/ui/MutedText.jsx";
+import { WarningNotice } from "../components/ui/WarningNotice.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { FieldCaption } from "../components/blocks/FieldCaption.jsx";
 export function PluginsOauthDocsLinkView({
   oauthConfig,
   onUpdated,
@@ -57,43 +60,42 @@ export function PluginsOauthDocsLinkView({
   return (
     <Stack space="4" padding="4" className={JoinClassNames(CARD_BORDER_CLASS)}>
       {sharedOAuthConnections?.length > 0 ? (
-        <div className={WARNING_NOTICE_CLASS}>
+        <WarningNotice>
           <Trans
             id="If-9as"
             components={{
               0: <b />,
             }}
           />
-        </div>
+        </WarningNotice>
       ) : null}
       {matches ? (
-        <div className={MUTED_TEXT_CLASS}>
+        <MutedText>
           <Trans
             id="s5AiGM"
             components={{
               0: <b />,
               1: <b />,
               2: (
-                <a
+                <InlineLink
                   data-element-id="plugins-oauth-docs-link"
                   href={
                     links?.pluginsOauthDocs ||
                     "https://docs.typingmind.com/plugins/oauth-2.0-authentication-for-plugins"
                   }
-                  className={INLINE_LINK_CLASS}
                   target="_blank"
                   rel="noreferrer noopener"
                 />
               ),
             }}
           />
-        </div>
+        </MutedText>
       ) : null}
       {sharedOAuthConnections?.length > 0 ? (
         <Stack space="2">
-          <label className={FIELD_LABEL_CLASS}>
+          <FormLabel>
             <Trans id="8rcG6m" />
-          </label>
+          </FormLabel>
           <PrefixedSelect
             data-element-id="plugins-oauth-source-select"
             value={state || ""}
@@ -115,14 +117,9 @@ export function PluginsOauthDocsLinkView({
       ) : null}
       <Stack space="4">
         <FieldLabel layout="block" spaceY="2">
-          <Text block>
-            <span className={FIELD_LABEL_CLASS}>
-              <Trans id="WyzrCD" />
-            </span>
-            <Text block mt="1" className={JoinClassNames(MUTED_TEXT_CLASS)}>
-              <Trans id="vTNv5F" />
-            </Text>
-          </Text>
+          <FieldCaption label={<Trans id="WyzrCD" />}>
+            <Trans id="vTNv5F" />
+          </FieldCaption>
           <StyledTextInput
             data-element-id="plugins-oauth-authorization-url-input"
             placeholder="https://example.com/oauth/authorize"
@@ -133,9 +130,9 @@ export function PluginsOauthDocsLinkView({
         </FieldLabel>
         <FieldLabel layout="block" spaceY="2">
           <Text block>
-            <span className={FIELD_LABEL_CLASS}>
+            <FormLabel as="span">
               <Trans id="vWNv6D" />
-            </span>
+            </FormLabel>
             <Text block mt="1" className={JoinClassNames(MUTED_TEXT_CLASS)}>
               <Trans id="GSIi_s" />
             </Text>
@@ -150,10 +147,9 @@ export function PluginsOauthDocsLinkView({
                   id="b0Xwjp"
                   components={{
                     0: (
-                      <a
+                      <InlineLink
                         data-element-id="plugins-oauth-debug-logs-link"
                         href="/admin/audit-logs?tab=debug"
-                        className={INLINE_LINK_CLASS}
                         target="_blank"
                       />
                     ),
@@ -171,14 +167,9 @@ export function PluginsOauthDocsLinkView({
           />
         </FieldLabel>
         <FieldLabel layout="block" spaceY="2">
-          <Text block>
-            <span className={FIELD_LABEL_CLASS}>
-              <Trans id="IbYr_u" />
-            </span>
-            <Text block mt="1" className={JoinClassNames(MUTED_TEXT_CLASS)}>
-              <Trans id="O6y01T" />
-            </Text>
-          </Text>
+          <FieldCaption label={<Trans id="IbYr_u" />}>
+            <Trans id="O6y01T" />
+          </FieldCaption>
           <PrefixedSelect
             data-element-id="plugins-oauth-content-type-select"
             disabled={isDisabled}
@@ -191,14 +182,9 @@ export function PluginsOauthDocsLinkView({
           />
         </FieldLabel>
         <FieldLabel layout="block" spaceY="2">
-          <Text block>
-            <span className={FIELD_LABEL_CLASS}>
-              <Trans id="N_rFzD" />
-            </span>
-            <Text block mt="1" className={JoinClassNames(MUTED_TEXT_CLASS)}>
-              <Trans id="86dQmw" />
-            </Text>
-          </Text>
+          <FieldCaption label={<Trans id="N_rFzD" />}>
+            <Trans id="86dQmw" />
+          </FieldCaption>
           <StyledTextInput
             data-element-id="plugins-oauth-scope-input"
             placeholder="openid email profile"
@@ -208,14 +194,9 @@ export function PluginsOauthDocsLinkView({
           />
         </FieldLabel>
         <FieldLabel layout="block" spaceY="2">
-          <Text block>
-            <span className={FIELD_LABEL_CLASS}>
-              <Trans id="eF9mAH" />
-            </span>
-            <Text block mt="1" className={JoinClassNames(MUTED_TEXT_CLASS)}>
-              <Trans id="hFoJs-" />
-            </Text>
-          </Text>
+          <FieldCaption label={<Trans id="eF9mAH" />}>
+            <Trans id="hFoJs-" />
+          </FieldCaption>
           <StyledTextInput
             data-element-id="plugins-oauth-access-type-input"
             placeholder="offline"
@@ -225,14 +206,9 @@ export function PluginsOauthDocsLinkView({
           />
         </FieldLabel>
         <FieldLabel layout="block" spaceY="2">
-          <Text block>
-            <span className={FIELD_LABEL_CLASS}>
-              <Trans id="W9uQXX" />
-            </span>
-            <Text block mt="1" className={JoinClassNames(MUTED_TEXT_CLASS)}>
-              <Trans id="0xdQjs" />
-            </Text>
-          </Text>
+          <FieldCaption label={<Trans id="W9uQXX" />}>
+            <Trans id="0xdQjs" />
+          </FieldCaption>
           <StyledTextInput
             data-element-id="plugins-oauth-prompt-input"
             placeholder="consent"
@@ -250,7 +226,7 @@ export function PluginsOauthDocsLinkView({
           value4 !== oauthConfig?.authorizationURL ||
           value5 !== oauthConfig?.accessType ||
           value6 !== oauthConfig?.prompt)) ? (
-        <Stack layout="wrap" align="center" gap="2">
+        <WrappingRow align="center" gap="2">
           <ThemedButton
             data-element-id="plugins-oauth-save-button"
             onClick={() => {
@@ -294,7 +270,7 @@ export function PluginsOauthDocsLinkView({
               <Trans id="3EbjfR" />
             </span>
           </ThemedButton>
-        </Stack>
+        </WrappingRow>
       ) : null}
     </Stack>
   );

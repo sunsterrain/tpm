@@ -10,8 +10,8 @@ import { useLingui } from "@lingui/react";
 import { useIsFirstRender } from "../../ui/InteractionHooks.jsx";
 import { useRouter } from "next/router";
 import * as Lodash from "lodash";
-import { MountEffectHook } from "../../ui/MountEffectHook.jsx";
-import { chatComposerMountEffect } from "../ChatComposerHandlers/chatComposerMountEffect.jsx";
+import "../../ui/MountEffectHook.jsx";
+import "../ChatComposerHandlers/chatComposerMountEffect.jsx";
 export function useChatComposerIsDragActive({
   allowUserAPIKey,
   callback14,

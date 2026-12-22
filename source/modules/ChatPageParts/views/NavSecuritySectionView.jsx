@@ -1,5 +1,5 @@
 import { useHostedUser } from "../../account/HostedUserProvider.jsx";
-import { handleEnabled } from "../handleEnabled.jsx";
+import { useMfaVerificationStatus } from "../handleEnabled.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Button } from "../../components/ui/Button.jsx";
 import { joinClassNames } from "../../ChatUtilities.jsx";
@@ -17,7 +17,7 @@ export function NavSecuritySectionView({
       !hostConfig.allowGuests &&
       !!value &&
       value.externalUserID !== "anonymous",
-    handleEnabledResult = handleEnabled({
+    handleEnabledResult = useMfaVerificationStatus({
       enabled: managed,
     });
   return managed &&

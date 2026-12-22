@@ -1,4 +1,3 @@
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "../ChatUtilities.jsx";
 import { md5Hash, getMessageText, tryParseJson } from "../ChatUtilities.jsx";
 import {
   estimateTokenCountMemoized,
@@ -10,11 +9,9 @@ import {
   reserveContextHeadroom,
 } from "../chat/ContextWindowTruncation.jsx";
 import * as Lodash from "lodash";
-import { PublicNetworkAddressValidationApi as PublicNetworkAddressValidationApiImport } from "../state/PublicNetworkAddressValidation.jsx";
 import { fetchUrl } from "../state/PublicNetworkAddressValidation.jsx";
 import "./ClaudeRequestAdapter.jsx";
 import "./ModelImageMimeSupport.jsx";
-import "../chat/ContextWindowTruncation.jsx";
 import {
   formatSearchLabel,
   formatOpenLabel,
@@ -24,25 +21,19 @@ import { SYNCABLE_BLOCK_TYPES } from "../state/ApplicationConstants.jsx";
 import {
   handleBodyModelParameters,
   mergeByName,
+  resolveProviderTools,
 } from "./OpenAIChatCompletionsAdapter.jsx";
-import { UuidUtilitiesApi as UuidUtilitiesApiImport } from "../state/UuidUtilities.jsx";
-import { AttachmentContentBuildersApi as AttachmentContentBuildersApiImport } from "../attachments/AttachmentContentBuilders.jsx";
+import "../attachments/AttachmentContentBuilders.jsx";
 import "../attachments/AttachmentPromptFormatter.jsx";
-import { AttachmentTextExtractionApi as AttachmentTextExtractionApiImport } from "../attachments/AttachmentTextExtraction.jsx";
+import "../attachments/AttachmentTextExtraction.jsx";
 import {
   PROVIDER_TOOL_CALL_TYPE,
   PROVIDER_TOOL_IDS,
   PROVIDER_TOOL_CALL_RESULT_TYPE,
 } from "./ProviderToolConstants.jsx";
-import { resolveProviderTools } from "./OpenAIChatCompletionsAdapter.jsx";
-import { ProviderCatalogApi as ProviderCatalogApiImport } from "../ProviderCatalog.jsx";
+import "../ProviderCatalog.jsx";
 import { getCorsProxyPath } from "../state/RuntimeEnvironment.jsx";
-var ChatUtilitiesApi = ChatUtilitiesApiImport;
-var PublicNetworkAddressValidationApi = PublicNetworkAddressValidationApiImport;
 import "./GeminiRequestAdapterParts/handleGroundingMetadataTextContent.jsx";
-var UuidUtilitiesApi = UuidUtilitiesApiImport;
-var AttachmentContentBuildersApi = AttachmentContentBuildersApiImport;
-var AttachmentTextExtractionApi = AttachmentTextExtractionApiImport;
 import { handleMessagesCacheController } from "./GeminiRequestAdapterParts/handleMessagesCacheController.jsx";
 let parseResponsesApiOutput = (value) => {
   var reason;
@@ -785,7 +776,6 @@ async function requestOpenAIResponsesCompletion({
   };
 }
 import { handleEndpointRequestID } from "./GeminiRequestAdapterParts/handleEndpointRequestID.jsx";
-var ProviderCatalogApi = ProviderCatalogApiImport;
 let corsProxyPath = getCorsProxyPath();
 import { readOVERRIDEHOSTEDCOMPLETIONENDPOINT } from "./GeminiRequestAdapterParts/readOVERRIDEHOSTEDCOMPLETIONENDPOINT.jsx";
 export { requestGeminiCompletion } from "./GeminiRequestAdapterParts/helpers/requestGeminiCompletion.jsx";
@@ -803,14 +793,8 @@ export { reasoningEffortParamPaths } from "./GeminiRequestAdapterParts/data/reas
 export { reasoningEffortLevels } from "./GeminiRequestAdapterParts/data/reasoningEffortLevels.jsx";
 export { GeminiRequestAdapter } from "./GeminiRequestAdapterParts/views/GeminiRequestAdapter.jsx";
 export {
-  ChatUtilitiesApi,
-  AttachmentTextExtractionApi,
-  PublicNetworkAddressValidationApi,
-  AttachmentContentBuildersApi,
-  UuidUtilitiesApi,
   geminiNetworkErrorMessage,
   parseResponsesApiOutput,
-  ProviderCatalogApi,
   requestOpenAIResponsesCompletion,
   corsProxyPath,
 };

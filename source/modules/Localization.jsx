@@ -1,15 +1,13 @@
 import { i18n } from "@lingui/core";
 import SupportedLocaleCatalog from "./data/SupportedLocaleCatalog.jsx";
-import { isDevelopment } from "./state/RuntimeEnvironment.jsx";
-import { isOwnAppUrl } from "./state/RuntimeEnvironment.jsx";
+import { isDevelopment, isOwnAppUrl } from "./state/RuntimeEnvironment.jsx";
 import SiteLocaleAndPathUtilities from "./i18n/SiteLocaleAndPathUtilities.jsx";
-let LocalizationApi;
 let options = {
   dx: "de",
   lb: "de-LU",
 };
 let resolveLocaleAlias = (value) => options[value] || value || "en";
-async function helper(value) {
+async function loadLocale(value) {
   try {
     console.log("Load locale", value);
     if (SupportedLocaleCatalog.find((item) => item.locale === value)) {
@@ -136,18 +134,23 @@ async function helper(value) {
     console.error("Failed to load locale", value, error);
   }
 }
-LocalizationApi = {
-  f: helper,
-};
-let items = ["utm_source", "utm_medium", "utm_campaign"];
-let text = "first_";
-let callback = (items2) => items2.map((item) => text + item);
-let items3 = callback(items);
-let items4 = callback(["ref"]);
-let text2 = "tm_first_touch";
-let value3 = /^[A-Za-z0-9_.~+ -]{1,100}$/;
-let items5 = ["/", "/pricing", "/mobile", "/chatgptbot", "/docs", "/refund"];
-let items6 = [
+let UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign"];
+let FIRST_TOUCH_PREFIX = "first_";
+let withFirstTouchPrefix = (items2) =>
+  items2.map((item) => FIRST_TOUCH_PREFIX + item);
+let FIRST_TOUCH_UTM_KEYS = withFirstTouchPrefix(UTM_KEYS);
+let FIRST_TOUCH_REF_KEYS = withFirstTouchPrefix(["ref"]);
+let FIRST_TOUCH_STORAGE_KEY = "tm_first_touch";
+let ATTRIBUTION_VALUE_PATTERN = /^[A-Za-z0-9_.~+ -]{1,100}$/;
+let TRACKED_PATHS = [
+  "/",
+  "/pricing",
+  "/mobile",
+  "/chatgptbot",
+  "/docs",
+  "/refund",
+];
+let PATH_TEMPLATES = [
   {
     pattern: /^\/share\/[^/]+$/,
     template: "/share/:id",
@@ -169,19 +172,21 @@ let items6 = [
     template: "/r/:code",
   },
 ];
-let record = {
+let ATTRIBUTION_PATTERNS = {
   ...Object.fromEntries(
-    [...items, "ref", ...items3, ...items4].map((item) => [item, value3]),
+    [...UTM_KEYS, "ref", ...FIRST_TOUCH_UTM_KEYS, ...FIRST_TOUCH_REF_KEYS].map(
+      (item) => [item, ATTRIBUTION_VALUE_PATTERN],
+    ),
   ),
   landing_page: /^\/[A-Za-z0-9_.~+%:@\/-]{0,199}$/,
   landing_referrer: /^[A-Za-z0-9.-]{1,100}$/,
   landing_at: /^\d{4}-\d{2}-\d{2}$/,
 };
-let callback2 = (object) => {
+let sanitizeAttribution = (object) => {
   if (!(object !== null && typeof object == "object" && !Array.isArray(object)))
     return null;
   let record2 = {};
-  for (let [value, value2] of Object.entries(record)) {
+  for (let [value, value2] of Object.entries(ATTRIBUTION_PATTERNS)) {
     let text3 = object[value];
     if (typeof text3 != "string") continue;
     let trimmed = text3.trim();
@@ -189,95 +194,100 @@ let callback2 = (object) => {
   }
   return Object.keys(record2).length > 0 ? record2 : null;
 };
-let callback3 = (text3) => {
+let toTrackedPath = (text3) => {
   if (typeof text3 != "string" || !text3.startsWith("/")) return;
   let replaced = text3.split(/[?#]/)[0].replace(/(.)\/+$/, "$1"),
-    value = (0, SiteLocaleAndPathUtilities.removeSiteLocaleFromPath)(replaced);
+    value = SiteLocaleAndPathUtilities.removeSiteLocaleFromPath(replaced);
   if (
-    items5.includes(replaced) ||
-    (0, SiteLocaleAndPathUtilities.isLocalizedMarketingPath)(value)
+    TRACKED_PATHS.includes(replaced) ||
+    SiteLocaleAndPathUtilities.isLocalizedMarketingPath(value)
   )
     return replaced;
-  let found = items6.find(({ pattern }) => pattern.test(replaced));
+  let found = PATH_TEMPLATES.find(({ pattern }) => pattern.test(replaced));
   return found?.template || "/:other";
 };
-let callback4 = () => isOwnAppUrl(window.location.origin) || isDevelopment();
-let text4 = "tm_last_utm";
-let text5 = "tm_first_utm";
-let items4Entry = items4[0];
-let _ = ({ input, keys }) =>
+let isTrackedOrigin = () =>
+  isOwnAppUrl(window.location.origin) || isDevelopment();
+let LAST_UTM_STORAGE_KEY = "tm_last_utm";
+let FIRST_UTM_STORAGE_KEY = "tm_first_utm";
+let FIRST_TOUCH_REF_KEY = FIRST_TOUCH_REF_KEYS[0];
+let pickAttribution = ({ input, keys }) =>
   input === null || typeof input != "object" || Array.isArray(input)
     ? null
-    : callback2(Object.fromEntries(keys.map((key) => [key, input[key]])));
-let callback5 = ({ searchParams, keys }) =>
-  _({
+    : sanitizeAttribution(
+        Object.fromEntries(keys.map((key) => [key, input[key]])),
+      );
+let attributionFromSearchParams = ({ searchParams, keys }) =>
+  pickAttribution({
     input: Object.fromEntries(keys.map((key) => [key, searchParams.get(key)])),
     keys,
   });
-let callback6 = (value) => {
+let readStorage = (value) => {
   try {
     return window.localStorage.getItem(value);
   } catch {
     return null;
   }
 };
-let callback7 = ({ key: key2, value }) => {
+let writeStorage = ({ key: key2, value }) => {
   try {
     window.localStorage.setItem(key2, value);
   } catch {
     return;
   }
 };
-let callback8 = (value) => {
+let readStoredUtm = (value) => {
   try {
-    return _({
-      input: JSON.parse(callback6(value)),
-      keys: items,
+    return pickAttribution({
+      input: JSON.parse(readStorage(value)),
+      keys: UTM_KEYS,
     });
   } catch {
     return null;
   }
 };
-let callback9 = () => {
+let clearLegacyUtmKeys = () => {
   try {
-    items.forEach((item) => window.localStorage.removeItem(item));
+    UTM_KEYS.forEach((item) => window.localStorage.removeItem(item));
   } catch {
     return;
   }
 };
-let callback10 = (value) =>
-  _({
+let readStoredParam = (value) =>
+  pickAttribution({
     input: {
-      [value]: callback6(value),
+      [value]: readStorage(value),
     },
     keys: [value],
   })?.[value];
 let map = new Map();
 const getAttributionParams = () => {
   let value, value2;
-  if (!callback4()) return {};
+  if (!isTrackedOrigin()) return {};
   let uRLSearchParams = new URLSearchParams(window.location.search),
     value4 =
-      ((value = callback8(text4)),
-      ((value2 = _({
-        input: Object.fromEntries(items.map((item) => [item, callback6(item)])),
-        keys: items,
+      ((value = readStoredUtm(LAST_UTM_STORAGE_KEY)),
+      ((value2 = pickAttribution({
+        input: Object.fromEntries(
+          UTM_KEYS.map((item) => [item, readStorage(item)]),
+        ),
+        keys: UTM_KEYS,
       })) && JSON.stringify(value2) !== JSON.stringify(value)
         ? value2
         : value) ||
-        callback5({
+        attributionFromSearchParams({
           searchParams: uRLSearchParams,
-          keys: items,
+          keys: UTM_KEYS,
         })),
     callback10Result =
-      callback10("ref") ||
-      callback5({
+      readStoredParam("ref") ||
+      attributionFromSearchParams({
         searchParams: uRLSearchParams,
         keys: ["ref"],
       })?.ref,
-    callback10Result2 = callback10(items4Entry);
+    callback10Result2 = readStoredParam(FIRST_TOUCH_REF_KEY);
   return (
-    callback2({
+    sanitizeAttribution({
       ...value4,
       ...(callback10Result
         ? {
@@ -285,25 +295,26 @@ const getAttributionParams = () => {
           }
         : {}),
       ...Object.fromEntries(
-        Object.entries(callback8(text5) || {}).map(([value5, value6]) => [
-          text + value5,
-          value6,
-        ]),
+        Object.entries(readStoredUtm(FIRST_UTM_STORAGE_KEY) || {}).map(
+          ([value5, value6]) => [FIRST_TOUCH_PREFIX + value5, value6],
+        ),
       ),
       ...(callback10Result2
         ? {
-            [items4Entry]: callback10Result2,
+            [FIRST_TOUCH_REF_KEY]: callback10Result2,
           }
         : {}),
       ...(() => {
         try {
-          let parsed = JSON.parse(window.localStorage.getItem(text2));
+          let parsed = JSON.parse(
+            window.localStorage.getItem(FIRST_TOUCH_STORAGE_KEY),
+          );
           if (!parsed || typeof parsed != "object") return {};
           let date = new Date(parsed.ts),
             matches =
               typeof parsed.ts == "number" && !Number.isNaN(date.getTime());
           return {
-            landing_page: callback3(parsed.landingPath),
+            landing_page: toTrackedPath(parsed.landingPath),
             landing_referrer: parsed.referrerHost,
             ...(matches
               ? {
@@ -320,52 +331,52 @@ const getAttributionParams = () => {
 };
 const captureAttributionFromUrl = () => {
   var ref;
-  if (!callback4()) return null;
+  if (!isTrackedOrigin()) return null;
   let { search } = window.location;
   if (map.has(search)) return map.get(search);
   let uRLSearchParams = new URLSearchParams(search),
-    callback5Result = callback5({
+    callback5Result = attributionFromSearchParams({
       searchParams: uRLSearchParams,
-      keys: items,
+      keys: UTM_KEYS,
     }),
-    callback5Result2 = callback5({
+    callback5Result2 = attributionFromSearchParams({
       searchParams: uRLSearchParams,
       keys: ["ref"],
     });
   callback5Result &&
     ((value) => {
-      callback7({
-        key: text4,
+      writeStorage({
+        key: LAST_UTM_STORAGE_KEY,
         value: JSON.stringify(value),
       });
-      callback9();
+      clearLegacyUtmKeys();
       try {
         Object.entries(value).forEach(([value2, value4]) =>
           window.localStorage.setItem(value2, value4),
         );
       } catch {
-        callback9();
+        clearLegacyUtmKeys();
       }
-      callback6(text5) ||
-        callback7({
-          key: text5,
+      readStorage(FIRST_UTM_STORAGE_KEY) ||
+        writeStorage({
+          key: FIRST_UTM_STORAGE_KEY,
           value: JSON.stringify(value),
         });
     })(callback5Result);
   if (callback5Result2) {
-    callback7({
+    writeStorage({
       key: "ref",
       value: (ref = callback5Result2.ref),
     });
-    callback6(items4Entry) ||
-      callback7({
-        key: items4Entry,
+    readStorage(FIRST_TOUCH_REF_KEY) ||
+      writeStorage({
+        key: FIRST_TOUCH_REF_KEY,
         value: ref,
       });
   }
   (() => {
     try {
-      if (window.localStorage.getItem(text2)) return;
+      if (window.localStorage.getItem(FIRST_TOUCH_STORAGE_KEY)) return;
       let value = (() => {
         try {
           let hostname = window.document.referrer
@@ -379,9 +390,9 @@ const captureAttributionFromUrl = () => {
         }
       })();
       window.localStorage.setItem(
-        text2,
+        FIRST_TOUCH_STORAGE_KEY,
         JSON.stringify({
-          landingPath: callback3(window.location.pathname),
+          landingPath: toTrackedPath(window.location.pathname),
           ts: Date.now(),
           ...(value
             ? {
@@ -403,13 +414,13 @@ const captureAttributionFromUrl = () => {
       return;
     }
   })();
-  let callback2Result = callback2({
+  let callback2Result = sanitizeAttribution({
     ...callback5Result,
     ...callback5Result2,
   });
   map.set(search, callback2Result);
   return callback2Result;
 };
-export { LocalizationApi };
 export { resolveLocaleAlias };
 export { captureAttributionFromUrl, getAttributionParams };
+export { loadLocale };

@@ -3,30 +3,36 @@ import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import { McpConnectorDialog } from "./McpConnectorDialog.jsx";
 import { PluginOAuthAuthentication } from "./PluginOAuthAuthentication.jsx";
-import { PluginOAuthCredentialsForm } from "./PluginOAuthCredentialsForm.jsx";
-import { PluginOverview } from "./PluginOAuthCredentialsForm.jsx";
+import {
+  PluginOAuthCredentialsForm,
+  PluginOverview,
+  NameView,
+} from "./PluginOAuthCredentialsForm.jsx";
 import { PluginUserSettingsForm } from "./PluginUserSettingsForm.jsx";
-import { UserMcpConnectionsHook } from "./UserMcpConnectionsHook.jsx";
+import { useUserMcpConnections } from "./UserMcpConnectionsHook.jsx";
 import * as React from "react";
-import { NameView } from "./PluginOAuthCredentialsForm.jsx";
 import { getPluginFunctions } from "../ChatStorage.jsx";
 import { McpConnectorClient } from "./McpConnectorClient.jsx";
-import { LocalState } from "../LocalState.jsx";
-import { ToolboxSection6 as ToolboxSection6Import } from "../Toolbox.jsx";
+import { createPersistedState } from "../LocalState.jsx";
+import { TOOLBOX_PLUGIN } from "../Toolbox.jsx";
 import { getOAuthCallbackURL } from "../ChatUtilities.jsx";
 import { McpToolsList } from "./McpToolsList.jsx";
-import { McpConnectorSettings } from "./McpConnectorSettings.jsx";
-import { McpConnectorCredentialsForm } from "./McpConnectorSettings.jsx";
+import {
+  McpConnectorSettings,
+  McpConnectorCredentialsForm,
+} from "./McpConnectorSettings.jsx";
 import { PluginSettingTranslations } from "./PluginSettingTranslations.jsx";
 import RemarkBreaksRemarkBreaks from "remark-breaks";
 import RemarkGfmRemarkGfm from "remark-gfm";
 import { MathRenderer } from "../MathRenderer.jsx";
 import { SkillsSourceLinkView } from "../agents/SkillInstallationDialog.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
-var ToolboxSection6 = ToolboxSection6Import;
-let useEnabledPluginsMap = LocalState("useEnabledPluginsMap");
-let useUserPluginSettings = LocalState("useUserPluginSettings");
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
+let useEnabledPluginsMap = createPersistedState("useEnabledPluginsMap");
+let useUserPluginSettings = createPersistedState("useUserPluginSettings");
 let options = {
   toolbox_run_js: "JavaScript",
   toolbox_run_python: "Python",
@@ -53,7 +59,7 @@ let _ = {
 };
 function PluginDetailsAndSettings({ plugin }) {
   let { i18n } = useLingui(),
-    [items, callback] = UserMcpConnectionsHook(),
+    [items, callback] = useUserMcpConnections(),
     [userPluginSettings, setUserPluginSettings] = useUserPluginSettings({}),
     [enabledPluginsMap] = useEnabledPluginsMap({}),
     [text, setText] = React.useState("Overview"),
@@ -128,7 +134,7 @@ function PluginDetailsAndSettings({ plugin }) {
     ),
     found = tabList.find((item) => item.id === text) || tabList[0];
   return (
-    <Stack layout="column" fullHeight minHeightZero>
+    <Column fullHeight minHeightZero>
       <Stack noShrink>
         {plugin.mcpHttpPlugin ? (
           <McpConnectorDialog connectionID={plugin.id} />
@@ -147,19 +153,11 @@ function PluginDetailsAndSettings({ plugin }) {
             {plugin.overviewMarkdown ? (
               <PluginOverview plugin={plugin} />
             ) : plugin.mcpDetails?.generated ? (
-              <Text
-                as="p"
-                scale="sm"
-                tone="soft"
-                px="4"
-                py="10"
-                layout="center"
-              >
+              <Paragraph scale="sm" tone="soft" px="4" py="10" layout="center">
                 <Trans id="yZ96aI" />
-              </Text>
+              </Paragraph>
             ) : (
-              <Text
-                as="p"
+              <Paragraph
                 layout="row"
                 className="justify-center"
                 tone="soft"
@@ -167,7 +165,7 @@ function PluginDetailsAndSettings({ plugin }) {
                 italic
               >
                 <Trans id="LQLgsn" />
-              </Text>
+              </Paragraph>
             )}
           </div>
         ) : null}
@@ -227,31 +225,18 @@ function PluginDetailsAndSettings({ plugin }) {
               />
             </Stack>
             {items2.map((item) => (
-              <Stack
-                mt="2"
-                layout="row"
-                align="center"
-                justify="start"
-                gap="2"
-                key={item.id}
-              >
-                {plugin.uuid === ToolboxSection6.f.uuid && options[item.id] ? (
-                  <Stack
-                    layout="row"
-                    className="h-8 w-8"
-                    noShrink
-                    align="center"
-                    justify="center"
-                  >
+              <Row mt="2" justify="start" gap="2" key={item.id}>
+                {plugin.uuid === TOOLBOX_PLUGIN.uuid && options[item.id] ? (
+                  <CenteredRow className="h-8 w-8" noShrink>
                     <NameView name={options[item.id]} />
-                  </Stack>
+                  </CenteredRow>
                 ) : (
                   <McpConnectorSettings type={item.implementationType} />
                 )}
                 <Stack weight="medium" textSize="sm">
                   {item.name}
                 </Stack>
-              </Stack>
+              </Row>
             ))}
           </Stack>
         ) : null}
@@ -277,18 +262,18 @@ function PluginDetailsAndSettings({ plugin }) {
           </div>
         ) : null}
         {text === "Auth" ? (
-          <Stack layout="column" gap="4">
+          <Column gap="4">
             {plugin.authenticationType !== "AUTH_TYPE_OAUTH" ||
             plugin.isServerPlugin ? null : (
               <>
-                <Text as="p" scale="xs" tone="soft">
+                <Paragraph scale="xs" tone="soft">
                   <Trans
                     id="18Bc3l"
                     components={{
                       0: <b />,
                     }}
                   />
-                </Text>
+                </Paragraph>
                 <PluginOAuthCredentialsForm
                   getCallbackURL={getOAuthCallbackURL}
                   oauthCredentials={{
@@ -309,10 +294,10 @@ function PluginDetailsAndSettings({ plugin }) {
               </>
             )}
             <PluginOAuthAuthentication plugin={plugin} />
-          </Stack>
+          </Column>
         ) : null}
       </Stack>
-    </Stack>
+    </Column>
   );
 }
 let remarkPlugins = [RemarkGfmRemarkGfm, RemarkBreaksRemarkBreaks];
@@ -337,9 +322,9 @@ function PluginSkillInstructions({ plugin }) {
       </MathRenderer>
     </div>
   ) : (
-    <Text as="p" scale="sm" italic tone="soft" padding="4" layout="center">
+    <Paragraph scale="sm" italic tone="soft" padding="4" layout="center">
       <Trans id="TqX6uB" />
-    </Text>
+    </Paragraph>
   );
 }
 function PluginSkillOverview({ plugin }) {
@@ -350,30 +335,30 @@ function PluginSkillOverview({ plugin }) {
         {skill.description ? (
           <p className="whitespace-pre-wrap">{skill.description}</p>
         ) : (
-          <Text as="p" italic tone="soft">
+          <Paragraph italic tone="soft">
             <Trans id="nsi5FV" />
-          </Text>
+          </Paragraph>
         )}
       </div>
       {skill.compatibility || skill.sourceURL ? (
         <dl className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs text-slate-600 dark:text-slate-400">
           {skill.compatibility ? (
-            <Stack layout="row" gap="2" className="sm:col-span-2">
+            <Row gap="2" className="sm:col-span-2" align="none">
               <dt className="font-semibold">
                 <Trans id="Na6zmY" />
               </dt>
               <dd>{skill.compatibility}</dd>
-            </Stack>
+            </Row>
           ) : null}
           {skill.sourceURL ? (
-            <Stack layout="row" gap="2" className="sm:col-span-2" minZero>
+            <Row gap="2" className="sm:col-span-2" minZero align="none">
               <dt className="font-semibold shrink-0">
                 <Trans id="wdxz7K" />
               </dt>
               <dd className="min-w-0 flex-1">
                 <SkillsSourceLinkView sourceURL={skill.sourceURL} />
               </dd>
-            </Stack>
+            </Row>
           ) : null}
         </dl>
       ) : null}

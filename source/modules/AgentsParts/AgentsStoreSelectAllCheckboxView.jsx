@@ -13,7 +13,11 @@ import {
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
+import { ActionButton } from "../components/ui/ActionButton.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { Field } from "../components/ui/Field.jsx";
 import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
@@ -53,20 +57,8 @@ export function AgentsStoreSelectAllCheckboxView({ onSelected, installedIDs }) {
     <div>
       <div>
         {flag ? (
-          <Stack
-            layout="row"
-            align="center"
-            justify="between"
-            wrapItems
-            gap="4"
-          >
-            <Stack
-              layout="row"
-              align="center"
-              justify="center"
-              gap="4"
-              shrinkNone
-            >
+          <SplitRow wrapItems gap="4">
+            <CenteredRow gap="4" shrinkNone>
               <LabeledCheckbox
                 data-element-id="agents-store-select-all-checkbox"
                 checked={items4?.length === filtered.length}
@@ -80,7 +72,7 @@ export function AgentsStoreSelectAllCheckboxView({ onSelected, installedIDs }) {
                 })}
               />
               {items4.length ? (
-                <Button
+                <LinkButton
                   data-element-id="agents-store-clear-selection-button"
                   onClick={() => {
                     setItems4([]);
@@ -94,17 +86,11 @@ export function AgentsStoreSelectAllCheckboxView({ onSelected, installedIDs }) {
                       0: items4.length,
                     }}
                   />
-                </Button>
+                </LinkButton>
               ) : null}
-            </Stack>
-            <Stack
-              layout="row"
-              align="center"
-              justify="center"
-              gap="2"
-              className="whitespace-nowrap"
-            >
-              <Button
+            </CenteredRow>
+            <CenteredRow gap="2" className="whitespace-nowrap">
+              <ActionButton
                 data-element-id="agents-store-install-selected-button"
                 onClick={() => {
                   onSelected(items4);
@@ -113,12 +99,7 @@ export function AgentsStoreSelectAllCheckboxView({ onSelected, installedIDs }) {
                 }}
                 type="submit"
                 variant="success"
-                rounded="md"
-                weight="medium"
-                layout="inlineRow"
                 gap="2"
-                focusRing
-                scale="sm"
                 padding="cozy"
                 disabled={items4.length === 0}
               >
@@ -131,8 +112,8 @@ export function AgentsStoreSelectAllCheckboxView({ onSelected, installedIDs }) {
                     }}
                   />
                 </span>
-              </Button>
-              <Button
+              </ActionButton>
+              <ActionButton
                 data-element-id="agents-store-cancel-selection-button"
                 onClick={() => {
                   setItems4([]);
@@ -140,37 +121,20 @@ export function AgentsStoreSelectAllCheckboxView({ onSelected, installedIDs }) {
                 }}
                 type="submit"
                 variant="danger"
-                rounded="md"
-                weight="medium"
-                layout="inlineRow"
                 gap="2"
-                focusRing
-                scale="sm"
                 padding="cozy"
               >
                 <span>
                   <Trans id="OfhWJH" />
                 </span>
-              </Button>
-            </Stack>
-          </Stack>
+              </ActionButton>
+            </CenteredRow>
+          </SplitRow>
         ) : (
-          <Stack
-            layout="row"
-            align="center"
-            justify="between"
-            gap="2"
-            wrapItems
-          >
+          <SplitRow gap="2" wrapItems>
             {matches ? (
-              <Stack
-                layout="row"
-                align="center"
-                justify="center"
-                gap="4"
-                className="whitespace-nowrap"
-              >
-                <Button
+              <CenteredRow gap="4" className="whitespace-nowrap">
+                <LinkButton
                   data-element-id="agents-store-select-multiple-button"
                   onClick={() => setFlag(true)}
                   variant="linkAuto"
@@ -180,8 +144,8 @@ export function AgentsStoreSelectAllCheckboxView({ onSelected, installedIDs }) {
                 >
                   <ChecklistIcon className="w-4 h-4" />
                   <Trans id="pvt8IL" />
-                </Button>
-              </Stack>
+                </LinkButton>
+              </CenteredRow>
             ) : null}
             <Field
               data-element-id="agents-store-search-input"
@@ -197,7 +161,7 @@ export function AgentsStoreSelectAllCheckboxView({ onSelected, installedIDs }) {
               value={value}
               onChange={(event) => setValue(event.target.value)}
             />
-          </Stack>
+          </SplitRow>
         )}
         <ContainerBox overflow="auto" my="2">
           {value && items2.length === 0 ? (
@@ -229,20 +193,8 @@ export function AgentsStoreSelectAllCheckboxView({ onSelected, installedIDs }) {
                       className="rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-900/10 dark:hover:bg-white/20 group"
                       key={item2.id}
                     >
-                      <Stack
-                        layout="row"
-                        align="center"
-                        justify="between"
-                        overflow="hidden"
-                      >
-                        <Stack
-                          padding="4"
-                          layout="row"
-                          align="center"
-                          justify="start"
-                          gap="2"
-                          fullWidth
-                        >
+                      <SplitRow overflow="hidden">
+                        <Row padding="4" justify="start" gap="2" fullWidth>
                           <Stack shrinkNone>
                             <ResolvedImageAndCharacterAvatar
                               character={item2}
@@ -250,15 +202,9 @@ export function AgentsStoreSelectAllCheckboxView({ onSelected, installedIDs }) {
                             />
                           </Stack>
                           <Stack fullWidth>
-                            <Stack
-                              layout="row"
-                              align="center"
-                              justify="start"
-                              gap="1"
-                              wrapItems
-                            >
+                            <Row justify="start" gap="1" wrapItems>
                               <Stack weight="semibold">{item2.title}</Stack>
-                            </Stack>
+                            </Row>
                             <Stack
                               weight="normal"
                               textSize="xs"
@@ -268,18 +214,12 @@ export function AgentsStoreSelectAllCheckboxView({ onSelected, installedIDs }) {
                               {item2.description}
                             </Stack>
                           </Stack>
-                        </Stack>
+                        </Row>
                         <Stack padding="4">
                           {installedIDs.includes(item2.id) ? (
-                            <Stack
-                              layout="row"
-                              align="center"
-                              justify="center"
-                              gap="2"
-                              textSize="sm"
-                            >
+                            <CenteredRow gap="2" textSize="sm">
                               <CheckIcon className="text-green-500" />
-                            </Stack>
+                            </CenteredRow>
                           ) : flag ? (
                             <LabeledCheckbox
                               data-element-id="agents-store-agent-checkbox"
@@ -299,7 +239,7 @@ export function AgentsStoreSelectAllCheckboxView({ onSelected, installedIDs }) {
                               }}
                             />
                           ) : (
-                            <Button
+                            <ActionButton
                               data-element-id="agents-store-agent-install-button"
                               data-element-key={item2.id}
                               onClick={() => {
@@ -311,19 +251,14 @@ export function AgentsStoreSelectAllCheckboxView({ onSelected, installedIDs }) {
                                 id: "TKQ7K-",
                               })}
                               variant="success"
-                              rounded="md"
-                              weight="medium"
-                              layout="inlineRow"
                               gap="2"
-                              focusRing
-                              scale="sm"
                               padding="compact"
                             >
                               <PlusIcon />
-                            </Button>
+                            </ActionButton>
                           )}
                         </Stack>
-                      </Stack>
+                      </SplitRow>
                     </div>
                   ))}
                 </ResponsiveGrid>

@@ -16,7 +16,9 @@ import { useLingui, Trans } from "@lingui/react";
 import JsCookieJsCookie from "js-cookie";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { SmallSlateCaptionLight } from "../components/common/SmallSlateCaptionLight.jsx";
 import { MediumSlateParagraph } from "../components/common/MediumSlateParagraph.jsx";
 import { Text } from "../components/ui/Text.jsx";
@@ -114,23 +116,16 @@ export function CloudSyncStripeSubscriptionItemView({ subscription }) {
       setIsDisabled(false);
     };
   return (
-    <Stack
+    <Column
       data-element-id="cloud-sync-stripe-subscription-item"
       data-element-key={subscription.id}
       rounded="lg"
       bordered
       className="border-slate-200 dark:border-white/10 bg-white dark:bg-white/5"
       padding="4"
-      layout="column"
       gap="1"
     >
-      <Stack
-        layout="row"
-        className="flex-row"
-        align="start"
-        justify="between"
-        gap="3"
-      >
+      <SplitRow className="flex-row" align="start" gap="3">
         <Stack
           textSize="sm"
           weight="medium"
@@ -158,7 +153,7 @@ export function CloudSyncStripeSubscriptionItemView({ subscription }) {
             </div>
           )}
         </Stack>
-        <Button
+        <LinkButton
           data-element-id="cloud-sync-stripe-subscription-manage-billing-button"
           type="button"
           onClick={handleClick}
@@ -176,8 +171,8 @@ export function CloudSyncStripeSubscriptionItemView({ subscription }) {
           <span>
             <Trans id="2Eoi_a" />
           </span>
-        </Button>
-      </Stack>
+        </LinkButton>
+      </SplitRow>
       {!matches && dataEntry ? (
         <SmallSlateCaptionLight>
           <Trans id="a7u1N9" />
@@ -191,20 +186,17 @@ export function CloudSyncStripeSubscriptionItemView({ subscription }) {
         </SmallSlateCaptionLight>
       ) : null}
       {matches ? (
-        <Stack
+        <Column
           textSize="xs"
           className="text-slate-600 dark:text-slate-300"
-          layout="column"
           gap="1"
         >
           <MediumSlateParagraph>
             <Trans id="GuBBqJ" />
           </MediumSlateParagraph>
           {data.map((item, index) => (
-            <Stack
-              layout="row"
+            <SplitRow
               align="start"
-              justify="between"
               gap="2"
               className="ps-2"
               key={item.id || index}
@@ -219,12 +211,9 @@ export function CloudSyncStripeSubscriptionItemView({ subscription }) {
                   getSubscriptionItemCurrency(item) || subscriptionItemCurrency,
                 )}
               </Text>
-            </Stack>
+            </SplitRow>
           ))}
-          <Stack
-            layout="row"
-            align="center"
-            justify="between"
+          <SplitRow
             gap="2"
             pt="1"
             borderTop
@@ -239,8 +228,8 @@ export function CloudSyncStripeSubscriptionItemView({ subscription }) {
               {formatStripeAmount(total, subscriptionItemCurrency)}
               {handleI18nIntervalResult}
             </span>
-          </Stack>
-        </Stack>
+          </SplitRow>
+        </Column>
       ) : null}
       {matches2 && NumberResult ? (
         <SmallSlateCaptionLight>
@@ -259,6 +248,6 @@ export function CloudSyncStripeSubscriptionItemView({ subscription }) {
           {text}
         </Stack>
       ) : null}
-    </Stack>
+    </Column>
   );
 }

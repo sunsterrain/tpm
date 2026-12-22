@@ -1,7 +1,7 @@
 import * as React from "react";
 import { RefreshIcon } from "../../ChatStorage.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { Text } from "../../components/ui/Text.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { Trans } from "@lingui/react";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
@@ -16,9 +16,9 @@ export function NewVersionAlertView({ children }) {
         <RefreshIcon className="h-4 w-4" aria-hidden="true" />
       </span>
       <Stack minZero grow>
-        <Text as="p" scale="sm" weight="semibold" tone="strong">
+        <Paragraph scale="sm" weight="semibold" tone="strong">
           <Trans id="XXMPw3" />
-        </Text>
+        </Paragraph>
         {children}
       </Stack>
       <ThemedButton

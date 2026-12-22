@@ -1,10 +1,10 @@
 import * as React from "react";
-import { MountEffectHook } from "../../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../../ui/MountEffectHook.jsx";
 import { SearchInput } from "../../ui/SearchInput.jsx";
 import { i18n } from "@lingui/core";
 export function ModelPickerSearchInputView({ value, onChange }) {
   let ref = React.useRef(null);
-  MountEffectHook(() => {
+  useMountEffect(() => {
     let setTimeoutResult = setTimeout(() => {
       ref.current.focus();
     }, 100);

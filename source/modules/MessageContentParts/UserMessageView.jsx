@@ -6,7 +6,7 @@ import {
   ATTACHMENT_REF_TYPE,
 } from "../chat/AttachmentReferenceResolver.jsx";
 import { useAttachmentViewer } from "../chat/AttachmentAndImageViewer.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
 export function UserMessageView({ content, isEditting, fontSize }) {
   let { attachmentRegistry } = useAttachmentViewer(),
     items = Array.isArray(content)
@@ -23,17 +23,9 @@ export function UserMessageView({ content, isEditting, fontSize }) {
       ? content.find((item) => item.type === "text")?.text
       : content.trim() || "";
   return (
-    <Stack layout="column" align="start" fullWidth className="min-h-8">
+    <Column align="start" fullWidth className="min-h-8">
       {items.length ? (
-        <Stack
-          layout="column"
-          align="start"
-          justify="start"
-          gap="2"
-          fullWidth
-          mb="2"
-          mt="1"
-        >
+        <Column align="start" justify="start" gap="2" fullWidth mb="2" mt="1">
           {items.map((item, index) => (
             <BlockAllowPreviewView
               block={item}
@@ -41,7 +33,7 @@ export function UserMessageView({ content, isEditting, fontSize }) {
               key={item.id || index}
             />
           ))}
-        </Stack>
+        </Column>
       ) : null}
       {text ? (
         <div
@@ -65,6 +57,6 @@ export function UserMessageView({ content, isEditting, fontSize }) {
           <div>{text}</div>
         </div>
       ) : null}
-    </Stack>
+    </Column>
   );
 }

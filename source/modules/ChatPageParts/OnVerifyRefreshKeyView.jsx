@@ -3,7 +3,7 @@ import { NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY } from "../ChatPag
 import { Trans } from "@lingui/react";
 import * as NextScript from "next/script";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { ErrorMessage } from "../components/ui/ErrorMessage.jsx";
 export function OnVerifyRefreshKeyView({ onVerify, refreshKey = 0 }) {
   let divRef = React.useRef(null),
     [flag, setFlag] = React.useState(false),
@@ -66,14 +66,14 @@ export function OnVerifyRefreshKeyView({ onVerify, refreshKey = 0 }) {
       />
       <div ref={divRef} />
       {text ? (
-        <Text as="p" role="alert" mt="2" scale="sm" tone="error">
+        <ErrorMessage role="alert" mt="2">
           {text === "load" ? <Trans id="cPEOrV" /> : <Trans id="22Z-iM" />}
-        </Text>
+        </ErrorMessage>
       ) : null}
     </Stack>
   ) : (
-    <Text as="p" role="alert" scale="sm" tone="error">
+    <ErrorMessage role="alert">
       <Trans id="jzSaYE" />
-    </Text>
+    </ErrorMessage>
   );
 }

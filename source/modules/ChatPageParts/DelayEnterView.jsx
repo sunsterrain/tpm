@@ -1,4 +1,4 @@
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import * as React from "react";
 import { Transition } from "@headlessui/react";
 export function DelayEnterView({
@@ -14,7 +14,7 @@ export function DelayEnterView({
   children,
 }) {
   let [show, setShow] = React.useState(false);
-  MountEffectHook(() => {
+  useMountEffect(() => {
     setTimeout(() => {
       setShow(true);
     }, delay);

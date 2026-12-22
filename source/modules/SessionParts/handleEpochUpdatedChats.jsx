@@ -1,12 +1,13 @@
-import { ChatStorageSection5, getChatId } from "../Session.jsx";
-import { chatStorage } from "../ChatStorage.jsx";
+import { getChatId } from "../Session.jsx";
 import {
+  chatStorage,
+  isValidSyncEpoch,
   MAX_CHATS_PER_DELTA_UPLOAD,
   isRevisionDerivedFrom,
   hashMessages,
 } from "../ChatStorage.jsx";
-export const handleEpochUpdatedChats = async ({ epoch, updatedChats }) => {
-  if (!(0, ChatStorageSection5.O)(epoch) || !updatedChats?.length) return;
+const saveSyncBases = async ({ epoch, updatedChats }) => {
+  if (!isValidSyncEpoch(epoch) || !updatedChats?.length) return;
   let matches = updatedChats.length <= MAX_CHATS_PER_DELTA_UPLOAD,
     options = {},
     items = [];
@@ -32,3 +33,4 @@ export const handleEpochUpdatedChats = async ({ epoch, updatedChats }) => {
     console.error("Failed to save the downloaded chats sync bases", error);
   }
 };
+export { saveSyncBases };

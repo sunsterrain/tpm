@@ -20,16 +20,16 @@ import {
   useSyncInitiatedOnDevice,
   useSentFirstMessage2,
 } from "../../ChatPage.jsx";
-import { ProviderSettingsHook } from "../../providers/ProviderSettingsHook.jsx";
+import { useProviders } from "../../providers/ProviderSettingsHook.jsx";
 import { useGenerator } from "../../ModelResponse.jsx";
-import { InstalledModelsHook } from "../../providers/InstalledModelsHook.jsx";
-import { ScreenWakeLockAndIcon } from "../../state/ScreenWakeLockAndIcon.jsx";
+import { useInstalledModels } from "../../providers/InstalledModelsHook.jsx";
+import { useScreenWakeLock } from "../../state/ScreenWakeLockAndIcon.jsx";
 import { useSession, useUserMemories } from "../../Session.jsx";
 import { useRouter } from "next/router";
-import { chatWorkspaceHandler } from "../ChatWorkspaceHandlers/chatWorkspaceHandler.jsx";
-import { Theme } from "../../Theme.jsx";
+import { useExitIntent } from "use-exit-intent";
+import { useTheme } from "../../Theme.jsx";
 import { useHostedUser } from "../../account/HostedUserProvider.jsx";
-import { UserCharactersHook } from "../../agents/UserCharactersHook.jsx";
+import { useUserCharacters } from "../../agents/UserCharactersHook.jsx";
 import { useChatWorkspaceHandleNewChatRequestedResult } from "./useChatWorkspaceHandleNewChatRequestedResult.jsx";
 import { useChatWorkspacePart } from "./useChatWorkspacePart.jsx";
 import { useChatWorkspaceHandleExportChats } from "./useChatWorkspaceHandleExportChats.jsx";
@@ -44,9 +44,9 @@ export function useChatWorkspaceHandleNewChatRequestedResultResult() {
       : chatStoreRef.current;
   let requiresManagedProvider =
     serverHostConfig.managed && !serverHostConfig.allowUserAPIKey;
-  let { hasValidActiveProvider } = ProviderSettingsHook();
+  let { hasValidActiveProvider } = useProviders();
   let { createGenerator } = useGenerator();
-  let { getModelInfo } = InstalledModelsHook();
+  let { getModelInfo } = useInstalledModels();
   let [flag, setFlag] = React.useState(false);
   let [text, setText] = React.useState("");
   let [lastOpenedChatID, setLastOpenedChatID] = useLastOpenedChatID();
@@ -81,7 +81,7 @@ export function useChatWorkspaceHandleNewChatRequestedResultResult() {
   let [flag8, setFlag8] = React.useState(false);
   let [flag9, setFlag9] = React.useState(false);
   let [globalLoading, setGlobalLoading] = React.useState({});
-  ScreenWakeLockAndIcon(Object.keys(globalLoading).length > 0);
+  useScreenWakeLock(Object.keys(globalLoading).length > 0);
   let [flag10, setFlag10] = React.useState(false);
   let [flag11, setFlag11] = React.useState(false);
   let { scheduleSync, syncEventRef, syncDetails, syncStats } = useSession();
@@ -107,9 +107,8 @@ export function useChatWorkspaceHandleNewChatRequestedResultResult() {
   let query = list.query;
   let [data2, setData2] = React.useState(null);
   let [flag15, setFlag15] = React.useState(false);
-  let { registerHandler, unsubscribe } = ((...args) =>
-    chatWorkspaceHandler(...args))();
-  let { isDarkMode, setThemeMode } = Theme("system");
+  let { registerHandler, unsubscribe } = useExitIntent();
+  let { isDarkMode, setThemeMode } = useTheme("system");
   let {
     user,
     loadUser,
@@ -155,7 +154,7 @@ export function useChatWorkspaceHandleNewChatRequestedResultResult() {
   let isOpen3 = isMissing && !!cloudTokenPayload?.user && !value9 && !flag24;
   let [text3, setText3] = React.useState("");
   let [character, setCharacter] = React.useState(null);
-  let [value10] = UserCharactersHook(null);
+  let [value10] = useUserCharacters(null);
   let items2 = React.useMemo(
     () => hostConfig.systemCharacters || [],
     [hostConfig.systemCharacters],

@@ -9,8 +9,15 @@ import { PlusIcon } from "../../ChatStorage.jsx";
 import { Trans } from "@lingui/react";
 import "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { Row } from "../../components/ui/Row.jsx";
+import { SplitRow } from "../../components/ui/SplitRow.jsx";
+import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
 import { Button } from "../../components/ui/Button.jsx";
+import { LinkButton } from "../../components/ui/LinkButton.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { Heading } from "../../components/ui/Heading.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { TextLink } from "../../components/ui/TextLink.jsx";
 import { GrayBodyBlock } from "../../components/common/GrayBodyBlock.jsx";
@@ -31,17 +38,15 @@ export function McpsStoreDetailBreadcrumbButton({
   _,
 }) {
   return (
-    <Stack layout="column" fullHeight minHeightZero>
-      <Stack
-        layout="row"
-        align="center"
+    <Column fullHeight minHeightZero>
+      <Row
         gap="2"
         noShrink
         textSize="base"
         pb="4"
         className={JoinClassNames(headerLeading ? "pt-4" : "")}
       >
-        <Button
+        <LinkButton
           data-element-id="mcps-store-detail-breadcrumb-button"
           onClick={() => {
             callback(null);
@@ -51,22 +56,15 @@ export function McpsStoreDetailBreadcrumbButton({
           variant="linkMuted"
         >
           <Trans id="-45XiS" />
-        </Button>
+        </LinkButton>
         <Text tone="body">/</Text>
-        <Text as="p" tone="strong" weight="semibold">
+        <Paragraph tone="strong" weight="semibold">
           {value.name}
-        </Text>
-      </Stack>
+        </Paragraph>
+      </Row>
       <Stack grow overflow="yAuto" minHeightZero scrollbar mb="8">
-        <Stack
-          layout="row"
-          align="start"
-          justify="between"
-          gap="4"
-          mb="6"
-          wrapItems
-        >
-          <Stack layout="row" align="start" gap="3" grow>
+        <SplitRow align="start" gap="4" mb="6" wrapItems>
+          <Row align="start" gap="3" grow>
             {getPluginIconUrl(value) ? (
               <img
                 src={getPluginIconUrl(value)}
@@ -78,14 +76,14 @@ export function McpsStoreDetailBreadcrumbButton({
               />
             ) : null}
             <Stack grow>
-              <Text as="h3" scale="xl" weight="semibold" mb="1">
+              <Heading level={3} scale="xl" weight="semibold" mb="1">
                 {value.name}
-              </Text>
+              </Heading>
               <p className="text-gray-600 dark:text-gray-400">
                 {value.oneLiner}
               </p>
             </Stack>
-          </Stack>
+          </Row>
           <ThemedButton
             data-element-id="mcps-store-detail-install-button"
             onClick={() => F10(value)}
@@ -100,7 +98,7 @@ export function McpsStoreDetailBreadcrumbButton({
             )}
             <Trans id="TKQ7K-" />
           </ThemedButton>
-        </Stack>
+        </SplitRow>
         <hr className="my-6" />
         <ResponsiveGrid
           columns={{
@@ -112,9 +110,9 @@ export function McpsStoreDetailBreadcrumbButton({
         >
           <Stack space="4">
             <div>
-              <Text as="h4" weight="semibold" mb="2">
+              <Heading level={4} weight="semibold" mb="2">
                 <Trans id="Nu4oKW" />
-              </Text>
+              </Heading>
               <p className="text-gray-700 dark:text-gray-300">
                 {value.description}
               </p>
@@ -124,12 +122,11 @@ export function McpsStoreDetailBreadcrumbButton({
             value.support ||
             value.privacyPolicy ? (
               <div>
-                <Text as="h4" weight="semibold" mb="1">
+                <Heading level={4} weight="semibold" mb="1">
                   <Trans id="NCIYDF" />
-                </Text>
-                <Stack
+                </Heading>
+                <WrappingRow
                   className="text-gray-700 dark:text-gray-300"
-                  layout="wrap"
                   align="center"
                   gap="2"
                 >
@@ -199,7 +196,7 @@ export function McpsStoreDetailBreadcrumbButton({
                       <Trans id="LcET2C" />
                     </TextLink>
                   ) : null}
-                </Stack>
+                </WrappingRow>
               </div>
             ) : null}
             <p className="px-3 py-2 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700 rounded-md text-amber-800 dark:text-amber-300 text-sm font-medium">
@@ -240,8 +237,7 @@ export function McpsStoreDetailBreadcrumbButton({
                     borderTop
                     className="border-red-200 dark:border-red-600"
                   >
-                    <Text
-                      as="p"
+                    <Paragraph
                       className="text-red-800 dark:text-red-300"
                       scale="sm"
                       weight="medium"
@@ -253,24 +249,23 @@ export function McpsStoreDetailBreadcrumbButton({
                           connectorName: name,
                         }}
                       />
-                    </Text>
+                    </Paragraph>
                     {oauthCallbackURL ? (
                       <Stack mb="3">
-                        <Text
-                          as="p"
+                        <Paragraph
                           className="text-red-800 dark:text-red-300"
                           scale="sm"
                           weight="medium"
                           mb="1"
                         >
                           <Trans id="xYbbJs" />
-                        </Text>
-                        <Stack layout="row" align="center" gap="2">
+                        </Paragraph>
+                        <Row gap="2">
                           <code className="flex-1 px-2 py-1 bg-white dark:bg-gray-800 border border-red-200 dark:border-red-600 rounded text-xs text-red-900 dark:text-red-100 break-all">
                             {oauthCallbackURL}
                           </code>
                           <CopyContentButton content={oauthCallbackURL} />
-                        </Stack>
+                        </Row>
                       </Stack>
                     ) : null}
                     {value.documentation ||
@@ -285,7 +280,7 @@ export function McpsStoreDetailBreadcrumbButton({
                             }}
                           />{" "}
                         </Text>
-                        <Stack layout="wrap" align="center" gap="2" mt="1">
+                        <WrappingRow align="center" gap="2" mt="1">
                           {value.documentation ? (
                             <>
                               <TextLink
@@ -339,7 +334,7 @@ export function McpsStoreDetailBreadcrumbButton({
                                 })}
                             </TextLink>
                           ) : null}
-                        </Stack>
+                        </WrappingRow>
                       </div>
                     ) : null}
                   </Stack>
@@ -350,9 +345,9 @@ export function McpsStoreDetailBreadcrumbButton({
           <Stack space="4">
             {value.url ? (
               <div>
-                <Text as="h4" weight="semibold" mb="1">
+                <Heading level={4} weight="semibold" mb="1">
                   <Trans id="drkIWs" />
-                </Text>
+                </Heading>
                 <GrayBodyBlock>
                   <TextLink
                     data-element-id="mcps-store-detail-url-link"
@@ -369,15 +364,15 @@ export function McpsStoreDetailBreadcrumbButton({
             ) : null}
             {value.toolNames && value.toolNames.length > 0 ? (
               <div>
-                <Text as="h4" weight="semibold" mb="2">
+                <Heading level={4} weight="semibold" mb="2">
                   <Trans
                     id="zBszy4"
                     values={{
                       toolCount: value3,
                     }}
                   />
-                </Text>
-                <Stack layout="wrap" gap="2">
+                </Heading>
+                <WrappingRow gap="2">
                   {(_ ? value.toolNames : value.toolNames.slice(0, 20)).map(
                     (item) => (
                       <Text
@@ -405,12 +400,12 @@ export function McpsStoreDetailBreadcrumbButton({
                       />
                     </button>
                   )}
-                </Stack>
+                </WrappingRow>
               </div>
             ) : null}
           </Stack>
         </ResponsiveGrid>
       </Stack>
-    </Stack>
+    </Column>
   );
 }

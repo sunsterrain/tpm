@@ -1,7 +1,6 @@
 import "react/jsx-runtime";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
-let LoadingSpinnerApi;
 export function LoadingSpinner(props) {
   return (
     <SvgIcon
@@ -28,7 +27,3 @@ export function LoadingSpinner(props) {
     </SvgIcon>
   );
 }
-LoadingSpinnerApi = {
-  f: LoadingSpinner,
-};
-export { LoadingSpinnerApi };

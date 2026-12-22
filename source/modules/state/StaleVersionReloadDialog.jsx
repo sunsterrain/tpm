@@ -13,6 +13,7 @@ import {
   ChatGenerationEvents__,
 } from "../chat/ChatGenerationEvents.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
 import { Text } from "../components/ui/Text.jsx";
 let StaleVersionReloadDialogApi;
 let callback = (text) =>
@@ -277,7 +278,7 @@ function StaleVersionReloadDialog() {
           </Text>
         </Description>
       </Stack>
-      <Stack layout="column">
+      <Column>
         <ThemedButton
           ref={ref3}
           data-element-id="stale-version-reload-button"
@@ -293,7 +294,7 @@ function StaleVersionReloadDialog() {
           ) : null}
           {flag2 ? <Trans id="zfx4nP" /> : <Trans id="tF5Smn" />}
         </ThemedButton>
-      </Stack>
+      </Column>
     </AppDialog>
   );
 }

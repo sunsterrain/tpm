@@ -19,8 +19,14 @@ import { formatDistanceToNow } from "date-fns";
 import "react/jsx-runtime";
 import * as React from "react";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
+import { Row } from "../../components/ui/Row.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { InlineRow } from "../../components/ui/InlineRow.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
+import { ScreenReaderText } from "../../components/ui/ScreenReaderText.jsx";
 import { Button } from "../../components/ui/Button.jsx";
+import { IconButton } from "../../components/ui/IconButton.jsx";
 import { GreenStatusDot } from "../../components/common/GreenStatusDot.jsx";
 import { GrayStatusDot } from "../../components/common/GrayStatusDot.jsx";
 import { InlineMono } from "../../components/common/InlineMono.jsx";
@@ -51,11 +57,8 @@ export function AgentHeader({
         "bg-white dark:bg-black fixed sm:sticky z-10 flex w-full items-center justify-between gap-5 border-b dark:border-zinc-700 px-5 py-3",
       )}
     >
-      <Stack layout="row" align="center" gap="2">
-        <Stack
-          layout="row"
-          align="center"
-          justify="center"
+      <Row gap="2">
+        <CenteredRow
           rounded="md"
           bordered
           className={joinClassNames(
@@ -75,14 +78,12 @@ export function AgentHeader({
           ) : (
             <AgentsView3 />
           )}
-        </Stack>
+        </CenteredRow>
         <div>
-          <Stack
+          <Row
             truncate
             className="max-w-[130px] sm:max-w-sm lg:max-w-md"
             fullWidth
-            layout="row"
-            align="center"
             gap="1"
             weight="medium"
             extraClassName="dark:text-white"
@@ -94,7 +95,7 @@ export function AgentHeader({
                   id: "ObO4w4",
                 })}
             </Text>
-            <Button
+            <IconButton
               data-element-id="agents-editor-pin-button"
               onClick={() => ty2(!tj2)}
               data-tooltip-id="global"
@@ -121,10 +122,9 @@ export function AgentHeader({
               ) : (
                 <PinOutlineIcon className="text-gray-400 h-4 w-4" />
               )}
-            </Button>
-          </Stack>
-          <Text
-            layout="row"
+            </IconButton>
+          </Row>
+          <InlineRow
             gap="1"
             scale="xs"
             className="text-gray-600 dark:text-gray-400"
@@ -140,20 +140,20 @@ export function AgentHeader({
                 <Trans id="eneWvv" />
               </>
             )}
-          </Text>
+          </InlineRow>
         </div>
-      </Stack>
+      </Row>
       <div>
-        <Stack layout="row" gap="2">
+        <Row gap="2" align="none">
           {showUpdateHistory && historyVersions?.length > 0 ? (
             <Menu as={React.Fragment}>
               <MenuButton
                 data-element-id="agents-editor-history-button"
                 className="flex justify-center items-center rounded-md bg-white p-2.5 text-gray-400 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-10"
               >
-                <Text srOnly>
+                <ScreenReaderText>
                   <Trans id="9isz8N" />
-                </Text>
+                </ScreenReaderText>
                 <ReactIconsLargeSolidPack__ className="w-4 h-4 text-gray-400" />
               </MenuButton>
               <Transition
@@ -223,7 +223,7 @@ export function AgentHeader({
                               <span className="font-mono text-xs text-gray-400 dark:text-zinc-500 w-4 text-end">
                                 {amount}.
                               </span>
-                              <Text as="p" className="grow" minZero>
+                              <Paragraph className="grow" minZero>
                                 {historyVersion.userName ? (
                                   <>
                                     <span className="font-medium text-gray-800 dark:text-gray-200 break-words">
@@ -269,14 +269,8 @@ export function AgentHeader({
                                     <Trans id="6vpaH4" />
                                   </Text>
                                 )}
-                              </Text>
-                              <Stack
-                                layout="row"
-                                align="center"
-                                gap="2"
-                                className="ps-10 sm:ps-6"
-                                noShrink
-                              >
+                              </Paragraph>
+                              <Row gap="2" className="ps-10 sm:ps-6" noShrink>
                                 <Text scale="xs" nowrap>
                                   {formatDistanceToNow(
                                     new Date(historyVersion.createdAt),
@@ -288,7 +282,7 @@ export function AgentHeader({
                                 {onSelectHistoryVersion && (
                                   <ReactIconsLargeSolidPack__ className="w-3 h-3 text-gray-400" />
                                 )}
-                              </Stack>
+                              </Row>
                             </Button>
                           </MenuItem>
                         );
@@ -336,7 +330,7 @@ export function AgentHeader({
             </Text>
             <CloseIcon className="block sm:hidden h-5 w-5 shrink-0" />
           </ThemedButton>
-        </Stack>
+        </Row>
       </div>
     </div>
   );

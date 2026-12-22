@@ -13,11 +13,11 @@ import "./icons/StackedDocumentsIcon.jsx";
 import "./icons/ShuffleIcon.jsx";
 import "./icons/TrashIcon.jsx";
 import "./i18n/DateTimeFormatting.jsx";
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "./ChatUtilities.jsx";
+import "./ChatUtilities.jsx";
 import "./attachments/LocalizedFileSizeFormatter.jsx";
 import { resolveLocaleAlias } from "./Localization.jsx";
 import "./account/CloudLoginForm.jsx";
-import { ChatRuntimeContextApi as ChatRuntimeContextApiImport } from "./chat/ChatRuntimeContext.jsx";
+import "./chat/ChatRuntimeContext.jsx";
 import "./account/HostedUserProvider.jsx";
 import "js-cookie";
 import "react";
@@ -33,7 +33,7 @@ import "./icons/DownloadIcon.jsx";
 import "./icons/CloseIcon.jsx";
 import "./attachments/AttachmentBlobUrlHook.jsx";
 import "./ui/ConfirmationButton.jsx";
-import { LoadingSpinnerApi as LoadingSpinnerApiImport } from "./icons/LoadingSpinner.jsx";
+import "./icons/LoadingSpinner.jsx";
 import "@sentry/browser";
 import "./i18n/ApiErrorTranslations.jsx";
 import "./icons/MoreVerticalIcon.jsx";
@@ -48,7 +48,7 @@ import {
   CLOUD_STORAGE_5GB_PRODUCT_IDS,
 } from "./state/ApplicationConstants.jsx";
 import "./ui/ThemedButton.jsx";
-import { LocalState } from "./LocalState.jsx";
+import { createPersistedState } from "./LocalState.jsx";
 import "./i18n/AccountLocaleAndAuthIcons.jsx";
 import { GenIcon } from "react-icons";
 import "./icons/RadialSpinnerIcon.jsx";
@@ -57,8 +57,8 @@ import {
   roundToBillions,
   UsageLimitUtilities_w,
 } from "./providers/UsageLimitUtilities.jsx";
-import { ChatStorageSection2 as ChatStorageSection2Import } from "./ChatStorage.jsx";
-import { uuidv4 } from "./state/UuidUtilities.jsx";
+import { IS_SELF_HOSTED_BUILD } from "./ChatStorage.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { getTrackingApiOrigin } from "./state/RuntimeEnvironment.jsx";
 function StorageBreakdownLimitUsageBytesView({
   storageBreakdown,
@@ -220,7 +220,6 @@ function WarningTriangleIcon({
     </SvgIcon>
   );
 }
-var ChatUtilitiesApi = ChatUtilitiesApiImport;
 let options = {
   day: {
     id: "jhzPKy",
@@ -313,7 +312,6 @@ function resolveI18nLocale(value) {
   return resolveLocaleAlias(value.locale);
 }
 import "./AccountParts/CloudSyncSettings.jsx";
-var ChatRuntimeContextApi = ChatRuntimeContextApiImport;
 function DoubleChevronLeftIcon({
   className = "",
   mirrorInRtl = true,
@@ -391,7 +389,6 @@ let FillSecondaryfillView = function ({
     </SvgIcon>
   );
 };
-var LoadingSpinnerApi = LoadingSpinnerApiImport;
 let messageFWsBTs = {
   id: "fWsBTs",
 };
@@ -521,8 +518,12 @@ let messageFWsBTs5 = {
   id: "fWsBTs",
 };
 import "./AccountParts/DeleteCloudSyncAccountDialogView.jsx";
-let useSyncSettingsEnabledMap = LocalState("useSyncSettingsEnabledMap");
-let useSyncSettingsEnabledMapOpen = LocalState("useSyncSettingsEnabledMapOpen");
+let useSyncSettingsEnabledMap = createPersistedState(
+  "useSyncSettingsEnabledMap",
+);
+let useSyncSettingsEnabledMapOpen = createPersistedState(
+  "useSyncSettingsEnabledMapOpen",
+);
 let syncOptionSections = [
   {
     id: "chats",
@@ -760,7 +761,6 @@ function callback2() {
 function callback3() {
   return callback2() === "production";
 }
-var ChatStorageSection2 = ChatStorageSection2Import;
 let record = {
   "show-landing-page": "a0",
   "show-pricing-page": "a1",
@@ -884,7 +884,7 @@ if (typeof window !== "undefined") {
   });
 }
 let trackVercelEvent = (value, value2) => {
-  if (!ChatStorageSection2.f) {
+  if (!IS_SELF_HOSTED_BUILD) {
     !(function (value4, value5) {
       var va2, va3;
       if (!callback()) {
@@ -957,22 +957,21 @@ let trackVercelEvent = (value, value2) => {
 let referralBonusHardCapGB = roundToBillions(UsageLimitUtilities_w);
 function AccountView4() {
   return (
-    <Stack layout="row" align="start" gap="4" mb="6">
+    <Row align="start" gap="4" mb="6">
       <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-500/10 flex items-center justify-center text-blue-600 dark:text-blue-400 flex-shrink-0">
         <GiftIcon width="24px" height="24px" />
       </div>
       <Stack grow>
-        <Text
-          as="h3"
+        <Heading
+          level={3}
           scale="xl"
           weight="bold"
           className="tracking-tight"
           tone="strong"
         >
           <Trans id="LZs-zg" />
-        </Text>
-        <Text
-          as="p"
+        </Heading>
+        <Paragraph
           mt="1"
           scale="sm"
           className="text-slate-600 dark:text-slate-300"
@@ -983,9 +982,9 @@ function AccountView4() {
               0: <Text weight="semibold" tone="strong" />,
             }}
           />
-        </Text>
+        </Paragraph>
       </Stack>
-    </Stack>
+    </Row>
   );
 }
 function LabelView({ label: label2, value }) {
@@ -1010,7 +1009,10 @@ let messageFWsBTs7 = {
 };
 import { CloudSyncTabListView } from "./AccountParts/CloudSyncTabListView.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
+import { Row } from "./components/ui/Row.jsx";
 import { Text } from "./components/ui/Text.jsx";
+import { Heading } from "./components/ui/Heading.jsx";
+import { Paragraph } from "./components/ui/Paragraph.jsx";
 import { StrokePath } from "./components/ui/StrokePath.jsx";
 import { SvgIcon } from "./components/ui/SvgIcon.jsx";
 function Account({ licensePayload, allowCloudSubscription, onNavigateToKB }) {
@@ -1026,14 +1028,12 @@ export {
   resolveI18nLocale,
   StorageBreakdownLimitUsageBytesView,
   WarningTriangleIcon,
-  ChatUtilitiesApi,
   StackedDocumentsIcon,
   ChatBubbleDotsIcon,
   BookmarkBookIcon,
   RobotChatIcon,
   defaultCloudFilesSection,
   messageFWsBTs,
-  LoadingSpinnerApi,
   FillSecondaryfillView,
   DoubleChevronLeftIcon,
   DoubleChevronRightIcon,
@@ -1068,7 +1068,6 @@ export {
   AccountView2,
   GiftIcon,
   referralBonusHardCapGB,
-  ChatRuntimeContextApi,
   messageFWsBTs6,
   messageFWsBTs7,
 };

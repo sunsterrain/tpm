@@ -1,18 +1,15 @@
 import * as React from "react";
-import { uuidv4 } from "../../state/UuidUtilities.jsx";
-import {
-  handleHistoryMessagesResponseID,
-  chatTitlePrompt,
-} from "../../ChatUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
+import { handleHistoryMessagesResponseID } from "../../ChatUtilities.jsx";
 import { chatComposerCallback6 } from "../ChatComposerHandlers/chatComposerCallback6.jsx";
 import { i18n as CoreI18n } from "@lingui/core";
-import { chatComposerHandler2 } from "../ChatComposerHandlers/chatComposerHandler2.jsx";
-import { chatComposerHandler3 } from "../ChatComposerHandlers/chatComposerHandler3.jsx";
-import { appendReplyAndSubmit2 } from "../ChatComposerHandlers/appendReplyAndSubmit2.jsx";
-import { resolveStoredLocale } from "../../LocaleCookie.jsx";
-import SupportedLocaleCatalog from "../../data/SupportedLocaleCatalog.jsx";
-import { chatComposerHandler4 } from "../ChatComposerHandlers/chatComposerHandler4.jsx";
-import { chatComposerCallback7 } from "../ChatComposerHandlers/chatComposerCallback7.jsx";
+import "../ChatComposerHandlers/chatComposerHandler2.jsx";
+import "../ChatComposerHandlers/chatComposerHandler3.jsx";
+import "../ChatComposerHandlers/appendReplyAndSubmit2.jsx";
+import "../../LocaleCookie.jsx";
+import "../../data/SupportedLocaleCatalog.jsx";
+import "../ChatComposerHandlers/chatComposerHandler4.jsx";
+import "../ChatComposerHandlers/chatComposerCallback7.jsx";
 export function useChatComposerPart4({
   authenticated,
   callback,

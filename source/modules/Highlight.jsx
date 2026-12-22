@@ -3,7 +3,7 @@ import {
   oneDark,
   oneLight,
 } from "react-syntax-highlighter/dist/esm/styles/prism";
-import { Theme } from "./Theme";
+import { useTheme } from "./Theme";
 export const languages = [
   ...(PrismAsyncLight.supportedLanguages || []),
   "html",
@@ -11,7 +11,7 @@ export const languages = [
   "ts",
 ];
 export function Highlight(props) {
-  const { isDarkMode } = Theme();
+  const { isDarkMode } = useTheme();
   return (
     <PrismAsyncLight
       dir="ltr"

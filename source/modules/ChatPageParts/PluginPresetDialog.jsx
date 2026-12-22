@@ -6,7 +6,7 @@ import { StyledTextInput } from "../ui/StyledTextInput.jsx";
 import * as React from "react";
 import "../ChatPage.jsx";
 import { PluginIcon } from "../plugins/PluginIcon.jsx";
-import { uuidv4 } from "../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { AppDialog } from "../Dialog.jsx";
 import {
   filterByTitleOrDescription,
@@ -16,7 +16,11 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import { Text } from "../components/ui/Text.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 export function PluginPresetDialog({
   preset,
   onClose,
@@ -63,14 +67,13 @@ export function PluginPresetDialog({
             })
       }
     >
-      <Text as="p" mt="2" layout="center" scale="sm" tone="soft">
+      <Paragraph mt="2" layout="center" scale="sm" tone="soft">
         <Trans id="S6mBhI" />
-      </Text>
-      <Stack
+      </Paragraph>
+      <Column
         as="form"
         data-element-id="plugin-preset-form"
         mt="4"
-        layout="column"
         gap="3"
         onSubmit={(event) => {
           event.preventDefault();
@@ -162,7 +165,7 @@ export function PluginPresetDialog({
             );
           })}
         </div>
-        <Stack layout="row" align="center" justify="between" gap="2" pt="2">
+        <SplitRow gap="2" pt="2">
           <div className="text-sm text-slate-500 dark:text-slate-400">
             <Trans
               id="R_3nkY"
@@ -171,7 +174,7 @@ export function PluginPresetDialog({
               }}
             />
           </div>
-          <Stack layout="row" align="center" gap="2">
+          <Row gap="2">
             {isMissing ? null : (
               <ConfirmationButton
                 data-element-id="plugin-preset-delete-button"
@@ -205,9 +208,9 @@ export function PluginPresetDialog({
             >
               <Trans id="tfDRzk" />
             </ThemedButton>
-          </Stack>
-        </Stack>
-      </Stack>
+          </Row>
+        </SplitRow>
+      </Column>
     </AppDialog>
   );
 }

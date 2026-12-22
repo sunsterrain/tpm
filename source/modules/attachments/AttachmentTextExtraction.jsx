@@ -93,12 +93,12 @@ ${joined2.replaceAll("</FILE_CONTENT>", "&lt;/FILE_CONTENT>")}
 </FILE_CONTENT>
 `;
   };
-class value4 extends Error {}
+class AttachmentExtractionError extends Error {}
 async function callback(value, { blobStorageController, rawPDF = false } = {}) {
   let base64 = value.metadata?.base64;
   if (value.metadata?.localBlobID) {
     if (!blobStorageController)
-      throw new value4(
+      throw new AttachmentExtractionError(
         "Blob file found but blobStorageController is not provided",
       );
     if (
@@ -109,7 +109,7 @@ async function callback(value, { blobStorageController, rawPDF = false } = {}) {
         },
       ))
     )
-      throw new value4(
+      throw new AttachmentExtractionError(
         `Unable to access the attachment "${value.metadata.name || ""}". Please try again or check your attachments.`,
       );
   }
@@ -126,7 +126,7 @@ async function callback(value, { blobStorageController, rawPDF = false } = {}) {
           text = await fetchPresignedText(value.sync.url);
         } catch (error) {
           console.error("error fetching attachment", error);
-          throw new value4(
+          throw new AttachmentExtractionError(
             `Unable to access the attachment "${value.metadata?.name || value.sync.url}", it may have been deleted or became unaccessible. Please try again or remove the attachments to continue the chat.`,
           );
         }
@@ -141,7 +141,7 @@ async function callback(value, { blobStorageController, rawPDF = false } = {}) {
           base64 = await fetchResourceBlob(value.sync?.url);
         } catch (error) {
           console.error("error fetching attachment", error);
-          throw new value4(
+          throw new AttachmentExtractionError(
             `Unable to retrieve the attachment "${value.metadata?.name || value.sync.url}". Please try again or check your attachments.`,
           );
         }
@@ -210,7 +210,7 @@ async function callback(value, { blobStorageController, rawPDF = false } = {}) {
             rawText: rawText.value,
             base64: base64,
           };
-        throw new value4("Could not read the file.");
+        throw new AttachmentExtractionError("Could not read the file.");
       }
       if (fileFormat === DOCUMENT_FILE_FORMAT.TEXT) {
         let dataUrlToFileResult = dataUrlToFile(base64, value.metadata?.name),
@@ -221,14 +221,16 @@ async function callback(value, { blobStorageController, rawPDF = false } = {}) {
             rawText: fileContent,
             base64: base64,
           };
-        throw new value4("Could not read the file.");
+        throw new AttachmentExtractionError("Could not read the file.");
       }
       return {
         base64: base64,
       };
     }
     default:
-      throw new value4(`Unsupported attachment type: ${value}`);
+      throw new AttachmentExtractionError(
+        `Unsupported attachment type: ${value}`,
+      );
   }
 }
 let text2 = "attachment_parser",

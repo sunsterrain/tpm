@@ -1,6 +1,7 @@
 import { joinClassNames } from "../MessageContent.jsx";
 import { Trans } from "@lingui/react";
 import { Text } from "../components/ui/Text.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
 export function WebsearchSourcesButtonView({ sources, onClick }) {
   let items = Array.isArray(sources) ? sources.filter(Boolean) : [],
     length = items.length,
@@ -19,7 +20,7 @@ export function WebsearchSourcesButtonView({ sources, onClick }) {
         onClick?.(event);
       }}
     >
-      <Text layout="row">
+      <InlineRow>
         {sliced.map((item, index) => {
           var url;
           let faviconDomain,
@@ -54,7 +55,7 @@ export function WebsearchSourcesButtonView({ sources, onClick }) {
             </span>
           );
         })}
-      </Text>
+      </InlineRow>
       <Text truncate>
         <Trans id="sBJ5MF" />
       </Text>

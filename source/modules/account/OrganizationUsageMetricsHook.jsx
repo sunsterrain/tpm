@@ -1,6 +1,6 @@
 import { captureException } from "@sentry/browser";
 import { useHostedUser } from "./HostedUserProvider.jsx";
-const OrganizationUsageMetricsHook = () => {
+const useOrganizationUsageMetrics = () => {
   let { user } = useHostedUser();
   return async ({ characterID, promptID }) => {
     if (user && (characterID || promptID))
@@ -21,4 +21,4 @@ const OrganizationUsageMetricsHook = () => {
       }
   };
 };
-export { OrganizationUsageMetricsHook };
+export { useOrganizationUsageMetrics };

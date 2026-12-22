@@ -6,19 +6,24 @@ import { DynamicContextEndpointEditor } from "../../agents/DynamicContextEndpoin
 import { PromptTagsInput } from "../../agents/PromptTagsInput.jsx";
 import { TRAINING_DATA_ACCESSIBILITY } from "../../ChatUtilities.jsx";
 import { AttachmentAndImageViewer } from "../../chat/AttachmentAndImageViewer.jsx";
-import { uuidv4 } from "../../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { TrainingDataFileUploader } from "../../attachments/TrainingDataFileUploader.jsx";
 import { Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { Text } from "../../components/ui/Text.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { Row } from "../../components/ui/Row.jsx";
+import { SplitRow } from "../../components/ui/SplitRow.jsx";
+import { ErrorMessage } from "../../components/ui/ErrorMessage.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { AmberNotice } from "../../components/common/AmberNotice.jsx";
 import { GrayCaptionBlock } from "../../components/common/GrayCaptionBlock.jsx";
 import { OrangeNote } from "../../components/common/OrangeNote.jsx";
-import { Field } from "../../components/ui/Field.jsx";
+import { SelectField } from "../../components/ui/SelectField.jsx";
+import { TextAreaField } from "../../components/ui/TextAreaField.jsx";
 import { OneTrainingExampleBlock } from "../../components/common/OneTrainingExampleBlock.jsx";
-import { Button } from "../../components/ui/Button.jsx";
+import { LinkButton } from "../../components/ui/LinkButton.jsx";
 export function AgentMemory({
   showMemorySection,
   se: se2,
@@ -53,9 +58,8 @@ export function AgentMemory({
   tZ: tZ2,
 }) {
   return (
-    <Stack layout="column" gap="1">
-      <Text
-        as="p"
+    <Column gap="1">
+      <Paragraph
         px="2"
         scale="sm"
         className="cursor-default"
@@ -63,7 +67,7 @@ export function AgentMemory({
         weight="semibold"
       >
         <Trans id="Ev5qq2" />
-      </Text>
+      </Paragraph>
       {showMemorySection
         ? se2({
             sectionCode: "memory",
@@ -125,7 +129,7 @@ export function AgentMemory({
                     <Trans id="9MA8Qv" />
                   </Stack>
                 )}
-                <Stack layout="row" justify="between" textAlign="start" mt="2">
+                <SplitRow textAlign="start" mt="2" align="none">
                   <TrainingDataFileUploader
                     forceUploadFile={shouldSyncTrainingFiles}
                     storeAsMemoryBlob={!shouldSyncTrainingFiles}
@@ -168,16 +172,9 @@ export function AgentMemory({
                       <Trans id="yYxB17" />
                     </ConfirmationButton>
                   )}
-                </Stack>
+                </SplitRow>
                 {es2.length > 0 ? (
-                  <Stack
-                    layout="row"
-                    align="center"
-                    justify="start"
-                    gap="2"
-                    wrapItems
-                    mt="2"
-                  >
+                  <Row justify="start" gap="2" wrapItems mt="2">
                     {es2.map((item, index) => (
                       <AttachmentAndImageViewer
                         attachmentFile={item}
@@ -191,7 +188,7 @@ export function AgentMemory({
                         key={item.id}
                       />
                     ))}
-                  </Stack>
+                  </Row>
                 ) : null}
               </div>
             ),
@@ -221,8 +218,7 @@ export function AgentMemory({
               ),
             children: (
               <Stack space="5">
-                <Field
-                  as="select"
+                <SelectField
                   data-element-id="agents-editor-training-data-access-select"
                   scale="selectLoose"
                   rounded="md"
@@ -244,7 +240,7 @@ export function AgentMemory({
                   <option value={TRAINING_DATA_ACCESSIBILITY.WITH_TAGS}>
                     <Trans id="TnJB0v" />
                   </option>
-                </Field>
+                </SelectField>
                 {tg2 === TRAINING_DATA_ACCESSIBILITY.WITH_TAGS ? (
                   <Stack space="3">
                     <Stack weight="semibold">
@@ -273,13 +269,13 @@ export function AgentMemory({
                         }
                       />
                       {knowledgeBaseTags?.error ? (
-                        <Text as="p" tone="error" scale="sm" mt="1">
+                        <ErrorMessage mt="1">
                           <Trans id="zDlgr8" />
-                        </Text>
+                        </ErrorMessage>
                       ) : knowledgeBaseTags?.data?.length ? null : (
-                        <Text as="p" tone="error" scale="sm" mt="1">
+                        <ErrorMessage mt="1">
                           <Trans id="Qb8eR8" />
-                        </Text>
+                        </ErrorMessage>
                       )}
                     </div>
                   </Stack>
@@ -344,13 +340,7 @@ export function AgentMemory({
                       key={item.id}
                     >
                       <div>
-                        <Stack
-                          layout="row"
-                          align="center"
-                          justify="between"
-                          gap="2"
-                          mb="2"
-                        >
+                        <SplitRow gap="2" mb="2">
                           <Stack weight="semibold" mb="1">
                             <Trans id="y9LVx0" />:
                           </Stack>
@@ -368,9 +358,8 @@ export function AgentMemory({
                           >
                             <Trans id="t_YqKh" />
                           </ConfirmationButton>
-                        </Stack>
-                        <Field
-                          as="textarea"
+                        </SplitRow>
+                        <TextAreaField
                           data-element-id="agents-editor-training-example-user-textarea"
                           data-element-key={item.id}
                           disabled={en2 || isUpdating}
@@ -398,8 +387,7 @@ export function AgentMemory({
                         <Stack weight="semibold" my="2">
                           <Trans id="fyOcj3" />
                         </Stack>
-                        <Field
-                          as="textarea"
+                        <TextAreaField
                           data-element-id="agents-editor-training-example-assistant-textarea"
                           data-element-key={item.id}
                           disabled={en2 || isUpdating}
@@ -429,7 +417,7 @@ export function AgentMemory({
               </div>
             ) : null}
             <div>
-              <Button
+              <LinkButton
                 data-element-id="ai-characters-add-training-examples"
                 onClick={() => {
                   Z10((items) => [
@@ -441,7 +429,6 @@ export function AgentMemory({
                     },
                   ]);
                 }}
-                variant="link"
                 weight="semibold"
                 layout="rowCenter"
                 gap="1"
@@ -450,11 +437,11 @@ export function AgentMemory({
                 <span>
                   <Trans id="N9WKcZ" />
                 </span>
-              </Button>
+              </LinkButton>
             </div>
           </>
         ),
       })}
-    </Stack>
+    </Column>
   );
 }

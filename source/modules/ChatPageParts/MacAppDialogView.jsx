@@ -1,15 +1,16 @@
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import * as React from "react";
 import "../ChatPage.jsx";
 import { AppDialog } from "../Dialog.jsx";
 import { Trans } from "@lingui/react";
-import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredActions } from "../components/ui/CenteredActions.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { CenteredTitle } from "../components/blocks/CenteredTitle.jsx";
 export function MacAppDialogView() {
   let [flag, setFlag] = React.useState(false),
     [isOpen, setIsOpen] = React.useState(false);
-  MountEffectHook(() => {
+  useMountEffect(() => {
     !flag &&
       window.navigator.userAgent.includes("TypingMindMac") &&
       window.location.origin === "https://www.typingmind.com" &&
@@ -23,32 +24,16 @@ export function MacAppDialogView() {
       showCloseButton={false}
       wide={true}
     >
-      <Text
-        as="h2"
-        className="text-center"
-        scale="xl"
-        weight="bold"
-        layout="row"
-        extraClassName="justify-center space-x-2"
-      >
-        <span>
-          <Trans id="ls6PRs" />
-        </span>
-      </Text>
+      <CenteredTitle>
+        <Trans id="ls6PRs" />
+      </CenteredTitle>
       <Stack my="2" textAlign="start" textSize="sm">
         <Trans id="D7Tm8N" />
       </Stack>
       <Stack my="2" textAlign="start" textSize="sm">
         <Trans id="Av1IfJ" />
       </Stack>
-      <Stack
-        mt="4"
-        textAlign="center"
-        gap="2"
-        layout="row"
-        align="center"
-        justify="center"
-      >
+      <CenteredActions mt="4" gap="2">
         <a
           data-element-id="mac-app-download-link"
           target="_blank"
@@ -79,7 +64,7 @@ export function MacAppDialogView() {
             <Trans id="Dd7YLj" />
           </span>
         </Button>
-      </Stack>
+      </CenteredActions>
     </AppDialog>
   );
 }

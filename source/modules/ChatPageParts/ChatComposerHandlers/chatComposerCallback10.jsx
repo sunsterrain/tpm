@@ -1,4 +1,4 @@
-import { uuidv4 } from "../../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { pickOutputSettings } from "../../ChatUtilities.jsx";
 export function chatComposerCallback10(
   {

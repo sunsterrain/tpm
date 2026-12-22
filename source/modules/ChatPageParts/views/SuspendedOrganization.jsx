@@ -1,5 +1,6 @@
 import { SvgIcon } from "../../components/ui/SvgIcon.jsx";
-import { Stack } from "../../components/ui/Stack.jsx";
+import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
+import { Row } from "../../components/ui/Row.jsx";
 import { joinClassNames } from "../../ChatUtilities.jsx";
 import { ERROR_NOTICE_CLASS } from "../../ui/AccountFormStyles.jsx";
 import { Trans } from "@lingui/react";
@@ -37,30 +38,23 @@ export function ExclamationIcon({
 }
 function ForAdminView({ forAdmin = false }) {
   return (
-    <Stack
+    <Row
       role="alert"
-      layout="row"
       align="start"
       gap="2"
       className={joinClassNames(ERROR_NOTICE_CLASS)}
     >
       <ExclamationIcon className="mt-0.5 h-4 w-4 shrink-0" />
       <span>{forAdmin ? <Trans id="5v-u56" /> : <Trans id="1KZwxJ" />}</span>
-    </Stack>
+    </Row>
   );
 }
 export function SuspendedOrganization() {
   return (
-    <Stack
-      layout="row"
-      align="center"
-      justify="center"
-      padding="4"
-      className="min-h-screen"
-    >
+    <CenteredRow padding="4" className="min-h-screen">
       <div className="w-full max-w-md">
         <ForAdminView />
       </div>
-    </Stack>
+    </CenteredRow>
   );
 }

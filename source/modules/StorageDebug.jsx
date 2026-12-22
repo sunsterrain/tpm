@@ -2,16 +2,19 @@ import "react/jsx-runtime";
 import { i18n } from "@lingui/core";
 import * as React from "react";
 import { format } from "date-fns";
-import { LoadingSpinnerApi as LoadingSpinnerApiImport } from "./icons/LoadingSpinner.jsx";
+import "./icons/LoadingSpinner.jsx";
 import { toast } from "react-hot-toast";
 import { isIndexedDbAvailable } from "./Storage.jsx";
 import { tryParseJson } from "./ChatUtilities.jsx";
 import { LocalizedFileSizeFormatter } from "./attachments/LocalizedFileSizeFormatter.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
+import { SplitRow } from "./components/ui/SplitRow.jsx";
+import { WrappingRow } from "./components/ui/WrappingRow.jsx";
 import { Text } from "./components/ui/Text.jsx";
+import { Heading } from "./components/ui/Heading.jsx";
+import { Paragraph } from "./components/ui/Paragraph.jsx";
 import { CompactTableHeaderCell } from "./components/common/CompactTableHeaderCell.jsx";
 import { PaddedCellCompact } from "./components/common/PaddedCellCompact.jsx";
-LoadingSpinnerApiImport;
 const StorageDebug = () => {
   let [state, setState] = React.useState(null),
     [flag, setFlag] = React.useState(true),
@@ -247,10 +250,7 @@ const StorageDebug = () => {
         </div>
       ) : null}
       <div className="bg-white dark:bg-gray-900 rounded shadow-sm">
-        <Stack
-          layout="row"
-          justify="between"
-          align="center"
+        <SplitRow
           px="3"
           py="2"
           className="bg-gray-50 dark:bg-gray-800"
@@ -258,8 +258,7 @@ const StorageDebug = () => {
           extraClassName="dark:border-gray-700"
         >
           <div>
-            <Text
-              as="h2"
+            <Heading
               scale="sm"
               weight="medium"
               className="text-gray-700 dark:text-gray-200"
@@ -267,15 +266,15 @@ const StorageDebug = () => {
               {i18n._({
                 id: "E1NZ-o",
               })}
-            </Text>
-            <Text as="p" scale="xs" tone="grayMuted">
+            </Heading>
+            <Paragraph scale="xs" tone="grayMuted">
               {i18n._({
                 id: "AJZP4o",
                 values: {
                   totalLocalSize: LocalizedFileSizeFormatterResult,
                 },
               })}
-            </Text>
+            </Paragraph>
           </div>
           <div className="text-xs text-gray-500 dark:text-gray-400">
             {i18n._({
@@ -285,7 +284,7 @@ const StorageDebug = () => {
               },
             })}
           </div>
-        </Stack>
+        </SplitRow>
         <Stack overflow="xAuto">
           <table className="w-full text-xs">
             <thead>
@@ -338,7 +337,7 @@ const StorageDebug = () => {
                   </td>
                   <PaddedCellCompact>
                     {localItem.isChatKey || localItem.isBlobKey ? (
-                      <Stack layout="wrap" gap="2">
+                      <WrappingRow gap="2">
                         {localItem.isChatKey ? (
                           <button
                             data-element-id="storage-report-export-chat-button"
@@ -362,7 +361,7 @@ const StorageDebug = () => {
                             id: "cnGeoo",
                           })}
                         </button>
-                      </Stack>
+                      </WrappingRow>
                     ) : (
                       <span className="text-gray-400">—</span>
                     )}

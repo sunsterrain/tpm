@@ -20,8 +20,15 @@ import * as React from "react";
 import { SplitButtonMenuButtonView } from "./SplitButtonMenuButtonView.jsx";
 import "react/jsx-runtime";
 import { Button } from "../components/ui/Button.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
+import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { EmptyStateText } from "../components/common/EmptyStateText.jsx";
@@ -116,8 +123,7 @@ export function PluginsStoreSelectMultipleButtonView({
       </SplitButtonMenuButtonView>
     ) : null;
   return (
-    <Stack
-      layout="column"
+    <Column
       className={JoinClassNames(embedded && !plugin ? "" : "h-full min-h-0")}
     >
       <LeadingHiddenView
@@ -146,9 +152,8 @@ export function PluginsStoreSelectMultipleButtonView({
         )}
       </LeadingHiddenView>
       {plugin ? (
-        <Stack grow minHeightZero layout="column">
-          <Stack
-            layout="wrap"
+        <Column grow minHeightZero>
+          <WrappingRow
             align="center"
             justify="between"
             gap="2"
@@ -156,22 +161,22 @@ export function PluginsStoreSelectMultipleButtonView({
             pb="4"
             className={JoinClassNames(headerLeading ? "pt-4" : "")}
           >
-            <Stack layout="row" align="center" gap="2" textSize="base">
-              <Button
+            <Row gap="2" textSize="base">
+              <LinkButton
                 data-element-id="plugins-store-back-button"
                 onClick={() => callback2(null)}
                 variant="linkMuted"
               >
                 <Trans id="ohUJJM" />
-              </Button>
+              </LinkButton>
               <Text tone="body">/</Text>
-              <Stack layout="row" align="center" justify="start" gap="2">
+              <Row justify="start" gap="2">
                 <PluginIcon plugin={plugin} size="small" />
-                <Text as="p" tone="strong" weight="semibold">
+                <Paragraph tone="strong" weight="semibold">
                   {plugin.title}
-                </Text>
-              </Stack>
-            </Stack>
+                </Paragraph>
+              </Row>
+            </Row>
             <ThemedButton
               data-element-id="plugins-store-detail-install-button"
               onClick={() => {
@@ -187,7 +192,7 @@ export function PluginsStoreSelectMultipleButtonView({
               <PlusIcon className="w-4 h-4 shrink-0" />
               <Trans id="TKQ7K-" />
             </ThemedButton>
-          </Stack>
+          </WrappingRow>
           <ResponsiveGrid
             columns={{
               base: 1,
@@ -219,18 +224,11 @@ export function PluginsStoreSelectMultipleButtonView({
               />
             </div>
           </ResponsiveGrid>
-        </Stack>
+        </Column>
       ) : (
-        <Stack
-          grow
-          overflow="yAuto"
-          minHeightZero
-          scrollbar
-          layout="column"
-          gap="4"
-        >
+        <Column grow overflow="yAuto" minHeightZero scrollbar gap="4">
           {flag ? (
-            <Stack layout="row" align="center" gap="8">
+            <Row gap="8">
               <LabeledCheckbox
                 data-element-id="plugins-store-select-all-checkbox"
                 checked={_?.length === items.length}
@@ -243,13 +241,7 @@ export function PluginsStoreSelectMultipleButtonView({
                   id: "wgNoIs",
                 })}
               />
-              <Stack
-                layout="row"
-                align="center"
-                justify="center"
-                gap="2"
-                className="whitespace-nowrap"
-              >
+              <CenteredRow gap="2" className="whitespace-nowrap">
                 <ThemedButton
                   data-element-id="plugins-store-install-selected-button"
                   onClick={() => {
@@ -280,8 +272,8 @@ export function PluginsStoreSelectMultipleButtonView({
                     <Trans id="dEgA5A" />
                   </span>
                 </ThemedButton>
-              </Stack>
-            </Stack>
+              </CenteredRow>
+            </Row>
           ) : null}
           <ContainerBox overflow="auto">
             {value && items.length === 0 ? (
@@ -300,13 +292,11 @@ export function PluginsStoreSelectMultipleButtonView({
               gap={4}
             >
               {items.map((item) => (
-                <Stack
+                <Row
                   data-element-id="plugins-store-item"
                   data-element-key={item.uuid}
                   padding="4"
                   gap="2"
-                  layout="row"
-                  align="center"
                   rounded="xl"
                   bordered
                   className="border-slate-200 dark:border-slate-700 hover:bg-slate-900/10 dark:hover:bg-white/20"
@@ -326,40 +316,21 @@ export function PluginsStoreSelectMultipleButtonView({
                   }}
                   key={item.uuid}
                 >
-                  <Stack
-                    layout="row"
-                    align="center"
-                    justify="between"
-                    overflow="hidden"
-                    gap="4"
-                  >
-                    <Stack
-                      layout="row"
-                      align="center"
-                      justify="start"
-                      gap="4"
-                      fullWidth
-                    >
+                  <SplitRow overflow="hidden" gap="4">
+                    <Row justify="start" gap="4" fullWidth>
                       <Stack shrinkNone>
                         <PluginIcon plugin={item} size="medium" />
                       </Stack>
                       <Stack fullWidth space="1">
-                        <Stack
-                          layout="row"
-                          align="center"
-                          justify="start"
-                          gap="1"
-                          wrapItems
-                        >
-                          <Text
-                            as="p"
+                        <Row justify="start" gap="1" wrapItems>
+                          <Paragraph
                             scale="sm"
                             weight="semibold"
                             className="line-clamp-2"
                           >
                             {item.title}
-                          </Text>
-                          <Text as="p" layout="rowStart" gap="1">
+                          </Paragraph>
+                          <Paragraph layout="rowStart" gap="1">
                             {item.authenticationType === "AUTH_TYPE_OAUTH" ? (
                               <Text
                                 data-tooltip-id="client-plugin-tooltip"
@@ -374,15 +345,15 @@ export function PluginsStoreSelectMultipleButtonView({
                                 OAuth
                               </Text>
                             ) : null}
-                          </Text>
-                        </Stack>
+                          </Paragraph>
+                        </Row>
                         <div className="font-normal text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
                           {(item.overviewMarkdown || "")
                             .replace(/^#(#?) .*\n/, "")
                             .substring(0, 100)}
                         </div>
                       </Stack>
-                    </Stack>
+                    </Row>
                     {flag ? (
                       <div
                         data-element-id="plugins-store-item-select-panel"
@@ -401,12 +372,11 @@ export function PluginsStoreSelectMultipleButtonView({
                         />
                       </div>
                     ) : null}
-                  </Stack>
+                  </SplitRow>
                   {flag ? null : (
                     <div>
                       {installedUUIDs.includes(item.uuid) ? (
-                        <Text
-                          as="p"
+                        <Paragraph
                           tone="success"
                           className="dark:text-green-400"
                           layout="row"
@@ -414,7 +384,7 @@ export function PluginsStoreSelectMultipleButtonView({
                           gap="2"
                         >
                           <CheckIcon className="w-4 h-4" />
-                        </Text>
+                        </Paragraph>
                       ) : (
                         <Button
                           data-element-id="plugins-store-item-install-button"
@@ -441,7 +411,7 @@ export function PluginsStoreSelectMultipleButtonView({
                       )}
                     </div>
                   )}
-                </Stack>
+                </Row>
               ))}
               {onAddNew && !flag ? (
                 <PluginsView
@@ -454,8 +424,8 @@ export function PluginsStoreSelectMultipleButtonView({
               ) : null}
             </ResponsiveGrid>
           </ContainerBox>
-        </Stack>
+        </Column>
       )}
-    </Stack>
+    </Column>
   );
 }

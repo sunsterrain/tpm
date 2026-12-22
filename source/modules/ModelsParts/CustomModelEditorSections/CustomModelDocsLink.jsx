@@ -1,4 +1,5 @@
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Row } from "../../components/ui/Row.jsx";
 import { Trans } from "@lingui/react";
 import { ExternalLinkIcon } from "../../icons/ExternalLinkIcon.jsx";
 import { customModelEditorHandler5 } from "../CustomModelEditorHandlers/customModelEditorHandler5.jsx";
@@ -41,7 +42,7 @@ export function CustomModelDocsLink({
 }) {
   return (
     <div className="mb-3 pb-3 flex flex-col gap-3 md:flex-row md:items-center md:justify-between border-b border-slate-200 dark:border-white/20">
-      <Stack layout="row" align="center" gap="2">
+      <Row gap="2">
         <h1 className="text-xl font-bold tracking-tight">
           {isMissing ? <Trans id="9GiKKG" /> : <Trans id="d2W4ef" />}
         </h1>
@@ -61,16 +62,16 @@ export function CustomModelDocsLink({
         >
           <ExternalLinkIcon width={18} height={18} />
         </a>
-      </Stack>
+      </Row>
       {isMissing ? null : (
-        <Stack
-          layout="row"
+        <Row
           gap="1"
           antialiased
           shrinkNone
           justify="start"
           className="max-w-full"
           overflow="xAuto"
+          align="none"
         >
           <Stack
             layout="inline"
@@ -118,7 +119,7 @@ export function CustomModelDocsLink({
               ),
             )}
           </Stack>
-        </Stack>
+        </Row>
       )}
     </div>
   );

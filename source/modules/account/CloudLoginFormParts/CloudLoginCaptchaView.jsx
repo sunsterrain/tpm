@@ -4,8 +4,9 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { preconnect } from "react-dom";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { Text } from "../../components/ui/Text.jsx";
-import { Button } from "../../components/ui/Button.jsx";
+import { ErrorMessage } from "../../components/ui/ErrorMessage.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
+import { LinkButton } from "../../components/ui/LinkButton.jsx";
 export function CloudLoginCaptchaView({
   onVerify,
   onOff,
@@ -84,9 +85,9 @@ export function CloudLoginCaptchaView({
   return (
     <Stack fullWidth minZero data-element-id="cloud-login-captcha">
       {matches ? (
-        <Text as="p" role="status" mb="2" scale="sm" tone="body">
+        <Paragraph role="status" mb="2" scale="sm" tone="body">
           <Trans id="-_yPwB" />
-        </Text>
+        </Paragraph>
       ) : null}
       <iframe
         ref={iframeRef}
@@ -101,7 +102,7 @@ export function CloudLoginCaptchaView({
         key={refreshKey}
       />
       {text === "blocked" ? (
-        <Button
+        <LinkButton
           type="button"
           onClick={() => {
             ref.current = window.open(
@@ -111,19 +112,18 @@ export function CloudLoginCaptchaView({
             );
           }}
           data-element-id="cloud-login-captcha-popup-button"
-          variant="link"
           weight="medium"
           fullWidth
           scale="sm"
           align="center"
         >
           <Trans id="sUiYaz" />
-        </Button>
+        </LinkButton>
       ) : null}
       {text === "error" ? (
-        <Text as="p" role="alert" mt="2" scale="sm" tone="error">
+        <ErrorMessage role="alert" mt="2">
           <Trans id="cPEOrV" />
-        </Text>
+        </ErrorMessage>
       ) : null}
     </Stack>
   );

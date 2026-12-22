@@ -15,7 +15,6 @@ import "../agents/DynamicContextEndpointEditor.jsx";
 import "../icons/ReactIconsStrokePack.jsx";
 import "../state/ApplicationConstants.jsx";
 import "../ChatStorage.jsx";
-import "../state/UuidUtilities.jsx";
 import "../chat/ChatRuntimeContext.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import "../ChatUtilities.jsx";
@@ -32,8 +31,12 @@ import "./SettingsCharacterSpeechSourceSelectView.jsx";
 import "./AdminLimitsAssignedLimitItemView.jsx";
 import "./AgentsWidgetDirectUrlLinkView.jsx";
 import "../components/ui/Button.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 import "../components/common/SpacedDisclosure.jsx";
 import { GrayCaptionBlock } from "../components/common/GrayCaptionBlock.jsx";
 import { ContainerBox } from "../components/ui/ContainerBox.jsx";
@@ -193,18 +196,15 @@ export function AgentEditor({
   return (
     <Stack fullHeight>
       {showPreview ? (
-        <Stack layout="row" justify="center" mb="4">
+        <Row justify="center" mb="4" align="none">
           <button
             data-element-id="agents-editor-preview-button"
             className="w-full border border-gray-200 rounded-xl overflow-hidden shadow-sm p-4 text-start flex items-start justify-start flex-col dark:border-gray-600"
           >
-            <Stack
+            <CenteredRow
               textSize="lg"
               weight="semibold"
               mb="2"
-              layout="row"
-              align="center"
-              justify="center"
               spaceX="2"
               className="leading-6"
             >
@@ -215,7 +215,7 @@ export function AgentEditor({
                     id: "abiI8L",
                   })}
               </span>
-            </Stack>
+            </CenteredRow>
             <GrayCaptionBlock>
               {state3 ||
                 _({
@@ -223,7 +223,7 @@ export function AgentEditor({
                 })}
             </GrayCaptionBlock>
           </button>
-        </Stack>
+        </Row>
       ) : null}
       <div
         className={joinClassNames(
@@ -289,7 +289,7 @@ export function AgentEditor({
               setEnabled={setEnabled}
             />
             <Stack as="section" fullHeight py="3">
-              <Stack className="m-3" layout="column" gap="3">
+              <Column className="m-3" gap="3">
                 {showModelSection ? (
                   <>
                     <AgentEditorStack
@@ -363,9 +363,8 @@ export function AgentEditor({
                   tZ={handleKeyDown}
                 />
                 {callback10()}
-                <Stack layout="column" gap="1">
-                  <Text
-                    as="p"
+                <Column gap="1">
+                  <Paragraph
                     px="2"
                     scale="sm"
                     className="cursor-default"
@@ -373,7 +372,7 @@ export function AgentEditor({
                     weight="semibold"
                   >
                     <Trans id="TFf1iY" />
-                  </Text>
+                  </Paragraph>
                   {showTemporaryChatSection
                     ? callback12({
                         sectionCode: "temporary-chat",
@@ -423,17 +422,12 @@ export function AgentEditor({
                     },
                     children: (
                       <Stack space="2">
-                        <Stack
-                          layout="row"
-                          align="center"
-                          justify="between"
-                          gap="3"
-                        >
+                        <SplitRow gap="3">
                           <GrayCaptionBlock>
                             <Trans id="jherDw" />
                           </GrayCaptionBlock>
                           {callback9("welcome-message")}
-                        </Stack>
+                        </SplitRow>
                         <ReactTextareaAutosizeReactTextareaAutosize
                           ref={ref}
                           data-element-id="ai-characters-welcome-message-input"
@@ -474,7 +468,7 @@ export function AgentEditor({
                       </>
                     ),
                   })}
-                </Stack>
+                </Column>
                 {showUserTags ||
                 showUsageLimits ||
                 (character?.id && instanceBaseURL) ||
@@ -506,7 +500,7 @@ export function AgentEditor({
                     />
                   </>
                 ) : null}
-              </Stack>
+              </Column>
             </Stack>
           </ResponsiveGrid>
         </ContainerBox>

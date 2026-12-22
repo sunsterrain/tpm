@@ -1,4 +1,4 @@
-import { uuidv4 } from "../../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import {
   ModelResponseGenerator,
   loadSkillResourceFromLocalBlob,
@@ -6,7 +6,7 @@ import {
   RemoteModelResponseGenerator,
 } from "../../ModelResponse.jsx";
 import { CONTEXT_LIMIT_SUMMARY_PROMPT } from "../../state/ApplicationConstants.jsx";
-import { handleCacheKeyCacheGroup2 } from "../../state/ClientCache.jsx";
+import { getOrCreateCachedValue } from "../../state/ClientCache.jsx";
 import { getBlobAsDataURL } from "../../ChatStorage.jsx";
 import { getBlobPresignTokens } from "../../attachments/SyncBlobPresigning.jsx";
 export function chatComposerCallback3(
@@ -82,7 +82,7 @@ export function chatComposerCallback3(
           prompt:
             contextSummarySettings?.prompt || CONTEXT_LIMIT_SUMMARY_PROMPT,
         }),
-        cacheController: handleCacheKeyCacheGroup2,
+        cacheController: getOrCreateCachedValue,
         blobStorageController: {
           getBlobBase64: getBlobAsDataURL,
         },

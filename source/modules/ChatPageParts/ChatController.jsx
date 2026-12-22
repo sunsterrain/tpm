@@ -13,7 +13,7 @@ import {
 } from "../ChatUtilities.jsx";
 import { trackVercelEvent } from "../Account.jsx";
 import { builtInModels, CUSTOM_PROVIDER } from "../ProviderCatalog.jsx";
-import { EventEmitter } from "../state/EventEmitterAdapter.jsx";
+import EventEmitter from "eventemitter3";
 export function createChatController() {
   return class ChatController extends EventEmitter {
     constructor({

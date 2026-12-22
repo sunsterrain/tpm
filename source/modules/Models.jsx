@@ -2,20 +2,12 @@ import { SunIcon } from "./icons/SunIcon.jsx";
 import { SlidersIcon } from "./icons/SlidersIcon.jsx";
 import { ModelsTabContent } from "./ModelsViews/ModelsTabContent.jsx";
 import "react/jsx-runtime";
-import * as LinguiReactPackage from "@lingui/react";
-const LinguiReactImport = {
-  T: LinguiReactPackage["I18nProvider"],
-  O: LinguiReactPackage["Trans"],
-  z: LinguiReactPackage["useLingui"],
-};
-import * as LinguiCorePackage from "@lingui/core";
-const LinguiCoreImport = {
-  f: LinguiCorePackage["i18n"],
-};
-import { LabeledToggleSwitchApi as LabeledToggleSwitchApiImport } from "./ui/LabeledToggleSwitch.jsx";
+import { useLingui } from "@lingui/react";
+import { i18n } from "@lingui/core";
+import "./ui/LabeledToggleSwitch.jsx";
 import "./ui/ConfirmationButton.jsx";
 import "./attachments/ImageUploader.jsx";
-import { LoadingSpinnerApi as LoadingSpinnerApiImport } from "./icons/LoadingSpinner.jsx";
+import "./icons/LoadingSpinner.jsx";
 import * as React from "react";
 import "./ui/LabeledCheckbox.jsx";
 import "./ui/SearchInput.jsx";
@@ -30,28 +22,19 @@ import "./ui/TabBar.jsx";
 import "./providers/GeminiRequestAdapter.jsx";
 import "./providers/EndpointReachabilityCheck.jsx";
 import "./providers/OpenAIChatCompletionsAdapter.jsx";
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "./ChatUtilities.jsx";
 import {
   joinClassNames,
   defaultModelId,
   isChatFeatureEnabled,
 } from "./ChatUtilities.jsx";
-import { UuidUtilitiesApi as UuidUtilitiesApiImport } from "./state/UuidUtilities.jsx";
 import "./providers/ModelParametersEditor.jsx";
 import "./providers/ModelSelector.jsx";
-import { ChatRuntimeContextApi as ChatRuntimeContextApiImport } from "./chat/ChatRuntimeContext.jsx";
 import { useChatRuntimeContext } from "./chat/ChatRuntimeContext.jsx";
 import "./providers/DefaultModelParametersHook.jsx";
-import { InstalledModelsHook } from "./providers/InstalledModelsHook.jsx";
+import { useInstalledModels } from "./providers/InstalledModelsHook.jsx";
 import "./ui/ConfigurableToggleSwitch.jsx";
-import { LocalState } from "./LocalState.jsx";
-import * as HeadlessuiReactPackage from "@headlessui/react";
-const HeadlessuiReactImport = {
-  k: HeadlessuiReactPackage["Menu"],
-  b: HeadlessuiReactPackage["MenuButton"],
-  d: HeadlessuiReactPackage["MenuItem"],
-  e: HeadlessuiReactPackage["MenuItems"],
-};
+import { createPersistedState } from "./LocalState.jsx";
+import "@headlessui/react";
 import "./providers/ModelAndProviderIcons.jsx";
 import "./icons/HistoryRefreshIcon.jsx";
 import "./icons/ArrowUpIcon.jsx";
@@ -71,56 +54,30 @@ import "./icons/RadialIndicatorIcon.jsx";
 import "./icons/ClockHistoryIcon.jsx";
 import "./ChatStorage.jsx";
 import "./icons/MinusIcon.jsx";
-import { ProviderCatalogApi as ProviderCatalogApiImport } from "./ProviderCatalog.jsx";
 import {
   CUSTOM_PROVIDER,
   resolveProviderEndpoints,
   getDefaultProviderSettings,
   handleProviderInfoWithSettingsTestModel,
 } from "./ProviderCatalog.jsx";
-import * as DndKitSortablePackage from "@dnd-kit/sortable";
-const DndKitSortableImport = {
-  V: DndKitSortablePackage["SortableContext"],
-  e: DndKitSortablePackage["arrayMove"],
-  m: DndKitSortablePackage["rectSortingStrategy"],
-  W: DndKitSortablePackage["verticalListSortingStrategy"],
-  s: DndKitSortablePackage["useSortable"],
-};
-import * as ReactHotToastPackage from "react-hot-toast";
-const ReactHotToastImport = {
-  K: ReactHotToastPackage["Toaster"],
-  c: ReactHotToastPackage["toast"],
-  U: ReactHotToastPackage["toast"],
-};
+import "@dnd-kit/sortable";
+import "react-hot-toast";
 import "./ui/SidebarIconButton.jsx";
 import "./icons/ListLayoutIcon.jsx";
 import "./icons/MoreVerticalIcon.jsx";
-import * as DraggingPackage from "./Dragging.jsx";
-const DraggingImport = {
-  f: DraggingPackage["Handle"],
-};
-import * as DraggingPackage2 from "./Dragging.jsx";
-const DraggingImport2 = {
-  f: DraggingPackage2["Dragging"],
-};
+import "./Dragging.jsx";
 import "./providers/ModelCapabilityIndicators.jsx";
 import "./ui/SortableItem.jsx";
 import "./ui/LazyRenderContainer.jsx";
 import "./Dialog.jsx";
 import "./ui/InteractionHooks.jsx";
-import { ProviderSettingsHook } from "./providers/ProviderSettingsHook.jsx";
+import { useProviders } from "./providers/ProviderSettingsHook.jsx";
 import { useGenerator } from "./ModelResponse.jsx";
 import "./icons/ProhibitedAndGridIcons.jsx";
 import "./icons/SettingsGearIcon.jsx";
 import "./ProviderSettings.jsx";
 let ModelsApi;
-var LinguiReact = LinguiReactImport;
-var LinguiCore = LinguiCoreImport;
-var LabeledToggleSwitchApi = LabeledToggleSwitchApiImport;
-var LoadingSpinnerApi = LoadingSpinnerApiImport;
 import "./ModelsParts/ModelsOpenrouterSearchInputView.jsx";
-var ChatUtilitiesApi = ChatUtilitiesApiImport;
-var UuidUtilitiesApi = UuidUtilitiesApiImport;
 let messageFWsBTs = {
   id: "fWsBTs",
 };
@@ -233,12 +190,10 @@ let mapOpenRouterModel = (value) => {
 };
 let customParamTypeOptions = ["string", "number", "boolean", "object"];
 import "./ModelsParts/CustomModelEditor.jsx";
-var ChatRuntimeContextApi = ChatRuntimeContextApiImport;
-let useDefaultModel = LocalState("useDefaultModel");
-let useDefaultSystemMessage = LocalState("useDefaultSystemMessage");
-let useStreaming = LocalState("useStreaming");
+let useDefaultModel = createPersistedState("useDefaultModel");
+let useDefaultSystemMessage = createPersistedState("useDefaultSystemMessage");
+let useStreaming = createPersistedState("useStreaming");
 import "./ModelsParts/NewSystemInstructionView.jsx";
-var HeadlessuiReact = HeadlessuiReactImport;
 function AddCircleDashedIcon({
   className = "",
   width = "18px",
@@ -321,12 +276,9 @@ function WidthHeightView2({
     </SvgIcon>
   );
 }
-var ProviderCatalogApi = ProviderCatalogApiImport;
 let detailEditButtonClasses =
   "focus-visible:outline-slate-900 text-slate-900 dark:text-white disabled:cursor-default disabled:bg-transparent disabled:text-neutral-400 transition-colors hover:bg-slate-900/20 active:bg-slate-900/25 h-10 flex items-center justify-center rounded-xl gap-2";
 import "./ModelsParts/ModelDetails.jsx";
-var DndKitSortable = DndKitSortableImport;
-var ReactHotToast = ReactHotToastImport;
 function SortDescendingIcon({
   className = "",
   width = "18px",
@@ -362,21 +314,14 @@ function SortDescendingIcon({
     </SvgIcon>
   );
 }
-var Dragging = DraggingImport;
-var Dragging2 = DraggingImport2;
 function ShowCustomParamsIndicatorShowLimitsIndicatorView({
   showCustomParamsIndicator,
   showLimitsIndicator,
   className,
 }) {
-  let { _: _ } = (0, LinguiReact.z)();
+  let { _: _ } = useLingui();
   return showCustomParamsIndicator || showLimitsIndicator ? (
-    <Stack
-      layout="row"
-      align="center"
-      gap="2"
-      className={joinClassNames(className)}
-    >
+    <Row gap="2" className={joinClassNames(className)}>
       {showCustomParamsIndicator ? (
         <Text
           layout="inlineFlex"
@@ -403,7 +348,7 @@ function ShowCustomParamsIndicatorShowLimitsIndicatorView({
           <SunIcon className="h-3 w-3" />
         </Text>
       ) : null}
-    </Stack>
+    </Row>
   ) : null;
 }
 let messageFWsBTs2 = {
@@ -411,7 +356,7 @@ let messageFWsBTs2 = {
 };
 import "./ModelsParts/ModelList.jsx";
 import { ModelSettingsOverrideGlobalToggleView } from "./ModelsParts/ModelSettingsOverrideGlobalToggleView.jsx";
-let useModelsSettings = LocalState("useModelsSettings");
+let useModelsSettings = createPersistedState("useModelsSettings");
 function ModelInfoView({ modelInfo }) {
   let id = modelInfo.id,
     [modelsSettings, setModelsSettings] = useModelsSettings({}),
@@ -435,13 +380,13 @@ function ModelInfoView({ modelInfo }) {
 }
 import "./ModelsParts/ProviderSettingsDialogView.jsx";
 import "./ModelsParts/ProviderSettingsProviderListView.jsx";
-import { Stack } from "./components/ui/Stack.jsx";
+import { Row } from "./components/ui/Row.jsx";
 import { Text } from "./components/ui/Text.jsx";
 import { SvgIcon } from "./components/ui/SvgIcon.jsx";
-let useDefaultModel2 = LocalState("useDefaultModel");
-let useCustomModels = LocalState("useCustomModels");
-let useModelsSettings2 = LocalState("useModelsSettings");
-let useProviderSettings = LocalState("useProviderSettings");
+let useDefaultModel2 = createPersistedState("useDefaultModel");
+let useCustomModels = createPersistedState("useCustomModels");
+let useModelsSettings2 = createPersistedState("useModelsSettings");
+let useProviderSettings = createPersistedState("useProviderSettings");
 function Models({}) {
   let serverHostConfig = useChatRuntimeContext().serverHostConfig,
     managed =
@@ -453,20 +398,20 @@ function Models({}) {
       setUserInstalledModelIDs,
       getAvailableDefaultModel,
       getModelInfo,
-    } = InstalledModelsHook(),
+    } = useInstalledModels(),
     {
       providers,
       getProviderInfoByID,
       checkProviderConfigured,
       getProviderSettingsByID,
       getProviderWithSettingsByID,
-    } = ProviderSettingsHook(),
+    } = useProviders(),
     { createGenerator } = useGenerator(),
     value = React.useMemo(() => {
       let items = [
         {
           id: "model-list",
-          label: LinguiCore.f._({
+          label: i18n._({
             id: "__nm2_",
           }),
         },
@@ -474,13 +419,13 @@ function Models({}) {
       managed ||
         items.push({
           id: "api-keys",
-          label: LinguiCore.f._({
+          label: i18n._({
             id: "5h8ooz",
           }),
         });
       items.push({
         id: "global-settings",
-        label: LinguiCore.f._({
+        label: i18n._({
           id: "qENI8q",
         }),
       });
@@ -588,7 +533,7 @@ function Models({}) {
       } catch (error) {
         throw Error(
           error?.message ||
-            LinguiCore.f._({
+            i18n._({
               id: "7zzUYe",
             }),
         );
@@ -653,34 +598,21 @@ ModelsApi = {
 };
 export { ModelsApi };
 export {
-  LinguiReact,
-  UuidUtilitiesApi,
-  ChatUtilitiesApi,
   messageFWsBTs,
   SAMPLE_PDF_DATA_URL,
   mapOpenRouterModel,
   formLabelClasses,
   modelInputClasses,
-  LabeledToggleSwitchApi,
   defaultApiEndpoints,
   modelSectionHeadingClasses,
   customParamTypeOptions,
-  LoadingSpinnerApi,
   useDefaultModel,
   useDefaultSystemMessage,
   useStreaming,
-  ChatRuntimeContextApi,
-  LinguiCore,
-  ProviderCatalogApi,
   WidthHeightView2,
   AddCircleDashedIcon,
   detailEditButtonClasses,
-  HeadlessuiReact,
-  ReactHotToast,
   messageFWsBTs2,
   SortDescendingIcon,
-  Dragging2,
-  DndKitSortable,
   ShowCustomParamsIndicatorShowLimitsIndicatorView,
-  Dragging,
 };

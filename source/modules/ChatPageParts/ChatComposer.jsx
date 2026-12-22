@@ -1,7 +1,7 @@
 import "../ui/ConfirmationButton.jsx";
 import "../icons/InfoCircleIcon.jsx";
 import "../icons/EditPencilIcon.jsx";
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import "./ChatComposerViews/ChatHeader.jsx";
 import "./ChatComposerViews/ConversationBody.jsx";
 import "./ChatComposerViews/ComposerTextArea.jsx";
@@ -9,56 +9,44 @@ import "./ChatComposerViews/ComposerActions.jsx";
 import "./ChatComposerViews/SendControls.jsx";
 import { replaceFirstTextPart } from "../ChatPage.jsx";
 import { AttachmentViewerProvider } from "../chat/AttachmentAndImageViewer.jsx";
-import "../chat/AttachmentAndImageViewer.jsx";
 import "../providers/ModelAndProviderIcons.jsx";
 import "../attachments/PresignedResourceFetch.jsx";
-import "../chat/AttachmentAndImageViewer.jsx";
 import "../icons/ReactIconsMediumPack.jsx";
 import "../MessageContent.jsx";
 import "../Dialog.jsx";
 import "../ChatStorage.jsx";
 import "../data/BuiltInPluginCatalog.jsx";
 import "../agents/MemoryCommandRuntime.jsx";
-import "../ChatUtilities.jsx";
-import ExampleChatData from "../data/ExampleChatData.jsx";
-import "../data/SupportedLocaleCatalog.jsx";
-import "../LocaleCookie.jsx";
-import "../Account.jsx";
-import "../ChatStorage.jsx";
-import "../ModelResponse.jsx";
-import "../attachments/SyncBlobPresigning.jsx";
-import "../ModelResponse.jsx";
-import "../ModelResponse.jsx";
-import "../state/ClientCache.jsx";
-import "../ModelResponse.jsx";
-import "../agents/MemoryCommandRuntime.jsx";
-import "../state/UuidUtilities.jsx";
-import "../ProviderCatalog.jsx";
-import "../providers/UsageLimitUtilities.jsx";
-import "../ChatStorage.jsx";
-import "../attachments/AttachmentContentBuilders.jsx";
-import "../ui/InteractionHooks.jsx";
-import "../plugins/OAuthClient.jsx";
-import "../Session.jsx";
-import "../agents/MemoryCommandRuntime.jsx";
-import "../agents/SkillArchiveUtilities.jsx";
-import "../plugins/PluginIdentity.jsx";
-import "../attachments/FileFormatAndMimeUtilities.jsx";
-import "../chat/AttachmentReferenceResolver.jsx";
-import "../chat/ChatRuntimeContext.jsx";
-import "../Session.jsx";
-import "../state/ApplicationConstants.jsx";
-import { OpenAIChatCompletionsAdapter } from "../providers/OpenAIChatCompletionsAdapter.jsx";
-import "../providers/DefaultModelParametersHook.jsx";
-import "../providers/ProviderSettingsHook.jsx";
-import "../providers/InstalledModelsHook.jsx";
 import {
   isChatFeatureEnabled,
   defaultSystemPrompt,
   defaultModelParameters as ChatUtilities_defaultModelParameters,
   getToolCallsFromMessage,
 } from "../ChatUtilities.jsx";
-import { ActivePromotionHook } from "../marketing/ActivePromotionHook.jsx";
+import ExampleChatData from "../data/ExampleChatData.jsx";
+import "../data/SupportedLocaleCatalog.jsx";
+import "../LocaleCookie.jsx";
+import "../Account.jsx";
+import "../ModelResponse.jsx";
+import "../attachments/SyncBlobPresigning.jsx";
+import "../state/ClientCache.jsx";
+import "../ProviderCatalog.jsx";
+import "../providers/UsageLimitUtilities.jsx";
+import "../attachments/AttachmentContentBuilders.jsx";
+import "../ui/InteractionHooks.jsx";
+import "../plugins/OAuthClient.jsx";
+import "../Session.jsx";
+import "../agents/SkillArchiveUtilities.jsx";
+import "../plugins/PluginIdentity.jsx";
+import "../attachments/FileFormatAndMimeUtilities.jsx";
+import "../chat/AttachmentReferenceResolver.jsx";
+import "../chat/ChatRuntimeContext.jsx";
+import "../state/ApplicationConstants.jsx";
+import { OpenAIChatCompletionsAdapter } from "../providers/OpenAIChatCompletionsAdapter.jsx";
+import "../providers/DefaultModelParametersHook.jsx";
+import "../providers/ProviderSettingsHook.jsx";
+import "../providers/InstalledModelsHook.jsx";
+import { useActivePromotion } from "../marketing/ActivePromotionHook.jsx";
 import "react-hot-toast";
 import { i18n as CoreI18n } from "@lingui/core";
 import "@lingui/react";
@@ -221,7 +209,7 @@ export function ChatComposer({
   let matches;
   let total_tokens;
   let matches2;
-  let ActivePromotionHookResult = ActivePromotionHook();
+  let ActivePromotionHookResult = useActivePromotion();
   let { percentOff, endDateShort } = ActivePromotionHookResult || {};
   let [loading, setLoading] = React.useState(!!chatController?.getIsLoading());
   let [text, setText] = React.useState("");
@@ -243,7 +231,7 @@ export function ChatComposer({
     sidebarWidth,
     systemCharacters,
   });
-  MountEffectHook(() =>
+  useMountEffect(() =>
     chatComposerMountEffect({
       _ViewlSRef: selectArtifactResult._ViewlSRef,
       callback11: selectArtifactResult.callback11,

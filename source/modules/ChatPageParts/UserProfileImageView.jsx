@@ -5,13 +5,13 @@ import { nameToHexColor, joinClassNames } from "../ChatUtilities.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
 import { FOLLOW_APP_THEME } from "../state/ApplicationConstants.jsx";
-import { SidebarThemeHook } from "../state/SidebarThemeHook.jsx";
+import { useResolvedSidebarTheme } from "../state/SidebarThemeHook.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 export function UserProfileImageView({ className }) {
   let [flag, setFlag] = React.useState(false),
     [userProfiles4] = useUserProfiles4([]),
     found = userProfiles4?.find?.((item) => item.isCurrent),
-    [value] = SidebarThemeHook(FOLLOW_APP_THEME),
+    [value] = useResolvedSidebarTheme(FOLLOW_APP_THEME),
     { cloudTokenPayload } = useHostedUser(),
     chatRuntimeContext = useChatRuntimeContext(),
     currentUser = chatRuntimeContext?.serverHostConfig?.currentUser;

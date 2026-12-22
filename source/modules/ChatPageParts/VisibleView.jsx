@@ -1,6 +1,8 @@
 import { changelogSkeletonRows } from "../ChatPage.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function VisibleView({ visible, className }) {
   let joinClassNamesResult = joinClassNames(
@@ -18,15 +20,15 @@ export function VisibleView({ visible, className }) {
     >
       {changelogSkeletonRows.map((changelogSkeletonRow) => (
         <Stack px="2.5" py="2" key={changelogSkeletonRow.id}>
-          <Stack layout="row" align="start" justify="between" gap="3">
+          <SplitRow align="start" gap="3">
             <Stack minZero grow>
-              <Stack layout="row" className="h-5" align="center">
+              <Row className="h-5">
                 <Text
                   fullWidth
                   className={joinClassNames("h-3", joinClassNamesResult)}
                 />
-              </Stack>
-              <Stack layout="row" className="h-5" align="center">
+              </Row>
+              <Row className="h-5">
                 <span
                   className={joinClassNames(
                     joinClassNamesResult,
@@ -34,21 +36,15 @@ export function VisibleView({ visible, className }) {
                     changelogSkeletonRow.titleWidth,
                   )}
                 />
-              </Stack>
+              </Row>
             </Stack>
-            <Stack layout="row" className="h-5" noShrink align="center">
+            <Row className="h-5" noShrink>
               <span
                 className={joinClassNames(joinClassNamesResult, "h-2.5 w-9")}
               />
-            </Stack>
-          </Stack>
-          <Stack
-            mt="0.5"
-            layout="row"
-            className="h-[18px]"
-            align="center"
-            gap="1.5"
-          >
+            </Row>
+          </SplitRow>
+          <Row mt="0.5" className="h-[18px]" gap="1.5">
             <span
               className={joinClassNames(
                 joinClassNamesResult,
@@ -62,7 +58,7 @@ export function VisibleView({ visible, className }) {
                 changelogSkeletonRow.summaryWidth,
               )}
             />
-          </Stack>
+          </Row>
         </Stack>
       ))}
     </div>

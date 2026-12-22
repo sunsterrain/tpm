@@ -38,7 +38,10 @@ import "react/jsx-runtime";
 import { EditorToolbar } from "./EditorToolbar.jsx";
 import { DraftSync } from "./DraftSync.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { WrappingRow } from "../components/ui/WrappingRow.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 export const MarkdownEditor = ({
   defaultValue,
   value,
@@ -90,8 +93,7 @@ export const MarkdownEditor = ({
     },
     [count, setCount] = React.useState(0);
   return (
-    <Stack
-      layout="column"
+    <Column
       className={joinClassNames(className)}
       onKeyDownCapture={(event) => {
         event.stopPropagation();
@@ -153,13 +155,13 @@ export const MarkdownEditor = ({
           showCloseButton={false}
         >
           <Stack space="4">
-            <Text as="h2" scale="lg" weight="semibold">
+            <Heading scale="lg" weight="semibold">
               <Trans id="tr6oTt" />
-            </Text>
-            <Text as="p" scale="sm">
+            </Heading>
+            <Paragraph scale="sm">
               <Trans id="kq_m9u" />
-            </Text>
-            <Stack layout="wrap" justify="end" gap="2">
+            </Paragraph>
+            <WrappingRow justify="end" gap="2">
               <ThemedButton
                 data-element-id="markdown-editor-keep-original-button"
                 theme="transparent"
@@ -176,7 +178,7 @@ export const MarkdownEditor = ({
               >
                 <Trans id="H6igrZ" />
               </ThemedButton>
-            </Stack>
+            </WrappingRow>
           </Stack>
         </AppDialog>
         {isRaw ? (
@@ -249,6 +251,6 @@ export const MarkdownEditor = ({
         <CodeHighlightPlugin />
         {children}
       </LexicalComposer>
-    </Stack>
+    </Column>
   );
 };

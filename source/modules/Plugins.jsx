@@ -3,50 +3,34 @@ import { JoinClassNames } from "./ui/JoinClassNames.jsx";
 import { ThemedBadge } from "./ui/ThemedBadge.jsx";
 import { LabeledCheckbox } from "./ui/LabeledCheckbox.jsx";
 import "react/jsx-runtime";
-import * as LinguiReactPackage from "@lingui/react";
-const LinguiReactImport = {
-  T: LinguiReactPackage["I18nProvider"],
-  O: LinguiReactPackage["Trans"],
-  z: LinguiReactPackage["useLingui"],
-};
-import * as LinguiCorePackage from "@lingui/core";
-const LinguiCoreImport = {
-  f: LinguiCorePackage["i18n"],
-};
+import { useLingui, Trans } from "@lingui/react";
+import { i18n } from "@lingui/core";
 import "./ui/ConfirmationButton.jsx";
 import * as React from "react";
-import { LoadingSpinnerApi as LoadingSpinnerApiImport } from "./icons/LoadingSpinner.jsx";
+import "./icons/LoadingSpinner.jsx";
 import "./ui/ThemedButton.jsx";
 import "./icons/ArrowRightIcon.jsx";
-import { PrefixedSelectApi as PrefixedSelectApiImport } from "./ui/PrefixedSelect.jsx";
+import "./ui/PrefixedSelect.jsx";
 import "./ui/StyledTextarea.jsx";
 import "./ui/StyledTextInput.jsx";
 import "./ui/AccountFormStyles.jsx";
 import "./i18n/ApiErrorTranslations.jsx";
 import PluginImportAndValidation from "./plugins/PluginImportAndValidation.jsx";
-import { ChatRuntimeContextApi as ChatRuntimeContextApiImport } from "./chat/ChatRuntimeContext.jsx";
 import { useChatRuntimeContext } from "./chat/ChatRuntimeContext.jsx";
 import "./ui/DebouncedValueHook.jsx";
 import "fast-json-stable-stringify";
 import "./icons/CheckIcon.jsx";
 import "./icons/CloseIcon.jsx";
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "./ChatUtilities.jsx";
-import { createNewPlugin } from "./ChatUtilities.jsx";
-import * as ReactHotToastPackage from "react-hot-toast";
-const ReactHotToastImport = {
-  K: ReactHotToastPackage["Toaster"],
-  c: ReactHotToastPackage["toast"],
-  U: ReactHotToastPackage["toast"],
-};
+import { createNewPlugin, isSkillPlugin } from "./ChatUtilities.jsx";
+import "react-hot-toast";
 import "./icons/ChevronRightIcon.jsx";
 import "./icons/ChevronUpIcon.jsx";
 import "./icons/TrashIcon.jsx";
 import "./ui/InteractionHooks.jsx";
-import { UuidUtilitiesApi as UuidUtilitiesApiImport } from "./state/UuidUtilities.jsx";
 import { PLUGIN_PERMISSION_OPTIONS } from "./state/ApplicationConstants.jsx";
 import "./plugins/McpConnectorSettings.jsx";
 import "./plugins/PluginUserSettingsForm.jsx";
-import { LocalState } from "./LocalState.jsx";
+import { createPersistedState } from "./LocalState.jsx";
 import "./chat/EmbeddedChat.jsx";
 import "./Toolbox.jsx";
 import "./plugins/PluginSettingTranslations.jsx";
@@ -56,19 +40,7 @@ import { PlusIcon } from "./ChatStorage.jsx";
 import "./ui/TabBar.jsx";
 import "./attachments/ImageUploader.jsx";
 import "./plugins/PluginIcon.jsx";
-import * as HeadlessuiReactPackage from "@headlessui/react";
-const HeadlessuiReactImport = {
-  l: HeadlessuiReactPackage["Disclosure"],
-  b: HeadlessuiReactPackage["DisclosureButton"],
-  B: HeadlessuiReactPackage["DisclosurePanel"],
-};
-import * as HeadlessuiReactPackage2 from "@headlessui/react";
-const HeadlessuiReactImport2 = {
-  k: HeadlessuiReactPackage2["Menu"],
-  b: HeadlessuiReactPackage2["MenuButton"],
-  d: HeadlessuiReactPackage2["MenuItem"],
-  e: HeadlessuiReactPackage2["MenuItems"],
-};
+import "@headlessui/react";
 import "./agents/SkillArchiveUploader.jsx";
 import "./account/FeatureUpgradeNotice.jsx";
 import "./ui/CopyContentButton.jsx";
@@ -80,16 +52,13 @@ import { SearchIcon } from "./icons/ClockSearchAndUtilityIcons.jsx";
 import "./data/McpIntegrationCatalog.jsx";
 import "./plugins/PluginDetailsAndSettings.jsx";
 import "./agents/SkillResourcesTree.jsx";
-import { BuiltInPluginCatalogApi as BuiltInPluginCatalogApiImport } from "./data/BuiltInPluginCatalog.jsx";
 import BuiltInPluginCatalog from "./data/BuiltInPluginCatalog.jsx";
-import { ChatUtilitiesSection1 as ChatUtilitiesSection1Import } from "./ChatUtilities.jsx";
-import { isSkillPlugin } from "./ChatUtilities.jsx";
 import "./plugins/PluginOAuthCredentialsForm.jsx";
 import "./icons/ImportIcon.jsx";
 import "./Session.jsx";
-import { InstalledPluginsHook } from "./plugins/InstalledPluginsHook.jsx";
+import { useInstalledPlugins } from "./plugins/InstalledPluginsHook.jsx";
 import "./ui/MountEffectHook.jsx";
-import { SkillArchiveUtilities } from "./agents/SkillArchiveUtilities.jsx";
+import { useAvailablePlugins } from "./agents/SkillArchiveUtilities.jsx";
 import "./plugins/UserMcpConnectionsHook.jsx";
 import "./ui/SidebarIconButton.jsx";
 import "./icons/ListLayoutIcon.jsx";
@@ -103,22 +72,11 @@ import { AppDialog } from "./Dialog.jsx";
 import { PluginImportDialog } from "./plugins/PluginImportDialog.jsx";
 import "./agents/DynamicContextEndpointEditor.jsx";
 import "./icons/ReactIconsLargeSolidPack.jsx";
-import * as LodashImport from "lodash";
-import * as HighlightPackage from "./Highlight.jsx";
-const HighlightImport = {
-  U: HighlightPackage["Highlight"],
-  g: HighlightPackage["languages"],
-};
+import "lodash";
+import "./Highlight.jsx";
 import "./chat/PublicShareLinkPanel.jsx";
-import * as JsCookiePackage from "js-cookie";
-const JsCookieImport = {
-  f: JsCookiePackage["default"],
-};
+import "js-cookie";
 let PluginsApi;
-var LinguiReact = LinguiReactImport;
-var LinguiCore = LinguiCoreImport;
-var LoadingSpinnerApi = LoadingSpinnerApiImport;
-var PrefixedSelectApi = PrefixedSelectApiImport;
 let httpMethodOptions = ["GET", "POST", "PUT", "DELETE", "PATCH"].map(
   (item) => ({
     value: item,
@@ -151,10 +109,8 @@ let responseTransformOptions = [
 ];
 import "./PluginsParts/PluginsActionVariablesDocsLinkView.jsx";
 import "./PluginsParts/PluginsGithubImportFormView.jsx";
-var ChatRuntimeContextApi = ChatRuntimeContextApiImport;
 import "./PluginsParts/PluginsJsonDocsLinkView.jsx";
 import "./PluginsParts/ParserOverridingErrorMessageView.jsx";
-var ChatUtilitiesApi = ChatUtilitiesApiImport;
 let MCP_CONFIG_EXAMPLE = `{
   "mcpServers": {
     "my_mcp_server": {
@@ -164,8 +120,6 @@ let MCP_CONFIG_EXAMPLE = `{
   }
 }`;
 import "./PluginsParts/PluginsMcpConfigExampleButtonView.jsx";
-var ReactHotToast = ReactHotToastImport;
-var UuidUtilitiesApi = UuidUtilitiesApiImport;
 let pluginFunctionTypeOptions = [
   {
     value: "javascript",
@@ -225,7 +179,7 @@ function PluginsPermissionCheckboxView({
           containerClassName="items-start"
           labelClassName="text-sm"
           label={
-            <Text layout="row" gap="2" className="flex-wrap">
+            <InlineRow gap="2" className="flex-wrap">
               <span>{item.label}</span>
               <ThemedBadge
                 theme="default-light"
@@ -233,7 +187,7 @@ function PluginsPermissionCheckboxView({
               >
                 {item.id}
               </ThemedBadge>
-            </Text>
+            </InlineRow>
           }
           description={item.description}
           key={item.id}
@@ -242,7 +196,7 @@ function PluginsPermissionCheckboxView({
     </Stack>
   );
 }
-let useCachedPluginPreviewSettings = LocalState(
+let useCachedPluginPreviewSettings = createPersistedState(
   "useCachedPluginPreviewSettings",
 );
 import "./PluginsParts/PluginsPreviewSettingsButtonView.jsx";
@@ -273,8 +227,6 @@ class PluginValidationError extends Error {
   }
 }
 import { PluginEditor } from "./PluginsParts/PluginEditor.jsx";
-var HeadlessuiReact = HeadlessuiReactImport;
-var HeadlessuiReact2 = HeadlessuiReactImport2;
 import "./PluginsParts/McpConnectionForm.jsx";
 function PluginsView({
   children,
@@ -297,8 +249,7 @@ function PluginsView({
 }
 function LeadingHiddenView({ title, leading, children, hidden = false }) {
   return !hidden && (title || leading || children) ? (
-    <Stack
-      layout="column"
+    <Column
       justify="between"
       gap="4"
       noShrink
@@ -310,14 +261,13 @@ function LeadingHiddenView({ title, leading, children, hidden = false }) {
       )}
     >
       {title ? (
-        <Text as="h2" nowrap scale="xl2" weight="semibold">
+        <Heading nowrap scale="xl2" weight="semibold">
           {title}
-        </Text>
+        </Heading>
       ) : null}
       {leading}
       {children ? (
-        <Stack
-          layout="wrap"
+        <WrappingRow
           align="center"
           gap="2"
           fullWidth
@@ -328,13 +278,13 @@ function LeadingHiddenView({ title, leading, children, hidden = false }) {
           )}
         >
           {children}
-        </Stack>
+        </WrappingRow>
       ) : null}
-    </Stack>
+    </Column>
   ) : null;
 }
 function SearchExpandButtonView({ value, placeholder, onBlur, ...rest }) {
-  let { _: _ } = (0, LinguiReact.z)(),
+  let { _: _ } = useLingui(),
     [flag, setFlag] = React.useState(false),
     restEntry =
       rest["aria-label"] ||
@@ -379,8 +329,6 @@ let getPluginIconUrl = (value) => {
 };
 import "./PluginsParts/McpStore.jsx";
 import "./PluginsParts/SkillsStoreItemView.jsx";
-var BuiltInPluginCatalogApi = BuiltInPluginCatalogApiImport;
-var ChatUtilitiesSection1 = ChatUtilitiesSection1Import;
 let skillCatalog = BuiltInPluginCatalog.filter(
   (item) => !item.deprecated && isSkillPlugin(item),
 );
@@ -391,28 +339,28 @@ let pluginCatalog = BuiltInPluginCatalog.filter(
   (item) => !item.deprecated && !isSkillPlugin(item),
 );
 import "./PluginsParts/PluginsStoreSelectMultipleButtonView.jsx";
-let useEnabledPluginsMap = LocalState("useEnabledPluginsMap");
-let useDeletedPluginIDs = LocalState("useDeletedPluginIDs");
-let useUserPluginSettings = LocalState("useUserPluginSettings");
+let useEnabledPluginsMap = createPersistedState("useEnabledPluginsMap");
+let useDeletedPluginIDs = createPersistedState("useDeletedPluginIDs");
+let useUserPluginSettings = createPersistedState("useUserPluginSettings");
 import { PluginManager } from "./PluginsParts/PluginManager.jsx";
-LodashImport;
-var Highlight = HighlightImport;
 import "./PluginsParts/PluginsShareJsonCopyButtonView.jsx";
-var JsCookie = JsCookieImport;
 let messageFWsBTs = {
   id: "fWsBTs",
 };
 import { PluginsShareLinkButtonView } from "./PluginsParts/PluginsShareLinkButtonView.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
-import { Text } from "./components/ui/Text.jsx";
-import { Button } from "./components/ui/Button.jsx";
+import { Column } from "./components/ui/Column.jsx";
+import { WrappingRow } from "./components/ui/WrappingRow.jsx";
+import { Heading } from "./components/ui/Heading.jsx";
+import { InlineRow } from "./components/ui/InlineRow.jsx";
+import { ActionButton } from "./components/ui/ActionButton.jsx";
 function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
   let [text, setText] = React.useState(""),
     [plugin, setPlugin] = React.useState(null),
     [isOpen, setIsOpen] = React.useState(false),
     [plugin2, setPlugin2] = React.useState(null),
-    [value2, callback] = InstalledPluginsHook(null),
-    { allPlugins, chatPlugins } = SkillArchiveUtilities(),
+    [value2, callback] = useInstalledPlugins(null),
+    { allPlugins, chatPlugins } = useAvailablePlugins(),
     [isOpen2, setIsOpen2] = React.useState(false),
     chatRuntimeContext = useChatRuntimeContext(),
     { chatFeatures } = chatRuntimeContext.serverHostConfig || {},
@@ -503,9 +451,9 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
             hidden
             extraClassName="sm:block"
           >
-            <LinguiReact.O id="m5Z2VD" />
+            <Trans id="m5Z2VD" />
           </Stack>
-          <Stack
+          <Column
             as="form"
             data-element-id="plugins-import-url-form"
             onSubmit={(event) => {
@@ -519,7 +467,6 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
               setIsOpen2(false);
             }}
             my="4"
-            layout="column"
             align="center"
             justify="center"
             gap="2"
@@ -532,28 +479,22 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
               pattern={
                 PluginImportAndValidation.SHARED_PLUGIN_LINK_REGEX.source
               }
-              placeholder={LinguiCore.f._({
+              placeholder={i18n._({
                 id: "16o4lC",
               })}
               className="w-full text-sm border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500 dark:bg-zinc-800"
             />
             <Stack textAlign="center">
-              <Button
+              <ActionButton
                 data-element-id="continue-import-plugin-button"
-                variant="primary"
-                rounded="md"
-                weight="medium"
-                layout="inlineRow"
                 gap="2"
-                focusRing
-                scale="sm"
                 padding="cozy"
                 wrap="nowrap"
               >
-                <LinguiReact.O id="xGVfLh" />
-              </Button>
+                <Trans id="xGVfLh" />
+              </ActionButton>
             </Stack>
-          </Stack>
+          </Column>
         </div>
       </AppDialog>
     </div>
@@ -564,18 +505,11 @@ PluginsApi = {
 };
 export { PluginsApi };
 export {
-  LinguiReact,
-  PrefixedSelectApi,
   httpMethodOptions,
   requestBodyFormatOptions,
   responseTransformOptions,
-  LoadingSpinnerApi,
-  ChatRuntimeContextApi,
-  ChatUtilitiesApi,
   MCP_CONFIG_EXAMPLE,
   pluginFunctionTypeOptions,
-  ReactHotToast,
-  UuidUtilitiesApi,
   oauthBodyFormatOptions,
   useCachedPluginPreviewSettings,
   authTypeOptions,
@@ -586,16 +520,9 @@ export {
   SearchExpandButtonView,
   PluginsView,
   skillCatalog,
-  HeadlessuiReact2,
   pluginCatalog,
   useEnabledPluginsMap,
   useDeletedPluginIDs,
   useUserPluginSettings,
-  ChatUtilitiesSection1,
-  BuiltInPluginCatalogApi,
-  LinguiCore,
-  HeadlessuiReact,
-  Highlight,
-  JsCookie,
   messageFWsBTs,
 };

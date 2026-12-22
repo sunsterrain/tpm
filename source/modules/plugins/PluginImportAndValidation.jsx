@@ -1,8 +1,5 @@
-import { PluginVariableInterpolationApi as PluginVariableInterpolationApiImport } from "./PluginVariableInterpolation.jsx";
-let { PLUGIN_VARIABLES_REGEX } =
-  PluginVariableInterpolationApiImport.default ??
-  PluginVariableInterpolationApiImport;
-class value extends Error {
+import { PLUGIN_VARIABLES_REGEX } from "./PluginVariableInterpolation.jsx";
+class PluginFunctionValidationError extends Error {
   constructor(value2) {
     super(value2);
     this.name = "PluginFunctionValidationError";
@@ -129,26 +126,32 @@ const PluginImportAndValidation = {
   fetchPluginFromGithub: helper,
   parsedVariablesFromSpec: callback2,
   validateHTTPAction: callback3,
-  PLUGIN_VARIABLES_REGEX,
+  PLUGIN_VARIABLES_REGEX: PLUGIN_VARIABLES_REGEX,
   validatePluginFunction: function (value2) {
     if (
       value2.networkAccess !== undefined &&
       typeof value2.networkAccess != "boolean"
     )
-      throw new value("networkAccess must be a boolean.");
+      throw new PluginFunctionValidationError(
+        "networkAccess must be a boolean.",
+      );
     if (
       value2.implementationType === "javascript" ||
       value2.implementationType === "http"
     ) {
       if (!value2.openaiSpec)
-        throw new value("OpenAI Function Spec is required.");
+        throw new PluginFunctionValidationError(
+          "OpenAI Function Spec is required.",
+        );
       if (!value2.openaiSpec.name || !value2.openaiSpec.name.length)
-        throw new value('OpenAI Function Spec must have a "name" property.');
+        throw new PluginFunctionValidationError(
+          'OpenAI Function Spec must have a "name" property.',
+        );
       if (
         !value2.openaiSpec.description ||
         !value2.openaiSpec.description.length
       )
-        throw new value(
+        throw new PluginFunctionValidationError(
           'OpenAI Function Spec must have a "description" property.',
         );
     }
@@ -157,16 +160,18 @@ const PluginImportAndValidation = {
         .map((item) => `{${item}}`)
         .some((item) => !item.match(PLUGIN_VARIABLES_REGEX))
     )
-      throw new value(
+      throw new PluginFunctionValidationError(
         "Variable names in the OpenAI Function Spec must consist of only letters and numbers, without spaces or special characters.",
       );
     if (value2.implementationType === "javascript" && !value2.code)
-      throw new value("Code implementation is required.");
+      throw new PluginFunctionValidationError(
+        "Code implementation is required.",
+      );
     if (
       value2.implementationType === "javascript" &&
       !value2.code.includes(value2.openaiSpec.name)
     )
-      throw new value(
+      throw new PluginFunctionValidationError(
         `Function name: ${value2.openaiSpec.name} is not defined in your code. Please check your code.`,
       );
     if (value2.implementationType === "http")
@@ -174,11 +179,15 @@ const PluginImportAndValidation = {
         callback3(value2.httpAction);
       } catch (error) {
         console.error("http action validation error:", error);
-        throw new value("Invalid HTTP Action: " + error.message);
+        throw new PluginFunctionValidationError(
+          "Invalid HTTP Action: " + error.message,
+        );
       }
     if (value2.implementationType === "mcp" && !value2.mcpDetails)
-      throw new value("MCP server configuration is required.");
+      throw new PluginFunctionValidationError(
+        "MCP server configuration is required.",
+      );
   },
-  PluginFunctionValidationError: value,
+  PluginFunctionValidationError: PluginFunctionValidationError,
 };
 export { PluginImportAndValidation as default };

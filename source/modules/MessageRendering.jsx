@@ -3,11 +3,7 @@ import "./chat/ImageContentBlock.jsx";
 import "./account/AdminDomainCheck.jsx";
 import "./MermaidView.jsx";
 import "./chat/ImageAltTextToggle.jsx";
-import * as HighlightPackage from "./Highlight.jsx";
-const HighlightImport = {
-  U: HighlightPackage["Highlight"],
-  g: HighlightPackage["languages"],
-};
+import "./Highlight.jsx";
 import "./chat/TableViewerDialog.jsx";
 import { MarkdownMathDetector } from "./chat/MarkdownMathDetector.jsx";
 import RemarkBreaksRemarkBreaks from "remark-breaks";
@@ -16,7 +12,6 @@ import RemarkMathRemarkMath from "remark-math";
 import { UnderlinePlugin } from "./UnderlinePlugin.jsx";
 import "./icons/DownloadDocumentIcon.jsx";
 import "./state/ApplicationConstants.jsx";
-var Highlight = HighlightImport;
 import { createTopLevelDomains } from "./MessageRenderingParts/topLevelDomains.jsx";
 let topLevelDomains = createTopLevelDomains();
 import { MessageRenderingView } from "./MessageRenderingParts/MessageRenderingView.jsx";
@@ -79,7 +74,7 @@ let REHYPE_PLUGINS = [MarkdownMathDetector, UnderlinePlugin];
 let MARKDOWN_COMPONENTS = MessageRenderingView({
   showOpenInCodePen: false,
 });
-export { topLevelDomains, Highlight };
+export { topLevelDomains };
 export {
   REMARK_PLUGINS,
   REHYPE_PLUGINS,

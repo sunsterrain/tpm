@@ -19,7 +19,6 @@ import {
   useHiddenInputActions,
   useShortcutRenderer,
   useEnableFloatingToolbar2,
-  replaceFirstTextPart,
 } from "../../ChatPage.jsx";
 import {
   getMessageText,
@@ -32,21 +31,21 @@ import {
 import { useChatComposerFallbackCharacter } from "./useChatComposerFallbackCharacter.jsx";
 import { useChatComposerCharactersByMessageLimits } from "./useChatComposerCharactersByMessageLimits.jsx";
 import { useChatComposerClosePanel } from "./useChatComposerClosePanel.jsx";
-import { chatComposerHandler } from "../ChatComposerHandlers/chatComposerHandler.jsx";
-import { SkillArchiveUtilities } from "../../agents/SkillArchiveUtilities.jsx";
+import { useArtifactSelection } from "../ChatComposerHandlers/chatComposerHandler.jsx";
+import { useAvailablePlugins } from "../../agents/SkillArchiveUtilities.jsx";
 import { DEFAULT_MEMORY_SETTINGS } from "../../agents/MemoryCommandRuntime.jsx";
 import { useUserMemories } from "../../Session.jsx";
 import { DEFAULT_CONTENT_WIDTH } from "../../state/ApplicationConstants.jsx";
-import { OAuthClient } from "../../plugins/OAuthClient.jsx";
+import { useMcpClients } from "../../plugins/OAuthClient.jsx";
 import { useChatComposerHandleMessageContentUpdate } from "./useChatComposerHandleMessageContentUpdate.jsx";
 import { useClickOutside } from "../../ui/InteractionHooks.jsx";
 import { useChatComposerPart3 } from "./useChatComposerPart3.jsx";
 import { useChatComposerIsDragActive } from "./useChatComposerIsDragActive.jsx";
-import { MountEffectHook } from "../../ui/MountEffectHook.jsx";
-import { chatComposerMountEffect } from "../ChatComposerHandlers/chatComposerMountEffect.jsx";
-import { useChatComposerMaxLength } from "./useChatComposerMaxLength.jsx";
-import { useChatComposerPart5 } from "./useChatComposerPart5.jsx";
-import { useChatComposerPart2 } from "./useChatComposerPart2.jsx";
+import "../../ui/MountEffectHook.jsx";
+import "../ChatComposerHandlers/chatComposerMountEffect.jsx";
+import "./useChatComposerMaxLength.jsx";
+import "./useChatComposerPart5.jsx";
+import "./useChatComposerPart2.jsx";
 export function useChatComposerSelectArtifact({
   allowChangeModel,
   chatController,
@@ -168,7 +167,7 @@ export function useChatComposerSelectArtifact({
     artifactsGroupsMap,
     artifactVersions,
     selectArtifact,
-  } = ((...args) => chatComposerHandler(...args))({
+  } = useArtifactSelection({
     messages,
     selectedArtifactID:
       closePanelResult.activePanel?.type === "artifacts"
@@ -186,7 +185,7 @@ export function useChatComposerSelectArtifact({
       chatID,
     }),
   );
-  let { allPlugins } = SkillArchiveUtilities({
+  let { allPlugins } = useAvailablePlugins({
     preloadedInstalledPlugins: preloadUserData?.installedPlugins,
   });
   let [pluginOAuthTokens, setPluginOAuthTokens] = usePluginOAuthTokens({});
@@ -219,7 +218,7 @@ export function useChatComposerSelectArtifact({
   let id = React.useRef(new Set());
   let [queueDelaySeconds] = useQueueDelaySeconds(DEFAULT_QUEUE_DELAY_SECONDS);
   let [items3, setItems3] = React.useState([]);
-  let { mcpConnections, getClientSideMCPClient } = OAuthClient();
+  let { mcpConnections, getClientSideMCPClient } = useMcpClients();
   let [hiddenInputActions, setHiddenInputActions] = useHiddenInputActions(
     DEFAULT_HIDDEN_INPUT_ACTIONS,
   );

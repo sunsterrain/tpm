@@ -17,23 +17,23 @@ import {
 } from "../ChatUtilities.jsx";
 import ExampleChatData from "../data/ExampleChatData.jsx";
 import { i18n as CoreI18n } from "@lingui/core";
-import { callback2 } from "../SessionParts/helpers/callback2.jsx";
-import { handleChatsEpoch } from "../SessionParts/handleChatsEpoch.jsx";
+import { deleteAllSyncBases } from "../SessionParts/helpers/callback2.jsx";
+import { prepareChatUploads } from "../SessionParts/handleChatsEpoch.jsx";
 import { handleUploadsPatchesEnabled } from "../SessionParts/helpers/handleUploadsPatchesEnabled.jsx";
-import { handlePathInit2 } from "../Toolbox.jsx";
+import { fetchSyncEndpoint, decodeJwtOrNull } from "../Toolbox.jsx";
 import { SYNC_CONTENT_ENCODING_HEADER } from "../state/ApplicationConstants.jsx";
 import { messageZ8x6z3 } from "../SessionParts/data/messageZ8x6z3.jsx";
 import { messageHzceqz } from "../SessionParts/data/messageHzceqz.jsx";
 import * as Lodash from "lodash";
 import { getLocalStorage, getAppStorage } from "../Storage.jsx";
 import { getUnackedPatchChatIds } from "../SessionParts/helpers/getUnackedPatchChatIds.jsx";
-import { handleEpochUpdatedChats } from "../SessionParts/handleEpochUpdatedChats.jsx";
-import { handleRemoteMessagesLocalMessages } from "../SessionParts/handleRemoteMessagesLocalMessages.jsx";
-import { callback5 } from "../SessionParts/helpers/callback5.jsx";
-import { callback6 } from "../SessionParts/helpers/callback6.jsx";
+import { saveSyncBases } from "../SessionParts/handleEpochUpdatedChats.jsx";
+import { mergeMessages } from "../SessionParts/handleRemoteMessagesLocalMessages.jsx";
+import { compareChatsForSync } from "../SessionParts/helpers/callback5.jsx";
+import { logResolvedChatConflict } from "../SessionParts/helpers/callback6.jsx";
 import { withChatLock, chatStorage } from "../ChatStorage.jsx";
-import { handleChatUploadsAckedChatIDs } from "../SessionParts/handleChatUploadsAckedChatIDs.jsx";
-import { ToolboxSection4, value8, value9 } from "../Session.jsx";
+import { settleChatUploads } from "../SessionParts/handleChatUploadsAckedChatIDs.jsx";
+import { SyncUploadError, UnexpectedUploadError } from "../Session.jsx";
 export async function sessionProviderCallback2(
   {
     callback,
@@ -79,7 +79,7 @@ export async function sessionProviderCallback2(
   let text4 = JsCookieJsCookie.get("typingmindcloud_token");
   if (!text4) return;
   try {
-    value11 = (0, ToolboxSection4.f)(text4);
+    value11 = decodeJwtOrNull(text4);
   } catch (error) {
     console.error("Failed to parse token", error);
     captureException(error, {
@@ -141,8 +141,8 @@ export async function sessionProviderCallback2(
       setText3("error");
       return;
     }
-    resync && (await callback2());
-    let handleChatsEpochResult = await handleChatsEpoch({
+    resync && (await deleteAllSyncBases());
+    let handleChatsEpochResult = await prepareChatUploads({
       chats: options2.chats || [],
       epoch: syncStats?.apis?.chatPatch,
       resync,
@@ -195,8 +195,9 @@ export async function sessionProviderCallback2(
           temporary: true,
         });
       if (errorMessage)
-        if (error) throw new value8(errorMessage);
-        else throw new value9("Unexpected error: " + errorMessage);
+        if (error) throw new SyncUploadError(errorMessage);
+        else
+          throw new UnexpectedUploadError("Unexpected error: " + errorMessage);
       return "BLOB_BUFFER/" + blobKey;
     }
     let callback16Result = await callback16(
@@ -256,7 +257,7 @@ export async function sessionProviderCallback2(
           }),
         );
       } catch (error) {
-        if (error instanceof value8) {
+        if (error instanceof SyncUploadError) {
           setState(error.message);
           setText3("error");
           setSyncInitiatedOnDevice(true);
@@ -272,7 +273,7 @@ export async function sessionProviderCallback2(
         });
       }
     }
-    let handlePathInit2Result = await handlePathInit2({
+    let handlePathInit2Result = await fetchSyncEndpoint({
       path: "/api/sync-v2/sync",
       init: {
         method: "POST",
@@ -451,7 +452,7 @@ export async function sessionProviderCallback2(
     syncProgressReporter.onSavingStarted({
       chatsCount: updatedChats?.length || 0,
     });
-    await handleEpochUpdatedChats({
+    await saveSyncBases({
       epoch: syncResponse.apis?.chatPatch,
       updatedChats,
     });
@@ -484,7 +485,7 @@ export async function sessionProviderCallback2(
                   ...value17,
                 };
               if (!matches3) {
-                let { resolvedMessages } = handleRemoteMessagesLocalMessages({
+                let { resolvedMessages } = mergeMessages({
                   remoteMessages: remoteChat.messages || [],
                   localMessages: localChat.messages || [],
                   deletedMessageUUIDs:
@@ -520,8 +521,9 @@ export async function sessionProviderCallback2(
               remoteChat: value13,
               localChat: value15,
             }),
-            { equal } = callback5(value13, value16);
-          equal || callback6(value13, value16).catch(console.error);
+            { equal } = compareChatsForSync(value13, value16);
+          equal ||
+            logResolvedChatConflict(value13, value16).catch(console.error);
           await getAppStorage().set(text6, {
             ...value16,
             syncedAt: equal ? value13.syncedAt : null,
@@ -545,7 +547,7 @@ export async function sessionProviderCallback2(
           filtered.map((item) => [
             item.chatID || item.id,
             (value13) => {
-              let { equal } = callback5(item, value13);
+              let { equal } = compareChatsForSync(item, value13);
               return equal
                 ? {
                     syncedAt: syncResponse.lastSyncAt,
@@ -557,7 +559,7 @@ export async function sessionProviderCallback2(
           ]),
         ),
       ));
-    let { droppedBasesDeleted } = await handleChatUploadsAckedChatIDs({
+    let { droppedBasesDeleted } = await settleChatUploads({
       chatUploads: handleChatsEpochResult,
       ackedChatIDs: set,
       retryChatIDs: set2,
@@ -992,7 +994,7 @@ export async function sessionProviderCallback2(
                     ));
     }
   } catch (error) {
-    if (error instanceof value8) {
+    if (error instanceof SyncUploadError) {
       setState(error.message);
       setText3("error");
       setSyncInitiatedOnDevice(true);

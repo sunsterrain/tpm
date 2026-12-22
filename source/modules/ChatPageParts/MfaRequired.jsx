@@ -1,18 +1,21 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { ShieldIcon } from "../icons/ShieldIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import "../ChatPage.jsx";
-import { MfaProofCancelButtonView } from "../account/MfaProofForm.jsx";
-import { MfaRecoveryCodesPanel } from "../account/MfaRecoveryCodesPanel.jsx";
-import { MfaProofForm } from "../account/MfaProofForm.jsx";
-import { MfaRecoveryCodesSetupPanel } from "../account/MfaRecoveryCodesPanel.jsx";
+import {
+  MfaProofCancelButtonView,
+  MfaProofForm,
+} from "../account/MfaProofForm.jsx";
+import {
+  MfaRecoveryCodesPanel,
+  MfaRecoveryCodesSetupPanel,
+} from "../account/MfaRecoveryCodesPanel.jsx";
 import { MfaMethodChooser } from "../account/MfaMethodChooser.jsx";
 import { AppDialog } from "../Dialog.jsx";
-import {
-  LINK_BUTTON_CLASS,
-  MUTED_TEXT_CLASS,
-} from "../ui/AccountFormStyles.jsx";
+import { MUTED_TEXT_CLASS } from "../ui/AccountFormStyles.jsx";
+import { MutedText } from "../components/ui/MutedText.jsx";
+import { TextLinkButton } from "../components/ui/TextLinkButton.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import {
   handlePathBody,
@@ -24,8 +27,9 @@ import {
 import { useLingui, Trans } from "@lingui/react";
 import { DialogTitle } from "@headlessui/react";
 import * as React from "react";
-import { Text } from "../components/ui/Text.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Row } from "../components/ui/Row.jsx";
 export function MfaRequired({
   requirement,
   workspaceName,
@@ -58,7 +62,7 @@ export function MfaRequired({
     });
     ok ? setState3(json) : setFlag2(true);
   };
-  MountEffectHook(() => {
+  useMountEffect(() => {
     setFlag3(isPasskeySupported());
     callback();
   });
@@ -140,16 +144,16 @@ export function MfaRequired({
       <Trans id="z5n1Xp" />
     ),
     value6 = (
-      <button
+      <TextLinkButton
         type="button"
         data-element-id="mfa-required-log-out-button"
-        className={joinClassNames(LINK_BUTTON_CLASS, "-my-2.5 py-2.5")}
+        className="-my-2.5 py-2.5"
         disabled={isDisabled2}
         onClick={handleClick}
       >
         {isDisabled2 ? <LoadingSpinner /> : null}
         <Trans id="FgAxTj" />
-      </button>
+      </TextLinkButton>
     );
   return (
     <div
@@ -175,7 +179,7 @@ export function MfaRequired({
             >
               {value5}
             </DialogTitle>
-            <Text as="p" mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
+            <Paragraph mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
               {isMissing3 ? (
                 <Trans
                   id="uiB1qy"
@@ -191,7 +195,7 @@ export function MfaRequired({
                   }}
                 />
               )}
-            </Text>
+            </Paragraph>
             <ThemedButton
               data-element-id="mfa-required-set-up-button"
               className="mt-5 w-full"
@@ -200,9 +204,9 @@ export function MfaRequired({
             >
               <Trans id="TqD3H5" />
             </ThemedButton>
-            <Stack mt="4" layout="row" justify="end">
+            <Row mt="4" justify="end" align="none">
               {value6}
-            </Stack>
+            </Row>
           </div>
         ) : null}
         {state === "choose" ? (
@@ -265,8 +269,7 @@ export function MfaRequired({
             >
               {value5}
             </DialogTitle>
-            <Text
-              as="p"
+            <Paragraph
               mb="4"
               mt="1"
               className={joinClassNames(MUTED_TEXT_CLASS)}
@@ -280,7 +283,7 @@ export function MfaRequired({
                   <Trans id="rgS32K" />
                 )
               ) : null}
-            </Text>
+            </Paragraph>
             {isMissing4 ? (
               <MfaProofCancelButtonView
                 data-element-id="mfa-required-verify-form"
@@ -297,22 +300,18 @@ export function MfaRequired({
                 error={error}
               />
             ) : (
-              <Stack
+              <CenteredRow
                 role="status"
                 aria-label={_10({
                   id: "yQE2r9",
                 })}
-                layout="row"
                 className="min-h-[8rem]"
-                align="center"
-                justify="center"
               >
                 <LoadingSpinner />
-              </Stack>
+              </CenteredRow>
             )}
             {isMissing2 ? (
-              <Text
-                as="p"
+              <Paragraph
                 data-element-id="mfa-required-passkey-elsewhere-note"
                 mt="4"
                 className={joinClassNames(MUTED_TEXT_CLASS)}
@@ -332,14 +331,12 @@ export function MfaRequired({
                     }}
                   />
                 )}
-              </Text>
+              </Paragraph>
             ) : null}
             {isMissing4 && value4 === "recovery_code" ? (
-              <p
-                className={joinClassNames(
-                  MUTED_TEXT_CLASS,
-                  "mt-4 border-t border-slate-200 pt-4 dark:border-white/10",
-                )}
+              <MutedText
+                as="p"
+                className="mt-4 border-t border-slate-200 pt-4 dark:border-white/10"
               >
                 <Trans
                   id="BQbOTn"
@@ -347,11 +344,11 @@ export function MfaRequired({
                     workspaceLabel: value3,
                   }}
                 />
-              </p>
+              </MutedText>
             ) : null}
-            <Stack mt="4" layout="row" justify="end">
+            <Row mt="4" justify="end" align="none">
               {value6}
-            </Stack>
+            </Row>
           </div>
         ) : null}
         {state === "codesLeft" ? (
@@ -374,9 +371,9 @@ export function MfaRequired({
               )}
             </DialogTitle>
             {state2 <= LOW_RECOVERY_CODES_THRESHOLD ? (
-              <Text as="p" mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
+              <Paragraph mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
                 <Trans id="OFrY7i" />
-              </Text>
+              </Paragraph>
             ) : null}
             <ThemedButton
               data-element-id="mfa-required-continue-button"

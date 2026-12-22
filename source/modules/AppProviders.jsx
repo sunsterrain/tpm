@@ -1,17 +1,17 @@
 import "react/jsx-runtime";
 import * as StyledJsxStyle from "styled-jsx/style";
-import * as JsCookiePackage from "js-cookie";
-const JsCookieImport = {
-  f: JsCookiePackage["default"],
-};
-import * as SuperjsonImport from "superjson";
-import { LocalizationApi as LocalizationApiImport } from "./Localization.jsx";
+import "js-cookie";
+import superjson from "superjson";
+import {
+  loadLocale,
+  resolveLocaleAlias,
+  captureAttributionFromUrl,
+} from "./Localization.jsx";
 import dynamic from "next/dynamic";
 import English from "./English.jsx";
-import { resolveLocaleAlias } from "./Localization.jsx";
 import { applyLocaleToDocument } from "./i18n/RightToLeftLayoutUtilities.jsx";
-import { DirectionProviderApi as DirectionProviderApiImport } from "./i18n/DirectionProvider.jsx";
-import { TextDirectionHook } from "./i18n/TextDirectionHook.jsx";
+import { Provider } from "./i18n/DirectionProvider.jsx";
+import { useTextDirection } from "./i18n/TextDirectionHook.jsx";
 import { polyfillFindLastIndex } from "./ChatUtilities.jsx";
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
@@ -25,17 +25,12 @@ import { PopupStackProvider } from "./state/PopupStackContext.jsx";
 import { SessionProvider } from "./Session.jsx";
 import { HostedUserProvider } from "./account/HostedUserProvider.jsx";
 import { resolveStoredLocale } from "./LocaleCookie.jsx";
-import { captureAttributionFromUrl } from "./Localization.jsx";
 import * as Font from "./Font.js";
 import { useRouter } from "next/router";
 import { Toaster } from "react-hot-toast";
-import { ChatStorageSection2 as ChatStorageSection2Import } from "./ChatStorage.jsx";
+import { IS_SELF_HOSTED_BUILD } from "./ChatStorage.jsx";
 import { ServerHostConfigProvider } from "./state/ServerHostConfigContext.jsx";
 import { SiteLocationProvider } from "./state/SiteLocationContext.jsx";
-let AppProvidersApi;
-JsCookieImport;
-const default2 = SuperjsonImport.default;
-var LocalizationApi = LocalizationApiImport;
 let map = new Map([["en", English.messages]]);
 let helper = () => null;
 let registerLocaleMessages = (value) => (value2) => {
@@ -55,15 +50,9 @@ function Component({ locale }) {
     : null;
   return _Viewr ? <_Viewr /> : null;
 }
-var DirectionProviderApi = DirectionProviderApiImport;
-var DirectionProviderApi = DirectionProviderApi;
 function AppProvidersView({ children }) {
-  let { direction } = TextDirectionHook();
-  return (
-    <DirectionProviderApi.Provider dir={direction}>
-      {children}
-    </DirectionProviderApi.Provider>
-  );
+  let { direction } = useTextDirection();
+  return <Provider dir={direction}>{children}</Provider>;
 }
 import "./AppProvidersParts/AppCrashReloadButtonView.jsx";
 let isStorageQuotaError = (value) => {
@@ -87,7 +76,6 @@ let element = {
   },
 };
 Font.default.variable != null && (element.variable = Font.default.variable);
-var ChatStorageSection2 = ChatStorageSection2Import;
 polyfillFindLastIndex();
 let LazyStaleVersionReloadDialog = dynamic(
   () =>
@@ -110,7 +98,7 @@ let set = new Set();
 let set2 = new Set();
 function AppProviders2({ Component: _Viewe, pageProps = {} } = {}) {
   let value = pageProps._superjson
-      ? default2.deserialize(pageProps)
+      ? superjson.deserialize(pageProps)
       : pageProps,
     { siteLocale, siteMessages, appLocale } = pageProps,
     isMissing = !!siteLocale,
@@ -152,7 +140,7 @@ function AppProviders2({ Component: _Viewe, pageProps = {} } = {}) {
       if (!value3) {
         if (!set2.has(value2)) {
           set2.add(value2);
-          (0, LocalizationApi.f)(value2).finally(() => set2.delete(value2));
+          loadLocale(value2).finally(() => set2.delete(value2));
         }
         return;
       }
@@ -163,17 +151,13 @@ function AppProviders2({ Component: _Viewe, pageProps = {} } = {}) {
     value5 = ea.useMemo(() => null, [isMissing2, appLocale]),
     callback = async () => {
       let storedLocale = resolveStoredLocale();
-      storedLocale &&
-        storedLocale !== "en" &&
-        (await (0, LocalizationApi.f)(storedLocale));
+      storedLocale && storedLocale !== "en" && (await loadLocale(storedLocale));
     },
     value6 = useRouter();
   if (value6.query?.debugMode === "storage") return <StorageDebug />;
   let isMissing4 = !!value?.org,
     isMissing5 =
-      !ChatStorageSection2.f &&
-      !isMissing4 &&
-      isMarketingRoute(value6.pathname);
+      !IS_SELF_HOSTED_BUILD && !isMissing4 && isMarketingRoute(value6.pathname);
   return value6.pathname === "/sandbox" ? (
     <_Viewe {...value} />
   ) : (
@@ -267,9 +251,5 @@ function AppProviders2({ Component: _Viewe, pageProps = {} } = {}) {
     </StorageErrorNotice>
   );
 }
-AppProvidersApi = {
-  default: AppProviders2,
-};
-export default AppProvidersApi.default;
-export { AppProvidersApi };
+export default AppProviders2;
 export { registerLocaleMessages, isStorageQuotaError };

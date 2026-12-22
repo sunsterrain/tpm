@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Highlight } from "../DocumentPreview.jsx";
+import "../DocumentPreview.jsx";
 import {
   REMARK_PLUGINS,
   REHYPE_PLUGINS,
@@ -9,6 +9,7 @@ import { MathRenderer } from "../MathRenderer.jsx";
 import { formatBytes } from "../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Highlight as SharedHighlight } from "../Highlight.jsx";
 export function BlobIsMarkdownView({
   blob,
   isMarkdown,
@@ -73,7 +74,7 @@ export function BlobIsMarkdownView({
           </MathRenderer>
         </div>
       ) : isMissing ? (
-        <Highlight.U
+        <SharedHighlight
           language={language}
           showLineNumbers={true}
           wrapLongLines={true}
@@ -98,7 +99,7 @@ export function BlobIsMarkdownView({
           }}
         >
           {state}
-        </Highlight.U>
+        </SharedHighlight>
       ) : (
         <pre className="m-0 whitespace-pre-wrap break-words p-4 font-mono text-xs leading-5 text-slate-800 dark:text-slate-200">
           {state}

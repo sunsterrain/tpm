@@ -1,5 +1,6 @@
-import { Stack } from "../../components/ui/Stack.jsx";
-import { Button } from "../../components/ui/Button.jsx";
+import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
+import { SplitRow } from "../../components/ui/SplitRow.jsx";
+import { IconButton } from "../../components/ui/IconButton.jsx";
 import { i18n as CoreI18n } from "@lingui/core";
 import { EditPencilIcon } from "../../icons/EditPencilIcon.jsx";
 export function ChatConversationStarterItem({
@@ -10,7 +11,7 @@ export function ChatConversationStarterItem({
   handleMessageContentUpdate,
 }) {
   return (
-    <Stack
+    <SplitRow
       data-element-id="chat-conversation-starter-item"
       data-element-key={conversationStarter.id}
       onClick={() => {
@@ -24,17 +25,14 @@ export function ChatConversationStarterItem({
       px="3"
       textSize="sm"
       textAlign="start"
-      layout="row"
-      align="center"
-      justify="between"
       gap="2"
       cursor="pointer"
       group
     >
-      <Stack layout="row" align="center" justify="center" gap="2">
+      <CenteredRow gap="2">
         <span className="line-clamp-2">{conversationStarter.text}</span>
-      </Stack>
-      <Button
+      </CenteredRow>
+      <IconButton
         data-element-id="chat-conversation-starter-edit-button"
         aria-label={CoreI18n._({
           id: "_t9Hiz",
@@ -50,12 +48,11 @@ export function ChatConversationStarterItem({
         rounded="lg"
         layout="inlineCenter"
         transition="colors"
-        padding="iconMd"
         box="square"
         className="group-hover:opacity-100 opacity-0 ring-1 ring-slate-400 dark:ring-white/20 focus-visible:outline-blue-600 md:p-1 md:rounded-md"
       >
         <EditPencilIcon className="w-4 h-4" />
-      </Button>
-    </Stack>
+      </IconButton>
+    </SplitRow>
   );
 }

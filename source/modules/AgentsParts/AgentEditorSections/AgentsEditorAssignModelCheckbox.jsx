@@ -1,6 +1,6 @@
-import { Stack } from "../../components/ui/Stack.jsx";
+import { Column } from "../../components/ui/Column.jsx";
 import { LabeledToggleSwitch } from "../../ui/LabeledToggleSwitch.jsx";
-import { Field } from "../../components/ui/Field.jsx";
+import { SelectField } from "../../components/ui/SelectField.jsx";
 export function AgentsEditorAssignModelCheckbox({
   _,
   enabled2,
@@ -11,7 +11,7 @@ export function AgentsEditorAssignModelCheckbox({
   state11,
 }) {
   return (
-    <Stack layout="column" gap="2">
+    <Column gap="2">
       <div>
         <LabeledToggleSwitch
           data-element-id="agents-editor-assign-model-checkbox"
@@ -34,8 +34,7 @@ export function AgentsEditorAssignModelCheckbox({
         />
       </div>
       {enabled2 ? (
-        <Field
-          as="select"
+        <SelectField
           data-element-id="agents-editor-model-select"
           variant="ringGrayPlain"
           scale="selectCompact"
@@ -75,8 +74,8 @@ export function AgentsEditorAssignModelCheckbox({
               {item.title}
             </option>
           ))}
-        </Field>
+        </SelectField>
       ) : null}
-    </Stack>
+    </Column>
   );
 }

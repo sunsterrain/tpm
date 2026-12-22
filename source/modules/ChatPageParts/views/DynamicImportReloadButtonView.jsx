@@ -1,6 +1,6 @@
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Trans } from "@lingui/react";
-import { Button } from "../../components/ui/Button.jsx";
+import { LinkButton } from "../../components/ui/LinkButton.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 export function DynamicImportReloadButtonView({ error, pastDelay }) {
   return error ? (
@@ -15,15 +15,14 @@ export function DynamicImportReloadButtonView({ error, pastDelay }) {
       className="text-gray-500 dark:text-gray-400"
     >
       <Trans id="fWsBTs" />
-      <Button
+      <LinkButton
         data-element-id="dynamic-import-reload-button"
         type="button"
         onClick={() => window.location.reload()}
-        variant="link"
         weight="medium"
       >
         <Trans id="HpK_8d" />
-      </Button>
+      </LinkButton>
     </Stack>
   ) : pastDelay ? (
     <Stack

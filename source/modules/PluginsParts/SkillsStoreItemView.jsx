@@ -5,7 +5,9 @@ import "../Plugins.jsx";
 import { PluginIcon } from "../plugins/PluginIcon.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export function SkillsStoreItemView({
   plugin,
@@ -18,13 +20,11 @@ export function SkillsStoreItemView({
   onInstallClick,
 }) {
   return (
-    <Stack
+    <Row
       data-element-id="skills-store-item"
       data-element-key={plugin.uuid}
       padding="4"
       gap="2"
-      layout="row"
-      align="center"
       rounded="xl"
       bordered
       className="border-slate-200 dark:border-slate-700 hover:bg-slate-900/10 dark:hover:bg-white/20"
@@ -32,26 +32,20 @@ export function SkillsStoreItemView({
       cursor="pointer"
       onClick={onCardClick}
     >
-      <Stack
-        layout="row"
-        align="center"
-        justify="between"
-        overflow="hidden"
-        gap="4"
-      >
-        <Stack layout="row" align="center" justify="start" gap="4" fullWidth>
+      <SplitRow overflow="hidden" gap="4">
+        <Row justify="start" gap="4" fullWidth>
           <Stack shrinkNone>
             <PluginIcon plugin={plugin} size="medium" />
           </Stack>
           <Stack fullWidth space="1">
-            <Text as="p" scale="sm" weight="semibold" className="line-clamp-2">
+            <Paragraph scale="sm" weight="semibold" className="line-clamp-2">
               {plugin.title}
-            </Text>
+            </Paragraph>
             <div className="font-normal text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
               {plugin.skill?.description || ""}
             </div>
           </Stack>
-        </Stack>
+        </Row>
         {multiSelectMode ? (
           <div
             data-element-id="skills-store-item-select-panel"
@@ -65,12 +59,11 @@ export function SkillsStoreItemView({
             />
           </div>
         ) : null}
-      </Stack>
+      </SplitRow>
       {multiSelectMode ? null : (
         <div>
           {installed ? (
-            <Text
-              as="p"
+            <Paragraph
               tone="success"
               className="dark:text-green-400"
               layout="row"
@@ -78,7 +71,7 @@ export function SkillsStoreItemView({
               gap="2"
             >
               <CheckIcon className="w-4 h-4" />
-            </Text>
+            </Paragraph>
           ) : (
             <Button
               data-element-id="skills-store-item-install-button"
@@ -103,6 +96,6 @@ export function SkillsStoreItemView({
           )}
         </div>
       )}
-    </Stack>
+    </Row>
   );
 }

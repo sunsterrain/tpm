@@ -1,31 +1,31 @@
 import {
-  UuidUtilitiesApiBinding4,
   RemoteModelResponseGenerator,
   ModelResponseGenerator,
-  ChatUtilitiesSection1Binding3,
   loadSkillResourceFromLocalBlob,
-  ProviderCatalogApiBinding3,
 } from "../ModelResponse.jsx";
-import { handleCacheKeyCacheGroup2 } from "../state/ClientCache.jsx";
+import { getOrCreateCachedValue } from "../state/ClientCache.jsx";
 import {
   getBlobAsFile as ChatStorage_A,
   getBlobAsDataURL,
 } from "../ChatStorage.jsx";
-import { InstalledPluginsHook } from "../plugins/InstalledPluginsHook.jsx";
-import { ProviderSettingsHook } from "../providers/ProviderSettingsHook.jsx";
-import { InstalledModelsHook } from "../providers/InstalledModelsHook.jsx";
+import { useInstalledPlugins } from "../plugins/InstalledPluginsHook.jsx";
+import { useProviders } from "../providers/ProviderSettingsHook.jsx";
+import { useInstalledModels } from "../providers/InstalledModelsHook.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useServerHostConfig } from "../state/ServerHostConfigContext.jsx";
 import { useFileUploader } from "./useFileUploader.jsx";
 import { useMemo, useCallback } from "react";
 import { runPlugin } from "./runPlugin.jsx";
+import { v4 as uuidv4 } from "uuid";
+import { isSkillPlugin } from "../ChatUtilitiesParts/helpers/buildSkillCatalogueEntry.jsx";
+import { MODEL_CATALOG } from "../ProviderCatalog.jsx";
 export const useGenerator = () => {
   let serverHostConfig = useServerHostConfig(),
     chatRuntimeContext = useChatRuntimeContext(),
-    { getModelInfo, allModels } = InstalledModelsHook(),
+    { getModelInfo, allModels } = useInstalledModels(),
     { uploadFileToCurrentUserStorage } = useFileUploader(),
-    { getProviderWithSettingsByID } = ProviderSettingsHook(),
-    [items] = InstalledPluginsHook(),
+    { getProviderWithSettingsByID } = useProviders(),
+    [items] = useInstalledPlugins(),
     value = useMemo(
       () => serverHostConfig.managed && !serverHostConfig.allowUserAPIKey,
       [serverHostConfig],
@@ -40,7 +40,7 @@ export const useGenerator = () => {
         getProviderWithSettingsByID:
           getProviderWithSettingsByID2 = getProviderWithSettingsByID,
       } = {}) => {
-        let value2 = (0, UuidUtilitiesApiBinding4.f)();
+        let value2 = uuidv4();
         return value
           ? new RemoteModelResponseGenerator({
               id: value2,
@@ -75,9 +75,7 @@ export const useGenerator = () => {
               getPluginByUUID: (value3) =>
                 plugins.find((plugin) => plugin.uuid === value3) ||
                 items.find(
-                  (item) =>
-                    item.uuid === value3 &&
-                    (0, ChatUtilitiesSection1Binding3.Z)(item),
+                  (item) => item.uuid === value3 && isSkillPlugin(item),
                 ),
               loadSkillResource: loadSkillResourceFromLocalBlob,
               ...(plugins.length
@@ -91,7 +89,7 @@ export const useGenerator = () => {
                     },
                   }
                 : {}),
-              cacheController: handleCacheKeyCacheGroup2,
+              cacheController: getOrCreateCachedValue,
               blobStorageController: {
                 getBlobBase64: getBlobAsDataURL,
               },
@@ -121,7 +119,7 @@ export const useGenerator = () => {
       () =>
         chatRuntimeContext.isAdminPanel
           ? [
-              ...ProviderCatalogApiBinding3.Q,
+              ...MODEL_CATALOG,
               ...(chatRuntimeContext.serverOrg?.systemModels || []),
             ]
           : allModels.filter((allModel) => allModel.installed),

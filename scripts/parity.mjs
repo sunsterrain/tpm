@@ -174,6 +174,10 @@ async function inspect(root) {
     await input.waitFor({ timeout: 12000 });
     const restored = await readDraft();
     assert.equal(restored.replace(/\r/g, ""), expectedDraft, "same-origin reload must restore the draft");
+    // The app starts observing the composer size one second after mount and ignores the first event.
+    // Resizing before that leaves the scroll spacer at its old height, in the original too, so let
+    // the observer start before the resize and let its debounced update finish after it.
+    await page.waitForTimeout(3000);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.emulateMedia({ colorScheme: "dark" });
     const darkApplied = await page
@@ -190,6 +194,7 @@ async function inspect(root) {
         await new Promise((r) => setTimeout(r, 300));
       }
     });
+    await page.waitForTimeout(1500);
     const mobileLook = await appearance(page);
     const mobile = await input.evaluate((el) => {
       const r = el.getBoundingClientRect();

@@ -3,10 +3,11 @@ import * as React from "react";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import "react/jsx-runtime";
-import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { OrangeDot } from "../components/common/OrangeDot.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
 export function OutputCustomInstructionsSettingContainerView({
   outputCustomInstructions,
   setOutputCustomInstructions,
@@ -15,15 +16,12 @@ export function OutputCustomInstructionsSettingContainerView({
   let value = React.useId(),
     matches = outputCustomInstructions.trim() !== "";
   return (
-    <Stack
+    <Column
       data-element-id="output-custom-instructions-setting-container"
-      layout="column"
       gapY="1"
     >
-      <Stack
+      <Row
         data-element-id="output-custom-instructions-setting-header"
-        layout="row"
-        align="center"
         justify="start"
         gap="2"
       >
@@ -40,7 +38,7 @@ export function OutputCustomInstructionsSettingContainerView({
         {matches ? (
           <>
             <OrangeDot />
-            <Button
+            <LinkButton
               type="button"
               data-element-id="output-custom-instructions-reset-button"
               onClick={() => {
@@ -51,10 +49,10 @@ export function OutputCustomInstructionsSettingContainerView({
               scale="sm"
             >
               <Trans id="OfhWJH" />
-            </Button>
+            </LinkButton>
           </>
         ) : null}
-      </Stack>
+      </Row>
       <StyledTextarea
         id={value}
         data-element-id="output-custom-instructions-setting-input"
@@ -69,6 +67,6 @@ export function OutputCustomInstructionsSettingContainerView({
         })}
         className="py-2"
       />
-    </Stack>
+    </Column>
   );
 }

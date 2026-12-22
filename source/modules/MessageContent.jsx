@@ -8,11 +8,13 @@ import { PinOutlineIcon } from "./icons/PinOutlineIcon.jsx";
 import { ResponseTimestampButton } from "./MessageContentViews/ResponseTimestampButton.jsx";
 import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
-import { ImageContentBlock } from "./chat/ImageContentBlock.jsx";
+import {
+  ImageContentBlock,
+  BlockAllowPreviewView,
+} from "./chat/ImageContentBlock.jsx";
 import "./audio/SpeechPlayer.jsx";
 import "./chat/ArtifactCardsAndSearchSources.jsx";
-import { BlockAllowPreviewView } from "./chat/ImageContentBlock.jsx";
-import { LoadingSpinnerApi as LoadingSpinnerApiImport } from "./icons/LoadingSpinner.jsx";
+import "./icons/LoadingSpinner.jsx";
 import "./MathRenderer.jsx";
 import "./plugins/PluginIcon.jsx";
 import { RawContentPreview } from "./icons/ReactIconsSingleGlyph.jsx";
@@ -25,13 +27,12 @@ import "./icons/MoreVerticalIcon.jsx";
 import { ChecklistIcon } from "./icons/ClockSearchAndUtilityIcons.jsx";
 import "./icons/EditPencilIcon.jsx";
 import { BranchSplitIcon } from "./icons/EditChatAndExternalLinkIcons.jsx";
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "./ChatUtilities.jsx";
 import {
   isChatFeatureEnabled,
   formatLocalizedDate,
   md5Hash,
 } from "./ChatUtilities.jsx";
-import { TextDirectionHook } from "./i18n/TextDirectionHook.jsx";
+import { useTextDirection } from "./i18n/TextDirectionHook.jsx";
 import "./icons/ChevronDownIcon.jsx";
 import { PaperclipIcon } from "./ChatStorage.jsx";
 import {
@@ -42,11 +43,10 @@ import { ATTACHMENT_REF_TYPE } from "./chat/AttachmentReferenceResolver.jsx";
 import "./icons/AlertCircleIcon.jsx";
 import "./attachments/AttachmentCommandRuntime.jsx";
 import "./plugins/AttachmentParameterUtilities.jsx";
-import { MemoryCommandRuntimeSection5 as MemoryCommandRuntimeSection5Import } from "./agents/MemoryCommandRuntime.jsx";
+import "./agents/MemoryCommandRuntime.jsx";
 import "./chat/WebSearchActionLabels.jsx";
 import "./chat/AttachmentAndImageViewer.jsx";
 import "./ui/MountEffectHook.jsx";
-import "./ui/IntersectionObserverUtilities.jsx";
 import "./ui/LabeledCheckbox.jsx";
 import "./icons/ChevronRightIcon.jsx";
 import "./icons/PinFilledIcon.jsx";
@@ -60,10 +60,8 @@ import "./attachments/AttachmentBlobUrlHook.jsx";
 import "./state/IsHttpUrl.jsx";
 import { WarningIcon } from "./icons/ReactIconsMediumPack.jsx";
 import "react-hot-toast";
-import { LocalState } from "./LocalState.jsx";
+import { createPersistedState } from "./LocalState.jsx";
 import "./ui/ConfirmationButton.jsx";
-var LoadingSpinnerApi = LoadingSpinnerApiImport;
-var ChatUtilitiesApi = ChatUtilitiesApiImport;
 let items = [
   "edit",
   "delete",
@@ -105,7 +103,7 @@ let MessageItem = React.memo(function ({
   onToggleSelectMode,
 }) {
   let { _: _ } = useLingui(),
-    { inlineStartPlace } = TextDirectionHook(),
+    { inlineStartPlace } = useTextDirection(),
     { chatFeatures } = useChatRuntimeContext().serverHostConfig || {},
     [flag, setFlag] = React.useState(false),
     [flag2, setFlag2] = React.useState(false);
@@ -359,7 +357,6 @@ function BlockView({ block }) {
     </GrayItalicNote>
   );
 }
-var MemoryCommandRuntimeSection5 = MemoryCommandRuntimeSection5Import;
 import "./MessageContentParts/ToolUseDetailsButtonView.jsx";
 import "./MessageContentParts/UserMessageView.jsx";
 import "./MessageContentParts/WebsearchCallsBlockView.jsx";
@@ -449,7 +446,7 @@ let callback = ({ activityGroup, startedAt, finishedAt }) => {
     );
   }
 };
-let callback2 = (value, value2) => {
+let ensureActivityGroup = (value, value2) => {
   if (!value.currentActivityGroup) {
     let options = {
       kind: "activity-group",
@@ -495,7 +492,7 @@ let callback2 = (value, value2) => {
         });
   currentActivityGroup.parts.push(value2);
 };
-let callback3 = (value, value2) => {
+let pushContentMessage = (value, value2) => {
   value.currentActivityGroup = null;
   value.displayPlan.push({
     ...value2,
@@ -522,7 +519,7 @@ let callback4 = (value, value2) => {
     return;
   }
   if (text === "tool" || text === "function")
-    return void callback2(value, value2);
+    return void ensureActivityGroup(value, value2);
   let hasReasoningContentResult = hasReasoningContent(message),
     matches = getToolCalls(message).length > 0,
     hasProviderToolCallsResult = hasProviderToolCalls(message),
@@ -530,24 +527,24 @@ let callback4 = (value, value2) => {
       hasVisibleContent(message) ||
       (!hasReasoningContentResult && !matches && !hasProviderToolCallsResult);
   hasReasoningContentResult &&
-    callback2(value, {
+    ensureActivityGroup(value, {
       ...value2,
       renderOnly: "thinking",
     });
   hasProviderToolCallsResult &&
-    callback2(value, {
+    ensureActivityGroup(value, {
       ...value2,
       renderOnly: "provider-tools",
     });
-  hasVisibleContentResult && callback3(value, value2);
+  hasVisibleContentResult && pushContentMessage(value, value2);
   matches &&
-    callback2(value, {
+    ensureActivityGroup(value, {
       ...value2,
       renderOnly: "tools",
     });
   !hasVisibleContentResult &&
     isMessageIncomplete(message) &&
-    callback3(value, value2);
+    pushContentMessage(value, value2);
 };
 const appendDeltaToDisplayPlan = ({ displayPlan, loading, deltaMessage }) => {
   if (!loading) return displayPlan;
@@ -617,31 +614,31 @@ const MessageContent__ = ({ messages }) => {
   });
   return value.displayPlan;
 };
-let value5 = /^[ \t]*(`{3,}|~{3,})(.*)$/;
-let value6 = /^[ \t]*(`{3,}|~{3,})[ \t]*$/;
-let value7 = /(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)/g;
-let value8 = /\\\[(\s*[\s\S]*?)\\\]/g;
-let value9 = /\\\((\s*[\s\S]*?)\\\)/g;
-function callback5(text) {
+let CODE_FENCE_OPEN_PATTERN = /^[ \t]*(`{3,}|~{3,})(.*)$/;
+let CODE_FENCE_CLOSE_PATTERN = /^[ \t]*(`{3,}|~{3,})[ \t]*$/;
+let INLINE_CODE_PATTERN = /(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)/g;
+let BLOCK_MATH_PATTERN = /\\\[(\s*[\s\S]*?)\\\]/g;
+let INLINE_MATH_PATTERN = /\\\((\s*[\s\S]*?)\\\)/g;
+function toDollarMath(text) {
   return text
-    .replace(value8, (value, value2) => "$$" + value2 + "$$")
-    .replace(value9, (value, value2) => "$$" + value2 + "$$");
+    .replace(BLOCK_MATH_PATTERN, (value, value2) => "$$" + value2 + "$$")
+    .replace(INLINE_MATH_PATTERN, (value, value2) => "$$" + value2 + "$$");
 }
 import "./MessageContentParts/ResponseCitationsToggleButtonView.jsx";
 function MessageContentView() {
   return (
     <Stack className="text-yellow-600" textSize="xs" textAlign="start">
-      <Stack weight="semibold" layout="row" align="center" mb="1">
+      <Row weight="semibold" mb="1">
         <WarningIcon className="inline-block me-1 w-4 h-4" />
         <Trans id="0OOM9Q" />
-      </Stack>
+      </Row>
       <div>
         <Trans id="5s_HP0" />
       </div>
     </Stack>
   );
 }
-let usePluginOAuthTokens = LocalState("usePluginOAuthTokens");
+let usePluginOAuthTokens = createPersistedState("usePluginOAuthTokens");
 let messageLkE00_ = {
   id: "lkE00_",
 };
@@ -676,7 +673,9 @@ ${json}
         text2 += part;
         if (
           (function ({ line, openFence }) {
-            let match = line.replace(/\r?\n$/, "").match(value6);
+            let match = line
+              .replace(/\r?\n$/, "")
+              .match(CODE_FENCE_CLOSE_PATTERN);
             if (!match) return false;
             let [, list] = match;
             return (
@@ -693,7 +692,7 @@ ${json}
         continue;
       }
       let value3 = (function (text3) {
-        let match = text3.replace(/\r?\n$/, "").match(value5);
+        let match = text3.replace(/\r?\n$/, "").match(CODE_FENCE_OPEN_PATTERN);
         if (!match) return null;
         let [, list, value4] = match;
         return list[0] === "`" && value4.includes("`")
@@ -717,12 +716,12 @@ ${json}
       var text = item.text;
       let text2 = "",
         number = 0;
-      for (let item2 of text.matchAll(value7)) {
-        text2 += callback5(text.slice(number, item2.index));
+      for (let item2 of text.matchAll(INLINE_CODE_PATTERN)) {
+        text2 += toDollarMath(text.slice(number, item2.index));
         text2 += item2[0];
         number = item2.index + item2[0].length;
       }
-      return text2 + callback5(text.slice(number));
+      return text2 + toDollarMath(text.slice(number));
     })
     .join("");
 }
@@ -730,10 +729,9 @@ import { createConversationMessages } from "./MessageContentParts/ConversationMe
 import { Text } from "./components/ui/Text.jsx";
 import { GrayItalicNote } from "./components/common/GrayItalicNote.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
+import { Row } from "./components/ui/Row.jsx";
 let ConversationMessages = createConversationMessages();
 export {
-  ChatUtilitiesApi,
-  MemoryCommandRuntimeSection5,
   joinClassNames,
   usePluginOAuthTokens,
   messageLkE00_,
@@ -743,7 +741,6 @@ export {
   wrapJsonInCodeFence,
   joinClassNames2,
   MessageItem,
-  LoadingSpinnerApi,
   BlockView,
   MessageContentView,
 };

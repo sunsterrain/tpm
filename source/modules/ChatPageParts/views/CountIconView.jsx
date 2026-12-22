@@ -2,7 +2,7 @@ import * as React from "react";
 import { SvgIcon } from "../../components/ui/SvgIcon.jsx";
 import { StrokePath } from "../../components/ui/StrokePath.jsx";
 import { FillSecondaryfillView as ProviderSettings_FillSecondaryfillView } from "../../ProviderSettings.jsx";
-import { Text } from "../../components/ui/Text.jsx";
+import { InlineRow } from "../../components/ui/InlineRow.jsx";
 import { ChevronUpIcon } from "../../icons/ChevronUpIcon.jsx";
 let text2 =
   "M3.15 3.25H5.35V4.65H6.75V6.85H5.35V8.25H3.15V6.85H1.75V4.65H3.15Z";
@@ -58,7 +58,7 @@ export function CountIconView({ count, icon: icon2 }) {
   ) : icon2 === "bolt-plus" ? (
     <FillSecondaryfillView5 width="18px" height="18px" />
   ) : (
-    <Text layout="row" className="flex-col w-[18px]">
+    <InlineRow className="flex-col w-[18px]">
       {Array.from({
         length: count,
       }).map((item, index) => (
@@ -69,6 +69,6 @@ export function CountIconView({ count, icon: icon2 }) {
           key={index}
         />
       ))}
-    </Text>
+    </InlineRow>
   );
 }

@@ -2,14 +2,14 @@ import { ArrowRightIcon } from "../icons/ArrowRightIcon.jsx";
 import "../ChatPage.jsx";
 import { SaleCouponButton } from "../marketing/SaleCouponButton.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
-import { ActivePromotionHook } from "../marketing/ActivePromotionHook.jsx";
+import { useActivePromotion } from "../marketing/ActivePromotionHook.jsx";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import "react/jsx-runtime";
-import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredActions } from "../components/ui/CenteredActions.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export const LandingSaleBannerButtonView = ({ onClick }) => {
-  let campaign = ActivePromotionHook(),
+  let campaign = useActivePromotion(),
     { percentOff, endDate } = campaign || {},
     [flag, setFlag] = React.useState(false),
     divRef = React.useRef(null);
@@ -31,15 +31,11 @@ export const LandingSaleBannerButtonView = ({ onClick }) => {
         ref={divRef}
         className="absolute top-0 h-[1px] w-full pointer-events-none opacity-0"
       />
-      <Stack
+      <CenteredActions
         data-element-id="landing-sale-banner-button"
         onClick={onClick}
-        layout="row"
-        align="center"
-        justify="center"
         gap="2"
         textSize="sm"
-        textAlign="center"
         weight="bold"
         px="4"
         py="2.5"
@@ -87,7 +83,7 @@ export const LandingSaleBannerButtonView = ({ onClick }) => {
           </span>
         )}
         <ArrowRightIcon className="w-4 h-4" />
-      </Stack>
+      </CenteredActions>
     </>
   );
 };

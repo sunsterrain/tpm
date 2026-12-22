@@ -1,8 +1,8 @@
 import * as React from "react";
 import "../ChatPage.jsx";
 import { findSearchMatchInChat, createSearchRegex } from "../ChatStorage.jsx";
-import { InstalledPluginsHook } from "../plugins/InstalledPluginsHook.jsx";
-import { UserCharactersHook } from "../agents/UserCharactersHook.jsx";
+import { useInstalledPlugins } from "../plugins/InstalledPluginsHook.jsx";
+import { useUserCharacters } from "../agents/UserCharactersHook.jsx";
 export function ChatIDUserDataStoreRefView({
   chatID,
   children,
@@ -12,8 +12,8 @@ export function ChatIDUserDataStoreRefView({
 }) {
   let [state, setState] = React.useState(undefined),
     [state2, setState2] = React.useState(undefined),
-    [value] = UserCharactersHook(null),
-    [value2] = InstalledPluginsHook(null);
+    [value] = useUserCharacters(null),
+    [value2] = useInstalledPlugins(null);
   React.useEffect(() => {
     (async () => {
       try {

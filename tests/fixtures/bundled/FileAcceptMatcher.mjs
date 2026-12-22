@@ -8,17 +8,12 @@ FileAcceptMatcher.default = function (value, value2) {
       replaced = lowerCased.replace(/\/.*$/, "");
     return items.some(function (item) {
       var lowerCased2 = item.trim().toLowerCase();
-      return lowerCased2.charAt(0) === "."
-        ? name.toLowerCase().endsWith(lowerCased2)
-        : lowerCased2.endsWith("/*")
-          ? replaced === lowerCased2.replace(/\/.*$/, "")
-          : lowerCased === lowerCased2;
+      return lowerCased2.charAt(0) === "." ? name.toLowerCase().endsWith(lowerCased2) : lowerCased2.endsWith("/*") ? replaced === lowerCased2.replace(/\/.*$/, "") : lowerCased === lowerCased2;
     });
   }
   return true;
 };
 const FileAcceptMatcherApi = {
   ...FileAcceptMatcher,
-  default: FileAcceptMatcher,
+  default: FileAcceptMatcher
 };
-export { FileAcceptMatcherApi };

@@ -13,7 +13,7 @@ import {
   AgentsStoreDialogView,
 } from "../Agents.jsx";
 import { AppDialog } from "../Dialog.jsx";
-import { SkillArchiveUtilities } from "../agents/SkillArchiveUtilities.jsx";
+import { useAvailablePlugins } from "../agents/SkillArchiveUtilities.jsx";
 import {
   resolveApiOrigin,
   isChatFeatureEnabled,
@@ -30,11 +30,11 @@ import {
   AGENT_CATEGORY_ORDER,
 } from "../agents/BuiltInAgentRegistry.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import { uuidv4 } from "../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { getAppStorage } from "../Storage.jsx";
-import { UserCharactersHook } from "../agents/UserCharactersHook.jsx";
+import { useUserCharacters } from "../agents/UserCharactersHook.jsx";
 import { useDebouncedValue } from "../ui/InteractionHooks.jsx";
-import { InstalledModelsHook } from "../providers/InstalledModelsHook.jsx";
+import { useInstalledModels } from "../providers/InstalledModelsHook.jsx";
 import { useSession } from "../Session.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import JsCookieJsCookie from "js-cookie";
@@ -49,7 +49,13 @@ import { AgentsMobileCategoryItemView } from "./AgentsMobileCategoryItemView.jsx
 import "./AgentsEmptyCreateButtonView.jsx";
 import { TrainingExamples } from "./TrainingExamples.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
+import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { SaveAiCharacterChangesButton } from "../components/common/SaveAiCharacterChangesButton.jsx";
 export function AgentLibrary({
@@ -65,10 +71,10 @@ export function AgentLibrary({
   let value,
     { i18n } = useLingui(),
     { scheduleSync, syncStats } = useSession(),
-    { installedModels, allModels } = InstalledModelsHook(),
+    { installedModels, allModels } = useInstalledModels(),
     [value2, setValue2] = React.useState(""),
     debouncedValue = useDebouncedValue(value2, 300),
-    [items, callback] = UserCharactersHook(null),
+    [items, callback] = useUserCharacters(null),
     {
       getCharacterVersions,
       recordNewCharacterVersion,
@@ -180,7 +186,7 @@ export function AgentLibrary({
       }
     },
     value4 = chatRuntimeContext.userCanUse("premiumCharacters"),
-    { allPlugins } = SkillArchiveUtilities(),
+    { allPlugins } = useAvailablePlugins(),
     handleClick = (selectedCategory2) => {
       let element = document.getElementById(selectedCategory2);
       if (element) {
@@ -330,12 +336,12 @@ export function AgentLibrary({
     ),
     callback3 = ({ className }) => (
       <div className={className}>
-        <Text as="h2" scale="xl3" weight="bold">
+        <Heading scale="xl3" weight="bold">
           <Trans id="8Uv5e6" />
-        </Text>
-        <Text as="p" tone="captionGray" scale="sm">
+        </Heading>
+        <Paragraph tone="captionGray" scale="sm">
           <Trans id="AP0pC3" />
-        </Text>
+        </Paragraph>
       </div>
     ),
     callback4 = ({ className }) => (
@@ -442,9 +448,9 @@ export function AgentLibrary({
           className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors p-2.5 rounded-xl rounded-s-none border-s border-black border-opacity-40 inline-flex justify-center items-center gap-2 overflow-hidden text-white bg-blue-600 hover:bg-blue-600/80 active:bg-blue-600/75 focus-visible:outline-blue-600 h-10"
           disabled={isDisabled}
         >
-          <Text srOnly>
+          <ScreenReaderText>
             <Trans id="aR3Jrq" />
-          </Text>
+          </ScreenReaderText>
           <ChevronDownIcon className="w-6 h-6" aria-hidden="true" />
         </MenuButton>
         <MenuItems
@@ -555,18 +561,12 @@ export function AgentLibrary({
             {callback3({
               className: "space-y-1",
             })}
-            <Stack layout="row" gap="2">
+            <Row gap="2" align="none">
               {callback4({
                 className: "relative w-full",
               })}
               {isChatFeatureEnabledResult ? (
-                <Stack
-                  antialiased
-                  rounded="xl"
-                  layout="row"
-                  justify="start"
-                  align="center"
-                >
+                <Row antialiased rounded="xl" justify="start">
                   <Button
                     data-element-id="create-chatacter"
                     onClick={() => setShowAddCharacter(true)}
@@ -586,7 +586,7 @@ export function AgentLibrary({
                     <Trans id="1DAtaq" />
                   </Button>
                   {callback6()}
-                </Stack>
+                </Row>
               ) : null}
               {isChatFeatureEnabledResult2 ? (
                 <ThemedButton
@@ -600,7 +600,7 @@ export function AgentLibrary({
                   </Text>
                 </ThemedButton>
               ) : null}
-            </Stack>
+            </Row>
           </div>
           {callback3({
             className: "block lg:hidden px-6 pt-4 space-y-1",
@@ -609,19 +609,17 @@ export function AgentLibrary({
             data-element-id="sticky-agent-header-mobile"
             className="block lg:hidden px-6 pt-4 pb-1.5 lg:py-4 bg-white dark:bg-[--main-dark-color] sticky top-0 w-full z-10 space-y-2"
           >
-            <Stack justify="between" layout="row" gap="2" wrapItems>
+            <SplitRow gap="2" wrapItems align="none">
               {callback4({
                 className: "relative grow w-full",
               })}
               {isChatFeatureEnabledResult || isChatFeatureEnabledResult2 ? (
-                <Stack justify="end" layout="row" gap="2" grow>
+                <Row justify="end" gap="2" grow align="none">
                   {isChatFeatureEnabledResult ? (
-                    <Stack
+                    <Row
                       antialiased
                       rounded="xl"
-                      layout="row"
                       justify="start"
-                      align="center"
                       fullWidth
                       className="sm:w-fit"
                     >
@@ -647,7 +645,7 @@ export function AgentLibrary({
                         </span>
                       </Button>
                       {callback6()}
-                    </Stack>
+                    </Row>
                   ) : null}
                   {isChatFeatureEnabledResult2 ? (
                     <ThemedButton
@@ -661,9 +659,9 @@ export function AgentLibrary({
                       </Text>
                     </ThemedButton>
                   ) : null}
-                </Stack>
+                </Row>
               ) : null}
-            </Stack>
+            </SplitRow>
             {value5 || !flag ? null : (
               <AgentsMobileCategoryItemView
                 items={items7}
@@ -757,13 +755,13 @@ export function AgentLibrary({
       >
         <div className="min-h-screen">
           {state ? (
-            <Stack layout="column" gap="4">
+            <Column gap="4">
               <TrainingExamples
                 character={state.data}
                 showKnowledgeBaseSection={true}
                 allModels={allModels}
               />
-              <Stack layout="row" gap="2" justify="center">
+              <Row gap="2" justify="center" align="none">
                 {state.id === historyVersions[0]?.id ? (
                   <SaveAiCharacterChangesButton
                     onClick={() => {
@@ -826,8 +824,8 @@ export function AgentLibrary({
                     </button>
                   </>
                 )}
-              </Stack>
-            </Stack>
+              </Row>
+            </Column>
           ) : null}
         </div>
       </AppDialog>

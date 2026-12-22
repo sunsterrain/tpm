@@ -7,14 +7,18 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { AppDialog } from "./Dialog.jsx";
 import { useHostedUser } from "./account/HostedUserProvider.jsx";
-import { SkillArchiveUtilities } from "./agents/SkillArchiveUtilities.jsx";
+import { useAvailablePlugins } from "./agents/SkillArchiveUtilities.jsx";
 import JsCookieJsCookie from "js-cookie";
 import * as React from "react";
 import { SEARCH_KB_PLUGIN_ID } from "./state/ApplicationConstants.jsx";
 import { resolveApiOrigin } from "./ChatUtilities.jsx";
 import { ScreenScroller } from "./components/common/ScreenScroller.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
-import { Text } from "./components/ui/Text.jsx";
+import { CenteredRow } from "./components/ui/CenteredRow.jsx";
+import { Column } from "./components/ui/Column.jsx";
+import { Row } from "./components/ui/Row.jsx";
+import { Heading } from "./components/ui/Heading.jsx";
+import { Paragraph } from "./components/ui/Paragraph.jsx";
 import { RedBlock } from "./components/common/RedBlock.jsx";
 import { TextLink } from "./components/ui/TextLink.jsx";
 import { ContainerBox } from "./components/ui/ContainerBox.jsx";
@@ -29,7 +33,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
     [src, setSrc] = React.useState(null),
     { cloudTokenPayload } = useHostedUser(),
     [isOpen, setIsOpen] = React.useState(false),
-    { allPlugins, installBuiltInPlugins } = SkillArchiveUtilities();
+    { allPlugins, installBuiltInPlugins } = useAvailablePlugins();
   allPlugins.find((allPlugin) => allPlugin.id === SEARCH_KB_PLUGIN_ID);
   React.useEffect(() => {
     cloudTokenPayload && callback();
@@ -65,9 +69,8 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
   };
   return (
     <ScreenScroller>
-      <Stack fullWidth fullHeight layout="column">
-        <Stack
-          layout="column"
+      <Column fullWidth fullHeight>
+        <Column
           align="start"
           justify="between"
           gap="2"
@@ -76,11 +79,11 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
           responsiveRow
         >
           <div>
-            <Text as="h2" scale="xl3" weight="bold" layout="rowStart" gap="2">
+            <Heading scale="xl3" weight="bold" layout="rowStart" gap="2">
               <span>
                 <Trans id="yWH3P0" />{" "}
               </span>
-            </Text>
+            </Heading>
             <Stack className="text-gray-500" textSize="sm" mt="2">
               <Trans id="qgyLhK" />
             </Stack>
@@ -95,7 +98,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
               <Trans id="8AULTO" />
             </span>
           </ThemedButton>
-        </Stack>
+        </Column>
         {cloudTokenPayload ? (
           <>
             {src ? (
@@ -104,25 +107,14 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                 src={src}
               />
             ) : (
-              <Stack
-                fullWidth
-                fullHeight
-                layout="row"
-                align="center"
-                justify="center"
-              >
+              <CenteredRow fullWidth fullHeight>
                 {flag ? <LoadingSpinner /> : null}
                 {state ? <RedBlock>{state}</RedBlock> : null}
-              </Stack>
+              </CenteredRow>
             )}
           </>
         ) : (
-          <Stack
-            layout="column"
-            align="center"
-            justify="center"
-            className="flex-grow"
-          >
+          <Column align="center" justify="center" className="flex-grow">
             <img
               src="/assets/kb-connections-small.png"
               className="w-full max-w-[467px] aspect-[895/467]"
@@ -164,9 +156,9 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                 </TextLink>
               </Stack>
             </Stack>
-          </Stack>
+          </Column>
         )}
-      </Stack>
+      </Column>
       <AppDialog
         data-element-id="kb-files-guide-dialog"
         open={isOpen}
@@ -179,14 +171,14 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
             <Trans id="8AULTO" />
           </Stack>
           <Stack textSize="base" space="2">
-            <Stack layout="row" align="center" gap="2">
+            <Row gap="2">
               <div className="h-fit bg-blue-600 text-white p-1.5 rounded-full">
                 <OpenBookIcon className="w-4 h-4" />
               </div>
-              <Text as="p" scale="lg" weight="semibold">
+              <Paragraph scale="lg" weight="semibold">
                 <Trans id="QTYFtz" />
-              </Text>
-            </Stack>
+              </Paragraph>
+            </Row>
             <IndentedStack>
               <p>
                 <Trans id="FPqUH0" />
@@ -203,14 +195,14 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
             </IndentedStack>
           </Stack>
           <Stack textSize="base" space="2">
-            <Stack layout="row" align="center" gap="2">
+            <Row gap="2">
               <div className="h-fit bg-blue-600 text-white p-1.5 rounded-full">
                 <ChatbotIcon className="w-4 h-4" />
               </div>
-              <Text as="p" scale="lg" weight="semibold">
+              <Paragraph scale="lg" weight="semibold">
                 <Trans id="QP1jA8" />
-              </Text>
-            </Stack>
+              </Paragraph>
+            </Row>
             <IndentedStack>
               <ul className="list-disc space-y-2 ms-4">
                 {[
@@ -229,13 +221,12 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
               </ul>
             </IndentedStack>
           </Stack>
-          <Stack
+          <Column
             borderTop
             className="border-slate-200 dark:border-slate-700"
             pt="5"
             extraClassName="sm:pt-7"
             textAlign="center"
-            layout="column"
             align="center"
             justify="center"
             gap="2"
@@ -258,7 +249,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
               <Trans id="BpKSYw" />
               {" →"}
             </TextLink>
-          </Stack>
+          </Column>
         </ContainerBox>
       </AppDialog>
     </ScreenScroller>

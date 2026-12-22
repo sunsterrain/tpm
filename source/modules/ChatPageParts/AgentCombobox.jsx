@@ -5,7 +5,7 @@ import { SearchIcon } from "../icons/ClockSearchAndUtilityIcons.jsx";
 import { isChatFeatureEnabled } from "../ChatUtilities.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useDebouncedValue } from "../ui/InteractionHooks.jsx";
-import { UserCharactersHook } from "../agents/UserCharactersHook.jsx";
+import { useUserCharacters } from "../agents/UserCharactersHook.jsx";
 import {
   Combobox,
   ComboboxInput,
@@ -15,10 +15,12 @@ import {
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { CenteredMutedText } from "../components/common/CenteredMutedText.jsx";
 export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
   let [text, setText] = React.useState(""),
-    [value, callback] = UserCharactersHook(null),
+    [value, callback] = useUserCharacters(null),
     ref = React.useRef(),
     debouncedValue = useDebouncedValue(text, 10),
     { chatFeatures } = useChatRuntimeContext().serverHostConfig,
@@ -104,7 +106,7 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
       }}
     >
       {({ activeOption }) => (
-        <Stack antialiased layout="column" gap="2">
+        <Column antialiased gap="2">
           <Stack
             fullWidth
             layout="inline"
@@ -162,13 +164,7 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
                     value={character}
                     key={character.id}
                   >
-                    <Stack
-                      layout="row"
-                      align="center"
-                      justify="start"
-                      textAlign="start"
-                      gap="2"
-                    >
+                    <Row justify="start" textAlign="start" gap="2">
                       <ResolvedImageAndCharacterAvatar
                         size="rounded-small"
                         character={character}
@@ -193,7 +189,7 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
                       >
                         {character.description}
                       </Stack>
-                    </Stack>
+                    </Row>
                   </ComboboxOption>
                 ))}
                 {items3.length === 0 ? (
@@ -214,7 +210,7 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
               </div>
             </ComboboxOptions>
           </Stack>
-        </Stack>
+        </Column>
       )}
     </Combobox>
   );

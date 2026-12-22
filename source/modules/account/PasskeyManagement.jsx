@@ -6,11 +6,14 @@ import {
   DANGER_LINK_CLASS,
   MUTED_TEXT_CLASS,
 } from "../ui/AccountFormStyles.jsx";
+import { TextLinkButton } from "../components/ui/TextLinkButton.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { TermLabel } from "../components/common/TermLabel.jsx";
 import { TermValue } from "../components/common/TermValue.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Button } from "../components/ui/Button.jsx";
 let options = {
   year: "numeric",
@@ -63,11 +66,10 @@ function PasskeyManagement({
             className="divide-y divide-slate-200 dark:divide-white/10"
           >
             {items.map((item) => (
-              <Stack
+              <Column
                 as="li"
                 data-element-id="user-security-passkey-item"
                 data-element-key={item.id}
-                layout="column"
                 gap="1"
                 py="2.5"
                 responsiveRow
@@ -120,8 +122,8 @@ function PasskeyManagement({
                     </div>
                   )}
                 </Stack>
-                <Stack layout="row" noShrink align="center" gap="4">
-                  <button
+                <Row noShrink gap="4">
+                  <TextLinkButton
                     type="button"
                     data-element-id="user-security-passkey-rename-button"
                     data-element-key={item.id}
@@ -131,14 +133,11 @@ function PasskeyManagement({
                         0: item.name,
                       },
                     })}
-                    className={joinClassNames(
-                      LINK_BUTTON_CLASS,
-                      "-my-2.5 py-2.5",
-                    )}
+                    className="-my-2.5 py-2.5"
                     onClick={() => onRename(item)}
                   >
                     <Trans id="2wxgft" />
-                  </button>
+                  </TextLinkButton>
                   {canRemove ? (
                     <button
                       type="button"
@@ -159,20 +158,19 @@ function PasskeyManagement({
                       <Trans id="t_YqKh" />
                     </button>
                   ) : null}
-                </Stack>
-              </Stack>
+                </Row>
+              </Column>
             ))}
           </ul>
         ) : null}
         {value2 ? (
-          <Text
-            as="p"
+          <Paragraph
             data-element-id="user-security-passkey-unavailable"
             mt="2"
             className={joinClassNames(MUTED_TEXT_CLASS)}
           >
             {value2}
-          </Text>
+          </Paragraph>
         ) : (
           <Button
             type="button"

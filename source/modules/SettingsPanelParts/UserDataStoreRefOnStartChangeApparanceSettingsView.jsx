@@ -38,8 +38,8 @@ import { SettingsMcpSetupButtonView } from "./SettingsMcpSetupButtonView.jsx";
 import { SettingsPanelView } from "./SettingsPanelView.jsx";
 import { SettingsExtensionsLearnMoreLinkView } from "./SettingsExtensionsLearnMoreLinkView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
+import { ActionButton } from "../components/ui/ActionButton.jsx";
 export function UserDataStoreRefOnStartChangeApparanceSettingsView({
   userDataStoreRef,
   onStartChangeApparanceSettings,
@@ -95,19 +95,13 @@ export function UserDataStoreRefOnStartChangeApparanceSettingsView({
                 />
                 {showManageSharedLinks ? (
                   <Stack my="4">
-                    <Text as="h3" scale="xl" weight="bold">
+                    <Heading level={3} scale="xl" weight="bold">
                       <Trans id="xMp08Q" />
-                    </Text>
-                    <Button
+                    </Heading>
+                    <ActionButton
                       data-element-id="settings-data-manage-shared-links-button"
                       type="button"
-                      variant="primary"
-                      rounded="md"
-                      weight="medium"
-                      layout="inlineRow"
-                      focusRing
                       transition="colors"
-                      scale="sm"
                       padding="mini"
                       disabledCursor
                       className="mt-2"
@@ -120,7 +114,7 @@ export function UserDataStoreRefOnStartChangeApparanceSettingsView({
                       <span>
                         <Trans id="2Q43sq" />
                       </span>
-                    </Button>
+                    </ActionButton>
                   </Stack>
                 ) : null}
                 <StorageStatsReportToggleButtonView />

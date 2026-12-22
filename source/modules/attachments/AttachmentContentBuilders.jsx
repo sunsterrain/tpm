@@ -1,14 +1,13 @@
-import { splitLines } from "./TextRangeExtractor.jsx";
-import { UuidUtilitiesApi as UuidUtilitiesApiImport } from "../state/UuidUtilities.jsx";
-import { uuidv4 } from "../state/UuidUtilities.jsx";
-import { estimateTokenCountMemoized } from "./TextRangeExtractor.jsx";
+import {
+  splitLines,
+  estimateTokenCountMemoized,
+} from "./TextRangeExtractor.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { extractPdfText } from "./PdfTextExtraction.jsx";
 import {
   detectFileFormat,
   DOCUMENT_FILE_FORMAT,
 } from "./FileFormatAndMimeUtilities.jsx";
-let AttachmentContentBuildersApi;
-var UuidUtilitiesApi = UuidUtilitiesApiImport;
 let record = {
   pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
   csv: "text/csv",
@@ -28,8 +27,8 @@ let record = {
   mp4: "video/mp4",
   wav: "audio/wav",
 };
-import { handleNameType } from "./AttachmentContentBuildersParts/handleNameType.jsx";
-import { handleNameType2 } from "./AttachmentContentBuildersParts/handleNameType2.jsx";
+import { buildFileAttachment } from "./AttachmentContentBuildersParts/handleNameType.jsx";
+import { buildImageAttachment } from "./AttachmentContentBuildersParts/handleNameType2.jsx";
 let fileToAttachment = async (blob, { saveBlob }) => {
   try {
     let value2,
@@ -86,7 +85,7 @@ let fileToAttachment = async (blob, { saveBlob }) => {
       } catch (error) {
         console.error("Error getting image dimensions", error);
       }
-      return handleNameType2({
+      return buildImageAttachment({
         ...options,
         id: uuidv4(),
         width: value?.width,
@@ -101,7 +100,7 @@ let fileToAttachment = async (blob, { saveBlob }) => {
       let pdfText = await extractPdfText(blob);
       if (pdfText.state === "success") {
         let content = pdfText.content;
-        return handleNameType({
+        return buildFileAttachment({
           ...options,
           fileFormat: DOCUMENT_FILE_FORMAT.PDF,
           characters: content?.length,
@@ -111,7 +110,7 @@ let fileToAttachment = async (blob, { saveBlob }) => {
           numPages: pdfText.numPages,
         });
       }
-      return handleNameType({
+      return buildFileAttachment({
         ...options,
         fileFormat: DOCUMENT_FILE_FORMAT.PDF,
         thumbnailBase64: pdfText.thumbnailBase64,
@@ -121,7 +120,7 @@ let fileToAttachment = async (blob, { saveBlob }) => {
     if (detectFileFormatResult === DOCUMENT_FILE_FORMAT.PPTX) {
       let { pptxToText } = await import("../PowerPoint.js"),
         list = await pptxToText(await blob.arrayBuffer());
-      return handleNameType({
+      return buildFileAttachment({
         ...options,
         fileFormat: detectFileFormatResult,
         characters: list.length,
@@ -138,7 +137,7 @@ let fileToAttachment = async (blob, { saveBlob }) => {
           });
         if (rawText?.value) {
           let value = rawText.value;
-          return handleNameType({
+          return buildFileAttachment({
             ...options,
             fileFormat: DOCUMENT_FILE_FORMAT.DOCX,
             characters: value.length,
@@ -162,7 +161,7 @@ let fileToAttachment = async (blob, { saveBlob }) => {
             value4 = utils.sheet_to_txt(value);
           list += value4;
         });
-        return handleNameType({
+        return buildFileAttachment({
           ...options,
           fileFormat: DOCUMENT_FILE_FORMAT.XLSX,
           characters: list.length,
@@ -175,14 +174,14 @@ let fileToAttachment = async (blob, { saveBlob }) => {
       }
     let fileContent = await readFileContent(blob);
     if (typeof fileContent == "string")
-      return handleNameType({
+      return buildFileAttachment({
         ...options,
         fileFormat: DOCUMENT_FILE_FORMAT.TEXT,
         characters: fileContent?.length,
         totalLines: splitLines(fileContent).length,
         estimatedTokens: estimateTokenCountMemoized(fileContent),
       });
-    return handleNameType({
+    return buildFileAttachment({
       ...options,
       fileFormat: "unknown",
     });
@@ -307,29 +306,14 @@ const textToBase64 = (value, value2 = "text/plain") => {
 const getMimeTypeFromExtension = (value) =>
   record[(value || "").split(".").pop()?.toLowerCase()] ||
   "application/octet-stream";
-AttachmentContentBuildersApi = {
-  l: arrayBufferToBase64,
-  F: dataUrlToFile,
-  L: readFileAsDataURL,
-  e: textToBase64,
-  o: handleNameType,
-  r: handleNameType2,
-  U: getExtensionFromMimeType,
-  C: getMimeTypeFromExtension,
-  i: fileToAttachment,
-  E: readFileContent,
-  D: filesToAttachments,
-};
-export { AttachmentContentBuildersApi };
-export { UuidUtilitiesApi };
 export {
   dataUrlToFile,
   filesToAttachments,
   readFileAsDataURL,
   getExtensionFromMimeType,
   textToBase64,
-  handleNameType2,
-  handleNameType,
+  buildImageAttachment as handleNameType2,
+  buildFileAttachment as handleNameType,
   readFileContent,
   fileToAttachment,
   getMimeTypeFromExtension,

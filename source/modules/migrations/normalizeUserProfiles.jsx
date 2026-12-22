@@ -1,5 +1,5 @@
 import { tryParseJson } from "../ChatUtilities.jsx";
-import { uuidv4 } from "../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { getLocalStorage } from "../Storage.jsx";
 export const normalizeUserProfiles = async () => {
   let value = tryParseJson(getLocalStorage().getItem("TM_useUserProfiles"));

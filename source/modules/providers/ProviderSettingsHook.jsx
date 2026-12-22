@@ -8,11 +8,11 @@ import {
   getDefaultProviderSettings,
   resolveProviderEndpoints,
 } from "../ProviderCatalog.jsx";
-import { LocalState } from "../LocalState.jsx";
+import { createPersistedState } from "../LocalState.jsx";
 import { decryptPayload } from "../ChatUtilities.jsx";
-let useUserProfiles = LocalState("useUserProfiles"),
-  useProviderSettings = LocalState("useProviderSettings");
-const ProviderSettingsHook = () => {
+let useUserProfiles = createPersistedState("useUserProfiles"),
+  useProviderSettings = createPersistedState("useProviderSettings");
+const useProviders = () => {
   let [userProfiles, setUserProfiles] = useUserProfiles([]),
     [providerSettings, setProviderSettings] = useProviderSettings({}),
     chatRuntimeContext = useChatRuntimeContext(),
@@ -184,4 +184,4 @@ const ProviderSettingsHook = () => {
     isProviderOverriddenByProfile: value3,
   };
 };
-export { ProviderSettingsHook };
+export { useProviders };

@@ -4,8 +4,8 @@ import { JoinClassNames } from "../ui/JoinClassNames.jsx";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
+import { MenuItemButton } from "../components/ui/MenuItemButton.jsx";
 export function SplitButtonMenuButtonView({
   children,
   onClick,
@@ -30,9 +30,9 @@ export function SplitButtonMenuButtonView({
           disabled={disabled}
           className="h-10 px-2 rounded-xl rounded-s-none border-s border-black/40 inline-flex justify-center items-center text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 disabled:cursor-default disabled:opacity-50 focus-visible:outline-blue-600 focus-visible:outline-offset-2 transition-colors"
         >
-          <Text srOnly>
+          <ScreenReaderText>
             <Trans id="aR3Jrq" />
-          </Text>
+          </ScreenReaderText>
           <ChevronDownIcon className="w-5 h-5" aria-hidden="true" />
         </MenuButton>
         <MenuItems
@@ -42,15 +42,13 @@ export function SplitButtonMenuButtonView({
           {items.map(
             ({ id: id, label: label2, Icon: _Viewa, onClick: onClick2 }) => (
               <MenuItem disabled={disabled} key={id}>
-                <Button
+                <MenuItemButton
                   type="button"
                   data-element-id="split-button-menu-item"
                   data-element-key={id}
-                  variant="menu"
                   rounded="lg"
                   layout="rowStart"
                   gap="2"
-                  fullWidth
                   scale="base"
                   padding="slim"
                   wrap="nowrap"
@@ -59,7 +57,7 @@ export function SplitButtonMenuButtonView({
                 >
                   <_Viewa className="w-[18px] h-[18px] shrink-0" />
                   {label2}
-                </Button>
+                </MenuItemButton>
               </MenuItem>
             ),
           )}

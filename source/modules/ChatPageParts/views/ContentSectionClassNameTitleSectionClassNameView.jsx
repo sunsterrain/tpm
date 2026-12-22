@@ -1,6 +1,7 @@
 import { joinClassNames } from "../../ChatUtilities.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { Text } from "../../components/ui/Text.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
 export function ContentSectionClassNameTitleSectionClassNameView({
   title: title2,
   className,
@@ -17,19 +18,17 @@ export function ContentSectionClassNameTitleSectionClassNameView({
         "relative bg-white rounded-[23px] group overflow-hidden border border-slate-300 hover:shadow-lg transition-all",
       )}
     >
-      <Stack
+      <Column
         position="relative"
         className="z-10"
         fullHeight
-        layout="column"
         extraClassName="bg-white"
         rounded="2xl"
       >
         <Stack grow className={joinClassNames(contentSectionClassName)}>
           {children}
         </Stack>
-        <Stack
-          layout="column"
+        <Column
           gap="1"
           padding="4"
           className={joinClassNames(titleSectionClassName)}
@@ -41,11 +40,11 @@ export function ContentSectionClassNameTitleSectionClassNameView({
           >
             {title2}
           </Stack>
-          <Text as="p" layout="start" scale="sm" className="text-slate-700">
+          <Paragraph layout="start" scale="sm" className="text-slate-700">
             {description}
-          </Text>
-        </Stack>
-      </Stack>
+          </Paragraph>
+        </Column>
+      </Column>
     </div>
   );
 }

@@ -6,14 +6,17 @@ import { i18n } from "@lingui/core";
 import { AppDialog } from "../Dialog.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { formatDistanceToNow } from "date-fns";
-import { UserCharactersHook } from "./UserCharactersHook.jsx";
+import { useUserCharacters } from "./UserCharactersHook.jsx";
 import * as React from "react";
-import { LocalState } from "../LocalState.jsx";
-import { MemoryCommandRuntimeApi as MemoryCommandRuntimeApiImport } from "./MemoryCommandRuntime.jsx";
+import { createPersistedState } from "../LocalState.jsx";
 import { getMemoryTitleAndDescription } from "./MemoryCommandRuntime.jsx";
 import { localizeExamplesFolderTitle } from "../chat/ExamplesFolderLocalization.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 function FolderFilledIcon({
   className = "",
@@ -42,8 +45,7 @@ function FolderFilledIcon({
     </SvgIcon>
   );
 }
-MemoryCommandRuntimeApiImport;
-let useFolderList = LocalState("useFolderList"),
+let useFolderList = createPersistedState("useFolderList"),
   options = {
     global: {
       Icon: GlobeIcon,
@@ -65,7 +67,7 @@ function MemoryDetailDialog({ memory, open, setOpen }) {
       () => getMemoryTitleAndDescription(memory),
       [memory],
     ),
-    [value2] = UserCharactersHook(null),
+    [value2] = useUserCharacters(null),
     [folderList] = useFolderList([]),
     chatRuntimeContext = useChatRuntimeContext(),
     systemCharacters =
@@ -112,28 +114,25 @@ function MemoryDetailDialog({ memory, open, setOpen }) {
       setOpen={setOpen}
       wide={true}
     >
-      <Stack layout="row" align="start" gap="3">
-        <Stack
-          layout="row"
-          align="center"
-          justify="center"
+      <Row align="start" gap="3">
+        <CenteredRow
           noShrink
           rounded="xl"
           className={`h-10 w-10 ${option.className}`}
         >
           <_Viewv className="h-5 w-5" aria-hidden="true" />
-        </Stack>
+        </CenteredRow>
         <Stack minZero grow>
-          <Text
-            as="h3"
+          <Heading
+            level={3}
             scale="lg"
             weight="semibold"
             className="leading-snug"
             tone="strong"
           >
             {value.title}
-          </Text>
-          <Stack mt="2" layout="wrap" align="center" gapX="2" gapY="1">
+          </Heading>
+          <WrappingRow mt="2" align="center" gapX="2" gapY="1">
             {text ? (
               <Text
                 scale="xs"
@@ -157,9 +156,9 @@ function MemoryDetailDialog({ memory, open, setOpen }) {
                 />
               </Text>
             ) : null}
-          </Stack>
+          </WrappingRow>
         </Stack>
-      </Stack>
+      </Row>
       <Stack
         rounded="xl"
         mt="4"

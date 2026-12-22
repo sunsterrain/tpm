@@ -20,8 +20,14 @@ import * as React from "react";
 import "react/jsx-runtime";
 import { ContainerBox } from "../../components/ui/ContainerBox.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { Row } from "../../components/ui/Row.jsx";
+import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
+import { ScreenReaderText } from "../../components/ui/ScreenReaderText.jsx";
 import { Button } from "../../components/ui/Button.jsx";
+import { LinkButton } from "../../components/ui/LinkButton.jsx";
 import { SlateNote } from "../../components/common/SlateNote.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { MediumBodyText } from "../../components/common/MediumBodyText.jsx";
@@ -64,20 +70,19 @@ export function ModelsDetailEditButton({
       rounded="xl"
     >
       <Stack px="4" antialiased>
-        <Stack
-          layout="wrap"
+        <WrappingRow
           align="center"
           justify="between"
           gap="4"
           className={joinClassNames()}
         >
-          <Stack layout="row" align="center" justify="start" gap="2">
+          <Row justify="start" gap="2">
             <ModelAndProviderIcons
               model={modelInfo.id}
               defaultURL={modelInfo.iconUrl}
               size="rounded-small"
             />
-            <Stack layout="row" align="center" gap="2">
+            <Row gap="2">
               <Text scale="sm" className="sm:text-base" weight="semibold">
                 {modelInfo.title}
               </Text>
@@ -89,11 +94,11 @@ export function ModelsDetailEditButton({
                   </Text>
                 </div>
               ) : null}
-            </Stack>
-          </Stack>
-          <Stack layout="row" align="center" gap="1">
+            </Row>
+          </Row>
+          <Row gap="1">
             {modelInfo.source || modelInfo.system ? null : (
-              <Stack layout="row" align="center" gap="1">
+              <Row gap="1">
                 <button
                   data-element-id="models-detail-edit-button"
                   onClick={onEdit}
@@ -132,9 +137,9 @@ export function ModelsDetailEditButton({
                 >
                   <TrashIcon className="w-5 h-5" />
                 </ConfirmationButton>
-              </Stack>
+              </Row>
             )}
-            <Stack layout="row">
+            <Row align="none">
               {U10 ? (
                 <ThemedButton
                   data-element-id="models-detail-set-default-button"
@@ -178,9 +183,9 @@ export function ModelsDetailEditButton({
                       size="size10"
                       className="w-fit whitespace-nowrap rounded-s-none !px-3"
                     >
-                      <Text srOnly>
+                      <ScreenReaderText>
                         <Trans id="2Tlx3a" />
-                      </Text>
+                      </ScreenReaderText>
                       <ChevronDownIcon className="w-5 h-5" />
                     </ThemedButton>
                   </MenuButton>
@@ -225,9 +230,9 @@ export function ModelsDetailEditButton({
                   </MenuItems>
                 </Menu>
               ) : null}
-            </Stack>
-          </Stack>
-        </Stack>
+            </Row>
+          </Row>
+        </WrappingRow>
         <TabBar
           data-element-id="models-detail-tab-list"
           tabList={value}
@@ -238,12 +243,12 @@ export function ModelsDetailEditButton({
       </Stack>
       <Stack px="4" pb="6" grow overflow="yAuto" scrollbar>
         {selectedTab?.id === "overview" ? (
-          <Stack layout="column" gap="4">
+          <Column gap="4">
             {modelInfo.details ? (
               <SlateNote>{modelInfo.details}</SlateNote>
             ) : null}
             <Stack textSize="sm">
-              <Stack layout="column" gap="4">
+              <Column gap="4">
                 {[
                   {
                     label: callback({
@@ -312,18 +317,17 @@ export function ModelsDetailEditButton({
                     className="w-full max-w-md"
                     key={item.label}
                   >
-                    <Text as="p" tone="body" className="col-span-1">
+                    <Paragraph tone="body" className="col-span-1">
                       {item.label}
-                    </Text>
+                    </Paragraph>
                     <div className="col-span-2">
-                      <Text
-                        as="p"
+                      <Paragraph
                         weight="medium"
                         tone="strong"
                         className="break-words sm:break-normal"
                       >
                         {item.value}
-                      </Text>
+                      </Paragraph>
                     </div>
                   </ResponsiveGrid>
                 ))}
@@ -333,7 +337,7 @@ export function ModelsDetailEditButton({
                     gap={4}
                     className="w-full max-w-md"
                   >
-                    <Text as="p" tone="body" className="col-span-1">
+                    <Paragraph tone="body" className="col-span-1">
                       <Trans id="aHCEmh" />
                       <span className="text-[11px]">
                         {" "}
@@ -341,11 +345,11 @@ export function ModelsDetailEditButton({
                           <Trans id="QRzxq5" />
                         </span>
                       </span>
-                    </Text>
+                    </Paragraph>
                     <MediumBodyText>
                       {modelInfo?.source ? (
                         D10?.prompt || D10?.completion ? (
-                          <Stack layout="row" align="center" gap="4">
+                          <Row gap="4">
                             {D10?.prompt
                               ? P10({
                                   price: (1e3 * D10.prompt).toLocaleString(),
@@ -392,7 +396,7 @@ export function ModelsDetailEditButton({
                                   id: "cache_read_price",
                                 })
                               : null}
-                          </Stack>
+                          </Row>
                         ) : (
                           <Trans id="OJx3wK" />
                         )
@@ -403,7 +407,7 @@ export function ModelsDetailEditButton({
                             <Trans id="2POOFK" />
                           ) : modelInfo?.pricePerMillionTokens?.prompt ||
                             modelInfo?.pricePerMillionTokens?.completion ? (
-                            <Stack layout="row" align="center" gap="4">
+                            <Row gap="4">
                               {modelInfo?.pricePerMillionTokens?.prompt
                                 ? P10({
                                     price:
@@ -424,7 +428,7 @@ export function ModelsDetailEditButton({
                                     id: "output_price",
                                   })
                                 : null}
-                            </Stack>
+                            </Row>
                           ) : (
                             <Trans id="OJx3wK" />
                           )}
@@ -433,10 +437,10 @@ export function ModelsDetailEditButton({
                     </MediumBodyText>
                   </ResponsiveGrid>
                 ) : null}
-                <Stack layout="row" gap="4">
-                  <Text as="p" tone="body" className="w-[139px]">
+                <Row gap="4" align="none">
+                  <Paragraph tone="body" className="w-[139px]">
                     <Trans id="PpZkda" />
-                  </Text>
+                  </Paragraph>
                   <ResponsiveGrid
                     columns={{
                       base: 2,
@@ -447,13 +451,7 @@ export function ModelsDetailEditButton({
                     {E10.map((item) => {
                       let _Views = item.icon;
                       return (
-                        <Stack
-                          layout="row"
-                          align="center"
-                          gap="2"
-                          cursor="default"
-                          key={item.label}
-                        >
+                        <Row gap="2" cursor="default" key={item.label}>
                           <Text
                             rounded="md"
                             padding="1"
@@ -488,25 +486,19 @@ export function ModelsDetailEditButton({
                           >
                             {item.label}
                           </Text>
-                        </Stack>
+                        </Row>
                       );
                     })}
                   </ResponsiveGrid>
-                </Stack>
+                </Row>
                 {L10.length > 0 ? (
-                  <Stack layout="row" gap="4">
-                    <Text as="p" tone="body" className="w-[139px]">
+                  <Row gap="4" align="none">
+                    <Paragraph tone="body" className="w-[139px]">
                       <Trans id="7rAV9D" />
-                    </Text>
-                    <Stack layout="wrap" gap="2">
+                    </Paragraph>
+                    <WrappingRow gap="2">
                       {L10.map((item) => (
-                        <Stack
-                          layout="row"
-                          align="center"
-                          gap="2"
-                          cursor="default"
-                          key={item.id}
-                        >
+                        <Row gap="2" cursor="default" key={item.id}>
                           <Text
                             padding="1"
                             rounded="md"
@@ -521,10 +513,10 @@ export function ModelsDetailEditButton({
                           <Text scale="sm" tone="strong">
                             {item.name}
                           </Text>
-                        </Stack>
+                        </Row>
                       ))}
-                    </Stack>
-                  </Stack>
+                    </WrappingRow>
+                  </Row>
                 ) : null}
                 {modelInfo.source || modelInfo.system ? null : (
                   <ResponsiveGrid
@@ -532,22 +524,22 @@ export function ModelsDetailEditButton({
                     gap={4}
                     className="max-w-md w-full"
                   >
-                    <Text as="p" tone="body" className="col-span-1">
+                    <Paragraph tone="body" className="col-span-1">
                       <Trans id="XDMosx" />
-                    </Text>
+                    </Paragraph>
                     <div className="col-span-2">
-                      <Button
+                      <LinkButton
                         data-element-id="models-detail-json-toggle-button"
                         onClick={() => M10(!A10)}
                         variant="linkAuto"
                         weight="semibold"
                       >
                         {A10 ? <Trans id="OSyEAt" /> : <Trans id="Y6SK9K" />}
-                      </Button>
+                      </LinkButton>
                     </div>
                   </ResponsiveGrid>
                 )}
-              </Stack>
+              </Column>
               {A10 ? (
                 <Stack mt="2" position="relative">
                   <button
@@ -578,7 +570,7 @@ export function ModelsDetailEditButton({
                 </Stack>
               ) : null}
             </Stack>
-          </Stack>
+          </Column>
         ) : null}
         {extraTabs.map((extraTab) =>
           selectedTab?.id === extraTab.id ? (

@@ -7,7 +7,9 @@ import {
 import { useChatRuntimeContext } from "../../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { Text } from "../../components/ui/Text.jsx";
+import { Row } from "../../components/ui/Row.jsx";
+import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 export function PluginOAuthCredentialsFormView() {
   let { i18n, _: _ } = useLingui(),
@@ -23,13 +25,12 @@ export function PluginOAuthCredentialsFormView() {
           <h3 className="m-0 text-lg font-semibold text-slate-900 dark:text-slate-100">
             <Trans id="F-LOPH" />
           </h3>
-          <Text as="p" className="m-0" mt="1" scale="sm" tone="soft">
+          <Paragraph className="m-0" mt="1" scale="sm" tone="soft">
             <Trans id="-IKaP2" />
-          </Text>
+          </Paragraph>
         </div>
       </div>
-      <Text
-        as="p"
+      <Paragraph
         className="m-0"
         scale="sm"
         extraClassName="leading-6"
@@ -37,7 +38,7 @@ export function PluginOAuthCredentialsFormView() {
       >
         <Trans id="XUSmtV" />{" "}
         {managed ? <Trans id="Srp5ck" /> : <Trans id="-p1zA3" />}
-      </Text>
+      </Paragraph>
       <ResponsiveGrid
         as="ul"
         columns={{
@@ -60,17 +61,16 @@ export function PluginOAuthCredentialsFormView() {
             </span>
             <Stack minZero>
               <span>{i18n._(title)}</span>
-              <Stack mt="2" layout="wrap" gap="1.5">
+              <WrappingRow mt="2" gap="1.5">
                 {badges.map((badge) => (
                   <NameView name={badge} key={badge} />
                 ))}
-              </Stack>
+              </WrappingRow>
             </Stack>
           </li>
         ))}
       </ResponsiveGrid>
-      <Stack
-        layout="row"
+      <Row
         align="start"
         gap="3"
         borderTop
@@ -82,16 +82,15 @@ export function PluginOAuthCredentialsFormView() {
           aria-hidden="true"
           className="mt-0.5 h-5 w-5 shrink-0 text-blue-600 dark:text-blue-400"
         />
-        <Text
-          as="p"
+        <Paragraph
           className="m-0"
           scale="xs"
           extraClassName="leading-6"
           tone="soft"
         >
           <Trans id="2t4RT4" />
-        </Text>
-      </Stack>
+        </Paragraph>
+      </Row>
     </Stack>
   );
 }

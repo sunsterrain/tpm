@@ -2,18 +2,10 @@ import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
 import { ShieldIcon } from "../icons/ShieldIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import { MFA_EXPIRED_ERRORS } from "../ChatPage.jsx";
-import { MfaCodeForm } from "../account/MfaVerificationForm.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
 import {
-  FIELD_TITLE_CLASS,
-  MUTED_TEXT_CLASS,
-  WARNING_NOTICE_CLASS,
-  LINK_BUTTON_CLASS,
-  ERROR_NOTICE_CLASS,
-} from "../ui/AccountFormStyles.jsx";
-import {
+  MfaCodeForm,
   isPasskeySupported,
   handlePathBody,
   getMfaErrorMessage,
@@ -21,15 +13,28 @@ import {
   MFA_OPEN_SECURITY_SESSION_KEY,
   LOW_RECOVERY_CODES_THRESHOLD,
 } from "../account/MfaVerificationForm.jsx";
+import { joinClassNames } from "../ChatUtilities.jsx";
+import {
+  MUTED_TEXT_CLASS,
+  WARNING_NOTICE_CLASS,
+  LINK_BUTTON_CLASS,
+  ERROR_NOTICE_CLASS,
+} from "../ui/AccountFormStyles.jsx";
+import { FormTitle } from "../components/ui/FormTitle.jsx";
+import { MutedText } from "../components/ui/MutedText.jsx";
+import { TextLinkButton } from "../components/ui/TextLinkButton.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { startAuthentication } from "@simplewebauthn/browser";
 import * as React from "react";
 import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { LoginMfaSupportEmailLink } from "../components/Login/LoginMfaSupportEmailLink.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
+import { WarningAlert } from "../components/blocks/WarningAlert.jsx";
 export function MfaLogin({
   workspaceName,
   adminContactEmail,
@@ -55,7 +60,7 @@ export function MfaLogin({
     [flag2, setFlag2] = React.useState(false),
     [isDisabled2, setIsDisabled2] = React.useState(false),
     [state5, setState5] = React.useState(null);
-  MountEffectHook(() => {
+  useMountEffect(() => {
     let isPasskeySupportedResult = isPasskeySupported();
     callback(isPasskeySupportedResult);
     setFlag2(true);
@@ -185,7 +190,7 @@ export function MfaLogin({
       matches2 = recoveryCodesRemaining <= LOW_RECOVERY_CODES_THRESHOLD;
     return (
       <Stack data-element-id="login-mfa-low-codes-panel" my="4">
-        <h3 className={FIELD_TITLE_CLASS}>
+        <FormTitle>
           {recoveryCodesRemaining === 0 ? (
             <Trans id="DKqNKj" />
           ) : recoveryCodesRemaining === 1 ? (
@@ -198,14 +203,14 @@ export function MfaLogin({
               }}
             />
           )}
-        </h3>
+        </FormTitle>
         {matches2 ? (
-          <Text as="p" mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
+          <Paragraph mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
             <Trans id="oV0MEr" />
-          </Text>
+          </Paragraph>
         ) : null}
         {matches2 ? (
-          <Stack mt="4" layout="column" gap="2">
+          <Column mt="4" gap="2">
             <ThemedButton
               data-element-id="login-mfa-get-new-codes-button"
               className="!h-11 w-full !text-sm"
@@ -233,7 +238,7 @@ export function MfaLogin({
             >
               <Trans id="PBxg_E" />
             </ThemedButton>
-          </Stack>
+          </Column>
         ) : (
           <ThemedButton
             data-element-id="login-mfa-continue-button"
@@ -255,27 +260,20 @@ export function MfaLogin({
   }
   return (
     <Stack data-element-id="login-mfa-panel" my="4">
-      <Stack mb="4" layout="row" align="start" gap="3">
+      <Row mb="4" align="start" gap="3">
         <ShieldIcon
           className="mt-0.5 h-5 w-5 shrink-0 text-slate-500 dark:text-slate-400"
           aria-hidden="true"
         />
-        <h3 className={FIELD_TITLE_CLASS}>
+        <FormTitle>
           <Trans id="EIU345" />
-        </h3>
-      </Stack>
+        </FormTitle>
+      </Row>
       {flag ? (
         <div>
-          <Stack
-            role="alert"
-            layout="row"
-            align="start"
-            gap="2"
-            className={joinClassNames(WARNING_NOTICE_CLASS)}
-          >
-            <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
+          <WarningAlert className={joinClassNames(WARNING_NOTICE_CLASS)}>
             <span>{state || state5}</span>
-          </Stack>
+          </WarningAlert>
           <ThemedButton
             data-element-id="login-mfa-start-over-button"
             className="mt-4 !h-11 w-full !text-sm"
@@ -287,23 +285,16 @@ export function MfaLogin({
         </div>
       ) : allowAuthenticator || flag2 ? (
         isMissing3 ? (
-          <Stack
-            data-element-id="login-mfa-passkey-panel"
-            layout="column"
-            gap="2"
-          >
-            <p className={MUTED_TEXT_CLASS}>
+          <Column data-element-id="login-mfa-passkey-panel" gap="2">
+            <MutedText as="p">
               <Trans id="5yiTFj" />
-            </p>
+            </MutedText>
             {allowRecoveryCode ? (
-              <Stack layout="column" align="start">
-                <button
+              <Column align="start">
+                <TextLinkButton
                   type="button"
                   data-element-id="login-mfa-use-recovery-code-button"
-                  className={joinClassNames(
-                    LINK_BUTTON_CLASS,
-                    "-my-2.5 py-2.5",
-                  )}
+                  className="-my-2.5 py-2.5"
                   disabled={isDisabled2}
                   onClick={() => {
                     setState5(null);
@@ -311,13 +302,12 @@ export function MfaLogin({
                   }}
                 >
                   <Trans id="8wYUzl" />
-                </button>
-              </Stack>
+                </TextLinkButton>
+              </Column>
             ) : null}
             {state5 ? (
-              <Stack
+              <Row
                 role="alert"
-                layout="row"
                 align="start"
                 gap="2"
                 mt="2"
@@ -327,9 +317,9 @@ export function MfaLogin({
                 <Stack minZero grow>
                   {state5}
                 </Stack>
-              </Stack>
+              </Row>
             ) : null}
-            <Stack mt="2" layout="column" gap="2">
+            <Column mt="2" gap="2">
               <ThemedButton
                 data-element-id="login-mfa-passkey-button"
                 theme="slate"
@@ -349,19 +339,18 @@ export function MfaLogin({
               >
                 <Trans id="dEgA5A" />
               </ThemedButton>
-            </Stack>
-          </Stack>
+            </Column>
+          </Column>
         ) : (
           <>
             {isMissing4 ? (
-              <Text
-                as="p"
+              <Paragraph
                 data-element-id="login-mfa-passkey-unavailable-note"
                 mb="3"
                 className={joinClassNames(MUTED_TEXT_CLASS)}
               >
                 {_ ? <Trans id="K-21O5" /> : <Trans id="pdEuQi" />}
-              </Text>
+              </Paragraph>
             ) : null}
             <MfaCodeForm
               data-element-id="login-mfa-form"
@@ -416,12 +405,10 @@ export function MfaLogin({
         />
       )}
       {!flag && (isMissing5 || matches) ? (
-        <p
+        <MutedText
+          as="p"
           data-element-id="login-mfa-lost-access-help"
-          className={joinClassNames(
-            MUTED_TEXT_CLASS,
-            "mt-4 border-t border-slate-200 pt-4 dark:border-white/10",
-          )}
+          className="mt-4 border-t border-slate-200 pt-4 dark:border-white/10"
         >
           {(() => {
             if (lostAccessHelp === "support")
@@ -497,7 +484,7 @@ export function MfaLogin({
               <Trans id="_dz42L" />
             );
           })()}
-        </p>
+        </MutedText>
       ) : null}
     </Stack>
   );

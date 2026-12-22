@@ -11,20 +11,23 @@ import { ConfirmationButton } from "../../ui/ConfirmationButton.jsx";
 import { ChevronUpIcon } from "../../icons/ChevronUpIcon.jsx";
 import { ThemedBadge } from "../../ui/ThemedBadge.jsx";
 import { JoinClassNames } from "../../ui/JoinClassNames.jsx";
-import { MountEffectHook } from "../../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../../ui/MountEffectHook.jsx";
 import { endpointMethodOptions } from "../DynamicContextEndpointEditor.jsx";
 import {
-  MUTED_TEXT_CLASS,
   INLINE_CODE_CLASS,
   CARD_BORDER_CLASS,
-  NEUTRAL_BUTTON_CLASS,
   DANGER_BUTTON_CLASS,
-  FIELD_LABEL_CLASS,
 } from "../../ui/AccountFormStyles.jsx";
+import { FormLabel } from "../../components/ui/FormLabel.jsx";
+import { MutedText } from "../../components/ui/MutedText.jsx";
+import { NeutralButton } from "../../components/ui/NeutralButton.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { Row } from "../../components/ui/Row.jsx";
+import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { RedSemiboldText } from "../../components/common/RedSemiboldText.jsx";
 import { GreenSemiboldText } from "../../components/common/GreenSemiboldText.jsx";
@@ -43,7 +46,7 @@ export function EndpointList({
     [flag, setFlag] = React.useState(false),
     [flag2, setFlag2] = React.useState(false),
     [state, setState] = React.useState(null);
-  MountEffectHook(() => {
+  useMountEffect(() => {
     endpoint.name || setFlag(true);
   });
   let callback = async () => {
@@ -72,7 +75,7 @@ export function EndpointList({
       setFlag2(false);
     },
     callback2 = () => (
-      <div className={MUTED_TEXT_CLASS}>
+      <MutedText>
         <Trans id="TJCWpw" />
         {":"}{" "}
         {[
@@ -87,7 +90,7 @@ export function EndpointList({
             key={item}
           >{`{${item}}`}</code>
         ))}
-      </div>
+      </MutedText>
     );
   return flag ? (
     <Stack
@@ -97,8 +100,8 @@ export function EndpointList({
       padding="4"
       className={JoinClassNames(CARD_BORDER_CLASS)}
     >
-      <Stack layout="wrap" align="center" justify="between" gap="3">
-        <Stack layout="row" align="center" gap="3" minZero>
+      <WrappingRow align="center" justify="between" gap="3">
+        <Row gap="3" minZero>
           <ThemedBadge
             theme="default-light"
             className="dark:bg-white/10 dark:text-white"
@@ -112,21 +115,20 @@ export function EndpointList({
           <Text scale="sm" weight="semibold" tone="strong" truncate>
             {endpoint.name}
           </Text>
-        </Stack>
-        <Stack layout="wrap" align="center" gap="2">
-          <button
+        </Row>
+        <WrappingRow align="center" gap="2">
+          <NeutralButton
             data-element-id="dynamic-context-endpoint-collapse-button"
             type="button"
             onClick={() => {
               setFlag(false);
             }}
-            className={NEUTRAL_BUTTON_CLASS}
           >
             <ChevronUpIcon className="w-4 h-4" />
             <span>
               <Trans id="H86f9p" />
             </span>
-          </button>
+          </NeutralButton>
           {disabled ? null : (
             <ConfirmationButton
               data-element-id="dynamic-context-endpoint-delete-button"
@@ -149,12 +151,12 @@ export function EndpointList({
               </span>
             </ConfirmationButton>
           )}
-        </Stack>
-      </Stack>
+        </WrappingRow>
+      </WrappingRow>
       <Stack space="2">
-        <div className={FIELD_LABEL_CLASS}>
+        <FormLabel as="div">
           <Trans id="tbb3wK" />
-        </div>
+        </FormLabel>
         <StyledTextInput
           data-element-id="dynamic-context-endpoint-name-input"
           placeholder={_({
@@ -168,9 +170,9 @@ export function EndpointList({
         />
       </Stack>
       <Stack space="2">
-        <div className={FIELD_LABEL_CLASS}>
+        <FormLabel as="div">
           <Trans id="rLpb3A" />
-        </div>
+        </FormLabel>
         <PrefixedSelect
           data-element-id="dynamic-context-endpoint-source-select"
           disabled={flag2 || disabled}
@@ -212,17 +214,16 @@ export function EndpointList({
         </Stack>
       ) : (
         <Stack space="4">
-          <Stack
-            layout="column"
+          <Column
             responsiveRow
             align="stretch"
             className="sm:items-end"
             gap="3"
           >
             <Stack noShrink fullWidth className="sm:w-40" space="2">
-              <div className={FIELD_LABEL_CLASS}>
+              <FormLabel as="div">
                 <Trans id="bHXYoC" />
-              </div>
+              </FormLabel>
               <PrefixedSelect
                 data-element-id="dynamic-context-endpoint-method-select"
                 disabled={flag2 || disabled}
@@ -234,9 +235,9 @@ export function EndpointList({
               />
             </Stack>
             <Stack fullWidth minZero space="2">
-              <div className={FIELD_LABEL_CLASS}>
+              <FormLabel as="div">
                 <Trans id="T3juzf" />
-              </div>
+              </FormLabel>
               <StyledTextInput
                 data-element-id="dynamic-context-endpoint-url-input"
                 placeholder="https://yourapi.example.com/last-10-tweets.json"
@@ -247,9 +248,9 @@ export function EndpointList({
                 disabled={flag2 || disabled}
               />
             </Stack>
-          </Stack>
+          </Column>
           <Stack space="4">
-            <Stack layout="wrap" align="center" gapX="6" gapY="2">
+            <WrappingRow align="center" gapX="6" gapY="2">
               <LabeledCheckbox
                 data-element-id="dynamic-context-endpoint-cache-checkbox"
                 checked={!!endpoint.enableCache}
@@ -282,12 +283,12 @@ export function EndpointList({
                   label={<Trans id="KVJGUP" />}
                 />
               ) : null}
-            </Stack>
+            </WrappingRow>
             {endpoint.method === "POST" && endpoint.hasBody ? (
               <Stack space="2">
-                <div className={FIELD_LABEL_CLASS}>
+                <FormLabel as="div">
                   <Trans id="yWOswz" />
-                </div>
+                </FormLabel>
                 {callback2()}
                 <StyledTextarea
                   data-element-id="dynamic-context-endpoint-body-textarea"
@@ -305,9 +306,9 @@ export function EndpointList({
             ) : null}
             {endpoint.hasHeaders ? (
               <Stack space="2">
-                <div className={FIELD_LABEL_CLASS}>
+                <FormLabel as="div">
                   <Trans id="ArNNAV" />
-                </div>
+                </FormLabel>
                 {callback2()}
                 <StyledTextarea
                   data-element-id="dynamic-context-endpoint-headers-textarea"
@@ -325,17 +326,16 @@ export function EndpointList({
             ) : null}
           </Stack>
           {endpoint.enableCache ? (
-            <Stack
-              layout="column"
+            <Column
               responsiveRow
               align="stretch"
               className="sm:items-end"
               gap="3"
             >
               <Stack fullWidth minZero space="2">
-                <div className={FIELD_LABEL_CLASS}>
+                <FormLabel as="div">
                   <Trans id="uL2j1y" />
-                </div>
+                </FormLabel>
                 <PrefixedSelect
                   data-element-id="dynamic-context-endpoint-cache-policy-select"
                   disabled={flag2 || disabled}
@@ -366,9 +366,9 @@ export function EndpointList({
                 />
               </Stack>
               <Stack noShrink fullWidth className="sm:w-40" space="2">
-                <div className={FIELD_LABEL_CLASS}>
+                <FormLabel as="div">
                   <Trans id="KiUAH8" />
-                </div>
+                </FormLabel>
                 <PrefixedSelect
                   data-element-id="dynamic-context-endpoint-cache-duration-select"
                   disabled={flag2 || disabled}
@@ -392,7 +392,7 @@ export function EndpointList({
                   }))}
                 />
               </Stack>
-            </Stack>
+            </Column>
           ) : null}
           <div>
             <ThemedButton
@@ -433,9 +433,9 @@ export function EndpointList({
                     />
                     )
                   </GreenSemiboldText>
-                  <div className={MUTED_TEXT_CLASS}>
+                  <MutedText>
                     <Trans id="mIHRS_" />
-                  </div>
+                  </MutedText>
                 </>
               )}
               {state.error ? (

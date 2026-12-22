@@ -1,13 +1,11 @@
 import { Stack } from "../../components/ui/Stack.jsx";
+import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
 import { joinClassNames } from "../../ChatUtilities.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { Trans } from "@lingui/react";
 export function AlignView({ align = "center" }) {
   return (
-    <Stack
-      layout="row"
-      align="center"
-      justify="center"
+    <CenteredRow
       pb="6"
       px="4"
       antialiased
@@ -49,6 +47,6 @@ export function AlignView({ align = "center" }) {
           <Trans id="LyDP_G" />
         </div>
       </Stack>
-    </Stack>
+    </CenteredRow>
   );
 }

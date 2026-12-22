@@ -6,11 +6,11 @@ import {
   collectSyncedBlobs,
   saveBlob,
 } from "../../ChatStorage.jsx";
-import { uuidv4 } from "../../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { ObjectPathPatcher } from "../../ui/ObjectPathPatcher.jsx";
 import { getBlobPresignTokens } from "../../attachments/SyncBlobPresigning.jsx";
 import { fetchPresignedBlob } from "../../attachments/PresignedResourceFetch.jsx";
-import { AsyncPriorityQueue } from "../../state/AsyncPriorityQueue.jsx";
+import PQueue from "p-queue";
 export async function chatWorkspaceCallback(
   { requiresManagedProvider },
   value,
@@ -121,7 +121,7 @@ export async function chatWorkspaceCallback(
     );
     return cloneValueResult;
   }
-  let asyncPriorityQueue = new AsyncPriorityQueue({
+  let asyncPriorityQueue = new PQueue({
     concurrency: 2,
   });
   asyncPriorityQueue.on("error", (value3) => {

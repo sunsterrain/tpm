@@ -1,10 +1,10 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import { useModelsSettings } from "../ChatPage.jsx";
 import { handleI18nText } from "../ProviderSettings.jsx";
 import { checkEndpointReachability } from "../providers/EndpointReachabilityCheck.jsx";
 import { getProviderApiType } from "../ProviderCatalog.jsx";
-import { ProviderSettingsHook } from "../providers/ProviderSettingsHook.jsx";
+import { useProviders } from "../providers/ProviderSettingsHook.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
@@ -14,8 +14,8 @@ export function CorsErrorEnableProxyButtonView({ modelID, modelInfo }) {
     [flag2, setFlag2] = React.useState(false),
     [modelsSettings, setModelsSettings] = useModelsSettings({}),
     { getProviderWithSettingsByID, isProviderOverriddenByProfile } =
-      ProviderSettingsHook();
-  MountEffectHook(() => {
+      useProviders();
+  useMountEffect(() => {
     callback();
   });
   let callback = async () => {

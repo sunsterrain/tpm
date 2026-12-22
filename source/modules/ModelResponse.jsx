@@ -1,37 +1,34 @@
-import { ChatRuntimeContextApi as ChatRuntimeContextApiImport } from "./chat/ChatRuntimeContext.jsx";
+import "./chat/ChatRuntimeContext.jsx";
 import "./state/ClientCache.jsx";
-import { ChatStorageSection8 as ChatStorageSection8Import } from "./ChatStorage.jsx";
+import { getBlob, saveBlob } from "./ChatStorage.jsx";
 import "./state/ServerHostConfigContext.jsx";
 import "react";
-import { EventEmitterAdapterApi as EventEmitterAdapterApiImport } from "./state/EventEmitterAdapter.jsx";
 import "lodash/merge";
 import "./providers/GeminiRequestAdapter.jsx";
 import "./attachments/AttachmentCommandRuntime.jsx";
-import { ToolboxSection6 as ToolboxSection6Import } from "./Toolbox.jsx";
-import { PresignedResourceFetchApi as PresignedResourceFetchApiImport } from "./attachments/PresignedResourceFetch.jsx";
-import { ToolboxPayloadsSection1 as ToolboxPayloadsSection1Import } from "./ToolboxPayloads.jsx";
+import "./Toolbox.jsx";
+import { fetchPresignedBlob } from "./attachments/PresignedResourceFetch.jsx";
+import "./ToolboxPayloads.jsx";
 import "./plugins/AttachmentParameterUtilities.jsx";
 import "./attachments/AttachmentPromptFormatter.jsx";
 import "./state/ApplicationConstants.jsx";
 import "./chat/SystemInstructionBuilder.jsx";
 import "./plugins/DynamicContextManager.jsx";
 import "./plugins/McpConnectorClient.jsx";
-import { UuidUtilitiesApi as UuidUtilitiesApiImport } from "./state/UuidUtilities.jsx";
-import { SharedEnvironmentApi as SharedEnvironmentApiImport } from "./state/SharedEnvironment.jsx";
+import { v4 as uuidv4 } from "uuid";
+import "./state/SharedEnvironment.jsx";
 import { ATTACHMENT_REF_TYPE } from "./chat/AttachmentReferenceResolver.jsx";
 import "process";
-import { PluginVariableInterpolationApi as PluginVariableInterpolationApiImport } from "./plugins/PluginVariableInterpolation.jsx";
-import { PublicNetworkAddressValidationApi as PublicNetworkAddressValidationApiImport } from "./state/PublicNetworkAddressValidation.jsx";
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "./ChatUtilities.jsx";
-import { AttachmentContentBuildersApi as AttachmentContentBuildersApiImport } from "./attachments/AttachmentContentBuilders.jsx";
+import "./plugins/PluginVariableInterpolation.jsx";
+import "./state/PublicNetworkAddressValidation.jsx";
+import { handleZipSourcePath } from "./ChatUtilities.jsx";
+import "./attachments/AttachmentContentBuilders.jsx";
 import "./attachments/FileFormatAndMimeUtilities.jsx";
 import "./attachments/TextRangeExtractor.jsx";
-import { AttachmentTextExtractionApi as AttachmentTextExtractionApiImport } from "./attachments/AttachmentTextExtraction.jsx";
-import { ProviderCatalogApi as ProviderCatalogApiImport } from "./ProviderCatalog.jsx";
-import { UsageLimitUtilitiesSection1 as UsageLimitUtilitiesSection1Import } from "./providers/UsageLimitUtilities.jsx";
-import { ChatUtilitiesSection1 as ChatUtilitiesSection1Import } from "./ChatUtilities.jsx";
-import { MemoryCommandRuntimeApi as MemoryCommandRuntimeApiImport } from "./agents/MemoryCommandRuntime.jsx";
-import { MemoryCommandRuntimeSection3 as MemoryCommandRuntimeSection3Import } from "./agents/MemoryCommandRuntime.jsx";
+import "./attachments/AttachmentTextExtraction.jsx";
+import "./ProviderCatalog.jsx";
+import "./providers/UsageLimitUtilities.jsx";
+import "./agents/MemoryCommandRuntime.jsx";
 import "@lingui/core";
 import "react-hot-toast";
 import "./state/EventStreamParser.jsx";
@@ -43,16 +40,8 @@ import "./plugins/InstalledPluginsHook.jsx";
 import "./providers/InstalledModelsHook.jsx";
 import "./providers/ProviderSettingsHook.jsx";
 let sharedWrapper;
-var ChatRuntimeContextApiBinding = ChatRuntimeContextApiImport;
-var ChatStorageSection8Binding = ChatStorageSection8Import;
-var EventEmitterAdapterApiBinding = EventEmitterAdapterApiImport;
-var ToolboxSection6Binding = ToolboxSection6Import;
-var PresignedResourceFetchApiBinding = PresignedResourceFetchApiImport;
-var ToolboxPayloadsSection1Binding = ToolboxPayloadsSection1Import;
 import { createDynamicContextManager } from "./ModelResponseParts/DynamicContextManager.jsx";
 const DynamicContextManager = createDynamicContextManager();
-var UuidUtilitiesApiBinding = UuidUtilitiesApiImport;
-var SharedEnvironmentApiBinding = SharedEnvironmentApiImport;
 class MCPSessionTerminatedError extends Error {
   constructor(value) {
     super(value);
@@ -70,11 +59,6 @@ class AuthenticationRequiredError extends Error {
 class MCPClientError extends Error {}
 import { createMCPClient } from "./ModelResponseParts/MCPClient.jsx";
 const MCPClient = createMCPClient();
-var PluginVariableInterpolationApiBinding =
-  PluginVariableInterpolationApiImport;
-var PublicNetworkAddressValidationApiBinding =
-  PublicNetworkAddressValidationApiImport;
-var ToolboxPayloadsSection1Binding2 = ToolboxPayloadsSection1Binding;
 let MAX_SERVER_HTTP_ACTION_RESPONSE_BYTES = 0xa00000;
 let readServerResponseTextWithinLimit = async (value2) => {
   if (!value2.body) return "";
@@ -98,13 +82,6 @@ let readServerResponseTextWithinLimit = async (value2) => {
 };
 let readResponseText = async (value) => await value.text();
 import { runHTTPAction } from "./ModelResponseParts/runHTTPAction.jsx";
-var PluginVariableInterpolationApiBinding2 =
-  PluginVariableInterpolationApiBinding;
-var ChatUtilitiesApiBinding = ChatUtilitiesApiImport;
-var UuidUtilitiesApiBinding2 = UuidUtilitiesApiBinding;
-var AttachmentContentBuildersApiBinding = AttachmentContentBuildersApiImport;
-var PublicNetworkAddressValidationApiBinding2 =
-  PublicNetworkAddressValidationApiBinding;
 let getOAuthAuthorizeURL = ({
   redirectURI,
   scope,
@@ -160,7 +137,6 @@ let redactOAuthRequestParams = (object) => {
 };
 let getOAuthStorageKey = (value) => `client_oauth_state_${value}`;
 import { initiateOAuthAndWaitForCallback } from "./ModelResponseParts/initiateOAuthAndWaitForCallback.jsx";
-var AttachmentTextExtractionApiBinding = AttachmentTextExtractionApiImport;
 let toPluginAuthRequiredDescriptor = (value) =>
   value
     ? {
@@ -186,7 +162,6 @@ let toPluginAuthRequiredDescriptor = (value) =>
           : {}),
       }
     : value;
-var ProviderCatalogApiBinding = ProviderCatalogApiImport;
 class PollAbortedError extends Error {
   constructor(value) {
     super(value);
@@ -222,15 +197,7 @@ class MCPConnectionTokenRefreshError extends Error {
     this.connectionID = connectionID;
   }
 }
-var UsageLimitUtilitiesSection1Binding = UsageLimitUtilitiesSection1Import;
-var AttachmentContentBuildersApiBinding2 = AttachmentContentBuildersApiBinding;
-var ChatUtilitiesApiBinding2 = ChatUtilitiesApiBinding;
-var ChatUtilitiesSection1Binding = ChatUtilitiesSection1Import;
 import "./ModelResponseParts/buildSkillResourceContent.jsx";
-var ChatUtilitiesSection1Binding2 = ChatUtilitiesSection1Binding;
-var MemoryCommandRuntimeApiBinding = MemoryCommandRuntimeApiImport;
-var MemoryCommandRuntimeSection3Binding = MemoryCommandRuntimeSection3Import;
-var ChatUtilitiesApiBinding3 = ChatUtilitiesApiBinding;
 let estimateFileAttachmentCharacters = (value) => {
   let { metadata = {} } = value;
   return metadata?.characters || metadata?.size || value?.text?.length || 0;
@@ -252,9 +219,7 @@ let getFileAttachmentsCharacterLength = (value) =>
     : 0;
 let getLastHumanMessage = (items = []) => {
   let value = items.filter((item) => item.role === "user").slice(-1)[0],
-    value2 = (0, ChatUtilitiesApiBinding3.il)(
-      (0, ChatUtilitiesApiBinding3.getMessageText)(value?.content),
-    );
+    value2 = stripFileAttachmentTags(getMessageText(value?.content));
   return {
     message: value,
     text: value2,
@@ -286,7 +251,6 @@ let resolveEffectiveAgentAndModel = async ({
     agentEnforcedModelInfo: value2,
   };
 };
-var ProviderCatalogApiBinding2 = ProviderCatalogApiBinding;
 let MODEL_RESPONSE_STREAM_DELTA_VERSION = 1;
 function normalizeJSONValue(callback, value) {
   callback &&
@@ -388,8 +352,6 @@ let parseContentBlocksHTTPResponse = (json) => {
 };
 import { createModelResponseGenerator } from "./ModelResponseParts/ModelResponseGenerator.jsx";
 const ModelResponseGenerator = createModelResponseGenerator();
-var EventEmitterAdapterApiBinding2 = EventEmitterAdapterApiBinding;
-var UuidUtilitiesApiBinding3 = UuidUtilitiesApiBinding;
 let BLOB_CACHE = {};
 import { createRemoteModelResponseGenerator } from "./ModelResponseParts/RemoteModelResponseGenerator.jsx";
 const RemoteModelResponseGenerator = createRemoteModelResponseGenerator();
@@ -531,24 +493,15 @@ async function executeInSession({ session, id: id, untrustedCode, timeout }) {
 import "./ModelResponseParts/runPluginSession.jsx";
 import "./ModelResponseParts/runUntrustedCode.jsx";
 import { runPlugin } from "./ModelResponseParts/runPlugin.jsx";
-var UuidUtilitiesApiBinding4 = UuidUtilitiesApiBinding;
-var ChatUtilitiesSection1Binding3 = ChatUtilitiesSection1Binding;
-var UuidUtilitiesApiBinding5 = UuidUtilitiesApiBinding;
-var ChatStorageSection8Binding2 = ChatStorageSection8Binding;
-var PresignedResourceFetchApiBinding2 = PresignedResourceFetchApiBinding;
 import { createSkillResourceCache } from "./ModelResponseParts/createSkillResourceCache.jsx";
-var ChatUtilitiesSection1Binding4 = ChatUtilitiesSection1Binding;
-var ChatUtilitiesApiBinding4 = ChatUtilitiesApiBinding;
 let INSTALLED_PLUGINS_STORAGE_KEY = "TM_useInstalledPlugins";
 let PLUGINS_UPDATED_EVENT = "update-user-installed-plugins";
 let skillPluginNeedsBlobHydration = async (value) => {
-  if (!(0, ChatUtilitiesSection1Binding4.Z)(value)) return false;
+  if (!isSkillPlugin(value)) return false;
   let sync = value?.skill?.sync;
   if (!sync?.url) return false;
   let localBlobID = value.skill?.localBlobID;
-  return (
-    !localBlobID || !(await (0, ChatStorageSection8Binding2.W)(localBlobID))
-  );
+  return !localBlobID || !(await getBlob(localBlobID));
 };
 let getFetchableSkillSyncUrl = async (sync) => {
   if (!sync?.url) return sync?.url || null;
@@ -568,15 +521,13 @@ let hydrateSkillPluginBlob = async (value) => {
     console.warn("Skipping skill blob hydration: no fetchable URL", value.uuid);
     return value;
   }
-  let value2 = await (0, PresignedResourceFetchApiBinding2.p)(
-    fetchableSkillSyncUrl,
-  );
+  let value2 = await fetchPresignedBlob(fetchableSkillSyncUrl);
   if (!value2?.size) {
     console.warn("Skipping skill blob hydration: empty download", value.uuid);
     return value;
   }
-  let value3 = (0, UuidUtilitiesApiBinding5.f)();
-  await (0, ChatStorageSection8Binding2.y)({
+  let value3 = uuidv4();
+  await saveBlob({
     id: value3,
     blob: value2,
   });
@@ -594,7 +545,7 @@ let deleteSkillPluginBlobsForPlugins = async ({ plugins }) => {
   Array.isArray(plugins) &&
     plugins.length !== 0 &&
     (await Promise.all(
-      plugins.filter(ChatUtilitiesSection1Binding4.Z).map((item) =>
+      plugins.filter(isSkillPlugin).map((item) =>
         deleteSkillPluginBlobs({
           plugin: item,
         }),
@@ -647,9 +598,9 @@ let loadSkillResourceFromLocalBlob = async ({ skillPlugin, path }) => {
     skillResourceCache.set(
       text,
       (async () => {
-        let value = await (0, ChatStorageSection8Binding2.W)(localBlobID);
+        let value = await getBlob(localBlobID);
         if (!value) throw Error("Skill resource bundle is empty.");
-        return await (0, ChatUtilitiesSection1Binding4.q)({
+        return await handleZipSourcePath({
           zipSource: value,
           path,
         });
@@ -657,45 +608,29 @@ let loadSkillResourceFromLocalBlob = async ({ skillPlugin, path }) => {
     );
   return await skillResourceCache.get(text);
 };
-var ChatUtilitiesApiBinding5 = ChatUtilitiesApiBinding;
-var ChatRuntimeContextApiBinding2 = ChatRuntimeContextApiBinding;
 import { useFileUploader } from "./ModelResponseParts/useFileUploader.jsx";
-var ProviderCatalogApiBinding3 = ProviderCatalogApiBinding;
 import { useGenerator } from "./ModelResponseParts/useGenerator.jsx";
+import { stripFileAttachmentTags } from "./ChatUtilitiesParts/helpers/helper3.jsx";
+import { getMessageText } from "./ChatUtilitiesParts/views/ChatUtilitiesView3.jsx";
+import { isSkillPlugin } from "./ChatUtilitiesParts/helpers/buildSkillCatalogueEntry.jsx";
 export {
-  UuidUtilitiesApiBinding,
   MCPSessionTerminatedError,
   AuthenticationRequiredError,
   MCPClientError,
-  SharedEnvironmentApiBinding,
-  PluginVariableInterpolationApiBinding,
-  PublicNetworkAddressValidationApiBinding,
   readResponseText,
-  ToolboxPayloadsSection1Binding2,
-  PublicNetworkAddressValidationApiBinding2,
   SENSITIVE_BODY_KEYS,
   REDACTED_PLACEHOLDER,
   redactBodyObject,
   getOAuthStorageKey,
-  ProviderCatalogApiBinding,
   PollAbortedError,
   wait,
-  ChatUtilitiesSection1Binding,
-  ChatUtilitiesApiBinding2,
-  AttachmentContentBuildersApiBinding2,
   normalizeJSONValue,
   encodeFinalMessage,
   completesStream,
-  EventEmitterAdapterApiBinding,
   DynamicContextManager,
   MAX_EXECUTION_COUNT,
   getLastHumanMessage,
   resolveEffectiveAgentAndModel,
-  ChatUtilitiesApiBinding,
-  ChatUtilitiesSection1Binding2,
-  MemoryCommandRuntimeSection3Binding,
-  ToolboxSection6Binding,
-  UuidUtilitiesApiBinding2,
   PluginTimeoutError,
   PluginAuthRequiredError,
   toPluginAuthRequiredDescriptor,
@@ -703,21 +638,12 @@ export {
   NoMCPConnectorError,
   MCPConnectionTokenRefreshError,
   UnsupportedPluginModelError,
-  UsageLimitUtilitiesSection1Binding,
   INTERNAL_MESSAGES_ADDED,
-  AttachmentContentBuildersApiBinding,
-  ToolboxPayloadsSection1Binding,
   parseContentBlocksHTTPResponse,
   PluginOutputUploadError,
-  PresignedResourceFetchApiBinding,
-  AttachmentTextExtractionApiBinding,
-  PluginVariableInterpolationApiBinding2,
   BackgroundRequestTimeoutError,
-  ProviderCatalogApiBinding2,
   CONTEXT_SUMMARY_PERCENTAGE_THRESHOLD,
-  EventEmitterAdapterApiBinding2,
   MODEL_RESPONSE_STREAM_DELTA_VERSION,
-  UuidUtilitiesApiBinding3,
   BLOB_CACHE,
   getWrapper,
   sandboxError,
@@ -731,23 +657,13 @@ export {
   executeInSession,
   SESSION_IDLE_TIMEOUT,
   getSandboxParamsExpression,
-  ChatUtilitiesApiBinding4,
-  ChatUtilitiesSection1Binding4,
-  ChatStorageSection8Binding2,
   skillPluginNeedsBlobHydration,
   hydrateSkillPluginBlob,
   inflightHydrations,
   persistHydratedBlobID,
-  ChatRuntimeContextApiBinding2,
-  ChatUtilitiesApiBinding5,
-  ChatRuntimeContextApiBinding,
-  UuidUtilitiesApiBinding4,
   RemoteModelResponseGenerator,
-  ChatStorageSection8Binding,
   ModelResponseGenerator,
-  ChatUtilitiesSection1Binding3,
   loadSkillResourceFromLocalBlob,
-  ProviderCatalogApiBinding3,
 };
 export { MCPClient };
 export { runHTTPAction };

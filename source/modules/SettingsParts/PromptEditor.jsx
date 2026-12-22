@@ -21,11 +21,16 @@ import * as React from "react";
 import "react/jsx-runtime";
 import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { IconButton } from "../components/ui/IconButton.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { GreenStatusDot } from "../components/common/GreenStatusDot.jsx";
 import { GrayStatusDot } from "../components/common/GrayStatusDot.jsx";
 import { Field } from "../components/ui/Field.jsx";
+import { SelectField } from "../components/ui/SelectField.jsx";
 import "../components/common/GrayCaptionBlock.jsx";
 import { InlineCode } from "../components/common/InlineCode.jsx";
 import { SpacedDisclosure } from "../components/common/SpacedDisclosure.jsx";
@@ -174,13 +179,11 @@ export function PromptEditor({
           "px-4 sm:px-6 bg-white dark:bg-[--main-dark-color] fixed @[640px]:sticky top-0 z-10 flex w-full items-center justify-between gap-2 @[640px]:gap-5 border-b dark:border-zinc-700 py-3",
         )}
       >
-        <Stack layout="column" minZero truncate>
-          <Stack
+        <Column minZero truncate>
+          <Row
             truncate
             minZero
             fullWidth
-            layout="row"
-            align="center"
             gap="1"
             weight="medium"
             className="dark:text-white"
@@ -192,12 +195,11 @@ export function PromptEditor({
                 })}
             </Stack>
             {showFavoriteAction ? (
-              <Button
+              <IconButton
                 data-element-id="prompt-library-form-favorite-button"
                 onClick={() => setState3(!state3)}
                 variant="menu"
                 rounded="lg"
-                padding="iconMd"
                 className="md:p-1 md:rounded-md"
                 aria-label={_10({
                   id: "6Ki4Pv",
@@ -208,12 +210,11 @@ export function PromptEditor({
                 ) : (
                   <StarOutlineIcon className="w-5 h-5 md:w-4 md:h-4 shrink-0" />
                 )}
-              </Button>
+              </IconButton>
             ) : null}
-          </Stack>
-          <Text
+          </Row>
+          <InlineRow
             className="sm:mt-0 -mt-1"
-            layout="row"
             gap="1"
             scale="xs"
             extraClassName="text-gray-600 dark:text-gray-400"
@@ -229,15 +230,9 @@ export function PromptEditor({
                 <Trans id="eneWvv" />
               </>
             )}
-          </Text>
-        </Stack>
-        <Stack
-          layout="row"
-          align="center"
-          gapX="2"
-          justify="end"
-          textAlign="center"
-        >
+          </InlineRow>
+        </Column>
+        <Row gapX="2" justify="end" textAlign="center">
           {isMissing ? (
             <ThemedButton
               data-element-id="update-prompt-button"
@@ -272,7 +267,7 @@ export function PromptEditor({
           >
             <Trans id="dEgA5A" />
           </ThemedButton>
-        </Stack>
+        </Row>
       </div>
       <Stack
         layout="grid"
@@ -285,9 +280,8 @@ export function PromptEditor({
           editorContentClassName,
         )}
       >
-        <Stack layout="column" gap="4">
-          <Text
-            as="p"
+        <Column gap="4">
+          <Paragraph
             layout="row"
             gap="2"
             scale="sm"
@@ -297,7 +291,7 @@ export function PromptEditor({
           >
             <PencilSparkleIcon className="w-5 h-5 md:w-4 md:h-4 shrink-0" />
             <Trans id="YChMiU" />
-          </Text>
+          </Paragraph>
           <Stack space="2">
             <Stack data-element-id="add-new-prompt-title" weight="medium">
               <Trans id="MHrjPM" />
@@ -381,10 +375,9 @@ export function PromptEditor({
               })}
             />
           </Stack>
-        </Stack>
-        <Stack layout="column" gapY="4">
-          <Text
-            as="p"
+        </Column>
+        <Column gapY="4">
+          <Paragraph
             layout="row"
             gap="2"
             scale="sm"
@@ -394,8 +387,8 @@ export function PromptEditor({
           >
             <SettingsGearIcon className="w-5 h-5 md:w-4 md:h-4 shrink-0" />
             <Trans id="Ykx85n" />
-          </Text>
-          <Stack layout="column" gap="4">
+          </Paragraph>
+          <Column gap="4">
             <Stack space="2">
               <Stack data-element-id="add-new-prompt-tags" weight="medium">
                 <Trans id="OYHzN1" />
@@ -413,8 +406,7 @@ export function PromptEditor({
                 <Stack weight="medium">
                   <Trans id="2q_Q7x" />
                 </Stack>
-                <Field
-                  as="select"
+                <SelectField
                   data-element-id="prompt-library-form-visibility-select"
                   scale="roomy"
                   rounded="md"
@@ -445,7 +437,7 @@ export function PromptEditor({
                       id: "wZORIX",
                     })}
                   </option>
-                </Field>
+                </SelectField>
               </Stack>
             )}
             {_ && (
@@ -470,7 +462,7 @@ export function PromptEditor({
                 </div>
               </Stack>
             )}
-          </Stack>
+          </Column>
           <SpacedDisclosure open={true}>
             <summary
               className={
@@ -481,7 +473,7 @@ export function PromptEditor({
               <Trans id="x4f8pZ" />
             </summary>
             <div className="ps-5 pe-2">
-              <Stack layout="column" gap="5">
+              <Column gap="5">
                 <Stack space="4">
                   {promptEditorExamples.map((promptEditorExample) => (
                     <details
@@ -506,10 +498,10 @@ export function PromptEditor({
                     </details>
                   ))}
                 </Stack>
-              </Stack>
+              </Column>
             </div>
           </SpacedDisclosure>
-        </Stack>
+        </Column>
       </Stack>
     </ContainerBox>
   );

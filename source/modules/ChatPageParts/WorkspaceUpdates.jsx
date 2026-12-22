@@ -10,7 +10,11 @@ import { Trans } from "@lingui/react";
 import { VisibleView } from "./VisibleView.jsx";
 import { WorkspaceChangelogUpdateLinkView } from "./WorkspaceChangelogUpdateLinkView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
+import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export function WorkspaceUpdates({
@@ -41,11 +45,11 @@ export function WorkspaceUpdates({
       </a>
     );
   return (
-    <Stack layout="column" minHeightZero>
+    <Column minHeightZero>
       <Stack noShrink px="4" pb="2" pt="3.5">
-        <Text as="h2" scale="sm" weight="semibold" tone="strong">
+        <Heading scale="sm" weight="semibold" tone="strong">
           <Trans id="3ePd3I" />
-        </Text>
+        </Heading>
       </Stack>
       <Stack
         ref={divRef}
@@ -74,9 +78,9 @@ export function WorkspaceUpdates({
             )}
           >
             {isMissing ? (
-              <Text role="status" srOnly>
+              <ScreenReaderText role="status">
                 <Trans id="Z3FXyt" />
-              </Text>
+              </ScreenReaderText>
             ) : matches ? (
               <ol
                 data-element-id="workspace-changelog-update-list"
@@ -93,31 +97,28 @@ export function WorkspaceUpdates({
                 ))}
               </ol>
             ) : error ? (
-              <Stack
-                layout="column"
+              <Column
                 align="center"
                 justify="center"
                 grow
                 textAlign="center"
                 px="6"
               >
-                <Text
+                <InlineRow
                   tone="soft"
-                  layout="row"
                   rounded="full"
                   className="h-10 w-10 justify-center bg-slate-900/5 dark:bg-white/10"
                 >
                   <CloudOffIcon className="h-5 w-5" aria-hidden="true" />
-                </Text>
-                <Text
-                  as="p"
+                </InlineRow>
+                <Paragraph
                   role="alert"
                   mt="3"
                   scale="sm"
                   className="text-slate-600 dark:text-slate-300"
                 >
                   <Trans id="V0dXB5" />
-                </Text>
+                </Paragraph>
                 <Button
                   data-element-id="workspace-changelog-retry-button"
                   type="button"
@@ -135,28 +136,26 @@ export function WorkspaceUpdates({
                 >
                   <Trans id="6gRgw8" />
                 </Button>
-              </Stack>
+              </Column>
             ) : (
-              <Stack
-                layout="column"
+              <Column
                 align="center"
                 justify="center"
                 grow
                 textAlign="center"
                 px="6"
               >
-                <Text
+                <InlineRow
                   tone="soft"
-                  layout="row"
                   rounded="full"
                   className="h-10 w-10 justify-center bg-slate-900/5 dark:bg-white/10"
                 >
                   <NewspaperIcon className="h-5 w-5" aria-hidden="true" />
-                </Text>
-                <Text as="p" mt="3" scale="sm" tone="soft">
+                </InlineRow>
+                <Paragraph mt="3" scale="sm" tone="soft">
                   <Trans id="xwh17S" />
-                </Text>
-              </Stack>
+                </Paragraph>
+              </Column>
             )}
           </div>
         </ResponsiveGrid>
@@ -183,6 +182,6 @@ export function WorkspaceUpdates({
           {value}
         </Stack>
       )}
-    </Stack>
+    </Column>
   );
 }

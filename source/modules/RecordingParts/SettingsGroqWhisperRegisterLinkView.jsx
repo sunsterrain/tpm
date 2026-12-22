@@ -11,14 +11,16 @@ import * as React from "react";
 import "react/jsx-runtime";
 import { RedSmallBlock } from "../components/common/RedSmallBlock.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
 import { Field } from "../components/ui/Field.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { SelectField } from "../components/ui/SelectField.jsx";
+import { ActionButton } from "../components/ui/ActionButton.jsx";
 import { RedSmallNote } from "../components/common/RedSmallNote.jsx";
 import { GreenSmallBlock } from "../components/common/GreenSmallBlock.jsx";
 import { TrailingLinkButton } from "../components/common/TrailingLinkButton.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { HintedField } from "../components/blocks/HintedField.jsx";
 export function SettingsGroqWhisperRegisterLinkView() {
   let { i18n } = useLingui(),
     chatRuntimeContext = useChatRuntimeContext(),
@@ -90,7 +92,7 @@ export function SettingsGroqWhisperRegisterLinkView() {
             </TextLink>
             )
           </FieldLabel>
-          <Stack layout="row" align="center" justify="center" gap="2">
+          <CenteredRow gap="2">
             <Field
               data-element-id="settings-groq-whisper-api-key-input"
               type="password"
@@ -104,26 +106,19 @@ export function SettingsGroqWhisperRegisterLinkView() {
               value={groqAPIKey2}
               onChange={(event) => setGroqAPIKey2(event.target.value)}
             />
-            <Button
+            <ActionButton
               data-element-id="settings-groq-whisper-check-key-button"
               onClick={() => callback()}
               type="submit"
               disabled={isDisabled}
-              variant="primary"
-              rounded="md"
-              weight="medium"
-              layout="inlineRow"
               gap="2"
-              focusRing
-              scale="sm"
-              padding="md"
               className="flex-shrink-0"
             >
               <span>
                 <Trans id="hlKjs_" />
               </span>
-            </Button>
-          </Stack>
+            </ActionButton>
+          </CenteredRow>
           {state ? <RedSmallNote>{state}</RedSmallNote> : null}
           {state2 ? (
             <GreenSmallBlock>
@@ -147,8 +142,7 @@ export function SettingsGroqWhisperRegisterLinkView() {
             <FieldLabel weight="semibold" fixed>
               <Trans id="-bBKUL" />
             </FieldLabel>
-            <Field
-              as="select"
+            <SelectField
               data-element-id="settings-groq-whisper-model-select"
               id="groq-whisper-models"
               variant="ringGray"
@@ -163,42 +157,31 @@ export function SettingsGroqWhisperRegisterLinkView() {
               <option value="distil-whisper-large-v3-en">
                 Distil-Whisper English
               </option>
-            </Field>
+            </SelectField>
           </Stack>
-          <Stack space="2" pb="2">
-            <FieldLabel weight="semibold" fixed>
-              <Trans id="YlQFre" />
-            </FieldLabel>
-            <Field
-              data-element-id="settings-groq-whisper-prompt-input"
-              type="text"
-              placeholder={CoreI18n._({
-                id: "ZMHXQC",
-              })}
-              variant="raised"
-              scale="field"
-              rounded="md"
-              layout="none"
-              autoComplete="off"
-              value={groqWhisperPrompt2}
-              onChange={(event) => setGroqWhisperPrompt2(event.target.value)}
+          <HintedField
+            label={<Trans id="YlQFre" />}
+            data-element-id="settings-groq-whisper-prompt-input"
+            placeholder={CoreI18n._({
+              id: "ZMHXQC",
+            })}
+            value={groqWhisperPrompt2}
+            onChange={(event) => setGroqWhisperPrompt2(event.target.value)}
+          >
+            <Trans
+              id="PyaHIt"
+              components={{
+                0: (
+                  <TextLink
+                    data-element-id="settings-groq-whisper-prompt-guide-link"
+                    href="https://console.groq.com/docs/speech-text#prompting-guidelines"
+                    variant="link"
+                    target="_blank"
+                  />
+                ),
+              }}
             />
-            <Text as="p" scale="xs" tone="captionGray">
-              <Trans
-                id="PyaHIt"
-                components={{
-                  0: (
-                    <TextLink
-                      data-element-id="settings-groq-whisper-prompt-guide-link"
-                      href="https://console.groq.com/docs/speech-text#prompting-guidelines"
-                      variant="link"
-                      target="_blank"
-                    />
-                  ),
-                }}
-              />
-            </Text>
-          </Stack>
+          </HintedField>
         </>
       )}
     </>

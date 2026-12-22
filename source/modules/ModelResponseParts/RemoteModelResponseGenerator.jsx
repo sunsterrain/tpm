@@ -1,7 +1,5 @@
 import {
-  EventEmitterAdapterApiBinding2,
   MODEL_RESPONSE_STREAM_DELTA_VERSION,
-  UuidUtilitiesApiBinding3,
   BLOB_CACHE,
 } from "../ModelResponse.jsx";
 import { collectLocalBlobAttachments } from "../ChatStorage.jsx";
@@ -10,8 +8,10 @@ import { toast } from "react-hot-toast";
 import { i18n } from "@lingui/core";
 import { captureException } from "@sentry/browser";
 import { createModelResponseStreamDecoder } from "./createModelResponseStreamDecoder.jsx";
+import EventEmitter from "eventemitter3";
+import { v4 as uuidv4 } from "uuid";
 export function createRemoteModelResponseGenerator() {
-  return class RemoteModelResponseGenerator extends EventEmitterAdapterApiBinding2.f {
+  return class RemoteModelResponseGenerator extends EventEmitter {
     constructor({
       id: id,
       metadata = {},
@@ -220,7 +220,7 @@ export function createRemoteModelResponseGenerator() {
               }
             : {}),
           createdAt: new Date(),
-          uuid: (0, UuidUtilitiesApiBinding3.f)(),
+          uuid: uuidv4(),
         };
         this.emit("streamTextChunk", null);
         Array.isArray(options.content) &&

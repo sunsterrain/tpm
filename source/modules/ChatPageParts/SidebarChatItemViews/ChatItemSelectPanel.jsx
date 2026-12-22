@@ -32,9 +32,15 @@ import { Trans } from "@lingui/react";
 import * as React from "react";
 import "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { Row } from "../../components/ui/Row.jsx";
+import { SplitRow } from "../../components/ui/SplitRow.jsx";
 import { Field } from "../../components/ui/Field.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { InlineRow } from "../../components/ui/InlineRow.jsx";
 import { Button } from "../../components/ui/Button.jsx";
+import { IconButton } from "../../components/ui/IconButton.jsx";
 export function ChatItemSelectPanel({
   selected,
   chat,
@@ -70,14 +76,12 @@ export function ChatItemSelectPanel({
   highlightedPreview,
 }) {
   return (
-    <Stack
+    <Row
       data-element-id={`${selected ? "selected" : "custom"}-chat-item`}
       data-element-key={chat.id}
       onClick={() => {
         S10 || onSelect?.(chat);
       }}
-      layout="row"
-      align="center"
       justify="start"
       fullWidth
       minZero
@@ -111,15 +115,12 @@ export function ChatItemSelectPanel({
       }}
     >
       {loading ? (
-        <Stack
-          layout="row"
-          align="center"
-          justify="center"
+        <CenteredRow
           shrinkNone
           className={joinClassNames(thin ? "h-4 w-4 " : "h-9 w-9 ")}
         >
           <LoadingSpinner />
-        </Stack>
+        </CenteredRow>
       ) : onCheck ? (
         <div
           data-element-id="chat-item-select-panel"
@@ -166,8 +167,8 @@ export function ChatItemSelectPanel({
           )}
         </div>
       )}
-      <Stack layout="column" gapY="1" textAlign="start" fullWidth minZero>
-        <Stack justify="center" align="center" gap="2.5" layout="row">
+      <Column gapY="1" textAlign="start" fullWidth minZero>
+        <CenteredRow gap="2.5">
           {S10 ? (
             <ReactTextareaAutosizeReactTextareaAutosize
               data-element-id="chat-item-title-textarea"
@@ -230,9 +231,9 @@ export function ChatItemSelectPanel({
               <WarningTriangleIcon className="w-4 h-4" />
             </Text>
           ) : null}
-          <Stack justify="start" align="center" gap="1.5" layout="row">
+          <Row justify="start" gap="1.5">
             {S10 ? (
-              <Stack layout="row" align="center" justify="center" gapX="0.5">
+              <CenteredRow gapX="0.5">
                 <SidebarThemedIconButton
                   data-element-id="chat-item-title-confirm-button"
                   icon={CheckIcon}
@@ -251,7 +252,7 @@ export function ChatItemSelectPanel({
                     id: "ifkrYE",
                   })}
                 />
-              </Stack>
+              </CenteredRow>
             ) : (
               <div
                 data-element-id="chat-item-actions-panel"
@@ -259,13 +260,7 @@ export function ChatItemSelectPanel({
               >
                 <Menu as={React.Fragment}>
                   {({ open }) => (
-                    <Stack
-                      data-open={open}
-                      layout="row"
-                      align="center"
-                      justify="center"
-                      group
-                    >
+                    <CenteredRow data-open={open} group>
                       <ConfirmationButton
                         data-element-id="chat-item-delete-button"
                         onConfirmed={() => onDelete(chat.id)}
@@ -286,7 +281,7 @@ export function ChatItemSelectPanel({
                         <TrashIcon className="w-5 h-5 md:w-4 md:h-4" />
                       </ConfirmationButton>
                       {chat.archivedAt ? null : (
-                        <Button
+                        <IconButton
                           data-element-id="chat-item-favorite-button"
                           aria-label={
                             chat.favoritedAt
@@ -328,7 +323,7 @@ export function ChatItemSelectPanel({
                           ) : (
                             <StarOutlineIcon className="w-5 h-5 md:w-4 md:h-4" />
                           )}
-                        </Button>
+                        </IconButton>
                       )}
                       <MenuButton
                         data-element-id="chat-item-menu-button"
@@ -561,25 +556,23 @@ export function ChatItemSelectPanel({
                           ) : null}
                         </MenuItems>
                       </Transition>
-                    </Stack>
+                    </CenteredRow>
                   )}
                 </Menu>
               </div>
             )}
-          </Stack>
-        </Stack>
+          </Row>
+        </CenteredRow>
         {thin ? null : (
-          <Stack layout="row" align="center" justify="between" gapX="1.5">
+          <SplitRow gapX="1.5">
             {chat.tags?.length ? (
               <Stack grow fullWidth minZero className="h-5">
-                <Stack
+                <Row
                   data-element-id="chat-item-tags-list"
                   style={{
                     scrollbarWidth: "none",
                     msOverflowStyle: "none",
                   }}
-                  layout="row"
-                  align="center"
                   textSize="xs"
                   className="text-gray-400"
                   weight="normal"
@@ -608,13 +601,10 @@ export function ChatItemSelectPanel({
                       </Button>
                     </React.Fragment>
                   ))}
-                </Stack>
+                </Row>
               </Stack>
             ) : null}
-            <Stack
-              layout="row"
-              align="center"
-              justify="between"
+            <SplitRow
               minZero
               textSize="xs"
               weight="normal"
@@ -635,7 +625,7 @@ export function ChatItemSelectPanel({
                 </div>
               )}
               {chat?.lastMessageCreatedAt && (
-                <Text layout="row" className="gap-x-0.5 justify-end">
+                <InlineRow className="gap-x-0.5 justify-end">
                   <Text scale="xs" className="leading-4">
                     •
                   </Text>
@@ -644,12 +634,12 @@ export function ChatItemSelectPanel({
                       format: "short",
                     })}
                   </span>
-                </Text>
+                </InlineRow>
               )}
-            </Stack>
-          </Stack>
+            </SplitRow>
+          </SplitRow>
         )}
-      </Stack>
-    </Stack>
+      </Column>
+    </Row>
   );
 }

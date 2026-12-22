@@ -16,18 +16,21 @@ import {
   MenuItem,
   Transition,
   Disclosure,
-  DisclosureButton,
   DisclosurePanel,
 } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { ChevronDownIcon as ReactChevronDownIcon } from "@heroicons/react/24/outline";
+import "@heroicons/react/24/outline";
 import "react/jsx-runtime";
 import { PluginPresetDialog } from "../PluginPresetDialog.jsx";
 import * as React from "react";
 import { PluginPresetMenuItemView } from "../PluginPresetMenuItemView.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { InlineRow } from "../../components/ui/InlineRow.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { Row } from "../../components/ui/Row.jsx";
+import { MenuSectionToggle } from "../../components/blocks/MenuSectionToggle.jsx";
 export function PluginsNavMenuButton({
   hidePluginsOnMobile,
   preset,
@@ -99,8 +102,7 @@ export function PluginsNavMenuButton({
               Y10(readyToUsePlugins)
             ) : (
               <>
-                <Text
-                  layout="row"
+                <InlineRow
                   rounded="full"
                   className={joinClassNames(
                     "justify-center p-[4px]",
@@ -110,7 +112,7 @@ export function PluginsNavMenuButton({
                   )}
                 >
                   <ModularGridIcon className="text-white h-4 w-4" />
-                </Text>
+                </InlineRow>
               </>
             )}
             <ChevronDownIcon className="w-[18px] h-[18px] dark:text-slate-400 text-slate-600" />
@@ -139,28 +141,20 @@ export function PluginsNavMenuButton({
                 "[--anchor-padding:1rem] [--anchor-max-height:450px] sm:[--anchor-max-height:600px] sm:start-auto sm:mx-0 p-2 ring-1 ring-slate-200 dark:ring-white/[15%] [--anchor-gap:4px] dark:bg-[--main-dark-popup-color] absolute top-full z-50 w-[calc(100vw-2rem)] sm:w-[380px] rounded-[16px] bg-white shadow-lg focus:outline-none",
               )}
             >
-              <Stack
+              <Column
                 className="text-slate-900 dark:text-white"
                 fullHeight
-                layout="column"
                 gap="2"
               >
                 {activatePlugins && allowModifyPlugins ? (
-                  <Stack
+                  <Column
                     pb="2"
                     borderBottom
                     className="border-slate-200 dark:border-slate-700"
-                    layout="column"
                     grow
                     minHeightZero
                   >
-                    <Stack
-                      className="flex-none"
-                      mb="2"
-                      layout="row"
-                      align="center"
-                      gap="1"
-                    >
+                    <Row className="flex-none" mb="2" gap="1">
                       <Stack grow minZero>
                         <SearchInput
                           data-element-id="plugins-nav-search-input"
@@ -210,7 +204,7 @@ export function PluginsNavMenuButton({
                       >
                         <WidthHeightView16 className="w-5 h-5" />
                       </button>
-                    </Stack>
+                    </Row>
                     {allPlugins.length === 0 ? (
                       <Stack
                         textSize="sm"
@@ -226,22 +220,12 @@ export function PluginsNavMenuButton({
                         <Disclosure defaultOpen={true}>
                           {({ open: open2 }) => (
                             <>
-                              <DisclosureButton
+                              <MenuSectionToggle
                                 data-element-id="plugins-nav-presets-section-button"
-                                className="flex w-full items-center justify-between py-2.5 px-2 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"
-                              >
-                                <span>
-                                  <Trans id="_TEOcd" />
-                                  {" ("}
-                                  {W10.length})
-                                </span>
-                                <ReactChevronDownIcon
-                                  className={joinClassNames(
-                                    "w-4 h-4 transition-transform",
-                                    open2 ? "rotate-180" : "",
-                                  )}
-                                />
-                              </DisclosureButton>
+                                title={<Trans id="_TEOcd" />}
+                                count={W10.length}
+                                open={open2}
+                              />
                               <DisclosurePanel role="group">
                                 {W10.map((item) => {
                                   let { members, active, disabledReason } =
@@ -270,22 +254,12 @@ export function PluginsNavMenuButton({
                         <Disclosure defaultOpen={true}>
                           {({ open: open2 }) => (
                             <>
-                              <DisclosureButton
+                              <MenuSectionToggle
                                 data-element-id="plugins-nav-enabled-section-button"
-                                className="flex w-full items-center justify-between py-2.5 px-2 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"
-                              >
-                                <span>
-                                  <Trans id="RxzN1M" />
-                                  {" ("}
-                                  {O10.length})
-                                </span>
-                                <ReactChevronDownIcon
-                                  className={joinClassNames(
-                                    "w-4 h-4 transition-transform",
-                                    open2 ? "rotate-180" : "",
-                                  )}
-                                />
-                              </DisclosureButton>
+                                title={<Trans id="RxzN1M" />}
+                                count={O10.length}
+                                open={open2}
+                              />
                               <DisclosurePanel>{O10.map(J10)}</DisclosurePanel>
                             </>
                           )}
@@ -295,22 +269,12 @@ export function PluginsNavMenuButton({
                         <Disclosure defaultOpen={true}>
                           {({ open: open2 }) => (
                             <>
-                              <DisclosureButton
+                              <MenuSectionToggle
                                 data-element-id="plugins-nav-plugins-section-button"
-                                className="flex w-full items-center justify-between py-2.5 px-2 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"
-                              >
-                                <span>
-                                  <Trans id="ohUJJM" />
-                                  {" ("}
-                                  {K10.length})
-                                </span>
-                                <ReactChevronDownIcon
-                                  className={joinClassNames(
-                                    "w-4 h-4 transition-transform",
-                                    open2 ? "rotate-180" : "",
-                                  )}
-                                />
-                              </DisclosureButton>
+                                title={<Trans id="ohUJJM" />}
+                                count={K10.length}
+                                open={open2}
+                              />
                               <DisclosurePanel>{K10.map(J10)}</DisclosurePanel>
                             </>
                           )}
@@ -320,22 +284,12 @@ export function PluginsNavMenuButton({
                         <Disclosure defaultOpen={true}>
                           {({ open: open2 }) => (
                             <>
-                              <DisclosureButton
+                              <MenuSectionToggle
                                 data-element-id="plugins-nav-mcp-section-button"
-                                className="flex w-full items-center justify-between py-2.5 px-2 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"
-                              >
-                                <span>
-                                  <Trans id="nA8kxD" />
-                                  {" ("}
-                                  {H10.length})
-                                </span>
-                                <ReactChevronDownIcon
-                                  className={joinClassNames(
-                                    "w-4 h-4 transition-transform",
-                                    open2 ? "rotate-180" : "",
-                                  )}
-                                />
-                              </DisclosureButton>
+                                title={<Trans id="nA8kxD" />}
+                                count={H10.length}
+                                open={open2}
+                              />
                               <DisclosurePanel>{H10.map(J10)}</DisclosurePanel>
                             </>
                           )}
@@ -345,22 +299,12 @@ export function PluginsNavMenuButton({
                         <Disclosure defaultOpen={true}>
                           {({ open: open2 }) => (
                             <>
-                              <DisclosureButton
+                              <MenuSectionToggle
                                 data-element-id="plugins-nav-skills-section-button"
-                                className="flex w-full items-center justify-between py-2.5 px-2 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"
-                              >
-                                <span>
-                                  <Trans id="PCSkw2" />
-                                  {" ("}
-                                  {G10.length})
-                                </span>
-                                <ReactChevronDownIcon
-                                  className={joinClassNames(
-                                    "w-4 h-4 transition-transform",
-                                    open2 ? "rotate-180" : "",
-                                  )}
-                                />
-                              </DisclosureButton>
+                                title={<Trans id="PCSkw2" />}
+                                count={G10.length}
+                                open={open2}
+                              />
                               <DisclosurePanel>{G10.map(J10)}</DisclosurePanel>
                             </>
                           )}
@@ -370,22 +314,12 @@ export function PluginsNavMenuButton({
                         <Disclosure defaultOpen={true}>
                           {({ open: open2 }) => (
                             <>
-                              <DisclosureButton
+                              <MenuSectionToggle
                                 data-element-id="plugins-nav-model-tools-section-button"
-                                className="flex w-full items-center justify-between py-2.5 px-2 text-start text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"
-                              >
-                                <span>
-                                  <Trans id="7vG7kF" />
-                                  {" ("}
-                                  {L10.length})
-                                </span>
-                                <ReactChevronDownIcon
-                                  className={joinClassNames(
-                                    "w-4 h-4 transition-transform",
-                                    open2 ? "rotate-180" : "",
-                                  )}
-                                />
-                              </DisclosureButton>
+                                title={<Trans id="7vG7kF" />}
+                                count={L10.length}
+                                open={open2}
+                              />
                               <DisclosurePanel>{L10.map(J10)}</DisclosurePanel>
                             </>
                           )}
@@ -407,14 +341,9 @@ export function PluginsNavMenuButton({
                         </Stack>
                       ) : null}
                     </Stack>
-                  </Stack>
+                  </Column>
                 ) : null}
-                <Stack
-                  antialiased
-                  layout="column"
-                  gap="2"
-                  className="flex-none"
-                >
+                <Column antialiased gap="2" className="flex-none">
                   {allowModifyPlugins ? null : (
                     <Stack
                       padding="2"
@@ -443,7 +372,7 @@ export function PluginsNavMenuButton({
                         onOpenPluginSettings();
                       }}
                     >
-                      <Stack layout="row" align="center" gap="1" truncate>
+                      <Row gap="1" truncate>
                         <span className="flex items-center justify-center w-[24px] h-[24px]">
                           <SettingsGearIcon className="w-5 h-5" />
                         </span>
@@ -457,7 +386,7 @@ export function PluginsNavMenuButton({
                             </PlatformShortcut>
                           </Text>
                         ) : null}
-                      </Stack>
+                      </Row>
                       {allowModifyPlugins ? (
                         <span
                           data-element-id="plugins-nav-activate-panel"
@@ -472,8 +401,8 @@ export function PluginsNavMenuButton({
                       ) : null}
                     </div>
                   </MenuItem>
-                </Stack>
-              </Stack>
+                </Column>
+              </Column>
             </MenuItems>
           </Transition>
         </>

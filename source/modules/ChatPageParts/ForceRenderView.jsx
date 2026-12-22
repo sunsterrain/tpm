@@ -1,6 +1,6 @@
 import * as React from "react";
 import "../ChatPage.jsx";
-import { useInView } from "../ui/IntersectionObserverUtilities.jsx";
+import { useInView } from "react-intersection-observer";
 export function ForceRenderView({
   children,
   className,

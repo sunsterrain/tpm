@@ -1,8 +1,7 @@
 import "react/jsx-runtime";
-import * as ReactImport from "react";
+import "react";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-ReactImport;
 export function SortableItem({
   id: id,
   data,

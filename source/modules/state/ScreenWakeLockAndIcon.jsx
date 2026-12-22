@@ -2,7 +2,7 @@ import * as React from "react";
 import "react/jsx-runtime";
 import { StrokePath } from "../components/ui/StrokePath.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
-function ScreenWakeLockAndIcon(props) {
+function useScreenWakeLock(props) {
   React.useEffect(() => {
     if (!props || !navigator.wakeLock) return;
     let flag = true,
@@ -74,5 +74,5 @@ function BroomIcon({
     </SvgIcon>
   );
 }
-export { ScreenWakeLockAndIcon };
+export { useScreenWakeLock };
 export { BroomIcon };

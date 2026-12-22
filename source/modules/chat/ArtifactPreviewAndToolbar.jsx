@@ -18,7 +18,7 @@ import {
   extractAttachmentRefIds,
   replaceAttachmentReferences,
 } from "./AttachmentReferenceResolver.jsx";
-import { getBlobAsDataURL } from "../ChatStorage.jsx";
+import { getBlobAsDataURL, IS_SELF_HOSTED_BUILD } from "../ChatStorage.jsx";
 import { toast } from "react-hot-toast";
 import {
   BUTTON_BASE_CLASS,
@@ -26,9 +26,9 @@ import {
   TAB_BUTTON_HOVER_CLASS,
   MENU_ITEM_CLASS,
 } from "../ui/TabButtonStyles.jsx";
-import { ChatStorageSection2 as ChatStorageSection2Import } from "../ChatStorage.jsx";
 import { IS_TYPINGMIND_MAC_APP, joinClassNames } from "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 let callback = async (items) => {
@@ -164,7 +164,6 @@ let items3 = [
   "127.0.0.1:18151",
 ];
 let text = "typingcloud.local";
-var ChatStorageSection2 = ChatStorageSection2Import;
 let text2 = "disabled:opacity-50 disabled:cursor-not-allowed";
 function ArtifactPreviewAndToolbar({
   data,
@@ -181,7 +180,7 @@ function ArtifactPreviewAndToolbar({
       contentHeight || Math.min(data.inputParams?.canvasHeight || 400, 1e3),
     [flag, setFlag] = React.useState(false),
     [flag2, setFlag2] = React.useState(false),
-    isMissing = !ChatStorageSection2.f,
+    isMissing = !IS_SELF_HOSTED_BUILD,
     iframeRef = React.useRef(null),
     { html, hasMissingAttachments } = (function (value2) {
       let { attachmentRegistry } = useAttachmentViewer(),
@@ -404,14 +403,9 @@ function ArtifactPreviewAndToolbar({
         }
       >
         {navbarItem ? (
-          <Stack
-            layout="row"
-            align="center"
-            minZero
-            className={joinClassNames(fillViewport ? "flex-1" : "")}
-          >
+          <Row minZero className={joinClassNames(fillViewport ? "flex-1" : "")}>
             {navbarItem}
-          </Stack>
+          </Row>
         ) : null}
         {hasMissingAttachments ? (
           <WarningTriangleIcon
@@ -539,9 +533,9 @@ function ArtifactPreviewAndToolbar({
           </MenuItems>
         </Menu>
         {navbarTrailingActions ? (
-          <Stack layout="row" noShrink className="sm:hidden">
+          <Row noShrink className="sm:hidden" align="none">
             {navbarTrailingActions}
-          </Stack>
+          </Row>
         ) : null}
       </div>
       <Stack

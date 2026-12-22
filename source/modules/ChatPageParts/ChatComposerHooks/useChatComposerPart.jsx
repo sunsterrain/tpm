@@ -1,11 +1,8 @@
 import * as React from "react";
 import * as Lodash from "lodash";
 import { handleContentAttachments } from "../../chat/AttachmentReferenceResolver.jsx";
-import ExampleChatData from "../../data/ExampleChatData.jsx";
-import {
-  isChatFeatureEnabled,
-  getToolCallsFromMessage,
-} from "../../ChatUtilities.jsx";
+import "../../data/ExampleChatData.jsx";
+import "../../ChatUtilities.jsx";
 export function useChatComposerPart({
   attachmentRegistry,
   callback,

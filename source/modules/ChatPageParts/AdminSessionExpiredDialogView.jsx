@@ -6,7 +6,7 @@ import { useServerHostConfig } from "../state/ServerHostConfigContext.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { OrganizationLogin } from "./OrganizationLogin.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { DialogHeading } from "../components/ui/DialogHeading.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 export function AdminSessionExpiredDialogView({ open, setOpen, email }) {
   let serverHostConfig = useServerHostConfig(),
@@ -19,9 +19,9 @@ export function AdminSessionExpiredDialogView({ open, setOpen, email }) {
       showCloseButton={false}
       wide={true}
     >
-      <Text as="h2" layout="center" scale="xl" weight="semibold" mb="4">
+      <DialogHeading mb="4">
         <Trans id="pFx4po" />
-      </Text>
+      </DialogHeading>
       <Stack className="max-w-xl" mx="auto" textAlign="center" textSize="sm">
         <Stack my="4" className="text-gray-500" space="2">
           <div>

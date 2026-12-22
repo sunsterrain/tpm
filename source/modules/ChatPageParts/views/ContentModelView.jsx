@@ -2,7 +2,7 @@ import { useDebouncedValue } from "../../ui/InteractionHooks.jsx";
 import * as React from "react";
 import { estimateTokenCountMemoized } from "../../attachments/TextRangeExtractor.jsx";
 import { estimatePromptCostUSD, joinClassNames } from "../../ChatUtilities.jsx";
-import { Text } from "../../components/ui/Text.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { Trans } from "@lingui/react";
 import { useShowNextMessageContentTokens } from "../../ChatPage.jsx";
 export let ContentModelView = ({
@@ -30,8 +30,7 @@ export let ContentModelView = ({
       [value, model, showEstimatedCost, modelInfo],
     );
   return showNextMessageContentTokens ? (
-    <Text
-      as="p"
+    <Paragraph
       tone="captionGray"
       scale="xs"
       className={joinClassNames(className)}
@@ -43,6 +42,6 @@ export let ContentModelView = ({
         }}
       />{" "}
       {value2 ? <span>(${value2})</span> : null}
-    </Text>
+    </Paragraph>
   ) : null;
 };

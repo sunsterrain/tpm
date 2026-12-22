@@ -13,6 +13,7 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Field } from "../components/ui/Field.jsx";
+import { SelectField } from "../components/ui/SelectField.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 export function SettingsCharacterSpeechSourceSelectView({
   isOrgAdmin,
@@ -34,8 +35,7 @@ export function SettingsCharacterSpeechSourceSelectView({
       <Stack weight="semibold" mb="2">
         <Trans id="GPIMoy" />
       </Stack>
-      <Field
-        as="select"
+      <SelectField
         data-element-id="settings-character-speech-source-select"
         id="model"
         variant="ringGrayDim"
@@ -86,7 +86,7 @@ export function SettingsCharacterSpeechSourceSelectView({
             <Trans id="E_QGRL" />
           </option>
         ) : null}
-      </Field>
+      </SelectField>
       <div className="ps-4 mt-4 border-s-2 space-y-4 dark:border-zinc-600">
         {speechSource === "elevenlabs" ? (
           <ElevenLabsSpeechSettings

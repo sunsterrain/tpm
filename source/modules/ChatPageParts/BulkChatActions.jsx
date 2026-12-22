@@ -9,7 +9,7 @@ import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import "../ChatPage.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
-import { TextDirectionHook } from "../i18n/TextDirectionHook.jsx";
+import { useTextDirection } from "../i18n/TextDirectionHook.jsx";
 import {
   Menu,
   MenuButton,
@@ -21,6 +21,8 @@ import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { MobileOnlyText } from "../components/common/MobileOnlyText.jsx";
@@ -35,7 +37,7 @@ export function BulkChatActions({
   onDelete,
   onExit,
 }) {
-  let { inlineStartPlace } = TextDirectionHook();
+  let { inlineStartPlace } = useTextDirection();
   return (
     <div className={joinClassNames("z-30 transition-all duration-300 px-4")}>
       <Stack
@@ -47,8 +49,8 @@ export function BulkChatActions({
           maxWidth: contentWidth,
         }}
       >
-        <Stack layout="row" align="center" justify="between" gap="4" pb="4">
-          <Stack layout="row" align="center" gap="2">
+        <SplitRow gap="4" pb="4">
+          <Row gap="2">
             <Menu as="div" className="relative">
               <MenuButton
                 data-element-id="chat-select-mode-selection-menu-button"
@@ -150,8 +152,8 @@ export function BulkChatActions({
                 </MenuItems>
               </Transition>
             </Menu>
-          </Stack>
-          <Stack layout="row" align="center" gap="2">
+          </Row>
+          <Row gap="2">
             <Menu as="div" className="relative">
               <MenuButton
                 data-element-id="chat-select-mode-bulk-menu-button"
@@ -271,8 +273,8 @@ export function BulkChatActions({
               <CloseIcon className="w-4 h-4" />
               <Trans id="ydzS9x" />
             </ThemedButton>
-          </Stack>
-        </Stack>
+          </Row>
+        </SplitRow>
       </Stack>
     </div>
   );

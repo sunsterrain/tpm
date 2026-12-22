@@ -1,8 +1,7 @@
 import * as React from "react";
-import { LocalStateApi as LocalStateApiImport } from "../LocalState.jsx";
+import "../LocalState.jsx";
 import { getAppStorage } from "../Storage.jsx";
-LocalStateApiImport;
-const UserMcpConnectionsHook = (value = []) => {
+const useUserMcpConnections = (value = []) => {
   let [state, setState] = React.useState(value),
     [flag, setFlag] = React.useState(false);
   React.useEffect(() => {
@@ -40,4 +39,4 @@ const UserMcpConnectionsHook = (value = []) => {
     ),
   ];
 };
-export { UserMcpConnectionsHook };
+export { useUserMcpConnections };

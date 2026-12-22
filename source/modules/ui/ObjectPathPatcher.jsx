@@ -1,4 +1,4 @@
-class value extends Error {}
+class InvalidPathError extends Error {}
 const patchObjectAtPath = ({ object, path, patch }) => {
   let value2;
   if (!object || !path?.length || typeof patch != "function") return false;
@@ -10,7 +10,7 @@ const patchObjectAtPath = ({ object, path, patch }) => {
       for (let index = 0; index < value4.length; index++) {
         let value4Entry = value4[index];
         if (!value5?.[value4Entry])
-          throw new value(
+          throw new InvalidPathError(
             "Invalid path, cannot resolve: " +
               value4.slice(0, index + 1).join("."),
           );
@@ -19,7 +19,7 @@ const patchObjectAtPath = ({ object, path, patch }) => {
       return value5;
     })(object, sliced);
   } catch (error) {
-    if (error instanceof value) {
+    if (error instanceof InvalidPathError) {
       console.error(error.message, sliced);
       value2 = null;
     } else throw error;

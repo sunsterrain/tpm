@@ -4,8 +4,8 @@ import {
 } from "../../agents/MemoryCommandRuntime.jsx";
 import * as React from "react";
 import { getAppStorage } from "../../Storage.jsx";
-import { text } from "../data/text.jsx";
-import { text2 } from "../data/text2.jsx";
+import { USER_MEMORIES_STORAGE_KEY } from "../data/text.jsx";
+import { UPDATE_USER_MEMORIES_EVENT } from "../data/text2.jsx";
 import { serialQueue } from "../../Session.jsx";
 export let useUserMemories = (value = EMPTY_MEMORIES) => {
   let [state, setState] = React.useState(value),
@@ -13,33 +13,33 @@ export let useUserMemories = (value = EMPTY_MEMORIES) => {
   React.useEffect(() => {
     let callback = () =>
       serialQueue(async () => {
-        let value2 = await getAppStorage().get(text);
+        let value2 = await getAppStorage().get(USER_MEMORIES_STORAGE_KEY);
         setState(Array.isArray(value2) ? value2 : EMPTY_MEMORIES);
         setFlag(true);
       });
     callback();
-    window.addEventListener(text2, callback);
+    window.addEventListener(UPDATE_USER_MEMORIES_EVENT, callback);
     return () => {
-      window.removeEventListener(text2, callback);
+      window.removeEventListener(UPDATE_USER_MEMORIES_EVENT, callback);
     };
   }, []);
   let value3 = React.useCallback(
       (callback) =>
         serialQueue(async () => {
-          let value2 = await getAppStorage().get(text),
+          let value2 = await getAppStorage().get(USER_MEMORIES_STORAGE_KEY),
             value4 = Array.isArray(value2) ? value2 : EMPTY_MEMORIES,
             state2 =
               typeof callback == "function" ? callback(value4) : callback;
           setState(state2);
-          await getAppStorage().set(text, state2);
-          window.dispatchEvent(new Event(text2));
+          await getAppStorage().set(USER_MEMORIES_STORAGE_KEY, state2);
+          window.dispatchEvent(new Event(UPDATE_USER_MEMORIES_EVENT));
         }),
       [],
     ),
     value5 = React.useCallback(
       () =>
         serialQueue(async () => {
-          let value2 = await getAppStorage().get(text);
+          let value2 = await getAppStorage().get(USER_MEMORIES_STORAGE_KEY);
           return Array.isArray(value2) ? value2 : EMPTY_MEMORIES;
         }),
       [],

@@ -1,8 +1,10 @@
 import "react/jsx-runtime";
 import { useLingui } from "@lingui/react";
 import * as React from "react";
-import { uuidv4 } from "../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 function callback(...args) {
   return args.filter(Boolean).join(" ");
 }
@@ -115,9 +117,9 @@ const PromptTagsInput = ({
     <div data-element-id="add-new-prompt-tags-input" className={className}>
       <Stack fullWidth>
         {tags.length ? (
-          <Stack layout="wrap" gap="2" fullWidth mb="2">
+          <WrappingRow gap="2" fullWidth mb="2">
             {tags.map((tag, index) => (
-              <Stack
+              <Row
                 data-element-id="tag-input-tag-item"
                 data-element-key={tag.id}
                 bordered
@@ -125,8 +127,6 @@ const PromptTagsInput = ({
                 rounded="md"
                 px="2"
                 py="0.5"
-                layout="row"
-                align="center"
                 gap="2"
                 extraClassName="hover:border-blue-500 dark:hover:border-blue-500"
                 group
@@ -159,9 +159,9 @@ const PromptTagsInput = ({
                 >
                   ✕
                 </button>
-              </Stack>
+              </Row>
             ))}
-          </Stack>
+          </WrappingRow>
         ) : null}
         <Stack position="relative" fullWidth>
           <input

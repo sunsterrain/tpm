@@ -3,16 +3,15 @@ import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { StyledTextarea } from "../ui/StyledTextarea.jsx";
 import { MCP_CONFIG_EXAMPLE } from "../Plugins.jsx";
-import {
-  INLINE_CODE_CLASS,
-  LINK_BUTTON_CLASS,
-} from "../ui/AccountFormStyles.jsx";
+import { INLINE_CODE_CLASS } from "../ui/AccountFormStyles.jsx";
+import { TextLinkButton } from "../components/ui/TextLinkButton.jsx";
 import { tryParseJson, joinClassNames } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { ParserOverridingErrorMessageView } from "./ParserOverridingErrorMessageView.jsx";
 import stableStringify from "fast-json-stable-stringify";
 import { Stack } from "../components/ui/Stack.jsx";
+import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { FieldHeading } from "../components/common/FieldHeading.jsx";
 export function PluginsMcpConfigExampleButtonView({
   details: details2 = {},
@@ -91,7 +90,7 @@ export function PluginsMcpConfigExampleButtonView({
             </>
           }
         />
-        <button
+        <TextLinkButton
           data-element-id="plugins-mcp-config-example-button"
           type="button"
           onClick={() => {
@@ -104,14 +103,11 @@ export function PluginsMcpConfigExampleButtonView({
                 )) &&
                 setValue(MCP_CONFIG_EXAMPLE));
           }}
-          className={joinClassNames(
-            LINK_BUTTON_CLASS,
-            "flex items-end ms-auto",
-          )}
+          className="flex items-end ms-auto"
           disabled={disabled}
         >
           <Trans id="YWycwF" />
-        </button>
+        </TextLinkButton>
         <div>
           <StyledTextarea
             data-element-id="plugins-mcp-config-textarea"
@@ -128,7 +124,7 @@ export function PluginsMcpConfigExampleButtonView({
       </Stack>
       {stableStringify(tryParseJsonResult) !==
       stableStringify(details2?.serverConfig || "") ? (
-        <Stack layout="wrap" align="center" gap="2">
+        <WrappingRow align="center" gap="2">
           <ThemedButton
             data-element-id="plugins-mcp-config-save-button"
             onClick={() => {
@@ -172,7 +168,7 @@ export function PluginsMcpConfigExampleButtonView({
               <Trans id="3EbjfR" />
             </span>
           </ThemedButton>
-        </Stack>
+        </WrappingRow>
       ) : null}
     </Stack>
   );

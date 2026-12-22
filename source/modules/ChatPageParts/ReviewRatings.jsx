@@ -2,8 +2,10 @@ import { reviewRatings, MirroredView, RatingView } from "../ChatPage.jsx";
 import { SpriteImage } from "../i18n/SiteLocaleHook.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 export function ReviewRatings() {
   let { i18n, _: _ } = useLingui();
   return (
@@ -18,25 +20,25 @@ export function ReviewRatings() {
       {reviewRatings.map((reviewRating) => {
         let { stars } = reviewRating;
         return (
-          <Stack layout="column" align="center" gap="2" key={reviewRating.name}>
-            <Stack layout="row" align="center" justify="center">
+          <Column align="center" gap="2" key={reviewRating.name}>
+            <CenteredRow>
               <MirroredView />
               <div className="w-[106px] text-center text-slate-900 dark:text-white">
-                <Text as="p" nowrap className="text-[11px]" weight="semibold">
+                <Paragraph nowrap className="text-[11px]" weight="semibold">
                   {i18n._(reviewRating.title)}
-                </Text>
-                <Text as="p" scale="sm" weight="semibold">
+                </Paragraph>
+                <Paragraph scale="sm" weight="semibold">
                   <Trans
                     id="mWJ-EL"
                     values={{
                       0: reviewRating.stars,
                     }}
                   />
-                </Text>
+                </Paragraph>
               </div>
               <MirroredView mirrored={true} />
-            </Stack>
-            <Stack layout="row" align="center" gap="1.5">
+            </CenteredRow>
+            <Row gap="1.5">
               <SpriteImage
                 src={reviewRating.logo}
                 alt={reviewRating.name}
@@ -59,8 +61,8 @@ export function ReviewRatings() {
                   className={reviewRating.starColor}
                 />
               )}
-            </Stack>
-          </Stack>
+            </Row>
+          </Column>
         );
       })}
     </ResponsiveGrid>

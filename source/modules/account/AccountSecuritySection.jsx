@@ -1,4 +1,4 @@
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import { AccountSecuritySectionView } from "./AccountSecuritySectionViews/AccountSecuritySection.jsx";
 import "react/jsx-runtime";
 import { AccountProfileSection } from "./AccountProfileSection.jsx";
@@ -27,7 +27,7 @@ import {
   getPasskeyDomains,
   LOW_RECOVERY_CODES_THRESHOLD,
 } from "./MfaVerificationForm.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
 let text =
   "ring-1 ring-inset inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium";
 function EnabledView({ enabled }) {
@@ -239,7 +239,7 @@ function AccountSecurity({
           }),
         );
     };
-  MountEffectHook(() => {
+  useMountEffect(() => {
     setCanUsePasskeysHere(isPasskeySupported());
     callback9();
   });
@@ -615,12 +615,7 @@ function AccountSecuritySection({
     return () => clearTimeout(setTimeoutResult);
   }, [showLoadingPlaceholder]);
   return (
-    <Stack
-      ref={divRef}
-      data-element-id="account-settings"
-      layout="column"
-      gap="6"
-    >
+    <Column ref={divRef} data-element-id="account-settings" gap="6">
       <AccountProfileSection key={`profile-${id}`} />
       {showSecurity ? (
         <AccountSecurity
@@ -630,7 +625,7 @@ function AccountSecuritySection({
           key={`security-${id}`}
         />
       ) : null}
-    </Stack>
+    </Column>
   );
 }
 export {

@@ -1,24 +1,18 @@
 import * as React from "react";
 import * as Lodash from "lodash";
-import {
-  keyboardShortcuts,
-  isChatFeatureEnabled,
-  isWideViewport,
-  defaultExportSelections,
-  countOutputSettingsChars,
-} from "../../ChatUtilities.jsx";
-import { useDropzone } from "../../ChatPage.jsx";
-import { chatComposerCallback } from "../ChatComposerHandlers/chatComposerCallback.jsx";
-import { useLingui } from "@lingui/react";
-import { useIsFirstRender } from "../../ui/InteractionHooks.jsx";
-import * as NextRouter from "next/router";
-import { MountEffectHook } from "../../ui/MountEffectHook.jsx";
-import { chatComposerMountEffect } from "../ChatComposerHandlers/chatComposerMountEffect.jsx";
-import JsCookieJsCookie from "js-cookie";
-import { ATTACHMENT_REF_TYPE } from "../../chat/AttachmentReferenceResolver.jsx";
-import { LIMIT_BY } from "../../providers/UsageLimitUtilities.jsx";
-import { getProviderApiType } from "../../ProviderCatalog.jsx";
-import { mergeByName } from "../../providers/OpenAIChatCompletionsAdapter.jsx";
+import "../../ChatUtilities.jsx";
+import "../../ChatPage.jsx";
+import "../ChatComposerHandlers/chatComposerCallback.jsx";
+import "@lingui/react";
+import "../../ui/InteractionHooks.jsx";
+import "next/router";
+import "../../ui/MountEffectHook.jsx";
+import "../ChatComposerHandlers/chatComposerMountEffect.jsx";
+import "js-cookie";
+import "../../chat/AttachmentReferenceResolver.jsx";
+import "../../providers/UsageLimitUtilities.jsx";
+import "../../ProviderCatalog.jsx";
+import "../../providers/OpenAIChatCompletionsAdapter.jsx";
 export function useChatComposerPart3({
   callback3,
   callback4,

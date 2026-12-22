@@ -4,7 +4,9 @@ import { Trans } from "@lingui/react";
 import * as React from "react";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 function McpToolsList({
   tools,
   disabledToolNames = [],
@@ -30,12 +32,11 @@ function McpToolsList({
             value = state.has(text),
             enabled = !disabledToolNames.includes(tool.name);
           return (
-            <Stack
+            <Row
               data-element-id="mcp-tools-item"
               data-element-key={tool.name}
               grow
               minZero
-              layout="row"
               align="start"
               gap="2"
               className="bg-slate-50 dark:bg-white/5"
@@ -45,7 +46,7 @@ function McpToolsList({
               key={tool.name || index}
             >
               <Stack grow minZero>
-                <Stack layout="row" align="center" gap="2" wrapItems mb="2">
+                <Row gap="2" wrapItems mb="2">
                   <ConfigurableToggleSwitch
                     data-element-id="mcp-tools-item-toggle"
                     enabled={enabled}
@@ -61,7 +62,7 @@ function McpToolsList({
                     }}
                     locked={disabled}
                     label={
-                      <Stack layout="row" align="center" gap="2" wrapItems>
+                      <Row gap="2" wrapItems>
                         <span>{tool.annotations?.title || tool.name}</span>
                         {tool.annotations?.readOnlyHint && (
                           <Text
@@ -85,18 +86,17 @@ function McpToolsList({
                             <Trans id="MmvxuN" />
                           </Text>
                         )}
-                      </Stack>
+                      </Row>
                     }
                     labelOrder="last"
                     size="small"
                   />
-                </Stack>
+                </Row>
                 {tool.description && (
                   <Stack mt="1">
                     {tool.description.length > 100 && !value ? (
                       <Stack position="relative">
-                        <Text
-                          as="p"
+                        <Paragraph
                           tone="body"
                           scale="xs"
                           className={joinClassNames(
@@ -104,7 +104,7 @@ function McpToolsList({
                           )}
                         >
                           {tool.description}
-                        </Text>
+                        </Paragraph>
                         <button
                           data-element-id="mcp-tools-item-show-more-button"
                           onClick={() => {
@@ -121,8 +121,7 @@ function McpToolsList({
                       </Stack>
                     ) : (
                       <>
-                        <Text
-                          as="p"
+                        <Paragraph
                           tone="body"
                           scale="xs"
                           className={joinClassNames(
@@ -131,7 +130,7 @@ function McpToolsList({
                           )}
                         >
                           {tool.description}
-                        </Text>
+                        </Paragraph>
                         {tool.description.length > 100 && value && (
                           <button
                             data-element-id="mcp-tools-item-show-less-button"
@@ -152,7 +151,7 @@ function McpToolsList({
                   </Stack>
                 )}
               </Stack>
-            </Stack>
+            </Row>
           );
         })}
       </Stack>

@@ -11,7 +11,10 @@ import { i18n } from "@lingui/core";
 import { Transition } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { SemiboldSlateSpan } from "../components/common/SemiboldSlateSpan.jsx";
 export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
@@ -71,14 +74,14 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
         aria-labelledby="referral-tip-title"
       >
         <Stack padding="4" paddingSm="5">
-          <Stack layout="row" align="start" gap="3">
+          <Row align="start" gap="3">
             <div className="w-10 h-10 flex-shrink-0 rounded-xl bg-blue-50 dark:bg-blue-500/10 flex items-center justify-center text-blue-600 dark:text-blue-400">
               <GiftIcon width="20px" height="20px" />
             </div>
             <Stack grow minZero>
-              <Stack layout="row" align="start" justify="between" gap="2">
-                <Text
-                  as="h3"
+              <SplitRow align="start" gap="2">
+                <Heading
+                  level={3}
                   id="referral-tip-title"
                   scale="base"
                   weight="bold"
@@ -87,7 +90,7 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
                   extraClassName="leading-tight"
                 >
                   <Trans id="LZs-zg" />
-                </Text>
+                </Heading>
                 <button
                   data-element-id="referral-popup-snooze-button"
                   type="button"
@@ -103,7 +106,7 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
                 >
                   <CloseIcon className="w-4 h-4" />
                 </button>
-              </Stack>
+              </SplitRow>
               <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                 <Trans
                   id="coArP_"
@@ -113,7 +116,7 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
                 />
               </p>
             </Stack>
-          </Stack>
+          </Row>
           <Stack mt="4" position="relative">
             <input
               data-element-id="referral-popup-link-input"
@@ -192,14 +195,11 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
               </span>
             </button>
           </ResponsiveGrid>
-          <Stack
+          <SplitRow
             mt="3"
             pt="3"
             borderTop
             className="border-slate-200 dark:border-white/10"
-            layout="row"
-            align="center"
-            justify="between"
             textSize="xs"
           >
             <div className="text-slate-500 dark:text-slate-400">
@@ -223,7 +223,7 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
             >
               <Trans id="VbN7mk" />
             </button>
-          </Stack>
+          </SplitRow>
         </Stack>
       </div>
     </Transition>

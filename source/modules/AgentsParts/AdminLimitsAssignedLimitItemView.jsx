@@ -15,15 +15,17 @@ import {
   getNextRulesetName,
   buildLimitGroupOptions,
 } from "../providers/UsageLimitUtilities.jsx";
-import { uuidv4 } from "../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import "react/jsx-runtime";
 import { AdminLimitsRulesetFormView } from "./AdminLimitsRulesetFormView.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { ErrorMessage } from "../components/ui/ErrorMessage.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Field } from "../components/ui/Field.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
+import { SelectField } from "../components/ui/SelectField.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
 export function AdminLimitsAssignedLimitItemView({
   limits,
   setLimits,
@@ -99,10 +101,7 @@ export function AdminLimitsAssignedLimitItemView({
     <>
       <div>
         {text ? (
-          <Text as="p" mt="2" scale="sm" tone="error">
-            {" "}
-            {i18n._(text)}
-          </Text>
+          <ErrorMessage mt="2"> {i18n._(text)}</ErrorMessage>
         ) : flag2 ? (
           <Stack mt="2">
             <LoadingSpinner />
@@ -119,13 +118,7 @@ export function AdminLimitsAssignedLimitItemView({
                     key={limit.id}
                   >
                     <div>
-                      <Stack
-                        layout="row"
-                        align="center"
-                        justify="between"
-                        gap="2"
-                        mb="2"
-                      >
+                      <SplitRow gap="2" mb="2">
                         <Stack weight="semibold" mb="1">
                           <Trans
                             id="8j0gVU"
@@ -150,9 +143,8 @@ export function AdminLimitsAssignedLimitItemView({
                         >
                           <Trans id="t_YqKh" />
                         </ConfirmationButton>
-                      </Stack>
-                      <Field
-                        as="select"
+                      </SplitRow>
+                      <SelectField
                         data-element-id="admin-limits-assigned-limit-ruleset-select"
                         disabled={flag || disabled}
                         variant="raisedLight"
@@ -196,13 +188,12 @@ export function AdminLimitsAssignedLimitItemView({
                             id: "VuFyIA",
                           })}
                         </option>
-                      </Field>
+                      </SelectField>
                     </div>
                     <Stack weight="semibold" mb="1" mt="4">
                       <Trans id="LAoKgo" />
                     </Stack>
-                    <Field
-                      as="select"
+                    <SelectField
                       data-element-id="admin-limits-assigned-limit-target-select"
                       disabled={flag || disabled}
                       variant="raisedLight"
@@ -243,7 +234,7 @@ export function AdminLimitsAssignedLimitItemView({
                           id: "sH3H9t",
                         })}
                       </option>
-                    </Field>
+                    </SelectField>
                     {limit.appliedRule !== "all" && (
                       <>
                         <Stack weight="semibold" mb="1" mt="4">
@@ -280,14 +271,14 @@ export function AdminLimitsAssignedLimitItemView({
                           />
                         </div>
                         {!orgUserGroups?.length && (
-                          <Text as="p" tone="error" scale="sm" mt="1">
+                          <ErrorMessage mt="1">
                             <Trans id="tn6Mst" />
-                          </Text>
+                          </ErrorMessage>
                         )}
                         {isRuleMissingUserTags(limit) ? (
-                          <Text as="p" scale="sm" tone="danger" mt="1">
+                          <Paragraph scale="sm" tone="danger" mt="1">
                             <Trans id="qX6B6e" />
-                          </Text>
+                          </Paragraph>
                         ) : null}
                       </>
                     )}
@@ -296,7 +287,7 @@ export function AdminLimitsAssignedLimitItemView({
               </Stack>
             )}
             <div>
-              <Button
+              <LinkButton
                 data-element-id="admin-limits-assigned-limit-add-button"
                 disabled={flag || disabled}
                 onClick={() => {
@@ -307,7 +298,6 @@ export function AdminLimitsAssignedLimitItemView({
                         rules: [],
                       });
                 }}
-                variant="link"
                 weight="semibold"
                 layout="rowCenter"
                 gap="1"
@@ -316,7 +306,7 @@ export function AdminLimitsAssignedLimitItemView({
                 <span>
                   <Trans id="qtYf-J" />
                 </span>
-              </Button>
+              </LinkButton>
             </div>
           </Stack>
         )}

@@ -10,7 +10,7 @@ import "../ui/LabeledToggleSwitch.jsx";
 import "./CustomModelEditorViews/ModelApiOptions.jsx";
 import "./CustomModelEditorViews/CustomModelCapabilitiesAutoCheckCheckbox.jsx";
 import "./CustomModelEditorViews/ModelHeaders.jsx";
-import { formLabelClasses, modelInputClasses } from "../Models.jsx";
+import { modelInputClasses } from "../Models.jsx";
 import "../icons/ReactIconsLargeSolidPack.jsx";
 import "../attachments/ImageUploader.jsx";
 import "../ChatStorage.jsx";
@@ -18,13 +18,14 @@ import "../providers/EndpointReachabilityCheck.jsx";
 import "../providers/OpenAIChatCompletionsAdapter.jsx";
 import "../providers/GeminiRequestAdapter.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
-import "../state/UuidUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import "react/jsx-runtime";
 import "./ModelsOpenrouterSearchInputView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import "../components/ui/Button.jsx";
 import "../components/ui/ResponsiveGrid.jsx";
 import "./CustomModelEditorHandlers/customModelEditorHandler.jsx";
@@ -42,6 +43,7 @@ import "./CustomModelEditorSections/CustomModelOpenrouterApiKeyInput.jsx";
 import { CustomModelManualForm } from "./CustomModelEditorSections/CustomModelManualForm.jsx";
 import { runCustomModelEditorPart } from "./CustomModelEditorHooks/runCustomModelEditorPart.jsx";
 import { useCustomModelEditorHandleClick } from "./CustomModelEditorHooks/useCustomModelEditorHandleClick.jsx";
+import { ModelFieldLabel } from "../components/blocks/ModelFieldLabel.jsx";
 export function CustomModelEditor({
   onClose,
   customModel,
@@ -177,7 +179,7 @@ export function CustomModelEditor({
     });
   let callback15 = ({ id: id, label: label2 }) => (
     <div>
-      <label className={formLabelClasses}>{label2}</label>
+      <ModelFieldLabel>{label2}</ModelFieldLabel>
       <Stack position="relative">
         <div className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3">
           <Text tone="captionGray">$</Text>
@@ -339,25 +341,24 @@ export function CustomModelEditor({
         value6={value6}
       />
       {showBrowserRequestMessage ? (
-        <Text
-          as="p"
+        <Paragraph
           mt="3"
           scale="sm"
           className="text-blue-700 dark:text-blue-300"
         >
           <Trans id="lY4_S_" />
-        </Text>
+        </Paragraph>
       ) : null}
       <div
         ref={divRef}
         className="sticky bottom-0 z-10 flex flex-col gap-3 flex-wrap -mx-1 mt-4 px-1 pt-4 pb-1 border-t border-gray-200 bg-white dark:border-gray-700 dark:bg-zinc-900"
       >
         {text ? (
-          <Text as="p" scale="sm" tone="danger">
+          <Paragraph scale="sm" tone="danger">
             {text}
-          </Text>
+          </Paragraph>
         ) : null}
-        <Stack layout="row" align="center" className="self-end" gap="2">
+        <Row className="self-end" gap="2">
           <ThemedButton
             data-element-id="custom-model-cancel-button"
             theme="transparent"
@@ -401,7 +402,7 @@ export function CustomModelEditor({
               </span>
             </ThemedButton>
           )}
-        </Stack>
+        </Row>
       </div>
     </Stack>
   );

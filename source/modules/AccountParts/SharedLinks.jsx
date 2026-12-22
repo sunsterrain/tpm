@@ -3,7 +3,6 @@ import { TrashIcon } from "../icons/TrashIcon.jsx";
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
 import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { ChevronLeftIcon } from "../icons/ChevronLeftIcon.jsx";
 import { messageFWsBTs6 } from "../Account.jsx";
 import { shareTypes, getApiOrigin, joinClassNames } from "../ChatUtilities.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
@@ -13,8 +12,14 @@ import { toast } from "react-hot-toast";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { TrailingMutedText } from "../components/common/TrailingMutedText.jsx";
 import { DividedTable } from "../components/common/DividedTable.jsx";
 import { RelativePaddedHeaderCell } from "../components/common/RelativePaddedHeaderCell.jsx";
@@ -26,6 +31,7 @@ import { MutedTableCell } from "../components/common/MutedTableCell.jsx";
 import { NarrowTableCell } from "../components/common/NarrowTableCell.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
 import { SortIndicator } from "../components/common/SortIndicator.jsx";
+import { BackButton } from "../components/blocks/BackButton.jsx";
 export function SharedLinks({ onBackButtonClicked }) {
   let { i18n } = useLingui(),
     chatRuntimeContext = useChatRuntimeContext(),
@@ -191,27 +197,20 @@ export function SharedLinks({ onBackButtonClicked }) {
     ),
     length2 = items2.length;
   return (
-    <Stack layout="column" gapY="4" className="min-h-[450px]">
-      <Stack layout="column" gapY="4">
-        <Button
+    <Column gapY="4" className="min-h-[450px]">
+      <Column gapY="4">
+        <BackButton
           data-element-id="shared-links-back-button"
           onClick={() => {
             onBackButtonClicked();
           }}
-          variant="linkHover"
-          weight="medium"
-          layout="row"
-          gap="2"
-          scale="sm"
-          className="dark:hover:text-blue-400"
         >
-          <ChevronLeftIcon className="w-3.5 h-3.5 shrink-0" />
           <Trans id="h4ON-K" />
-        </Button>
-        <Text as="h3" scale="xl" weight="bold">
+        </BackButton>
+        <Heading level={3} scale="xl" weight="bold">
           <Trans id="4-XAJf" />
-        </Text>
-      </Stack>
+        </Heading>
+      </Column>
       <ul
         data-element-id="shared-links-type-list"
         role="tablist"
@@ -222,7 +221,7 @@ export function SharedLinks({ onBackButtonClicked }) {
         )}
       >
         {items.map((item) => (
-          <Stack as="li" layout="row" justify="end" key={item.id}>
+          <Row as="li" justify="end" key={item.id} align="none">
             <Button
               data-element-id="shared-links-type-tab"
               data-element-key={item.id}
@@ -244,7 +243,7 @@ export function SharedLinks({ onBackButtonClicked }) {
                 {item.label}
               </Text>
             </Button>
-          </Stack>
+          </Row>
         ))}
       </ul>
       {state ? (
@@ -258,10 +257,7 @@ export function SharedLinks({ onBackButtonClicked }) {
           gapY="4"
           className={joinClassNames(flag ? "opacity-70" : "")}
         >
-          <Stack
-            layout="row"
-            align="center"
-            justify="between"
+          <SplitRow
             gap="4"
             rounded="xl"
             className={joinClassNames(
@@ -269,12 +265,7 @@ export function SharedLinks({ onBackButtonClicked }) {
               length > 0 ? "px-4 py-2" : "p-4",
             )}
           >
-            <Stack
-              layout="row"
-              align="center"
-              gap="1"
-              className="text-slate-600 dark:text-slate-300"
-            >
+            <Row gap="1" className="text-slate-600 dark:text-slate-300">
               <Text weight="semibold">
                 <Trans id="Dil_yn" />
               </Text>{" "}
@@ -290,15 +281,10 @@ export function SharedLinks({ onBackButtonClicked }) {
                   />
                 </span>
               )}
-            </Stack>
+            </Row>
             {length > 0 ? (
-              <Stack layout="row" align="center" gap="3">
-                <Stack
-                  layout="row"
-                  align="center"
-                  gap="2"
-                  className="text-slate-600 dark:text-slate-300"
-                >
+              <Row gap="3">
+                <Row gap="2" className="text-slate-600 dark:text-slate-300">
                   <button
                     data-element-id="shared-links-clear-selection-button"
                     onClick={() => callback(false)}
@@ -309,7 +295,7 @@ export function SharedLinks({ onBackButtonClicked }) {
                   <span>
                     {length} <Trans id="-6YAwo" />
                   </span>
-                </Stack>
+                </Row>
                 <ConfirmationButton
                   data-element-id="shared-links-delete-selected-button"
                   className="gap-1.5 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-red-600/80 active:bg-red-600/75 transition-colors text-center text-sm font-medium px-3 py-2 whitespace-nowrap rounded-lg bg-red-600 text-white justify-center items-center inline-flex focus-visible:outline-red-600 focus-visible:outline-offset-2 overflow-hidden relative"
@@ -342,9 +328,9 @@ export function SharedLinks({ onBackButtonClicked }) {
                   )}
                   <Trans id="cnGeoo" />
                 </ConfirmationButton>
-              </Stack>
+              </Row>
             ) : null}
-          </Stack>
+          </SplitRow>
           <Stack overflow="auto">
             <DividedTable data-element-id="shared-links-list">
               <thead>
@@ -428,20 +414,15 @@ export function SharedLinks({ onBackButtonClicked }) {
                         "px-3 py-4 text-sm text-gray-500",
                       )}
                     >
-                      <Text as="p" scale="sm" tone="strong">
+                      <Paragraph scale="sm" tone="strong">
                         {item.title}
-                      </Text>
+                      </Paragraph>
                     </td>
                     <MutedTableCell>
                       {new Date(item.createdAt).toLocaleString()}
                     </MutedTableCell>
                     <NarrowTableCell>
-                      <Stack
-                        layout="row"
-                        justify="end"
-                        align="center"
-                        spaceX="4"
-                      >
+                      <Row justify="end" spaceX="4">
                         <div>
                           <TextLink
                             data-element-id="shared-links-item-open-link"
@@ -465,17 +446,14 @@ export function SharedLinks({ onBackButtonClicked }) {
                         </div>
                         <Stack position="relative">
                           {state2 === item.id && (
-                            <Stack
-                              layout="row"
-                              align="center"
-                              justify="center"
+                            <CenteredRow
                               fullWidth
                               position="absolute"
                               fullHeight
                               className={joinClassNames("start-0 top-0")}
                             >
                               <LoadingSpinner />
-                            </Stack>
+                            </CenteredRow>
                           )}
                           <ConfirmationButton
                             data-element-id="shared-links-item-delete-button"
@@ -494,7 +472,7 @@ export function SharedLinks({ onBackButtonClicked }) {
                             <Trans id="cnGeoo" />
                           </ConfirmationButton>
                         </Stack>
-                      </Stack>
+                      </Row>
                     </NarrowTableCell>
                   </tr>
                 ))}
@@ -518,6 +496,6 @@ export function SharedLinks({ onBackButtonClicked }) {
           <Trans id="Ev2r9A" />
         </Stack>
       )}
-    </Stack>
+    </Column>
   );
 }

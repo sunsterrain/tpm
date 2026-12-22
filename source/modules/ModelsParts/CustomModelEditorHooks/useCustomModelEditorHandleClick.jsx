@@ -1,5 +1,5 @@
 import * as React from "react";
-import { uuidv4 } from "../../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { parameterGroups } from "../../ChatUtilities.jsx";
 import { messageFWsBTs, mapOpenRouterModel } from "../../Models.jsx";
 import "../../providers/GeminiRequestAdapter.jsx";

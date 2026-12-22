@@ -1,4 +1,4 @@
-import { uuidv4 } from "../../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { dataUrlToFile } from "../../attachments/AttachmentContentBuilders.jsx";
 import { saveBlob, getBlob } from "../../ChatStorage.jsx";
 import { fetchPresignedBlob } from "../../attachments/PresignedResourceFetch.jsx";

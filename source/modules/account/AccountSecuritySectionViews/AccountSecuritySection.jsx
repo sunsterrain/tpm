@@ -4,14 +4,15 @@ import { WarningTriangleIcon } from "../../icons/WarningTriangleIcon.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { joinClassNames } from "../../ChatUtilities.jsx";
 import {
-  FIELD_TITLE_CLASS,
   CARD_BORDER_CLASS,
   MUTED_TEXT_CLASS,
   ERROR_NOTICE_CLASS,
   FIELD_LABEL_CLASS,
   DANGER_LINK_CLASS,
-  LINK_BUTTON_CLASS,
 } from "../../ui/AccountFormStyles.jsx";
+import { FormTitle } from "../../components/ui/FormTitle.jsx";
+import { MutedText } from "../../components/ui/MutedText.jsx";
+import { TextLinkButton } from "../../components/ui/TextLinkButton.jsx";
 import { Trans } from "@lingui/react";
 import { PasskeyManagement } from "../PasskeyManagement.jsx";
 import { LOW_RECOVERY_CODES_THRESHOLD } from "../MfaVerificationForm.jsx";
@@ -22,9 +23,14 @@ import { UserSecurityPasskeyNameFormView } from "../MfaProofForm.jsx";
 import { MfaProofCancelButtonView } from "../MfaProofForm.jsx";
 import { MfaRecoveryCodesPanel } from "../MfaRecoveryCodesPanel.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { Text } from "../../components/ui/Text.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { Row } from "../../components/ui/Row.jsx";
+import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
+import { Heading } from "../../components/ui/Heading.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { TermLabel } from "../../components/common/TermLabel.jsx";
 import { TermValue } from "../../components/common/TermValue.jsx";
+import { WarningAlert } from "../../components/blocks/WarningAlert.jsx";
 export function AccountSecuritySectionView({
   sectionRef,
   divRef,
@@ -92,13 +98,13 @@ export function AccountSecuritySectionView({
       aria-labelledby="account-security-title"
       className="scroll-mt-4"
     >
-      <h3
+      <FormTitle
         id="account-security-title"
         tabIndex={-1}
-        className={joinClassNames(FIELD_TITLE_CLASS, "outline-none")}
+        className="outline-none"
       >
         <Trans id="a3LDKx" />
-      </h3>
+      </FormTitle>
       <Stack
         ref={divRef}
         data-element-id="account-security-card"
@@ -109,8 +115,7 @@ export function AccountSecuritySectionView({
         {value === "overview" ? (
           <div data-element-id="user-security-overview-panel">
             {Z10 ? (
-              <Text
-                as="p"
+              <Paragraph
                 data-element-id="account-security-pending-note"
                 role="status"
                 layout="row"
@@ -120,7 +125,7 @@ export function AccountSecuritySectionView({
               >
                 <LoadingSpinner />
                 <Trans id="PbR51_" />
-              </Text>
+              </Paragraph>
             ) : null}
             {ep2 ? (
               <Stack
@@ -145,17 +150,17 @@ export function AccountSecuritySectionView({
                 </Stack>
               </Stack>
             ) : eh2 && !value2 ? (
-              <p
+              <MutedText
+                as="p"
                 data-element-id="account-security-unavailable-note"
-                className={MUTED_TEXT_CLASS}
               >
                 <Trans id="2qu9VX" />
-              </p>
+              </MutedText>
             ) : eh2 ? (
               <div>
-                <Stack layout="wrap" align="center" gapX="3" gapY="2">
-                  <Text
-                    as="h4"
+                <WrappingRow align="center" gapX="3" gapY="2">
+                  <Heading
+                    level={4}
                     data-step-heading={true}
                     tabIndex={-1}
                     scale="base"
@@ -165,14 +170,13 @@ export function AccountSecuritySectionView({
                     )}
                   >
                     <Trans id="EIU345" />
-                  </Text>
+                  </Heading>
                   <EnabledView enabled={eF2} />
-                </Stack>
+                </WrappingRow>
                 {eF2 ? (
                   <dl className="mt-4 divide-y divide-slate-200 dark:divide-white/10 text-sm">
-                    <Stack
+                    <Column
                       data-element-id="user-security-authenticator-row"
-                      layout="column"
                       gap="1"
                       pb="3"
                       responsiveRow
@@ -222,19 +226,16 @@ export function AccountSecuritySectionView({
                         </button>
                       ) : null}
                       {eK2 ? null : (
-                        <button
+                        <TextLinkButton
                           type="button"
                           data-element-id="user-security-add-authenticator-button"
-                          className={joinClassNames(
-                            LINK_BUTTON_CLASS,
-                            "shrink-0 self-start -my-2.5 py-2.5 sm:self-center",
-                          )}
+                          className="shrink-0 self-start -my-2.5 py-2.5 sm:self-center"
                           onClick={() => eT2("addAuthenticator")}
                         >
                           <Trans id="ULm7Fz" />
-                        </button>
+                        </TextLinkButton>
                       )}
-                    </Stack>
+                    </Column>
                     {eh2.passkeys ? (
                       <PasskeyManagement
                         passkeys={eh2.passkeys}
@@ -259,8 +260,7 @@ export function AccountSecuritySectionView({
                         }
                       />
                     ) : null}
-                    <Stack
-                      layout="wrap"
+                    <WrappingRow
                       align="center"
                       justify="between"
                       gapX="4"
@@ -300,31 +300,26 @@ export function AccountSecuritySectionView({
                           ) : null}
                         </TermValue>
                       </div>
-                      <button
+                      <TextLinkButton
                         type="button"
                         data-element-id="user-security-new-codes-button"
-                        className={joinClassNames(
-                          LINK_BUTTON_CLASS,
-                          "-my-2.5 py-2.5",
-                        )}
+                        className="-my-2.5 py-2.5"
                         disabled={!Q10}
                         onClick={() => eT2("newCodes")}
                       >
                         <Trans id="xMp41t" />
-                      </button>
-                    </Stack>
+                      </TextLinkButton>
+                    </WrappingRow>
                   </dl>
                 ) : (
-                  <Text
-                    as="p"
+                  <Paragraph
                     mt="1"
                     className={joinClassNames(MUTED_TEXT_CLASS)}
                   >
                     {eJ2 ? <Trans id="Wk2T67" /> : <Trans id="ZyEPYY" />}
-                  </Text>
+                  </Paragraph>
                 )}
-                <Stack
-                  layout="wrap"
+                <WrappingRow
                   align="center"
                   gap="3"
                   className={joinClassNames(
@@ -334,12 +329,12 @@ export function AccountSecuritySectionView({
                   )}
                 >
                   {eF2 && value9 ? (
-                    <p
+                    <MutedText
+                      as="p"
                       data-element-id="user-security-required-note"
-                      className={MUTED_TEXT_CLASS}
                     >
                       <Trans id="t-edqY" />
-                    </p>
+                    </MutedText>
                   ) : eF2 ? (
                     <button
                       type="button"
@@ -361,7 +356,7 @@ export function AccountSecuritySectionView({
                       <Trans id="TqD3H5" />
                     </ThemedButton>
                   )}
-                </Stack>
+                </WrappingRow>
               </div>
             ) : (
               <Stack
@@ -503,9 +498,9 @@ export function AccountSecuritySectionView({
                   }}
                 />
               </DialogSectionHeading>
-              <p className={MUTED_TEXT_CLASS}>
+              <MutedText as="p">
                 <Trans id="AqVzP6" />
-              </p>
+              </MutedText>
             </Stack>
             {eN2 ? (
               <MfaProofCancelButtonView
@@ -523,27 +518,20 @@ export function AccountSecuritySectionView({
                 key={String(e$2)}
               />
             ) : (
-              <Stack layout="column" gap="3">
+              <Column gap="3">
                 {error ? (
-                  <Stack
-                    role="alert"
-                    layout="row"
-                    align="start"
-                    gap="2"
-                    className={joinClassNames(ERROR_NOTICE_CLASS)}
-                  >
-                    <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
+                  <WarningAlert className={joinClassNames(ERROR_NOTICE_CLASS)}>
                     <Stack minZero grow>
                       {error}
                     </Stack>
-                  </Stack>
+                  </WarningAlert>
                 ) : null}
-                <Stack
-                  layout="row"
+                <Row
                   className="flex-col-reverse"
                   gap="2"
                   responsiveRow
                   extraClassName="sm:justify-end"
+                  align="none"
                 >
                   <ThemedButton
                     data-element-id="user-security-remove-passkey-cancel-button"
@@ -562,8 +550,8 @@ export function AccountSecuritySectionView({
                     {loading ? <LoadingSpinner /> : null}
                     <Trans id="IGepJ3" />
                   </ThemedButton>
-                </Stack>
-              </Stack>
+                </Row>
+              </Column>
             )}
           </div>
         ) : null}
@@ -573,9 +561,9 @@ export function AccountSecuritySectionView({
               <DialogSectionHeading>
                 <Trans id="6cnTsp" />
               </DialogSectionHeading>
-              <p className={MUTED_TEXT_CLASS}>
+              <MutedText as="p">
                 <Trans id="hHcHgR" />
-              </p>
+              </MutedText>
             </Stack>
             {eN2 ? (
               <MfaProofCancelButtonView
@@ -593,27 +581,20 @@ export function AccountSecuritySectionView({
                 key={String(e$2)}
               />
             ) : (
-              <Stack layout="column" gap="3">
+              <Column gap="3">
                 {error ? (
-                  <Stack
-                    role="alert"
-                    layout="row"
-                    align="start"
-                    gap="2"
-                    className={joinClassNames(ERROR_NOTICE_CLASS)}
-                  >
-                    <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
+                  <WarningAlert className={joinClassNames(ERROR_NOTICE_CLASS)}>
                     <Stack minZero grow>
                       {error}
                     </Stack>
-                  </Stack>
+                  </WarningAlert>
                 ) : null}
-                <Stack
-                  layout="row"
+                <Row
                   className="flex-col-reverse"
                   gap="2"
                   responsiveRow
                   extraClassName="sm:justify-end"
+                  align="none"
                 >
                   <ThemedButton
                     data-element-id="user-security-remove-authenticator-cancel-button"
@@ -632,8 +613,8 @@ export function AccountSecuritySectionView({
                     {loading ? <LoadingSpinner /> : null}
                     <Trans id="OH33zi" />
                   </ThemedButton>
-                </Stack>
-              </Stack>
+                </Row>
+              </Column>
             )}
           </div>
         ) : null}
@@ -655,16 +636,16 @@ export function AccountSecuritySectionView({
                   <Trans id="bHPcbJ" />
                 )}
               </DialogSectionHeading>
-              <p className={MUTED_TEXT_CLASS}>
+              <MutedText as="p">
                 {value === "newCodes" ? (
                   <Trans id="lJI2af" />
                 ) : (
                   <Trans id="eMF4JZ" />
                 )}
-              </p>
+              </MutedText>
             </Stack>
             {value === "newCodes" && eh2?.canGetNewCodesWithoutCode ? (
-              <Stack layout="wrap" justify="end" gap="3">
+              <WrappingRow justify="end" gap="3">
                 {error ? (
                   <Stack
                     role="alert"
@@ -694,7 +675,7 @@ export function AccountSecuritySectionView({
                   {loading ? <LoadingSpinner /> : null}
                   <Trans id="xMp41t" />
                 </ThemedButton>
-              </Stack>
+              </WrappingRow>
             ) : (
               <MfaProofCancelButtonView
                 data-element-id="user-security-verify-form"

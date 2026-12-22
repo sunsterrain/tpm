@@ -1,7 +1,6 @@
 import "react/jsx-runtime";
-import * as ReactImport from "react";
-import { InView } from "./IntersectionObserverUtilities.jsx";
-ReactImport;
+import "react";
+import { InView } from "react-intersection-observer";
 const LazyInViewContainer = ({
   minHeight,
   children,

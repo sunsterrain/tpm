@@ -1,8 +1,10 @@
 import * as React from "react";
-import { LocalState } from "../LocalState.jsx";
+import { createPersistedState } from "../LocalState.jsx";
 import { defaultModelParameters as ChatUtilities_defaultModelParameters } from "../ChatUtilities.jsx";
-let useDefaultModelParameters = LocalState("useDefaultModelParameters");
-function DefaultModelParametersHook() {
+let useDefaultModelParameters = createPersistedState(
+  "useDefaultModelParameters",
+);
+function useDefaultModelParameterSettings() {
   let [defaultModelParameters, setDefaultModelParameters] =
     useDefaultModelParameters(ChatUtilities_defaultModelParameters);
   return {
@@ -16,4 +18,4 @@ function DefaultModelParametersHook() {
     setDefaultModelParameters,
   };
 }
-export { DefaultModelParametersHook };
+export { useDefaultModelParameterSettings };

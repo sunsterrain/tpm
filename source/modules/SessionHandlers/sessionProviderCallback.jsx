@@ -5,9 +5,9 @@ import {
   getBlob,
   recordBlobUploadOnChat,
 } from "../ChatStorage.jsx";
-import { AsyncPriorityQueue } from "../state/AsyncPriorityQueue.jsx";
+import PQueue from "p-queue";
 import { captureException } from "@sentry/browser";
-import { value8, value9 } from "../Session.jsx";
+import { SyncUploadError, UnexpectedUploadError } from "../Session.jsx";
 export async function sessionProviderCallback({ ref6, setFolderList }) {
   let value10,
     number = 0,
@@ -20,7 +20,7 @@ export async function sessionProviderCallback({ ref6, setFolderList }) {
     await chatStorage.scanAllLocalBlobs(async (value11) => {
       items.push(value11);
     });
-    let asyncPriorityQueue = new AsyncPriorityQueue({
+    let asyncPriorityQueue = new PQueue({
         concurrency: 2,
       }),
       number3 = 1 / 0,
@@ -63,8 +63,10 @@ export async function sessionProviderCallback({ ref6, setFolderList }) {
             error === "storage_limit_exceeded"
               ? (number3 = Math.min(number3, file.size))
               : error === "upload_rate_limited" && (flag2 = true);
-            if (error) throw new value8(errorMessage);
-            throw new value9("Unexpected upload error: " + errorMessage);
+            if (error) throw new SyncUploadError(errorMessage);
+            throw new UnexpectedUploadError(
+              "Unexpected upload error: " + errorMessage,
+            );
           }
           number2 += 1;
           if (item.source === "blob_source_chat") {
@@ -84,7 +86,7 @@ export async function sessionProviderCallback({ ref6, setFolderList }) {
                     blobURL,
                   })
                 )
-                  throw new value8(
+                  throw new SyncUploadError(
                     `Content not found for the blob source in plugin data, blobID: ${localBlobID}, chatID: ${id} `,
                   );
                 result.syncedAt = null;
@@ -99,7 +101,7 @@ export async function sessionProviderCallback({ ref6, setFolderList }) {
                 (item2) => item2.metadata?.localBlobID === localBlobID,
               );
             if (!found)
-              throw new value8(
+              throw new SyncUploadError(
                 "Training file not found for the blob source: " + localBlobID,
               );
             found.metadata.localBlobID = undefined;
@@ -120,7 +122,7 @@ export async function sessionProviderCallback({ ref6, setFolderList }) {
                 (item2) => item2.metadata?.localBlobID === localBlobID,
               );
             if (!found2)
-              throw new value8(
+              throw new SyncUploadError(
                 "File not found for the blob source: " + localBlobID,
               );
             found2.metadata.localBlobID = undefined;
@@ -136,7 +138,7 @@ export async function sessionProviderCallback({ ref6, setFolderList }) {
             let uuid = item.plugin?.uuid,
               skill = item.plugin?.skill;
             if (!uuid || !skill || skill.localBlobID !== localBlobID)
-              throw new value8(
+              throw new SyncUploadError(
                 `Skill resource bundle not found for blob: ${localBlobID}`,
               );
             await chatStorage.bulkUpdateInstalledPlugins({
@@ -163,14 +165,14 @@ export async function sessionProviderCallback({ ref6, setFolderList }) {
                 },
               },
             );
-            throw new value8(
+            throw new SyncUploadError(
               `Unsupported blob source "${item.source}" — blob was uploaded but not linked.`,
             );
           }
         } catch (error) {
           value10 = error;
           text4 = item.blobLocationDescription;
-          if (!(error instanceof value8)) {
+          if (!(error instanceof SyncUploadError)) {
             console.error("upload blob error", error);
             captureException(error, {
               extra: {

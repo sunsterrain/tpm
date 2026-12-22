@@ -2,7 +2,6 @@ import "react/jsx-runtime";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-let PrefixedSelectApi;
 export function PrefixedSelect({
   id: id,
   value,
@@ -77,7 +76,3 @@ export function PrefixedSelect({
     </Stack>
   );
 }
-PrefixedSelectApi = {
-  f: PrefixedSelect,
-};
-export { PrefixedSelectApi };

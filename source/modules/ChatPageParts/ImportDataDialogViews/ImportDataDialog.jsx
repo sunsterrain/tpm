@@ -8,7 +8,6 @@ import {
   IMPORT_STEP_PREPARING,
   IMPORT_STEP_COMPLETED,
   IMPORT_STEP_ERROR,
-  Highlight,
   IMPORT_STEP_CONFIRM,
 } from "../../ChatPage.jsx";
 import { UploadIcon } from "../../attachments/ImageUploader.jsx";
@@ -16,8 +15,11 @@ import { AppDialog } from "../../Dialog.jsx";
 import { Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { Text } from "../../components/ui/Text.jsx";
+import { Row } from "../../components/ui/Row.jsx";
+import { Heading } from "../../components/ui/Heading.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
+import { Highlight as SharedHighlight } from "../../Highlight.jsx";
 export function ImportDataDialogView({
   open,
   setOpen,
@@ -42,26 +44,26 @@ export function ImportDataDialogView({
       showCloseButton={false}
       delayMount={true}
     >
-      <Stack layout="row" align="center" gap="3">
+      <Row gap="3">
         <div className="flex items-center justify-center w-10 h-10 rounded-xl flex-shrink-0 bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400">
           <UploadIcon className="w-5 h-5" aria-hidden="true" />
         </div>
         <Stack minZero>
-          <Text as="h2" scale="lg" weight="semibold" tone="strong">
+          <Heading scale="lg" weight="semibold" tone="strong">
             <Trans id="FhMhTR" />
-          </Text>
+          </Heading>
           {ev2 ? (
-            <Text as="p" scale="sm" tone="soft">
+            <Paragraph scale="sm" tone="soft">
               <Trans id="AmBtT_" />
-            </Text>
+            </Paragraph>
           ) : null}
         </Stack>
-      </Stack>
+      </Row>
       <Stack mt="5" space="5">
         {ec2 === IMPORT_STEP_PREPARING && ex2 ? (
-          <Stack layout="row" justify="center" py="6">
+          <Row justify="center" py="6" align="none">
             <LoadingSpinner />
-          </Stack>
+          </Row>
         ) : null}
         {(() => {
           if (!er2) return null;
@@ -82,9 +84,9 @@ export function ImportDataDialogView({
                   aria-hidden="true"
                 />
               ) : null}
-              <Text as="p" minZero className="break-words">
+              <Paragraph minZero className="break-words">
                 {er2}
-              </Text>
+              </Paragraph>
             </div>
           );
         })()}
@@ -100,10 +102,8 @@ export function ImportDataDialogView({
             {eo2.map((item) => {
               let _Viewt4 = item.icon;
               return (
-                <Stack
+                <Row
                   as="li"
-                  layout="row"
-                  align="center"
                   gap="3"
                   rounded="xl"
                   bordered
@@ -124,16 +124,14 @@ export function ImportDataDialogView({
                       {item.label}
                     </div>
                   </Stack>
-                </Stack>
+                </Row>
               );
             })}
           </ResponsiveGrid>
         ) : null}
         {ev2 ? (
-          <Stack
+          <Row
             role="note"
-            layout="row"
-            align="center"
             gap="2"
             rounded="xl"
             className="bg-amber-50"
@@ -148,7 +146,7 @@ export function ImportDataDialogView({
             <p>
               <Trans id="t6puwr" />
             </p>
-          </Stack>
+          </Row>
         ) : null}
         {data?.fail?.length > 0 && em2 && (
           <details
@@ -186,12 +184,12 @@ export function ImportDataDialogView({
                   </summary>
                   <LazyRenderContainer minHeight={200} className="mt-1">
                     <div>
-                      <Highlight.U
+                      <SharedHighlight
                         language="json"
                         className="h-[200px] overflow-auto"
                       >
                         {JSON.stringify(item, null, 2)}
-                      </Highlight.U>
+                      </SharedHighlight>
                     </div>
                   </LazyRenderContainer>
                 </details>

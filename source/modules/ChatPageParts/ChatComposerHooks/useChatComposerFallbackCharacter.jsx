@@ -7,48 +7,22 @@ import {
   useStreaming,
   useModelsSettings2,
   useThinkingOptions,
-  useUserProfiles,
-  useEnterToSend,
-  useSoundMode,
-  useVoiceAutoSend,
-  useAutomaticTitle,
-  useContextSummarySettings,
-  useEnhancedRendering,
-  useFinalizeResponseSettings2,
-  useSearchEngine,
-  useKeyboardShortcuts6,
-  useShowPlayButton,
-  useAutoSpeech,
-  useEnabledPluginsMap2,
-  useActivatePlugins,
-  useUserPluginSettings,
-  useFontSize2,
-  getAttachmentFiles,
-  useOpenEditorClicked,
-  useSyncSettingsEnabledMap,
-  useShowEstimatedCost2,
-  usePinArtifacts,
 } from "../../ChatPage.jsx";
 import {
   isChatFeatureEnabled,
   defaultModelId,
   defaultSystemPrompt,
   isAgentPinned,
-  getOutputCustomInstructions,
-  keyboardShortcuts,
 } from "../../ChatUtilities.jsx";
 import * as React from "react";
-import { InstalledModelsHook } from "../../providers/InstalledModelsHook.jsx";
-import { ProviderSettingsHook } from "../../providers/ProviderSettingsHook.jsx";
-import { DefaultModelParametersHook } from "../../providers/DefaultModelParametersHook.jsx";
+import { useInstalledModels } from "../../providers/InstalledModelsHook.jsx";
+import { useProviders } from "../../providers/ProviderSettingsHook.jsx";
+import { useDefaultModelParameterSettings } from "../../providers/DefaultModelParametersHook.jsx";
 import { OpenAIChatCompletionsAdapter } from "../../providers/OpenAIChatCompletionsAdapter.jsx";
-import {
-  CONTEXT_LIMIT_SUMMARY_PROMPT,
-  FINALIZE_RESPONSES_PROMPT,
-} from "../../state/ApplicationConstants.jsx";
-import { useSession } from "../../Session.jsx";
-import { useChatRuntimeContext } from "../../chat/ChatRuntimeContext.jsx";
-import { handleContentAttachments } from "../../chat/AttachmentReferenceResolver.jsx";
+import "../../state/ApplicationConstants.jsx";
+import "../../Session.jsx";
+import "../../chat/ChatRuntimeContext.jsx";
+import "../../chat/AttachmentReferenceResolver.jsx";
 export function useChatComposerFallbackCharacter({
   allowChangeModel,
   chatFeatures,
@@ -100,12 +74,12 @@ export function useChatComposerFallbackCharacter({
     getAvailableDefaultModel,
     installedModels,
     setUserInstalledModelIDs,
-  } = InstalledModelsHook();
+  } = useInstalledModels();
   let {
     getProviderInfoByID,
     getProviderWithSettingsByID,
     checkProviderConfigured,
-  } = ProviderSettingsHook();
+  } = useProviders();
   let [fallbackCharacter, setFallbackCharacter] = React.useState(() => {
     if (preloadChatData) {
       let characterByID = findCharacterByID(preloadChatData.character?.id);
@@ -163,7 +137,7 @@ export function useChatComposerFallbackCharacter({
     return filtered.length ? filtered : [modelInfo.id];
   });
   let { defaultModelParameters, setDefaultModelParameters } =
-    DefaultModelParametersHook();
+    useDefaultModelParameterSettings();
   let [streaming] = useStreaming(true);
   let [modelsSettings2] = useModelsSettings2({});
   let [thinkingOptions, setThinkingOptions] = useThinkingOptions(null);

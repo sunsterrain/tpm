@@ -2,7 +2,7 @@ import { CloudFilledIcon } from "../icons/CloudFilledIcon.jsx";
 import { UserOutlineIcon } from "../icons/UserOutlineIcon.jsx";
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import {
   UserView,
   WorkspaceQuickSyncButtonView,
@@ -11,8 +11,7 @@ import {
   SendFeedbackButtonView,
   DarkModeButtonView,
 } from "../ChatPage.jsx";
-import { AppDialog } from "../Dialog.jsx";
-import { InstallDesktopIcon } from "../Dialog.jsx";
+import { AppDialog, InstallDesktopIcon } from "../Dialog.jsx";
 import { InfoCircleIcon } from "../icons/ReactIconsFiveGlyphPack.jsx";
 import { KeyIcon } from "../Account.jsx";
 import { UnlockIcon } from "../icons/ReactIconsLargeSolidPack.jsx";
@@ -31,8 +30,17 @@ import "react/jsx-runtime";
 import { LanguageButtonView } from "./LanguageButtonView.jsx";
 import { OrganizationLogin } from "./OrganizationLogin.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { ActionButton } from "../components/ui/ActionButton.jsx";
+import { GlassMenuButton } from "../components/ui/GlassMenuButton.jsx";
+import { IconButton } from "../components/ui/IconButton.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { DialogHeading } from "../components/ui/DialogHeading.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
+import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
 export function UserPanel({
   hostConfig,
@@ -68,7 +76,7 @@ export function UserPanel({
       () => !!cloudTokenPayload?.user || (!!user2 && !hostConfig.allowGuests),
       [cloudTokenPayload, user2, hostConfig],
     );
-  MountEffectHook(() => {
+  useMountEffect(() => {
     managed && loadUser();
   });
   let handleConfirmed = async () => {
@@ -80,9 +88,9 @@ export function UserPanel({
   return hostConfig ? (
     <div>
       <Stack padding="4">
-        <Stack layout="row" align="center" justify="between" gap="4">
-          <Stack layout="row" align="center" justify="start" gap="4">
-            <Button
+        <SplitRow gap="4">
+          <Row justify="start" gap="4">
+            <IconButton
               data-element-id="user-panel-avatar-button"
               rounded="xl"
               layout="inlineCenter"
@@ -93,10 +101,10 @@ export function UserPanel({
               className="h-11 md:h-14 px-0.5 md:py-2 flex-col bg-white/20 focus:outline-0"
             >
               <UserProfileImageView />
-              <Text srOnly>
+              <ScreenReaderText>
                 <Trans id="7PzzBU" />
-              </Text>
-            </Button>
+              </ScreenReaderText>
+            </IconButton>
             {managed ? (
               <UserView user={user2} />
             ) : (
@@ -106,7 +114,7 @@ export function UserPanel({
                 onUpgradeClick={() => setOpenBuy(true)}
               />
             )}
-          </Stack>
+          </Row>
           {value ? (
             flag ? (
               <span className="text-white/50">
@@ -130,22 +138,15 @@ export function UserPanel({
               </ConfirmationButton>
             )
           ) : null}
-        </Stack>
+        </SplitRow>
         <Stack space="2" mt="4">
           {managed ? (
             user2 ? (
-              <Button
+              <GlassMenuButton
                 data-element-id="user-panel-account-button"
                 onClick={() => setOpenAccountPopup("profile")}
-                variant="glass"
-                rounded="md"
                 layout="rowBetween"
                 gap="2"
-                fullWidth
-                transition="colors"
-                padding="md"
-                align="start"
-                cursor="default"
               >
                 <Text layout="rowStart" gap="2">
                   <UserOutlineIcon className="h-4 w-4 text-gray-300" />
@@ -153,20 +154,13 @@ export function UserPanel({
                     <Trans id="AeXO77" />
                   </span>
                 </Text>
-              </Button>
+              </GlassMenuButton>
             ) : _ ? (
-              <Button
+              <GlassMenuButton
                 data-element-id="user-panel-org-login-button"
                 onClick={() => setIsOpen2(true)}
-                variant="glass"
-                rounded="md"
                 layout="rowBetween"
                 gap="2"
-                fullWidth
-                transition="colors"
-                padding="md"
-                align="start"
-                cursor="default"
               >
                 <Text layout="rowStart" gap="2">
                   <span>→</span>
@@ -179,19 +173,16 @@ export function UserPanel({
                     />
                   </span>
                 </Text>
-              </Button>
+              </GlassMenuButton>
             ) : null
           ) : null}
           {isMissing ? (
             cloudTokenPayload?.user ? (
-              <Stack
+              <SplitRow
                 fullWidth
                 className="text-white/80"
                 rounded="md"
                 extraClassName="bg-white/10"
-                layout="row"
-                align="center"
-                justify="between"
                 gap="0"
               >
                 <Button
@@ -212,24 +203,17 @@ export function UserPanel({
                     <Trans id="l51yT8" />
                   </span>
                 </Button>
-                <Text layout="row" gap="1" className="w-10 h-8 justify-center">
+                <InlineRow gap="1" className="w-10 h-8 justify-center">
                   <WorkspaceQuickSyncButtonView />
                   <SyncStatusIndicator />
-                </Text>
-              </Stack>
+                </InlineRow>
+              </SplitRow>
             ) : (
-              <Button
+              <GlassMenuButton
                 data-element-id="user-panel-cloud-login-button"
                 onClick={() => setOpenCloudLoginPopup(true)}
-                variant="glass"
-                rounded="md"
                 layout="rowBetween"
                 gap="2"
-                fullWidth
-                transition="colors"
-                padding="md"
-                align="start"
-                cursor="default"
               >
                 <Text layout="rowStart" gap="2">
                   <CloudFilledIcon className="h-4 w-4 text-blue-500" />
@@ -238,67 +222,43 @@ export function UserPanel({
                   </span>
                 </Text>
                 <SyncStatusIndicator />
-              </Button>
+              </GlassMenuButton>
             )
           ) : null}
           {showLicenseKeyButton || showAPIKeysButton ? (
-            <Stack layout="row" align="center" justify="center" gap="2">
+            <CenteredRow gap="2">
               {showLicenseKeyButton ? (
-                <Button
+                <GlassMenuButton
                   data-element-id="user-panel-license-key-button"
                   onClick={() => setOpenBuy(true)}
-                  variant="glass"
-                  rounded="md"
-                  layout="rowStart"
                   gap="2"
-                  fullWidth
-                  transition="colors"
-                  padding="md"
-                  align="start"
-                  cursor="default"
                 >
                   <UnlockIcon className="h-4 w-4 text-orange-500" />
                   <span>
                     <Trans id="4o_F78" />
                   </span>
-                </Button>
+                </GlassMenuButton>
               ) : null}
               {showAPIKeysButton ? (
-                <Button
+                <GlassMenuButton
                   data-element-id="user-panel-api-keys-button"
                   onClick={() => setOpenAPIKeysPopup(true)}
-                  variant="glass"
-                  rounded="md"
-                  layout="rowStart"
                   gap="2"
-                  fullWidth
-                  transition="colors"
-                  padding="md"
-                  align="start"
-                  cursor="default"
                 >
                   <KeyIcon className="h-4 w-4 text-yellow-500" />
                   <span>
                     <Trans id="FfSJ1Y" />
                   </span>
-                </Button>
+                </GlassMenuButton>
               ) : null}
-            </Stack>
+            </CenteredRow>
           ) : null}
           {hostConfig.hosted || hostConfig.managed ? null : (
-            <Stack layout="row" align="center" gap="2">
-              <Button
+            <Row gap="2">
+              <GlassMenuButton
                 data-element-id="user-panel-support-button"
                 onClick={() => setOpenSupportPopup(true)}
-                variant="glass"
-                rounded="md"
-                layout="rowStart"
                 gap="2"
-                fullWidth
-                transition="colors"
-                padding="md"
-                align="start"
-                cursor="default"
               >
                 <InfoCircleIcon className="h-4 w-4 text-gray-300 shrink-0" />
                 <span>
@@ -308,7 +268,7 @@ export function UserPanel({
                     <Trans id="kYLxGT" />
                   )}
                 </span>
-              </Button>
+              </GlassMenuButton>
               {licensePayload?.payload?.plan && (
                 <a
                   data-element-id="user-panel-apps-link"
@@ -320,10 +280,10 @@ export function UserPanel({
                   <Trans id="n4vt3Q" />
                 </a>
               )}
-            </Stack>
+            </Row>
           )}
           {hostConfig.hosted || hostConfig.managed ? null : (
-            <Stack layout="row" align="center" gap="2">
+            <Row gap="2">
               <a
                 data-element-id="user-panel-teams-link"
                 href="https://custom.typingmind.com?utm_source=tm_for_team"
@@ -335,7 +295,7 @@ export function UserPanel({
                   <Trans id="qKkQ0P" />
                 </span>
               </a>
-            </Stack>
+            </Row>
           )}
           {hostConfig.hosted ? (
             hostConfig?.links?.supportIframeURL ? (
@@ -350,7 +310,7 @@ export function UserPanel({
       </Stack>
       <hr className="border-white/20" />
       <Stack padding="4">
-        <Stack layout="row" align="center" justify="between" gap="2">
+        <SplitRow gap="2">
           <div className="text-[11px] leading-4">
             <Stack className="text-white/50" weight="normal" textAlign="start">
               {hostConfig.hosted ? (
@@ -511,7 +471,7 @@ export function UserPanel({
               </Stack>
             )}
           </div>
-          <Stack layout="row" align="center" justify="center" gap="2">
+          <CenteredRow gap="2">
             {isChatFeatureEnabled(
               "changeUILanguage",
               hostConfig.chatFeatures,
@@ -519,8 +479,8 @@ export function UserPanel({
               <LanguageButtonView />
             ) : null}
             <DarkModeButtonView />
-          </Stack>
-        </Stack>
+          </CenteredRow>
+        </SplitRow>
       </Stack>
       <AppDialog
         data-element-id="user-panel-clear-data-dialog"
@@ -534,8 +494,8 @@ export function UserPanel({
         <Stack my="4">
           <Trans id="LjgHYd" />
         </Stack>
-        <Stack layout="row" align="center" justify="center" gap="2" wrapItems>
-          <Button
+        <CenteredRow gap="2" wrapItems>
+          <ActionButton
             data-element-id="user-panel-clear-data-confirm-button"
             onClick={async () => {
               await clearAllLocalData();
@@ -543,38 +503,27 @@ export function UserPanel({
             }}
             type="submit"
             variant="danger"
-            rounded="md"
-            weight="medium"
-            layout="inlineRow"
             gap="2"
-            focusRing
-            scale="sm"
             padding="compact"
           >
             <span>
               <Trans id="DmiLNr" />
             </span>
-          </Button>
-          <Button
+          </ActionButton>
+          <ActionButton
             data-element-id="user-panel-clear-data-cancel-button"
             onClick={() => {
               setIsOpen(false);
             }}
             type="submit"
-            variant="primary"
-            rounded="md"
-            weight="medium"
-            layout="inlineRow"
             gap="2"
-            focusRing
-            scale="sm"
             padding="compact"
           >
             <span>
               <Trans id="15ZLRx" />
             </span>
-          </Button>
-        </Stack>
+          </ActionButton>
+        </CenteredRow>
       </AppDialog>
       <AppDialog
         data-element-id="user-panel-org-login-dialog"
@@ -582,14 +531,14 @@ export function UserPanel({
         setOpen={setIsOpen2}
         showCloseButton={false}
       >
-        <Text as="h2" scale="lg" layout="center" mb="4" weight="semibold">
+        <DialogHeading scale="lg" mb="4">
           <Trans
             id="BmQS0i"
             values={{
               workspaceName: name,
             }}
           />
-        </Text>
+        </DialogHeading>
         <OrganizationLogin
           hostConfig={hostConfig}
           onLoggedIn={() => {

@@ -7,7 +7,7 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { ModelSearchInputView } from "./ModelSearchInputView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { MutedCaptionBlock } from "../components/common/MutedCaptionBlock.jsx";
 export function FinalizeResponseResetPromptButtonView({
   availableModels,
@@ -38,15 +38,14 @@ export function FinalizeResponseResetPromptButtonView({
               <Trans id="Ha21G-" />
             </span>
             {value !== trimmed ? (
-              <Button
+              <LinkButton
                 data-element-id="finalize-response-reset-prompt-button"
                 onClick={() => setValue(trimmed)}
-                variant="link"
                 weight="normal"
                 scale="xs"
               >
                 (<Trans id="L-rMC9" />)
-              </Button>
+              </LinkButton>
             ) : null}
           </Stack>
           <textarea
@@ -62,17 +61,16 @@ export function FinalizeResponseResetPromptButtonView({
           />
         </Stack>
       ) : (
-        <Button
+        <LinkButton
           data-element-id="edit-finalize-prompt-button"
           onClick={() => setFlag(true)}
-          variant="link"
           layout="rowStart"
           gap="1.5"
           scale="sm"
         >
           <EditPencilIcon className="w-4 h-4" />
           <Trans id="o7tDCG" />
-        </Button>
+        </LinkButton>
       )}
       <Stack
         space="2"

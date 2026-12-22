@@ -1,10 +1,11 @@
-import { callback6 } from "./helper.jsx";
-import { text6 } from "../../ChatPage.jsx";
-import { callback7 } from "./callback7.jsx";
-export let callback8 = async () => ({
-  ...(await callback7({
-    feedURL: text6,
-    fetchFeed: callback6,
+import { fetchChangelogFeed } from "./helper.jsx";
+import { CHANGELOG_FEED_URL } from "../../ChatPage.jsx";
+import { fetchFeedOnce } from "./callback7.jsx";
+let loadChangelogFeed = async () => ({
+  ...(await fetchFeedOnce({
+    feedURL: CHANGELOG_FEED_URL,
+    fetchFeed: fetchChangelogFeed,
   })),
   isFallback: false,
 });
+export { loadChangelogFeed };

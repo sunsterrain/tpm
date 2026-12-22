@@ -5,14 +5,14 @@ import { StyledTextInput } from "../../ui/StyledTextInput.jsx";
 import * as React from "react";
 import "../MfaProofForm.jsx";
 import { joinClassNames } from "../../ChatUtilities.jsx";
-import {
-  FIELD_LABEL_CLASS,
-  MUTED_TEXT_CLASS,
-  ERROR_NOTICE_CLASS,
-} from "../../ui/AccountFormStyles.jsx";
+import { ERROR_NOTICE_CLASS } from "../../ui/AccountFormStyles.jsx";
+import { FormLabel } from "../../components/ui/FormLabel.jsx";
+import { MutedText } from "../../components/ui/MutedText.jsx";
 import { PASSKEY_NAME_MAX_LENGTH } from "../MfaVerificationForm.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { Row } from "../../components/ui/Row.jsx";
 export function UserSecurityPasskeyNameFormView({
   initialName,
   submitLabel,
@@ -34,7 +34,7 @@ export function UserSecurityPasskeyNameFormView({
     ref.current?.select();
   }, [error]);
   return (
-    <Stack
+    <Column
       as="form"
       data-element-id="user-security-passkey-name-form"
       onSubmit={(event) => {
@@ -46,15 +46,14 @@ export function UserSecurityPasskeyNameFormView({
           });
       }}
       noValidate={true}
-      layout="column"
       gap="2"
     >
-      <label htmlFor={value2} className={FIELD_LABEL_CLASS}>
+      <FormLabel htmlFor={value2}>
         <Trans id="6YtxFj" />
-      </label>
-      <div id={value3} className={MUTED_TEXT_CLASS}>
+      </FormLabel>
+      <MutedText id={value3}>
         <Trans id="J2UgiK" />
-      </div>
+      </MutedText>
       <StyledTextInput
         data-element-id="user-security-passkey-name-input"
         ref={ref}
@@ -69,10 +68,9 @@ export function UserSecurityPasskeyNameFormView({
         onChange={(event) => setValue(event.target.value)}
       />
       {error ? (
-        <Stack
+        <Row
           id={value4}
           role="alert"
-          layout="row"
           align="start"
           gap="2"
           mt="2"
@@ -82,15 +80,15 @@ export function UserSecurityPasskeyNameFormView({
           <Stack minZero grow>
             {error}
           </Stack>
-        </Stack>
+        </Row>
       ) : null}
-      <Stack
+      <Row
         mt="2"
-        layout="row"
         className="flex-col-reverse"
         gap="2"
         responsiveRow
         extraClassName="sm:justify-end"
+        align="none"
       >
         {onCancel ? (
           <ThemedButton
@@ -110,7 +108,7 @@ export function UserSecurityPasskeyNameFormView({
           {loading ? <LoadingSpinner /> : null}
           {submitLabel}
         </ThemedButton>
-      </Stack>
-    </Stack>
+      </Row>
+    </Column>
   );
 }

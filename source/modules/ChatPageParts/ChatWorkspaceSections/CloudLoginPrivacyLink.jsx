@@ -1,13 +1,12 @@
-import { Stack } from "../../components/ui/Stack.jsx";
-import { Text } from "../../components/ui/Text.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { Heading } from "../../components/ui/Heading.jsx";
 import { CloudIcon } from "../../icons/ReactIconsLargeSolidPack.jsx";
 import { Trans } from "@lingui/react";
-import { CheckCircleFilledIcon } from "../../icons/CheckCircleFilledIcon.jsx";
 import { TextLink } from "../../components/ui/TextLink.jsx";
+import { CheckedItem } from "../../components/blocks/CheckedItem.jsx";
 export function CloudLoginPrivacyLink() {
   return (
-    <Stack
-      layout="column"
+    <Column
       align="center"
       justify="between"
       gap="2"
@@ -17,8 +16,7 @@ export function CloudLoginPrivacyLink() {
       fullHeight
       className="text-white bg-gradient-to-br from-blue-700 to-blue-600"
     >
-      <Text
-        as="h2"
+      <Heading
         scale="xl"
         weight="semibold"
         className="tracking-wide"
@@ -29,32 +27,20 @@ export function CloudLoginPrivacyLink() {
         <span>
           <Trans id="Ie5XDH" />
         </span>
-      </Text>
+      </Heading>
       <div className="hidden sm:block">
-        <Stack my="2" layout="row" align="center" justify="start" gap="2">
-          <CheckCircleFilledIcon className="text-green-400" />
-          <div>
-            <Trans id="2UeFj9" />
-          </div>
-        </Stack>
-        <Stack my="2" layout="row" align="center" justify="start" gap="2">
-          <CheckCircleFilledIcon className="text-green-400" />
-          <div>
-            <Trans id="bbwmyn" />
-          </div>
-        </Stack>
-        <Stack my="2" layout="row" align="center" justify="start" gap="2">
-          <CheckCircleFilledIcon className="text-green-400" />
-          <div>
-            <Trans id="RQg3Qq" />
-          </div>
-        </Stack>
-        <Stack my="2" layout="row" align="center" justify="start" gap="2">
-          <CheckCircleFilledIcon className="text-green-400" />
-          <div>
-            <Trans id="sW2vKi" />
-          </div>
-        </Stack>
+        <CheckedItem>
+          <Trans id="2UeFj9" />
+        </CheckedItem>
+        <CheckedItem>
+          <Trans id="bbwmyn" />
+        </CheckedItem>
+        <CheckedItem>
+          <Trans id="RQg3Qq" />
+        </CheckedItem>
+        <CheckedItem>
+          <Trans id="sW2vKi" />
+        </CheckedItem>
       </div>
       <div className="text-xs opacity-50">
         <TextLink
@@ -75,6 +61,6 @@ export function CloudLoginPrivacyLink() {
           <Trans id="xowcRf" />
         </TextLink>
       </div>
-    </Stack>
+    </Column>
   );
 }

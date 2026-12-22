@@ -1,11 +1,15 @@
-import { ChatUtilitiesSection1Binding2 } from "../../ModelResponse.jsx";
+import "../../ModelResponse.jsx";
 import { SKILL_RESOURCE_TYPE } from "../../state/ApplicationConstants.jsx";
+import {
+  READ_SKILL_RESOURCE_FUNCTION,
+  SKILL_PLUGIN_UUID,
+} from "../../ChatUtilitiesParts/helpers/buildSkillPluginFunctions.jsx";
 export async function readSkillResourceHandler({ callID, params }) {
   let text,
     text2,
     callback = (value) =>
       this._toolErrorMessage({
-        name: ChatUtilitiesSection1Binding2.t,
+        name: READ_SKILL_RESOURCE_FUNCTION,
         callID,
         message: value,
       });
@@ -44,7 +48,7 @@ export async function readSkillResourceHandler({ callID, params }) {
     );
   }
   return this._toolMessage({
-    name: ChatUtilitiesSection1Binding2.t,
+    name: READ_SKILL_RESOURCE_FUNCTION,
     callID,
     content: [
       {
@@ -54,7 +58,7 @@ export async function readSkillResourceHandler({ callID, params }) {
         path: text2,
       },
     ],
-    pluginUUID: ChatUtilitiesSection1Binding2.n,
+    pluginUUID: SKILL_PLUGIN_UUID,
     pluginResponse: {
       options: null,
       type: "respond_to_ai",

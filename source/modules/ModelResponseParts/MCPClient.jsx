@@ -4,7 +4,7 @@ import {
   MCPClientError,
 } from "../ModelResponse.jsx";
 import SharedEnvironment from "../state/SharedEnvironment.jsx";
-import { uuidv4 } from "../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 export function createMCPClient() {
   return class MCPClient {
     constructor({

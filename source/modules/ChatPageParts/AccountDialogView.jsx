@@ -1,6 +1,6 @@
 import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import "../ChatPage.jsx";
 import { AccountSecuritySection } from "../account/AccountSecuritySection.jsx";
 import { AppDialog } from "../Dialog.jsx";
@@ -9,8 +9,8 @@ import { useHostedUser } from "../account/HostedUserProvider.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { DialogTitle } from "@headlessui/react";
 import * as React from "react";
-import { handleEnabled } from "./handleEnabled.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+import { useMfaVerificationStatus } from "./handleEnabled.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 export function AccountDialogView({
   target,
   setTarget,
@@ -21,7 +21,7 @@ export function AccountDialogView({
     [flag, setFlag] = React.useState(false),
     { user } = useHostedUser(),
     isMissing = !!user && user.externalUserID !== "anonymous";
-  handleEnabled({
+  useMfaVerificationStatus({
     enabled: showSecurity && isMissing,
   });
   let isOpen = !!target,
@@ -33,7 +33,7 @@ export function AccountDialogView({
     isOpen && setCount((previousCount) => previousCount + 1);
   }
   target && target !== state && setState(target);
-  MountEffectHook(() => {
+  useMountEffect(() => {
     if (!opensAfterLogin) return;
     let storedValue = window.sessionStorage.getItem(
       MFA_OPEN_SECURITY_SESSION_KEY,
@@ -56,7 +56,7 @@ export function AccountDialogView({
       setOpen={helper}
       showCloseButton={false}
     >
-      <Stack mb="5" layout="row" align="center" justify="between" gap="3">
+      <SplitRow mb="5" gap="3">
         <DialogTitle
           as="h2"
           className="text-xl font-semibold text-slate-900 dark:text-white"
@@ -77,7 +77,7 @@ export function AccountDialogView({
             <CloseIcon className="h-5 w-5" aria-hidden="true" />
           </ThemedButton>
         )}
-      </Stack>
+      </SplitRow>
       {state ? (
         <AccountSecuritySection
           showSecurity={showSecurity}

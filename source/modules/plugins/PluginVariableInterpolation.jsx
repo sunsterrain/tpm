@@ -1,5 +1,4 @@
-let PluginVariableInterpolationApi;
-let value = /{(\w+)}/,
+let PLUGIN_VARIABLES_REGEX = /{(\w+)}/,
   callback = (text) => {
     let [text2, ...items] = text.split("?"),
       joined = items.join("?"),
@@ -13,14 +12,14 @@ let value = /{(\w+)}/,
   },
   interpolatePluginVariables = (text, value2 = {}, value3) => {
     if (!text || typeof text != "string") return "";
-    let RegExpResult = RegExp(value, "g");
+    let RegExpResult = RegExp(PLUGIN_VARIABLES_REGEX, "g");
     return text.replace(RegExpResult, (value4, value5) => {
       let text2 = value2[value5] !== undefined ? value2[value5] : value4;
       return value3?.urlEncoding ? encodeURIComponent(text2) : text2;
     });
   };
 function parseAndReplaceJSON(text, value2) {
-  let RegExpResult = RegExp(value, "g");
+  let RegExpResult = RegExp(PLUGIN_VARIABLES_REGEX, "g");
   return JSON.parse(
     text.replace(RegExpResult, (value3, value4) => {
       let value2Entry =
@@ -74,16 +73,9 @@ const parseURLAndReplaceVariables = ({ url, variables }) => {
     }).trim());
   return trimmed;
 };
-PluginVariableInterpolationApi = {
-  PLUGIN_VARIABLES_REGEX: value,
-  parseAndReplaceJSON,
-  parseURLAndReplaceVariables,
-  replaceWithVariables: interpolatePluginVariables,
-  splitBaseURLAndPath: callback,
-};
-export { PluginVariableInterpolationApi };
 export {
   interpolatePluginVariables as replaceWithVariables,
   parseURLAndReplaceVariables,
   parseAndReplaceJSON,
 };
+export { PLUGIN_VARIABLES_REGEX };

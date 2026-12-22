@@ -1,9 +1,6 @@
 import "react/jsx-runtime";
-import "./state/EventEmitterAdapter.jsx";
-import "./state/AsyncPriorityQueue.jsx";
 import "./ChatStorage.jsx";
-import "./ChatStorage.jsx";
-import { ToolboxSection4 as ToolboxSection4Import } from "./Toolbox.jsx";
+import "./Toolbox.jsx";
 import "@lingui/core";
 import "lodash";
 import "fast-json-stable-stringify";
@@ -13,35 +10,22 @@ import { createContext } from "react";
 import { createSerialQueue } from "./ChatUtilities.jsx";
 import "./state/ApplicationConstants.jsx";
 import "./state/SyncResponseParser.jsx";
-import "./Toolbox.jsx";
-import "./state/SyncResponseParser.jsx";
-import { LocalState } from "./LocalState.jsx";
+import { createPersistedState } from "./LocalState.jsx";
 import "./Storage.jsx";
-import { SyncResponseParserSection2 as SyncResponseParserSection2Import } from "./state/SyncResponseParser.jsx";
 import "js-cookie";
 import "@lingui/react";
-import "./state/SyncResponseParser.jsx";
 import "./agents/UserCharactersHook.jsx";
 import "./plugins/InstalledPluginsHook.jsx";
 import "./data/ExampleChatData.jsx";
-import "./ChatStorage.jsx";
 import "./state/ServerHostConfigContext.jsx";
 import "./plugins/UserMcpConnectionsHook.jsx";
-import { MemoryCommandRuntimeApi as MemoryCommandRuntimeApiImport } from "./agents/MemoryCommandRuntime.jsx";
-import "./agents/MemoryCommandRuntime.jsx";
 import "./agents/MemoryCommandRuntime.jsx";
 import "./providers/DefaultModelParametersHook.jsx";
-import * as ObjectSizeofImport from "object-sizeof";
-import { ChatStorageSection5 as ChatStorageSection5Import } from "./ChatStorage.jsx";
-var ToolboxSection4 = ToolboxSection4Import;
-var SyncResponseParserSection2 = SyncResponseParserSection2Import;
+import "object-sizeof";
 import "./SessionParts/handleRemoteResponsesLocalResponses.jsx";
 import "./SessionParts/handleRemoteMessagesLocalMessages.jsx";
-MemoryCommandRuntimeApiImport;
 let serialQueue = createSerialQueue();
-ObjectSizeofImport;
 import "./SessionParts/handleSyncQueueRefRerunRequestedRef.jsx";
-var ChatStorageSection5 = ChatStorageSection5Import;
 import "./SessionParts/handleChatsEpoch.jsx";
 import "./SessionParts/handleChatUploadsAckedChatIDs.jsx";
 import "./SessionParts/handleEpochUpdatedChats.jsx";
@@ -64,73 +48,83 @@ export { getChatId } from "./SessionParts/helpers/getChatId.jsx";
 export { handleUploadsPatchesEnabled } from "./SessionParts/helpers/handleUploadsPatchesEnabled.jsx";
 export { getUnackedPatchChatIds } from "./SessionParts/helpers/getUnackedPatchChatIds.jsx";
 let value7 = createContext();
-let useSyncStats = LocalState("useSyncStats");
-let useFolderList = LocalState("useFolderList");
-let useDeletedFolderIDs = LocalState("useDeletedFolderIDs");
-let useDeletedChatIDs = LocalState("useDeletedChatIDs");
-let useDeletedPromptIDs = LocalState("useDeletedPromptIDs");
-let useDeletedCharacterIDs = LocalState("useDeletedCharacterIDs");
-let useLastVerifiedToken = LocalState("useLastVerifiedToken");
-let useSyncSettingsEnabledMap = LocalState("useSyncSettingsEnabledMap");
-let useStateUpdateHistory = LocalState("useStateUpdateHistory");
-let useDeletedPluginIDs = LocalState("useDeletedPluginIDs");
-let useDeletedMemoryIDs = LocalState("useDeletedMemoryIDs");
-let useKeyboardShortcuts = LocalState("useKeyboardShortcuts");
-let useDefaultModel = LocalState("useDefaultModel");
-let useDefaultSystemMessage = LocalState("useDefaultSystemMessage");
-let useStreaming = LocalState("useStreaming");
-let useAutomaticTitle = LocalState("useAutomaticTitle");
-let useSuggestKeywords = LocalState("useSuggestKeywords");
-let useContextSummarySettings = LocalState("useContextSummarySettings");
-let useFinalizeResponseSettings = LocalState("useFinalizeResponseSettings");
-let useEnhancedRendering = LocalState("useEnhancedRendering");
-let useSearchEngine = LocalState("useSearchEngine");
-let useUserProfiles = LocalState("useUserProfiles");
-let useCustomModels = LocalState("useCustomModels");
-let useLatestSeenUpdate = LocalState("useLatestSeenUpdate");
-let useHiddenButtons = LocalState("useHiddenButtons");
-let useActionButtonsLabel = LocalState("useActionButtonsLabel");
-let useFontSize = LocalState("useFontSize");
-let useCustomSearchEngineID = LocalState("useCustomSearchEngineID");
-let useCustomSearchAPIKey = LocalState("useCustomSearchAPIKey");
-let useUserPluginSettings = LocalState("useUserPluginSettings");
-let usePluginPresets = LocalState("usePluginPresets");
-let useCharacterSettings = LocalState("useCharacterSettings");
-let usePinnedCharacterOrder = LocalState("usePinnedCharacterOrder");
-let usePinnedCharacterLayout = LocalState("usePinnedCharacterLayout");
-let usePromptSettings = LocalState("usePromptSettings");
-let useExtensionURLs = LocalState("useExtensionURLs");
-let useProviderSettings = LocalState("useProviderSettings");
-let useSyncInitiatedOnDevice = LocalState("useSyncInitiatedOnDevice");
-let useLicenseKey = LocalState("useLicenseKey");
-let useSentFirstMessage = LocalState("useSentFirstMessage");
-let useDismissedOnboarding = LocalState("useDismissedOnboarding");
-let useTitleGenerationSettings = LocalState("useTitleGenerationSettings");
-let useSideChatSettings = LocalState("useSideChatSettings");
-let useSoundMode = LocalState("useSoundMode");
-let useReopenPreviousChat = LocalState("useReopenPreviousChat");
-let useAutoArchiveOldChats = LocalState("useAutoArchiveOldChats");
-let useAutoDeleteArchivedChats = LocalState("useAutoDeleteArchivedChats");
-let useCustomNumberMessagesToLoad = LocalState("useCustomNumberMessagesToLoad");
-let callback3 = LocalState("useQueueDelaySeconds");
-let useSidebarColorHue = LocalState("useSidebarColorHue");
-let useCompactSidebarLine = LocalState("useCompactSidebarLine");
-let useSidebarWidth = LocalState("useSidebarWidth");
-let useContentWidth = LocalState("useContentWidth");
-let useModelsSettings = LocalState("useModelsSettings");
-let useUserInstalledModelIDs = LocalState("useUserInstalledModelIDs");
-let useDismissedNewModelIDs = LocalState("useDismissedNewModelIDs");
-let useModelPresets = LocalState("useModelPresets");
-let useMemorySettings = LocalState("useMemorySettings");
-class value8 extends Error {}
-class value9 extends Error {}
+let useSyncStats = createPersistedState("useSyncStats");
+let useFolderList = createPersistedState("useFolderList");
+let useDeletedFolderIDs = createPersistedState("useDeletedFolderIDs");
+let useDeletedChatIDs = createPersistedState("useDeletedChatIDs");
+let useDeletedPromptIDs = createPersistedState("useDeletedPromptIDs");
+let useDeletedCharacterIDs = createPersistedState("useDeletedCharacterIDs");
+let useLastVerifiedToken = createPersistedState("useLastVerifiedToken");
+let useSyncSettingsEnabledMap = createPersistedState(
+  "useSyncSettingsEnabledMap",
+);
+let useStateUpdateHistory = createPersistedState("useStateUpdateHistory");
+let useDeletedPluginIDs = createPersistedState("useDeletedPluginIDs");
+let useDeletedMemoryIDs = createPersistedState("useDeletedMemoryIDs");
+let useKeyboardShortcuts = createPersistedState("useKeyboardShortcuts");
+let useDefaultModel = createPersistedState("useDefaultModel");
+let useDefaultSystemMessage = createPersistedState("useDefaultSystemMessage");
+let useStreaming = createPersistedState("useStreaming");
+let useAutomaticTitle = createPersistedState("useAutomaticTitle");
+let useSuggestKeywords = createPersistedState("useSuggestKeywords");
+let useContextSummarySettings = createPersistedState(
+  "useContextSummarySettings",
+);
+let useFinalizeResponseSettings = createPersistedState(
+  "useFinalizeResponseSettings",
+);
+let useEnhancedRendering = createPersistedState("useEnhancedRendering");
+let useSearchEngine = createPersistedState("useSearchEngine");
+let useUserProfiles = createPersistedState("useUserProfiles");
+let useCustomModels = createPersistedState("useCustomModels");
+let useLatestSeenUpdate = createPersistedState("useLatestSeenUpdate");
+let useHiddenButtons = createPersistedState("useHiddenButtons");
+let useActionButtonsLabel = createPersistedState("useActionButtonsLabel");
+let useFontSize = createPersistedState("useFontSize");
+let useCustomSearchEngineID = createPersistedState("useCustomSearchEngineID");
+let useCustomSearchAPIKey = createPersistedState("useCustomSearchAPIKey");
+let useUserPluginSettings = createPersistedState("useUserPluginSettings");
+let usePluginPresets = createPersistedState("usePluginPresets");
+let useCharacterSettings = createPersistedState("useCharacterSettings");
+let usePinnedCharacterOrder = createPersistedState("usePinnedCharacterOrder");
+let usePinnedCharacterLayout = createPersistedState("usePinnedCharacterLayout");
+let usePromptSettings = createPersistedState("usePromptSettings");
+let useExtensionURLs = createPersistedState("useExtensionURLs");
+let useProviderSettings = createPersistedState("useProviderSettings");
+let useSyncInitiatedOnDevice = createPersistedState("useSyncInitiatedOnDevice");
+let useLicenseKey = createPersistedState("useLicenseKey");
+let useSentFirstMessage = createPersistedState("useSentFirstMessage");
+let useDismissedOnboarding = createPersistedState("useDismissedOnboarding");
+let useTitleGenerationSettings = createPersistedState(
+  "useTitleGenerationSettings",
+);
+let useSideChatSettings = createPersistedState("useSideChatSettings");
+let useSoundMode = createPersistedState("useSoundMode");
+let useReopenPreviousChat = createPersistedState("useReopenPreviousChat");
+let useAutoArchiveOldChats = createPersistedState("useAutoArchiveOldChats");
+let useAutoDeleteArchivedChats = createPersistedState(
+  "useAutoDeleteArchivedChats",
+);
+let useCustomNumberMessagesToLoad = createPersistedState(
+  "useCustomNumberMessagesToLoad",
+);
+let callback3 = createPersistedState("useQueueDelaySeconds");
+let useSidebarColorHue = createPersistedState("useSidebarColorHue");
+let useCompactSidebarLine = createPersistedState("useCompactSidebarLine");
+let useSidebarWidth = createPersistedState("useSidebarWidth");
+let useContentWidth = createPersistedState("useContentWidth");
+let useModelsSettings = createPersistedState("useModelsSettings");
+let useUserInstalledModelIDs = createPersistedState("useUserInstalledModelIDs");
+let useDismissedNewModelIDs = createPersistedState("useDismissedNewModelIDs");
+let useModelPresets = createPersistedState("useModelPresets");
+let useMemorySettings = createPersistedState("useMemorySettings");
+class SyncUploadError extends Error {}
+class UnexpectedUploadError extends Error {}
 const useSession = () => React.useContext(value7);
-export { ChatStorageSection5 };
 export { useUserMemories };
 export { SessionProvider, useSession };
-export { ToolboxSection4, value8, value9 };
+export { SyncUploadError, UnexpectedUploadError };
 export {
-  SyncResponseParserSection2,
   callback3,
   serialQueue,
   useActionButtonsLabel,

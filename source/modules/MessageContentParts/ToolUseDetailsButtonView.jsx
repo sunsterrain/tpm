@@ -1,8 +1,11 @@
 import { AlertCircleIcon } from "../icons/AlertCircleIcon.jsx";
-import { MemoryCommandRuntimeSection5 } from "../MessageContent.jsx";
+import "../MessageContent.jsx";
 import { PluginIcon } from "../plugins/PluginIcon.jsx";
-import { getMemoryTitleAndDescription } from "../agents/MemoryCommandRuntime.jsx";
-import { MEMORY_COMMAND_FUNCTION_ID } from "../agents/MemoryCommandRuntime.jsx";
+import {
+  getMemoryTitleAndDescription,
+  MEMORY_COMMAND,
+  MEMORY_COMMAND_FUNCTION_ID,
+} from "../agents/MemoryCommandRuntime.jsx";
 import { resolveAttachmentParameters } from "../plugins/AttachmentParameterUtilities.jsx";
 import { tryParseJson, handleArgsToolInfo } from "../ChatUtilities.jsx";
 import { describeAttachmentCommand } from "../attachments/AttachmentCommandRuntime.jsx";
@@ -13,7 +16,7 @@ import {
   EXPLANATION_ARG_KEY,
 } from "../state/ApplicationConstants.jsx";
 import { useLingui } from "@lingui/react";
-import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { IconTile } from "../components/common/IconTile.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function ToolUseDetailsButtonView({
@@ -63,20 +66,20 @@ export function ToolUseDetailsButtonView({
           ? tryParseJsonResult.command
           : null
       ) {
-        case MemoryCommandRuntimeSection5.c.HELP:
+        case MEMORY_COMMAND.HELP:
           return {
             label: _({
               id: "SYN37y",
             }),
           };
-        case MemoryCommandRuntimeSection5.c.SEARCH:
+        case MEMORY_COMMAND.SEARCH:
           return {
             label: _({
               id: "mv_PQi",
             }),
             detail: tryParseJsonResult.query,
           };
-        case MemoryCommandRuntimeSection5.c.READ:
+        case MEMORY_COMMAND.READ:
           return {
             label: _({
               id: "cnYVYR",
@@ -86,13 +89,13 @@ export function ToolUseDetailsButtonView({
                 ? `${tryParseJsonResult.from}–${tryParseJsonResult.to}`
                 : tryParseJsonResult.id,
           };
-        case MemoryCommandRuntimeSection5.c.EDIT:
+        case MEMORY_COMMAND.EDIT:
           return {
             label: _({
               id: "rcEKhP",
             }),
           };
-        case MemoryCommandRuntimeSection5.c.ADD: {
+        case MEMORY_COMMAND.ADD: {
           let result = {
             label:
               {
@@ -116,7 +119,7 @@ export function ToolUseDetailsButtonView({
           } catch {}
           return result;
         }
-        case MemoryCommandRuntimeSection5.c.DELETE:
+        case MEMORY_COMMAND.DELETE:
           return {
             label: _({
               id: "6P13ja",
@@ -136,24 +139,15 @@ export function ToolUseDetailsButtonView({
     task_description.trim() &&
     (detail = task_description.trim());
   return (
-    <Stack
-      layout="row"
-      align="center"
-      justify="start"
-      gap="2"
-      fullWidth
-      key={toolCall.id}
-    >
+    <Row justify="start" gap="2" fullWidth key={toolCall.id}>
       <IconTile>
         <PluginIcon size="extra-small" plugin={plugin} />
       </IconTile>
-      <Stack
+      <Row
         textSize="xs"
         className="text-slate-600 dark:text-slate-400"
         truncate
         fullWidth
-        layout="row"
-        align="center"
         justify="start"
         gap="2"
       >
@@ -210,7 +204,7 @@ export function ToolUseDetailsButtonView({
             {detail}
           </Text>
         ) : null}
-      </Stack>
-    </Stack>
+      </Row>
+    </Row>
   );
 }

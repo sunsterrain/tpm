@@ -3,7 +3,7 @@ import { CouponCodeCopyButton } from "../marketing/SaleCouponButton.jsx";
 import { SaleCouponButton } from "../marketing/SaleCouponButton.jsx";
 import { Trans } from "@lingui/react";
 import { Text } from "../components/ui/Text.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { MobileOnlyText } from "../components/common/MobileOnlyText.jsx";
 export function PricingSaleHeadlinePanelView({ campaign }) {
   let { percentOff, code: code2, endDate, endDateShort } = campaign;
@@ -28,11 +28,8 @@ export function PricingSaleHeadlinePanelView({ campaign }) {
           }}
         />
       </div>
-      <Stack
+      <CenteredRow
         mt="1"
-        layout="row"
-        align="center"
-        justify="center"
         gapX="1.5"
         className="whitespace-nowrap"
         textSize="xs"
@@ -66,7 +63,7 @@ export function PricingSaleHeadlinePanelView({ campaign }) {
             />
           </MobileOnlyText>
         </Text>
-      </Stack>
+      </CenteredRow>
     </div>
   );
 }

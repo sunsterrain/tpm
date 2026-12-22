@@ -1,10 +1,10 @@
 import * as React from "react";
-import { handleIsQueuedIsReady } from "./handleIsQueuedIsReady.jsx";
+import { reduceQueuedSend } from "./handleIsQueuedIsReady.jsx";
 import {
   LOGIN_EVENT_TOKEN_CHANGED,
   LOGIN_EVENT_REQUEST,
 } from "../CloudLoginForm.jsx";
-export function handleIsReadyIsBusy({ isReady, isBusy, send }) {
+function useQueuedSend({ isReady, isBusy, send }) {
   let [flag, setFlag] = React.useState(false),
     ref = React.useRef(false),
     callback = (flag2) => {
@@ -12,7 +12,7 @@ export function handleIsReadyIsBusy({ isReady, isBusy, send }) {
       setFlag(flag2);
     },
     callback2 = React.useEffectEvent((value) => {
-      let handleIsQueuedIsReadyResult = handleIsQueuedIsReady({
+      let handleIsQueuedIsReadyResult = reduceQueuedSend({
         isQueued: ref.current,
         isReady,
         isBusy,
@@ -27,7 +27,7 @@ export function handleIsReadyIsBusy({ isReady, isBusy, send }) {
   return {
     isQueued: flag,
     requestSend: () => {
-      let handleIsQueuedIsReadyResult = handleIsQueuedIsReady({
+      let handleIsQueuedIsReadyResult = reduceQueuedSend({
         isQueued: ref.current,
         isReady,
         isBusy,
@@ -42,3 +42,4 @@ export function handleIsReadyIsBusy({ isReady, isBusy, send }) {
     }, []),
   };
 }
+export { useQueuedSend };

@@ -1,5 +1,4 @@
-import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ClipboardIcon } from "../icons/ClipboardIcon.jsx";
 import { DownloadIcon } from "../icons/DownloadIcon.jsx";
@@ -11,19 +10,23 @@ import { toast } from "react-hot-toast";
 import {
   MUTED_TEXT_CLASS,
   ERROR_NOTICE_CLASS,
-  FIELD_LABEL_CLASS,
 } from "../ui/AccountFormStyles.jsx";
+import { FormLabel } from "../components/ui/FormLabel.jsx";
+import { MutedText } from "../components/ui/MutedText.jsx";
 import {
   formatRecoveryCodesText,
   handlePathBody,
   getMfaErrorMessage,
+  MfaCodeForm,
 } from "./MfaVerificationForm.jsx";
-import { MfaCodeForm } from "./MfaVerificationForm.jsx";
 import { MfaProofCancelButtonView } from "./MfaProofForm.jsx";
 import * as React from "react";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
+import { WarningAlert } from "../components/blocks/WarningAlert.jsx";
 function MfaRecoveryCodesPanel({
   codes,
   entryName,
@@ -54,14 +57,14 @@ function MfaRecoveryCodesPanel({
       }
     };
   return (
-    <Stack data-element-id="mfa-recovery-codes-panel" layout="column">
+    <Column data-element-id="mfa-recovery-codes-panel">
       <Stack space="0.5" mb="5">
         <DialogSectionHeading inDialog={inDialog}>
           <Trans id="LFV6Vh" />
         </DialogSectionHeading>
-        <p className={MUTED_TEXT_CLASS}>
+        <MutedText as="p">
           <Trans id="Atj50G" />
-        </p>
+        </MutedText>
       </Stack>
       <ol
         data-element-id="mfa-recovery-codes-list"
@@ -81,14 +84,8 @@ function MfaRecoveryCodesPanel({
           </li>
         ))}
       </ol>
-      <Stack
-        mt="5"
-        layout="column"
-        gap="2"
-        responsiveRow
-        className="sm:items-center"
-      >
-        <Stack layout="row" gap="2">
+      <Column mt="5" gap="2" responsiveRow className="sm:items-center">
+        <Row gap="2" align="none">
           <ThemedButton
             data-element-id="mfa-recovery-codes-download-button"
             theme="light-slate"
@@ -126,7 +123,7 @@ function MfaRecoveryCodesPanel({
             <ClipboardIcon className="h-4 w-4 shrink-0" />
             <Trans id="he3ygx" />
           </ThemedButton>
-        </Stack>
+        </Row>
         <ThemedButton
           data-element-id="mfa-recovery-codes-done-button"
           className="sm:ms-auto"
@@ -136,8 +133,8 @@ function MfaRecoveryCodesPanel({
           {finishing ? <LoadingSpinner /> : null}
           <Trans id="fPORJ6" />
         </ThemedButton>
-      </Stack>
-    </Stack>
+      </Column>
+    </Column>
   );
 }
 function MfaRecoveryCodesSetupPanel({
@@ -203,7 +200,7 @@ function MfaRecoveryCodesSetupPanel({
       await callback(value);
       setLoading(false);
     };
-  MountEffectHook(() => {
+  useMountEffect(() => {
     needsProof || callback();
   });
   React.useEffect(() => {
@@ -287,14 +284,14 @@ function MfaRecoveryCodesSetupPanel({
       }
     };
   return (
-    <Stack data-element-id="mfa-setup-panel" layout="column">
+    <Column data-element-id="mfa-setup-panel">
       <Stack space="0.5" mb="5">
         <DialogSectionHeading inDialog={inDialog}>
           {isSecondFactor ? <Trans id="ULm7Fz" /> : <Trans id="gHXLSB" />}
         </DialogSectionHeading>
-        <p className={MUTED_TEXT_CLASS}>
+        <MutedText as="p">
           {state === "proof" ? <Trans id="bQXkWP" /> : <Trans id="T2RepC" />}
-        </p>
+        </MutedText>
       </Stack>
       {state === "proof" ? (
         <MfaProofCancelButtonView
@@ -311,17 +308,10 @@ function MfaRecoveryCodesSetupPanel({
         />
       ) : null}
       {state === "proof" ? null : state4 ? (
-        <Stack
-          role="alert"
-          layout="row"
-          align="start"
-          gap="2"
-          className={joinClassNames(ERROR_NOTICE_CLASS)}
-        >
-          <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
+        <WarningAlert className={joinClassNames(ERROR_NOTICE_CLASS)}>
           <Stack minZero grow>
             <div>{state4}</div>
-            <Stack mt="2" layout="row" gap="2">
+            <Row mt="2" gap="2" align="none">
               <ThemedButton
                 data-element-id="mfa-setup-retry-button"
                 size="compact"
@@ -338,13 +328,12 @@ function MfaRecoveryCodesSetupPanel({
               >
                 <Trans id="dEgA5A" />
               </ThemedButton>
-            </Stack>
+            </Row>
           </Stack>
-        </Stack>
+        </WarningAlert>
       ) : (
         <>
-          <Stack
-            layout="column"
+          <Column
             align="center"
             gap="3"
             responsiveRow
@@ -361,35 +350,31 @@ function MfaRecoveryCodesSetupPanel({
                   className="h-full w-full"
                 />
               ) : flag3 ? (
-                <Text
-                  as="p"
+                <Paragraph
                   px="2"
                   layout="center"
                   scale="xs"
                   className="text-slate-600"
                 >
                   <Trans id="BO_nbg" />
-                </Text>
+                </Paragraph>
               ) : (
                 <LoadingSpinner />
               )}
             </div>
             <Stack minZero grow space="3" textSize="sm">
               <div>
-                <div className={FIELD_LABEL_CLASS}>
+                <FormLabel as="div">
                   <Trans id="5Onwpd" />
-                </div>
-                <Text
-                  as="p"
+                </FormLabel>
+                <Paragraph
                   mt="0.5"
                   className={joinClassNames(MUTED_TEXT_CLASS)}
                 >
                   <Trans id="SaiVRo" />
-                </Text>
-                <Stack
+                </Paragraph>
+                <Row
                   mt="1.5"
-                  layout="row"
-                  align="center"
                   gap="2"
                   rounded="xl"
                   className="bg-slate-100"
@@ -420,10 +405,10 @@ function MfaRecoveryCodesSetupPanel({
                   >
                     <ClipboardIcon className="h-4 w-4 shrink-0" />
                   </ThemedButton>
-                </Stack>
+                </Row>
               </div>
             </Stack>
-          </Stack>
+          </Column>
           <Stack mt="5">
             <MfaCodeForm
               data-element-id="mfa-setup-form"
@@ -458,7 +443,7 @@ function MfaRecoveryCodesSetupPanel({
           </Stack>
         </>
       )}
-    </Stack>
+    </Column>
   );
 }
 export { MfaRecoveryCodesPanel };

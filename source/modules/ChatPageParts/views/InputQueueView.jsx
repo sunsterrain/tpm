@@ -1,4 +1,5 @@
-import { Stack } from "../../components/ui/Stack.jsx";
+import { Row } from "../../components/ui/Row.jsx";
+import { SplitRow } from "../../components/ui/SplitRow.jsx";
 import {
   ReactIconsStrokePack_O,
   MessageCheckIcon,
@@ -9,11 +10,9 @@ import { getMessageText } from "../../ChatUtilities.jsx";
 export function InputQueueView({ inputQueue }) {
   return (
     <div className="bg-gray-100 dark:bg-gray-700 dark:text-gray-200 text-gray-900 p-4 shadow-md rounded-md space-y-2 max-w-[200px]">
-      <Stack layout="row" align="center" justify="between" gap="2">
-        <Stack
+      <SplitRow gap="2">
+        <Row
           weight="semibold"
-          layout="row"
-          align="center"
           justify="start"
           gap="2"
           className="text-gray-500"
@@ -22,8 +21,8 @@ export function InputQueueView({ inputQueue }) {
           <span>
             <Trans id="b24kPi" />
           </span>
-        </Stack>
-      </Stack>
+        </Row>
+      </SplitRow>
       {inputQueue.map((item, index) => (
         <div
           className="my-1 py-1 px-2 rounded border border-gray-200 truncate text-sm bg-white dark:bg-gray-900 dark:border-gray-700"

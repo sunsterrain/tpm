@@ -31,7 +31,9 @@ import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.jsx";
 import { MathRenderer } from "../MathRenderer.jsx";
 import { ArtifactPreviewAndToolbar } from "./ArtifactPreviewAndToolbar.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { Button } from "../components/ui/Button.jsx";
 let ArtifactsPanelApi;
 let items = ["image_generation_via_dalle_3"];
@@ -208,14 +210,12 @@ function ArtifactsPanel({
     matches3 = amount === length,
     value6 =
       length > 1 ? (
-        <Stack
+        <Row
           role="group"
           aria-label={i18n._({
             id: "IYNSdp",
           })}
-          layout="row"
           noShrink
-          align="center"
         >
           <button
             data-element-id="artifacts-panel-previous-version-button"
@@ -242,7 +242,7 @@ function ArtifactsPanel({
             {" / "}
             {length}
           </Text>
-          <Text srOnly aria-live="polite">
+          <ScreenReaderText aria-live="polite">
             {i18n._({
               id: "CnkKw1",
               values: {
@@ -250,7 +250,7 @@ function ArtifactsPanel({
                 versionCount: length,
               },
             })}
-          </Text>
+          </ScreenReaderText>
           <button
             data-element-id="artifacts-panel-next-version-button"
             type="button"
@@ -265,14 +265,14 @@ function ArtifactsPanel({
           >
             <ChevronRightIcon className="w-4 h-4 shrink-0" />
           </button>
-        </Stack>
+        </Row>
       ) : null,
     navbarItem =
       value5 || value6 ? (
-        <Stack layout="row" minZero align="center" gap="1">
+        <Row minZero gap="1">
           {value5}
           {value6}
-        </Stack>
+        </Row>
       ) : null,
     isMissing2 = isMissing && !items.includes(selectedArtifact.name),
     navbarTrailingActions = (
@@ -293,8 +293,7 @@ function ArtifactsPanel({
       </button>
     );
   return (
-    <Stack
-      layout="column"
+    <Column
       fullHeight
       className="max-h-screen"
       px="4"
@@ -343,8 +342,7 @@ function ArtifactsPanel({
         ) : null}
       </div>
       {isMissing2 ? (
-        <Stack
-          layout="column"
+        <Column
           align="center"
           justify="center"
           gap="2"
@@ -372,9 +370,9 @@ function ArtifactsPanel({
           >
             <Trans id="xZykeZ" />
           </Button>
-        </Stack>
+        </Column>
       ) : null}
-    </Stack>
+    </Column>
   );
 }
 ArtifactsPanelApi = {

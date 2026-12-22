@@ -1,5 +1,5 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import {
   sleep,
   messageUuSE9q,
@@ -9,18 +9,19 @@ import {
   ConfettiExplosion,
   ThankYouLicenseLinkNotFoundView,
 } from "../ChatPage.jsx";
-import { CheckCircleIcon } from "../Account.jsx";
+import { CheckCircleIcon, trackVercelEvent } from "../Account.jsx";
 import { AppDialog } from "../Dialog.jsx";
-import { trackVercelEvent } from "../Account.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
-import { Text } from "../components/ui/Text.jsx";
+import { DialogHeading } from "../components/ui/DialogHeading.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredActions } from "../components/ui/CenteredActions.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { PaddleThankYouCopyLicenseKeyButton } from "../components/common/PaddleThankYouCopyLicenseKeyButton.jsx";
 import { UnderlineButton } from "../components/common/UnderlineButton.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { ActionButton } from "../components/ui/ActionButton.jsx";
 export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
   let { i18n } = useLingui(),
     [isOpen, setIsOpen] = React.useState(false),
@@ -38,7 +39,7 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
       ref.current = true;
     };
   }, []);
-  MountEffectHook(() => {
+  useMountEffect(() => {
     let value = new URLSearchParams(window.location.search).get(
       "paddle_transaction_id",
     );
@@ -126,15 +127,9 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
       setOpen={() => {}}
       showCloseButton={false}
     >
-      <Text
-        as="h2"
-        layout="center"
-        scale="xl"
-        weight="bold"
-        position="relative"
-      >
+      <DialogHeading weight="bold" position="relative">
         <Trans id="V5NyVB" />
-      </Text>
+      </DialogHeading>
       <Stack my="2">
         {flag2 ? null : (
           <Stack my="2" textAlign="center">
@@ -147,13 +142,7 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
             />
           </Stack>
         )}
-        <Stack
-          textAlign="center"
-          layout="row"
-          align="center"
-          justify="center"
-          gap="2"
-        >
+        <CenteredActions gap="2">
           {flag3 ? (
             <Stack
               role="status"
@@ -183,27 +172,21 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
               </Stack>
             </Stack>
           ) : null}
-        </Stack>
+        </CenteredActions>
       </Stack>
       {flag4 ? (
         <div>
           {isOpen && flag && (
-            <Stack
-              layout="row"
-              align="center"
-              justify="center"
-              className="z-[9999]"
-              position="relative"
-            >
+            <CenteredRow className="z-[9999]" position="relative">
               <ConfettiExplosion zIndex={9999} />
-            </Stack>
+            </CenteredRow>
           )}
-          <Stack layout="row" align="center" justify="center" gap="2" my="4">
+          <CenteredRow gap="2" my="4">
             <CheckCircleIcon className="text-green-500 w-8 h-8" />
             <Stack textSize="lg" weight="semibold">
               <Trans id="PnL_Iu" />
             </Stack>
-          </Stack>
+          </CenteredRow>
           {flag5 && state?.licenseKey ? (
             <Stack my="4">
               <Stack my="2">
@@ -231,27 +214,20 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
             </Stack>
           )}
           <Stack mt="4" textAlign="center">
-            <Button
+            <ActionButton
               data-element-id="paddle-thank-you-continue-button"
               onClick={() => {
                 setIsOpen(false);
                 onActivated();
               }}
               type="submit"
-              variant="primary"
-              rounded="md"
-              weight="medium"
-              layout="inlineRow"
               gap="2"
-              focusRing
-              scale="sm"
-              padding="md"
             >
               <span>→</span>
               <span>
                 <Trans id="c3b0B0" />
               </span>
-            </Button>
+            </ActionButton>
           </Stack>
         </div>
       ) : flag2 ? (
@@ -278,27 +254,20 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
             </PaddleThankYouCopyLicenseKeyButton>
           </Stack>
           <Stack mt="4" textAlign="center">
-            <Button
+            <ActionButton
               data-element-id="paddle-thank-you-continue-button"
               onClick={() => {
                 setIsOpen(false);
                 onActivated();
               }}
               type="submit"
-              variant="primary"
-              rounded="md"
-              weight="medium"
-              layout="inlineRow"
               gap="2"
-              focusRing
-              scale="sm"
-              padding="md"
             >
               <span>→</span>
               <span>
                 <Trans id="xGVfLh" />
               </span>
-            </Button>
+            </ActionButton>
           </Stack>
         </div>
       )}

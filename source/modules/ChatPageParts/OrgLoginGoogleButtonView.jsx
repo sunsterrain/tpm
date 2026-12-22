@@ -6,7 +6,7 @@ import { ERROR_NOTICE_CLASS } from "../ui/AccountFormStyles.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 export function OrgLoginGoogleButtonView() {
   let { i18n, _: _ } = useLingui(),
     [isDisabled, setIsDisabled] = React.useState(false),
@@ -103,17 +103,15 @@ export function OrgLoginGoogleButtonView() {
         </span>
       </ThemedButton>
       {text ? (
-        <Stack
+        <Row
           role="alert"
-          layout="row"
-          align="center"
           gap="2"
           mt="3"
           className={joinClassNames(ERROR_NOTICE_CLASS)}
         >
           <WarningTriangleIcon className="h-4 w-4 shrink-0" />
           {text}
-        </Stack>
+        </Row>
       ) : null}
     </div>
   );

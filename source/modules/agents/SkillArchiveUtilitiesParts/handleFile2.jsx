@@ -4,7 +4,7 @@ import {
   applyManifestOverrides,
 } from "../SkillArchiveUtilities.jsx";
 import { handleInputZipAllPaths } from "./handleInputZipAllPaths.jsx";
-export const handleFile2 = async ({ file }) => {
+const readSkillArchive = async ({ file }) => {
   let { inputZip, allPaths } = await readSkillZip(file),
     text = ((items) => {
       if (items.length === 0) return "";
@@ -77,3 +77,4 @@ export const handleFile2 = async ({ file }) => {
     throw Error("No valid skills found in the zip file.");
   return items4;
 };
+export { readSkillArchive };

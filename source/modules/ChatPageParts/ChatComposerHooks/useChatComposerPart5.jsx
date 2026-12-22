@@ -2,11 +2,10 @@ import { useKeyboardShortcut } from "../useKeyboardShortcut.jsx";
 import {
   getMessageText,
   _3 as ChatUtilities__3,
-  isChatFeatureEnabled,
 } from "../../ChatUtilities.jsx";
 import * as React from "react";
 import * as Lodash from "lodash";
-import { replaceFirstTextPart } from "../../ChatPage.jsx";
+import "../../ChatPage.jsx";
 export function useChatComposerPart5({
   callback17,
   callback9,

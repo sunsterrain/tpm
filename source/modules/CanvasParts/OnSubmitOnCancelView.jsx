@@ -3,7 +3,7 @@ import { useLexicalComposerContext, markSelection } from "../Canvas.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export const OnSubmitOnCancelView = ({ onSubmit, onCancel }) => {
   let [value, setValue] = React.useState(""),
@@ -19,17 +19,17 @@ export const OnSubmitOnCancelView = ({ onSubmit, onCancel }) => {
     });
   }, [lexicalComposerContext]);
   return (
-    <Stack
+    <Row
       as="form"
       onSubmit={(event) => {
         event.preventDefault();
         onSubmit(value);
       }}
-      layout="row"
       className="h-9"
       fullWidth
       minZero
       gap="2"
+      align="none"
     >
       <input
         ref={inputRef}
@@ -43,7 +43,7 @@ export const OnSubmitOnCancelView = ({ onSubmit, onCancel }) => {
           id: "9oAIYm",
         })}
       />
-      <Stack layout="row" justify="end" gap="2" noShrink>
+      <Row justify="end" gap="2" noShrink align="none">
         <Button
           variant="primaryFlat"
           rounded="md"
@@ -65,7 +65,7 @@ export const OnSubmitOnCancelView = ({ onSubmit, onCancel }) => {
         >
           <Trans id="dEgA5A" />
         </button>
-      </Stack>
-    </Stack>
+      </Row>
+    </Row>
   );
 };

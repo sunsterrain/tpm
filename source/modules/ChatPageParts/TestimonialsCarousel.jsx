@@ -5,8 +5,12 @@ import { joinClassNames } from "../ChatUtilities.jsx";
 import { useLingui } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Button } from "../components/ui/Button.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 export function TestimonialsCarousel() {
   let { _: _ } = useLingui(),
     [count, setCount] = React.useState(0),
@@ -24,13 +28,7 @@ export function TestimonialsCarousel() {
   }, []);
   return (
     <Stack mx="auto" space="4">
-      <Stack
-        className="ms-auto text-slate-900"
-        layout="row"
-        align="center"
-        justify="end"
-        gap="2"
-      >
+      <Row className="ms-auto text-slate-900" justify="end" gap="2">
         <Button
           data-element-id="testimonials-previous-button"
           onClick={() => {
@@ -73,7 +71,7 @@ export function TestimonialsCarousel() {
         >
           <ArrowRightIcon className="h-6 w-6" />
         </Button>
-      </Stack>
+      </Row>
       <div className="min-h-[404px] sm:min-h-0 columns-1 sm:columns-2 lg:columns-3 gap-4">
         {testimonials
           .slice(count * count2, (count + 1) * count2)
@@ -90,16 +88,13 @@ export function TestimonialsCarousel() {
               className="border-slate-200 bg-white shadow-sm break-inside-avoid"
               key={index}
             >
-              <Stack layout="row" align="center" justify="between" mb="4">
-                <Stack layout="row" align="center" spaceX="3">
-                  <Stack
+              <SplitRow mb="4">
+                <Row spaceX="3">
+                  <CenteredRow
                     position="relative"
                     padding="0.5"
                     rounded="full"
                     bordered
-                    layout="row"
-                    align="center"
-                    justify="center"
                     squareAspect
                   >
                     {item.author.avatar ? (
@@ -111,18 +106,15 @@ export function TestimonialsCarousel() {
                         />
                       </div>
                     ) : (
-                      <Stack
+                      <CenteredRow
                         className="bg-black h-12 w-12"
                         rounded="full"
                         extraClassName="text-white"
                         weight="semibold"
-                        layout="row"
-                        align="center"
-                        justify="center"
                         squareAspect
                       >
                         {item.author.name.slice(0, 2)}
-                      </Stack>
+                      </CenteredRow>
                     )}
                     <a
                       data-element-id="testimonials-source-link"
@@ -149,17 +141,17 @@ export function TestimonialsCarousel() {
                         }
                       />
                     </a>
-                  </Stack>
+                  </CenteredRow>
                   <div>
-                    <Text as="h3" weight="medium" scale="base">
+                    <Heading level={3} weight="medium" scale="base">
                       {item.author.name}
-                    </Text>
-                    <Text as="p" className="text-slate-600" scale="xs">
+                    </Heading>
+                    <Paragraph className="text-slate-600" scale="xs">
                       {item.author.username}
-                    </Text>
+                    </Paragraph>
                   </div>
-                </Stack>
-              </Stack>
+                </Row>
+              </SplitRow>
               <div className="text-slate-600">{item.quote}</div>
             </Stack>
           ))}

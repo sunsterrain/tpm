@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ToolboxSection6 } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
 import { AppDialog } from "../Dialog.jsx";
 import { ConversationMessages } from "../MessageContent.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
@@ -11,14 +11,17 @@ import {
   ATTACHMENTS_PLUGIN,
 } from "../state/ApplicationConstants.jsx";
 import BuiltInPluginCatalog from "../data/BuiltInPluginCatalog.jsx";
-import { InstalledModelsHook } from "../providers/InstalledModelsHook.jsx";
+import { useInstalledModels } from "../providers/InstalledModelsHook.jsx";
 import { Trans } from "@lingui/react";
 import { MessageUserAvatarButtonView } from "./MessageUserAvatarButtonView.jsx";
 import { ChatAvatarContainerView } from "./ChatAvatarContainerView.jsx";
 import { MultiResponseGroup } from "./MultiResponseGroup.jsx";
 import { ToolCallDetails } from "./ToolCallDetails.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
+import { TOOLBOX_PLUGIN } from "../Toolbox.jsx";
 export function CharacterSummary({
   chat,
   overrideUserAvatar,
@@ -33,7 +36,7 @@ export function CharacterSummary({
     [toolCall, setToolCall] = React.useState(null),
     [state, setState] = React.useState(() => new Set()),
     character = chat?.character,
-    { getModelInfo } = InstalledModelsHook(),
+    { getModelInfo } = useInstalledModels(),
     found = (chat?.messages || []).find((item) => item.role === "system"),
     items = React.useMemo(
       () => chat?.linkedPlugins || found?.plugins || [],
@@ -82,7 +85,7 @@ export function CharacterSummary({
           SEARCH_KB_PLUGIN,
           READ_KB_DOCUMENT_PLUGIN,
           ATTACHMENTS_PLUGIN,
-          ToolboxSection6.f,
+          TOOLBOX_PLUGIN,
         ];
         if (value3.pluginUUID) {
           let found2 = items2.find((item) => item.uuid === value3.pluginUUID);
@@ -133,17 +136,14 @@ export function CharacterSummary({
     <AttachmentViewerProvider attachmentRegistry={chat.attachmentRegistry}>
       <div>
         {character ? (
-          <Stack
+          <CenteredRow
             data-element-id="current-character"
             px="4"
-            layout="row"
-            align="center"
-            justify="center"
             mb="8"
             className="max-w-md"
             mx="auto"
           >
-            <Stack layout="column" align="center" justify="center" gap="4">
+            <Column align="center" justify="center" gap="4">
               <ResolvedImageAndCharacterAvatar
                 character={character}
                 size="default"
@@ -161,15 +161,12 @@ export function CharacterSummary({
                   </div>
                 ) : null}
               </Stack>
-            </Stack>
-          </Stack>
+            </Column>
+          </CenteredRow>
         ) : null}
         {value > 0 && hideTrainingMessages ? (
-          <Stack
+          <CenteredRow
             px="2"
-            layout="row"
-            align="center"
-            justify="center"
             mt="8"
             mb="2"
             className="text-gray-500"
@@ -183,15 +180,14 @@ export function CharacterSummary({
                 trainingMessagesCount: value,
               }}
             />
-            <Button
+            <LinkButton
               data-element-id="simple-chat-show-training-messages-button"
-              variant="link"
               weight="semibold"
               onClick={() => setHideTrainingMessages(false)}
             >
               <Trans id="fNqU0V" />
-            </Button>
-          </Stack>
+            </LinkButton>
+          </CenteredRow>
         ) : null}
         <Stack className="chat-messages-container" mx="auto" fullWidth pb="10">
           <ChatAvatarContainerView

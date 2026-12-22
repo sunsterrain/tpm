@@ -15,9 +15,9 @@ import { ModelSelector } from "../providers/ModelSelector.jsx";
 import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.jsx";
 import { localizeExamplesFolderTitle } from "../chat/ExamplesFolderLocalization.jsx";
 import { saveBlob } from "../ChatStorage.jsx";
-import { uuidv4 } from "../state/UuidUtilities.jsx";
-import { UserCharactersHook } from "../agents/UserCharactersHook.jsx";
-import { InstalledModelsHook } from "../providers/InstalledModelsHook.jsx";
+import { v4 as uuidv4 } from "uuid";
+import { useUserCharacters } from "../agents/UserCharactersHook.jsx";
+import { useInstalledModels } from "../providers/InstalledModelsHook.jsx";
 import {
   defaultExportSelections,
   isChatFeatureEnabled,
@@ -32,7 +32,10 @@ import { Trans } from "@lingui/react";
 import * as React from "react";
 import { AgentSelector } from "./AgentSelector.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { AmberNotice } from "../components/common/AmberNotice.jsx";
 import { OrangeSmallNote } from "../components/common/OrangeSmallNote.jsx";
@@ -85,8 +88,8 @@ export function ProjectSettings({
       "modelSettings",
       chatRuntimeContext.serverHostConfig?.chatFeatures,
     ),
-    { installedModels } = InstalledModelsHook(),
-    [items] = UserCharactersHook(null),
+    { installedModels } = useInstalledModels(),
+    [items] = useUserCharacters(null),
     items2 = React.useMemo(
       () => chatRuntimeContext?.serverHostConfig?.systemCharacters || [],
       [chatRuntimeContext?.serverHostConfig?.systemCharacters],
@@ -201,24 +204,23 @@ export function ProjectSettings({
   if (!folder) return null;
   let isMissing = !chatRuntimeContext.userCanUse("project"),
     callback4 = ({ title: title2, description }) => (
-      <Stack layout="column" gap="1" antialiased>
-        <Text
-          as="p"
+      <Column gap="1" antialiased>
+        <Paragraph
           scale="sm"
           weight="semibold"
           className="leading-6"
           tone="strong"
         >
           {title2}
-        </Text>
-        <Text as="p" tone="body" scale="xs">
+        </Paragraph>
+        <Paragraph tone="body" scale="xs">
           {description}
-        </Text>
-      </Stack>
+        </Paragraph>
+      </Column>
     );
   return (
-    <Stack layout="column" gapY="4">
-      <Stack layout="row" align="center" justify="start" gap="2">
+    <Column gapY="4">
+      <Row justify="start" gap="2">
         <FolderOpenIcon
           className="text-slate-600 dark:text-slate-400 h-8 w-8 flex-shrink-0"
           aria-hidden="true"
@@ -245,7 +247,7 @@ export function ProjectSettings({
               className="px-2 py-0.5 text-base font-semibold text-slate-900 dark:text-white bg-transparent border-b border-blue-500 outline-none rounded-md w-full"
             />
           ) : (
-            <Stack
+            <Row
               data-element-id="project-settings-title-edit-button"
               textSize="base"
               weight="semibold"
@@ -253,8 +255,6 @@ export function ProjectSettings({
               cursor="pointer"
               extraClassName="hover:text-blue-600 dark:hover:text-blue-400"
               group
-              layout="row"
-              align="center"
               gap="1"
               onClick={() => !isMissing && setFlag(true)}
             >
@@ -262,10 +262,10 @@ export function ProjectSettings({
                 ? value2
                 : localizeExamplesFolderTitle(folder)}
               <EditPencilIcon className="w-4 h-4 text-slate-600 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400" />
-            </Stack>
+            </Row>
           )}
         </Stack>
-      </Stack>
+      </Row>
       <div className="text-slate-600 dark:text-slate-400">
         <Trans id="0_N6LP" />
       </div>
@@ -277,7 +277,7 @@ export function ProjectSettings({
         }}
         gap={6}
       >
-        <Stack layout="column" gap="2">
+        <Column gap="2">
           {callback4({
             title: i18n._({
               id: "XC1WDF",
@@ -296,10 +296,10 @@ export function ProjectSettings({
             onChange={(event) => setValue(event.target.value)}
             disabled={isMissing}
           />
-        </Stack>
-        <Stack layout="column" gap="4">
+        </Column>
+        <Column gap="4">
           {isChatFeatureEnabledResult ? (
-            <Stack layout="column" gap="2">
+            <Column gap="2">
               {callback4({
                 title: i18n._({
                   id: "473JrP",
@@ -325,9 +325,9 @@ export function ProjectSettings({
                   ...installedModels,
                 ]}
               />
-            </Stack>
+            </Column>
           ) : null}
-          <Stack layout="column" gap="2">
+          <Column gap="2">
             {callback4({
               title: i18n._({
                 id: "c8gY9W",
@@ -355,14 +355,14 @@ export function ProjectSettings({
               ]}
               size="small"
             />
-          </Stack>
+          </Column>
           {showMemorySection ? (
-            <Stack layout="column" gap="2">
+            <Column gap="2">
               {callback4({
                 title: (
-                  <Text layout="row" gap="1">
+                  <InlineRow gap="1">
                     <Trans id="v8o-Rn" />
-                  </Text>
+                  </InlineRow>
                 ),
                 description: i18n._({
                   id: "rPHtpe",
@@ -386,9 +386,9 @@ export function ProjectSettings({
                   <Trans id="nQ0KdV" />
                 </AmberNotice>
               )}
-            </Stack>
+            </Column>
           ) : null}
-          <Stack layout="column" gap="2">
+          <Column gap="2">
             {callback4({
               title: i18n._({
                 id: "IK1rrU",
@@ -414,14 +414,7 @@ export function ProjectSettings({
               />
             </Stack>
             {state.length > 0 ? (
-              <Stack
-                layout="row"
-                align="center"
-                justify="start"
-                gap="2"
-                wrapItems
-                mt="2"
-              >
+              <Row justify="start" gap="2" wrapItems mt="2">
                 {state.map((item, index) => (
                   <AttachmentAndImageViewer
                     attachmentFile={item}
@@ -437,9 +430,9 @@ export function ProjectSettings({
                     key={item.id}
                   />
                 ))}
-              </Stack>
+              </Row>
             ) : null}
-          </Stack>
+          </Column>
           {showDynamicContextSection ? (
             <div>
               <div className="text-sm font-semibold leading-6 text-slate-900 dark:text-white antialiased">
@@ -453,9 +446,9 @@ export function ProjectSettings({
               />
             </div>
           ) : null}
-        </Stack>
+        </Column>
       </ResponsiveGrid>
-      <Stack layout="row" align="center" justify="end" gap="2">
+      <Row justify="end" gap="2">
         {matches ? (
           <OrangeSmallNote>
             <Trans id="TKppIR" />
@@ -502,7 +495,7 @@ export function ProjectSettings({
             <Trans id="tfDRzk" />
           </span>
         </ThemedButton>
-      </Stack>
-    </Stack>
+      </Row>
+    </Column>
   );
 }

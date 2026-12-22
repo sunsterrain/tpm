@@ -1,19 +1,19 @@
-import { PendingCallDeduplication } from "./PendingCallDeduplication.jsx";
+import { dedupePendingCall } from "./PendingCallDeduplication.jsx";
 import { getAppStorage } from "../Storage.jsx";
-let text = "CLIENT_CACHE_",
-  map = new Map(),
+let CLIENT_CACHE_PREFIX = "CLIENT_CACHE_",
+  pendingCacheCalls = new Map(),
   getCachedValue = async (value2) => {
-    let value3 = await getAppStorage().get(text + value2);
+    let value3 = await getAppStorage().get(CLIENT_CACHE_PREFIX + value2);
     if (!value3) return null;
     let { expireAt, value } = value3;
     return !expireAt || expireAt < Date.now()
-      ? (await getAppStorage().del(text + value2), null)
+      ? (await getAppStorage().del(CLIENT_CACHE_PREFIX + value2), null)
       : value3;
   };
 async function purgeExpiredClientCache() {
   let appStorage = getAppStorage(),
     filtered = (await appStorage.keys()).filter((item) =>
-      item.startsWith(text),
+      item.startsWith(CLIENT_CACHE_PREFIX),
     );
   if (filtered.length === 0)
     return {
@@ -34,20 +34,20 @@ async function purgeExpiredClientCache() {
     total: filtered.length,
   };
 }
-let handleCacheKeyCacheGroup = async ({
+let setCachedValue = async ({
   cacheKey,
   cacheGroup,
   expireInSeconds,
   value,
 }) => {
   let amount = Date.now() + 1e3 * expireInSeconds;
-  await getAppStorage().set(text + cacheKey, {
+  await getAppStorage().set(CLIENT_CACHE_PREFIX + cacheKey, {
     expireAt: amount,
     value,
     cacheGroup,
   });
 };
-async function handleCacheKeyCacheGroup2({
+async function getOrCreateCachedValue({
   cacheKey,
   cacheGroup,
   expireInSeconds,
@@ -59,12 +59,12 @@ async function handleCacheKeyCacheGroup2({
   let cachedValue = await getCachedValue(cacheKey);
   return cachedValue
     ? cachedValue.value
-    : await PendingCallDeduplication({
-        pendingCalls: map,
+    : await dedupePendingCall({
+        pendingCalls: pendingCacheCalls,
         key: cacheKey,
         fn: async () => {
           let value = await fn();
-          await handleCacheKeyCacheGroup({
+          await setCachedValue({
             cacheKey,
             cacheGroup,
             expireInSeconds,
@@ -74,4 +74,4 @@ async function handleCacheKeyCacheGroup2({
         },
       });
 }
-export { handleCacheKeyCacheGroup2, purgeExpiredClientCache, getCachedValue };
+export { getOrCreateCachedValue, purgeExpiredClientCache, getCachedValue };

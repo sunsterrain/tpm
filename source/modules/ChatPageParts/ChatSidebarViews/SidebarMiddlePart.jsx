@@ -9,7 +9,7 @@ import {
   FillSecondaryfillView8,
   DataView,
 } from "../../ChatPage.jsx";
-import { uuidv4 } from "../../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { SidebarThemedIconButton } from "../../ui/SidebarIconButton.jsx";
 import { joinClassNames, asArray } from "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
@@ -25,7 +25,8 @@ import "react/jsx-runtime";
 import * as React from "react";
 import { SetFolderOpenStateSetFolderListView } from "../SetFolderOpenStateSetFolderListView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { Text } from "../../components/ui/Text.jsx";
+import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
 export function SidebarMiddlePart({
   chatsLoaded,
   K: K10,
@@ -150,14 +151,7 @@ export function SidebarMiddlePart({
                 {tr2.filter((item) => !item.parentID).length}
               </span>
             </span>
-            <Stack
-              className="jsx-7078ffb922cb3c38"
-              layout="row"
-              align="center"
-              justify="center"
-              px="2"
-              gap="2"
-            >
+            <CenteredRow className="jsx-7078ffb922cb3c38" px="2" gap="2">
               <SidebarThemedIconButton
                 onClick={(event) => {
                   let text;
@@ -300,7 +294,7 @@ export function SidebarMiddlePart({
                   </MenuItems>
                 </Transition>
               </Menu>
-            </Stack>
+            </CenteredRow>
           </div>
         )}
         {filteredChats.length === 0 && asArray(folderList4).length === 0 ? (
@@ -312,17 +306,17 @@ export function SidebarMiddlePart({
               textAlign="center"
               my="2"
             >
-              <Text as="p" className="jsx-7078ffb922cb3c38" scale="sm">
+              <Paragraph className="jsx-7078ffb922cb3c38" scale="sm">
                 <Trans id="Ev2r9A" />
-              </Text>
-              <Text as="p" className="jsx-7078ffb922cb3c38" scale="xs">
+              </Paragraph>
+              <Paragraph className="jsx-7078ffb922cb3c38" scale="xs">
                 <Trans
                   id="tSEkZI"
                   values={{
                     searchKeyword: K10,
                   }}
                 />
-              </Text>
+              </Paragraph>
             </Stack>
           ) : (
             <div
@@ -336,12 +330,12 @@ export function SidebarMiddlePart({
                 ) || "")
               }
             >
-              <Text as="p" className="jsx-7078ffb922cb3c38" scale="sm">
+              <Paragraph className="jsx-7078ffb922cb3c38" scale="sm">
                 <Trans id="nfEdoc" />
-              </Text>
-              <Text as="p" className="jsx-7078ffb922cb3c38" scale="xs">
+              </Paragraph>
+              <Paragraph className="jsx-7078ffb922cb3c38" scale="xs">
                 <Trans id="zOYG6Z" />
-              </Text>
+              </Paragraph>
             </div>
           )
         ) : null}

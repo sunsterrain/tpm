@@ -1,10 +1,10 @@
 import { IS_TYPINGMIND_MAC_APP } from "../../ChatUtilities.jsx";
 import { i18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
-import { Stack } from "../../components/ui/Stack.jsx";
+import { SplitRow } from "../../components/ui/SplitRow.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { Trans } from "@lingui/react";
-import { Button } from "../../components/ui/Button.jsx";
+import { ActionButton } from "../../components/ui/ActionButton.jsx";
 import { format } from "date-fns";
 export async function chatWorkspaceCallback5(
   { chatStoreRef, serverHostConfig },
@@ -21,26 +21,13 @@ export async function chatWorkspaceCallback5(
     });
     try {
       toast((value5) => (
-        <Stack
-          layout="row"
-          align="center"
-          justify="between"
-          gap="2"
-          className="text-red-500"
-          weight="semibold"
-        >
+        <SplitRow gap="2" className="text-red-500" weight="semibold">
           <Text scale="sm">
             <Trans id="p6dT0Z" />
           </Text>
-          <Button
+          <ActionButton
             data-element-id="export-copy-json-button"
-            variant="primary"
-            rounded="md"
-            weight="medium"
-            layout="inlineRow"
             gap="2"
-            focusRing
-            scale="sm"
             padding="compact"
             wrap="nowrap"
             onClick={() => {
@@ -50,8 +37,8 @@ export async function chatWorkspaceCallback5(
             }}
           >
             <Trans id="kjMqSj" />
-          </Button>
-        </Stack>
+          </ActionButton>
+        </SplitRow>
       ));
     } catch (error) {
       toast.error(

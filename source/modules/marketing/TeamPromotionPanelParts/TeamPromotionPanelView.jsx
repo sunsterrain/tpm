@@ -2,14 +2,15 @@ import { trustedBrandLogos } from "../TeamPromotionPanel.jsx";
 import { SpriteImage } from "../../i18n/SiteLocaleHook.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { Text } from "../../components/ui/Text.jsx";
+import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
 export function TeamPromotionPanelView() {
   return (
     <Stack as="section" position="relative" py="8" pyMd="10" overflow="hidden">
-      <Stack
+      <Column
         className="max-w-5xl"
         mx="auto"
-        layout="column"
         extraClassName="md:flex-row"
         align="center"
         gap="6"
@@ -18,8 +19,7 @@ export function TeamPromotionPanelView() {
         pxSm="6"
       >
         <div className="text-white shrink-0 text-center md:text-start">
-          <Text
-            as="p"
+          <Paragraph
             scale="xs"
             className="sm:text-sm"
             weight="medium"
@@ -31,7 +31,7 @@ export function TeamPromotionPanelView() {
                 0: <br />,
               }}
             />
-          </Text>
+          </Paragraph>
         </div>
         <Stack
           position="relative"
@@ -42,42 +42,26 @@ export function TeamPromotionPanelView() {
         >
           <div className="flex marquee-track">
             {trustedBrandLogos.map((trustedBrandLogo, index) => (
-              <Stack
-                noShrink
-                layout="row"
-                align="center"
-                justify="center"
-                px="5"
-                pxMd="8"
-                key={`a-${index}`}
-              >
+              <CenteredRow noShrink px="5" pxMd="8" key={`a-${index}`}>
                 <SpriteImage
                   src={trustedBrandLogo.src}
                   alt={trustedBrandLogo.name}
                   className="block h-7 md:h-14 aspect-[1080/470] brightness-0 invert"
                 />
-              </Stack>
+              </CenteredRow>
             ))}
             {trustedBrandLogos.map((trustedBrandLogo, index) => (
-              <Stack
-                noShrink
-                layout="row"
-                align="center"
-                justify="center"
-                px="5"
-                pxMd="8"
-                key={`b-${index}`}
-              >
+              <CenteredRow noShrink px="5" pxMd="8" key={`b-${index}`}>
                 <SpriteImage
                   src={trustedBrandLogo.src}
                   alt={trustedBrandLogo.name}
                   className="block h-7 md:h-14 aspect-[1080/470] brightness-0 invert"
                 />
-              </Stack>
+              </CenteredRow>
             ))}
           </div>
         </Stack>
-      </Stack>
+      </Column>
     </Stack>
   );
 }

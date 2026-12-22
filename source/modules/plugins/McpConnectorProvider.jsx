@@ -1,15 +1,17 @@
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import "react/jsx-runtime";
 import { i18n } from "@lingui/core";
 import { McpConnectorClient } from "./McpConnectorClient.jsx";
 import * as React from "react";
 import { createContext } from "react";
-import { LocalState } from "../LocalState.jsx";
+import { createPersistedState } from "../LocalState.jsx";
 import { v5 } from "uuid";
 import { tryParseJson } from "../ChatUtilities.jsx";
 let value = createContext(),
-  useSavedMCPConnectorDetails = LocalState("useSavedMCPConnectorDetails"),
-  useSavedMCPServersJSON = LocalState("useSavedMCPServersJSON");
+  useSavedMCPConnectorDetails = createPersistedState(
+    "useSavedMCPConnectorDetails",
+  ),
+  useSavedMCPServersJSON = createPersistedState("useSavedMCPServersJSON");
 class McpConnectorClientNotInitializedError extends Error {
   constructor(value2) {
     super(value2);
@@ -21,7 +23,7 @@ function McpConnectorProvider({ children }) {
       useSavedMCPConnectorDetails(),
     [savedMCPServersJSON, setSavedMCPServersJSON] = useSavedMCPServersJSON(""),
     [items, setItems] = React.useState([]);
-  MountEffectHook(() => {
+  useMountEffect(() => {
     _();
   });
   let callback = React.useCallback(

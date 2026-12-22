@@ -12,14 +12,16 @@ import * as React from "react";
 import "react/jsx-runtime";
 import { RedSmallBlock } from "../components/common/RedSmallBlock.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { Field } from "../components/ui/Field.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { ActionButton } from "../components/ui/ActionButton.jsx";
 import { RedSmallNote } from "../components/common/RedSmallNote.jsx";
 import { GreenSmallBlock } from "../components/common/GreenSmallBlock.jsx";
 import { TrailingLinkButton } from "../components/common/TrailingLinkButton.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { HintedField } from "../components/blocks/HintedField.jsx";
 export function SettingsAzureWhisperAdvancedButtonView() {
   let { i18n } = useLingui(),
     chatRuntimeContext = useChatRuntimeContext(),
@@ -110,7 +112,7 @@ export function SettingsAzureWhisperAdvancedButtonView() {
                 </span>
                 :
               </FieldLabel>
-              <Stack layout="row" align="center" justify="center" gap="2">
+              <CenteredRow gap="2">
                 <Field
                   data-element-id="settings-azure-whisper-endpoint-input"
                   type="text"
@@ -126,7 +128,7 @@ export function SettingsAzureWhisperAdvancedButtonView() {
                     setAzureWhisperEndpoint2(event.target.value)
                   }
                 />
-              </Stack>
+              </CenteredRow>
             </Stack>
             <Stack space="2">
               <FieldLabel weight="semibold" fixed>
@@ -135,7 +137,7 @@ export function SettingsAzureWhisperAdvancedButtonView() {
                 </span>
                 :
               </FieldLabel>
-              <Stack layout="row" align="center" justify="center" gap="2">
+              <CenteredRow gap="2">
                 <Field
                   data-element-id="settings-azure-whisper-api-key-input"
                   type="password"
@@ -151,9 +153,9 @@ export function SettingsAzureWhisperAdvancedButtonView() {
                     setAzureWhisperAPIKey2(event.target.value)
                   }
                 />
-              </Stack>
+              </CenteredRow>
             </Stack>
-            <Stack layout="row" justify="between" align="start">
+            <SplitRow align="start">
               <TextLink
                 data-element-id="settings-azure-whisper-key-guide-link"
                 target="_blank"
@@ -167,26 +169,19 @@ export function SettingsAzureWhisperAdvancedButtonView() {
               >
                 <Trans id="PI4HzG" />
               </TextLink>
-              <Button
+              <ActionButton
                 data-element-id="settings-azure-whisper-check-key-button"
                 onClick={() => callback()}
                 type="submit"
                 disabled={isDisabled}
-                variant="primary"
-                rounded="md"
-                weight="medium"
-                layout="inlineRow"
                 gap="2"
-                focusRing
-                scale="sm"
-                padding="md"
                 className="flex-shrink-0"
               >
                 <span>
                   <Trans id="hlKjs_" />
                 </span>
-              </Button>
-            </Stack>
+              </ActionButton>
+            </SplitRow>
             {state ? <RedSmallNote>{state}</RedSmallNote> : null}
             {state2 ? (
               <GreenSmallBlock>
@@ -207,40 +202,29 @@ export function SettingsAzureWhisperAdvancedButtonView() {
       </TrailingLinkButton>
       {flag && (
         <>
-          <Stack space="2" pb="2">
-            <FieldLabel weight="semibold" fixed>
-              <Trans id="FP3F7G" />
-            </FieldLabel>
-            <Field
-              data-element-id="settings-azure-whisper-prompt-input"
-              type="text"
-              placeholder={CoreI18n._({
-                id: "ZMHXQC",
-              })}
-              variant="raised"
-              scale="field"
-              rounded="md"
-              layout="none"
-              autoComplete="off"
-              value={azureWhisperPrompt2}
-              onChange={(event) => setAzureWhisperPrompt2(event.target.value)}
+          <HintedField
+            label={<Trans id="FP3F7G" />}
+            data-element-id="settings-azure-whisper-prompt-input"
+            placeholder={CoreI18n._({
+              id: "ZMHXQC",
+            })}
+            value={azureWhisperPrompt2}
+            onChange={(event) => setAzureWhisperPrompt2(event.target.value)}
+          >
+            <Trans
+              id="PyaHIt"
+              components={{
+                0: (
+                  <TextLink
+                    data-element-id="settings-azure-whisper-prompt-guide-link"
+                    href="https://platform.openai.com/docs/guides/speech-to-text/prompting"
+                    variant="link"
+                    target="_blank"
+                  />
+                ),
+              }}
             />
-            <Text as="p" scale="xs" tone="captionGray">
-              <Trans
-                id="PyaHIt"
-                components={{
-                  0: (
-                    <TextLink
-                      data-element-id="settings-azure-whisper-prompt-guide-link"
-                      href="https://platform.openai.com/docs/guides/speech-to-text/prompting"
-                      variant="link"
-                      target="_blank"
-                    />
-                  ),
-                }}
-              />
-            </Text>
-          </Stack>
+          </HintedField>
         </>
       )}
     </>

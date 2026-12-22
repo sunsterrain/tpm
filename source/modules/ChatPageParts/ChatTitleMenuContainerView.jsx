@@ -16,7 +16,7 @@ import {
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import { Text } from "../components/ui/Text.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { MenuItemButton } from "../components/ui/MenuItemButton.jsx";
 import { DividerBlock } from "../components/common/DividerBlock.jsx";
 export function ChatTitleMenuContainerView({
   chatTitle,
@@ -69,19 +69,17 @@ export function ChatTitleMenuContainerView({
           className="flex flex-col justify-center w-52 mt-1 z-50 mx-0 p-2 ring-1 ring-slate-200 dark:ring-white/[15%] [--anchor-gap:1px] dark:bg-[--main-dark-popup-color] absolute top-full rounded-xl bg-white shadow-lg focus:outline-none"
         >
           <MenuItem>
-            <Button
+            <MenuItemButton
               data-element-id="chat-title-edit-menu-item"
               onClick={() => {
                 onEditChatTitle?.();
               }}
-              variant="menu"
               mutedWhenDisabled
               slateOutline
               menuFocus
               rounded="lg"
               weight="normal"
               layout="row"
-              fullWidth
               scale="sm"
               padding="slim"
               align="start"
@@ -96,23 +94,21 @@ export function ChatTitleMenuContainerView({
               <span>
                 <Trans id="ZBdbv9" />
               </span>
-            </Button>
+            </MenuItemButton>
           </MenuItem>
           {isChatFeatureEnabled("actionButtons.share", chatFeatures) ? (
             <MenuItem>
-              <Button
+              <MenuItemButton
                 data-element-id="chat-title-share-menu-item"
                 onClick={() => {
                   onShareChat?.();
                 }}
-                variant="menu"
                 mutedWhenDisabled
                 slateOutline
                 menuFocus
                 rounded="lg"
                 weight="normal"
                 layout="row"
-                fullWidth
                 scale="sm"
                 padding="slim"
                 align="start"
@@ -127,23 +123,21 @@ export function ChatTitleMenuContainerView({
                 <span>
                   <Trans id="Z8lGw6" />
                 </span>
-              </Button>
+              </MenuItemButton>
             </MenuItem>
           ) : null}
           <MenuItem>
-            <Button
+            <MenuItemButton
               data-element-id="chat-title-export-menu-item"
               onClick={() => {
                 onExportChat?.();
               }}
-              variant="menu"
               mutedWhenDisabled
               slateOutline
               menuFocus
               rounded="lg"
               weight="normal"
               layout="row"
-              fullWidth
               scale="sm"
               padding="slim"
               align="start"
@@ -158,7 +152,7 @@ export function ChatTitleMenuContainerView({
               <span>
                 <Trans id="GS-Mus" />
               </span>
-            </Button>
+            </MenuItemButton>
           </MenuItem>
           <DividerBlock />
           <MenuItem as="div">

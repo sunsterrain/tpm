@@ -4,13 +4,12 @@ import { Base64DataUrlParser } from "../attachments/Base64DataUrlParser.jsx";
 import "../chat/ContextWindowTruncation.jsx";
 import { formatAttachmentDescription } from "../attachments/AttachmentPromptFormatter.jsx";
 import { getFileExtension } from "../attachments/FileFormatAndMimeUtilities.jsx";
-import { AttachmentTextExtractionApi as AttachmentTextExtractionApiImport } from "../attachments/AttachmentTextExtraction.jsx";
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "../ChatUtilities.jsx";
-import { UuidUtilitiesApi as UuidUtilitiesApiImport } from "../state/UuidUtilities.jsx";
-import { uuidv4 } from "../state/UuidUtilities.jsx";
+import "../attachments/AttachmentTextExtraction.jsx";
+import "../ChatUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import "../state/ApplicationConstants.jsx";
-import { PublicNetworkAddressValidationApi as PublicNetworkAddressValidationApiImport } from "../state/PublicNetworkAddressValidation.jsx";
-import { AttachmentContentBuildersApi as AttachmentContentBuildersApiImport } from "../attachments/AttachmentContentBuilders.jsx";
+import "../state/PublicNetworkAddressValidation.jsx";
+import "../attachments/AttachmentContentBuilders.jsx";
 let omitAnimatedGifImage = (value) => {
   if (!["tm_image_file", "image_url"].includes(value.type)) return null;
   let metadata = value.metadata || {},
@@ -33,8 +32,6 @@ let omitAnimatedGifImage = (value) => {
       }
     : null;
 };
-var AttachmentTextExtractionApi = AttachmentTextExtractionApiImport;
-var ChatUtilitiesApi = ChatUtilitiesApiImport;
 let _ = {
   system: ["role", "content", "name"],
   user: ["role", "content", "name"],
@@ -63,9 +60,6 @@ let chatContentPartFields = {
 };
 import "./OpenAIChatCompletionsAdapterParts/handleMessagesCacheController.jsx";
 import "./OpenAIChatCompletionsAdapterParts/handleMessagesCacheController2.jsx";
-var UuidUtilitiesApi = UuidUtilitiesApiImport;
-var PublicNetworkAddressValidationApi = PublicNetworkAddressValidationApiImport;
-var AttachmentContentBuildersApi = AttachmentContentBuildersApiImport;
 let getToolNames = (items = []) =>
   items
     .map((item) =>
@@ -252,8 +246,6 @@ function formatProviderError(value) {
 }
 import { requestOpenAICompletion } from "./OpenAIChatCompletionsAdapterParts/requestOpenAICompletion.jsx";
 export {
-  ChatUtilitiesApi,
-  AttachmentTextExtractionApi,
   omitAnimatedGifImage as g,
   mergeByName as C,
   _,
@@ -261,12 +253,9 @@ export {
   chatContentPartFields,
   resolveProviderTools as D,
   openAIChatParameterDefinitions,
-  PublicNetworkAddressValidationApi,
   formatProviderError,
   openAIChatNetworkErrorMessage,
   mergeImagesIntoContent,
-  UuidUtilitiesApi,
-  AttachmentContentBuildersApi,
 };
 export { omitAnimatedGifImage };
 export {

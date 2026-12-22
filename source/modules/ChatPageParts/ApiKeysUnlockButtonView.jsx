@@ -1,13 +1,14 @@
 import "../ChatPage.jsx";
 import { UnlockIcon } from "../icons/ReactIconsLargeSolidPack.jsx";
-import { ProviderSettingsHook } from "../providers/ProviderSettingsHook.jsx";
+import { useProviders } from "../providers/ProviderSettingsHook.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { ActionButton } from "../components/ui/ActionButton.jsx";
 export function ApiKeysUnlockButtonView({ setOpenDecrypt }) {
   let decryptPassword = useChatRuntimeContext().decryptPassword,
-    { providers, getProviderSettingsByID } = ProviderSettingsHook();
+    { providers, getProviderSettingsByID } = useProviders();
   return (decryptPassword && decryptPassword.length
     ? 0
     : providers
@@ -26,14 +27,11 @@ export function ApiKeysUnlockButtonView({ setOpenDecrypt }) {
         .filter(
           (item) => typeof item == "string" && item.startsWith("encrypted-"),
         ).length) > 0 ? (
-    <Stack
+    <CenteredRow
       className="bg-red-900 text-white"
       padding="2"
       textSize="xs"
       weight="medium"
-      layout="row"
-      align="center"
-      justify="center"
       gap="2"
       extraClassName="border-white/20"
       borderTop
@@ -41,17 +39,12 @@ export function ApiKeysUnlockButtonView({ setOpenDecrypt }) {
       <Stack textAlign="start">
         <Trans id="HXdJo7" />
       </Stack>
-      <Button
+      <ActionButton
         data-element-id="api-keys-unlock-button"
         onClick={() => {
           setOpenDecrypt(true);
         }}
-        variant="primary"
-        rounded="md"
-        weight="medium"
-        layout="inlineRow"
         gap="2"
-        focusRing
         transition="colors"
         scale="xs"
         padding="mini"
@@ -62,7 +55,7 @@ export function ApiKeysUnlockButtonView({ setOpenDecrypt }) {
         <span>
           <Trans id="tUYydg" />
         </span>
-      </Button>
-    </Stack>
+      </ActionButton>
+    </CenteredRow>
   ) : null;
 }

@@ -1,8 +1,8 @@
 import * as React from "react";
-import { Stack } from "../../components/ui/Stack.jsx";
+import { Row } from "../../components/ui/Row.jsx";
 import { joinClassNames } from "../../ChatUtilities.jsx";
-import { Button } from "../../components/ui/Button.jsx";
-import { items3 } from "../data/items3.jsx";
+import { IconButton } from "../../components/ui/IconButton.jsx";
+import { CHAT_LAYOUT_OPTIONS } from "../data/items3.jsx";
 export function LayoutSwitcherOptionButtonView({
   onLayoutChange,
   defaultLayout = "list",
@@ -10,17 +10,17 @@ export function LayoutSwitcherOptionButtonView({
 }) {
   let [state, setState] = React.useState(defaultLayout);
   return (
-    <Stack
-      layout="row"
+    <Row
       gap="1"
       fitWidth
       className={joinClassNames(
         "sm:justify-center transition-colors",
         className,
       )}
+      align="none"
     >
-      {items3.map((item) => (
-        <Button
+      {CHAT_LAYOUT_OPTIONS.map((item) => (
+        <IconButton
           data-element-id="layout-switcher-option-button"
           data-element-key={item.id}
           onClick={() => {
@@ -40,8 +40,8 @@ export function LayoutSwitcherOptionButtonView({
           key={item.id}
         >
           <item.icon className="h-4 w-4 shrink-0" />
-        </Button>
+        </IconButton>
       ))}
-    </Stack>
+    </Row>
   );
 }

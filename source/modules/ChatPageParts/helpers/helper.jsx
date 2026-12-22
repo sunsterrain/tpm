@@ -1,5 +1,5 @@
 export let CHANGELOG_URL = "https://feedback.typingmind.com/changelog/";
-let callback4 = (url) => {
+let safeChangelogUrl = (url) => {
   try {
     let uRL = new URL(url);
     if (
@@ -10,9 +10,9 @@ let callback4 = (url) => {
   } catch {}
   return CHANGELOG_URL;
 };
-let callback5 = (value) =>
+let keepStrings = (value) =>
   Array.isArray(value) ? value.filter((item) => typeof item == "string") : [];
-export let callback6 = async (url) => {
+let fetchChangelogFeed = async (url) => {
   let response = await fetch(url, {
     signal: AbortSignal.timeout(15e3),
   });
@@ -22,14 +22,14 @@ export let callback6 = async (url) => {
   let sorted = data.items
     .filter((item) => typeof item?.title == "string" && item.title.trim())
     .map((item) => {
-      let sliced = callback5(item.tags).slice(0, 2),
-        sliced2 = callback5(item._typingmind?.tag_labels).slice(0, 2),
+      let sliced = keepStrings(item.tags).slice(0, 2),
+        sliced2 = keepStrings(item._typingmind?.tag_labels).slice(0, 2),
         matches = sliced2.length === sliced.length;
       return {
         id: item.id || item.url || item.title,
         title: item.title,
         summary: typeof item.summary == "string" ? item.summary : "",
-        url: callback4(item.url),
+        url: safeChangelogUrl(item.url),
         publishedAt: Date.parse(item.date_published) || 0,
         tags: sliced,
         tagLabels: matches ? sliced2 : sliced,
@@ -37,12 +37,13 @@ export let callback6 = async (url) => {
     })
     .sort((left, right) => right.publishedAt - left.publishedAt);
   return {
-    homeURL: callback4(data.home_page_url),
+    homeURL: safeChangelogUrl(data.home_page_url),
     updates: sorted,
   };
 };
+export { fetchChangelogFeed };
 export let helper = async (url) => {
-  let callback6Result = await callback6(url);
+  let callback6Result = await fetchChangelogFeed(url);
   if (!callback6Result.updates.length) throw Error("Empty changelog feed");
   return callback6Result;
 };

@@ -1,8 +1,7 @@
-import {
-  ProviderCatalogApiBinding2,
-  UuidUtilitiesApiBinding2,
-} from "../../ModelResponse.jsx";
+import "../../ModelResponse.jsx";
 import { BLOCK_SOURCE } from "../../ChatStorage.jsx";
+import { CUSTOM_PROVIDER } from "../../ProviderCatalog.jsx";
+import { v4 as uuidv4 } from "uuid";
 export async function processMessageResult(
   value,
   { inlineCharacterInfo, functionNamePluginMap, modelInfo, characterID },
@@ -20,10 +19,10 @@ export async function processMessageResult(
   let result = {
     ...value.response,
     model: modelInfo?.id,
-    provider: modelInfo?.providerID || ProviderCatalogApiBinding2.T.id,
+    provider: modelInfo?.providerID || CUSTOM_PROVIDER.id,
     inlineCharacterInfo,
     createdAt: new Date(),
-    uuid: (0, UuidUtilitiesApiBinding2.f)(),
+    uuid: uuidv4(),
     ...(value.response.tool_calls
       ? {
           tool_calls: (value.response.tool_calls || []).map((item) => ({

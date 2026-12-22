@@ -2,7 +2,7 @@ import { k, readResponseUserMessage } from "../SkillArchiveUtilities.jsx";
 import { resolveApiOrigin } from "../../ChatUtilities.jsx";
 import JsCookieJsCookie from "js-cookie";
 import { i18n } from "@lingui/core";
-export const handleUrls = async ({ urls }) => {
+const fetchSkillsFromGithub = async ({ urls }) => {
   let fetchResult,
     list = Array.isArray(urls) ? urls : [urls];
   if (list.length === 0) throw Error("At least one GitHub URL is required.");
@@ -57,3 +57,4 @@ export const handleUrls = async ({ urls }) => {
     );
   return await fetchResult.blob();
 };
+export { fetchSkillsFromGithub };

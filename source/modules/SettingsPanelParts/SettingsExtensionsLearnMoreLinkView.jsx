@@ -5,9 +5,12 @@ import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { OrangeNote } from "../components/common/OrangeNote.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { ActionButton } from "../components/ui/ActionButton.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
+import { ErrorMessage } from "../components/ui/ErrorMessage.jsx";
 export function SettingsExtensionsLearnMoreLinkView() {
   let [extensionURLs, setExtensionURLs] = useExtensionURLs([]),
     [value, setValue] = React.useState(""),
@@ -31,7 +34,7 @@ export function SettingsExtensionsLearnMoreLinkView() {
       <OrangeNote>
         <Trans id="2T68PV" />
       </OrangeNote>
-      <Stack layout="row" align="stretch" justify="center" gap="2" my="2">
+      <Row align="stretch" justify="center" gap="2" my="2">
         <input
           data-element-id="settings-extensions-url-input"
           type="text"
@@ -42,7 +45,7 @@ export function SettingsExtensionsLearnMoreLinkView() {
           })}
           className="w-full px-3 py-2 border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm dark:bg-zinc-700  disabled:text-gray-500 w-full"
         />
-        <Button
+        <ActionButton
           data-element-id="settings-extensions-install-button"
           onClick={function () {
             let value2;
@@ -91,13 +94,7 @@ export function SettingsExtensionsLearnMoreLinkView() {
               document.head.appendChild(value2);
             }
           }}
-          variant="primary"
-          rounded="md"
-          weight="medium"
-          layout="inlineRow"
           gap="2"
-          focusRing
-          scale="sm"
           padding="compact"
           disabled={isDisabled}
         >
@@ -105,14 +102,13 @@ export function SettingsExtensionsLearnMoreLinkView() {
           <span>
             <Trans id="TKQ7K-" />
           </span>
-        </Button>
-      </Stack>
+        </ActionButton>
+      </Row>
       {flag ? (
         <OrangeNote>
           <Trans id="ZbQrfp" />{" "}
-          <Button
+          <LinkButton
             data-element-id="settings-extensions-restart-button"
-            variant="link"
             weight="semibold"
             scale="xs"
             onClick={() => {
@@ -120,17 +116,17 @@ export function SettingsExtensionsLearnMoreLinkView() {
             }}
           >
             <Trans id="u6QeR6" />
-          </Button>
+          </LinkButton>
         </OrangeNote>
       ) : null}
       {text && (
-        <Text as="p" tone="error" scale="xs" mt="2">
+        <ErrorMessage scale="xs" mt="2">
           {text}
-        </Text>
+        </ErrorMessage>
       )}
       <Stack my="2">
         {extensionURLs.map((extensionURL, index) => (
-          <Stack
+          <CenteredRow
             data-element-id="settings-extensions-item"
             data-element-key={extensionURL}
             mt="1"
@@ -138,9 +134,6 @@ export function SettingsExtensionsLearnMoreLinkView() {
             padding="2"
             className="bg-gray-100 dark:bg-zinc-800"
             rounded="md"
-            layout="row"
-            align="center"
-            justify="center"
             gap="2"
             key={extensionURL}
           >
@@ -159,7 +152,7 @@ export function SettingsExtensionsLearnMoreLinkView() {
             >
               <Trans id="fo0VXg" />
             </ConfirmationButton>
-          </Stack>
+          </CenteredRow>
         ))}
       </Stack>
     </div>

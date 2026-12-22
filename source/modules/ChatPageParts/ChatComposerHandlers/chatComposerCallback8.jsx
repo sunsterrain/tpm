@@ -1,4 +1,4 @@
-import { uuidv4 } from "../../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { handleMessagesMessageUUID } from "../../ChatPage.jsx";
 export function chatComposerCallback8(
   {

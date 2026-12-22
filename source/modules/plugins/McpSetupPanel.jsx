@@ -7,15 +7,14 @@ import { useLingui } from "@lingui/react";
 import "../icons/LoadingSpinner.jsx";
 import * as React from "react";
 import "../ui/ThemedButton.jsx";
-import { PrefixedSelectApi as PrefixedSelectApiImport } from "../ui/PrefixedSelect.jsx";
+import "../ui/PrefixedSelect.jsx";
 import "../ui/StyledTextInput.jsx";
 import "../icons/CheckIcon.jsx";
-import { LocalState } from "../LocalState.jsx";
+import { createPersistedState } from "../LocalState.jsx";
 import "../ui/CopyContentButton.jsx";
 import { DateTimeFormatting } from "../i18n/DateTimeFormatting.jsx";
 import { useMcpConnector } from "./McpConnectorProvider.jsx";
-PrefixedSelectApiImport;
-let useLastConnectorChecked = LocalState("useLastConnectorChecked");
+let useLastConnectorChecked = createPersistedState("useLastConnectorChecked");
 let items = [50880, 50881];
 let items2 = ["http", "https"];
 let handleConnectorURLAuthToken = ({ connectorURL, authToken }) => {

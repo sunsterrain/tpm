@@ -1,30 +1,26 @@
 import { useLingui } from "@lingui/react";
-import { UuidUtilitiesApi as UuidUtilitiesApiImport } from "../state/UuidUtilities.jsx";
-import { uuidv4 } from "../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import BuiltInPluginCatalog from "../data/BuiltInPluginCatalog.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import { InstalledPluginsHook } from "../plugins/InstalledPluginsHook.jsx";
+import { useInstalledPlugins } from "../plugins/InstalledPluginsHook.jsx";
 import * as React from "react";
-import { LocalState } from "../LocalState.jsx";
+import { createPersistedState } from "../LocalState.jsx";
 import { useMcpConnector } from "../plugins/McpConnectorProvider.jsx";
 import { saveBlob } from "../ChatStorage.jsx";
-import { loadJSZip } from "../ChatUtilities.jsx";
-import { ChatUtilitiesSection1 as ChatUtilitiesSection1Import } from "../ChatUtilities.jsx";
 import {
+  loadJSZip,
   getMimeTypeForPath,
   parseSkillFrontmatter,
   validateSkillFrontmatter,
   buildSkillCatalogueEntry,
   isSkillPlugin,
+  getProviderTools,
+  mapServerPlugins,
 } from "../ChatUtilities.jsx";
 import "js-cookie";
 import "@lingui/core";
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "../ChatUtilities.jsx";
-import { getProviderTools, mapServerPlugins } from "../ChatUtilities.jsx";
-import { ToolboxSection6 as ToolboxSection6Import } from "../Toolbox.jsx";
-import { UserMcpConnectionsHook } from "../plugins/UserMcpConnectionsHook.jsx";
-var UuidUtilitiesApi = UuidUtilitiesApiImport;
-var ChatUtilitiesSection1 = ChatUtilitiesSection1Import;
+import { TOOLBOX_PLUGIN } from "../Toolbox.jsx";
+import { useUserMcpConnections } from "../plugins/UserMcpConnectionsHook.jsx";
 let indexResourcesFromZipBlob = async (value) => {
   if (!value || typeof value.arrayBuffer != "function")
     throw Error("indexResourcesFromZipBlob: expected a Blob.");
@@ -107,7 +103,7 @@ let applyManifestOverrides = (value, value2) => {
       }
     : value;
 };
-let handleFile = async ({ file }) => {
+let readSkillMarkdownFile = async ({ file }) => {
   if (!file || typeof file.text != "function")
     throw Error("Please select a SKILL.md file.");
   let text = await file.text(),
@@ -126,14 +122,13 @@ let handleFile = async ({ file }) => {
     repackagedBlob: null,
   };
 };
-import { handleFile2 } from "./SkillArchiveUtilitiesParts/handleFile2.jsx";
-var ChatUtilitiesApi = ChatUtilitiesApiImport;
+import { readSkillArchive } from "./SkillArchiveUtilitiesParts/handleFile2.jsx";
 let SIGN_IN_REQUIRED_CODE = "sign_in_required";
 let readResponseUserMessage = async (value, value2) => {
   let value3 = await value.json().catch(() => ({}));
   return value3?.userMessage || value2;
 };
-import { handleUrls } from "./SkillArchiveUtilitiesParts/handleUrls.jsx";
+import { fetchSkillsFromGithub } from "./SkillArchiveUtilitiesParts/handleUrls.jsx";
 let saveBlobAndGetID = async (value) => {
   let uuidv4Result = uuidv4();
   await saveBlob({
@@ -143,12 +138,11 @@ let saveBlobAndGetID = async (value) => {
   return uuidv4Result;
 };
 import "./SkillArchiveUtilitiesParts/handleMetadataSourceUUID.jsx";
-import { handleMetadataSourceUUID2 } from "./SkillArchiveUtilitiesParts/handleMetadataSourceUUID2.jsx";
+import { installSkill } from "./SkillArchiveUtilitiesParts/handleMetadataSourceUUID2.jsx";
 import { handleItems } from "./SkillArchiveUtilitiesParts/handleItems.jsx";
-var ToolboxSection6 = ToolboxSection6Import;
-let useEnabledPluginsMap = LocalState("useEnabledPluginsMap");
-let useUserPluginSettings = LocalState("useUserPluginSettings");
-let useActivatePlugins = LocalState("useActivatePlugins");
+let useEnabledPluginsMap = createPersistedState("useEnabledPluginsMap");
+let useUserPluginSettings = createPersistedState("useUserPluginSettings");
+let useActivatePlugins = createPersistedState("useActivatePlugins");
 let items4 = [];
 let options = {
   generate_image_grok: {
@@ -161,15 +155,13 @@ let options = {
     id: "Il86MG",
   },
 };
-const SkillArchiveUtilities = ({ preloadedInstalledPlugins = null } = {}) => {
+const useAvailablePlugins = ({ preloadedInstalledPlugins = null } = {}) => {
   let { i18n } = useLingui(),
     chatRuntimeContext = useChatRuntimeContext(),
     isMissing = !!chatRuntimeContext?.serverHostConfig?.managed,
-    [value] = UserMcpConnectionsHook(),
+    [value] = useUserMcpConnections(),
     [enabledPluginsMap, setEnabledPluginsMap] = useEnabledPluginsMap({}),
-    [value2, callback, value3] = InstalledPluginsHook(
-      preloadedInstalledPlugins,
-    ),
+    [value2, callback, value3] = useInstalledPlugins(preloadedInstalledPlugins),
     [activatePlugins, setActivatePlugins] = useActivatePlugins(true),
     [userPluginSettings, setUserPluginSettings] = useUserPluginSettings({}),
     { mcpAsPlugins } = useMcpConnector(),
@@ -201,7 +193,7 @@ const SkillArchiveUtilities = ({ preloadedInstalledPlugins = null } = {}) => {
           ...mapServerPlugins(value),
           ...(mcpAsPlugins || []),
           ...items,
-          ...(!isMissing ? [ToolboxSection6.f] : []),
+          ...(!isMissing ? [TOOLBOX_PLUGIN] : []),
           ...(value2 || []),
         ].map((item) => {
           let option = options[item.id],
@@ -304,18 +296,15 @@ const SkillArchiveUtilities = ({ preloadedInstalledPlugins = null } = {}) => {
   };
 };
 export {
-  ChatUtilitiesSection1,
   readSkillZip,
   readSkillManifest,
   applyManifestOverrides,
-  ChatUtilitiesApi,
   SIGN_IN_REQUIRED_CODE as k,
   readResponseUserMessage,
-  UuidUtilitiesApi,
   indexResourcesFromZipBlob,
   saveBlobAndGetID,
 };
-export { handleFile2, handleFile };
-export { SIGN_IN_REQUIRED_CODE, handleUrls };
-export { handleMetadataSourceUUID2 };
-export { SkillArchiveUtilities };
+export { readSkillArchive as handleFile2, readSkillMarkdownFile };
+export { SIGN_IN_REQUIRED_CODE, fetchSkillsFromGithub as handleUrls };
+export { installSkill as handleMetadataSourceUUID2 };
+export { useAvailablePlugins };

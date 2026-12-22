@@ -1,6 +1,6 @@
 import { SparkleHexagonIcon } from "../icons/SparkleHexagonIcon.jsx";
 import { ModelContextProtocolIcon } from "../icons/ModelContextProtocolIcon.jsx";
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import { PluginsManagerStoreTab } from "./PluginManagerViews/PluginsManagerStoreTab.jsx";
 import { PluginsManagerBackButton } from "./PluginManagerViews/PluginsManagerBackButton.jsx";
 import {
@@ -10,22 +10,24 @@ import {
 } from "../Plugins.jsx";
 import { SkillArchiveUploader } from "../agents/SkillArchiveUploader.jsx";
 import { AppsIcon } from "../icons/ProhibitedAndGridIcons.jsx";
-import { SIGN_IN_REQUIRED_CODE } from "../agents/SkillArchiveUtilities.jsx";
+import {
+  SIGN_IN_REQUIRED_CODE,
+  useAvailablePlugins,
+} from "../agents/SkillArchiveUtilities.jsx";
 import BuiltInPluginCatalog from "../data/BuiltInPluginCatalog.jsx";
 import {
   deleteSkillPluginBlobs,
   deleteSkillPluginBlobsForPlugins,
 } from "../ModelResponse.jsx";
-import { PLUGIN_TYPE_SKILL } from "../ChatUtilities.jsx";
 import {
+  PLUGIN_TYPE_SKILL,
   filterByTitleOrDescription,
   isWideViewport,
 } from "../ChatUtilities.jsx";
-import { SkillArchiveUtilities } from "../agents/SkillArchiveUtilities.jsx";
 import { useSession } from "../Session.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import { InstalledPluginsHook } from "../plugins/InstalledPluginsHook.jsx";
-import { UserMcpConnectionsHook } from "../plugins/UserMcpConnectionsHook.jsx";
+import { useInstalledPlugins } from "../plugins/InstalledPluginsHook.jsx";
+import { useUserMcpConnections } from "../plugins/UserMcpConnectionsHook.jsx";
 import { toast } from "react-hot-toast";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
@@ -36,7 +38,7 @@ import "./PluginsStoreSelectMultipleButtonView.jsx";
 import "./SkillsStoreSelectMultipleButtonView.jsx";
 import "./McpStore.jsx";
 import "./PluginEditor.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export function PluginManager({
   onShare,
@@ -46,8 +48,8 @@ export function PluginManager({
   onImportPlugin,
   onLoginCloudSync,
 }) {
-  let [items, callback] = UserMcpConnectionsHook(),
-    [value, callback2] = InstalledPluginsHook(null),
+  let [items, callback] = useUserMcpConnections(),
+    [value, callback2] = useInstalledPlugins(null),
     [enabledPluginsMap, setEnabledPluginsMap] = useEnabledPluginsMap({}),
     [selectedUUID, setSelectedUUID] = React.useState(null),
     [isEditMode, setIsEditMode] = React.useState(false),
@@ -56,7 +58,7 @@ export function PluginManager({
     chatRuntimeContext = useChatRuntimeContext(),
     { chatFeatures } = chatRuntimeContext.serverHostConfig || {},
     { scheduleSync } = useSession(),
-    { allPlugins, installBuiltInPlugins } = SkillArchiveUtilities(),
+    { allPlugins, installBuiltInPlugins } = useAvailablePlugins(),
     managed =
       chatRuntimeContext?.serverHostConfig?.managed &&
       !chatRuntimeContext?.serverHostConfig?.allowUserAPIKey,
@@ -123,7 +125,7 @@ export function PluginManager({
         behavior: "smooth",
       });
   }, [selectedUUID]);
-  MountEffectHook(() => {
+  useMountEffect(() => {
     isWideViewport() && showPluginsStore && setSelectedUUID("STORE");
   });
   let helper = async () => {
@@ -221,7 +223,7 @@ export function PluginManager({
               : toast.error(userMessage);
           let value7 = loadingToastID || "skill-install-sign-in-required";
           toast.error(
-            <Stack layout="column" align="start" gap="3">
+            <Column align="start" gap="3">
               <div>{userMessage}</div>
               <Button
                 data-element-id="plugins-manager-skill-sign-in-button"
@@ -239,7 +241,7 @@ export function PluginManager({
               >
                 <Trans id="ODLze2" />
               </Button>
-            </Stack>,
+            </Column>,
             {
               id: value7,
               duration: 1e4,
@@ -366,8 +368,7 @@ export function PluginManager({
       },
     ];
   return (
-    <Stack
-      layout="column"
+    <Column
       align="start"
       justify="start"
       gap="6"
@@ -438,6 +439,6 @@ export function PluginManager({
         setOpen={setIsOpen}
         onInstalled={(event) => setSelectedUUID(event.uuid)}
       />
-    </Stack>
+    </Column>
   );
 }

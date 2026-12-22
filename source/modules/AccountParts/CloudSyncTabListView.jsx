@@ -1,4 +1,3 @@
-import { ChevronLeftIcon } from "../icons/ChevronLeftIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
 import { JoinClassNames } from "../ui/JoinClassNames.jsx";
@@ -22,11 +21,15 @@ import { SettingsReferralLinkInputView } from "./SettingsReferralLinkInputView.j
 import { SharedLinks } from "./SharedLinks.jsx";
 import { CloudFiles } from "./CloudFiles.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { RedBlock } from "../components/common/RedBlock.jsx";
 import { YellowNoticeColumn } from "../components/common/YellowNoticeColumn.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { SmallSlateCaption } from "../components/common/SmallSlateCaption.jsx";
+import { BackButton } from "../components/blocks/BackButton.jsx";
 export function CloudSyncTabListView({
   licensePayload,
   allowCloudSubscription,
@@ -149,15 +152,15 @@ export function CloudSyncTabListView({
         <div>
           {text === "MAIN" ? (
             <Stack gap="4" layout="column">
-              <Text
-                as="h3"
+              <Heading
+                level={3}
                 className="md:block"
                 hidden
                 scale="xl"
                 weight="bold"
               >
                 <Trans id="UbVRmW" />
-              </Text>
+              </Heading>
               {managed ? null : (
                 <TabBar
                   data-element-id="cloud-sync-tab-list"
@@ -180,7 +183,7 @@ export function CloudSyncTabListView({
                         "border border-yellow-400 dark:border-yellow-400/60 bg-yellow-50 dark:bg-yellow-900/30 p-4 rounded-xl",
                       )}
                     >
-                      <Stack layout="row" align="start" gap="3">
+                      <Row align="start" gap="3">
                         <WarningTriangleIcon
                           className="h-5 w-5 text-yellow-500 shrink-0"
                           aria-hidden="true"
@@ -212,7 +215,7 @@ export function CloudSyncTabListView({
                               disabled={loading || flag}
                             />
                           </Stack>
-                          <Stack layout="row" align="center" gap="2">
+                          <Row gap="2">
                             <Button
                               data-element-id="cloud-sync-clear-all-confirm-button"
                               type="button"
@@ -271,9 +274,9 @@ export function CloudSyncTabListView({
                             >
                               <Trans id="dEgA5A" />
                             </Button>
-                          </Stack>
+                          </Row>
                         </YellowNoticeColumn>
-                      </Stack>
+                      </Row>
                     </div>
                   ) : null}
                   <CloudSyncSettings
@@ -312,42 +315,33 @@ export function CloudSyncTabListView({
             />
           ) : text === resourceTypes.KB ? (
             <Stack space="4">
-              <Stack layout="column" gapY="4">
-                <Button
+              <Column gapY="4">
+                <BackButton
                   data-element-id="cloud-sync-kb-back-button"
                   onClick={() => {
                     setText("MAIN");
                   }}
-                  variant="linkHover"
-                  weight="medium"
-                  layout="row"
-                  gap="2"
-                  scale="sm"
-                  className="dark:hover:text-blue-400"
                 >
-                  <ChevronLeftIcon className="w-3.5 h-3.5 shrink-0" />
                   <Trans id="h4ON-K" />
-                </Button>
-                <Text as="h3" scale="xl" weight="bold">
+                </BackButton>
+                <Heading level={3} scale="xl" weight="bold">
                   <Trans id="yWH3P0" />
-                </Text>
-              </Stack>
-              <Stack
-                layout="column"
+                </Heading>
+              </Column>
+              <Column
                 gap="4"
                 padding="4"
                 className="bg-slate-50 dark:bg-white/5"
                 rounded="xl"
               >
-                <Stack layout="row" className="flex-row" align="center" gap="2">
-                  <Text
-                    as="p"
+                <Row className="flex-row" gap="2">
+                  <Paragraph
                     className="leading-none"
                     scale="base"
                     weight="medium"
                   >
                     <Trans id="7FaY4u" />
-                  </Text>
+                  </Paragraph>
                   <span className="flex-row gap-2 items-center text-slate-600 dark:text-slate-300">
                     <span>
                       {LocalizedFileSizeFormatter(
@@ -367,7 +361,7 @@ export function CloudSyncTabListView({
                       />
                     ) : null}
                   </span>
-                </Stack>
+                </Row>
                 <Stack space="3">
                   <div className="text-sm text-slate-600 dark:text-slate-300o">
                     <Trans id="9PQi_F" />
@@ -396,7 +390,7 @@ export function CloudSyncTabListView({
                     </Button>
                   </div>
                 </Stack>
-              </Stack>
+              </Column>
             </Stack>
           ) : text === "RECENTLY_DELETED" ? (
             <CloudFiles
@@ -422,9 +416,9 @@ export function CloudSyncTabListView({
             </Stack>
           ) : (
             <Stack layout="column" gap="4">
-              <Text as="h3" scale="xl" weight="bold">
+              <Heading level={3} scale="xl" weight="bold">
                 <Trans id="UbVRmW" />
-              </Text>
+              </Heading>
               <div className="max-w-sm mx-auto">
                 <CloudLoginForm
                   allowChangeEmail={allowChangeEmail}

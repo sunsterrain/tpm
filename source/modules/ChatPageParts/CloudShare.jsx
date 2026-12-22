@@ -2,12 +2,14 @@ import { ObjectPathPatcher } from "../ui/ObjectPathPatcher.jsx";
 import * as React from "react";
 import { messageFWsBTs7 } from "../ChatPage.jsx";
 import { ShareOutlineIcon } from "../icons/ReactIconsMediumPack.jsx";
-import { getBlobAsDataURL } from "../ChatStorage.jsx";
-import { collectLocalBlobAttachments } from "../ChatStorage.jsx";
+import {
+  getBlobAsDataURL,
+  collectLocalBlobAttachments,
+  getPluginFunctions,
+} from "../ChatStorage.jsx";
 import { collectReferencedAttachmentIds } from "../chat/AttachmentReferenceResolver.jsx";
-import { getPluginFunctions } from "../ChatStorage.jsx";
 import { getApiOrigin, cloneValue, md5Hash } from "../ChatUtilities.jsx";
-import { SkillArchiveUtilities } from "../agents/SkillArchiveUtilities.jsx";
+import { useAvailablePlugins } from "../agents/SkillArchiveUtilities.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import JsCookieJsCookie from "js-cookie";
@@ -17,9 +19,13 @@ import { handleMessagesIsHiddenToolCall } from "./handleMessagesIsHiddenToolCall
 import pick from "lodash/pick";
 import stableStringify from "fast-json-stable-stringify";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
+import { ActionButton } from "../components/ui/ActionButton.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { Field } from "../components/ui/Field.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 export function CloudShare({
   chatData,
@@ -34,7 +40,7 @@ export function CloudShare({
     [isChecked, setIsChecked] = React.useState(false),
     chatRuntimeContext = useChatRuntimeContext(),
     { i18n } = useLingui(),
-    { allPlugins } = SkillArchiveUtilities(),
+    { allPlugins } = useAvailablePlugins(),
     handleClick = async () => {
       setFlag3(true);
       setState2("");
@@ -164,10 +170,9 @@ export function CloudShare({
                 id="V5qHtW"
                 components={{
                   0: (
-                    <Button
+                    <LinkButton
                       data-element-id="cloud-share-manage-links-button"
                       onClick={onOpenManageSharedLinks}
-                      variant="link"
                       weight="semibold"
                       layout="inlineCenter"
                       gap="1"
@@ -182,7 +187,7 @@ export function CloudShare({
             </Stack>
           )}
           <Stack my="4">
-            <Stack layout="row" align="center" justify="between">
+            <SplitRow>
               <Stack textSize="sm" weight="semibold" my="2">
                 <Trans id="uYL3GC" />
               </Stack>
@@ -193,7 +198,7 @@ export function CloudShare({
                     })
                   : ""}
               </div>
-            </Stack>
+            </SplitRow>
             <Field
               data-element-id="cloud-share-share-link-input"
               onClick={() => {
@@ -209,7 +214,7 @@ export function CloudShare({
             />
           </Stack>
           <Stack my="4">
-            <Stack layout="row" align="center" justify="between">
+            <SplitRow>
               <Stack
                 textSize="sm"
                 weight="semibold"
@@ -225,7 +230,7 @@ export function CloudShare({
                     })
                   : ""}
               </div>
-            </Stack>
+            </SplitRow>
             <Field
               data-element-id="cloud-share-delete-link-input"
               onClick={() => {
@@ -243,7 +248,7 @@ export function CloudShare({
         </div>
       ) : (
         <div>
-          <Text as="p" my="2" scale="lg">
+          <Paragraph my="2" scale="lg">
             <b>
               <Trans
                 id="iUoYrq"
@@ -252,7 +257,7 @@ export function CloudShare({
                 }}
               />
             </b>
-          </Text>
+          </Paragraph>
           <ul className="list-disc ps-4">
             <Stack as="li" my="2">
               <Trans
@@ -298,7 +303,7 @@ export function CloudShare({
               {state2}
             </Stack>
           )}
-          <Stack layout="row" align="center" justify="center">
+          <CenteredRow>
             <FieldLabel layout="rowStart" gap="2">
               <input
                 data-element-id="cloud-share-understand-checkbox"
@@ -310,26 +315,19 @@ export function CloudShare({
                 <Trans id="ow9Olb" />
               </span>
             </FieldLabel>
-          </Stack>
+          </CenteredRow>
           <Stack my="4" textAlign="center">
-            <Button
+            <ActionButton
               data-element-id="cloud-share-create-button"
               disabled={flag3 || !isChecked}
               onClick={handleClick}
-              variant="primary"
-              rounded="md"
-              weight="medium"
-              layout="inlineRow"
               gap="space1"
-              focusRing
-              scale="sm"
-              padding="md"
             >
               <ShareOutlineIcon className="w-4 h-4" />
               <span>
                 <Trans id="QxxWAu" />
               </span>
-            </Button>
+            </ActionButton>
           </Stack>
         </div>
       )}

@@ -111,7 +111,7 @@ function SkillInstallationDialogView({ children }) {
 function SkillUrlInput({ url, setUrl, disabled }) {
   let { _: _ } = useLingui();
   return (
-    <Stack layout="column" gap="1.5">
+    <Column gap="1.5">
       <FieldLabel
         htmlFor="add-skill-github-url"
         scale="sm"
@@ -134,7 +134,7 @@ function SkillUrlInput({ url, setUrl, disabled }) {
         autoComplete="off"
         autoFocus={true}
       />
-      <Text as="p" scale="xs" tone="soft">
+      <Paragraph scale="xs" tone="soft">
         <Trans
           id="6KNVO8"
           components={{
@@ -142,16 +142,22 @@ function SkillUrlInput({ url, setUrl, disabled }) {
             1: <code />,
           }}
         />
-      </Text>
-    </Stack>
+      </Paragraph>
+    </Column>
   );
 }
 import { SkillsSourceLinkView } from "./SkillInstallationDialogParts/SkillsSourceLinkView.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
+import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { GreenCard } from "../components/common/GreenCard.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { StrokePath } from "../components/ui/StrokePath.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 function SkillPreview({ preview }) {
@@ -162,9 +168,7 @@ function SkillPreview({ preview }) {
       : repackagedBlob?.size;
   return (
     <GreenCard>
-      <Stack
-        layout="row"
-        align="center"
+      <Row
         gap="1.5"
         textSize="xs"
         weight="semibold"
@@ -173,11 +177,11 @@ function SkillPreview({ preview }) {
       >
         <SidebarIconButton className="w-4 h-4" />
         <Trans id="33bEjA" />
-      </Stack>
-      <Stack layout="row" gap="3">
+      </Row>
+      <Row gap="3" align="none">
         <SparkleHexagonIcon className="w-9 h-9 shrink-0 text-slate-600 dark:text-slate-300 mt-0.5" />
         <Stack minZero grow space="1.5">
-          <Stack layout="row" className="items-baseline" gap="2" wrapItems>
+          <Row className="items-baseline" gap="2" wrapItems align="none">
             <Text weight="semibold" tone="strong" truncate>
               {catalogueEntry.title}
             </Text>
@@ -186,18 +190,18 @@ function SkillPreview({ preview }) {
                 {skill.name}
               </Text>
             ) : null}
-          </Stack>
+          </Row>
           {skill.description ? (
             <p className="text-sm text-slate-700 dark:text-slate-300 break-words">
               {skill.description}
             </p>
           ) : null}
           {size ? (
-            <Stack layout="wrap" gap="1.5" pt="1">
+            <WrappingRow gap="1.5" pt="1">
               <SkillInstallationDialogView>
                 <Trans id="7zcrGU" /> {formatBytes(size)}
               </SkillInstallationDialogView>
-            </Stack>
+            </WrappingRow>
           ) : null}
           {skill.sourceURL ? (
             <Stack pt="0.5" textSize="xs">
@@ -205,7 +209,7 @@ function SkillPreview({ preview }) {
             </Stack>
           ) : null}
         </Stack>
-      </Stack>
+      </Row>
     </GreenCard>
   );
 }
@@ -228,7 +232,7 @@ function SkillPreviewList({
     value2 = filtered.every((item) => !selectedNames.has(item));
   return (
     <GreenCard>
-      <Stack layout="row" align="center" justify="between" gap="3" mb="3">
+      <SplitRow gap="3" mb="3">
         <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-green-700 dark:text-green-400">
           <SidebarIconButton className="w-4 h-4" />
           <Trans
@@ -238,7 +242,7 @@ function SkillPreviewList({
             }}
           />
         </div>
-        <Button
+        <LinkButton
           data-element-id="skills-selection-toggle-all-button"
           type="button"
           onClick={() => {
@@ -254,9 +258,9 @@ function SkillPreviewList({
           className="disabled:opacity-50"
         >
           {matches ? <Trans id="U-R4tW" /> : <Trans id="wgNoIs" />}
-        </Button>
-      </Stack>
-      <Stack as="ul" layout="column" gap="2">
+        </LinkButton>
+      </SplitRow>
+      <Column as="ul" gap="2">
         {previews.map((preview) => {
           let { catalogueEntry, repackagedBlob, resourceZipSize } = preview,
             skill = catalogueEntry?.skill || {},
@@ -268,7 +272,7 @@ function SkillPreviewList({
             _ = skill.name && value.has(skill.name),
             name2 = skill.name && failedName === skill.name;
           return (
-            <Stack
+            <Row
               as="li"
               data-element-id="skills-selection-item"
               data-element-key={skill.name}
@@ -276,19 +280,11 @@ function SkillPreviewList({
               bordered
               className="border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.04]"
               padding="3"
-              layout="row"
               align="start"
               gap="3"
               key={skill.name || catalogueEntry.id}
             >
-              <Stack
-                pt="0.5"
-                className="w-6 h-6"
-                layout="row"
-                align="center"
-                justify="center"
-                noShrink
-              >
+              <CenteredRow pt="0.5" className="w-6 h-6" noShrink>
                 {_ ? (
                   <SidebarIconButton
                     className="w-5 h-5 text-green-600 dark:text-green-400"
@@ -323,15 +319,10 @@ function SkillPreviewList({
                     disabled={disabled}
                   />
                 )}
-              </Stack>
+              </CenteredRow>
               <SparkleHexagonIcon className="w-7 h-7 shrink-0 text-slate-600 dark:text-slate-300 mt-0.5" />
               <Stack minZero grow space="1">
-                <Stack
-                  layout="row"
-                  className="items-baseline"
-                  gap="2"
-                  wrapItems
-                >
+                <Row className="items-baseline" gap="2" wrapItems align="none">
                   <Text weight="semibold" scale="sm" tone="strong" truncate>
                     {catalogueEntry.title}
                   </Text>
@@ -340,33 +331,32 @@ function SkillPreviewList({
                       {skill.name}
                     </Text>
                   ) : null}
-                </Stack>
+                </Row>
                 {skill.description ? (
-                  <Text
-                    as="p"
+                  <Paragraph
                     scale="xs"
                     tone="body"
                     className="line-clamp-2 break-words"
                   >
                     {skill.description}
-                  </Text>
+                  </Paragraph>
                 ) : null}
                 {size ? (
-                  <Stack layout="wrap" gap="1.5" pt="0.5">
+                  <WrappingRow gap="1.5" pt="0.5">
                     <SkillInstallationDialogView>
                       <Trans id="7zcrGU" /> {formatBytes(size)}
                     </SkillInstallationDialogView>
-                  </Stack>
+                  </WrappingRow>
                 ) : null}
               </Stack>
-            </Stack>
+            </Row>
           );
         })}
-      </Stack>
+      </Column>
       {value2 ? (
-        <Text as="p" mt="3" scale="xs" tone="soft" italic>
+        <Paragraph mt="3" scale="xs" tone="soft" italic>
           <Trans id="Ff_C9G" />
-        </Text>
+        </Paragraph>
       ) : null}
     </GreenCard>
   );

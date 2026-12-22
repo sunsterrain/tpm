@@ -4,6 +4,7 @@ import { useLingui, Trans } from "@lingui/react";
 import { Transition } from "@headlessui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 export function LoadingIsAssistantTypingView({
   loading,
   isAssistantTyping,
@@ -34,13 +35,7 @@ export function LoadingIsAssistantTypingView({
     >
       <div>
         <Stack rounded="lg" mb="2" padding="4">
-          <Stack
-            textSize="sm"
-            className="text-gray-500"
-            layout="row"
-            align="center"
-            spaceX="2"
-          >
+          <Row textSize="sm" className="text-gray-500" spaceX="2">
             {isAssistantTyping ? <AssistantTypingIcon /> : <LoadingSpinner />}
             <div>
               {isAssistantTyping ? (
@@ -60,7 +55,7 @@ export function LoadingIsAssistantTypingView({
               )}
               <AnimatedEllipsis />
             </div>
-          </Stack>
+          </Row>
         </Stack>
       </div>
     </Transition>

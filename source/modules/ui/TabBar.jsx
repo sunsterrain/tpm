@@ -1,6 +1,6 @@
 import { JoinClassNames } from "./JoinClassNames.jsx";
 import "react/jsx-runtime";
-import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function TabBar({
@@ -29,11 +29,10 @@ export function TabBar({
     },
     option = options[theme] || options.blue;
   return (
-    <Stack
+    <Row
       as="ul"
       role="tablist"
       data-element-id={value}
-      layout="row"
       gap="2"
       overflow="auto"
       antialiased
@@ -44,9 +43,10 @@ export function TabBar({
           : "w-full border-b border-slate-200 dark:border-white/20",
         className,
       )}
+      align="none"
     >
       {tabList.map((item) => (
-        <Stack as="li" layout="row" justify="end" key={item.id}>
+        <Row as="li" justify="end" key={item.id} align="none">
           <Button
             type="button"
             data-element-id="tab-bar-tab"
@@ -86,8 +86,8 @@ export function TabBar({
               )
             ) : null}
           </Button>
-        </Stack>
+        </Row>
       ))}
-    </Stack>
+    </Row>
   );
 }

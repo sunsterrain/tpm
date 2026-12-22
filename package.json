@@ -63,6 +63,7 @@
     "mermaid": "^11.17.2",
     "next": "16.4.6",
     "object-sizeof": "^3.0.1",
+    "p-queue": "7.3.4",
     "papaparse": "^5.7.2",
     "pdfjs-dist": "^4.4.168",
     "process": "^0.11.10",
@@ -77,6 +78,7 @@
     "react-fast-compare": "^3.2.4",
     "react-hot-toast": "^2.6.1",
     "react-icons": "^5.7.0",
+    "react-intersection-observer": "9.16.0",
     "react-markdown": "^7.1.2",
     "react-slick": "^0.31.0",
     "react-syntax-highlighter": "^15.6.6",
@@ -90,7 +92,8 @@
     "superjson": "^2.2.7",
     "tinycolor2": "^1.6.0",
     "ua-parser-js": "^1.0.42",
-    "uuid": "^9.0.1",
+    "use-exit-intent": "1.0.7",
+    "uuid": "14.0.3",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },
   "devDependencies": {
@@ -104,5 +107,10 @@
     "http-server": "14.1.1",
     "playwright": "1.58.2",
     "prettier": "3.6.2"
+  },
+  "overrides": {
+    "p-queue": {
+      "eventemitter3": "$eventemitter3"
+    }
   }
 }

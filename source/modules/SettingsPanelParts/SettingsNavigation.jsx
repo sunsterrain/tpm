@@ -5,8 +5,9 @@ import "../SettingsPanel.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { i18n } from "@lingui/core";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
+import { IconButton } from "../components/ui/IconButton.jsx";
 export function SettingsNavigation({ sections = [] }) {
   let [state, setState] = React.useState(
       sections.filter((section) => !section.type)[0],
@@ -23,13 +24,7 @@ export function SettingsNavigation({ sections = [] }) {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
   return (
-    <Stack
-      data-element-id="settings-panel"
-      layout="row"
-      align="start"
-      justify="start"
-      gap="4"
-    >
+    <Row data-element-id="settings-panel" align="start" justify="start" gap="4">
       <Stack
         as="nav"
         data-element-id="settings-nav-list"
@@ -43,8 +38,7 @@ export function SettingsNavigation({ sections = [] }) {
       >
         {sections.map((section, index) =>
           section.type === "group-header" ? (
-            <Text
-              as="h2"
+            <Heading
               tone="soft"
               scale="xs"
               weight="semibold"
@@ -52,10 +46,10 @@ export function SettingsNavigation({ sections = [] }) {
               key={section.label}
             >
               {section.label}
-            </Text>
+            </Heading>
           ) : (
             <React.Fragment key={section.label}>
-              <Button
+              <IconButton
                 data-element-id="settings-nav-item"
                 data-element-key={section.id}
                 rounded="lg"
@@ -63,7 +57,6 @@ export function SettingsNavigation({ sections = [] }) {
                 gap="2"
                 fullWidth
                 transition="colors"
-                padding="iconMd"
                 align="start"
                 cursor="default"
                 className={joinClassNames(
@@ -106,7 +99,7 @@ export function SettingsNavigation({ sections = [] }) {
                     />
                   )
                 ) : null}
-              </Button>
+              </IconButton>
               {flag && record[section.label] ? (
                 <Stack
                   data-element-id="settings-section-panel"
@@ -135,6 +128,6 @@ export function SettingsNavigation({ sections = [] }) {
           </div>
         </Stack>
       )}
-    </Stack>
+    </Row>
   );
 }

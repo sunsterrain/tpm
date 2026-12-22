@@ -7,7 +7,11 @@ import {
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { Text } from "../components/ui/Text.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 export function LicenseCostComparison() {
   let { i18n, _: _ } = useLingui(),
@@ -33,9 +37,9 @@ export function LicenseCostComparison() {
   return (
     <Stack as="section" mt="20" textAlign="start" space="8">
       <Stack textAlign="center" space="2">
-        <Text as="h2" scale="xl2" className="sm:text-3xl" weight="semibold">
+        <Heading scale="xl2" className="sm:text-3xl" weight="semibold">
           <Trans id="6nIz3E" />
-        </Text>
+        </Heading>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
           <Trans
             id="vzMeTv"
@@ -49,9 +53,7 @@ export function LicenseCostComparison() {
         <Stack position="relative" hidden className="sm:block">
           <ResponsiveGrid columns={12}>
             <div className="col-span-3 px-5 py-4 text-sm font-semibold text-slate-600 dark:text-slate-300" />
-            <Stack
-              layout="row"
-              align="center"
+            <Row
               gap="2"
               mx="auto"
               px="5"
@@ -67,7 +69,7 @@ export function LicenseCostComparison() {
               <Text scale="base" weight="semibold">
                 TypingMind
               </Text>
-            </Stack>
+            </Row>
             <Stack
               mx="auto"
               className="col-span-4"
@@ -99,8 +101,7 @@ export function LicenseCostComparison() {
                 >
                   {i18n._(licenseComparisonRow.label)}
                 </Stack>
-                <Stack
-                  layout="row"
+                <Row
                   align="start"
                   gap="2.5"
                   textSize="sm"
@@ -118,9 +119,8 @@ export function LicenseCostComparison() {
                       i18n={i18n}
                     />
                   </span>
-                </Stack>
-                <Stack
-                  layout="row"
+                </Row>
+                <Row
                   align="start"
                   gap="2.5"
                   textSize="sm"
@@ -138,7 +138,7 @@ export function LicenseCostComparison() {
                       i18n={i18n}
                     />
                   </span>
-                </Stack>
+                </Row>
               </ResponsiveGrid>
             ))}
           </Stack>
@@ -155,24 +155,17 @@ export function LicenseCostComparison() {
               space="3"
               key={licenseComparisonRow.label.id}
             >
-              <Text
-                as="p"
+              <Paragraph
                 scale="sm"
                 weight="semibold"
                 className="text-slate-600 dark:text-slate-300"
               >
                 {i18n._(licenseComparisonRow.label)}
-              </Text>
+              </Paragraph>
               <div className="space-y-2 rounded-2xl border-2 border-blue-600 dark:border-blue-400 p-3">
-                <Stack
-                  layout="row"
-                  align="center"
-                  gap="1.5"
-                  textSize="base"
-                  weight="semibold"
-                >
+                <Row gap="1.5" textSize="base" weight="semibold">
                   {value}
-                  <Text layout="row" gap="1">
+                  <InlineRow gap="1">
                     <img
                       src="/logo.png"
                       alt={""}
@@ -180,8 +173,8 @@ export function LicenseCostComparison() {
                       className="h-4 w-4 shrink-0 rounded"
                     />
                     TypingMind
-                  </Text>
-                </Stack>
+                  </InlineRow>
+                </Row>
                 <p className="ps-6 text-sm text-slate-800 dark:text-slate-200">
                   <FeatureDescription
                     features={licenseComparisonRow.typingmind}
@@ -190,9 +183,7 @@ export function LicenseCostComparison() {
                 </p>
               </div>
               <Stack space="2" rounded="xl" px="3">
-                <Stack
-                  layout="row"
-                  align="center"
+                <Row
                   gap="1.5"
                   textSize="base"
                   weight="semibold"
@@ -200,7 +191,7 @@ export function LicenseCostComparison() {
                 >
                   {value2}
                   <span>ChatGPT Plus / Claude Pro</span>
-                </Stack>
+                </Row>
                 <p className="ps-6 text-sm text-slate-800 dark:text-slate-200">
                   <FeatureDescription
                     features={licenseComparisonRow.subs}

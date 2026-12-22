@@ -1,6 +1,6 @@
 import "../AttachmentContentBuilders.jsx";
-import { uuidv4 } from "../../state/UuidUtilities.jsx";
-export const handleNameType2 = ({
+import { v4 as uuidv4 } from "uuid";
+const buildImageAttachment = ({
   id: id,
   name,
   type,
@@ -25,3 +25,4 @@ export const handleNameType2 = ({
     height,
   },
 });
+export { buildImageAttachment };

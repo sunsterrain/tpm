@@ -19,7 +19,11 @@ import {
 import { FILE_FORMAT } from "../attachments/FileFormatAndMimeUtilities.jsx";
 import { AttachmentTypeIcon } from "../attachments/AttachmentTypeIcon.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 export function AttachmentViewerPanel({
   el,
   ea: ea2,
@@ -70,10 +74,8 @@ export function AttachmentViewerPanel({
       })}
       className="flex h-full min-h-0 flex-col border-s border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white"
     >
-      <Stack
-        layout="row"
+      <Row
         noShrink
-        align="center"
         gap="1"
         borderBottom
         className="border-slate-200 dark:border-slate-700"
@@ -81,19 +83,11 @@ export function AttachmentViewerPanel({
         py="1"
         extraClassName="pt-safe-offset-1"
       >
-        <Stack layout="row" minZero grow className="items-baseline" gap="2.5">
-          <Text
-            as="h2"
-            minZero
-            truncate
-            scale="sm"
-            weight="semibold"
-            title={el}
-          >
+        <Row minZero grow className="items-baseline" gap="2.5" align="none">
+          <Heading minZero truncate scale="sm" weight="semibold" title={el}>
             {el}
-          </Text>
-          <Text
-            as="p"
+          </Heading>
+          <Paragraph
             className="max-w-[45%]"
             noShrink
             truncate
@@ -148,10 +142,10 @@ export function AttachmentViewerPanel({
                 {es2.height}
               </>
             ) : null}
-          </Text>
-        </Stack>
+          </Paragraph>
+        </Row>
         {V10 ? (
-          <Stack
+          <Row
             role="group"
             aria-label={
               ee2
@@ -162,9 +156,7 @@ export function AttachmentViewerPanel({
                     id: "UqpbFs",
                   })
             }
-            layout="row"
             noShrink
-            align="center"
             textSize="sm"
           >
             <button
@@ -238,7 +230,7 @@ export function AttachmentViewerPanel({
             >
               <ChevronRightIcon className="h-4 w-4" />
             </button>
-          </Stack>
+          </Row>
         ) : null}
         {eu2 && I10 !== "error" ? (
           <button
@@ -343,7 +335,7 @@ export function AttachmentViewerPanel({
         >
           <CloseIcon className="h-5 w-5" />
         </button>
-      </Stack>
+      </Row>
       {B10 ? (
         <Stack
           role="alert"
@@ -461,11 +453,8 @@ export function AttachmentViewerPanel({
               />
             ) : null}
             {I10 === "loading" ? (
-              <Stack
+              <CenteredRow
                 role="status"
-                layout="row"
-                align="center"
-                justify="center"
                 gap="2"
                 position="absolute"
                 textSize="sm"
@@ -473,7 +462,7 @@ export function AttachmentViewerPanel({
               >
                 <LoadingSpinner />
                 <Trans id="nSgEqx" />
-              </Stack>
+              </CenteredRow>
             ) : null}
           </Stack>
         )
@@ -493,15 +482,15 @@ export function AttachmentViewerPanel({
             <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-slate-400">
               <AttachmentTypeIcon attachment={attachment} className="h-8 w-8" />
             </div>
-            <Text
-              as="h3"
+            <Heading
+              level={3}
               className="break-words"
               scale="base"
               weight="semibold"
             >
               {el}
-            </Text>
-            <Text as="p" mt="1" scale="sm" tone="soft">
+            </Heading>
+            <Paragraph mt="1" scale="sm" tone="soft">
               {ea2 ||
                 i18n._({
                   id: "J2eKUI",
@@ -512,8 +501,8 @@ export function AttachmentViewerPanel({
                   {formatBytes(es2.size)}
                 </>
               ) : null}
-            </Text>
-            <Text as="p" mt="5" scale="sm" className="leading-6" tone="soft">
+            </Paragraph>
+            <Paragraph mt="5" scale="sm" className="leading-6" tone="soft">
               {en2 ? (
                 I10 === "error" ? (
                   <Trans id="PCZK5_" />
@@ -523,7 +512,7 @@ export function AttachmentViewerPanel({
               ) : (
                 <Trans id="qbtVHf" />
               )}
-            </Text>
+            </Paragraph>
             {en2 ? (
               <ThemedButton
                 data-element-id="attachment-viewer-fallback-download-button"

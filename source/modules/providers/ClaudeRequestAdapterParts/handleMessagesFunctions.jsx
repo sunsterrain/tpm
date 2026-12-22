@@ -1,8 +1,5 @@
 import { handleMessagesCacheController } from "./handleMessagesCacheController.jsx";
-import {
-  ToolboxSection6,
-  normalizeToolParametersSchema,
-} from "../ClaudeRequestAdapter.jsx";
+import { normalizeToolParametersSchema } from "../ClaudeRequestAdapter.jsx";
 import { resolveProviderTools } from "../OpenAIChatCompletionsAdapter.jsx";
 import { MEMORY_COMMAND_FUNCTION_ID } from "../../agents/MemoryCommandRuntime.jsx";
 import {
@@ -10,6 +7,7 @@ import {
   READ_KB_DOCUMENT_PLUGIN,
   ATTACHMENTS_PLUGIN,
 } from "../../state/ApplicationConstants.jsx";
+import { TOOLBOX_PLUGIN } from "../../Toolbox.jsx";
 export const handleMessagesFunctions = async ({
   messages,
   functions,
@@ -48,7 +46,7 @@ export const handleMessagesFunctions = async ({
         SEARCH_KB_PLUGIN.id,
         READ_KB_DOCUMENT_PLUGIN.id,
         ATTACHMENTS_PLUGIN.id,
-        ...ToolboxSection6.f.pluginFunctions.map(
+        ...TOOLBOX_PLUGIN.pluginFunctions.map(
           (pluginFunction) => pluginFunction.openaiSpec.name,
         ),
         MEMORY_COMMAND_FUNCTION_ID,

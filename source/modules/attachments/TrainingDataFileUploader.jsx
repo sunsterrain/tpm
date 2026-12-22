@@ -1,7 +1,7 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
-import { uuidv4 } from "../state/UuidUtilities.jsx";
+import { v4 as uuidv4 } from "uuid";
 import { saveBlob as ChatStorage_y } from "../ChatStorage.jsx";
 import * as React from "react";
 import { toast } from "react-hot-toast";

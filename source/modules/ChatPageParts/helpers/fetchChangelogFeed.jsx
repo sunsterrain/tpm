@@ -1,19 +1,19 @@
-import { options3 } from "../data/options3.jsx";
+import { FEED_LOCALE_ALIASES } from "../data/options3.jsx";
 import SiteLocaleAndPathUtilities from "../../i18n/SiteLocaleAndPathUtilities.jsx";
 import { CHANGELOG_URL, helper } from "./helper.jsx";
-import { callback8 } from "./callback8.jsx";
-import { callback7 } from "./callback7.jsx";
+import { loadChangelogFeed } from "./callback8.jsx";
+import { fetchFeedOnce } from "./callback7.jsx";
 export let fetchChangelogFeed = async ({ locale } = {}) => {
   let options3Entry,
     value =
-      ((options3Entry = options3[locale] || locale),
+      ((options3Entry = FEED_LOCALE_ALIASES[locale] || locale),
       SiteLocaleAndPathUtilities.PREFIXED_SITE_LOCALES.includes(options3Entry)
         ? options3Entry
         : null);
-  if (!value) return callback8();
+  if (!value) return loadChangelogFeed();
   try {
     return {
-      ...(await callback7({
+      ...(await fetchFeedOnce({
         feedURL: `${CHANGELOG_URL}feed.${value}.json`,
         fetchFeed: helper,
       })),
@@ -21,7 +21,7 @@ export let fetchChangelogFeed = async ({ locale } = {}) => {
     };
   } catch {
     return {
-      ...(await callback8()),
+      ...(await loadChangelogFeed()),
       isFallback: true,
     };
   }

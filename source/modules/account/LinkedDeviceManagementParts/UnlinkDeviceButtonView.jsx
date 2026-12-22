@@ -3,13 +3,14 @@ import * as React from "react";
 import { useLicenseKey, messageFWsBTs } from "../LinkedDeviceManagement.jsx";
 import {
   DANGER_LINK_CLASS,
-  NEUTRAL_BUTTON_CLASS,
   DANGER_BUTTON_CLASS,
 } from "../../ui/AccountFormStyles.jsx";
+import { NeutralButton } from "../../components/ui/NeutralButton.jsx";
 import { getAppStorage } from "../../Storage.jsx";
 import { getIndividualAppBaseUrl } from "../../state/RuntimeEnvironment.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Column } from "../../components/ui/Column.jsx";
 import { SlateNote } from "../../components/common/SlateNote.jsx";
 import { RedFieldError } from "../../components/common/RedFieldError.jsx";
 export function UnlinkDeviceButtonView() {
@@ -62,22 +63,15 @@ export function UnlinkDeviceButtonView() {
             <Trans id="qZyW8X" />
           </SlateNote>
           {flag2 ? <RedFieldError role="alert">{flag2}</RedFieldError> : null}
-          <Stack
-            mt="3"
-            layout="column"
-            responsiveRow
-            className="sm:justify-center"
-            gap="2"
-          >
-            <button
+          <Column mt="3" responsiveRow className="sm:justify-center" gap="2">
+            <NeutralButton
               data-element-id="unlink-device-cancel-button"
               type="button"
-              className={NEUTRAL_BUTTON_CLASS}
               onClick={() => setFlag(false)}
               disabled={isDisabled}
             >
               <Trans id="dEgA5A" />
-            </button>
+            </NeutralButton>
             <button
               data-element-id="unlink-device-confirm-button"
               type="button"
@@ -88,7 +82,7 @@ export function UnlinkDeviceButtonView() {
               {isDisabled ? <LoadingSpinner className="w-4 h-4" /> : null}
               <Trans id="ghhuly" />
             </button>
-          </Stack>
+          </Column>
         </Stack>
       ) : null}
     </Stack>

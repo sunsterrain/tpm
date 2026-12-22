@@ -187,17 +187,6 @@ export { ProcessorChipIcon } from "./views/ProcessorChipIcon.jsx";
 export { FillSecondaryfillView9 } from "./views/FillSecondaryfillView9.jsx";
 export { UserGroupIcon } from "./views/UserGroupIcon.jsx";
 export { workspaceTabTextOverrides } from "./data/workspaceTabTextOverrides.jsx";
-export {
-  isMobileDevice,
-  isDesktopDevice,
-  runContextualHandler,
-} from "./helpers/runContextualHandler.jsx";
-export {
-  addActivityListeners,
-  removeActivityListeners,
-} from "./helpers/addActivityListeners.jsx";
-export { createDebouncedTrigger } from "./helpers/createDebouncedTrigger.jsx";
-export { exitIntentSettings } from "./data/exitIntentSettings.jsx";
 export { toPositiveNumber } from "./helpers/toPositiveNumber.jsx";
 export { languageSwitcherToneClasses } from "./data/languageSwitcherToneClasses.jsx";
 export { dropdownAnchorClasses } from "./data/dropdownAnchorClasses.jsx";

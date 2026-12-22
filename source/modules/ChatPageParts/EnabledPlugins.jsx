@@ -8,20 +8,20 @@ import {
   handleEnabledPluginsMapPluginIDs,
 } from "../ChatPage.jsx";
 import { PluginIcon } from "../plugins/PluginIcon.jsx";
-import { PLUGIN_TYPE_SKILL } from "../ChatUtilities.jsx";
 import {
+  PLUGIN_TYPE_SKILL,
   keyboardShortcuts,
   filterByTitleOrDescription,
   joinClassNames,
 } from "../ChatUtilities.jsx";
-import { SkillArchiveUtilities } from "../agents/SkillArchiveUtilities.jsx";
+import { useAvailablePlugins } from "../agents/SkillArchiveUtilities.jsx";
 import { i18n } from "@lingui/core";
 import * as React from "react";
 import { PluginsNavPluginMenuItemView } from "./PluginsNavPluginMenuItemView.jsx";
 import "react/jsx-runtime";
 import "./PluginPresetDialog.jsx";
 import "./PluginPresetMenuItemView.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { OverlapRow } from "../components/common/OverlapRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function EnabledPlugins({
@@ -42,7 +42,7 @@ export function EnabledPlugins({
       userPluginSettings,
       enabledPluginsMap,
       setEnabledPluginsMap,
-    } = SkillArchiveUtilities(),
+    } = useAvailablePlugins(),
     [text, setText] = React.useState(""),
     [state, setState] = React.useState(enabledPluginsMap),
     ref = React.useRef(null),
@@ -262,10 +262,8 @@ export function EnabledPlugins({
     Component = (props) => {
       let reversed = props.slice(0, 3).reverse();
       return (
-        <Stack
+        <Row
           data-element="enabled-plugins-indicator"
-          layout="row"
-          align="center"
           gapX="1.5"
           className={joinClassNames(inactive ? "grayscale" : "")}
         >
@@ -300,7 +298,7 @@ export function EnabledPlugins({
               +{props.length - 3}
             </Text>
           )}
-        </Stack>
+        </Row>
       );
     },
     Component2 = (props) => {

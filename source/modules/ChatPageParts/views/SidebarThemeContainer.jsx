@@ -1,4 +1,4 @@
-import { SidebarThemeHook } from "../../state/SidebarThemeHook.jsx";
+import { useResolvedSidebarTheme } from "../../state/SidebarThemeHook.jsx";
 import { FOLLOW_APP_THEME } from "../../state/ApplicationConstants.jsx";
 import {
   Root,
@@ -8,7 +8,7 @@ import {
 } from "@radix-ui/react-scroll-area";
 import { joinClassNames } from "../../ChatUtilities.jsx";
 export function SidebarThemeContainer({ children }) {
-  let [value] = SidebarThemeHook(FOLLOW_APP_THEME);
+  let [value] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
   return (
     <Root className="w-full h-full overflow-hidden relative">
       <Viewport className="w-full h-full relative">

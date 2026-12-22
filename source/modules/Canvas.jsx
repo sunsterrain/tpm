@@ -1,47 +1,22 @@
 import "react/jsx-runtime";
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "./ChatUtilities.jsx";
 import { joinClassNames, getMessageText } from "./ChatUtilities.jsx";
-import * as LinguiReactPackage from "@lingui/react";
-const LinguiReactImport = {
-  T: LinguiReactPackage["I18nProvider"],
-  O: LinguiReactPackage["Trans"],
-  z: LinguiReactPackage["useLingui"],
-};
-import * as LinguiCorePackage from "@lingui/core";
-const LinguiCoreImport = {
-  f: LinguiCorePackage["i18n"],
-};
+import "@lingui/react";
+import { i18n } from "@lingui/core";
 import "react-dom";
 import "./chat/ImageAltTextToggle.jsx";
-import { LoadingSpinnerApi as LoadingSpinnerApiImport } from "./icons/LoadingSpinner.jsx";
-import * as HeadlessuiReactPackage from "@headlessui/react";
-const HeadlessuiReactImport = {
-  k: HeadlessuiReactPackage["Menu"],
-  b: HeadlessuiReactPackage["MenuButton"],
-  d: HeadlessuiReactPackage["MenuItem"],
-  e: HeadlessuiReactPackage["MenuItems"],
-};
-import * as HeadlessuiReactPackage2 from "@headlessui/react";
-const HeadlessuiReactImport2 = {
-  I: HeadlessuiReactPackage2["Transition"],
-  p: HeadlessuiReactPackage2["TransitionChild"],
-};
+import "./icons/LoadingSpinner.jsx";
+import "@headlessui/react";
 import "./icons/ChevronDownIcon.jsx";
 import "./ChatStorage.jsx";
 import "./icons/CodeFileIcon.jsx";
 import "./icons/LinkIcon.jsx";
 import "./icons/CheckIcon.jsx";
 import "./icons/ReplyIcon.jsx";
-import * as ReactHotToastPackage from "react-hot-toast";
-const ReactHotToastImport = {
-  K: ReactHotToastPackage["Toaster"],
-  c: ReactHotToastPackage["toast"],
-  U: ReactHotToastPackage["toast"],
-};
+import "react-hot-toast";
 import "./icons/MoreVerticalIcon.jsx";
 import "./Dialog.jsx";
 import "./ui/ThemedButton.jsx";
-import { LocalState } from "./LocalState.jsx";
+import { createPersistedState } from "./LocalState.jsx";
 import {
   DecoratorNode,
   $applyNodeReplacement,
@@ -143,9 +118,6 @@ function CodeHighlightPlugin() {
   return null;
 }
 let CanvasApi;
-var ChatUtilitiesApi = ChatUtilitiesApiImport;
-var LinguiReact = LinguiReactImport;
-var LinguiCore = LinguiCoreImport;
 function convertMarkdownImage(value) {
   let { alt, src } = value;
   return {
@@ -329,10 +301,7 @@ let canvasMarkdownTransformers = [
 ];
 let externalMarkdownValue = "external-markdown-value";
 import "./CanvasParts/DraftSync.jsx";
-var LoadingSpinnerApi = LoadingSpinnerApiImport;
 import "./CanvasParts/EditorRefView.jsx";
-var HeadlessuiReact = HeadlessuiReactImport;
-var HeadlessuiReact2 = HeadlessuiReactImport2;
 import "./CanvasParts/LoadingOnRewriteView.jsx";
 import "./CanvasParts/OnSubmitOnCancelView.jsx";
 function BoldIcon(props) {
@@ -516,7 +485,7 @@ function getBlockTypeOptions() {
   return [
     {
       type: "paragraph",
-      label: LinguiCore.f._({
+      label: i18n._({
         id: "IFw5tv",
       }),
       symbol: "Aa",
@@ -524,7 +493,7 @@ function getBlockTypeOptions() {
     },
     {
       type: "h1",
-      label: LinguiCore.f._({
+      label: i18n._({
         id: "lXKZGw",
       }),
       symbol: "H1",
@@ -532,7 +501,7 @@ function getBlockTypeOptions() {
     },
     {
       type: "h2",
-      label: LinguiCore.f._({
+      label: i18n._({
         id: "El7NbA",
       }),
       symbol: "H2",
@@ -540,7 +509,7 @@ function getBlockTypeOptions() {
     },
     {
       type: "h3",
-      label: LinguiCore.f._({
+      label: i18n._({
         id: "SFN6dN",
       }),
       symbol: "H3",
@@ -557,7 +526,6 @@ let toolbarCollapseClasses = [
   "@[42rem]/editor-toolbar:flex",
 ];
 import "./CanvasParts/ExtraFormattingRewriteActionsView.jsx";
-var ReactHotToast = ReactHotToastImport;
 import "./CanvasParts/EditorToolbar.jsx";
 let emptyCustomBlockData = [];
 import { createCustomBlockNode } from "./CanvasParts/CustomBlockNode.jsx";
@@ -619,7 +587,7 @@ function logEditorError(value) {
 import { MarkdownEditor } from "./CanvasParts/MarkdownEditor.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { SvgIcon } from "./components/ui/SvgIcon.jsx";
-let useCanvasPrompts = LocalState("useCanvasPrompts");
+let useCanvasPrompts = createPersistedState("useCanvasPrompts");
 const Canvas = ({
   onMessageContentUpdate,
   onGetAIResponse,
@@ -682,11 +650,6 @@ export {
   $getSelection,
   $isRangeSelection,
   mergeRegister,
-  ChatUtilitiesApi,
-  LinguiReact,
-  HeadlessuiReact,
-  LinguiCore,
-  HeadlessuiReact2,
   markSelection,
   getBlockTypeOptions,
   $findMatchingParent,
@@ -715,12 +678,10 @@ export {
   toolbarCollapseClasses,
   LabelActiveView,
   $createRangeSelection,
-  ReactHotToast,
   UNDO_COMMAND,
   REDO_COMMAND,
   $getRoot,
   $generateHtmlFromNodes,
-  LoadingSpinnerApi,
   ElementNode,
   $createCustomBlockNode,
   emptyCustomBlockData,

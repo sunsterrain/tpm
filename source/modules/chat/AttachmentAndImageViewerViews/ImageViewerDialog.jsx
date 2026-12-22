@@ -12,7 +12,9 @@ import { PlusIcon } from "../../ChatStorage.jsx";
 import { Trans } from "@lingui/react";
 import { joinClassNames } from "../../ChatUtilities.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { Text } from "../../components/ui/Text.jsx";
+import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
+import { Row } from "../../components/ui/Row.jsx";
+import { ScreenReaderText } from "../../components/ui/ScreenReaderText.jsx";
 export function ImageViewerDialogView({
   show,
   onClose,
@@ -59,10 +61,8 @@ export function ImageViewerDialogView({
           transition={true}
           className="group fixed inset-0 flex flex-col bg-black/95 text-white backdrop-blur-md transition-opacity duration-200 ease-out data-[closed]:opacity-0 motion-reduce:duration-0"
         >
-          <Stack
-            layout="row"
+          <Row
             noShrink
-            align="center"
             gap="2"
             px="3"
             pb="2"
@@ -76,14 +76,12 @@ export function ImageViewerDialogView({
             >
               {Y10}
             </DialogTitle>
-            <Stack
+            <Row
               role="group"
               aria-label={callback({
                 id: "ACjxWW",
               })}
-              layout="row"
               noShrink
-              align="center"
               rounded="full"
               className="bg-white/10"
               padding="0.5"
@@ -124,8 +122,8 @@ export function ImageViewerDialogView({
               >
                 <WidthHeightView className={C10} />
               </button>
-            </Stack>
-            <Stack layout="row" noShrink align="center" gap="1">
+            </Row>
+            <Row noShrink gap="1">
               <button
                 data-element-id="image-viewer-download-button"
                 type="button"
@@ -161,8 +159,8 @@ export function ImageViewerDialogView({
               >
                 <CloseIcon className={C10} />
               </button>
-            </Stack>
-          </Stack>
+            </Row>
+          </Row>
           <div
             ref={divRef}
             onPointerDown={(event) => {
@@ -270,19 +268,16 @@ export function ImageViewerDialogView({
               />
             )}
             {V10 !== "loading" || B10 ? null : (
-              <Stack
+              <CenteredRow
                 role="status"
                 position="absolute"
                 className="inset-0"
-                layout="row"
-                align="center"
-                justify="center"
               >
                 <LoadingSpinner className="h-6 w-6" />
-                <Text srOnly>
+                <ScreenReaderText>
                   <Trans id="YXowJ8" />
-                </Text>
-              </Stack>
+                </ScreenReaderText>
+              </CenteredRow>
             )}
           </div>
         </DialogPanel>

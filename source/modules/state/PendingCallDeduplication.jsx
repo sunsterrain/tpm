@@ -1,4 +1,4 @@
-const PendingCallDeduplication = ({ pendingCalls, key, fn: fn }) => {
+const dedupePendingCall = ({ pendingCalls, key, fn: fn }) => {
   if (!pendingCalls.has(key)) {
     let promise = (async () => fn())();
     pendingCalls.set(key, promise);
@@ -7,4 +7,4 @@ const PendingCallDeduplication = ({ pendingCalls, key, fn: fn }) => {
   }
   return pendingCalls.get(key);
 };
-export { PendingCallDeduplication };
+export { dedupePendingCall };

@@ -1,9 +1,6 @@
 import * as React from "react";
-import ExampleChatData from "../../data/ExampleChatData.jsx";
-import {
-  isChatFeatureEnabled,
-  getToolCallsFromMessage,
-} from "../../ChatUtilities.jsx";
+import "../../data/ExampleChatData.jsx";
+import "../../ChatUtilities.jsx";
 export function useChatComposerHandleExcludeFromContext({
   callback,
   chatController,

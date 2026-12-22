@@ -4,7 +4,7 @@ import {
   API_ENDPOINT_USED_FOR_PATTERN,
   ROUTE_THROUGH_TYPINGMIND_PATTERN,
 } from "../ProviderSettings.jsx";
-export function handleI18nText({ i18n, text }) {
+function translateApiSettingText({ i18n, text }) {
   if (typeof text != "string") return text;
   let value = apiSettingTextMessages.get(text);
   if (value) return i18n._(value);
@@ -40,3 +40,4 @@ export function handleI18nText({ i18n, text }) {
   }
   return text;
 }
+export { translateApiSettingText };

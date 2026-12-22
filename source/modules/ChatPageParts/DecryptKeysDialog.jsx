@@ -2,24 +2,25 @@ import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
 import { LockIcon } from "../icons/LockIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
-import { MountEffectHook } from "../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import { useUserProfiles2 } from "../ChatPage.jsx";
 import {
   MUTED_TEXT_CLASS,
-  ERROR_NOTICE_CLASS,
   DANGER_BUTTON_CLASS,
 } from "../ui/AccountFormStyles.jsx";
+import { ErrorNotice } from "../components/ui/ErrorNotice.jsx";
 import { AppDialog } from "../Dialog.jsx";
 import { decryptPayload, joinClassNames } from "../ChatUtilities.jsx";
-import { ProviderSettingsHook } from "../providers/ProviderSettingsHook.jsx";
+import { useProviders } from "../providers/ProviderSettingsHook.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as React from "react";
-import { Text } from "../components/ui/Text.jsx";
+import { DialogHeading } from "../components/ui/DialogHeading.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
   let { providers, getProviderSettingsByID, resetPasswordSettings } =
-      ProviderSettingsHook(),
+      useProviders(),
     [value, setValue] = React.useState(""),
     [text, setText] = React.useState(""),
     [userProfiles2] = useUserProfiles2([]),
@@ -64,7 +65,7 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
         ),
       [items, items2],
     );
-  MountEffectHook(() => {
+  useMountEffect(() => {
     setTimeout(() => {
       value3 && setOpen(true);
     }, 500);
@@ -125,16 +126,9 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
           callback();
         }}
       >
-        <Text
-          as="h2"
-          id={value2}
-          scale="xl"
-          layout="center"
-          weight="semibold"
-          tone="strong"
-        >
+        <DialogHeading id={value2} tone="strong">
           <Trans id="f7sXvi" />
-        </Text>
+        </DialogHeading>
         <Stack
           textAlign="center"
           mt="1"
@@ -155,11 +149,7 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
             onChange={(event) => setValue(event.target.value)}
             ref={ref}
           />
-          {text ? (
-            <div role="alert" className={ERROR_NOTICE_CLASS}>
-              {text}
-            </div>
-          ) : null}
+          {text ? <ErrorNotice role="alert">{text}</ErrorNotice> : null}
           <ThemedButton
             data-element-id="api-keys-decrypt-unlock-button"
             type="submit"
@@ -177,7 +167,7 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
           >
             <Trans id="-hdF_5" />
           </Stack>
-          <Stack layout="row" justify="center">
+          <Row justify="center" align="none">
             <ConfirmationButton
               data-element-id="api-keys-decrypt-reset-button"
               onConfirmed={handleConfirmed}
@@ -192,7 +182,7 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
                 <Trans id="z_5ptt" />
               </span>
             </ConfirmationButton>
-          </Stack>
+          </Row>
         </Stack>
       </form>
     </AppDialog>

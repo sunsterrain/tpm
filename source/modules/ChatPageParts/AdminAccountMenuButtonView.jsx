@@ -16,24 +16,19 @@ import {
 } from "@headlessui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { CapitalizedText } from "../components/common/CapitalizedText.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export function AdminAccountMenuButtonView({ setOpenOrgUserProfilePopup }) {
   let { user, logout } = useHostedUser();
   return (
-    <Stack layout="row" align="start" fullWidth>
+    <Row align="start" fullWidth>
       <div className="self-center me-2">
-        <Stack
-          className="w-8 h-8 bg-white/20"
-          layout="row"
-          align="center"
-          justify="center"
-          shrinkNone
-          rounded="full"
-        >
+        <CenteredRow className="w-8 h-8 bg-white/20" shrinkNone rounded="full">
           <AccountIcon className="h-4 w-4 text-white" />
-        </Stack>
+        </CenteredRow>
       </div>
       <Stack truncate>
         <Stack className="block" weight="semibold" mb="0.5">
@@ -142,6 +137,6 @@ export function AdminAccountMenuButtonView({ setOpenOrgUserProfilePopup }) {
           </MenuItems>
         </Transition>
       </Menu>
-    </Stack>
+    </Row>
   );
 }

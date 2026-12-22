@@ -9,6 +9,7 @@ import {
 import { getProviderTools } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { IconTile } from "../components/common/IconTile.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function WebsearchCallsBlockView({ calls }) {
@@ -113,9 +114,7 @@ export function WebsearchCallsBlockView({ calls }) {
                 i18n,
               });
         return (
-          <Stack
-            layout="row"
-            align="center"
+          <Row
             justify="start"
             gap="2"
             fullWidth
@@ -125,13 +124,11 @@ export function WebsearchCallsBlockView({ calls }) {
             <IconTile>
               <PluginIcon size="extra-small" plugin={found} />
             </IconTile>
-            <Stack
+            <Row
               textSize="xs"
               className="text-slate-600 dark:text-slate-400"
               truncate
               fullWidth
-              layout="row"
-              align="center"
               justify="start"
               gap="2"
             >
@@ -148,8 +145,8 @@ export function WebsearchCallsBlockView({ calls }) {
               >
                 {value}
               </Text>
-            </Stack>
-          </Stack>
+            </Row>
+          </Row>
         );
       })}
     </Stack>

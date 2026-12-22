@@ -40,6 +40,8 @@ import { MarkdownEditor$ } from "./MarkdownEditor$.jsx";
 import { BlockTypeOnSelectView } from "./BlockTypeOnSelectView.jsx";
 import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function ExtraFormattingRewriteActionsView({
@@ -302,21 +304,8 @@ export function ExtraFormattingRewriteActionsView({
       minZero
       py="2"
     >
-      <Stack
-        layout="row"
-        minZero
-        align="center"
-        gap="1"
-        className="@[50rem]/editor-toolbar:gap-2"
-      >
-        <Stack
-          layout="row"
-          minZero
-          grow
-          align="center"
-          gap="1"
-          className="@[50rem]/editor-toolbar:gap-2"
-        >
+      <Row minZero gap="1" className="@[50rem]/editor-toolbar:gap-2">
+        <Row minZero grow gap="1" className="@[50rem]/editor-toolbar:gap-2">
           <MarkdownEditor$
             disabled={disabled}
             symbol={
@@ -359,14 +348,12 @@ export function ExtraFormattingRewriteActionsView({
               disabled={disabled}
             />
           </Stack>
-          <Stack
+          <Row
             role="group"
             aria-label={i18n._({
               id: "maNyuq",
             })}
-            layout="row"
             noShrink
-            align="center"
           >
             {mapped2.map((item, index) => (
               <div
@@ -393,7 +380,7 @@ export function ExtraFormattingRewriteActionsView({
                 ))}
               </div>
             ))}
-          </Stack>
+          </Row>
           <Stack
             data-formatting-group="rewrite"
             hidden
@@ -402,22 +389,19 @@ export function ExtraFormattingRewriteActionsView({
           >
             {extraFormatting}
           </Stack>
-        </Stack>
-        <Stack
+        </Row>
+        <Row
           className="ms-auto"
-          layout="row"
           noShrink
-          align="center"
           gap="1"
           extraClassName="@[50rem]/editor-toolbar:gap-2"
         >
           {children}
-        </Stack>
-      </Stack>
+        </Row>
+      </Row>
       {flag && !disabled ? (
-        <Stack
+        <WrappingRow
           as="form"
-          layout="wrap"
           align="center"
           gap="2"
           rounded="lg"
@@ -489,7 +473,7 @@ export function ExtraFormattingRewriteActionsView({
               {_}
             </Text>
           ) : null}
-        </Stack>
+        </WrappingRow>
       ) : null}
     </ContainerBox>
   );

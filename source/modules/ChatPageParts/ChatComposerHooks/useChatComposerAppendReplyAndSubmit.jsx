@@ -4,8 +4,8 @@ import { appendReplyAndSubmit2 } from "../ChatComposerHandlers/appendReplyAndSub
 import { resolveStoredLocale } from "../../LocaleCookie.jsx";
 import SupportedLocaleCatalog from "../../data/SupportedLocaleCatalog.jsx";
 import { chatTitlePrompt } from "../../ChatUtilities.jsx";
-import { chatComposerHandler4 } from "../ChatComposerHandlers/chatComposerHandler4.jsx";
-import { chatComposerCallback7 } from "../ChatComposerHandlers/chatComposerCallback7.jsx";
+import "../ChatComposerHandlers/chatComposerHandler4.jsx";
+import "../ChatComposerHandlers/chatComposerCallback7.jsx";
 export function useChatComposerAppendReplyAndSubmit({
   automaticTitle,
   callback,

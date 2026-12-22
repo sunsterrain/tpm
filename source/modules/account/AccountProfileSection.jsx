@@ -9,12 +9,14 @@ import { useHostedUser } from "./HostedUserProvider.jsx";
 import * as React from "react";
 import { toast } from "react-hot-toast";
 import { joinClassNames } from "../ChatUtilities.jsx";
-import {
-  FIELD_TITLE_CLASS,
-  ERROR_NOTICE_CLASS,
-  FIELD_LABEL_CLASS,
-} from "../ui/AccountFormStyles.jsx";
+import { ERROR_NOTICE_CLASS } from "../ui/AccountFormStyles.jsx";
+import { ErrorNotice } from "../components/ui/ErrorNotice.jsx";
+import { FormLabel } from "../components/ui/FormLabel.jsx";
+import { FormTitle } from "../components/ui/FormTitle.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { Text } from "../components/ui/Text.jsx";
@@ -113,13 +115,12 @@ function AccountProfileSection() {
       data-element-id="account-profile-section"
       aria-labelledby="account-profile-title"
     >
-      <h3 id="account-profile-title" className={FIELD_TITLE_CLASS}>
+      <FormTitle id="account-profile-title">
         <Trans id="vERlcd" />
-      </h3>
+      </FormTitle>
       {!user && flag3 ? (
-        <Stack
+        <Row
           role="alert"
-          layout="row"
           align="start"
           gap="2"
           mt="3"
@@ -142,13 +143,12 @@ function AccountProfileSection() {
               <Trans id="KDw4GX" />
             </ThemedButton>
           </Stack>
-        </Stack>
+        </Row>
       ) : null}
-      <Stack
+      <Column
         as="form"
         data-element-id="account-profile-form"
         mt="3"
-        layout="column"
         gap="5"
         onSubmit={handleSubmit}
       >
@@ -160,13 +160,13 @@ function AccountProfileSection() {
           gap={4}
         >
           <FieldLabel layout="column" gap="2">
-            <span className={FIELD_LABEL_CLASS}>
+            <FormLabel as="span">
               <Trans id="V1EGGU" />
               <Text aria-hidden="true" tone="danger">
                 {" "}
                 {"*"}
               </Text>
-            </span>
+            </FormLabel>
             <StyledTextInput
               data-element-id="account-profile-first-name-input"
               name="firstName"
@@ -194,13 +194,13 @@ function AccountProfileSection() {
             ) : null}
           </FieldLabel>
           <FieldLabel layout="column" gap="2">
-            <span className={FIELD_LABEL_CLASS}>
+            <FormLabel as="span">
               <Trans id="1ZaQUH" />
               <Text aria-hidden="true" tone="danger">
                 {" "}
                 {"*"}
               </Text>
-            </span>
+            </FormLabel>
             <StyledTextInput
               data-element-id="account-profile-last-name-input"
               name="lastName"
@@ -229,9 +229,9 @@ function AccountProfileSection() {
           </FieldLabel>
         </ResponsiveGrid>
         <FieldLabel layout="column" gap="2">
-          <span className={FIELD_LABEL_CLASS}>
+          <FormLabel as="span">
             <Trans id="IJbwnu" />
-          </span>
+          </FormLabel>
           <StyledTextarea
             data-element-id="account-profile-about-me-input"
             name="aboutMe"
@@ -245,12 +245,8 @@ function AccountProfileSection() {
             disabled={isDisabled2}
           />
         </FieldLabel>
-        {state2 ? (
-          <div role="alert" className={ERROR_NOTICE_CLASS}>
-            {state2}
-          </div>
-        ) : null}
-        <Stack layout="wrap" justify="end" gap="2">
+        {state2 ? <ErrorNotice role="alert">{state2}</ErrorNotice> : null}
+        <WrappingRow justify="end" gap="2">
           {_ ? (
             <ThemedButton
               data-element-id="account-profile-discard-button"
@@ -273,8 +269,8 @@ function AccountProfileSection() {
             {flag ? <LoadingSpinner /> : null}
             <Trans id="j2PX0f" />
           </ThemedButton>
-        </Stack>
-      </Stack>
+        </WrappingRow>
+      </Column>
     </section>
   );
 }

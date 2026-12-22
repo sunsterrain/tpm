@@ -6,15 +6,16 @@ import { PublicShareLinkPanel } from "../chat/PublicShareLinkPanel.jsx";
 import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.jsx";
 import { getApiOrigin, md5Hash } from "../ChatUtilities.jsx";
 import BuiltInPluginCatalog from "../data/BuiltInPluginCatalog.jsx";
-import { SkillArchiveUtilities } from "../agents/SkillArchiveUtilities.jsx";
+import { useAvailablePlugins } from "../agents/SkillArchiveUtilities.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import JsCookieJsCookie from "js-cookie";
 import snakeCase from "lodash/snakeCase";
-import { Text } from "../components/ui/Text.jsx";
+import { DialogHeading } from "../components/ui/DialogHeading.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { ActionButton } from "../components/ui/ActionButton.jsx";
 export function ShareAgent({
   character,
   onOpenManageSharedLinks,
@@ -27,7 +28,7 @@ export function ShareAgent({
     chatRuntimeContext = useChatRuntimeContext(),
     [link2, setLink2] = React.useState(""),
     [deleteLink, setDeleteLink] = React.useState(""),
-    { allPlugins } = SkillArchiveUtilities(),
+    { allPlugins } = useAvailablePlugins(),
     isMissing = !chatRuntimeContext.userCanUse("share"),
     callback = () => {
       let filtered = Object.values(character.assignedPlugins || {})
@@ -94,14 +95,14 @@ export function ShareAgent({
     };
   return (
     <div>
-      <Text as="h2" scale="xl" weight="semibold" layout="center">
+      <DialogHeading>
         <Trans
           id="h-U8sH"
           values={{
             0: character?.title,
           }}
         />
-      </Text>
+      </DialogHeading>
       {isMissing ? (
         <Stack mt="2">
           <FeatureUpgradeNotice />
@@ -125,41 +126,24 @@ export function ShareAgent({
               gap={4}
               align="center"
             >
-              <Stack
-                layout="row"
-                align="center"
-                justify="start"
-                className="sm:justify-end"
-              >
-                <Button
+              <Row justify="start" className="sm:justify-end">
+                <ActionButton
                   data-element-id="agents-share-cloud-button"
                   disabled={isDisabled || isMissing}
                   onClick={handleClick}
-                  variant="primary"
-                  rounded="md"
-                  weight="medium"
-                  layout="inlineRow"
                   gap="space1"
-                  focusRing
-                  scale="sm"
-                  padding="md"
                 >
                   <CloudIcon className="h-5 w-5" />
                   <span>
                     <Trans id="WNypG5" />
                   </span>
-                </Button>
-              </Stack>
+                </ActionButton>
+              </Row>
               <div>
                 <Trans id="HlMu3W" />
               </div>
-              <Stack
-                layout="row"
-                align="center"
-                justify="start"
-                className="sm:justify-end"
-              >
-                <Button
+              <Row justify="start" className="sm:justify-end">
+                <ActionButton
                   data-element-id="agents-share-download-json-button"
                   disabled={isDisabled}
                   onClick={() =>
@@ -193,21 +177,14 @@ export function ShareAgent({
                       element.click();
                     })()
                   }
-                  variant="primary"
-                  rounded="md"
-                  weight="medium"
-                  layout="inlineRow"
                   gap="space1"
-                  focusRing
-                  scale="sm"
-                  padding="md"
                 >
                   <JsonFileIcon className="h-5 w-5" />
                   <span>
                     <Trans id="B2Zb_F" />
                   </span>
-                </Button>
-              </Stack>
+                </ActionButton>
+              </Row>
               <div>
                 <Trans id="A-GBJc" />
               </div>

@@ -4,9 +4,9 @@ import { AppDialog } from "../Dialog.jsx";
 import { isIndexedDbAvailable } from "../Storage.jsx";
 import { useServerHostConfig } from "../state/ServerHostConfigContext.jsx";
 import { Trans } from "@lingui/react";
-import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
+import { CenteredTitle } from "../components/blocks/CenteredTitle.jsx";
 export function UnsupportedBrowserDialogView() {
   let [isOpen, setIsOpen] = React.useState(false),
     serverHostConfig = useServerHostConfig(),
@@ -29,18 +29,9 @@ export function UnsupportedBrowserDialogView() {
       wide={true}
       showCloseButton={true}
     >
-      <Text
-        as="h2"
-        className="text-center"
-        scale="xl"
-        weight="bold"
-        layout="row"
-        extraClassName="justify-center space-x-2"
-      >
-        <span>
-          <Trans id="R5Gu8_" />
-        </span>
-      </Text>
+      <CenteredTitle>
+        <Trans id="R5Gu8_" />
+      </CenteredTitle>
       <Stack my="2" textSize="sm">
         <Trans id="XsE9yb" />
       </Stack>

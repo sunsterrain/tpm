@@ -1,16 +1,19 @@
 import "react/jsx-runtime";
 import { Trans } from "@lingui/react";
 import capitalize from "lodash/capitalize";
-import { LocalState } from "../LocalState.jsx";
+import { createPersistedState } from "../LocalState.jsx";
 import { OPENAI_SPEECH_VOICES } from "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
-import { Field } from "../components/ui/Field.jsx";
+import { RangeSlider } from "../components/ui/RangeSlider.jsx";
+import { SelectField } from "../components/ui/SelectField.jsx";
 import { LinkIconButton } from "../components/common/LinkIconButton.jsx";
 import { UnderlineButton } from "../components/common/UnderlineButton.jsx";
-let useOpenAISpeechVoice = LocalState("useOpenAISpeechVoice"),
-  useOpenAISpeechModel = LocalState("useOpenAISpeechModel"),
-  useOpenAISpeechSpeed = LocalState("useOpenAISpeechSpeed");
+import { RangeEndLabels } from "../components/blocks/RangeEndLabels.jsx";
+let useOpenAISpeechVoice = createPersistedState("useOpenAISpeechVoice"),
+  useOpenAISpeechModel = createPersistedState("useOpenAISpeechModel"),
+  useOpenAISpeechSpeed = createPersistedState("useOpenAISpeechSpeed");
 function OpenAISpeechSettings({
   showAdvanced,
   setShowAdvanced,
@@ -22,12 +25,11 @@ function OpenAISpeechSettings({
     [openAISpeechSpeed, setOpenAISpeechSpeed] = useOpenAISpeechSpeed(1);
   return (
     <Stack space="4">
-      <Stack layout="row" align="center" justify="center" gap="2">
+      <CenteredRow gap="2">
         <FieldLabel weight="semibold" fixed>
           <Trans id="cKuv8v" />
         </FieldLabel>
-        <Field
-          as="select"
+        <SelectField
           data-element-id="settings-openai-speech-voice-select"
           id="model"
           variant="ringGrayPlain"
@@ -48,7 +50,7 @@ function OpenAISpeechSettings({
               {capitalize(item)}
             </option>
           ))}
-        </Field>
+        </SelectField>
         {showAdvanced ? (
           <LinkIconButton
             data-element-id="settings-openai-speech-hide-advanced-button"
@@ -64,15 +66,14 @@ function OpenAISpeechSettings({
             <Trans id="NFIOKv" />
           </LinkIconButton>
         )}
-      </Stack>
+      </CenteredRow>
       {showAdvanced ? (
         <>
           <Stack space="2">
             <FieldLabel weight="semibold" fixed>
               <Trans id="hDkkvu" />
             </FieldLabel>
-            <Field
-              as="select"
+            <SelectField
               data-element-id="settings-openai-speech-model-select"
               id="model"
               variant="ringGrayPlain"
@@ -90,7 +91,7 @@ function OpenAISpeechSettings({
             >
               <option value="tts-1">TTS</option>
               <option value="tts-1-hd">{"TTS HD "}</option>
-            </Field>
+            </SelectField>
           </Stack>
           <Stack space="2">
             <FieldLabel weight="semibold" fixed layout="rowBetween" gap="2">
@@ -116,12 +117,9 @@ function OpenAISpeechSettings({
               </UnderlineButton>
             </FieldLabel>
             <Stack fullWidth>
-              <Field
+              <RangeSlider
                 data-element-id="settings-openai-speech-speed-input"
                 type="range"
-                variant="filled"
-                scale="slider"
-                rounded="lg"
                 className="transparent cursor-pointer appearance-none"
                 min={0.25}
                 max={4}
@@ -135,20 +133,10 @@ function OpenAISpeechSettings({
                     : setOpenAISpeechSpeed(event.target.value)
                 }
               />
-              <Stack
-                className="text-gray-500"
-                textSize="xs"
-                layout="row"
-                align="center"
-                justify="between"
-              >
-                <div>
-                  <Trans id="w625t8" />
-                </div>
-                <div>
-                  <Trans id="qmIOJX" />
-                </div>
-              </Stack>
+              <RangeEndLabels
+                start={<Trans id="w625t8" />}
+                end={<Trans id="qmIOJX" />}
+              />
             </Stack>
           </Stack>
         </>

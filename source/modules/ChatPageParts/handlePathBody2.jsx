@@ -1,4 +1,4 @@
-export async function handlePathBody2({ path: path2, body }) {
+async function postPasskeyLogin({ path: path2, body }) {
   try {
     let response = await fetch(`/api/hosted-users/passkey-login${path2}`, {
         method: "POST",
@@ -21,3 +21,4 @@ export async function handlePathBody2({ path: path2, body }) {
     };
   }
 }
+export { postPasskeyLogin };

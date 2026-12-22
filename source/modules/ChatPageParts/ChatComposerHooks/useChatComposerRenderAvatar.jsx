@@ -4,8 +4,8 @@ import {
   READ_KB_DOCUMENT_PLUGIN,
   ATTACHMENTS_PLUGIN,
 } from "../../state/ApplicationConstants.jsx";
-import { ToolboxSection6 } from "../../ChatPage.jsx";
-import { SKILLS_PLUGIN, isChatFeatureEnabled } from "../../ChatUtilities.jsx";
+import "../../ChatPage.jsx";
+import { SKILLS_PLUGIN } from "../../ChatUtilities.jsx";
 import { MEMORY_PLUGIN } from "../../agents/MemoryCommandRuntime.jsx";
 import BuiltInPluginCatalog from "../../data/BuiltInPluginCatalog.jsx";
 import { getPluginFunctions } from "../../ChatStorage.jsx";
@@ -14,7 +14,8 @@ import { chatComposerCallback8 } from "../ChatComposerHandlers/chatComposerCallb
 import { chatComposerCallback9 } from "../ChatComposerHandlers/chatComposerCallback9.jsx";
 import { chatComposerCallback10 } from "../ChatComposerHandlers/chatComposerCallback10.jsx";
 import { chatComposerCallback11 } from "../ChatComposerHandlers/chatComposerCallback11.jsx";
-import JsCookieJsCookie from "js-cookie";
+import "js-cookie";
+import { TOOLBOX_PLUGIN } from "../../Toolbox.jsx";
 export function useChatComposerRenderAvatar({
   allPlugins,
   callback,
@@ -48,7 +49,7 @@ export function useChatComposerRenderAvatar({
       SEARCH_KB_PLUGIN,
       READ_KB_DOCUMENT_PLUGIN,
       ATTACHMENTS_PLUGIN,
-      ToolboxSection6.f,
+      TOOLBOX_PLUGIN,
       SKILLS_PLUGIN,
       MEMORY_PLUGIN,
       ...BuiltInPluginCatalog,

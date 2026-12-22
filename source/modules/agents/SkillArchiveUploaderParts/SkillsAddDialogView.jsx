@@ -2,20 +2,26 @@ import { InlineErrorMessage } from "../../ui/InlineErrorMessage.jsx";
 import { InfoCircleIcon } from "../../icons/InfoCircleIcon.jsx";
 import { TabBar } from "../../ui/TabBar.jsx";
 import { SOURCE_GITHUB } from "../SkillArchiveUploader.jsx";
-import { SkillInstallationDialog } from "../SkillInstallationDialog.jsx";
-import { SkillPreviewList } from "../SkillInstallationDialog.jsx";
-import { SkillPreview } from "../SkillInstallationDialog.jsx";
-import { SkillUrlInput } from "../SkillInstallationDialog.jsx";
+import {
+  SkillInstallationDialog,
+  SkillPreviewList,
+  SkillPreview,
+  SkillUrlInput,
+} from "../SkillInstallationDialog.jsx";
 import { AppDialog } from "../../Dialog.jsx";
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.jsx";
-import { SIGN_IN_REQUIRED_CODE } from "../SkillArchiveUtilities.jsx";
-import { handleFile, handleFile2 } from "../SkillArchiveUtilities.jsx";
+import {
+  SIGN_IN_REQUIRED_CODE,
+  readSkillMarkdownFile,
+  handleFile2,
+} from "../SkillArchiveUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import * as React from "react";
 import { SkillsZipFileInputView } from "./SkillsZipFileInputView.jsx";
-import { Stack } from "../../components/ui/Stack.jsx";
-import { Text } from "../../components/ui/Text.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { Row } from "../../components/ui/Row.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { TextLink } from "../../components/ui/TextLink.jsx";
 export function SkillsAddDialogView({
   open,
@@ -84,7 +90,7 @@ export function SkillsAddDialogView({
             ? await onFetchFromGithub(githubUrl.trim())
             : file.name === "SKILL.md"
               ? [
-                  await handleFile({
+                  await readSkillMarkdownFile({
                     file,
                   }),
                 ]
@@ -256,18 +262,17 @@ export function SkillsAddDialogView({
       })}
       showCloseButton={false}
     >
-      <Stack
+      <Column
         as="form"
         data-element-id="skills-add-source-form"
         onSubmit={handleSubmit}
-        layout="column"
         gap="5"
         mt="2"
         aria-label={_({
           id: "7sJZG3",
         })}
       >
-        <Text as="p" scale="sm" tone="body">
+        <Paragraph scale="sm" tone="body">
           <Trans
             id="F_LM96"
             components={{
@@ -282,7 +287,7 @@ export function SkillsAddDialogView({
               ),
             }}
           />
-        </Text>
+        </Paragraph>
         <TabBar
           data-element-id="skills-add-source-tab"
           tabList={tabList}
@@ -313,9 +318,8 @@ export function SkillsAddDialogView({
           />
         )}
         {flag ? (
-          <Stack
+          <Row
             data-element-id="skills-add-sign-in-notice"
-            layout="row"
             align="start"
             gap="2"
             rounded="lg"
@@ -329,7 +333,7 @@ export function SkillsAddDialogView({
             <p>
               <Trans id="EMlHLP" />
             </p>
-          </Stack>
+          </Row>
         ) : null}
         {message ? <InlineErrorMessage message={message} /> : null}
         {hasPreviews ? (
@@ -359,7 +363,7 @@ export function SkillsAddDialogView({
           onInstall={handleInstall}
           onSignIn={flag ? onSignIn : null}
         />
-      </Stack>
+      </Column>
     </AppDialog>
   );
 }

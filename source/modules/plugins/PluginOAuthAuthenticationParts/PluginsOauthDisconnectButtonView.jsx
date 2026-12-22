@@ -4,8 +4,9 @@ import { ConfirmationButton } from "../../ui/ConfirmationButton.jsx";
 import { SidebarIconButton } from "../../ui/SidebarIconButton.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../components/ui/Stack.jsx";
-import { Text } from "../../components/ui/Text.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { SplitRow } from "../../components/ui/SplitRow.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
 export function PluginsOauthDisconnectButtonView({
   loading,
   authenticated,
@@ -16,19 +17,15 @@ export function PluginsOauthDisconnectButtonView({
   return loading ? (
     <LoadingSpinner />
   ) : (
-    <Stack layout="column" gap="2">
+    <Column gap="2">
       {authenticated ? (
-        <Stack
-          layout="row"
-          align="center"
-          justify="between"
+        <SplitRow
           gap="4"
           className="bg-slate-50 dark:bg-white/5"
           padding="4"
           rounded="xl"
         >
-          <Text
-            as="p"
+          <Paragraph
             grow
             layout="row"
             gap="1"
@@ -37,7 +34,7 @@ export function PluginsOauthDisconnectButtonView({
           >
             <SidebarIconButton className="w-4 h-4 shrink-0 text-green-600 dark:text-green-400" />
             <Trans id="v6qdxF" />
-          </Text>
+          </Paragraph>
           <ConfirmationButton
             data-element-id="plugins-oauth-disconnect-button"
             onConfirmed={onDisconnect}
@@ -45,25 +42,21 @@ export function PluginsOauthDisconnectButtonView({
           >
             <Trans id="-K0AvT" />
           </ConfirmationButton>
-        </Stack>
+        </SplitRow>
       ) : (
-        <Stack
-          layout="row"
-          align="center"
-          justify="between"
+        <SplitRow
           gap="4"
           className="bg-blue-50 dark:bg-blue-400/20"
           padding="4"
           rounded="xl"
         >
-          <Text
-            as="p"
+          <Paragraph
             grow
             scale="sm"
             className="text-slate-700 dark:text-slate-200"
           >
             <Trans id="ABRN9T" />
-          </Text>
+          </Paragraph>
           <ThemedButton
             data-element-id="plugins-oauth-authenticate-button"
             onClick={onAuthenticate}
@@ -73,13 +66,13 @@ export function PluginsOauthDisconnectButtonView({
             <ArrowRightIcon className="w-5 h-5" />
             <Trans id="OiEBnL" />
           </ThemedButton>
-        </Stack>
+        </SplitRow>
       )}
       {error ? (
-        <Text as="p" scale="sm" tone="danger">
+        <Paragraph scale="sm" tone="danger">
           {error}
-        </Text>
+        </Paragraph>
       ) : null}
-    </Stack>
+    </Column>
   );
 }

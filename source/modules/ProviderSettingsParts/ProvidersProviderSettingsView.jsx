@@ -8,7 +8,7 @@ import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 import { useLingui } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import * as React from "react";
-import { handleI18nText } from "./handleI18nText.jsx";
+import { translateApiSettingText } from "./handleI18nText.jsx";
 import { ProviderSettingsCardEditButtonView } from "./ProviderSettingsCardEditButtonView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 export function ProvidersProviderSettingsView({
@@ -105,7 +105,7 @@ export function ProvidersProviderSettingsView({
           error: _({
             id: "qz0KKG",
             values: {
-              0: handleI18nText({
+              0: translateApiSettingText({
                 i18n,
                 text: value.label,
               }),

@@ -1,14 +1,12 @@
-import { ToolboxSection11 as ToolboxSection11Import } from "./Toolbox.jsx";
-import { TOOLBOX_RUN_JS_SOURCE } from "./Toolbox.jsx";
-import { TOOLBOX_BUILTIN_LIBRARIES } from "./Toolbox.jsx";
 import {
+  TOOLBOX_RUN_JS_FUNCTION,
+  PYTHON_PACKAGES,
+  TOOLBOX_RUN_JS_SOURCE,
+  TOOLBOX_BUILTIN_LIBRARIES,
   TOOLBOX_RUN_PYTHON_TOOL,
   TOOLBOX_RUN_PYTHON_SOURCE,
 } from "./Toolbox.jsx";
-import { ToolboxSection10 as ToolboxSection10Import } from "./Toolbox.jsx";
 import "./providers/UsageLimitUtilities.jsx";
-let ToolboxPayloadsSection1;
-var ToolboxSection11 = ToolboxSection11Import;
 let options = {
   papaparse: () =>
     fetch("/payloads/100703.json")
@@ -88,7 +86,6 @@ async function callback(value = []) {
       ],
   );
 }
-var ToolboxSection10 = ToolboxSection10Import;
 let options2 = {
   numpy: () =>
     fetch("/payloads/586318.json")
@@ -178,10 +175,10 @@ let options2 = {
 async function callback2(value2 = []) {
   if (
     !Array.isArray(value2) ||
-    value2.some((item) => !ToolboxSection10.f.includes(item))
+    value2.some((item) => !PYTHON_PACKAGES.includes(item))
   )
     throw Error(
-      `Python packages must be an array containing only: ${ToolboxSection10.f.join(", ")}.`,
+      `Python packages must be an array containing only: ${PYTHON_PACKAGES.join(", ")}.`,
     );
   if (new Set(value2).size !== value2.length)
     throw Error("Python packages must not contain duplicate names.");
@@ -203,7 +200,7 @@ async function callback2(value2 = []) {
   ];
 }
 async function handleFunctionNameParams({ functionName, params }) {
-  if (functionName === ToolboxSection11.h.id)
+  if (functionName === TOOLBOX_RUN_JS_FUNCTION.id)
     return {
       language: "javascript",
       code: TOOLBOX_RUN_JS_SOURCE,
@@ -260,10 +257,6 @@ const ToolboxPayloads = (props) => {
     ? `${value.origin}${value.pathname}`
     : `[${value.protocol} URL]`;
 };
-ToolboxPayloadsSection1 = {
-  f: ToolboxPayloads,
-};
-export { ToolboxPayloadsSection1 };
 export { handleFunctionNameParams };
 export {
   estimateExecutionPayloadLength,

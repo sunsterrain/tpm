@@ -3,7 +3,8 @@ import "../ModelParametersEditor.jsx";
 import { joinClassNames } from "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { Button } from "../../components/ui/Button.jsx";
+import { Row } from "../../components/ui/Row.jsx";
+import { ActionButton } from "../../components/ui/ActionButton.jsx";
 export function JsonEditorTextareaView({
   defaultValue,
   onChange,
@@ -49,46 +50,36 @@ export function JsonEditorTextareaView({
         onChange={(event) => setValue(event.target.value)}
       />
       {matches ? (
-        <Stack layout="row" align="center" justify="start" gap="2" my="2">
-          <Button
+        <Row justify="start" gap="2" my="2">
+          <ActionButton
             data-element-id="json-editor-save-button"
             onClick={() => {
               onChange(value);
             }}
             type="submit"
             variant="success"
-            rounded="md"
-            weight="medium"
-            layout="inlineRow"
             gap="2"
-            focusRing
-            scale="sm"
             padding="compact"
           >
             <span>
               <Trans id="tfDRzk" />
             </span>
-          </Button>
-          <Button
+          </ActionButton>
+          <ActionButton
             data-element-id="json-editor-discard-button"
             onClick={() => {
               setValue(defaultValue);
             }}
             type="submit"
             variant="danger"
-            rounded="md"
-            weight="medium"
-            layout="inlineRow"
             gap="2"
-            focusRing
-            scale="sm"
             padding="compact"
           >
             <span>
               <Trans id="bzSI52" />
             </span>
-          </Button>
-        </Stack>
+          </ActionButton>
+        </Row>
       ) : null}
     </div>
   );

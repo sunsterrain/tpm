@@ -3,7 +3,9 @@ import { SpriteImage } from "../i18n/SiteLocaleHook.jsx";
 import { useLingui } from "@lingui/react";
 import { ReversePauseOnHoverView } from "./ReversePauseOnHoverView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
 export function WebSearchDemo() {
   let { _: _ } = useLingui(),
     items = [
@@ -197,7 +199,7 @@ export function WebSearchDemo() {
         rounded="2xl"
         extraClassName="bg-slate-100"
       >
-        <Stack layout="row" align="center" gap="3">
+        <Row gap="3">
           <div className="ring-1 ring-slate-200 w-12 h-12 flex items-center justify-center rounded-full overflow-hidden bg-white shrink-0">
             <SpriteImage
               src={plugin.imageSrc}
@@ -206,14 +208,14 @@ export function WebSearchDemo() {
             />
           </div>
           <Stack textAlign="start">
-            <Text as="h3" weight="medium" scale="base">
+            <Heading level={3} weight="medium" scale="base">
               {plugin.name}
-            </Text>
+            </Heading>
             <p className="text-sm text-slate-600 line-clamp-1">
               {plugin.description}
             </p>
           </Stack>
-        </Stack>
+        </Row>
       </Stack>
     );
   return (
@@ -236,30 +238,30 @@ export function WebSearchDemo() {
         pauseOnHover={true}
         className="bg-white rounded-lg"
       >
-        <Stack layout="row" align="center" gapX="4">
+        <Row gapX="4">
           {items.slice(0, 10).map((item) => (
-            <Stack layout="row" justify="center" align="center" key={item.name}>
+            <CenteredRow key={item.name}>
               {callback({
                 plugin: item,
               })}
-            </Stack>
+            </CenteredRow>
           ))}
-        </Stack>
+        </Row>
       </ReversePauseOnHoverView>
       <ReversePauseOnHoverView
         pauseOnHover={true}
         reverse={true}
         className="bg-white rounded-lg"
       >
-        <Stack layout="row" align="center" gapX="4">
+        <Row gapX="4">
           {items.slice(10, 20).map((item) => (
-            <Stack layout="row" justify="center" align="center" key={item.name}>
+            <CenteredRow key={item.name}>
               {callback({
                 plugin: item,
               })}
-            </Stack>
+            </CenteredRow>
           ))}
-        </Stack>
+        </Row>
       </ReversePauseOnHoverView>
     </Stack>
   );

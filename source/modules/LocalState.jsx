@@ -1,6 +1,5 @@
 import * as React from "react";
 import stableStringify from "fast-json-stable-stringify";
-let LocalStateApi;
 function useEventListener(value, value2, element, value3) {
   element === undefined && (element = globalThis);
   value3 === undefined && (value3 = {});
@@ -34,9 +33,9 @@ function useEventListener(value, value2, element, value3) {
     [value, element, capture, passive, once],
   );
 }
-let options2 = {},
-  options3 = {},
-  callback = () =>
+let sharedStates = {},
+  initialStates = {},
+  getLocalStorage = () =>
     globalThis.localStorage
       ? globalThis.localStorage
       : "u" > typeof globalThis && globalThis.localStorage
@@ -46,8 +45,8 @@ let options2 = {},
           : "u" > typeof localStorage
             ? localStorage
             : null;
-const LocalState = (props) =>
-  ((value, value2 = callback()) => {
+const createPersistedState = (props) =>
+  ((value, value2 = getLocalStorage()) => {
     if (value2) {
       let options = {
         get(value3, callback2) {
@@ -90,22 +89,22 @@ const LocalState = (props) =>
             }
           });
           React.useEffect(() => {
-            options2[value5] ||
-              (options2[value5] = {
+            sharedStates[value5] ||
+              (sharedStates[value5] = {
                 callbacks: [],
                 value: state,
               });
-            options2[value5].callbacks.push(setState);
+            sharedStates[value5].callbacks.push(setState);
             ref.current = {
               deregister() {
-                let callbacks = options2[value5].callbacks,
+                let callbacks = sharedStates[value5].callbacks,
                   index = callbacks.indexOf(setState);
                 index > -1 && callbacks.splice(index, 1);
               },
               emit(value6) {
-                if (options2[value5].value !== value6) {
-                  options2[value5].value = value6;
-                  options2[value5].callbacks.forEach((callback2) => {
+                if (sharedStates[value5].value !== value6) {
+                  sharedStates[value5].value = value6;
+                  sharedStates[value5].callbacks.forEach((callback2) => {
                     setState !== callback2 &&
                       setTimeout(() => {
                         callback2(value6);
@@ -179,16 +178,16 @@ const LocalState = (props) =>
           ];
         })(
           ((value4, value5) => {
-            if (!(value4 in options3)) {
-              options3[value4] = value5;
+            if (!(value4 in initialStates)) {
+              initialStates[value4] = value5;
               return value5;
             }
             {
-              if (value5 === options3[value4]) return value5;
+              if (value5 === initialStates[value4]) return value5;
               let value6 = stableStringify(value5),
-                value7 = stableStringify(options3[value4]);
+                value7 = stableStringify(initialStates[value4]);
               return value6 === value7
-                ? options3[value4]
+                ? initialStates[value4]
                 : (console.error(
                     `⚠️ createPersistedState: inconsistant initialState provided for key ${value4} (changed from ${value7} to ${value6}). This can lead to unexpected behavior. usePersistedState should always be created with the same initialState for the same key.`,
                   ),
@@ -201,9 +200,5 @@ const LocalState = (props) =>
     }
     return React.useState;
   })("TM_" + props);
-LocalStateApi = {
-  f: LocalState,
-};
-export { LocalStateApi };
 export { useEventListener };
-export { LocalState };
+export { createPersistedState };

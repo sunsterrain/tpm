@@ -9,7 +9,10 @@ import {
 import { useLingui, Trans } from "@lingui/react";
 import { IncludeDarkModeView } from "./IncludeDarkModeView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 export function LandingHero({
   title: title2,
@@ -40,11 +43,9 @@ export function LandingHero({
         <div className="absolute left-1/2 top-48 h-72 w-full max-w-4xl -translate-x-1/2 rounded-full bg-blue-400/20 blur-3xl" />
       </div>
       <div className="mx-auto max-w-4xl">
-        <Stack
+        <Row
           mx="auto"
-          layout="row"
           fitWidth
-          align="center"
           gap="2"
           rounded="full"
           className="bg-white/80"
@@ -59,7 +60,7 @@ export function LandingHero({
             _({
               id: "8rNn0K",
             })}
-        </Stack>
+        </Row>
         <Stack mt="6">
           {title2 || (
             <h1 className="text-[length:clamp(2.25rem,11vw,3rem)] leading-[1.1] sm:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900">
@@ -88,7 +89,7 @@ export function LandingHero({
             </p>
           )}
         </Stack>
-        <Stack mt="8" mtSm="10" layout="column" align="center" gap="3">
+        <Column mt="8" mtSm="10" align="center" gap="3">
           <ThemedButton
             data-element-id="landing-hero-buy-license-button"
             id="main-buy-license-button"
@@ -104,18 +105,17 @@ export function LandingHero({
               })}
             <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
           </ThemedButton>
-          <Text as="p" scale="sm" className="text-slate-500">
+          <Paragraph scale="sm" className="text-slate-500">
             <Trans
               id="dgZ_yu"
               components={{
                 0: <Text weight="semibold" tone="error" />,
               }}
             />
-          </Text>
-        </Stack>
-        <Stack
+          </Paragraph>
+        </Column>
+        <Column
           mt="8"
-          layout="column"
           responsiveRow
           align="center"
           justify="center"
@@ -130,15 +130,15 @@ export function LandingHero({
             })}
             className="w-[180px] aspect-[628/143] mix-blend-multiply"
           />
-          <Text as="p" scale="sm" className="text-slate-600">
+          <Paragraph scale="sm" className="text-slate-600">
             <Trans
               id="POlfVr"
               components={{
                 0: <b className="text-slate-900" />,
               }}
             />
-          </Text>
-        </Stack>
+          </Paragraph>
+        </Column>
       </div>
       <ResponsiveGrid
         as="ul"
@@ -156,9 +156,8 @@ export function LandingHero({
             i18n._(landingBenefitMessage),
           )
         ).map((item) => (
-          <Stack
+          <Row
             as="li"
-            layout="row"
             align="start"
             gap="3"
             className="bg-white"
@@ -173,7 +172,7 @@ export function LandingHero({
             <span className="text-[15px] leading-6 font-medium text-slate-700">
               {item}
             </span>
-          </Stack>
+          </Row>
         ))}
       </ResponsiveGrid>
       <Stack mt="14" mtSm="16">

@@ -1,16 +1,15 @@
 import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import "@lingui/core";
-import { ProviderSettingsHook } from "./providers/ProviderSettingsHook.jsx";
+import { useProviders } from "./providers/ProviderSettingsHook.jsx";
 import * as React from "react";
 import "./ui/ThemedButton.jsx";
 import "./ui/LabeledCheckbox.jsx";
 import "./ui/StyledTextInput.jsx";
 import "./ui/AccountFormStyles.jsx";
-import { LocalState } from "./LocalState.jsx";
-import { ChatUtilitiesApi as ChatUtilitiesApiImport } from "./ChatUtilities.jsx";
+import { createPersistedState } from "./LocalState.jsx";
+import "./ChatUtilities.jsx";
 import { useGenerator } from "./ModelResponse.jsx";
-import { ProviderCatalogApi as ProviderCatalogApiImport } from "./ProviderCatalog.jsx";
 import {
   resolveProviderEndpoints,
   getDefaultProviderSettings,
@@ -23,7 +22,7 @@ import "./icons/ChevronDownIcon.jsx";
 import "./icons/ChevronRightIcon.jsx";
 import "./icons/EditPencilIcon.jsx";
 import "./icons/ExternalLinkIcon.jsx";
-import { LoadingSpinnerApi as LoadingSpinnerApiImport } from "./icons/LoadingSpinner.jsx";
+import "./icons/LoadingSpinner.jsx";
 import "@headlessui/react";
 import "./icons/MoreVerticalIcon.jsx";
 import "./icons/TrashIcon.jsx";
@@ -73,12 +72,9 @@ function LockIcon({
     </SvgIcon>
   );
 }
-var ChatUtilitiesApi = ChatUtilitiesApiImport;
-let useProviderSettings = LocalState("useProviderSettings");
-let useUserProfiles = LocalState("useUserProfiles");
+let useProviderSettings = createPersistedState("useProviderSettings");
+let useUserProfiles = createPersistedState("useUserProfiles");
 import { ApiKeysEncryptCheckboxView } from "./ProviderSettingsParts/ApiKeysEncryptCheckboxView.jsx";
-var ProviderCatalogApi = ProviderCatalogApiImport;
-var LoadingSpinnerApi = LoadingSpinnerApiImport;
 let FillSecondaryfillView = function ({
   fill = "currentColor",
   secondaryfill,
@@ -179,7 +175,7 @@ let apiSettingTextMessages = new Map([
     },
   ],
 ]);
-import { handleI18nText } from "./ProviderSettingsParts/handleI18nText.jsx";
+import { translateApiSettingText } from "./ProviderSettingsParts/handleI18nText.jsx";
 import "./ProviderSettingsParts/ProviderSettingsSecretEditButtonView.jsx";
 import "./ProviderSettingsParts/ProviderSettingsFieldToggleView.jsx";
 import { ProviderSettingsCardEditButtonView } from "./ProviderSettingsParts/ProviderSettingsCardEditButtonView.jsx";
@@ -188,10 +184,11 @@ let messageM_zVUp = {
 };
 import { ProvidersProviderSettingsView } from "./ProviderSettingsParts/ProvidersProviderSettingsView.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
+import { CenteredActions } from "./components/ui/CenteredActions.jsx";
 import { TextLink } from "./components/ui/TextLink.jsx";
 import { StrokePath } from "./components/ui/StrokePath.jsx";
 import { SvgIcon } from "./components/ui/SvgIcon.jsx";
-let useProviderSettings2 = LocalState("useProviderSettings");
+let useProviderSettings2 = createPersistedState("useProviderSettings");
 let messageMLMCnb = {
   id: "MLMCnb",
 };
@@ -203,7 +200,7 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
       getProviderSettingsByID,
       getProviderInfoByID,
       getProviderWithSettingsByID,
-    } = ProviderSettingsHook(),
+    } = useProviders(),
     { createGenerator } = useGenerator(),
     providers2 = React.useMemo(
       () =>
@@ -313,14 +310,7 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
       </Stack>
       {value ? null : (
         <>
-          <Stack
-            my="2"
-            textAlign="center"
-            spaceX="2"
-            layout="row"
-            align="center"
-            justify="center"
-          />
+          <CenteredActions my="2" spaceX="2" />
           <Stack my="4" textAlign="center" weight="semibold">
             <details>
               <summary className="my-4 cursor-pointer hover:underline">
@@ -370,7 +360,6 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
 export {
   useProviderSettings,
   useUserProfiles,
-  ChatUtilitiesApi,
   LockIcon,
   secretEditButtonClasses,
   FillSecondaryfillView,
@@ -378,12 +367,10 @@ export {
   API_KEY_USED_FOR_PATTERN,
   API_ENDPOINT_USED_FOR_PATTERN,
   ROUTE_THROUGH_TYPINGMIND_PATTERN,
-  ProviderCatalogApi,
-  LoadingSpinnerApi,
   messageM_zVUp,
 };
 export { ApiKeysEncryptCheckboxView };
-export { handleI18nText };
+export { translateApiSettingText as handleI18nText };
 export { ProviderSettingsCardEditButtonView };
 export { ProvidersProviderSettingsView };
 export { ProviderSettings };

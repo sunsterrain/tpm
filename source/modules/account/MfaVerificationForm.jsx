@@ -5,23 +5,21 @@ import { StyledTextInput } from "../ui/StyledTextInput.jsx";
 import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import {
-  FIELD_LABEL_CLASS,
-  MUTED_TEXT_CLASS,
-  LINK_BUTTON_CLASS,
-  ERROR_NOTICE_CLASS,
-} from "../ui/AccountFormStyles.jsx";
+import { ERROR_NOTICE_CLASS } from "../ui/AccountFormStyles.jsx";
+import { FormLabel } from "../components/ui/FormLabel.jsx";
+import { MutedText } from "../components/ui/MutedText.jsx";
+import { TextLinkButton } from "../components/ui/TextLinkButton.jsx";
 import { i18n } from "@lingui/core";
-import * as SimplewebauthnBrowserImport from "@simplewebauthn/browser";
 import {
   browserSupportsWebAuthn,
   startAuthentication,
 } from "@simplewebauthn/browser";
 import { isInIframe, joinClassNames } from "../ChatUtilities.jsx";
-SimplewebauthnBrowserImport;
 let value = null;
 import { handlePathBody } from "./MfaVerificationFormParts/handlePathBody.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
 function callback(text) {
   return text.replace(/\D/g, "").slice(0, 6);
 }
@@ -270,7 +268,7 @@ function MfaCodeForm({
     }
   }, [error]);
   return (
-    <Stack
+    <Column
       as="form"
       data-element-id={value4}
       onSubmit={(event) => {
@@ -284,16 +282,15 @@ function MfaCodeForm({
           });
       }}
       noValidate={true}
-      layout="column"
       gap="2"
     >
-      <label htmlFor={value7} className={FIELD_LABEL_CLASS}>
+      <FormLabel htmlFor={value7}>
         {matches ? <Trans id="K-6_le" /> : <Trans id="6fd56r" />}
-      </label>
+      </FormLabel>
       {showHelp ? (
-        <div id={value8} className={MUTED_TEXT_CLASS}>
+        <MutedText id={value8}>
           {matches ? <Trans id="qMF0D3" /> : <Trans id="EoU6br" />}
-        </div>
+        </MutedText>
       ) : null}
       <StyledTextInput
         data-element-id="mfa-code-input"
@@ -320,16 +317,13 @@ function MfaCodeForm({
         }
       />
       {value5 || extraMethodAction ? (
-        <Stack layout="column" align="start">
+        <Column align="start">
           {extraMethodAction}
           {value5 ? (
-            <button
+            <TextLinkButton
               type="button"
               data-element-id="mfa-switch-method-button"
-              className={joinClassNames(
-                LINK_BUTTON_CLASS,
-                extraMethodAction ? "py-1" : "-my-2.5 py-2.5",
-              )}
+              className={extraMethodAction ? "py-1" : "-my-2.5 py-2.5"}
               onClick={() => {
                 let state2 = matches ? "totp" : "recovery_code";
                 setState(state2);
@@ -339,16 +333,15 @@ function MfaCodeForm({
               disabled={loading || disabled}
             >
               {matches ? <Trans id="ThpfvJ" /> : <Trans id="8wYUzl" />}
-            </button>
+            </TextLinkButton>
           ) : null}
-        </Stack>
+        </Column>
       ) : null}
       <div>
         {error ? (
-          <Stack
+          <Row
             id={value9}
             role="alert"
-            layout="row"
             align="start"
             gap="2"
             mt="2"
@@ -359,11 +352,10 @@ function MfaCodeForm({
               <div>{error}</div>
               {errorAction ? <Stack mt="2">{errorAction}</Stack> : null}
             </Stack>
-          </Stack>
+          </Row>
         ) : null}
       </div>
-      <Stack
-        layout="row"
+      <Row
         gap="2"
         mt="2"
         className={joinClassNames(
@@ -371,6 +363,7 @@ function MfaCodeForm({
             ? "flex-col"
             : "flex-col-reverse sm:flex-row sm:justify-end",
         )}
+        align="none"
       >
         {onCancel && !fullWidthSubmit ? (
           <ThemedButton
@@ -409,8 +402,8 @@ function MfaCodeForm({
               })}
           </ThemedButton>
         ) : null}
-      </Stack>
-    </Stack>
+      </Row>
+    </Column>
   );
 }
 export {

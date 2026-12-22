@@ -1,7 +1,6 @@
 import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { CheckIcon } from "../icons/CheckIcon.jsx";
-import { CheckCircleFilledIcon } from "../icons/CheckCircleFilledIcon.jsx";
 import { CloudFilledIcon } from "../icons/CloudFilledIcon.jsx";
 import {
   messageWR9573,
@@ -16,10 +15,15 @@ import { useLingui, Trans } from "@lingui/react";
 import JsCookieJsCookie from "js-cookie";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
-import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
+import { FeatureItem } from "../components/blocks/FeatureItem.jsx";
 export function CloudStorageTitleButtonView({ showExpandControl = true }) {
   let { i18n } = useLingui(),
     [text, setText] = React.useState("YEARLY"),
@@ -103,13 +107,11 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
       setIsDisabled(false);
     },
     value4 = (
-      <Stack
-        layout="column"
+      <Column
         gap="5"
         className={joinClassNames(showExpandControl ? "mx-4 pb-4" : "")}
       >
-        <Stack
-          layout="column"
+        <Column
           align="center"
           justify="between"
           gap="4"
@@ -119,8 +121,7 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
           fullHeight
           className="text-white bg-gradient-to-br from-blue-700 to-blue-600"
         >
-          <Text
-            as="p"
+          <Paragraph
             data-element-id="cloud-storage-title-button"
             onClick={() => {
               window.__DEBUG_COUNTER = (window.__DEBUG_COUNTER || 0) + 1;
@@ -135,28 +136,19 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
           >
             <CloudFilledIcon className="w-8 h-8" />
             <span>TypingMind Cloud</span>
-          </Text>
-          <Stack layout="column" gap="2">
-            <Stack layout="row" align="center" justify="start" gap="2">
-              <CheckCircleFilledIcon className="text-green-400 flex-shrink-0" />
-              <span>
-                <Trans id="2UeFj9" />
-              </span>
-            </Stack>
-            <Stack layout="row" align="center" justify="start" gap="2">
-              <CheckCircleFilledIcon className="text-green-400 flex-shrink-0" />
-              <span>
-                <Trans id="RQg3Qq" />
-              </span>
-            </Stack>
-            <Stack layout="row" align="center" justify="start" gap="2">
-              <CheckCircleFilledIcon className="text-green-400 flex-shrink-0" />
-              <span>
-                <Trans id="bbwmyn" />
-              </span>
-            </Stack>
-          </Stack>
-        </Stack>
+          </Paragraph>
+          <Column gap="2">
+            <FeatureItem>
+              <Trans id="2UeFj9" />
+            </FeatureItem>
+            <FeatureItem>
+              <Trans id="RQg3Qq" />
+            </FeatureItem>
+            <FeatureItem>
+              <Trans id="bbwmyn" />
+            </FeatureItem>
+          </Column>
+        </Column>
         <ResponsiveGrid
           columns={{
             base: 1,
@@ -309,9 +301,8 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
                   }}
                   className="absolute top-0 start-0 w-full h-full opacity-0"
                 />
-                <Text
+                <InlineRow
                   className="ms-7"
-                  layout="row"
                   extraClassName="justify-between"
                   gap="2"
                 >
@@ -319,10 +310,10 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
                   <Text className="ms-auto" tone="body">
                     {item.price}
                   </Text>
-                </Text>
+                </InlineRow>
                 <Text flex className="flex-col" gap="2">
                   {item.features.map((feature) => (
-                    <Text layout="row" gap="2" key={feature.name}>
+                    <InlineRow gap="2" key={feature.name}>
                       <CheckIcon className="dark:text-green-400 w-4 h-4 text-green-600 inline align-middle" />
                       <span
                         className={joinClassNames(
@@ -333,21 +324,15 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
                       >
                         {feature.name}
                       </span>
-                    </Text>
+                    </InlineRow>
                   ))}
                 </Text>
               </label>
             ))}
         </ResponsiveGrid>
-        <Stack
-          layout="row"
-          className="flex-row"
-          align="center"
-          justify="between"
-          gap="2"
-        >
+        <SplitRow className="flex-row" gap="2">
           {flag ? null : (
-            <Button
+            <LinkButton
               data-element-id="cloud-storage-show-more-button"
               onClick={() => setFlag(true)}
               variant="linkSoft"
@@ -356,7 +341,7 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
               className="w-fit"
             >
               <Trans id="i5gfd6" />
-            </Button>
+            </LinkButton>
           )}
           <Button
             data-element-id="cloud-storage-buy-button"
@@ -386,7 +371,7 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
               <Trans id="IURrEe" />
             </span>
           </Button>
-        </Stack>
+        </SplitRow>
         {text2 ? (
           <div
             role="alert"
@@ -418,7 +403,7 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
             }}
           />
         </div>
-      </Stack>
+      </Column>
     );
   return showExpandControl ? (
     <details

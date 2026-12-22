@@ -13,7 +13,12 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { CharacterSummary } from "./CharacterSummary.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { ErrorMessage } from "../components/ui/ErrorMessage.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { MobileOnlyText } from "../components/common/MobileOnlyText.jsx";
 export function ChatSnapshotViewerDialogView({
   open,
@@ -79,9 +84,8 @@ export function ChatSnapshotViewerDialogView({
       position="top"
       showCloseButton={false}
     >
-      <Stack layout="column" className="h-[80vh]">
-        <Stack
-          layout="column"
+      <Column className="h-[80vh]">
+        <Column
           responsiveRow
           className="sm:items-center"
           justify="between"
@@ -91,16 +95,16 @@ export function ChatSnapshotViewerDialogView({
           extraClassName="border-slate-200 dark:border-white/10"
         >
           <Stack minZero>
-            <Text as="h2" scale="lg" weight="semibold">
+            <Heading scale="lg" weight="semibold">
               <Trans id="VQlqd2" />
-            </Text>
+            </Heading>
             {text2 ? (
-              <Text as="p" scale="sm" tone="soft">
+              <Paragraph scale="sm" tone="soft">
                 {text2}
-              </Text>
+              </Paragraph>
             ) : null}
           </Stack>
-          <Stack layout="row" align="center" gap="2" noShrink>
+          <Row gap="2" noShrink>
             <ThemedButton
               data-element-id="chat-snapshot-viewer-clone-button"
               theme="slate"
@@ -128,8 +132,8 @@ export function ChatSnapshotViewerDialogView({
               <CloseIcon className="w-4 h-4" />
               <Trans id="yz7wBu" />
             </ThemedButton>
-          </Stack>
-        </Stack>
+          </Row>
+        </Column>
         <Stack grow overflow="yAuto" mt="4">
           {flag ? (
             <Stack layout="row" align="center" justify="center" py="16">
@@ -144,15 +148,13 @@ export function ChatSnapshotViewerDialogView({
               py="16"
               textAlign="center"
             >
-              <Text as="p" scale="sm" tone="error">
-                {state}
-              </Text>
+              <ErrorMessage>{state}</ErrorMessage>
             </Stack>
           ) : data3 ? (
             <CharacterSummary chat={data3} showThinkingBlock={true} />
           ) : null}
         </Stack>
-      </Stack>
+      </Column>
     </AppDialog>
   );
 }

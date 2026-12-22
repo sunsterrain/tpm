@@ -1,14 +1,12 @@
-import * as ProcessImport from "process";
+import "process";
 import {
-  handleCacheKeyCacheGroup2,
+  getOrCreateCachedValue,
   getCachedValue,
 } from "../state/ClientCache.jsx";
 import {
   fetchUrl,
   BlockedAddressError,
 } from "../state/PublicNetworkAddressValidation.jsx";
-let PresignedResourceFetchApi;
-ProcessImport;
 let options = {
     "Cache-Control": "no-cache",
   },
@@ -21,7 +19,7 @@ let options = {
   handleUrlBlob = async ({ url, blob }) => {
     if (url && blob instanceof Blob)
       try {
-        await handleCacheKeyCacheGroup2({
+        await getOrCreateCachedValue({
           cacheKey: callback(url),
           cacheGroup: "file_blobs",
           expireInSeconds: 604800,
@@ -153,14 +151,6 @@ let options = {
   });
 const fetchResourceBlob = (url, value) =>
   value ? callback62(url, value) : callback8(url);
-PresignedResourceFetchApi = {
-  J: handleUrlBlob,
-  D: fetchResourceBlob,
-  p: fetchPresignedBlob,
-  E: fetchPresignedText,
-  U: readCachedFileBlob,
-};
-export { PresignedResourceFetchApi };
 export {
   fetchPresignedBlob,
   fetchPresignedText,

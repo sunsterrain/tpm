@@ -11,10 +11,14 @@ import { i18n } from "@lingui/core";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { Row } from "../../components/ui/Row.jsx";
 import { SlateBodyParagraph } from "../../components/common/SlateBodyParagraph.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { TrailingMutedText } from "../../components/common/TrailingMutedText.jsx";
 import { Button } from "../../components/ui/Button.jsx";
+import { MenuItemButton } from "../../components/ui/MenuItemButton.jsx";
 export function CloudFilesClearSelectionButton({
   eb: eb2,
   eL: eL2,
@@ -37,8 +41,7 @@ export function CloudFilesClearSelectionButton({
   eo: eo2,
 }) {
   return (
-    <Stack
-      layout="column"
+    <Column
       justify="between"
       gap="4"
       padding="4"
@@ -50,16 +53,11 @@ export function CloudFilesClearSelectionButton({
           <Trans id="QQv0M7" />
         </SlateBodyParagraph>
       ) : (
-        <Stack layout="column" gap="2">
-          <Text as="p" className="leading-none" scale="base" weight="medium">
+        <Column gap="2">
+          <Paragraph className="leading-none" scale="base" weight="medium">
             <Trans id="7FaY4u" />
-          </Text>
-          <Stack
-            layout="row"
-            align="center"
-            gap="1"
-            className="text-slate-600 dark:text-slate-300"
-          >
+          </Paragraph>
+          <Row gap="1" className="text-slate-600 dark:text-slate-300">
             <span>{LocalizedFileSizeFormatter(T10)}</span>•
             {syncStats?.totalUsageBytes ? (
               <span>
@@ -78,8 +76,8 @@ export function CloudFilesClearSelectionButton({
                     id: "hgr8eo",
                   })}
             </span>
-          </Stack>
-        </Stack>
+          </Row>
+        </Column>
       )}
       {eL2 > 0 ? (
         <div className="flex @[600px]:flex-row flex-row-reverse @[600px]:me-0 me-auto items-center gap-3">
@@ -214,7 +212,7 @@ export function CloudFilesClearSelectionButton({
                     className="mt-1 p-2 ring-1 ring-slate-200 dark:ring-white/[15%] [--anchor-gap:4px] dark:bg-[--main-dark-popup-color] absolute top-full z-50 w-[200px] rounded-[16px] bg-white shadow-lg focus:outline-none"
                   >
                     <MenuItem>
-                      <Button
+                      <MenuItemButton
                         data-element-id="cloud-files-delete-all-menu-item"
                         onClick={() => eo2(true)}
                         variant="menuDanger"
@@ -222,7 +220,6 @@ export function CloudFilesClearSelectionButton({
                         rounded="tenPx"
                         layout="row"
                         gap="2"
-                        fullWidth
                         scale="sm"
                         padding="slim"
                         cursor="pointer"
@@ -237,7 +234,7 @@ export function CloudFilesClearSelectionButton({
                             totalResult: E10,
                           }}
                         />
-                      </Button>
+                      </MenuItemButton>
                     </MenuItem>
                   </MenuItems>
                 </Menu>
@@ -246,6 +243,6 @@ export function CloudFilesClearSelectionButton({
           )}
         </div>
       ) : null}
-    </Stack>
+    </Column>
   );
 }

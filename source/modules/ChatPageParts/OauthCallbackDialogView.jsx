@@ -6,7 +6,8 @@ import { getOAuthStorageKey } from "../ModelResponse.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { ActionButton } from "../components/ui/ActionButton.jsx";
 import { RedBlock } from "../components/common/RedBlock.jsx";
 export function OauthCallbackDialogView() {
   let value = useRouter(),
@@ -40,13 +41,7 @@ export function OauthCallbackDialogView() {
       setOpen={() => {}}
       showCloseButton={false}
     >
-      <Stack
-        layout="column"
-        align="center"
-        justify="center"
-        gap="2"
-        padding="4"
-      >
+      <Column align="center" justify="center" gap="2" padding="4">
         <Stack textAlign="center">
           {state ? (
             <Stack textSize="xl" weight="semibold">
@@ -60,27 +55,21 @@ export function OauthCallbackDialogView() {
           <Stack my="2">
             <Trans id="acFGPW" />
           </Stack>
-          <Button
+          <ActionButton
             data-element-id="oauth-callback-close-button"
             onClick={() => {
               window.close();
             }}
-            variant="primary"
-            rounded="md"
-            weight="medium"
-            layout="inlineRow"
             gap="2"
-            focusRing
-            scale="sm"
             padding="compact"
           >
             <span>
               <Trans id="aRI3Om" />
             </span>
-          </Button>
+          </ActionButton>
         </Stack>
         {state ? <RedBlock>{state}</RedBlock> : null}
-      </Stack>
+      </Column>
     </AppDialog>
   );
 }

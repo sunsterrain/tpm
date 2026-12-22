@@ -2,27 +2,22 @@ import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
-import * as ReactHotToastPackage from "react-hot-toast";
-const ReactHotToastImport = {
-  K: ReactHotToastPackage["Toaster"],
-  c: ReactHotToastPackage["toast"],
-  U: ReactHotToastPackage["toast"],
-};
-import { uuidv4 } from "../state/UuidUtilities.jsx";
+import "react-hot-toast";
+import { v4 as uuidv4 } from "uuid";
 import { useRouter } from "next/router";
 import { AppDialog } from "../Dialog.jsx";
 import { getApiOrigin } from "../ChatUtilities.jsx";
 import JsCookieJsCookie from "js-cookie";
-import { LocalStateApi as LocalStateApiImport } from "../LocalState.jsx";
-import { InstalledPluginsHook } from "./InstalledPluginsHook.jsx";
+import "../LocalState.jsx";
+import { useInstalledPlugins } from "./InstalledPluginsHook.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import PluginImportAndValidation from "./PluginImportAndValidation.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredActions } from "../components/ui/CenteredActions.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
-import { Button } from "../components/ui/Button.jsx";
-ReactHotToastImport;
-LocalStateApiImport;
+import { ActionButton } from "../components/ui/ActionButton.jsx";
 let message2sahWU = {
   id: "2sahWU",
 };
@@ -37,7 +32,7 @@ function PluginImportDialog({
     [state, setState] = React.useState(null),
     [state2, setState2] = React.useState(null),
     _ = useRouter(),
-    [value, callback] = InstalledPluginsHook(null),
+    [value, callback] = useInstalledPlugins(null),
     { i18n } = useLingui(),
     chatRuntimeContext = useChatRuntimeContext(),
     items = React.useMemo(
@@ -71,10 +66,12 @@ function PluginImportDialog({
         setState2("");
         if (PluginImportAndValidation.GITHUB_PLUGIN_REGEX.test(value3))
           try {
-            let value4 = await (0,
-            PluginImportAndValidation.fetchPluginFromGithub)(value3, {
-              uuid: uuidv4(),
-            });
+            let value4 = await PluginImportAndValidation.fetchPluginFromGithub(
+              value3,
+              {
+                uuid: uuidv4(),
+              },
+            );
             setState({
               data: value4,
             });
@@ -127,8 +124,7 @@ function PluginImportDialog({
     >
       <Stack padding="4">
         {isDisabled ? (
-          <Text
-            as="h2"
+          <Heading
             scale="lg"
             className="text-center"
             my="10"
@@ -140,12 +136,12 @@ function PluginImportDialog({
             <span>
               <Trans id="r53GSi" />
             </span>
-          </Text>
+          </Heading>
         ) : null}
         {state2 ? (
-          <Text as="h2" scale="lg" tone="error" layout="center" my="10">
+          <Heading scale="lg" tone="error" layout="center" my="10">
             {state2}
-          </Text>
+          </Heading>
         ) : null}
         {state ? (
           <Stack textSize="lg" textAlign="center">
@@ -192,16 +188,8 @@ function PluginImportDialog({
                 />
               </Text>
             )}
-            <Stack
-              mt="6"
-              textAlign="center"
-              layout="row"
-              align="center"
-              justify="center"
-              wrapItems
-              gap="2"
-            >
-              <Button
+            <CenteredActions mt="6" wrapItems gap="2">
+              <ActionButton
                 data-element-id="plugins-import-confirm-button"
                 onClick={() =>
                   void (onImport
@@ -221,34 +209,23 @@ function PluginImportDialog({
                       ]),
                   setOpen(false))
                 }
-                variant="primary"
-                rounded="md"
-                weight="medium"
-                layout="inlineRow"
                 gap="2"
-                focusRing
                 scale="base"
-                padding="md"
                 disabled={isDisabled}
               >
                 {value2 ? <Trans id="2iY5s_" /> : <Trans id="T_YuOx" />}
-              </Button>
-              <Button
+              </ActionButton>
+              <ActionButton
                 data-element-id="plugins-import-cancel-button"
                 onClick={() => setOpen(false)}
                 variant="danger"
-                rounded="md"
-                weight="medium"
-                layout="inlineRow"
                 gap="2"
-                focusRing
                 scale="base"
-                padding="md"
                 disabled={isDisabled}
               >
                 <Trans id="dEgA5A" />
-              </Button>
-            </Stack>
+              </ActionButton>
+            </CenteredActions>
           </Stack>
         ) : null}
       </Stack>

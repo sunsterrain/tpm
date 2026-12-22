@@ -8,7 +8,7 @@ let callback = () => isOwnAppUrl(window.location.origin),
       SiteLocaleAndPathUtilities.SITE_LOCALE_COOKIE,
     );
     (value2 === value ||
-      (0, SharedLocaleCookieUtilities.toSharedLocale)(value2) !== value) &&
+      SharedLocaleCookieUtilities.toSharedLocale(value2) !== value) &&
       JsCookieJsCookie.set(
         SiteLocaleAndPathUtilities.SITE_LOCALE_COOKIE,
         value,
@@ -18,10 +18,10 @@ let callback = () => isOwnAppUrl(window.location.origin),
       );
   },
   setSharedLocaleCookie = (value) => {
-    let value2 = (0, SharedLocaleCookieUtilities.toSharedLocale)(value);
+    let value2 = SharedLocaleCookieUtilities.toSharedLocale(value);
     value2 &&
       callback() &&
-      (0, SharedLocaleCookieUtilities.canWriteSharedLocale)(
+      SharedLocaleCookieUtilities.canWriteSharedLocale(
         window.location.hostname,
       ) &&
       JsCookieJsCookie.set(
@@ -61,7 +61,7 @@ const resolveStoredLocale = () => {
     SiteLocaleAndPathUtilities.SITE_LOCALE_COOKIE,
   );
   return callback()
-    ? (0, SharedLocaleCookieUtilities.resolveLocaleChoice)({
+    ? SharedLocaleCookieUtilities.resolveLocaleChoice({
         sharedLocale: JsCookieJsCookie.get(
           SharedLocaleCookieUtilities.SHARED_LOCALE_COOKIE,
         ),

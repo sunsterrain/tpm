@@ -1,4 +1,4 @@
-import { MountEffectHook } from "../../ui/MountEffectHook.jsx";
+import { useMountEffect } from "../../ui/MountEffectHook.jsx";
 import {
   useBrowserVoice,
   useBrowserVoiceRate,
@@ -12,8 +12,8 @@ import {
 } from "../../icons/ReactIconsLargeSolidPack.jsx";
 import { Trans } from "@lingui/react";
 import * as React from "react";
-import { Stack } from "../../components/ui/Stack.jsx";
-import { Button } from "../../components/ui/Button.jsx";
+import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
+import { PillButton } from "../../components/ui/PillButton.jsx";
 export function SpeechPlayerPauseButtonView({
   content,
   onStopped,
@@ -30,10 +30,10 @@ export function SpeechPlayerPauseButtonView({
     }),
     ref = React.useRef(null),
     ref2 = React.useRef(null);
-  MountEffectHook(() => {
+  useMountEffect(() => {
     callback();
   });
-  MountEffectHook(() => {
+  useMountEffect(() => {
     callback2();
     ref.current = setInterval(() => {
       window.speechSynthesis.speaking || onStopped();
@@ -83,9 +83,9 @@ export function SpeechPlayerPauseButtonView({
       });
     };
   return (
-    <Stack layout="row" align="center" justify="center" gap="2" wrapItems>
+    <CenteredRow gap="2" wrapItems>
       {record.speaking && !record.paused && (
-        <Button
+        <PillButton
           data-element-id="speech-player-pause-button"
           onClick={() => {
             window.speechSynthesis.pause();
@@ -93,22 +93,19 @@ export function SpeechPlayerPauseButtonView({
           }}
           type="submit"
           variant="card"
-          rounded="full"
-          weight="semibold"
           layout="rowCenter"
           gap="2"
           transition="all"
-          scale="sm"
           padding="md"
         >
           <PauseIcon className="w-4 h-4" />
           <span>
             <Trans id="IgrLD_" />
           </span>
-        </Button>
+        </PillButton>
       )}
       {record.paused && (
-        <Button
+        <PillButton
           data-element-id="speech-player-resume-button"
           onClick={() => {
             window.speechSynthesis.resume();
@@ -116,22 +113,19 @@ export function SpeechPlayerPauseButtonView({
           }}
           type="submit"
           variant="card"
-          rounded="full"
-          weight="semibold"
           layout="rowCenter"
           gap="2"
           transition="all"
-          scale="sm"
           padding="md"
         >
           <PlayIcon className="w-4 h-4" />
           <span>
             <Trans id="v39wLo" />
           </span>
-        </Button>
+        </PillButton>
       )}
       {record.speaking && (
-        <Button
+        <PillButton
           data-element-id="speech-player-stop-button"
           onClick={() => {
             window.speechSynthesis.cancel();
@@ -139,20 +133,17 @@ export function SpeechPlayerPauseButtonView({
           }}
           type="submit"
           variant="card"
-          rounded="full"
-          weight="semibold"
           layout="rowCenter"
           gap="2"
           transition="all"
-          scale="sm"
           padding="md"
         >
           <SquareSolidIcon className="w-4 h-4" />
           <span>
             <Trans id="ygCKqB" />
           </span>
-        </Button>
+        </PillButton>
       )}
-    </Stack>
+    </CenteredRow>
   );
 }

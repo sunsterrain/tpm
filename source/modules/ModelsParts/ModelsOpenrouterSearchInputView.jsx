@@ -4,6 +4,7 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
 import { SmallSlateCaption } from "../components/common/SmallSlateCaption.jsx";
 import { TableHeaderCell } from "../components/common/TableHeaderCell.jsx";
 import { PaddedCell } from "../components/common/PaddedCell.jsx";
@@ -31,7 +32,7 @@ export function ModelsOpenrouterSearchInputView({
       selectedOrModels2.length > 0 &&
       selectedOrModels2.every((item) => selectedOrModels.includes(item));
   return (
-    <Stack fullWidth layout="column" gap="3">
+    <Column fullWidth gap="3">
       <SearchInput
         data-element-id="models-openrouter-search-input"
         placeholder={_({
@@ -167,6 +168,6 @@ export function ModelsOpenrouterSearchInputView({
           </tbody>
         </table>
       </Stack>
-    </Stack>
+    </Column>
   );
 }

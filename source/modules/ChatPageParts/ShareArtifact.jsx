@@ -17,9 +17,13 @@ import { i18n as CoreI18n } from "@lingui/core";
 import JsCookieJsCookie from "js-cookie";
 import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
 export function ShareArtifact({
   source,
   inputParams,
@@ -194,7 +198,7 @@ export function ShareArtifact({
   return (
     <Stack space="4">
       <div>
-        <Text as="h2" layout="row" gap="2" scale="lg" weight="semibold">
+        <Heading layout="row" gap="2" scale="lg" weight="semibold">
           <Trans id="P11XmC" />
           {text2 ? (
             <WarningTriangleIcon
@@ -206,10 +210,10 @@ export function ShareArtifact({
               className="w-4 h-4 shrink-0 cursor-help text-amber-700 dark:text-amber-400"
             />
           ) : null}
-        </Text>
-        <Text as="p" mt="1" scale="sm" tone="grayMuted">
+        </Heading>
+        <Paragraph mt="1" scale="sm" tone="grayMuted">
           {value ? <Trans id="zSQM3H" /> : <Trans id="aoLbaE" />}
-        </Text>
+        </Paragraph>
       </div>
       {isMissing ? <FeatureUpgradeNotice /> : null}
       {value ? null : (
@@ -260,7 +264,7 @@ export function ShareArtifact({
       {value ? (
         <Stack space="4">
           <div>
-            <Stack layout="row" align="center" justify="between" mb="1.5">
+            <SplitRow mb="1.5">
               <FieldLabel scale="sm" weight="medium">
                 <Trans id="UmPgGd" />
               </FieldLabel>
@@ -269,8 +273,8 @@ export function ShareArtifact({
                   <Trans id="6V3Ea3" />
                 </Text>
               ) : null}
-            </Stack>
-            <Stack layout="row" gap="2">
+            </SplitRow>
+            <Row gap="2" align="none">
               <input
                 data-element-id="share-artifact-link-input"
                 onClick={handleClick2}
@@ -288,25 +292,24 @@ export function ShareArtifact({
                   <Trans id="he3ygx" />
                 </span>
               </ThemedButton>
-            </Stack>
+            </Row>
           </div>
           {showManageSharedLinks ? (
-            <Text as="p" scale="sm" tone="grayMuted">
+            <Paragraph scale="sm" tone="grayMuted">
               <Trans
                 id="n6LZjg"
                 components={{
                   0: (
-                    <Button
+                    <LinkButton
                       data-element-id="share-artifact-manage-shared-links-button"
                       type="button"
                       onClick={handleClick}
-                      variant="link"
                       weight="semibold"
                     />
                   ),
                 }}
               />
-            </Text>
+            </Paragraph>
           ) : null}
         </Stack>
       ) : (
@@ -342,7 +345,7 @@ export function ShareArtifact({
           {flag2 && showManageSharedLinks ? (
             <>
               {" "}
-              <Button
+              <LinkButton
                 type="button"
                 data-element-id="share-artifact-error-manage-shared-links-button"
                 onClick={handleClick}
@@ -350,7 +353,7 @@ export function ShareArtifact({
                 weight="semibold"
               >
                 <Trans id="2Q43sq" />
-              </Button>
+              </LinkButton>
             </>
           ) : null}
         </div>

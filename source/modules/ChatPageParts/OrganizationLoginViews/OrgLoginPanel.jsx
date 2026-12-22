@@ -20,11 +20,14 @@ import {
   ERROR_NOTICE_CLASS,
   WARNING_NOTICE_CLASS,
 } from "../../ui/AccountFormStyles.jsx";
+import { MutedText } from "../../components/ui/MutedText.jsx";
 import { Trans } from "@lingui/react";
 import "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { DividerLine } from "../../components/common/DividerLine.jsx";
+import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
+import { Row } from "../../components/ui/Row.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { OrDivider } from "../../components/blocks/OrDivider.jsx";
 export function OrgLoginPanel({
   b: value,
   hostConfig,
@@ -81,13 +84,9 @@ export function OrgLoginPanel({
             <Stack mt="4">
               <OrgLoginGoogleButtonView />
               {hostConfig.allowLoginWithEmail ? (
-                <Stack my="4" layout="row" align="center" gap="4">
-                  <DividerLine />
-                  <Text scale="sm" tone="faint">
-                    <Trans id="BzEFor" />
-                  </Text>
-                  <DividerLine />
-                </Stack>
+                <OrDivider>
+                  <Trans id="BzEFor" />
+                </OrDivider>
               ) : null}
             </Stack>
           ) : null}
@@ -96,14 +95,11 @@ export function OrgLoginPanel({
               {value2 ? (
                 <div data-element-id="org-login-code-panel">
                   <Stack my="4">
-                    <div className={MUTED_TEXT_CLASS}>
+                    <MutedText>
                       <Trans id="PmlOY8" />
-                    </div>
-                    <Stack
+                    </MutedText>
+                    <CenteredRow
                       my="3"
-                      layout="row"
-                      align="center"
-                      justify="center"
                       gap="2"
                       rounded="xl"
                       className="bg-slate-100"
@@ -116,7 +112,7 @@ export function OrgLoginPanel({
                       <Text minZero className="break-all">
                         {value3}
                       </Text>
-                    </Stack>
+                    </CenteredRow>
                     <Stack mb="2" className={joinClassNames(FIELD_LABEL_CLASS)}>
                       <Trans id="qF0AL2" />
                     </Stack>
@@ -137,7 +133,7 @@ export function OrgLoginPanel({
                     />
                   </Stack>
                   {!hostConfig.alternativeLoginSupported || value6 ? null : (
-                    <div className={MUTED_TEXT_CLASS}>
+                    <MutedText>
                       <Trans
                         id="4-9ATe"
                         components={{
@@ -153,22 +149,20 @@ export function OrgLoginPanel({
                           ),
                         }}
                       />
-                    </div>
+                    </MutedText>
                   )}
                   {value7 ? (
-                    <Stack
+                    <Row
                       role="alert"
-                      layout="row"
-                      align="center"
                       gap="2"
                       my="3"
                       className={joinClassNames(ERROR_NOTICE_CLASS)}
                     >
                       <WarningTriangleIcon className="h-4 w-4 shrink-0" />
                       {value7}
-                    </Stack>
+                    </Row>
                   ) : null}
-                  <Stack mt="4" layout="row" align="center" gap="2">
+                  <Row mt="4" gap="2">
                     <ThemedButton
                       data-element-id="org-login-verify-code-button"
                       className="!h-11 grow !text-sm"
@@ -188,13 +182,12 @@ export function OrgLoginPanel({
                     >
                       <Trans id="dEgA5A" />
                     </ThemedButton>
-                  </Stack>
+                  </Row>
                 </div>
               ) : (
                 <div>
                   {value6 ? (
-                    <Stack
-                      layout="row"
+                    <Row
                       align="start"
                       gap="2"
                       my="2"
@@ -204,7 +197,7 @@ export function OrgLoginPanel({
                       <span>
                         <Trans id="UQfGo_" />
                       </span>
-                    </Stack>
+                    </Row>
                   ) : null}
                   <Stack my="4">
                     <Stack mb="2" className={joinClassNames(FIELD_LABEL_CLASS)}>
@@ -243,9 +236,8 @@ export function OrgLoginPanel({
                     </Stack>
                   ) : null}
                   {value8 ? (
-                    <Stack
+                    <Row
                       role="alert"
-                      layout="row"
                       align="start"
                       gap="2"
                       my="3"
@@ -288,20 +280,18 @@ export function OrgLoginPanel({
                           </>
                         )}
                       </Stack>
-                    </Stack>
+                    </Row>
                   ) : null}
                   {ev2 ? (
-                    <Stack
+                    <Row
                       role="alert"
-                      layout="row"
-                      align="center"
                       gap="2"
                       my="3"
                       className={joinClassNames(ERROR_NOTICE_CLASS)}
                     >
                       <WarningTriangleIcon className="h-4 w-4 shrink-0" />
                       {ev2}
-                    </Stack>
+                    </Row>
                   ) : null}
                   <Stack mt="4">
                     <ThemedButton
@@ -365,13 +355,9 @@ export function OrgLoginPanel({
           {hostConfig.oauthConnections?.length && eo2 ? (
             <div className={hostConfig.allowLoginWithEmail ? "" : "mt-4"}>
               {hostConfig.allowLoginWithEmail ? (
-                <Stack my="4" layout="row" align="center" gap="4">
-                  <DividerLine />
-                  <Text scale="sm" tone="faint">
-                    <Trans id="BzEFor" />
-                  </Text>
-                  <DividerLine />
-                </Stack>
+                <OrDivider>
+                  <Trans id="BzEFor" />
+                </OrDivider>
               ) : null}
               {hostConfig.oauthConnections.map((oauthConnection) => (
                 <LoginOauthButtonView
@@ -387,13 +373,9 @@ export function OrgLoginPanel({
         value ? (
           <div className={hostConfig.allowLoginWithEmail ? "" : "mt-8"}>
             {hostConfig.allowLoginWithEmail ? (
-              <Stack my="4" layout="row" align="center" gap="4">
-                <DividerLine />
-                <Text scale="sm" tone="faint">
-                  <Trans id="BzEFor" />
-                </Text>
-                <DividerLine />
-              </Stack>
+              <OrDivider>
+                <Trans id="BzEFor" />
+              </OrDivider>
             ) : null}
             <ThemedButton
               data-element-id="org-login-use-email-button"

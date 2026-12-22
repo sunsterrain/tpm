@@ -8,9 +8,10 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import "react/jsx-runtime";
 import { ProviderSettingsDialogView } from "./ProviderSettingsDialogView.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
 import { ProviderSettingsProviderSelectButton } from "../components/Models/ProviderSettingsProviderSelectButton.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { SmallFaintSpan } from "../components/common/SmallFaintSpan.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export const ProviderSettingsProviderListView = ({
@@ -44,12 +45,10 @@ export const ProviderSettingsProviderListView = ({
         data-element-id="provider-settings-provider-list"
         className="flex flex-row gap-2 overflow-x-auto pb-2 custom-scrollbar lg:h-full lg:flex-col lg:gap-1 lg:overflow-x-hidden lg:overflow-y-auto lg:pb-0"
       >
-        <Stack
+        <Row
           data-element-id="provider-settings-provider-item"
           data-element-key="all"
           data-provider-item={true}
-          layout="row"
-          align="center"
           position="relative"
           rounded="xl"
           shrinkNone
@@ -85,16 +84,14 @@ export const ProviderSettingsProviderListView = ({
               </SmallFaintSpan>
             </Text>
           </ProviderSettingsProviderSelectButton>
-        </Stack>
+        </Row>
         {providers.map((provider) => {
           let matches = selectedProviderID === provider.id;
           return (
-            <Stack
+            <Row
               data-element-id="provider-settings-provider-item"
               data-element-key={provider.id}
               data-provider-item={true}
-              layout="row"
-              align="center"
               position="relative"
               rounded="xl"
               shrinkNone
@@ -109,7 +106,7 @@ export const ProviderSettingsProviderListView = ({
               <ProviderSettingsProviderSelectButton
                 onClick={(event) => callback(provider.id, event)}
               >
-                <Text layout="row" gap="2">
+                <InlineRow gap="2">
                   <ModelAndProviderIcons
                     defaultURL={provider.iconURL}
                     size="rounded-medium"
@@ -133,15 +130,9 @@ export const ProviderSettingsProviderListView = ({
                       </>
                     </SmallFaintSpan>
                   </Text>
-                </Text>
+                </InlineRow>
               </ProviderSettingsProviderSelectButton>
-              <Stack
-                className="pe-2"
-                py="2"
-                extraClassName="ms-auto"
-                layout="row"
-                align="center"
-              >
+              <Row className="pe-2" py="2" extraClassName="ms-auto">
                 {provider.id !== CUSTOM_PROVIDER.id ? (
                   <Text
                     padding="1"
@@ -196,8 +187,8 @@ export const ProviderSettingsProviderListView = ({
                     <SettingsGearIcon className="w-[18px] h-[18px]" />
                   </Button>
                 ) : null}
-              </Stack>
-            </Stack>
+              </Row>
+            </Row>
           );
         })}
       </div>

@@ -5,8 +5,8 @@ import { SearchIcon } from "../icons/ClockSearchAndUtilityIcons.jsx";
 import { useDebouncedValue } from "../ui/InteractionHooks.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
-import { SyncResponseParser } from "../state/SyncResponseParser.jsx";
-import { OrganizationUsageMetricsHook } from "../account/OrganizationUsageMetricsHook.jsx";
+import { useStoredUserPrompts } from "../state/SyncResponseParser.jsx";
+import { useOrganizationUsageMetrics } from "../account/OrganizationUsageMetricsHook.jsx";
 import {
   Combobox,
   ComboboxInput,
@@ -18,11 +18,14 @@ import { i18n } from "@lingui/core";
 import * as React from "react";
 import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
+import { IconButton } from "../components/ui/IconButton.jsx";
 export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
-  let callback = OrganizationUsageMetricsHook(),
-    [items, callback2] = SyncResponseParser(null),
+  let callback = useOrganizationUsageMetrics(),
+    [items, callback2] = useStoredUserPrompts(null),
     { user, loading } = useHostedUser(),
     { chatFeatures } = useChatRuntimeContext().serverHostConfig,
     [promptSettings, setPromptSettings] = usePromptSettings({}),
@@ -103,20 +106,19 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
         }
       }}
     >
-      <Stack antialiased layout="column" gap="2">
+      <Column antialiased gap="2">
         {matches ? (
-          <Text
-            as="p"
+          <Paragraph
             layout="center"
             className="text-red-600 dark:text-red-500"
             py="4"
           >
             <Trans id="m1DS6L" />
-          </Text>
+          </Paragraph>
         ) : items2?.length < 1 ? (
-          <Text as="p" scale="sm" layout="center" tone="body" padding="4">
+          <Paragraph scale="sm" layout="center" tone="body" padding="4">
             <Trans id="10ZdnN" />
-          </Text>
+          </Paragraph>
         ) : (
           <>
             <Stack
@@ -185,18 +187,10 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
                         value={item}
                         key={item.id}
                       >
-                        <Stack
-                          group
-                          layout="row"
-                          align="center"
-                          justify="between"
-                          gap="2"
-                        >
-                          <Stack
+                        <SplitRow group gap="2">
+                          <Row
                             padding="2"
                             truncate
-                            layout="row"
-                            align="center"
                             justify="start"
                             textAlign="start"
                             gap="2"
@@ -221,9 +215,9 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
                             >
                               {item.description}
                             </Stack>
-                          </Stack>
+                          </Row>
                           <div className="group-hover:opacity-100 opacity-100 sm:opacity-0 p-1">
-                            <Button
+                            <IconButton
                               data-element-id="prompt-library-combobox-preview-button"
                               data-element-key={item.id}
                               onClick={(event) => {
@@ -241,16 +235,15 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
                               gap="1.5"
                               transition="colors"
                               scale="xs"
-                              padding="iconMd"
                               align="center"
                               antialiased
                               outlineOffset
                             >
                               <EyeIcon className="w-4 h-4 shrink-0" />
                               <Trans id="rdUucN" />
-                            </Button>
+                            </IconButton>
                           </div>
-                        </Stack>
+                        </SplitRow>
                       </ComboboxOption>
                     ))}
                   </div>
@@ -259,7 +252,7 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
             </Stack>
           </>
         )}
-      </Stack>
+      </Column>
     </Combobox>
   );
 }

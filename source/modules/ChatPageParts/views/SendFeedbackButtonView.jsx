@@ -1,9 +1,10 @@
 import * as React from "react";
-import { Button } from "../../components/ui/Button.jsx";
+import { GlassMenuButton } from "../../components/ui/GlassMenuButton.jsx";
 import { FeedbackIcon, AppDialog } from "../../Dialog.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { Text } from "../../components/ui/Text.jsx";
+import { DialogHeading } from "../../components/ui/DialogHeading.jsx";
+import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { TextLink } from "../../components/ui/TextLink.jsx";
 export function SendFeedbackButtonView({
   link: link2 = "mailto:feedback@typingmind.com",
@@ -11,38 +12,30 @@ export function SendFeedbackButtonView({
   let [isOpen, setIsOpen] = React.useState(false);
   return (
     <div>
-      <Button
+      <GlassMenuButton
         data-element-id="send-feedback-button"
         onClick={() => setIsOpen(true)}
         type="button"
-        variant="glass"
-        rounded="md"
-        layout="rowStart"
         gap="2"
-        fullWidth
-        transition="colors"
-        padding="md"
-        align="start"
-        cursor="default"
       >
         <FeedbackIcon className="h-4 w-4" aria-hidden="true" />
         <span>
           <Trans id="PDCXEl" />
         </span>
-      </Button>
+      </GlassMenuButton>
       <AppDialog
         data-element-id="feedback-dialog"
         open={isOpen}
         setOpen={setIsOpen}
       >
         <Stack textAlign="center">
-          <Text as="h2" scale="xl" weight="semibold" layout="center">
+          <DialogHeading>
             <Trans id="PDCXEl" />
-          </Text>
-          <Text as="p" my="4">
+          </DialogHeading>
+          <Paragraph my="4">
             <Trans id="OZbbiL" />
-          </Text>
-          <Text as="p" my="4">
+          </Paragraph>
+          <Paragraph my="4">
             <TextLink
               data-element-id="feedback-link"
               href={link2}
@@ -52,7 +45,7 @@ export function SendFeedbackButtonView({
             >
               {link2.startsWith("mailto:") ? link2.slice(7) : link2}
             </TextLink>
-          </Text>
+          </Paragraph>
         </Stack>
       </AppDialog>
     </div>

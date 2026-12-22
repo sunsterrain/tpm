@@ -5,9 +5,11 @@ import { AppDialog } from "../Dialog.jsx";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
 import * as React from "react";
 import { OrganizationLogin } from "./OrganizationLogin.jsx";
-import { Text } from "../components/ui/Text.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { DialogHeading } from "../components/ui/DialogHeading.jsx";
+import { Heading } from "../components/ui/Heading.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
+import { CenteredActions } from "../components/ui/CenteredActions.jsx";
+import { ActionButton } from "../components/ui/ActionButton.jsx";
 export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
   let { user } = useHostedUser(),
     isMissing = !!hostConfig.orgHadTrial;
@@ -37,78 +39,50 @@ export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
       {orgActive ? (
         user ? (
           <div>
-            <Text as="h2" layout="center" scale="xl" weight="bold">
+            <DialogHeading weight="bold">
               ⛔ Server License Expired
-            </Text>
-            <Text as="p" my="4" scale="sm" layout="center">
+            </DialogHeading>
+            <Paragraph my="4" scale="sm" layout="center">
               {"Action Required: "}
               <b>{hostConfig.name}</b>
               {
                 " server license has expired. Please contact your server administrator to renew the license. If you are the server administrator, please go to the Admin panel to see more details."
               }
-            </Text>
-            <Stack
-              mt="4"
-              textAlign="center"
-              layout="row"
-              align="center"
-              justify="center"
-              spaceX="2"
-            >
-              <Button
+            </Paragraph>
+            <CenteredActions mt="4" spaceX="2">
+              <ActionButton
                 data-element-id="admin-unauth-close-button"
                 onClick={() => setOpen(false)}
                 variant="field"
-                rounded="md"
-                weight="medium"
-                layout="inlineRow"
                 gap="space1"
-                focusRing
-                scale="sm"
-                padding="md"
               >
                 <span>Close</span>
-              </Button>
-            </Stack>
+              </ActionButton>
+            </CenteredActions>
           </div>
         ) : (
           <div>
-            <Text as="h2" layout="center" scale="xl" weight="bold">
-              Please login first
-            </Text>
-            <Text as="p" my="4" scale="sm" layout="center">
+            <DialogHeading weight="bold">Please login first</DialogHeading>
+            <Paragraph my="4" scale="sm" layout="center">
               <b>{hostConfig.name}</b>
               {" requires an account. Please login to continue."}
-            </Text>
+            </Paragraph>
             <OrganizationLogin
               hostConfig={hostConfig}
               onLoggedIn={() => {
                 window.location.reload();
               }}
             />
-            <Stack
-              mt="4"
-              textAlign="center"
-              layout="row"
-              align="center"
-              justify="center"
-              spaceX="2"
-            >
-              <Button
+            <CenteredActions mt="4" spaceX="2">
+              <ActionButton
                 data-element-id="admin-unauth-close-button"
                 onClick={() => setOpen(false)}
                 variant="field"
-                rounded="md"
-                weight="medium"
-                layout="inlineRow"
                 gap="space1"
-                focusRing
-                scale="sm"
-                padding="md"
               >
                 <span>I'll login later</span>
-              </Button>
-            </Stack>
+              </ActionButton>
+            </CenteredActions>
           </div>
         )
       ) : (
@@ -120,8 +94,7 @@ export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
               className="h-56 w-full object-cover sm:h-[250px]"
             />
           </div>
-          <Text
-            as="h2"
+          <Heading
             mt="6"
             scale="xl"
             weight="semibold"
@@ -130,32 +103,32 @@ export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
             {isMissing
               ? "You don't have an active subscription"
               : `Activate ${hostConfig.name} to continue`}
-          </Text>
+          </Heading>
           {isMissing && hostConfig.currentUserCanStartTrial ? (
-            <Text as="p" mt="2" scale="sm" className="text-slate-600">
+            <Paragraph mt="2" scale="sm" className="text-slate-600">
               {"You currently do not have access to "}
               <b>{hostConfig.name}</b>. Choose a plan to continue using your AI
               workspace.
-            </Text>
+            </Paragraph>
           ) : isMissing ? (
-            <Text as="p" mt="2" scale="sm" className="text-slate-600">
+            <Paragraph mt="2" scale="sm" className="text-slate-600">
               {"You currently do not have access to "}
               <b>{hostConfig.name}</b>. Ask a workspace admin to choose a plan
               to continue using your AI workspace.
-            </Text>
+            </Paragraph>
           ) : hostConfig.currentUserCanStartTrial ? (
-            <Text as="p" mt="2" scale="sm" className="text-slate-600">
+            <Paragraph mt="2" scale="sm" className="text-slate-600">
               {"Please start your "}
               <b>14-day free trial</b>
               {" to continue using"} <b>{hostConfig.name}</b>.
-            </Text>
+            </Paragraph>
           ) : (
-            <Text as="p" mt="2" scale="sm" className="text-slate-600">
+            <Paragraph mt="2" scale="sm" className="text-slate-600">
               {"Ask a workspace admin to start the "}
               <b>14-day free trial</b>
               {" to continue using "}
               <b>{hostConfig.name}</b>.
-            </Text>
+            </Paragraph>
           )}
           {hostConfig.currentUserCanStartTrial ? (
             <ThemedButton

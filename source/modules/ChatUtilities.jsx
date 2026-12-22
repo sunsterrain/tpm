@@ -1,10 +1,13 @@
-import { ClockSearchAndUtilityIcons } from "./icons/ClockSearchAndUtilityIcons.jsx";
+import {
+  ClockSearchAndUtilityIcons,
+  StackedCopyIcon,
+  LightbulbIcon,
+} from "./icons/ClockSearchAndUtilityIcons.jsx";
 import { MicrophoneIcon } from "./icons/MicrophoneIcon.jsx";
 import { ChatbotIcon } from "./icons/ChatbotIcon.jsx";
 import "./icons/NanoIdAndIcon.jsx";
 import "buffer";
 import { captureException } from "@sentry/browser";
-import * as SimplewebauthnBrowserImport from "@simplewebauthn/browser";
 import { browserSupportsWebAuthnAutofill } from "@simplewebauthn/browser";
 import ColorHashColorHash from "color-hash";
 import "crypto-js/aes";
@@ -12,538 +15,74 @@ import "crypto-js/enc-hex";
 import "crypto-js/enc-utf8";
 import "crypto-js/sha256";
 import "./data/ExampleChatData.jsx";
-import { WebpAssetFilenameCatalogApi as WebpAssetFilenameCatalogApiImport } from "./data/WebpAssetFilenameCatalog.jsx";
+import "./data/WebpAssetFilenameCatalog.jsx";
 import { format as DateFnsFormat } from "date-fns";
 import { de, el, es, fr, it, lb, pt, ru, uk, vi, zhCN } from "date-fns/locale";
 import JsCookieJsCookie from "js-cookie";
 import { resolveStoredLocale } from "./LocaleCookie.jsx";
 import * as Lodash from "lodash";
 import "md5";
-import * as PapaparseImport from "papaparse";
+import "papaparse";
 import "ua-parser-js";
-import { StackedCopyIcon } from "./icons/ClockSearchAndUtilityIcons.jsx";
-import { LightbulbIcon } from "./icons/ClockSearchAndUtilityIcons.jsx";
-import { BookmarkBookIcon } from "./ChatStorage.jsx";
-import { PaperclipIcon } from "./ChatStorage.jsx";
-import { PencilLineIcon } from "./ChatStorage.jsx";
-import { MagicWandIcon } from "./ChatStorage.jsx";
-import { APP_VERSION } from "./ChatStorage.jsx";
-import { BuiltInPluginCatalogApi as BuiltInPluginCatalogApiImport } from "./data/BuiltInPluginCatalog.jsx";
-import "./ChatStorage.jsx";
-import { ChatStorageSection4 as ChatStorageSection4Import } from "./ChatStorage.jsx";
-import { ChatStorageSection3 as ChatStorageSection3Import } from "./ChatStorage.jsx";
-import { AttachmentContentBuildersApi as AttachmentContentBuildersApiImport } from "./attachments/AttachmentContentBuilders.jsx";
+import {
+  BookmarkBookIcon,
+  DEFAULT_ELEVEN_MODEL_ID,
+  IS_SELF_HOSTED_BUILD,
+  PaperclipIcon,
+  PencilLineIcon,
+  MagicWandIcon,
+  APP_VERSION,
+} from "./ChatStorage.jsx";
+import "./data/BuiltInPluginCatalog.jsx";
 import "./attachments/AttachmentContentBuilders.jsx";
-import { ChatStorageSection2 as ChatStorageSection2Import } from "./ChatStorage.jsx";
-import { ChatStorageSection8 as ChatStorageSection8Import } from "./ChatStorage.jsx";
-import "./ChatStorage.jsx";
-import { ToolboxApi as ToolboxApiImport } from "./Toolbox.jsx";
+import { TOOLBOX_PLUGIN } from "./Toolbox.jsx";
 import {
   getLocalStorage,
   isUsingLocalStorageFallback,
   getAppStorage,
 } from "./Storage.jsx";
-import { UuidUtilitiesApi as UuidUtilitiesApiImport } from "./state/UuidUtilities.jsx";
-import "./state/UuidUtilities.jsx";
 import { v5 } from "uuid";
 import "./state/ApplicationConstants.jsx";
 import "./attachments/PresignedResourceFetch.jsx";
-import { ProviderCatalogApi as ProviderCatalogApiImport } from "./ProviderCatalog.jsx";
 import { builtInModels, modelPricing } from "./ProviderCatalog.jsx";
 import "./attachments/Base64DataUrlParser.jsx";
-import { SharedEnvironmentApi as SharedEnvironmentApiImport } from "./state/SharedEnvironment.jsx";
 import SharedEnvironment from "./state/SharedEnvironment.jsx";
 import "js-yaml";
 import {
   DOCUMENT_FILE_FORMAT,
   getFileFormatFromMimeType,
 } from "./attachments/FileFormatAndMimeUtilities.jsx";
-import { ToolboxSection6 as ToolboxSection6Import } from "./Toolbox.jsx";
 import {
   getCloudUrl,
   getInstanceBaseHostname,
   getIndividualAppUrl,
+  isDevelopment,
 } from "./state/RuntimeEnvironment.jsx";
-import { isDevelopment } from "./state/RuntimeEnvironment.jsx";
-import { ToolboxSection3 as ToolboxSection3Import } from "./Toolbox.jsx";
 import * as JoseImport from "jose";
-let ChatUtilitiesApi;
-let ChatUtilitiesSection1;
 let value;
-ChatUtilitiesApi = {
-  get messageActions() {
-    return messageActions;
-  },
-  get $N() {
-    return TRAINING_DATA_ACCESSIBILITY;
-  },
-  get T4() {
-    return RESOURCE_TYPE_LABEL_MESSAGES;
-  },
-  get CE() {
-    return DATA_TYPE_LABELS;
-  },
-  get rZ() {
-    return DATA_TYPE_LABEL_MESSAGES;
-  },
-  get resourceTypes() {
-    return resourceTypes;
-  },
-  get z0() {
-    return characterAvatarPaths;
-  },
-  get defaultUnpinnedActions() {
-    return defaultUnpinnedActions;
-  },
-  get hV() {
-    return DEFAULT_HIDDEN_INPUT_ACTIONS;
-  },
-  get keyboardShortcuts() {
-    return keyboardShortcuts;
-  },
-  get defaultModelId() {
-    return defaultModelId;
-  },
-  get defaultModelParameters() {
-    return defaultModelParameters;
-  },
-  get VI() {
-    return DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD;
-  },
-  get FA() {
-    return DEFAULT_QUEUE_DELAY_SECONDS;
-  },
-  get zB() {
-    return DEFAULT_SIDEBAR_COLOR_HUE;
-  },
-  get rg() {
-    return DEFAULT_SPEECH_SETTINGS;
-  },
-  get parameterGroups() {
-    return parameterGroups;
-  },
-  get defaultExportSelections() {
-    return defaultExportSelections;
-  },
-  get defaultSystemPrompt() {
-    return defaultSystemPrompt;
-  },
-  get chatTitlePrompt() {
-    return chatTitlePrompt;
-  },
-  get suggestedModelIds() {
-    return suggestedModelIds;
-  },
-  get Hp() {
-    return examplesFolderId;
-  },
-  get pz() {
-    return DEFAULT_FUNCTION_SPEC;
-  },
-  get Ev() {
-    return EXAMPLE_USER_SETTINGS;
-  },
-  get aq() {
-    return SIDEBAR_NAV_ITEMS;
-  },
-  get ow() {
-    return OPENAI_SPEECH_VOICES;
-  },
-  get LI() {
-    return providerToolDefinitions;
-  },
-  get shareTypes() {
-    return shareTypes;
-  },
-  get LT() {
-    return REVIEW_SITE_BADGES;
-  },
-  get V() {
-    return SYNC_SECTIONS;
-  },
-  get speechRecognitionProviders() {
-    return speechRecognitionProviders;
-  },
-  get vx() {
-    return processMessages;
-  },
-  get r1() {
-    return appendTextToMessage;
-  },
-  get hc() {
-    return estimatePromptCostUSD;
-  },
-  get Xp() {
-    return computeTokenExpiryDate;
-  },
-  get isChatFeatureEnabled() {
-    return isChatFeatureEnabled;
-  },
-  get Al() {
-    return isPluginAllowed;
-  },
-  get O7() {
-    return capitalize;
-  },
-  get _3() {
-    return assertNoInfiniteLoop;
-  },
-  get B5() {
-    return isHtmlOrMarkdownToolMessage;
-  },
-  get ZY() {
-    return handleKeyAsNewDevice;
-  },
-  get XP() {
-    return summarizeAttachmentSizes;
-  },
-  get joinClassNames() {
-    return joinClassNames;
-  },
-  get ff() {
-    return clearAllStorageEntries;
-  },
-  get wq() {
-    return uploadAttachment;
-  },
-  get ZI() {
-    return haveChatsChanged;
-  },
-  get q$() {
-    return formatMessagesAsTranscript;
-  },
-  get T8() {
-    return extractPluginInput;
-  },
-  get jH() {
-    return toPlainChatMessages;
-  },
-  get q_() {
-    return createSerialQueue;
-  },
-  get Pu() {
-    return ChatUtilitiesView3;
-  },
-  get Z3() {
-    return handleTextFilename;
-  },
-  get createShortId() {
-    return createShortId;
-  },
-  get hq() {
-    return registerPasskey;
-  },
-  get u7() {
-    return createSyncExecutor;
-  },
-  get e9() {
-    return ChatUtilitiesView2;
-  },
-  get Lr() {
-    return ChatUtilitiesView;
-  },
-  get eJ() {
-    return handleMessagesPercentageToCompress;
-  },
-  get fB() {
-    return decryptPayload;
-  },
-  get cloneValue() {
-    return cloneValue;
-  },
-  get aj() {
-    return function e(object, object2) {
-      if (object === object2) return true;
-      if (
-        typeof object != "object" ||
-        object === null ||
-        typeof object2 != "object" ||
-        object2 === null
-      )
-        return object === object2;
-      if (Array.isArray(object) && Array.isArray(object2)) {
-        if (object.length !== object2.length) return false;
-        for (let index = 0; index < object.length; index++)
-          if (!e(object[index], object2[index])) return false;
-        return true;
-      }
-      let keys = Object.keys(object),
-        keys2 = Object.keys(object2);
-      if (keys.length !== keys2.length) return false;
-      for (let key of keys)
-        if (!keys2.includes(key) || !e(object[key], object2[key])) return false;
-      return true;
-    };
-  },
-  get o8() {
-    return encryptSecret;
-  },
-  get JU() {
-    return escapeJsonString;
-  },
-  get asArray() {
-    return asArray;
-  },
-  get ju() {
-    return mcpConnectFetch;
-  },
-  get ic() {
-    return collectMatchingResourceIds;
-  },
-  get S1() {
-    return pipeAsync;
-  },
-  get formatBytes() {
-    return formatBytes;
-  },
-  get QS() {
-    return formatTokenCount;
-  },
-  get formatLocalizedDate() {
-    return formatLocalizedDate;
-  },
-  get normalizeChats() {
-    return normalizeChats;
-  },
-  get A$() {
-    return createNewPlugin;
-  },
-  get iB() {
-    return createNewFunction;
-  },
-  get Xl() {
-    return getTrainingDataQuery;
-  },
-  get SH() {
-    return buildSyncChangeSet;
-  },
-  get f7() {
-    return getHueBackgroundColor;
-  },
-  get mt() {
-    return countUserChats;
-  },
-  get sz() {
-    return getOAuthCallbackURL;
-  },
-  get resolveApiOrigin() {
-    return resolveApiOrigin;
-  },
-  get Jc() {
-    return buildFolderTree;
-  },
-  get uN() {
-    return getApiKeyButtonVisibility;
-  },
-  get t5() {
-    return getOAuthClientMetadata;
-  },
-  get pC() {
-    return pickOutputSettings;
-  },
-  get tc() {
-    return getOutputCustomInstructions;
-  },
-  get Uj() {
-    return countOutputSettingsChars;
-  },
-  get AU() {
-    return handlePluginFunctionPluginResponse;
-  },
-  get getProviderTools() {
-    return getProviderTools;
-  },
-  get getApiOrigin() {
-    return getApiOrigin;
-  },
-  get hueToColor() {
-    return hueToColor;
-  },
-  get aF() {
-    return nameToHexColor;
-  },
-  get getMessageText() {
-    return getMessageText;
-  },
-  get PY() {
-    return handleArgsToolInfo;
-  },
-  get ON() {
-    return getToolCallsFromMessage;
-  },
-  get o_() {
-    return getPluginResponseData;
-  },
-  get xP() {
-    return uniqueTagsByName;
-  },
-  get Lk() {
-    return hasRequiredPluginSettings;
-  },
-  get q0() {
-    return isAgentPinned;
-  },
-  get isWideViewport() {
-    return isWideViewport;
-  },
-  get JV() {
-    return hasPlanFeature;
-  },
-  get ca() {
-    return isInIframe;
-  },
-  get iy() {
-    return IS_TYPINGMIND_MAC_APP;
-  },
-  get isMacOS() {
-    return isMacOS;
-  },
-  get Ol() {
-    return exceedsStorageAllowance;
-  },
-  get RW() {
-    return isSafariBrowser;
-  },
-  get nG() {
-    return isTouchDevice;
-  },
-  get iE() {
-    return mapServerPlugins;
-  },
-  get qf() {
-    return restoreBuiltInAgentTypes;
-  },
-  get rR() {
-    return migrateBlobStorage;
-  },
-  get UU() {
-    return migrateUserCharacters;
-  },
-  get s1() {
-    return migrateUserCharactersToIndexedDB;
-  },
-  get d7() {
-    return migrateFolderChatIds;
-  },
-  get Bj() {
-    return migrateChatAgentReferences;
-  },
-  get mU() {
-    return migrateChatList;
-  },
-  get Y$() {
-    return migrateCustomModels;
-  },
-  get b1() {
-    return migrateFolderList;
-  },
-  get GF() {
-    return migrateMessageAnnotations;
-  },
-  get T5() {
-    return migrateDefaultModelParameters;
-  },
-  get i() {
-    return migrateAnthropicEndpoint;
-  },
-  get PM() {
-    return migrateDefaultModel;
-  },
-  get FL() {
-    return migrateSearchKeyToPlugin;
-  },
-  get K$() {
-    return removeUnusedOpenRouterImages;
-  },
-  get Ic() {
-    return migrateInstalledPluginsToIndexedDB;
-  },
-  get g0() {
-    return migrateUserPromptsToIndexedDB;
-  },
-  get LZ() {
-    return migrateProviderSettings;
-  },
-  get tf() {
-    return migrateDarkThemeToThemeMode;
-  },
-  get YD() {
-    return migrateInstalledModelIds;
-  },
-  get o6() {
-    return normalizeUserProfiles;
-  },
-  get m4() {
-    return migrateUserProfileHistory;
-  },
-  get qk() {
-    return migrateUserProfileAPIKeys;
-  },
-  get h7() {
-    return parseChatHash;
-  },
-  get DN() {
-    return handleQueryData;
-  },
-  get tryParseJson() {
-    return tryParseJson;
-  },
-  get fi() {
-    return polyfillFindLastIndex;
-  },
-  get Ms() {
-    return removeLegacyTokenUsage;
-  },
-  get il() {
-    return helper3;
-  },
-  get wP() {
-    return createImageThumbnail;
-  },
-  get w0() {
-    return roundTokenUsage;
-  },
-  get Qg() {
-    return filterByTitleSearch;
-  },
-  get ZL() {
-    return filterByTitleOrDescription;
-  },
-  get W() {
-    return sha256Hex;
-  },
-  get md5Hash() {
-    return md5Hash;
-  },
-  get $W() {
-    return handleHistoryMessagesResponseID;
-  },
-  get TP() {
-    return accumulateTokenUsage;
-  },
-  get uploadChatFile() {
-    return uploadChatFile;
-  },
-  get eN() {
-    return validateUserSettings;
-  },
-  get cx() {
-    return verifyLicenseToken;
-  },
-};
-SimplewebauthnBrowserImport;
-WebpAssetFilenameCatalogApiImport;
-PapaparseImport;
-BuiltInPluginCatalogApiImport;
-var ChatStorageSection4 = ChatStorageSection4Import;
-var ChatStorageSection3 = ChatStorageSection3Import;
-var AttachmentContentBuildersApi = AttachmentContentBuildersApiImport;
-var ChatStorageSection2 = ChatStorageSection2Import;
-var ChatStorageSection8 = ChatStorageSection8Import;
-ToolboxApiImport;
-var UuidUtilitiesApi = UuidUtilitiesApiImport;
-var ProviderCatalogApi = ProviderCatalogApiImport;
-var SharedEnvironmentApi = SharedEnvironmentApiImport;
+function isDeepEqual(object, object2) {
+  if (object === object2) return true;
+  if (
+    typeof object != "object" ||
+    object === null ||
+    typeof object2 != "object" ||
+    object2 === null
+  )
+    return object === object2;
+  if (Array.isArray(object) && Array.isArray(object2)) {
+    if (object.length !== object2.length) return false;
+    for (let index = 0; index < object.length; index++)
+      if (!isDeepEqual(object[index], object2[index])) return false;
+    return true;
+  }
+  let keys = Object.keys(object),
+    keys2 = Object.keys(object2);
+  if (keys.length !== keys2.length) return false;
+  for (let key of keys)
+    if (!keys2.includes(key) || !isDeepEqual(object[key], object2[key]))
+      return false;
+  return true;
+}
 let ATTACHMENT_FORMAT = Object.freeze({
   TEXT: DOCUMENT_FILE_FORMAT.TEXT,
   PDF: DOCUMENT_FILE_FORMAT.PDF,
@@ -574,7 +113,7 @@ let handleZipSourcePath = async ({ zipSource, path }) => {
       };
 };
 const SKILLS_PLUGIN = {
-  uuid: text2,
+  uuid: SKILL_PLUGIN_UUID,
   id: SKILL_RUNTIME_ID,
   title: "Skills",
   internalPlugin: true,
@@ -584,48 +123,21 @@ const SKILLS_PLUGIN = {
       id: "fn_load_skill",
       name: "Load skill",
       openaiSpec: {
-        name: text3,
+        name: LOAD_SKILL_FUNCTION,
       },
     },
     {
       id: "fn_read_skill_resource",
       name: "Read skill resource",
       openaiSpec: {
-        name: text4,
+        name: READ_SKILL_RESOURCE_FUNCTION,
       },
     },
   ],
 };
-ChatUtilitiesSection1 = {
-  I: MAX_SKILL_RESOURCE_BYTES,
-  i: MAX_SKILL_RESOURCE_FILES,
-  f: ChatUtilities,
-  r: PLUGIN_TYPE_SKILL,
-  E: ChatUtilities_E,
-  s: SKILL_RUNTIME_ID,
-  d: SKILLS_PLUGIN,
-  n: text2,
-  S: text3,
-  t: text4,
-  W: ATTACHMENT_FORMAT,
-  $: buildSkillCatalogueEntry,
-  v: buildSkillPluginFunctions,
-  O: buildSkillsPrompt,
-  Y: getAttachmentFormatFromMime,
-  q: handleZipSourcePath,
-  A: filterSkillPlugins,
-  K: getMimeTypeForPath,
-  P: isInvalidSkillPathSegment,
-  U: isValidSkillResourcePath,
-  Z: isSkillPlugin,
-  m: parseSkillFrontmatter,
-  c: validateSkillFrontmatter,
-};
-var ToolboxSection6 = ToolboxSection6Import;
-ToolboxSection3Import;
 import { createPublicKeyBytes } from "./ChatUtilitiesParts/publicKeyBytes.jsx";
 let publicKeyBytes = createPublicKeyBytes();
-let jose = JoseImport.default ?? JoseImport;
+let jose = JoseImport;
 let colorHashColorHash = new ColorHashColorHash({
   lightness: 0.4,
 });
@@ -635,7 +147,7 @@ let jsonByteLength = (value2) =>
 import { verifyLicenseToken } from "./ChatUtilitiesParts/verifyLicenseToken.jsx";
 import { normalizeChats } from "./ChatUtilitiesParts/normalizeChats.jsx";
 let resolveApiOrigin = (value2) =>
-  ChatStorageSection2.f
+  IS_SELF_HOSTED_BUILD
     ? window.location.origin
     : isDevelopment()
       ? ""
@@ -793,7 +305,7 @@ let DEFAULT_SPEECH_SETTINGS = {
   elevenStability: 0.75,
   elevenClarity: 0.75,
   elevenVoice: "EXAVITQu4vr4xnSDxMaL",
-  elevenModelID: ChatStorageSection4.z,
+  elevenModelID: DEFAULT_ELEVEN_MODEL_ID,
   openAISpeechVoice: OPENAI_SPEECH_VOICES[0],
   openAISpeechModel: "tts-1",
   openAISpeechSpeed: 1,
@@ -824,140 +336,113 @@ import { handleQueryData } from "./ChatUtilitiesParts/handleQueryData.jsx";
 import { uploadChatFile } from "./ChatUtilitiesParts/uploadChatFile.jsx";
 import { collectMatchingResourceIds } from "./ChatUtilitiesParts/collectMatchingResourceIds.jsx";
 import { createCharacterAvatarPaths } from "./ChatUtilitiesParts/characterAvatarPaths.jsx";
-import {
-  TRAINING_DATA_ACCESSIBILITY,
-  getTrainingDataQuery,
-} from "./ChatUtilitiesParts/helpers/getTrainingDataQuery.jsx";
-import { RESOURCE_TYPE_LABEL_MESSAGES } from "./ChatUtilitiesParts/data/RESOURCE_TYPE_LABEL_MESSAGES.jsx";
-import { DATA_TYPE_LABELS } from "./ChatUtilitiesParts/data/DATA_TYPE_LABELS.jsx";
-import { DATA_TYPE_LABEL_MESSAGES } from "./ChatUtilitiesParts/data/DATA_TYPE_LABEL_MESSAGES.jsx";
-import { resourceTypes } from "./ChatUtilitiesParts/data/resourceTypes.jsx";
-import { keyboardShortcuts } from "./ChatUtilitiesParts/data/keyboardShortcuts.jsx";
+import "./ChatUtilitiesParts/helpers/getTrainingDataQuery.jsx";
+import "./ChatUtilitiesParts/data/RESOURCE_TYPE_LABEL_MESSAGES.jsx";
+import "./ChatUtilitiesParts/data/DATA_TYPE_LABELS.jsx";
+import "./ChatUtilitiesParts/data/DATA_TYPE_LABEL_MESSAGES.jsx";
+import "./ChatUtilitiesParts/data/resourceTypes.jsx";
+import "./ChatUtilitiesParts/data/keyboardShortcuts.jsx";
 import { defaultModelId } from "./ChatUtilitiesParts/data/defaultModelId.jsx";
-import { defaultModelParameters } from "./ChatUtilitiesParts/data/defaultModelParameters.jsx";
-import { DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD } from "./ChatUtilitiesParts/data/DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD.jsx";
-import { DEFAULT_QUEUE_DELAY_SECONDS } from "./ChatUtilitiesParts/data/DEFAULT_QUEUE_DELAY_SECONDS.jsx";
-import { DEFAULT_SIDEBAR_COLOR_HUE } from "./ChatUtilitiesParts/data/DEFAULT_SIDEBAR_COLOR_HUE.jsx";
-import { parameterGroups } from "./ChatUtilitiesParts/data/parameterGroups.jsx";
-import { defaultExportSelections } from "./ChatUtilitiesParts/data/defaultExportSelections.jsx";
-import { defaultSystemPrompt } from "./ChatUtilitiesParts/data/defaultSystemPrompt.jsx";
-import { chatTitlePrompt } from "./ChatUtilitiesParts/data/chatTitlePrompt.jsx";
-import { suggestedModelIds } from "./ChatUtilitiesParts/data/suggestedModelIds.jsx";
-import { examplesFolderId } from "./ChatUtilitiesParts/data/examplesFolderId.jsx";
-import {
-  DEFAULT_FUNCTION_SPEC,
-  createNewFunction,
-  createNewPlugin,
-} from "./ChatUtilitiesParts/helpers/createNewPlugin.jsx";
-import { EXAMPLE_USER_SETTINGS } from "./ChatUtilitiesParts/data/EXAMPLE_USER_SETTINGS.jsx";
+import "./ChatUtilitiesParts/data/defaultModelParameters.jsx";
+import "./ChatUtilitiesParts/data/DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD.jsx";
+import "./ChatUtilitiesParts/data/DEFAULT_QUEUE_DELAY_SECONDS.jsx";
+import "./ChatUtilitiesParts/data/DEFAULT_SIDEBAR_COLOR_HUE.jsx";
+import "./ChatUtilitiesParts/data/parameterGroups.jsx";
+import "./ChatUtilitiesParts/data/defaultExportSelections.jsx";
+import "./ChatUtilitiesParts/data/defaultSystemPrompt.jsx";
+import "./ChatUtilitiesParts/data/chatTitlePrompt.jsx";
+import "./ChatUtilitiesParts/data/suggestedModelIds.jsx";
+import "./ChatUtilitiesParts/data/examplesFolderId.jsx";
+import "./ChatUtilitiesParts/helpers/createNewPlugin.jsx";
+import "./ChatUtilitiesParts/data/EXAMPLE_USER_SETTINGS.jsx";
 import { OPENAI_SPEECH_VOICES } from "./ChatUtilitiesParts/data/OPENAI_SPEECH_VOICES.jsx";
-import { shareTypes } from "./ChatUtilitiesParts/data/shareTypes.jsx";
-import { REVIEW_SITE_BADGES } from "./ChatUtilitiesParts/data/REVIEW_SITE_BADGES.jsx";
-import { SYNC_SECTIONS } from "./ChatUtilitiesParts/data/SYNC_SECTIONS.jsx";
-import { speechRecognitionProviders } from "./ChatUtilitiesParts/data/speechRecognitionProviders.jsx";
-import { appendTextToMessage } from "./ChatUtilitiesParts/helpers/appendTextToMessage.jsx";
-import { estimatePromptCostUSD } from "./ChatUtilitiesParts/helpers/estimatePromptCostUSD.jsx";
-import { computeTokenExpiryDate } from "./ChatUtilitiesParts/helpers/computeTokenExpiryDate.jsx";
-import {
-  ChatUtilitiesView3,
-  capitalize,
-  formatMessagesAsTranscript,
-  getMessageText,
-} from "./ChatUtilitiesParts/views/ChatUtilitiesView3.jsx";
-import { assertNoInfiniteLoop } from "./ChatUtilitiesParts/helpers/assertNoInfiniteLoop.jsx";
-import { isHtmlOrMarkdownToolMessage } from "./ChatUtilitiesParts/helpers/isHtmlOrMarkdownToolMessage.jsx";
-import { summarizeAttachmentSizes } from "./ChatUtilitiesParts/helpers/summarizeAttachmentSizes.jsx";
-import { joinClassNames } from "./ChatUtilitiesParts/helpers/joinClassNames.jsx";
-import { clearAllStorageEntries } from "./ChatUtilitiesParts/helpers/clearAllStorageEntries.jsx";
-import {
-  cloneValue,
-  uploadAttachment,
-} from "./ChatUtilitiesParts/helpers/uploadAttachment.jsx";
-import { haveChatsChanged } from "./ChatUtilitiesParts/helpers/haveChatsChanged.jsx";
-import { extractPluginInput } from "./ChatUtilitiesParts/helpers/extractPluginInput.jsx";
-import { toPlainChatMessages } from "./ChatUtilitiesParts/helpers/toPlainChatMessages.jsx";
-import { createSerialQueue } from "./ChatUtilitiesParts/helpers/createSerialQueue.jsx";
-import { handleTextFilename } from "./ChatUtilitiesParts/helpers/handleTextFilename.jsx";
-import { createShortId } from "./ChatUtilitiesParts/helpers/createShortId.jsx";
-import { createSyncExecutor } from "./ChatUtilitiesParts/helpers/createSyncExecutor.jsx";
-import { ChatUtilitiesView2 } from "./ChatUtilitiesParts/views/ChatUtilitiesView2.jsx";
-import { ChatUtilitiesView } from "./ChatUtilitiesParts/views/ChatUtilitiesView.jsx";
-import { handleMessagesPercentageToCompress } from "./ChatUtilitiesParts/helpers/handleMessagesPercentageToCompress.jsx";
-import { decryptPayload } from "./ChatUtilitiesParts/helpers/decryptPayload.jsx";
-import { encryptSecret } from "./ChatUtilitiesParts/helpers/encryptSecret.jsx";
-import { escapeJsonString } from "./ChatUtilitiesParts/helpers/escapeJsonString.jsx";
-import { asArray } from "./ChatUtilitiesParts/helpers/asArray.jsx";
-import { mcpConnectFetch } from "./ChatUtilitiesParts/helpers/mcpConnectFetch.jsx";
-import { pipeAsync } from "./ChatUtilitiesParts/helpers/pipeAsync.jsx";
-import { formatBytes } from "./ChatUtilitiesParts/helpers/formatBytes.jsx";
-import { formatTokenCount } from "./ChatUtilitiesParts/helpers/formatTokenCount.jsx";
-import { getHueBackgroundColor } from "./ChatUtilitiesParts/helpers/getHueBackgroundColor.jsx";
-import { countUserChats } from "./ChatUtilitiesParts/helpers/countUserChats.jsx";
-import { getOAuthCallbackURL } from "./ChatUtilitiesParts/helpers/getOAuthCallbackURL.jsx";
-import { buildFolderTree } from "./ChatUtilitiesParts/helpers/buildFolderTree.jsx";
-import { getApiKeyButtonVisibility } from "./ChatUtilitiesParts/helpers/getApiKeyButtonVisibility.jsx";
-import {
-  countOutputSettingsChars,
-  pickOutputSettings,
-} from "./ChatUtilitiesParts/helpers/countOutputSettingsChars.jsx";
-import { getOutputCustomInstructions } from "./ChatUtilitiesParts/helpers/getOutputCustomInstructions.jsx";
-import { handlePluginFunctionPluginResponse } from "./ChatUtilitiesParts/helpers/handlePluginFunctionPluginResponse.jsx";
-import { hueToColor } from "./ChatUtilitiesParts/helpers/hueToColor.jsx";
-import { handleArgsToolInfo } from "./ChatUtilitiesParts/helpers/handleArgsToolInfo.jsx";
-import { getToolCallsFromMessage } from "./ChatUtilitiesParts/helpers/getToolCallsFromMessage.jsx";
-import { getPluginResponseData } from "./ChatUtilitiesParts/helpers/getPluginResponseData.jsx";
-import { uniqueTagsByName } from "./ChatUtilitiesParts/helpers/uniqueTagsByName.jsx";
-import { hasRequiredPluginSettings } from "./ChatUtilitiesParts/helpers/hasRequiredPluginSettings.jsx";
-import { isAgentPinned } from "./ChatUtilitiesParts/helpers/isAgentPinned.jsx";
-import { isWideViewport } from "./ChatUtilitiesParts/helpers/isWideViewport.jsx";
-import { hasPlanFeature } from "./ChatUtilitiesParts/helpers/hasPlanFeature.jsx";
-import { isInIframe } from "./ChatUtilitiesParts/helpers/isInIframe.jsx";
-import { isMacOS } from "./ChatUtilitiesParts/helpers/isMacOS.jsx";
-import { exceedsStorageAllowance } from "./ChatUtilitiesParts/helpers/exceedsStorageAllowance.jsx";
-import { isSafariBrowser } from "./ChatUtilitiesParts/helpers/isSafariBrowser.jsx";
-import { isTouchDevice } from "./ChatUtilitiesParts/helpers/isTouchDevice.jsx";
-import { mapServerPlugins } from "./ChatUtilitiesParts/helpers/mapServerPlugins.jsx";
-import { migrateUserProfileAPIKeys } from "./ChatUtilitiesParts/helpers/migrateUserProfileAPIKeys.jsx";
-import { parseChatHash } from "./ChatUtilitiesParts/helpers/parseChatHash.jsx";
-import { polyfillFindLastIndex } from "./ChatUtilitiesParts/helpers/polyfillFindLastIndex.jsx";
-import { removeLegacyTokenUsage } from "./ChatUtilitiesParts/helpers/removeLegacyTokenUsage.jsx";
-import { helper3 } from "./ChatUtilitiesParts/helpers/helper3.jsx";
-import { createImageThumbnail } from "./ChatUtilitiesParts/helpers/createImageThumbnail.jsx";
-import { roundTokenUsage } from "./ChatUtilitiesParts/helpers/roundTokenUsage.jsx";
-import {
-  filterByTitleOrDescription,
-  filterByTitleSearch,
-} from "./ChatUtilitiesParts/helpers/filterByTitleOrDescription.jsx";
-import { sha256Hex } from "./ChatUtilitiesParts/helpers/sha256Hex.jsx";
-import { md5Hash } from "./ChatUtilitiesParts/helpers/md5Hash.jsx";
-import { handleHistoryMessagesResponseID } from "./ChatUtilitiesParts/helpers/handleHistoryMessagesResponseID.jsx";
-import { accumulateTokenUsage } from "./ChatUtilitiesParts/helpers/accumulateTokenUsage.jsx";
-import { validateUserSettings } from "./ChatUtilitiesParts/helpers/validateUserSettings.jsx";
+import "./ChatUtilitiesParts/data/shareTypes.jsx";
+import "./ChatUtilitiesParts/data/REVIEW_SITE_BADGES.jsx";
+import "./ChatUtilitiesParts/data/SYNC_SECTIONS.jsx";
+import "./ChatUtilitiesParts/data/speechRecognitionProviders.jsx";
+import "./ChatUtilitiesParts/helpers/appendTextToMessage.jsx";
+import "./ChatUtilitiesParts/helpers/estimatePromptCostUSD.jsx";
+import "./ChatUtilitiesParts/helpers/computeTokenExpiryDate.jsx";
+import "./ChatUtilitiesParts/views/ChatUtilitiesView3.jsx";
+import "./ChatUtilitiesParts/helpers/assertNoInfiniteLoop.jsx";
+import "./ChatUtilitiesParts/helpers/isHtmlOrMarkdownToolMessage.jsx";
+import "./ChatUtilitiesParts/helpers/summarizeAttachmentSizes.jsx";
+import "./ChatUtilitiesParts/helpers/joinClassNames.jsx";
+import "./ChatUtilitiesParts/helpers/clearAllStorageEntries.jsx";
+import "./ChatUtilitiesParts/helpers/uploadAttachment.jsx";
+import "./ChatUtilitiesParts/helpers/haveChatsChanged.jsx";
+import "./ChatUtilitiesParts/helpers/extractPluginInput.jsx";
+import "./ChatUtilitiesParts/helpers/toPlainChatMessages.jsx";
+import "./ChatUtilitiesParts/helpers/createSerialQueue.jsx";
+import "./ChatUtilitiesParts/helpers/handleTextFilename.jsx";
+import "./ChatUtilitiesParts/helpers/createShortId.jsx";
+import "./ChatUtilitiesParts/helpers/createSyncExecutor.jsx";
+import "./ChatUtilitiesParts/views/ChatUtilitiesView2.jsx";
+import "./ChatUtilitiesParts/views/ChatUtilitiesView.jsx";
+import "./ChatUtilitiesParts/helpers/handleMessagesPercentageToCompress.jsx";
+import "./ChatUtilitiesParts/helpers/decryptPayload.jsx";
+import "./ChatUtilitiesParts/helpers/encryptSecret.jsx";
+import "./ChatUtilitiesParts/helpers/escapeJsonString.jsx";
+import "./ChatUtilitiesParts/helpers/asArray.jsx";
+import "./ChatUtilitiesParts/helpers/mcpConnectFetch.jsx";
+import "./ChatUtilitiesParts/helpers/pipeAsync.jsx";
+import "./ChatUtilitiesParts/helpers/formatBytes.jsx";
+import "./ChatUtilitiesParts/helpers/formatTokenCount.jsx";
+import "./ChatUtilitiesParts/helpers/getHueBackgroundColor.jsx";
+import "./ChatUtilitiesParts/helpers/countUserChats.jsx";
+import "./ChatUtilitiesParts/helpers/getOAuthCallbackURL.jsx";
+import "./ChatUtilitiesParts/helpers/buildFolderTree.jsx";
+import "./ChatUtilitiesParts/helpers/getApiKeyButtonVisibility.jsx";
+import "./ChatUtilitiesParts/helpers/countOutputSettingsChars.jsx";
+import "./ChatUtilitiesParts/helpers/getOutputCustomInstructions.jsx";
+import "./ChatUtilitiesParts/helpers/handlePluginFunctionPluginResponse.jsx";
+import "./ChatUtilitiesParts/helpers/hueToColor.jsx";
+import "./ChatUtilitiesParts/helpers/handleArgsToolInfo.jsx";
+import "./ChatUtilitiesParts/helpers/getToolCallsFromMessage.jsx";
+import "./ChatUtilitiesParts/helpers/getPluginResponseData.jsx";
+import "./ChatUtilitiesParts/helpers/uniqueTagsByName.jsx";
+import "./ChatUtilitiesParts/helpers/hasRequiredPluginSettings.jsx";
+import "./ChatUtilitiesParts/helpers/isAgentPinned.jsx";
+import "./ChatUtilitiesParts/helpers/isWideViewport.jsx";
+import "./ChatUtilitiesParts/helpers/hasPlanFeature.jsx";
+import "./ChatUtilitiesParts/helpers/isInIframe.jsx";
+import "./ChatUtilitiesParts/helpers/isMacOS.jsx";
+import "./ChatUtilitiesParts/helpers/exceedsStorageAllowance.jsx";
+import "./ChatUtilitiesParts/helpers/isSafariBrowser.jsx";
+import "./ChatUtilitiesParts/helpers/isTouchDevice.jsx";
+import "./ChatUtilitiesParts/helpers/mapServerPlugins.jsx";
+import "./ChatUtilitiesParts/helpers/migrateUserProfileAPIKeys.jsx";
+import "./ChatUtilitiesParts/helpers/parseChatHash.jsx";
+import "./ChatUtilitiesParts/helpers/polyfillFindLastIndex.jsx";
+import "./ChatUtilitiesParts/helpers/removeLegacyTokenUsage.jsx";
+import "./ChatUtilitiesParts/helpers/helper3.jsx";
+import "./ChatUtilitiesParts/helpers/createImageThumbnail.jsx";
+import "./ChatUtilitiesParts/helpers/roundTokenUsage.jsx";
+import "./ChatUtilitiesParts/helpers/filterByTitleOrDescription.jsx";
+import "./ChatUtilitiesParts/helpers/sha256Hex.jsx";
+import "./ChatUtilitiesParts/helpers/md5Hash.jsx";
+import "./ChatUtilitiesParts/helpers/handleHistoryMessagesResponseID.jsx";
+import "./ChatUtilitiesParts/helpers/accumulateTokenUsage.jsx";
+import "./ChatUtilitiesParts/helpers/validateUserSettings.jsx";
 import { loadJSZip } from "./ChatUtilitiesParts/helpers/loadExportArchive.jsx";
 import { getMimeTypeForPath } from "./ChatUtilitiesParts/helpers/getMimeTypeForPath.jsx";
 import {
   SKILL_RUNTIME_ID,
-  buildSkillPluginFunctions,
-  text2,
-  text3,
-  text4,
+  SKILL_PLUGIN_UUID,
+  LOAD_SKILL_FUNCTION,
+  READ_SKILL_RESOURCE_FUNCTION,
 } from "./ChatUtilitiesParts/helpers/buildSkillPluginFunctions.jsx";
-import { MAX_SKILL_RESOURCE_BYTES } from "./ChatUtilitiesParts/data/MAX_SKILL_RESOURCE_BYTES.jsx";
-import { MAX_SKILL_RESOURCE_FILES } from "./ChatUtilitiesParts/data/MAX_SKILL_RESOURCE_FILES.jsx";
-import { ChatUtilities } from "./ChatUtilitiesParts/data/ChatUtilities.jsx";
-import {
-  PLUGIN_TYPE_SKILL,
-  buildSkillCatalogueEntry,
-  filterSkillPlugins,
-  isSkillPlugin,
-} from "./ChatUtilitiesParts/helpers/buildSkillCatalogueEntry.jsx";
-import { ChatUtilities_E } from "./ChatUtilitiesParts/data/ChatUtilities_E.jsx";
-import { buildSkillsPrompt } from "./ChatUtilitiesParts/helpers/buildSkillsPrompt.jsx";
-import { isInvalidSkillPathSegment } from "./ChatUtilitiesParts/helpers/isInvalidSkillPathSegment.jsx";
-import { isValidSkillResourcePath } from "./ChatUtilitiesParts/helpers/isValidSkillResourcePath.jsx";
-import { parseSkillFrontmatter } from "./ChatUtilitiesParts/helpers/parseSkillFrontmatter.jsx";
-import { validateSkillFrontmatter } from "./ChatUtilitiesParts/helpers/validateSkillFrontmatter.jsx";
-import { text6 } from "./ChatUtilitiesParts/data/text6.jsx";
+import "./ChatUtilitiesParts/data/MAX_SKILL_RESOURCE_BYTES.jsx";
+import "./ChatUtilitiesParts/data/MAX_SKILL_RESOURCE_FILES.jsx";
+import "./ChatUtilitiesParts/data/ChatUtilities.jsx";
+import "./ChatUtilitiesParts/helpers/buildSkillCatalogueEntry.jsx";
+import "./ChatUtilitiesParts/data/ChatUtilities_E.jsx";
+import "./ChatUtilitiesParts/helpers/buildSkillsPrompt.jsx";
+import "./ChatUtilitiesParts/helpers/isInvalidSkillPathSegment.jsx";
+import "./ChatUtilitiesParts/helpers/isValidSkillResourcePath.jsx";
+import "./ChatUtilitiesParts/helpers/parseSkillFrontmatter.jsx";
+import "./ChatUtilitiesParts/helpers/validateSkillFrontmatter.jsx";
+import { AGENT_UUID_NAMESPACE } from "./ChatUtilitiesParts/data/text6.jsx";
 export {
   loadJSZip,
   readZipEntryAsString,
@@ -1259,7 +744,7 @@ let getOAuthClientMetadata = (value2) => ({
             if (value3) {
               if (
                 value3.hostname &&
-                (allowCustomDomain || ChatStorageSection2.f)
+                (allowCustomDomain || IS_SELF_HOSTED_BUILD)
               )
                 (hostname = value3.hostname).split(":")[0] === "localhost" &&
                   (text = "http");
@@ -1286,8 +771,8 @@ let getProviderTools = () =>
   providerToolDefinitions
     .filter((providerToolDefinition) => !providerToolDefinition.hidden)
     .map((item) => ({
-      id: v5(item.id, text6),
-      uuid: v5(item.id, text6),
+      id: v5(item.id, AGENT_UUID_NAMESPACE),
+      uuid: v5(item.id, AGENT_UUID_NAMESPACE),
       sourceUUID: null,
       title: item.name,
       iconURL: item.iconURL,
@@ -1307,7 +792,7 @@ let getProviderTools = () =>
 function isPluginAllowed(value2, value3) {
   return (
     !!value2 &&
-    (value2.uuid === ToolboxSection6.f.uuid ||
+    (value2.uuid === TOOLBOX_PLUGIN.uuid ||
       value2.providerToolID === "PROVIDER_WEB_SEARCH" ||
       value2.id === "get_web_search_results" ||
       value2.id === "gpt_image_editor" ||
@@ -1315,20 +800,7 @@ function isPluginAllowed(value2, value3) {
       value3)
   );
 }
-export { ChatUtilitiesSection1, ChatUtilitiesApi };
-export {
-  SharedEnvironmentApi,
-  publicKeyBytes,
-  jose,
-  tryParseJson,
-  jsonByteLength,
-  ProviderCatalogApi,
-  UuidUtilitiesApi,
-  AttachmentContentBuildersApi,
-  ChatStorageSection8,
-  messageActions,
-  ChatStorageSection3,
-};
+export { publicKeyBytes, jose, tryParseJson, jsonByteLength, messageActions };
 export {
   characterAvatarPaths,
   isChatFeatureEnabled,
@@ -1378,3 +850,5 @@ export {
   processMessages,
 };
 export { SKILLS_PLUGIN, getAttachmentFormatFromMime, ATTACHMENT_FORMAT };
+export { isDeepEqual };
+export { handleZipSourcePath };

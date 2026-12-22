@@ -11,7 +11,10 @@ import {
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { NewSystemInstruction } from "../components/common/NewSystemInstruction.jsx";
 export function ModelSettingsOverrideGlobalToggleView({
   modelInfo,
@@ -64,11 +67,9 @@ export function ModelSettingsOverrideGlobalToggleView({
         mt="6"
         className={joinClassNames(!enabled && "opacity-30 pointer-events-none")}
       >
-        <Stack layout="column" gap="2">
-          <Stack layout="row" align="center" justify="between" wrapItems>
-            <Stack
-              layout="row"
-              align="center"
+        <Column gap="2">
+          <SplitRow wrapItems>
+            <Row
               antialiased
               textSize="sm"
               weight="semibold"
@@ -76,7 +77,7 @@ export function ModelSettingsOverrideGlobalToggleView({
               className="text-slate-900 leading-5 dark:text-white"
             >
               <Trans id="WUMeSt" />{" "}
-              <Button
+              <LinkButton
                 data-element-id="model-settings-system-instruction-reset-button"
                 onClick={() =>
                   setModelParameters({
@@ -87,9 +88,9 @@ export function ModelSettingsOverrideGlobalToggleView({
                 scale="xs"
               >
                 (<Trans id="L-rMC9" />)
-              </Button>
-            </Stack>
-          </Stack>
+              </LinkButton>
+            </Row>
+          </SplitRow>
           <NewSystemInstruction
             placeholder={_({
               id: "rHUldn",
@@ -102,7 +103,7 @@ export function ModelSettingsOverrideGlobalToggleView({
             }
             rows={3}
           />
-        </Stack>
+        </Column>
         <ConfigurableToggleSwitch
           data-element-id="model-settings-streaming-toggle"
           labelOrder="last"

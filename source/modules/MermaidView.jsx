@@ -6,10 +6,11 @@ import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { ImageViewerDialog } from "./chat/AttachmentAndImageViewer.jsx";
-import { Theme } from "./Theme.jsx";
+import { useTheme } from "./Theme.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { Text } from "./components/ui/Text.jsx";
 import { Button } from "./components/ui/Button.jsx";
+import { PillButton } from "./components/ui/PillButton.jsx";
 import { SvgIcon } from "./components/ui/SvgIcon.jsx";
 let options = {
   js: "js",
@@ -93,21 +94,17 @@ function MermaidView({
                 [options[language]]: code2,
               })}
             />
-            <Button
+            <PillButton
               data-element-id="response-code-block-codepen-button"
               type="submit"
               variant="menu"
-              rounded="full"
-              weight="semibold"
               layout="rowCenter"
               transition="all"
-              scale="sm"
-              padding="tight"
               className="mb-2 sm:mb-0 ring-1 ring-inset ring-slate-400 dark:ring-slate-600 font-sans"
             >
               <Trans id="jZlMgr" />{" "}
               <OpenInSquareIcon className="h-3 w-3 inline-block" />
-            </Button>
+            </PillButton>
           </form>
         ) : null}
       </Stack>
@@ -142,7 +139,7 @@ let text =
   "inline-flex items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-200 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white";
 function MermaidDiagram({ code: code2 }) {
   let { _: _ } = useLingui(),
-    { isDarkMode } = Theme(),
+    { isDarkMode } = useTheme(),
     [state, setState] = React.useState(null),
     [flag, setFlag] = React.useState(false),
     [count2, setCount2] = React.useState(0),

@@ -1,8 +1,7 @@
 import * as React from "react";
 import JsCookieJsCookie from "js-cookie";
-import { ToolboxSection4 as ToolboxSection4Import } from "../Toolbox.jsx";
-var ToolboxSection4 = ToolboxSection4Import;
-const CloudTokenHook = () => {
+import { decodeJwtOrNull } from "../Toolbox.jsx";
+const useCloudToken = () => {
   let [state, setState] = React.useState(null);
   React.useEffect(() => {
     handleTypingmindcloud_token_changed();
@@ -20,7 +19,7 @@ const CloudTokenHook = () => {
   let handleTypingmindcloud_token_changed = () => {
     try {
       let value = JsCookieJsCookie.get("typingmindcloud_token"),
-        state2 = (0, ToolboxSection4.f)(value);
+        state2 = decodeJwtOrNull(value);
       setState(state2);
     } catch (error) {
       console.error("cloud token decoded error:", error);
@@ -33,4 +32,4 @@ const CloudTokenHook = () => {
     },
   };
 };
-export { CloudTokenHook };
+export { useCloudToken };

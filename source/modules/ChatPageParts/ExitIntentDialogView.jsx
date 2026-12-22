@@ -6,7 +6,7 @@ import { toast } from "react-hot-toast";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { OnVerifyRefreshKeyView } from "./OnVerifyRefreshKeyView.jsx";
-import { Text } from "../components/ui/Text.jsx";
+import { DialogHeading } from "../components/ui/DialogHeading.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export function ExitIntentDialogView({ open, setOpen }) {
@@ -82,7 +82,7 @@ export function ExitIntentDialogView({ open, setOpen }) {
       showCloseButton={false}
     >
       <div className="text-6xl text-center my-4 animate-wave">🎁</div>
-      <Text as="h2" scale="xl" weight="bold" layout="center">
+      <DialogHeading weight="bold">
         <Trans
           id="iEXwEU"
           components={{
@@ -91,7 +91,7 @@ export function ExitIntentDialogView({ open, setOpen }) {
             ),
           }}
         />
-      </Text>
+      </DialogHeading>
       <Stack my="4" textAlign="center" textSize="sm">
         <Trans
           id="pODLm6"
