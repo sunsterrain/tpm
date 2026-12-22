@@ -31,6 +31,8 @@ let LOGIN_EVENT_TOKEN_CHANGED = "tokenChanged";
 import "./CloudLoginFormParts/handleIsQueuedIsReady.jsx";
 import { handleIsReadyIsBusy } from "./CloudLoginFormParts/handleIsReadyIsBusy.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Field } from "../components/ui/Field.jsx";
+import { Button } from "../components/ui/Button.jsx";
 import { SpacedRule } from "../components/common/SpacedRule.jsx";
 let messageFWsBTs = {
   id: "fWsBTs",
@@ -251,13 +253,13 @@ function CloudLoginForm({
         } catch (error) {
           console.error("passkey login failed", error.name);
           setIsDisabled(false);
-          if ("InvalidStateError" === error.name)
+          if (error.name === "InvalidStateError")
             toast.error(
               CoreI18n._({
                 id: "EhM3Oo",
               }),
             );
-          else if (!("NotAllowedError" === error.name)) {
+          else if (!(error.name === "NotAllowedError")) {
             toast.error(
               CoreI18n._({
                 id: "ajVxC-",
@@ -399,17 +401,22 @@ function CloudLoginForm({
             <Stack my="1" weight="semibold">
               <Trans id="B9mcRt" />
             </Stack>
-            <input
+            <Field
               data-element-id="login-code-input"
               ref={inputRef2}
               type="text"
               disabled={isDisabled}
               placeholder="XXXXXXXX"
-              className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 dark:bg-zinc-700 text-xl text-center"
+              variant="raisedLight"
+              rounded="md"
+              layout="none"
+              padding="y2"
+              fullWidth
+              className="px-3 text-xl text-center"
               value={value2}
               onChange={(event) => setValue2(event.target.value)}
               onKeyDown={(event) => {
-                if ("Enter" === event.key) {
+                if (event.key === "Enter") {
                   event.preventDefault();
                   handleClick3();
                 }
@@ -422,9 +429,10 @@ function CloudLoginForm({
                 id="4-9ATe"
                 components={{
                   0: (
-                    <button
+                    <Button
                       data-element-id="login-alternative-method-button"
-                      className="text-blue-500 font-medium hover:underline"
+                      variant="link"
+                      weight="medium"
                       onClick={() => {
                         setFlag2(true);
                         setFlag(false);
@@ -447,23 +455,42 @@ function CloudLoginForm({
             </Stack>
           )}
           <Stack my="4" layout="row" align="center" justify="center" gap="2">
-            <button
+            <Button
               data-element-id="login-verify-code-button"
               onClick={handleClick3}
               disabled={isDisabled || !value2}
-              className="flex items-center justify-center px-3 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors gap-2"
+              variant="primary"
+              rounded="md"
+              weight="medium"
+              layout="rowCenter"
+              gap="2"
+              focusRing
+              transition="colors"
+              scale="sm"
+              padding="cozy"
+              disabledCursor
             >
               {isDisabled ? <LoadingSpinner /> : null}
               <Trans id="hQRttt" />
-            </button>
-            <button
+            </Button>
+            <Button
               data-element-id="login-cancel-code-button"
               onClick={() => setFlag(false)}
               disabled={isDisabled}
-              className="flex items-center justify-center px-3 py-2 border border-transparent text-sm font-medium rounded-md text-black focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:bg-gray-400 disabled:cursor-default transition-colors gap-2 disabled:text-white dark:text-white"
+              rounded="md"
+              weight="medium"
+              layout="rowCenter"
+              gap="2"
+              focusRing
+              transition="colors"
+              scale="sm"
+              padding="cozy"
+              border
+              disabledCursor
+              className="border-transparent text-black disabled:bg-gray-400 disabled:text-white dark:text-white"
             >
               <Trans id="dEgA5A" />
-            </button>
+            </Button>
           </Stack>
         </div>
       ) : (
@@ -472,7 +499,7 @@ function CloudLoginForm({
             className={joinClassNames(
               "my-4",
               "transition-opacity",
-              isDisabled && "passkey" === text
+              isDisabled && text === "passkey"
                 ? "opacity-0 pointer-events-none"
                 : "",
             )}
@@ -494,20 +521,24 @@ function CloudLoginForm({
                 </span>
               )}
             </Stack>
-            <input
+            <Field
               data-element-id="login-email-input"
               ref={inputRef}
               type="email"
               disabled={isDisabled || !allowChangeEmail}
               placeholder="example@gmail.com"
-              className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm dark:bg-zinc-700 disabled:text-gray-500 dark:border-zinc-500"
+              variant="raisedLight"
+              scale="field"
+              rounded="md"
+              layout="none"
+              className="disabled:text-gray-500 dark:border-zinc-500"
               value={value}
               onChange={(event) => {
                 setValue(event.target.value);
                 cancelQueuedSend();
               }}
               onKeyDown={(event) => {
-                if ("Enter" === event.key && value) {
+                if (event.key === "Enter" && value) {
                   event.preventDefault();
                   handleClick2();
                 }
@@ -537,7 +568,7 @@ function CloudLoginForm({
                 {_}
               </Stack>
             )}
-            {isDisabled && "passkey" === text ? null : (
+            {isDisabled && text === "passkey" ? null : (
               <Stack
                 my="4"
                 layout="row"
@@ -545,11 +576,21 @@ function CloudLoginForm({
                 justify="center"
                 gap="2"
               >
-                <button
+                <Button
                   data-element-id="login-send-email-button"
                   onClick={handleClick2}
                   disabled={isDisabled || isQueued || flag5 || !value}
-                  className="flex w-full items-center justify-center px-3 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors gap-2"
+                  variant="primary"
+                  rounded="md"
+                  weight="medium"
+                  layout="rowCenter"
+                  gap="2"
+                  fullWidth
+                  focusRing
+                  transition="colors"
+                  scale="sm"
+                  padding="cozy"
+                  disabledCursor
                 >
                   {isDisabled || isQueued ? (
                     <LoadingSpinner />
@@ -557,7 +598,7 @@ function CloudLoginForm({
                     <AccountLocaleAndAuthIcons />
                   )}
                   {isQueued ? <Trans id="QOq-NN" /> : <Trans id="7xHXyX" />}
-                </button>
+                </Button>
               </Stack>
             )}
           </div>
@@ -565,7 +606,7 @@ function CloudLoginForm({
             <div
               className={joinClassNames(
                 "transition-opacity",
-                isDisabled && "email" === text
+                isDisabled && text === "email"
                   ? "opacity-0 pointer-events-none"
                   : "",
               )}
@@ -578,18 +619,28 @@ function CloudLoginForm({
                 justify="center"
                 gap="2"
               >
-                <button
+                <Button
                   data-element-id="login-passkey-button"
                   onClick={() => {
                     cancelQueuedSend();
                     callback4();
                   }}
                   disabled={isDisabled}
-                  className="flex w-full items-center justify-center px-3 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors gap-2"
+                  variant="primary"
+                  rounded="md"
+                  weight="medium"
+                  layout="rowCenter"
+                  gap="2"
+                  fullWidth
+                  focusRing
+                  transition="colors"
+                  scale="sm"
+                  padding="cozy"
+                  disabledCursor
                 >
                   {isDisabled ? <LoadingSpinner /> : <KeyVerticalIcon />}
                   <Trans id="91gK4_" />
-                </button>
+                </Button>
               </Stack>
             </div>
           ) : null}

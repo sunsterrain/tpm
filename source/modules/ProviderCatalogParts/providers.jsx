@@ -20,7 +20,7 @@ export function createProviders() {
           label: "API Key",
           placeholder: "sk-proj-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
           type: "password",
-          required: !0,
+          required: true,
         },
         {
           name: "openAIOrgID",
@@ -62,7 +62,7 @@ export function createProviders() {
         {
           key: "Authorization",
           value: "Bearer {apiKey}",
-          required: !0,
+          required: true,
         },
         {
           key: "OpenAI-Organization",
@@ -89,7 +89,7 @@ export function createProviders() {
           label: "API Key",
           placeholder: "sk-ant-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
           type: "password",
-          required: !0,
+          required: true,
         },
         {
           name: "endpoint",
@@ -134,7 +134,7 @@ export function createProviders() {
           label: "API Key",
           placeholder: "AIzaxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
           type: "password",
-          required: !0,
+          required: true,
         },
         {
           name: "endpoint",
@@ -212,7 +212,7 @@ export function createProviders() {
           description: "API key used for OpenRouter requests.",
           placeholder: "sk-or-v1-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
           type: "password",
-          required: !0,
+          required: true,
         },
       ],
       headerRows: [
@@ -253,7 +253,7 @@ export function createProviders() {
           description: "API key used for Amazon Bedrock requests.",
           placeholder: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
           type: "password",
-          required: !0,
+          required: true,
         },
         {
           name: "awsRegion",
@@ -270,14 +270,14 @@ export function createProviders() {
           description:
             "Route Amazon Bedrock requests through TypingMind. Turn this off to connect to Amazon Bedrock directly.",
           type: "boolean",
-          defaultValue: !0,
+          defaultValue: true,
         },
       ],
       headerRows: [
         {
           key: "Authorization",
           value: "Bearer {apiKey}",
-          required: !0,
+          required: true,
         },
       ],
       testModelID: "amazon-bedrock/global.amazon.ergo-1.0",
@@ -325,14 +325,14 @@ export function createProviders() {
           description: "API key used for SpaceXAI API requests.",
           placeholder: "xai-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
           type: "password",
-          required: !0,
+          required: true,
         },
       ],
       headerRows: [
         {
           key: "Authorization",
           value: "Bearer {apiKey}",
-          required: !0,
+          required: true,
         },
       ],
       testAPIKeyEndpoint: "https://api.x.ai/v1/models",
@@ -372,14 +372,14 @@ export function createProviders() {
           description: "API key used for DeepSeek API requests.",
           placeholder: "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
           type: "password",
-          required: !0,
+          required: true,
         },
       ],
       headerRows: [
         {
           key: "Authorization",
           value: "Bearer {apiKey}",
-          required: !0,
+          required: true,
         },
       ],
       testAPIKeyEndpoint: "https://api.deepseek.com/models",
@@ -416,14 +416,14 @@ export function createProviders() {
           description: "API key used for Moonshot API requests.",
           placeholder: "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
           type: "password",
-          required: !0,
+          required: true,
         },
       ],
       headerRows: [
         {
           key: "Authorization",
           value: "Bearer {apiKey}",
-          required: !0,
+          required: true,
         },
       ],
       testAPIKeyEndpoint: "https://api.moonshot.ai/v1/models",
@@ -465,7 +465,7 @@ export function createProviders() {
           description: "API key used for Z.AI API requests.",
           placeholder: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
           type: "password",
-          required: !0,
+          required: true,
         },
         {
           name: "useTypingMindProxy",
@@ -473,14 +473,14 @@ export function createProviders() {
           description:
             "Z.AI blocks chat requests sent directly from the browser. Turn this on to send your Z.AI API key and chats, including attachments, through TypingMind servers to Z.AI.",
           type: "boolean",
-          defaultValue: !1,
+          defaultValue: false,
         },
       ],
       headerRows: [
         {
           key: "Authorization",
           value: "Bearer {apiKey}",
-          required: !0,
+          required: true,
         },
       ],
       testAPIKeyEndpoint: "https://api.z.ai/api/paas/v4/models",
@@ -525,14 +525,14 @@ export function createProviders() {
           description: "API key used for Meta Model API requests.",
           placeholder: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
           type: "password",
-          required: !0,
+          required: true,
         },
       ],
       headerRows: [
         {
           key: "Authorization",
           value: "Bearer {apiKey}",
-          required: !0,
+          required: true,
         },
       ],
       testAPIKeyEndpoint: "https://api.meta.ai/v1/models",
@@ -569,14 +569,14 @@ export function createProviders() {
           description: "API key used for Mistral AI requests.",
           placeholder: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
           type: "password",
-          required: !0,
+          required: true,
         },
       ],
       headerRows: [
         {
           key: "Authorization",
           value: "Bearer {apiKey}",
-          required: !0,
+          required: true,
         },
       ],
       testAPIKeyEndpoint: "https://api.mistral.ai/v1/models",
@@ -619,14 +619,14 @@ export function createProviders() {
           placeholder:
             "gsk_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
           type: "password",
-          required: !0,
+          required: true,
         },
       ],
       headerRows: [
         {
           key: "Authorization",
           value: "Bearer {apiKey}",
-          required: !0,
+          required: true,
         },
       ],
       testAPIKeyEndpoint: "https://api.groq.com/openai/v1/models",
@@ -654,14 +654,14 @@ export function createProviders() {
           description: "API key used for Perplexity API requests.",
           placeholder: "pplx-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
           type: "password",
-          required: !0,
+          required: true,
         },
       ],
       headerRows: [
         {
           key: "Authorization",
           value: "Bearer {apiKey}",
-          required: !0,
+          required: true,
         },
       ],
       testAPIKeyEndpoint: "https://api.perplexity.ai/v1/models",
@@ -699,14 +699,14 @@ export function createProviders() {
           description: "API key used for Fireworks AI requests.",
           placeholder: "fw_********************************",
           type: "password",
-          required: !0,
+          required: true,
         },
       ],
       headerRows: [
         {
           key: "Authorization",
           value: "Bearer {apiKey}",
-          required: !0,
+          required: true,
         },
       ],
       testAPIKeyEndpoint: "https://api.fireworks.ai/inference/v1/models",
@@ -730,14 +730,14 @@ export function createProviders() {
           description: "API key used for DeepInfra requests.",
           placeholder: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
           type: "password",
-          required: !0,
+          required: true,
         },
       ],
       headerRows: [
         {
           key: "Authorization",
           value: "Bearer {apiKey}",
-          required: !0,
+          required: true,
         },
       ],
       testAPIKeyEndpoint: "https://api.deepinfra.com/payment/checklist",
@@ -762,14 +762,14 @@ export function createProviders() {
           description: "API key used for Vercel AI Gateway API requests.",
           placeholder: "vck-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
           type: "password",
-          required: !0,
+          required: true,
         },
       ],
       headerRows: [
         {
           key: "Authorization",
           value: "Bearer {apiKey}",
-          required: !0,
+          required: true,
         },
       ],
       testAPIKeyEndpoint: "https://ai-gateway.vercel.sh/v1/credits",
@@ -794,14 +794,14 @@ export function createProviders() {
           description: "API key used for Chutes API requests.",
           placeholder: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
           type: "password",
-          required: !0,
+          required: true,
         },
       ],
       headerRows: [
         {
           key: "Authorization",
           value: "Bearer {apiKey}",
-          required: !0,
+          required: true,
         },
       ],
       testAPIKeyEndpoint: "https://llm.chutes.ai/v1/models",
@@ -846,7 +846,7 @@ export function createProviders() {
           description: "API key used for Alibaba Cloud DashScope requests.",
           placeholder: "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
           type: "password",
-          required: !0,
+          required: true,
         },
         {
           name: "endpoint",
@@ -864,7 +864,7 @@ export function createProviders() {
         {
           key: "Authorization",
           value: "Bearer {apiKey}",
-          required: !0,
+          required: true,
         },
       ],
       testAPIKeyEndpoint:
@@ -890,7 +890,7 @@ export function createProviders() {
           description: "API key used for Ollama Cloud API requests.",
           placeholder: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
           type: "password",
-          required: !0,
+          required: true,
         },
         {
           name: "endpoint",
@@ -907,14 +907,14 @@ export function createProviders() {
           description:
             "Route Ollama Cloud requests through TypingMind. Turn this off if your custom endpoint already handles requests.",
           type: "boolean",
-          defaultValue: !0,
+          defaultValue: true,
         },
       ],
       headerRows: [
         {
           key: "Authorization",
           value: "Bearer {apiKey}",
-          required: !0,
+          required: true,
         },
       ],
       testAPIKeyEndpoint: "https://ollama.com/api/balance",
@@ -947,7 +947,7 @@ export function createProviders() {
           description: "API key used for OpenCode Go API requests.",
           placeholder: "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
           type: "password",
-          required: !0,
+          required: true,
         },
         {
           name: "useTypingMindProxy",
@@ -955,7 +955,7 @@ export function createProviders() {
           description:
             "Route OpenCode Go requests through TypingMind. Turn this off if your custom endpoint already handles requests.",
           type: "boolean",
-          defaultValue: !0,
+          defaultValue: true,
         },
         {
           name: "endpoint",
@@ -989,12 +989,12 @@ export function createProviders() {
         {
           key: "Authorization",
           value: "Bearer {apiKey}",
-          required: !0,
+          required: true,
         },
         {
           key: "x-api-key",
           value: "{apiKey}",
-          required: !0,
+          required: true,
         },
         {
           key: "anthropic-version",
@@ -1026,14 +1026,14 @@ export function createProviders() {
           description: "API key used for MiniMax API requests.",
           placeholder: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
           type: "password",
-          required: !0,
+          required: true,
         },
       ],
       headerRows: [
         {
           key: "Authorization",
           value: "Bearer {apiKey}",
-          required: !0,
+          required: true,
         },
       ],
       bodyRows: [
@@ -1062,7 +1062,7 @@ export function createProviders() {
                 {
                   type: "web_search",
                   max_keyword: 3,
-                  force_search: !1,
+                  force_search: false,
                   limit: 5,
                 },
               ],
@@ -1077,14 +1077,14 @@ export function createProviders() {
           description: "API key used for Xiaomi API requests.",
           placeholder: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
           type: "password",
-          required: !0,
+          required: true,
         },
       ],
       headerRows: [
         {
           key: "Authorization",
           value: "Bearer {apiKey}",
-          required: !0,
+          required: true,
         },
       ],
       testAPIKeyEndpoint: "https://api.xiaomimimo.com/v1/models",
@@ -1108,14 +1108,14 @@ export function createProviders() {
           description: "API key used for Novita API requests.",
           placeholder: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
           type: "password",
-          required: !0,
+          required: true,
         },
       ],
       headerRows: [
         {
           key: "Authorization",
           value: "Bearer {apiKey}",
-          required: !0,
+          required: true,
         },
       ],
       testAPIKeyEndpoint:
@@ -1154,7 +1154,7 @@ export function createProviders() {
           description: "API key used for Sakana AI API requests.",
           placeholder: "fish_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
           type: "password",
-          required: !0,
+          required: true,
         },
         {
           name: "endpoint",
@@ -1171,14 +1171,14 @@ export function createProviders() {
           description:
             "Route Sakana AI requests through TypingMind. Turn this off if your custom endpoint already handles requests.",
           type: "boolean",
-          defaultValue: !0,
+          defaultValue: true,
         },
       ],
       headerRows: [
         {
           key: "Authorization",
           value: "Bearer {apiKey}",
-          required: !0,
+          required: true,
         },
       ],
       testAPIKeyEndpoint: "https://api.sakana.ai/v1/models",

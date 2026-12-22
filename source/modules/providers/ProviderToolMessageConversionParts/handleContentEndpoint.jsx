@@ -33,7 +33,7 @@ export const handleContentEndpoint = async ({
           file_id: item2.file_id,
         });
       }
-  if (0 === items.length) return [];
+  if (items.length === 0) return [];
   let items2 = [];
   for (let item of items)
     try {
@@ -51,7 +51,7 @@ export const handleContentEndpoint = async ({
           },
         });
       } catch (error) {
-        if ("TypeError" === error.name) {
+        if (error.name === "TypeError") {
           console.error(
             `Network error while downloading file ${item.file_id}:`,
             error,

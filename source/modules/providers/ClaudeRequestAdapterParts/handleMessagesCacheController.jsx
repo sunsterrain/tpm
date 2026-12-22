@@ -23,14 +23,14 @@ export const handleMessagesCacheController = async ({
   (
     await Promise.all(
       messages.map(async (message, index) => {
-        if ("assistant" === message.role) {
+        if (message.role === "assistant") {
           let options = {
               role: "model",
               parts: [],
             },
             isMissing =
               !!Array.isArray(message.content) &&
-              message.content.some((item) => "tm_image_file" === item.type),
+              message.content.some((item) => item.type === "tm_image_file"),
             items2 = Array.isArray(message.content)
               ? await Promise.all(
                   message.content.map(async (item) => {
@@ -172,7 +172,7 @@ export const handleMessagesCacheController = async ({
                     : record.toolResponse
                       ? "toolResponse"
                       : Object.keys(record).find(
-                          (item2) => "thoughtSignature" !== item2,
+                          (item2) => item2 !== "thoughtSignature",
                         ) || "unknown",
                   part: {
                     ...record,
@@ -245,8 +245,8 @@ export const handleMessagesCacheController = async ({
               ],
               geminiOutputOrder: message.geminiOutputOrder,
             }).map((item) => item.part),
-            matches = "length" === message.finish,
-            _ = 0 === mapped.length;
+            matches = message.finish === "length",
+            _ = mapped.length === 0;
           options.parts.push(
             ...(matches && _
               ? await handleMessageCacheController({
@@ -257,7 +257,7 @@ export const handleMessagesCacheController = async ({
               : mapped),
           );
           return [
-            0 === index && {
+            index === 0 && {
               role: "user",
               parts: [
                 {
@@ -278,7 +278,7 @@ export const handleMessagesCacheController = async ({
           (items5 = (
             await Promise.all(
               message.content.map(async (item) => {
-                if ("image_url" === item.type && item.image_url?.url) {
+                if (item.type === "image_url" && item.image_url?.url) {
                   let url = item.image_url.url;
                   url?.startsWith("data:image") ||
                     (url = await fetchResourceBlob(item.image_url?.url));
@@ -297,7 +297,7 @@ export const handleMessagesCacheController = async ({
                 ) {
                   let matches =
                       pdfSupported &&
-                      ("user" === message.role ||
+                      (message.role === "user" ||
                         multimodalFunctionResponseSupported) &&
                       item.metadata?.fileFormat === "pdf" &&
                       item.metadata?.size <= 0x5000000,
@@ -341,9 +341,9 @@ export const handleMessagesCacheController = async ({
               }),
             )
           ).filter(
-            (item) => "string" != typeof item.text || "" !== item.text.trim(),
+            (item) => typeof item.text != "string" || item.text.trim() !== "",
           ));
-        if ("tool" === message.role) {
+        if (message.role === "tool") {
           let items = multimodalFunctionResponseSupported
             ? items5.filter((item) => item.inlineData || item.inline_data)
             : [];

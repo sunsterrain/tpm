@@ -1,6 +1,6 @@
 import { JoinClassNames } from "./JoinClassNames.jsx";
 import "react/jsx-runtime";
-import { SlateSmallSpan } from "../components/common/SlateSmallSpan.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function LabeledCheckbox({
   checked,
   onChange,
@@ -32,16 +32,21 @@ export function LabeledCheckbox({
         {...rest}
       />
       {label2 ? (
-        <span
+        <Text
+          tone="strong"
+          weight="semibold"
           className={JoinClassNames(
             labelClassName,
-            "font-semibold text-slate-900 dark:text-white",
             description ? "flex flex-col gap-0.5" : "",
           )}
         >
           {label2}
-          {description ? <SlateSmallSpan>{description}</SlateSmallSpan> : null}
-        </span>
+          {description ? (
+            <Text tone="body" scale="sm" className="font-normal">
+              {description}
+            </Text>
+          ) : null}
+        </Text>
       ) : null}
     </label>
   );

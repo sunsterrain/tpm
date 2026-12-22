@@ -16,8 +16,10 @@ import { useLingui, Trans } from "@lingui/react";
 import JsCookieJsCookie from "js-cookie";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
-import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function CloudStorageTitleButtonView({ showExpandControl = true }) {
   let { i18n } = useLingui(),
     [text, setText] = React.useState("YEARLY"),
@@ -101,13 +103,22 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
       setIsDisabled(false);
     },
     value4 = (
-      <div
-        className={joinClassNames(
-          "flex flex-col gap-5",
-          showExpandControl ? "mx-4 pb-4" : "",
-        )}
+      <Stack
+        layout="column"
+        gap="5"
+        className={joinClassNames(showExpandControl ? "mx-4 pb-4" : "")}
       >
-        <div className="text-white p-4 bg-gradient-to-br from-blue-700 to-blue-600 h-full relative flex items-center justify-between flex-col gap-4 rounded-2xl">
+        <Stack
+          layout="column"
+          align="center"
+          justify="between"
+          gap="4"
+          position="relative"
+          padding="4"
+          rounded="2xl"
+          fullHeight
+          className="text-white bg-gradient-to-br from-blue-700 to-blue-600"
+        >
           <Text
             as="p"
             data-element-id="cloud-storage-title-button"
@@ -145,8 +156,14 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
               </span>
             </Stack>
           </Stack>
-        </div>
-        <Stack layout="grid" columns="1" columnsSm="2" gap="4">
+        </Stack>
+        <ResponsiveGrid
+          columns={{
+            base: 1,
+            sm: 2,
+          }}
+          gap={4}
+        >
           {[
             {
               label: "YEARLY",
@@ -321,7 +338,7 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
                 </Text>
               </label>
             ))}
-        </Stack>
+        </ResponsiveGrid>
         <Stack
           layout="row"
           className="flex-row"
@@ -330,18 +347,33 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
           gap="2"
         >
           {flag ? null : (
-            <button
+            <Button
               data-element-id="cloud-storage-show-more-button"
               onClick={() => setFlag(true)}
-              className="w-fit flex items-center gap-1 justify-center text-blue-600 dark:text-blue-400 hover:underline"
+              variant="linkSoft"
+              layout="rowCenter"
+              gap="1"
+              className="w-fit"
             >
               <Trans id="i5gfd6" />
-            </button>
+            </Button>
           )}
-          <button
+          <Button
             data-element-id="cloud-storage-buy-button"
             type="button"
-            className="ms-auto gap-2 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-blue-600/80 active:bg-blue-600/75 transition-colors text-center text-sm font-medium px-3 py-2 whitespace-nowrap rounded-lg bg-blue-600 text-white justify-center items-center inline-flex focus-visible:outline-blue-600 focus-visible:outline-offset-2 overflow-hidden relative"
+            rounded="lg"
+            weight="medium"
+            layout="inlineCenter"
+            gap="2"
+            transition="colors"
+            scale="sm"
+            padding="cozy"
+            align="center"
+            wrap="nowrap"
+            position="relative"
+            overflowHidden
+            outlineOffset
+            className="ms-auto disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-blue-600/80 active:bg-blue-600/75 bg-blue-600 text-white focus-visible:outline-blue-600"
             onClick={handleClick}
             disabled={isDisabled}
           >
@@ -353,7 +385,7 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
             <span>
               <Trans id="IURrEe" />
             </span>
-          </button>
+          </Button>
         </Stack>
         {text2 ? (
           <div
@@ -386,7 +418,7 @@ export function CloudStorageTitleButtonView({ showExpandControl = true }) {
             }}
           />
         </div>
-      </div>
+      </Stack>
     );
   return showExpandControl ? (
     <details

@@ -124,7 +124,7 @@ export function PluginsJsonDocsLinkView({
               let checked = event.target.checked;
               if (!checked) {
                 setError(false);
-                setHttpAction(void 0);
+                setHttpAction(undefined);
               }
               setIsChecked(checked);
             }}

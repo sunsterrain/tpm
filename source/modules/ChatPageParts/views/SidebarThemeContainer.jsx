@@ -18,7 +18,7 @@ export function SidebarThemeContainer({ children }) {
       </Viewport>
       <ScrollAreaScrollbar
         className={joinClassNames(
-          "always-dark" === value
+          value === "always-dark"
             ? "hover:bg-white/30"
             : "dark:hover:bg-white/30 hover:bg-slate-900/10",
           "flex select-none touch-none p-0.5 transition-colors duration-[160ms] ease-out data-[orientation=vertical]:w-2 data-[orientation=horizontal]:flex-col data-[orientation=horizontal]:h-2",
@@ -27,7 +27,7 @@ export function SidebarThemeContainer({ children }) {
       >
         <ScrollAreaThumb
           className={joinClassNames(
-            "always-dark" === value
+            value === "always-dark"
               ? "bg-white/50"
               : "bg-slate-900/20 dark:bg-white/50",
             "flex-1 rounded-[10px] relative before:content-[''] before:absolute before:top-1/2 before:left-1/2 before:-translate-x-1/2 before:-translate-y-1/2 before:w-full before:h-full before:min-w-[20px] before:min-h-[44px] z-10",

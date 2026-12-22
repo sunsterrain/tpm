@@ -6,6 +6,7 @@ import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function MarkdownEditor$({ disabled, symbol, sections }) {
   return (
     <Menu as="div" className="relative shrink-0 @[50rem]/editor-toolbar:hidden">
@@ -65,11 +66,18 @@ export function MarkdownEditor$({ disabled, symbol, sections }) {
                       ));
                   return (
                     <MenuItem key={label}>
-                      <button
+                      <Button
                         type="button"
                         onClick={onClick}
+                        rounded="sm"
+                        layout="row"
+                        gap="2"
+                        fullWidth
+                        scale="sm"
+                        padding="slim"
+                        align="start"
                         className={joinClassNames(
-                          "flex min-h-10 w-full items-center gap-2 rounded px-2 py-2 text-start text-sm text-gray-900 data-[focus]:bg-gray-100 dark:text-gray-100 dark:data-[focus]:bg-zinc-700",
+                          "min-h-10 text-gray-900 data-[focus]:bg-gray-100 dark:text-gray-100 dark:data-[focus]:bg-zinc-700",
                           active ? "bg-gray-100 dark:bg-zinc-700" : "",
                         )}
                       >
@@ -78,7 +86,7 @@ export function MarkdownEditor$({ disabled, symbol, sections }) {
                         {active ? (
                           <CheckIcon className="h-4 w-4 shrink-0" />
                         ) : null}
-                      </button>
+                      </Button>
                     </MenuItem>
                   );
                 },

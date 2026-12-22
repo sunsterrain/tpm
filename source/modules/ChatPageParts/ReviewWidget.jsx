@@ -84,7 +84,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
             return;
           setSrc(reviewLink);
         } catch (error) {
-          "AbortError" === error.name
+          error.name === "AbortError"
             ? console.log("Fetch aborted")
             : console.error("Error fetching review link: ", error);
         }
@@ -147,11 +147,10 @@ export const ReviewWidget = ({ requestShowTip }) => {
           <Stack layout="row" justify="center">
             <div className="border-t border-gray-300 w-1/4 my-4 opacity-50" />
           </Stack>
-          <div
-            className={joinClassNames(
-              "overflow-hidden rounded-lg",
-              !flag2 && "w-[1px] h-[1px] opacity-0",
-            )}
+          <Stack
+            rounded="lg"
+            overflow="hidden"
+            className={joinClassNames(!flag2 && "w-[1px] h-[1px] opacity-0")}
           >
             <iframe
               src={src}
@@ -187,7 +186,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
                 </Button>
               </Stack>
             )}
-          </div>
+          </Stack>
           {flag2 || flag3 ? null : (
             <Stack textAlign="center">
               <Text as="p" scale="sm" className="opacity-75">

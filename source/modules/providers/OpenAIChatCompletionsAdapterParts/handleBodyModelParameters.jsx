@@ -15,19 +15,19 @@ export const handleBodyModelParameters = ({
       (({ value, parameterDefinition }) => {
         if (!parameterDefinition) return null;
         let { keyName, type } = parameterDefinition;
-        if ("number" === type) {
+        if (type === "number") {
           let float = parseFloat(value);
           if (!Number.isFinite(float)) return null;
           let { min, max } = parameterDefinition;
-          return (void 0 !== min && float < min) ||
-            (void 0 !== max && float > max)
+          return (min !== undefined && float < min) ||
+            (max !== undefined && float > max)
             ? null
             : {
                 keyName,
                 value: float,
               };
         }
-        if ("enum" === type) {
+        if (type === "enum") {
           let { options } = parameterDefinition;
           if (!Array.isArray(options) || !options.includes(value)) return null;
         }

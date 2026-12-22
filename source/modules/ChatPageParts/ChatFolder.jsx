@@ -33,9 +33,9 @@ import {
   Transition,
 } from "@headlessui/react";
 import { Trans } from "@lingui/react";
+import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
 export const ChatFolder = ({
   onEdit,
   onDeleteFolder,
@@ -79,11 +79,11 @@ export const ChatFolder = ({
         updatedAt: new Date(),
         syncedAt: null,
       });
-      setState(void 0);
+      setState(undefined);
       setFlag(false);
     },
     handleClick2 = () => {
-      setState(void 0);
+      setState(undefined);
       setFlag(false);
     },
     callback = React.useCallback(() => {
@@ -109,10 +109,11 @@ export const ChatFolder = ({
     }
   }, [localizeExamplesFolderTitleResult]);
   return (
-    <div
+    <Stack
       data-element-id="chat-folder-item"
       data-element-key={folder.id}
-      className={joinClassNames("relative")}
+      position="relative"
+      className={joinClassNames()}
       style={{
         paddingInlineStart: `${16 * depth}px`,
       }}
@@ -121,7 +122,7 @@ export const ChatFolder = ({
       <div
         data-element-id="chat-folder"
         className={joinClassNames(
-          "always-dark" === value
+          value === "always-dark"
             ? "text-white sm:hover:bg-white/10"
             : "text-slate-900 sm:hover:bg-slate-900/10 dark:text-white sm:dark:hover:bg-white/10",
           flag
@@ -130,7 +131,7 @@ export const ChatFolder = ({
           "w-full flex items-center gap-x-1 justify-between h-fit sm:hover:rounded-lg group",
         )}
         {...(flag
-          ? void 0
+          ? undefined
           : {
               ...dragHandle?.attributes,
               ...dragHandle?.listeners,
@@ -166,20 +167,20 @@ export const ChatFolder = ({
                 dir="auto"
                 type="text"
                 ref={ref}
-                value={void 0 === state ? folder.title : state}
+                value={state === undefined ? folder.title : state}
                 onKeyDown={(event) => {
-                  if ("Enter" === event.key) {
+                  if (event.key === "Enter") {
                     event.preventDefault();
                     handleClick();
                   }
-                  if ("Escape" === event.key) {
+                  if (event.key === "Escape") {
                     event.preventDefault();
                     handleClick2();
                   }
                 }}
                 onChange={(event) => setState(event.target.value)}
                 className={joinClassNames(
-                  "always-dark" === value
+                  value === "always-dark"
                     ? "text-white bg-gray-900"
                     : "selection:bg-blue-300 dark:selection:bg-blue-800 text-slate-900 bg-white dark:text-white dark:bg-gray-900",
                   "text-base sm:text-sm font-medium rounded px-0.5 py-px border-0 ring-2 ring-blue-600 focus:ring-2 w-full",
@@ -206,16 +207,21 @@ export const ChatFolder = ({
                       id: "e43Ana",
                     })}
                 </span>
-                <span
+                <Text
+                  scale="xs"
+                  layout="row"
+                  nowrap
+                  rounded="full"
+                  px="1"
                   className={joinClassNames(
-                    "always-dark" === value
+                    "ms-1 justify-center",
+                    value === "always-dark"
                       ? "text-white/70 bg-white/10"
                       : "text-slate-900/70 bg-slate-900/10 dark:bg-white/10 dark:text-white/70",
-                    "ms-1 whitespace-nowrap text-xs px-1 rounded-full flex items-center justify-center",
                   )}
                 >
                   {folder.childrenCount ?? 0}
-                </span>
+                </Text>
                 {folder.settings?.assignedAgentID ||
                 model ||
                 folder.settings?.systemMessage?.length ||
@@ -310,7 +316,7 @@ export const ChatFolder = ({
                 <MenuButton
                   data-element-id="chat-folder-menu-button"
                   className={joinClassNames(
-                    "always-dark" === value
+                    value === "always-dark"
                       ? "text-white sm:hover:bg-white/20 active:bg-white/25 active:text-white disabled:text-neutral-400"
                       : "dark:text-white sm:dark:hover:bg-white/20 dark:active:bg-white/25 text-slate-900 sm:hover:bg-slate-900/15 active:bg-slate-900/25 dark:disabled:text-neutral-400 disabled:text-neutral-50",
                     "flex items-center justify-center aspect-square p-1 rounded-md cursor-default transition-all",
@@ -335,15 +341,20 @@ export const ChatFolder = ({
                     className="z-[70] rounded-xl bg-white dark:bg-[--main-dark-popup-color] shadow-lg ring-opacity-5 focus:outline-none  ring-1 ring-slate-200 dark:ring-white/[15%] p-2"
                   >
                     <MenuItem>
-                      <button
+                      <Button
                         data-element-id="chat-folder-new-subfolder-menu-item"
                         onClick={(event) => {
                           event.stopPropagation();
                           onAddNewFolder();
                         }}
+                        menuFocus
+                        rounded="md"
+                        layout="row"
+                        fullWidth
+                        scale="sm"
+                        padding="slim"
                         className={joinClassNames(
-                          "data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 text-slate-900 dark:text-white",
-                          "group flex w-full items-center rounded-md px-2 py-2 text-sm",
+                          "text-slate-900 dark:text-white group",
                         )}
                       >
                         <FolderPlusIcon
@@ -351,22 +362,27 @@ export const ChatFolder = ({
                           aria-hidden="true"
                         />
                         <Trans id="cD8LMQ" />
-                      </button>
+                      </Button>
                     </MenuItem>
                     {isChatFeatureEnabled(
                       "useProjectSettings",
                       chatRuntimeContext.serverHostConfig?.chatFeatures,
                     ) ? (
                       <MenuItem>
-                        <button
+                        <Button
                           data-element-id="chat-folder-project-settings-menu-item"
                           onClick={(event) => {
                             event.stopPropagation();
                             onProjectSettingsClick(folder.id);
                           }}
+                          menuFocus
+                          rounded="md"
+                          layout="row"
+                          fullWidth
+                          scale="sm"
+                          padding="slim"
                           className={joinClassNames(
-                            "data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 text-slate-900 dark:text-white",
-                            "group flex w-full items-center rounded-md px-2 py-2 text-sm",
+                            "text-slate-900 dark:text-white group",
                           )}
                         >
                           <SettingsGearIcon
@@ -374,19 +390,24 @@ export const ChatFolder = ({
                             aria-hidden="true"
                           />
                           <Trans id="Wsk5pi" />
-                        </button>
+                        </Button>
                       </MenuItem>
                     ) : null}
                     <MenuItem>
-                      <button
+                      <Button
                         data-element-id="chat-folder-rename-menu-item"
                         onClick={(event) => {
                           event.stopPropagation();
                           callback();
                         }}
+                        menuFocus
+                        rounded="md"
+                        layout="row"
+                        fullWidth
+                        scale="sm"
+                        padding="slim"
                         className={joinClassNames(
-                          "data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 text-slate-900 dark:text-white",
-                          "group flex w-full items-center rounded-md px-2 py-2 text-sm",
+                          "text-slate-900 dark:text-white group",
                         )}
                       >
                         <EditPencilIcon
@@ -394,19 +415,24 @@ export const ChatFolder = ({
                           aria-hidden="true"
                         />
                         <Trans id="2wxgft" />
-                      </button>
+                      </Button>
                     </MenuItem>
                     {onMoveToFolder ? (
                       <MenuItem>
-                        <button
+                        <Button
                           data-element-id="chat-folder-move-menu-item"
                           onClick={(event) => {
                             event.stopPropagation();
                             onMoveToFolder(folder);
                           }}
+                          menuFocus
+                          rounded="md"
+                          layout="row"
+                          fullWidth
+                          scale="sm"
+                          padding="slim"
                           className={joinClassNames(
-                            "data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 text-slate-900 dark:text-white",
-                            "group flex w-full items-center rounded-md px-2 py-2 text-sm",
+                            "text-slate-900 dark:text-white group",
                           )}
                         >
                           <FolderMoveIcon
@@ -414,19 +440,23 @@ export const ChatFolder = ({
                             aria-hidden="true"
                           />
                           <Trans id="_DMBqC" />
-                        </button>
+                        </Button>
                       </MenuItem>
                     ) : null}
                     <MenuItem>
-                      <button
+                      <Button
                         data-element-id="chat-folder-delete-menu-item"
                         onClick={(event) => {
                           event.stopPropagation();
                           onDeleteFolder?.(folder);
                         }}
+                        rounded="md"
+                        layout="row"
+                        fullWidth
+                        scale="sm"
+                        padding="slim"
                         className={joinClassNames(
-                          "data-[focus]:bg-red-600 data-[focus]:text-white text-red-600",
-                          "group flex w-full items-center rounded-md px-2 py-2 text-sm",
+                          "data-[focus]:bg-red-600 data-[focus]:text-white text-red-600 group",
                         )}
                       >
                         <TrashIcon
@@ -434,7 +464,7 @@ export const ChatFolder = ({
                           aria-hidden="true"
                         />
                         <Trans id="cnGeoo" />
-                      </button>
+                      </Button>
                     </MenuItem>
                   </MenuItems>
                 </Transition>
@@ -443,29 +473,40 @@ export const ChatFolder = ({
           )}
         </div>
       </div>
-      {open && 0 === folder.childrenCount ? (
-        <div
+      {open && folder.childrenCount === 0 ? (
+        <Stack
           data-element-id="chat-folder-empty-panel"
-          className={joinClassNames(
-            "ps-6 relative flex flex-col mt-1",
-            compactStyle ? "" : "gap-y-2",
-          )}
+          layout="column"
+          position="relative"
+          mt="1"
+          className={joinClassNames("ps-6", compactStyle ? "" : "gap-y-2")}
         >
           <DepthView depth={1} />
-          <div
+          <Stack
+            layout="row"
+            align="center"
+            justify="center"
+            padding="2"
+            rounded="md"
+            textSize="sm"
+            textAlign="center"
+            weight="normal"
+            mb="2"
+            mt="2"
+            bordered
             className={joinClassNames(
-              "always-dark" === value
+              "h-10 border-dashed leading-normal",
+              value === "always-dark"
                 ? "text-slate-400 border-slate-600"
                 : "text-slate-500 border-slate-900/30 dark:text-slate-400 dark:border-slate-600",
-              "h-10 flex items-center justify-center mt-2 rounded-md border border-dashed p-2 text-sm font-normal leading-normal text-center mb-2",
             )}
           >
             <span>
               <Trans id="lUveJD" />
             </span>
-          </div>
-        </div>
+          </Stack>
+        </Stack>
       ) : null}
-    </div>
+    </Stack>
   );
 };

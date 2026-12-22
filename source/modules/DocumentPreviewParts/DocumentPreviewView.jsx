@@ -17,7 +17,7 @@ export function createDocumentPreviewView() {
     value,
   ) {
     let iframeRef = React.useRef(null),
-      [state, setState] = React.useState(!1);
+      [flag, setFlag] = React.useState(false);
     React.useImperativeHandle(
       value,
       () => ({
@@ -66,7 +66,7 @@ export function createDocumentPreviewView() {
           }
         })(value2.data);
         value3?.type === VIEWER_READY_EVENT
-          ? setState(!0)
+          ? setFlag(true)
           : value3?.type === VIEWER_LOADED_EVENT
             ? onLoad(value3.pageCount)
             : value3?.type === VIEWER_PAGE_EVENT
@@ -77,16 +77,16 @@ export function createDocumentPreviewView() {
       return () => window.removeEventListener("message", handleMessage);
     }, [onLoad, onPageChange, onError]);
     React.useEffect(() => {
-      if (state) return;
+      if (flag) return;
       let setTimeoutResult = setTimeout(onError, 15e3);
       return () => clearTimeout(setTimeoutResult);
-    }, [state, onError]);
+    }, [flag, onError]);
     React.useEffect(() => {
-      if (!state || !blob) return;
-      let isMissing = !1;
+      if (!flag || !blob) return;
+      let flag2 = false;
       blob.arrayBuffer().then((result) => {
         let value2;
-        if (!isMissing) {
+        if (!flag2) {
           try {
             var value3;
             let items, locale, text;
@@ -278,9 +278,9 @@ export function createDocumentPreviewView() {
         }
       }, onError);
       return () => {
-        isMissing = !0;
+        flag2 = true;
       };
-    }, [state, blob, onError]);
+    }, [flag, blob, onError]);
     return (
       <iframe
         ref={iframeRef}

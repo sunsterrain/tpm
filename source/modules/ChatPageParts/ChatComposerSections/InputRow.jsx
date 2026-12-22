@@ -1,3 +1,4 @@
+import { Stack } from "../../components/ui/Stack.jsx";
 import { joinClassNames4 } from "../../ChatPage.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { Trans } from "@lingui/react";
@@ -97,9 +98,11 @@ export function InputRow({
   voiceAutoSend,
 }) {
   return (
-    <div
+    <Stack
       data-element-id="input-row"
-      className={joinClassNames4("relative w-full")}
+      fullWidth
+      position="relative"
+      className={joinClassNames4()}
     >
       {showFirstMsgTooltip ? (
         <div className="up-down-animation absolute -top-14 start-1/3 z-[100]">
@@ -246,6 +249,6 @@ export function InputRow({
         value32={value32}
         voiceAutoSend={voiceAutoSend}
       />
-    </div>
+    </Stack>
   );
 }

@@ -43,6 +43,7 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { HostConfigSmallView } from "./HostConfigSmallView.jsx";
 import { ChatMinimap } from "./ChatMinimap.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function createConversationStart() {
   return React.memo(function ({
@@ -101,7 +102,7 @@ export function createConversationStart() {
         modelInfo,
         selectedMultimodelIDs,
       }),
-      isMissing = !persisted && 0 === messages.length && !currentFolder,
+      isMissing = !persisted && messages.length === 0 && !currentFolder,
       isChatFeatureEnabledResult = isChatFeatureEnabled(
         "actionButtons",
         chatFeatures,
@@ -111,10 +112,10 @@ export function createConversationStart() {
         chatFeatures,
       ),
       filtered = conversationStartActions.filter((conversationStartAction) =>
-        "chat-info" === conversationStartAction.id
+        conversationStartAction.id === "chat-info"
           ? isChatFeatureEnabledResult2
-          : "select-mode" === conversationStartAction.id
-            ? null != onToggleSelectMode
+          : conversationStartAction.id === "select-mode"
+            ? onToggleSelectMode != null
             : !!isChatFeatureEnabledResult &&
               !!isChatFeatureEnabled(
                 `actionButtons.${conversationStartAction.id}`,
@@ -122,44 +123,44 @@ export function createConversationStart() {
               ),
       ),
       callback2 = (value, value2) => {
-        if ("share" === value) {
+        if (value === "share") {
           trackVercelEvent("action-buttons", {
             type: "share",
           });
           return onShareChat();
         }
-        if ("reset-chat" === value) {
+        if (value === "reset-chat") {
           trackVercelEvent("action-buttons", {
             type: "reset-chat",
           });
           return onResetChat();
         }
-        if ("clear-context" === value) {
+        if (value === "clear-context") {
           trackVercelEvent("action-buttons", {
             type: "clear-context",
           });
           return onClearContext();
         }
-        if ("minimap" === value) {
+        if (value === "minimap") {
           trackVercelEvent("action-buttons", {
             type: "minimap",
           });
           return callback(value2);
         }
-        if ("chat-info" === value) {
+        if (value === "chat-info") {
           trackVercelEvent("action-buttons", {
             type: "chat-info",
           });
           onToggleChatInfo();
           return;
         }
-        if ("select-mode" === value)
+        if (value === "select-mode")
           return (trackVercelEvent("action-buttons", {
             type: "select-mode",
           }),
           onToggleSelectMode)
             ? onToggleSelectMode()
-            : void 0;
+            : undefined;
       };
     useKeyboardShortcut(
       `mod+alt+${options.resetChat}`,
@@ -200,14 +201,26 @@ export function createConversationStart() {
       "clear-context": "clearContext",
     };
     return (
-      <div
+      <Stack
         data-element-id="chat-space-beginning-part"
-        className="min-h-[54px] flex items-center justify-center w-full p-2 border-bottom-2 border-gray-200 flex-col min-w-0 backdrop-blur-md"
+        layout="column"
+        align="center"
+        justify="center"
+        fullWidth
+        minZero
+        padding="2"
+        className="min-h-[54px] border-bottom-2 border-gray-200 backdrop-blur-md"
       >
-        <div
+        <Stack
           data-element-id="current-chat-title"
+          layout="row"
+          align="center"
+          justify="end"
+          fullWidth
+          weight="semibold"
+          gapX="2"
           className={joinClassNames(
-            "ms-auto font-semibold w-full ps-[52px] text-black dark:text-white flex items-center justify-end gap-x-2",
+            "ms-auto ps-[52px] text-black dark:text-white",
             showBuyButton && hasSaleBuyButton ? "pe-40 sm:pe-52" : "",
             showBuyButton && !hasSaleBuyButton ? "pe-32 sm:pe-48" : "",
           )}
@@ -220,7 +233,7 @@ export function createConversationStart() {
             gapAt400="2"
           >
             {showTemporaryChatToggle && (isMissing || isTemporaryChat) ? (
-              <button
+              <Button
                 data-element-id="chat-header-temporary-chat-button"
                 data-tooltip-id="global"
                 data-tooltip-content={
@@ -234,8 +247,18 @@ export function createConversationStart() {
                     : null
                 }
                 disabled={!isMissing}
+                slateOutline
+                rounded="lg"
+                weight="semibold"
+                layout="inlineCenter"
+                gap="2"
+                transition="all"
+                scale="sm"
+                position="relative"
+                outlineOffset
+                disabledCursor
                 className={joinClassNames(
-                  "gap-2 text-sm relative inline-flex items-center justify-center rounded-lg h-9 transition-all group font-semibold disabled:cursor-default focus-visible:outline-offset-2 focus-visible:outline-slate-500",
+                  "h-9 group",
                   isMissing
                     ? "hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25"
                     : "",
@@ -257,31 +280,42 @@ export function createConversationStart() {
                     <Trans id="P_2ChW" />
                   </Text>
                 ) : null}
-              </button>
+              </Button>
             ) : null}
             {pinnedMessages.length > 0 && (
-              <button
+              <Button
                 data-element-id="chat-header-pinned-messages-button"
                 data-tooltip-id="global"
                 data-tooltip-content={CoreI18n._({
                   id: "6dGmJN",
                 })}
                 onClick={onOpenPinnedMessages}
-                className="relative inline-flex items-center justify-center rounded-lg h-9 transition-all group font-semibold text-xs w-9 aspect-square dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 text-slate-900 dark:text-white"
+                variant="menu"
+                mutedWhenDisabled
+                slateOutline
+                rounded="lg"
+                weight="semibold"
+                layout="inlineCenter"
+                transition="all"
+                scale="xs"
+                box="9"
+                position="relative"
+                outlineOffset
+                className="group aspect-square"
               >
                 <PinIcon className="w-[18px] h-[18px] shrink-0" />
                 <span className="font-normal text-xs bg-slate-500 text-white rounded-full w-4 h-4 -bottom-0.5 -end-0.5 absolute">
                   {pinnedMessages.length}
                 </span>
-              </button>
+              </Button>
             )}
             {filtered.length > 0 && messages?.length > 0 ? (
               <ReactJsxRuntime.Fragment>
                 {filtered
                   .filter((item) => !hiddenButtons.includes(item.id))
                   .map((item) =>
-                    "chat-info" === item.id ? (
-                      <button
+                    item.id === "chat-info" ? (
+                      <Button
                         data-element-id="chat-info-button"
                         data-element-key={item.id}
                         onClick={(event) => callback2(item.id, event)}
@@ -293,7 +327,17 @@ export function createConversationStart() {
                           id: "B8fJxx",
                         })}
                         aria-pressed={isChatInfoOpen}
-                        className="aria-pressed:bg-slate-900/10 dark:aria-pressed:bg-white/10 gap-2 h-9 w-auto px-2 rounded-lg text-slate-900 dark:text-white inline-flex items-center justify-center shrink-0 relative dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500"
+                        variant="menu"
+                        mutedWhenDisabled
+                        slateOutline
+                        rounded="lg"
+                        layout="inlineCenter"
+                        gap="2"
+                        padding="chip"
+                        noShrink
+                        position="relative"
+                        outlineOffset
+                        className="aria-pressed:bg-slate-900/10 dark:aria-pressed:bg-white/10 h-9 w-auto"
                         key={item.id}
                       >
                         {showCostEstimation &&
@@ -319,14 +363,24 @@ export function createConversationStart() {
                         ) : (
                           <CommentAlertIcon className="w-[18px] h-[18px] shrink-0" />
                         )}
-                      </button>
+                      </Button>
                     ) : (
-                      <button
-                        ref={"minimap" === item.id ? ref : null}
+                      <Button
+                        ref={item.id === "minimap" ? ref : null}
                         onClick={(event) => callback2(item.id, event)}
                         data-element-key={item.id}
                         data-element-id={item.dataElementID || item.id}
-                        className="w-9 justify-center dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 text-slate-900 dark:text-white inline-flex items-center rounded-lg h-9 transition-all group font-semibold text-xs"
+                        variant="menu"
+                        mutedWhenDisabled
+                        slateOutline
+                        rounded="lg"
+                        weight="semibold"
+                        layout="inlineCenter"
+                        transition="all"
+                        scale="xs"
+                        box="9"
+                        outlineOffset
+                        className="group"
                         data-tooltip-id="global"
                         data-tooltip-content={
                           i18n._(messageActionLabels[item.label]) +
@@ -337,7 +391,7 @@ export function createConversationStart() {
                         key={item.id}
                       >
                         <item.icon className="w-[18px] h-[18px]" />
-                      </button>
+                      </Button>
                     ),
                   )}
                 <Menu>
@@ -377,7 +431,7 @@ export function createConversationStart() {
                               <div
                                 onClick={(event) => {
                                   callback2(item.id, event);
-                                  "minimap" === item.id && close();
+                                  item.id === "minimap" && close();
                                 }}
                                 data-element-key={item.id}
                                 data-element-id={item.dataElementID || item.id}
@@ -420,7 +474,7 @@ export function createConversationStart() {
                                       className="hidden sm:block w-[18px] h-[18px] text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-100"
                                     />
                                   ) : null}
-                                  <button
+                                  <Button
                                     data-element-id="chat-header-hide-action-button"
                                     data-element-key={item.id}
                                     onClick={(event) => {
@@ -441,7 +495,14 @@ export function createConversationStart() {
                                               ],
                                       );
                                     }}
-                                    className="transition-colors dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 text-slate-900 dark:text-white p-2 rounded-lg inline-flex justify-center items-center"
+                                    variant="menu"
+                                    mutedWhenDisabled
+                                    slateOutline
+                                    rounded="lg"
+                                    layout="inlineCenter"
+                                    transition="colors"
+                                    padding="iconMd"
+                                    outlineOffset
                                     aria-label={
                                       hiddenButtons.includes(item.id)
                                         ? CoreI18n._({
@@ -457,7 +518,7 @@ export function createConversationStart() {
                                     ) : (
                                       <PinFilledIcon className="w-[18px] h-[18px] shrink-0" />
                                     )}
-                                  </button>
+                                  </Button>
                                 </Stack>
                               </div>
                             </MenuItem>
@@ -477,7 +538,7 @@ export function createConversationStart() {
               />
             ) : null}
           </Stack>
-        </div>
+        </Stack>
         {flag ? (
           <ChatMinimap
             onRegenerateTitleClicked={onRegenerateTitleClicked}
@@ -489,7 +550,7 @@ export function createConversationStart() {
             userProfilePicURL={userProfilePicURL}
           />
         ) : null}
-      </div>
+      </Stack>
     );
   });
 }

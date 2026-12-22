@@ -7,6 +7,8 @@ import { keyboardShortcuts, isMacOS } from "../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
+import { Field } from "../components/ui/Field.jsx";
 export const SettingsShortcutsKeySelectView = () => {
   let [keyboardShortcuts2, setKeyboardShortcuts2] =
     useKeyboardShortcuts2(keyboardShortcuts);
@@ -25,7 +27,7 @@ export const SettingsShortcutsKeySelectView = () => {
         <Trans id="DVMnO1" />
       </div>
       <Stack space="4" my="4" hidden className="md:block">
-        <Stack layout="grid" columns="2" align="center" justify="start" gap="2">
+        <ResponsiveGrid columns={2} gap={2} align="center" justify="start">
           {[
             {
               label: <Trans id="s19V4z" />,
@@ -82,10 +84,14 @@ export const SettingsShortcutsKeySelectView = () => {
               <Stack textSize="sm" weight="semibold">
                 {item.label}
               </Stack>
-              <select
+              <Field
+                as="select"
                 data-element-id="settings-shortcuts-key-select"
                 data-element-key={item.field}
-                className="block w-fit min-w-[140px] rounded-md border-0 py-1.5 ps-3 pe-10 text-gray-900 dark:text-white dark:bg-zinc-700 ring-1 ring-inset ring-gray-300 dark:ring-gray-500 dark:focus:ring-blue-600 focus:ring-2 focus:ring-blue-600 sm:text-sm sm:leading-6"
+                variant="ringGray"
+                rounded="md"
+                layout="borderless"
+                className="w-fit min-w-[140px] py-1.5 ps-3 pe-10 sm:text-sm sm:leading-6"
                 value={keyboardShortcuts2 ? keyboardShortcuts2[item.field] : ""}
                 onChange={(event) =>
                   (({ type, value }) => {
@@ -109,10 +115,10 @@ export const SettingsShortcutsKeySelectView = () => {
                     {item2}
                   </option>
                 ))}
-              </select>
+              </Field>
             </React.Fragment>
           ))}
-        </Stack>
+        </ResponsiveGrid>
       </Stack>
     </div>
   );

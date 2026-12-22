@@ -64,10 +64,10 @@ export function chatComposerMountEffect({
                 ...item,
                 metadata: {
                   ...item.metadata,
-                  base64: void 0,
-                  localBlobID: void 0,
+                  base64: undefined,
+                  localBlobID: undefined,
                 },
-                text: "tm_text_file" === item.type ? void 0 : item.text,
+                text: item.type === "tm_text_file" ? undefined : item.text,
                 sync: {
                   at: new Date(),
                   blobID,
@@ -92,7 +92,7 @@ export function chatComposerMountEffect({
     });
     current.onUploadFailed(({ attachment, error }) => {
       callback5();
-      "storage_limit_exceeded" === error &&
+      error === "storage_limit_exceeded" &&
         setCloudStorageExceedPopupData?.({
           exceededAttachment: attachment,
         });
@@ -169,7 +169,7 @@ export function chatComposerMountEffect({
       });
       return () => {
         items.forEach((item) => item());
-        0 === chatController.getActiveGenerators().length &&
+        chatController.getActiveGenerators().length === 0 &&
           chatController.destroy();
       };
     })(),

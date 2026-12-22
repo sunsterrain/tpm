@@ -35,7 +35,7 @@ export function CustomModelOpenrouterApiKeyInput({
             })}
             className={modelInputClasses}
             onKeyDown={(event) => {
-              if ("Enter" === event.key && value6) {
+              if (event.key === "Enter" && value6) {
                 event.preventDefault();
                 handleClick();
               }

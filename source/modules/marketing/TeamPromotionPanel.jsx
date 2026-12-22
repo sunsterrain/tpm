@@ -157,16 +157,19 @@ function TeamPromotionPanel({ inApp = false }) {
     { i18n, _: _ } = useLingui(),
     { localizeHref } = SiteLocaleHook();
   return (
-    <section
+    <Stack
+      as="section"
       style={{
         backgroundImage: "url(/assets/marketing/blue-bg.webp)",
         backgroundSize: "cover",
         backgroundPosition: "center",
       }}
-      className={joinClassNames(
-        inApp ? "sm:min-h-screen py-20" : "py-28",
-        "antialiased overflow-hidden relative space-y-10 sm:space-y-16",
-      )}
+      space="10"
+      position="relative"
+      spaceSm="16"
+      overflow="hidden"
+      antialiased
+      className={joinClassNames(inApp ? "sm:min-h-screen py-20" : "py-28")}
     >
       <Stack px="4" pxSm="6" layout="column" align="center" gap="5" mx="auto">
         <div className="text-white leading-none w-fit flex items-center rounded-xl font-semibold bg-gradient-to-br from-blue-500 to-cyan-500 whitespace-nowrap text-sm px-3 py-1.5">
@@ -260,15 +263,18 @@ function TeamPromotionPanel({ inApp = false }) {
                     )}
                   />
                 </div>
-                <span
+                <Text
+                  scale="xs"
+                  weight="semibold"
+                  nowrap
                   className={joinClassNames(
+                    "transition-colors",
                     inApp ? "dark:text-slate-100" : "",
                     matches ? "text-black" : "text-slate-500",
-                    "whitespace-nowrap text-xs font-semibold transition-colors",
                   )}
                 >
                   {i18n._(item.label)}
-                </span>
+                </Text>
                 {matches ? (
                   <div className="absolute top-[0.4rem] overflow-hidden flex justify-center items-center w-[3.5rem] h-[3.5rem] rounded-[18px] p-[1px] bg-gradient-to-b from-white to-blue-600 shadow-sm z-10">
                     <Stack
@@ -289,11 +295,10 @@ function TeamPromotionPanel({ inApp = false }) {
           })}
         </Stack>
         <Stack fullWidth px="4" pxSm="6" position="relative">
-          <div
-            className={joinClassNames(
-              inApp ? "sm:w-3/4" : "max-w-[58rem]",
-              "mx-auto relative",
-            )}
+          <Stack
+            position="relative"
+            mx="auto"
+            className={joinClassNames(inApp ? "sm:w-3/4" : "max-w-[58rem]")}
           >
             <div className="p-1.5 md:p-2.5 rounded-xl md:rounded-3xl  bg-white/30 backdrop-blur border border-white shadow-xl">
               <div className="hidden md:flex items-center gap-2.5 px-3.5 py-1.5 bg-gray-50/80 backdrop-blur-xl rounded-t-2xl border-b border-gray-100">
@@ -366,7 +371,18 @@ function TeamPromotionPanel({ inApp = false }) {
                   </svg>
                 </Stack>
                 <Stack grow layout="row" justify="center">
-                  <div className="flex items-center gap-1.5 bg-white/70 backdrop-blur rounded-md px-3 py-0.5 text-xs text-gray-500 min-w-[220px] justify-center border border-gray-200/60">
+                  <Stack
+                    layout="row"
+                    align="center"
+                    justify="center"
+                    gap="1.5"
+                    rounded="md"
+                    textSize="xs"
+                    px="3"
+                    py="0.5"
+                    bordered
+                    className="bg-white/70 backdrop-blur text-gray-500 min-w-[220px] border-gray-200/60"
+                  >
                     <svg
                       className="w-2.5 h-2.5 text-gray-400/80 shrink-0"
                       fill="none"
@@ -380,7 +396,7 @@ function TeamPromotionPanel({ inApp = false }) {
                     <span className="text-gray-600 font-normal">
                       ai.company.com
                     </span>
-                  </div>
+                  </Stack>
                 </Stack>
               </div>
               <div
@@ -408,11 +424,11 @@ function TeamPromotionPanel({ inApp = false }) {
                 ))}
               </div>
             </div>
-          </div>
+          </Stack>
         </Stack>
         <TeamPromotionPanelView />
       </Stack>
-    </section>
+    </Stack>
   );
 }
 export { trustedBrandLogos };

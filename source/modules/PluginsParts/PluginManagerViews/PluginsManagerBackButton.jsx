@@ -28,6 +28,7 @@ import { PluginEditor } from "../PluginEditor.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 export function PluginsManagerBackButton({
   selectedUUID,
   isEditMode,
@@ -86,18 +87,12 @@ export function PluginsManagerBackButton({
           <div className="w-20 aspect-square dark:opacity-80">
             <img src="/assets/modellist-icon.webp" />
           </div>
-          <Text
-            as="p"
-            className="text-slate-500"
-            scale="xs"
-            antialiased
-            extraClassName="dark:text-slate-400"
-          >
+          <Text as="p" tone="soft" scale="xs" antialiased>
             <Trans id="DDexfM" />
           </Text>
         </Stack>
       )}
-      {"STORE" === selectedUUID && showPluginsStore ? (
+      {selectedUUID === "STORE" && showPluginsStore ? (
         <PluginsStoreSelectMultipleButtonView
           onSelected={er2}
           installedUUIDs={allPlugins.flatMap((allPlugin) =>
@@ -109,7 +104,7 @@ export function PluginsManagerBackButton({
           onImportPlugin={onImportPlugin}
         />
       ) : null}
-      {"SKILL_STORE" === selectedUUID && showPluginsStore ? (
+      {selectedUUID === "SKILL_STORE" && showPluginsStore ? (
         <SkillsStoreSelectMultipleButtonView
           onSelected={er2}
           installedUUIDs={allPlugins.flatMap((allPlugin) =>
@@ -121,7 +116,7 @@ export function PluginsManagerBackButton({
           onLoginCloudSync={onLoginCloudSync}
         />
       ) : null}
-      {"MCP_STORE" === selectedUUID && showPluginsStore ? (
+      {selectedUUID === "MCP_STORE" && showPluginsStore ? (
         <McpStore
           oauthCallbackURL={getOAuthClientMetadata().redirectURI}
           onAddConnections={(event, { openSettings } = {}) => {
@@ -132,7 +127,7 @@ export function PluginsManagerBackButton({
             }));
             callback((items) => [...mapped, ...items]);
             openSettings &&
-              1 === mapped.length &&
+              mapped.length === 1 &&
               setSelectedUUID(mapped[0].id);
           }}
         />
@@ -235,7 +230,7 @@ export function PluginsManagerBackButton({
                       </Text>
                       <Text truncate>{en2.title}</Text>
                       {getPluginFunctions(en2).find(
-                        (item) => "mcp" === item.implementationType,
+                        (item) => item.implementationType === "mcp",
                       ) ? (
                         <Text
                           noShrink
@@ -268,7 +263,7 @@ export function PluginsManagerBackButton({
                     {en2.system ||
                     en2.mcpHttpPlugin ||
                     isSkillPlugin(en2) ? null : (
-                      <button
+                      <Button
                         data-element-id="plugins-manager-share-button"
                         aria-label={i18n._({
                           id: "xy569a",
@@ -283,25 +278,37 @@ export function PluginsManagerBackButton({
                         data-tooltip-content={i18n._({
                           id: "CB-kHM",
                         })}
-                        className="aspect-square focus-visible:outline-slate-900 text-slate-900 dark:text-white disabled:cursor-default disabled:bg-transparent disabled:text-neutral-400 transition-colors hover:bg-slate-900/20 active:bg-slate-900/25 h-10 flex items-center justify-center rounded-xl gap-2"
+                        rounded="xl"
+                        layout="rowCenter"
+                        gap="2"
+                        transition="colors"
+                        box="square"
+                        disabledCursor
+                        className="focus-visible:outline-slate-900 text-slate-900 dark:text-white disabled:bg-transparent disabled:text-neutral-400 hover:bg-slate-900/20 active:bg-slate-900/25 h-10"
                       >
                         <ShareIcon className="w-5 h-5" />
-                      </button>
+                      </Button>
                     )}
                     {en2.mcpHttpPlugin || isSkillPlugin(en2) ? null : (
-                      <button
+                      <Button
                         data-element-id="plugins-manager-edit-button"
                         onClick={() => setIsEditMode(true)}
                         data-tooltip-id="global"
                         data-tooltip-content={i18n._({
                           id: "CL5Gfb",
                         })}
-                        className="aspect-square focus-visible:outline-slate-900 text-slate-900 dark:text-white disabled:cursor-default disabled:bg-transparent disabled:text-neutral-400 transition-colors hover:bg-slate-900/20 active:bg-slate-900/25 h-10 flex items-center justify-center rounded-xl gap-2"
+                        rounded="xl"
+                        layout="rowCenter"
+                        gap="2"
+                        transition="colors"
+                        box="square"
+                        disabledCursor
+                        className="focus-visible:outline-slate-900 text-slate-900 dark:text-white disabled:bg-transparent disabled:text-neutral-400 hover:bg-slate-900/20 active:bg-slate-900/25 h-10"
                       >
                         <EditPencilIcon className="w-5 h-5" />
-                      </button>
+                      </Button>
                     )}
-                    {"PLUGIN_TYPE_PROVIDER_TOOL" === en2.pluginType ||
+                    {en2.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL" ||
                     W10 ? null : (
                       <ConfirmationButton
                         data-element-id="plugins-manager-uninstall-button"

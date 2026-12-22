@@ -31,7 +31,7 @@ export const handleMessagesCacheController2 = async ({
       if (
         !message.reasoning_details ||
         Array.isArray(message.reasoning_details) ||
-        "object" != typeof message.reasoning_details ||
+        typeof message.reasoning_details != "object" ||
         !message.reasoning_details.metaBlobID
       )
         return message;

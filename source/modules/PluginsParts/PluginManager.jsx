@@ -82,7 +82,7 @@ export function PluginManager({
     value2 = React.useMemo(
       () =>
         items2.filter(
-          (item) => "PLUGIN_TYPE_PROVIDER_TOOL" === item.pluginType,
+          (item) => item.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL",
         ),
       [items2],
     ),
@@ -90,8 +90,8 @@ export function PluginManager({
       () =>
         items2.filter(
           (item) =>
-            "PLUGIN_TYPE_MCP" === item.pluginType ||
-            "PLUGIN_TYPE_MCP_HTTP" === item.pluginType,
+            item.pluginType === "PLUGIN_TYPE_MCP" ||
+            item.pluginType === "PLUGIN_TYPE_MCP_HTTP",
         ),
       [items2],
     ),
@@ -103,9 +103,9 @@ export function PluginManager({
       () =>
         items2.filter(
           (item) =>
-            "PLUGIN_TYPE_PROVIDER_TOOL" !== item.pluginType &&
-            "PLUGIN_TYPE_MCP" !== item.pluginType &&
-            "PLUGIN_TYPE_MCP_HTTP" !== item.pluginType &&
+            item.pluginType !== "PLUGIN_TYPE_PROVIDER_TOOL" &&
+            item.pluginType !== "PLUGIN_TYPE_MCP" &&
+            item.pluginType !== "PLUGIN_TYPE_MCP_HTTP" &&
             item.pluginType !== PLUGIN_TYPE_SKILL,
         ),
       [items2],
@@ -212,7 +212,7 @@ export function PluginManager({
             });
           if (
             error2?.code !== SIGN_IN_REQUIRED_CODE ||
-            "function" != typeof onSignInRequired2
+            typeof onSignInRequired2 != "function"
           )
             return loadingToastID
               ? toast.error(userMessage, {
@@ -269,7 +269,7 @@ export function PluginManager({
             id: value6,
           },
         );
-      openSettings && 1 === items3.length && setSelectedUUID(items3[0].uuid);
+      openSettings && items3.length === 1 && setSelectedUUID(items3[0].uuid);
       scheduleSync();
     },
     callback3 = () => {
@@ -284,7 +284,7 @@ export function PluginManager({
       });
     },
     filtered = items2.filter(
-      (item) => "PLUGIN_TYPE_PROVIDER_TOOL" !== item.pluginType,
+      (item) => item.pluginType !== "PLUGIN_TYPE_PROVIDER_TOOL",
     ),
     helper4 = async () => {
       setFlag2(true);
@@ -294,7 +294,7 @@ export function PluginManager({
             (allPlugin) =>
               array.includes(allPlugin.uuid) &&
               !allPlugin.internalPlugin &&
-              "PLUGIN_TYPE_PROVIDER_TOOL" !== allPlugin.pluginType,
+              allPlugin.pluginType !== "PLUGIN_TYPE_PROVIDER_TOOL",
           ),
           mapped = filtered2.map((item) => item.uuid);
         await deleteSkillPluginBlobsForPlugins({
@@ -367,13 +367,12 @@ export function PluginManager({
     ];
   return (
     <Stack
-      layout="row"
+      layout="column"
       align="start"
       justify="start"
       gap="6"
-      className="flex-col"
       responsiveRow
-      extraClassName="sm:flex-1 sm:min-h-0"
+      className="sm:flex-1 sm:min-h-0"
     >
       <PluginsManagerStoreTab
         selectedUUID={selectedUUID}

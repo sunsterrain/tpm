@@ -16,6 +16,7 @@ import * as React from "react";
 import { SkillsZipFileInputView } from "./SkillsZipFileInputView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { TextLink } from "../../components/ui/TextLink.jsx";
 export function SkillsAddDialogView({
   open,
   setOpen,
@@ -81,7 +82,7 @@ export function SkillsAddDialogView({
         try {
           let previews2 = matches
             ? await onFetchFromGithub(githubUrl.trim())
-            : "SKILL.md" === file.name
+            : file.name === "SKILL.md"
               ? [
                   await handleFile({
                     file,
@@ -111,7 +112,7 @@ export function SkillsAddDialogView({
           setSelectedNames(new Set());
           if (
             error?.code === SIGN_IN_REQUIRED_CODE &&
-            "function" == typeof onSignIn
+            typeof onSignIn == "function"
           )
             return void setFlag(true);
           console.error("Skill validation failed", error);
@@ -209,7 +210,7 @@ export function SkillsAddDialogView({
           }
         }
         toast.success(
-          1 === number
+          number === 1
             ? _({
                 id: "eoMfA7",
               })
@@ -271,12 +272,12 @@ export function SkillsAddDialogView({
             id="F_LM96"
             components={{
               0: (
-                <a
+                <TextLink
                   data-element-id="skills-add-format-docs-link"
                   href="https://agentskills.io"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-600 dark:text-blue-400 hover:underline"
+                  variant="linkSoft"
                 />
               ),
             }}
@@ -332,7 +333,7 @@ export function SkillsAddDialogView({
         ) : null}
         {message ? <InlineErrorMessage message={message} /> : null}
         {hasPreviews ? (
-          1 === previews.length ? (
+          previews.length === 1 ? (
             <SkillPreview preview={previews[0]} />
           ) : (
             <SkillPreviewList

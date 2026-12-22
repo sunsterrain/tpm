@@ -1,4 +1,5 @@
 import { Stack } from "../../components/ui/Stack.jsx";
+import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { formLabelClasses, modelInputClasses } from "../../Models.jsx";
 import { Trans } from "@lingui/react";
 import { Text } from "../../components/ui/Text.jsx";
@@ -37,7 +38,13 @@ export function CustomModelIdInput({
         src={src}
         uploadIconAsPublic={uploadIconAsPublic}
       />
-      <Stack layout="grid" columns="1" columnsMd="2" gap="3">
+      <ResponsiveGrid
+        columns={{
+          base: 1,
+          md: 2,
+        }}
+        gap={3}
+      >
         <div>
           <label className={formLabelClasses}>
             <Trans id="IzB3v0" /> <Text tone="error">*</Text>
@@ -71,7 +78,7 @@ export function CustomModelIdInput({
             required={true}
           />
         </div>
-      </Stack>
+      </ResponsiveGrid>
       {showDescriptionInput ? (
         <div>
           <label className={formLabelClasses}>

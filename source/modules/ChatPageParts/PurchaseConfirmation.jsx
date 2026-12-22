@@ -20,7 +20,7 @@ import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { PaddleThankYouCopyLicenseKeyButton } from "../components/common/PaddleThankYouCopyLicenseKeyButton.jsx";
 import { UnderlineButton } from "../components/common/UnderlineButton.jsx";
-import { PaddleThankYouContinueButton } from "../components/common/PaddleThankYouContinueButton.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
   let { i18n } = useLingui(),
     [isOpen, setIsOpen] = React.useState(false),
@@ -64,13 +64,13 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
             method: "POST",
           });
           if (ref.current) return;
-          let matches = 404 === value2.status,
-            matches2 = 20 === index;
+          let matches = value2.status === 404,
+            matches2 = index === 20;
           if (!matches || matches2) break;
           await sleep(3e3);
           if (ref.current) return;
         }
-        if (404 === value2.status) {
+        if (value2.status === 404) {
           setFlag2(true);
           setFlag3(false);
           return;
@@ -168,11 +168,20 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
               <LoadingSpinner />
             </Stack>
           ) : state?.email ? (
-            <div className="p-2 flex items-center justify-center flex-col gap-2 bg-gray-200 w-full rounded-md dark:bg-gray-700">
+            <Stack
+              layout="column"
+              align="center"
+              justify="center"
+              gap="2"
+              fullWidth
+              padding="2"
+              rounded="md"
+              className="bg-gray-200 dark:bg-gray-700"
+            >
               <Stack weight="medium" textSize="lg">
                 {state?.email}
               </Stack>
-            </div>
+            </Stack>
           ) : null}
         </Stack>
       </Stack>
@@ -222,18 +231,27 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
             </Stack>
           )}
           <Stack mt="4" textAlign="center">
-            <PaddleThankYouContinueButton
+            <Button
+              data-element-id="paddle-thank-you-continue-button"
               onClick={() => {
                 setIsOpen(false);
                 onActivated();
               }}
               type="submit"
+              variant="primary"
+              rounded="md"
+              weight="medium"
+              layout="inlineRow"
+              gap="2"
+              focusRing
+              scale="sm"
+              padding="md"
             >
               <span>→</span>
               <span>
                 <Trans id="c3b0B0" />
               </span>
-            </PaddleThankYouContinueButton>
+            </Button>
           </Stack>
         </div>
       ) : flag2 ? (
@@ -260,18 +278,27 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
             </PaddleThankYouCopyLicenseKeyButton>
           </Stack>
           <Stack mt="4" textAlign="center">
-            <PaddleThankYouContinueButton
+            <Button
+              data-element-id="paddle-thank-you-continue-button"
               onClick={() => {
                 setIsOpen(false);
                 onActivated();
               }}
               type="submit"
+              variant="primary"
+              rounded="md"
+              weight="medium"
+              layout="inlineRow"
+              gap="2"
+              focusRing
+              scale="sm"
+              padding="md"
             >
               <span>→</span>
               <span>
                 <Trans id="xGVfLh" />
               </span>
-            </PaddleThankYouContinueButton>
+            </Button>
           </Stack>
         </div>
       )}

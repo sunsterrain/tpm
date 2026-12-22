@@ -90,10 +90,10 @@ export function CloudFilesSelectAllCheckbox({
                   <span
                     className={joinClassNames(
                       "flex-none",
-                      "size" === S10.sortBy && S10.order
+                      S10.sortBy === "size" && S10.order
                         ? "text-slate-600 dark:text-slate-300"
                         : "invisible text-gray-500",
-                      "asc" === S10.order ? "-scale-y-100" : "",
+                      S10.order === "asc" ? "-scale-y-100" : "",
                     )}
                   >
                     <ChevronDownIcon
@@ -120,12 +120,12 @@ export function CloudFilesSelectAllCheckbox({
                   <span
                     className={joinClassNames(
                       "flex-none",
-                      ("syncedAt" === S10.sortBy ||
-                        "deletedAt" === S10.sortBy) &&
+                      (S10.sortBy === "syncedAt" ||
+                        S10.sortBy === "deletedAt") &&
                         S10.order
                         ? "text-slate-600 dark:text-slate-300"
                         : "invisible",
-                      "asc" === S10.order ? "-scale-y-100" : "",
+                      S10.order === "asc" ? "-scale-y-100" : "",
                     )}
                   >
                     <ChevronDownIcon
@@ -338,13 +338,17 @@ export function CloudFilesSelectAllCheckbox({
                     <Stack layout="row" justify="end" align="center">
                       <Stack position="relative">
                         {value4 === item.id && (
-                          <div
-                            className={joinClassNames(
-                              "absolute start-0 top-0 w-full h-full flex items-center justify-center",
-                            )}
+                          <Stack
+                            layout="row"
+                            align="center"
+                            justify="center"
+                            fullWidth
+                            position="absolute"
+                            fullHeight
+                            className={joinClassNames("start-0 top-0")}
                           >
                             <LoadingSpinner />
-                          </div>
+                          </Stack>
                         )}
                         <ConfirmationButton
                           data-element-id="cloud-files-delete-button"

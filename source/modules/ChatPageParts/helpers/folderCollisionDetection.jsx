@@ -7,7 +7,7 @@ export let folderCollisionDetection = (value) => {
         (droppableContainer2) => {
           let current = droppableContainer2.data.current;
           return (
-            current?.folderID && (matches || "inside" === current.position)
+            current?.folderID && (matches || current.position === "inside")
           );
         },
       ),
@@ -16,8 +16,8 @@ export let folderCollisionDetection = (value) => {
         current2 = right.data.droppableContainer.data.current;
       return (
         current2.depth - current.depth ||
-        Number("inside" === current.position) -
-          Number("inside" === current2.position)
+        Number(current.position === "inside") -
+          Number(current2.position === "inside")
       );
     })[0];
   if (!value2) return [];

@@ -145,7 +145,7 @@ let mapOpenRouterModel = (value) => {
     value2 = value.architecture?.input_modalities?.includes("image"),
     output_modalities = value.architecture?.output_modalities,
     matches =
-      "openrouter/auto" !== value.id && output_modalities?.includes("image"),
+      value.id !== "openrouter/auto" && output_modalities?.includes("image"),
     value3 =
       value.supported_parameters?.includes("tools") ||
       value.supported_parameters?.includes("tool_choice"),
@@ -166,7 +166,7 @@ let mapOpenRouterModel = (value) => {
         cache_read: callback(value.pricing?.input_cache_read),
       }).prompt ||
       -1 === options.completion) &&
-      (options = void 0);
+      (options = undefined);
   }
   let result = {
     modelID: value.id,
@@ -183,7 +183,7 @@ let mapOpenRouterModel = (value) => {
     pdfSupported: value4,
     systemMessageSupported: true,
     hasStreamUsageReport: true,
-    promptCachingSupported: value.pricing?.input_cache_read !== void 0,
+    promptCachingSupported: value.pricing?.input_cache_read !== undefined,
     reasoningSupported: value5,
     thinkingSupported: value5,
     streamOutputSupported: true,
@@ -371,7 +371,12 @@ function ShowCustomParamsIndicatorShowLimitsIndicatorView({
 }) {
   let { _: _ } = (0, LinguiReact.z)();
   return showCustomParamsIndicator || showLimitsIndicator ? (
-    <div className={joinClassNames("flex items-center gap-2", className)}>
+    <Stack
+      layout="row"
+      align="center"
+      gap="2"
+      className={joinClassNames(className)}
+    >
       {showCustomParamsIndicator ? (
         <Text
           layout="inlineFlex"
@@ -398,7 +403,7 @@ function ShowCustomParamsIndicatorShowLimitsIndicatorView({
           <SunIcon className="h-3 w-3" />
         </Text>
       ) : null}
-    </div>
+    </Stack>
   ) : null;
 }
 let messageFWsBTs2 = {
@@ -430,6 +435,7 @@ function ModelInfoView({ modelInfo }) {
 }
 import "./ModelsParts/ProviderSettingsDialogView.jsx";
 import "./ModelsParts/ProviderSettingsProviderListView.jsx";
+import { Stack } from "./components/ui/Stack.jsx";
 import { Text } from "./components/ui/Text.jsx";
 import { SvgIcon } from "./components/ui/SvgIcon.jsx";
 let useDefaultModel2 = LocalState("useDefaultModel");

@@ -34,6 +34,7 @@ import { PluginsEditorSectionItem } from "../../components/Plugins/PluginsEditor
 import { PluginsEditorSectionToggleButton } from "../../components/Plugins/PluginsEditorSectionToggleButton.jsx";
 import { CoverImage } from "../../components/common/CoverImage.jsx";
 import { HairlineSpan } from "../../components/common/HairlineSpan.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 export function PluginsEditorModeTab({
   isSystemPlugin,
   plugin,
@@ -95,7 +96,7 @@ export function PluginsEditorModeTab({
           disabled={loading}
         />
       )}
-      {"manually" === value ? (
+      {value === "manually" ? (
         <Stack space="4">
           <Stack antialiased layout="column" gap="1">
             <Text
@@ -202,9 +203,9 @@ export function PluginsEditorModeTab({
                         <Trans id="qz2cv8" />
                       </span>
                     </Stack>
-                    <div className={joinClassNames(MUTED_TEXT_CLASS, "mt-1")}>
+                    <Stack mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
                       <Trans id="i5udnt" />
-                    </div>
+                    </Stack>
                   </div>
                   <StyledTextarea
                     data-element-id="plugins-editor-overview-textarea"
@@ -338,15 +339,16 @@ export function PluginsEditorModeTab({
                   disabled={loading || readOnly}
                   options={D10}
                 />
-                {"AUTH_TYPE_NONE" === ey2 ? null : (
+                {ey2 === "AUTH_TYPE_NONE" ? null : (
                   <div className="ms-1.5 border-s border-slate-200 ps-4 dark:border-white/10">
-                    {"AUTH_TYPE_OAUTH" === ey2 ? (
+                    {ey2 === "AUTH_TYPE_OAUTH" ? (
                       <Stack space="2">
-                        <div
-                          className={joinClassNames(MUTED_TEXT_CLASS, "mt-1")}
+                        <Stack
+                          mt="1"
+                          className={joinClassNames(MUTED_TEXT_CLASS)}
                         >
                           <Trans id="p_gs19" />
-                        </div>
+                        </Stack>
                         <PluginsOauthDocsLinkView
                           links={links}
                           oauthConfig={oauthConfig}
@@ -361,12 +363,10 @@ export function PluginsEditorModeTab({
                           isAdmin={isAdmin}
                         />
                       </Stack>
-                    ) : "AUTH_TYPE_API_KEY" === ey2 ? (
-                      <div
-                        className={joinClassNames(
-                          WARNING_NOTICE_CLASS,
-                          "space-y-2",
-                        )}
+                    ) : ey2 === "AUTH_TYPE_API_KEY" ? (
+                      <Stack
+                        space="2"
+                        className={joinClassNames(WARNING_NOTICE_CLASS)}
                       >
                         <Stack weight="semibold">
                           <Trans id="CcJuiO" />
@@ -416,7 +416,7 @@ export function PluginsEditorModeTab({
                             </span>
                           ) : null}
                         </div>
-                      </div>
+                      </Stack>
                     ) : null}
                   </div>
                 )}
@@ -540,9 +540,9 @@ export function PluginsEditorModeTab({
                       runTestHttpAction={eD2}
                       defaultExpanded={item.id === eA2}
                       onChange={(event) => {
-                        "LEGACY_DEFAULT_FUNCTION" !== item.id ||
+                        item.id !== "LEGACY_DEFAULT_FUNCTION" ||
                         Q10.find(
-                          (item2) => "LEGACY_DEFAULT_FUNCTION" === item2.id,
+                          (item2) => item2.id === "LEGACY_DEFAULT_FUNCTION",
                         )
                           ? X10((items) =>
                               items.map((item2) =>
@@ -561,7 +561,7 @@ export function PluginsEditorModeTab({
                     />
                   ))}
                 </Stack>
-                <button
+                <Button
                   data-element-id="plugins-editor-add-function-button"
                   type="button"
                   onClick={() => {
@@ -569,22 +569,21 @@ export function PluginsEditorModeTab({
                     eE2(newFunction.id);
                     X10((items) => [...items, newFunction]);
                   }}
-                  className={joinClassNames(
-                    LINK_BUTTON_CLASS,
-                    "inline-flex items-center gap-1.5",
-                  )}
+                  layout="inlineRow"
+                  gap="1.5"
+                  className={joinClassNames(LINK_BUTTON_CLASS)}
                   disabled={loading || readOnly}
                 >
                   <PlusIcon className="w-4 h-4" />
                   <span>
                     <Trans id="BNsYjM" />
                   </span>
-                </button>
+                </Button>
               </Stack>
             </PluginsEditorSectionItem>
           </Stack>
         </Stack>
-      ) : "json" === value ? (
+      ) : value === "json" ? (
         <PluginsJsonDocsLinkView
           value={eL2}
           setValue={eI2}

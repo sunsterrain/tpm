@@ -33,15 +33,25 @@ export function RemindUnsyncedChatsReviewButtonView({
             }}
           />{" "}
         </Text>
-        <button
+        <Button
           data-element-id="remind-unsynced-chats-review-button"
           onClick={onReview}
-          className="ms-auto flex-shrink-0 cursor-default inline-flex items-center px-2 py-1 border border-transparent text-xs font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2 transition-colors"
+          variant="primary"
+          rounded="md"
+          weight="medium"
+          layout="inlineRow"
+          gap="2"
+          focusRing
+          transition="colors"
+          scale="xs"
+          padding="mini"
+          cursor="default"
+          className="ms-auto flex-shrink-0"
         >
           <span>
             <Trans id="qIFm9t" />
           </span>
-        </button>
+        </Button>
         <Button
           data-element-id="remind-unsynced-chats-dismiss-button"
           onClick={() => {

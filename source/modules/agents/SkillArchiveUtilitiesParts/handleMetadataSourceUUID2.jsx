@@ -16,7 +16,7 @@ export const handleMetadataSourceUUID2 = async ({
     return handleMetadataSourceUUID({
       metadata,
       sourceUUID,
-      localBlobID: void 0,
+      localBlobID: undefined,
       resourcesIndex: [],
     });
   if (!prebuiltZip)
@@ -24,7 +24,7 @@ export const handleMetadataSourceUUID2 = async ({
       "installSkill: missing prebuiltZip for skill with bundled resources.",
     );
   let value =
-      prebuiltZip && "function" == typeof prebuiltZip.arrayBuffer
+      prebuiltZip && typeof prebuiltZip.arrayBuffer == "function"
         ? prebuiltZip
         : new Blob([prebuiltZip], {
             type: "application/zip",

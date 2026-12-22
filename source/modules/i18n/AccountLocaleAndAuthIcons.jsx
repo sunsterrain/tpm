@@ -38,7 +38,7 @@ async function saveAccountLocale(value) {
   }
 }
 async function changeLocale(text) {
-  if ("string" == typeof text && set.has(text)) {
+  if (typeof text == "string" && set.has(text)) {
     setLocaleCookie(text);
     await (0, LocalizationApi.f)(text);
   }

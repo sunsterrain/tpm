@@ -3,6 +3,7 @@ import { emptyCreateButtonOptions } from "../Agents.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 export function AgentsEmptyCreateButtonView({ canAddNew, onCreateClick }) {
   return (
     <Stack layout="row" align="center" justify="center">
@@ -32,17 +33,29 @@ export function AgentsEmptyCreateButtonView({ canAddNew, onCreateClick }) {
             </ThemedButton>
           </Stack>
         ) : null}
-        <Stack layout="grid" columns="1" columnsSm="2" gap="2" mt="20">
+        <ResponsiveGrid
+          columns={{
+            base: 1,
+            sm: 2,
+          }}
+          gap={2}
+          mt="20"
+        >
           {emptyCreateButtonOptions.map((emptyCreateButtonOption, index) => (
             <div
               className="bg-white dark:bg-zinc-800 rounded-xl shadow-sm border border-gray-100 dark:border-zinc-700 px-3 py-2.5 flex items-center gap-2"
               key={index}
             >
-              <div
-                className={`w-7 h-7 rounded-lg bg-gradient-to-br ${emptyCreateButtonOption.gradient} flex items-center justify-center flex-shrink-0`}
+              <Stack
+                layout="row"
+                align="center"
+                justify="center"
+                rounded="lg"
+                shrinkNone
+                className={`w-7 h-7 bg-gradient-to-br ${emptyCreateButtonOption.gradient} `}
               >
                 <emptyCreateButtonOption.icon className="w-3.5 h-3.5 text-white" />
-              </div>
+              </Stack>
               <Text
                 weight="medium"
                 className="text-gray-700 dark:text-gray-200"
@@ -52,7 +65,7 @@ export function AgentsEmptyCreateButtonView({ canAddNew, onCreateClick }) {
               </Text>
             </div>
           ))}
-        </Stack>
+        </ResponsiveGrid>
       </Stack>
     </Stack>
   );

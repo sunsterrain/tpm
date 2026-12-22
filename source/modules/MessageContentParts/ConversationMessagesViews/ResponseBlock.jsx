@@ -120,7 +120,7 @@ export function ResponseBlock({
           message.contextClearedAt && !selectMode ? "opacity-50" : "",
           isPinned
             ? "bg-yellow-50 hover:bg-yellow-50 dark:bg-opacity-10 dark:bg-yellow-300 is-pinned my-6"
-            : "thinking" !== renderOnlyPart
+            : renderOnlyPart !== "thinking"
               ? "hover:bg-[rgba(0,0,0,0.02)] dark:hover:bg-white/5"
               : "",
           selectMode && responseSelected
@@ -139,7 +139,7 @@ export function ResponseBlock({
                   messageUUID: message.uuid,
                   selected: !responseSelected,
                 })
-            : void 0
+            : undefined
         }
       >
         {selectMode ? (
@@ -183,15 +183,15 @@ export function ResponseBlock({
             showEdit={tx2}
             editDisabled={tp2}
             showCopy={
-              "attachment" !== message.type &&
-              "tool-response" !== message.type &&
+              message.type !== "attachment" &&
+              message.type !== "tool-response" &&
               tn2.length
             }
-            showRawButton={"assistant" === message.role}
-            showPlayButton={"assistant" === message.role && audioEnabled && ts2}
+            showRawButton={message.role === "assistant"}
+            showPlayButton={message.role === "assistant" && audioEnabled && ts2}
             showRaw={showRaw}
             setShowRaw={setShowRaw}
-            showDeleteButton={"system" !== message.role}
+            showDeleteButton={message.role !== "system"}
             onDelete={onDeleteMessage}
             onEditMessage={onEditMessage}
             onPlay={() => {
@@ -199,7 +199,7 @@ export function ResponseBlock({
               setPlayOnMount(true);
               te2.current?.play();
             }}
-            showPin={"system" !== message.role}
+            showPin={message.role !== "system"}
             pinned={isPinned}
             onPin={onPinMessage}
             onForkChat={onForkChat}
@@ -215,9 +215,9 @@ export function ResponseBlock({
           />
         ) : null}
         <Stack ref={ref} fullWidth>
-          {"user" === message.role ? (
+          {message.role === "user" ? (
             <ReactJsxRuntime.Fragment>
-              {"attachment" === message.type ? (
+              {message.type === "attachment" ? (
                 <div>
                   <Stack
                     textSize="sm"
@@ -300,7 +300,7 @@ export function ResponseBlock({
             </ReactJsxRuntime.Fragment>
           ) : showRaw ? (
             <div>
-              {null !== message.content ? (
+              {message.content !== null ? (
                 <ReactJsxRuntime.Fragment>
                   <Stack className="text-gray-500" textSize="xs" mb="1">
                     <Trans id="Fi2lyo" />
@@ -364,7 +364,7 @@ export function ResponseBlock({
                   content={message.reasoning_content}
                 />
               ) : null}
-              {"tool-response" === message.type ? (
+              {message.type === "tool-response" ? (
                 showPinArtifact &&
                 artifactsPinned &&
                 isHtmlOrMarkdownToolMessage(message) ? (
@@ -373,7 +373,7 @@ export function ResponseBlock({
                     version={artifactVersion}
                     onClick={() => onArtifactSelect(message.uuid)}
                   />
-                ) : "markdown" === message.format ||
+                ) : message.format === "markdown" ||
                   message.pluginResponse?.type === "render_markdown" ||
                   message.pluginResponse?.type === "markdown" ? (
                   <MathRenderer
@@ -390,7 +390,7 @@ export function ResponseBlock({
                       "",
                     )}
                   </MathRenderer>
-                ) : "html" === message.format ||
+                ) : message.format === "html" ||
                   message.pluginResponse?.type === "render_html" ||
                   message.pluginResponse?.type === "html" ? (
                   <ArtifactPreviewAndToolbar
@@ -404,7 +404,7 @@ export function ResponseBlock({
                           }
                         : message.pluginResponse?.data
                     }
-                    onPinArtifact={showPinArtifact ? ti2 : void 0}
+                    onPinArtifact={showPinArtifact ? ti2 : undefined}
                     onShareArtifact={onShareArtifact}
                   />
                 ) : message.pluginResponse?.type === "cards" ? (
@@ -425,7 +425,7 @@ export function ResponseBlock({
                         fullWidth
                         weight="normal"
                       >
-                        {"string" == typeof message.content
+                        {typeof message.content == "string"
                           ? message.content
                           : JSON.stringify(message.content)}
                       </Stack>
@@ -457,9 +457,13 @@ export function ResponseBlock({
                   ) : message.function_call || message.tool_calls ? null : (
                     <GrayItalicNote> </GrayItalicNote>
                   )}
-                  <div
+                  <Stack
                     data-element-id="additional-actions-of-response-container"
-                    className="flex items-start empty:min-h-0 min-h-8 justify-center flex-col gap-4"
+                    layout="column"
+                    align="start"
+                    justify="center"
+                    gap="4"
+                    className="empty:min-h-0 min-h-8"
                   >
                     {eV2 && message.function_call ? (
                       <Stack
@@ -531,7 +535,7 @@ export function ResponseBlock({
                         speechSettings={speechSettings}
                       />
                     ) : null}
-                  </div>
+                  </Stack>
                 </ReactJsxRuntime.Fragment>
               )}
               {ez2 && message.citations?.length ? (
@@ -556,10 +560,15 @@ export function ResponseBlock({
             </div>
           )}
           {message.threads?.length ? (
-            <div
+            <Stack
+              layout="row"
+              align="center"
+              justify="start"
+              gap="1"
+              textSize="sm"
+              mt="2"
               className={joinClassNames2(
-                "flex items-center justify-start gap-1 text-sm text-gray-500 mt-2",
-                "-ms-10 sm:ms-0",
+                "text-gray-500 -ms-10 sm:ms-0",
                 disabled || message.contextClearedAt
                   ? "opacity-50 pointer-events-none"
                   : "",
@@ -596,11 +605,11 @@ export function ResponseBlock({
               >
                 <ChevronRightIcon className="w-4 h-4" />
               </button>{" "}
-            </div>
+            </Stack>
           ) : null}
         </Stack>
         {eW2 ? <ResponseTruncatedNotice reason={eW2} /> : null}
-        {eG2 && "incomplete" === message.finish ? <MessageContentView /> : null}
+        {eG2 && message.finish === "incomplete" ? <MessageContentView /> : null}
       </div>
       {list.length > 0 || list2.length > 0 ? (
         <SearchSourcesPopover

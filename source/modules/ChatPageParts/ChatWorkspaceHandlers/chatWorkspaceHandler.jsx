@@ -44,13 +44,13 @@ export function chatWorkspaceHandler(value = {}) {
           .filter((item) => {
             var items, context;
             return (
-              (null == (items = item.context)
-                ? void 0
+              ((items = item.context) == null
+                ? undefined
                 : items.filter(
-                    (item2) => "onDesktop" !== item2 && "onMobile" !== item2,
+                    (item2) => item2 !== "onDesktop" && item2 !== "onMobile",
                   ).length) === 0 ||
-              (null == (context = item.context)
-                ? void 0
+              ((context = item.context) == null
+                ? undefined
                 : context.includes("onTrigger"))
             );
           })
@@ -65,8 +65,8 @@ export function chatWorkspaceHandler(value = {}) {
       current
         .filter((item) => {
           var context;
-          return null == (context = item.context)
-            ? void 0
+          return (context = item.context) == null
+            ? undefined
             : context.includes("onUnsubscribe");
         })
         .forEach(runContextualHandler);
@@ -124,7 +124,7 @@ export function chatWorkspaceHandler(value = {}) {
       [state],
     );
   React.useEffect(() => {
-    setFlag17("true" === jsCookie.get(cookie.key));
+    setFlag17(jsCookie.get(cookie.key) === "true");
   }, []);
   React.useEffect(() => {
     if (isMobileDevice()) {
@@ -147,11 +147,11 @@ export function chatWorkspaceHandler(value = {}) {
         handleMouseleave,
         1e3 * desktop?.delayInSecondsToTrigger,
       );
-      null != desktop && desktop.triggerOnIdle && addActivityListeners(execute);
-      null != desktop &&
+      desktop != null && desktop.triggerOnIdle && addActivityListeners(execute);
+      desktop != null &&
         desktop.triggerOnMouseLeave &&
         document.body.addEventListener("mouseleave", handleMouseleave);
-      null != desktop &&
+      desktop != null &&
         desktop.useBeforeUnload &&
         (window.onbeforeunload = () => {
           if (!ref2.current) {

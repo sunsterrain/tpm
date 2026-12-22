@@ -143,7 +143,7 @@ const getPromotionUpgradePrice = ({ promotion, plan }) =>
 const getNextWeeklyPromotionDate = (value = Date.now()) => {
   let date = new Date(value),
     date2 = new Date(date.getFullYear(), date.getMonth(), date.getDate()),
-    matches = 0 === date2.getDay(),
+    matches = date2.getDay() === 0,
     amount = (8 - date2.getDay()) % 7 || 7;
   date2.setDate(date2.getDate() + amount + +!!matches);
   return date2;

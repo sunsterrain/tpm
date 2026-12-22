@@ -9,17 +9,17 @@ export function createPlanFeatures() {
           name: {
             id: "xpoKGG",
           },
-          standard: !0,
-          extended: !0,
-          premium: !0,
+          standard: true,
+          extended: true,
+          premium: true,
         },
         {
           name: {
             id: "fOApHh",
           },
-          standard: !0,
-          extended: !0,
-          premium: !0,
+          standard: true,
+          extended: true,
+          premium: true,
         },
         {
           name: {
@@ -28,9 +28,9 @@ export function createPlanFeatures() {
           tooltip: {
             id: "7Yr0Od",
           },
-          standard: !0,
-          extended: !0,
-          premium: !0,
+          standard: true,
+          extended: true,
+          premium: true,
         },
         {
           name: {
@@ -39,9 +39,9 @@ export function createPlanFeatures() {
           tooltip: {
             id: "Y0XYbn",
           },
-          standard: !0,
-          extended: !0,
-          premium: !0,
+          standard: true,
+          extended: true,
+          premium: true,
         },
         {
           name: {
@@ -50,9 +50,9 @@ export function createPlanFeatures() {
           tooltip: {
             id: "JCdj88",
           },
-          standard: !0,
-          extended: !0,
-          premium: !0,
+          standard: true,
+          extended: true,
+          premium: true,
         },
       ],
     },
@@ -68,9 +68,9 @@ export function createPlanFeatures() {
           tooltip: {
             id: "VuFDmS",
           },
-          standard: !1,
-          extended: !0,
-          premium: !0,
+          standard: false,
+          extended: true,
+          premium: true,
         },
         {
           name: {
@@ -79,9 +79,9 @@ export function createPlanFeatures() {
           tooltip: {
             id: "sDyIIU",
           },
-          standard: !1,
-          extended: !0,
-          premium: !0,
+          standard: false,
+          extended: true,
+          premium: true,
         },
         {
           name: {
@@ -90,9 +90,9 @@ export function createPlanFeatures() {
           tooltip: {
             id: "E4fUJm",
           },
-          standard: !1,
-          extended: !0,
-          premium: !0,
+          standard: false,
+          extended: true,
+          premium: true,
         },
         {
           name: {
@@ -101,9 +101,9 @@ export function createPlanFeatures() {
           tooltip: {
             id: "stJ7GC",
           },
-          standard: !1,
-          extended: !0,
-          premium: !0,
+          standard: false,
+          extended: true,
+          premium: true,
         },
         {
           name: {
@@ -112,9 +112,9 @@ export function createPlanFeatures() {
           tooltip: {
             id: "j_w_y_",
           },
-          standard: !1,
-          extended: !0,
-          premium: !0,
+          standard: false,
+          extended: true,
+          premium: true,
         },
       ],
     },
@@ -130,9 +130,9 @@ export function createPlanFeatures() {
           tooltip: {
             id: "iSmpHJ",
           },
-          standard: !1,
-          extended: !1,
-          premium: !0,
+          standard: false,
+          extended: false,
+          premium: true,
         },
         {
           name: {
@@ -141,9 +141,9 @@ export function createPlanFeatures() {
           tooltip: {
             id: "cM4qMT",
           },
-          standard: !1,
-          extended: !1,
-          premium: !0,
+          standard: false,
+          extended: false,
+          premium: true,
         },
         {
           name: {
@@ -152,9 +152,9 @@ export function createPlanFeatures() {
           tooltip: {
             id: "sjq32Z",
           },
-          standard: !1,
-          extended: !1,
-          premium: !0,
+          standard: false,
+          extended: false,
+          premium: true,
         },
         {
           name: {
@@ -163,9 +163,9 @@ export function createPlanFeatures() {
           tooltip: {
             id: "azSvm-",
           },
-          standard: !1,
-          extended: !1,
-          premium: !0,
+          standard: false,
+          extended: false,
+          premium: true,
         },
         {
           name: {
@@ -174,9 +174,9 @@ export function createPlanFeatures() {
           tooltip: {
             id: "FrVDaq",
           },
-          standard: !1,
-          extended: !1,
-          premium: !0,
+          standard: false,
+          extended: false,
+          premium: true,
         },
       ],
     },

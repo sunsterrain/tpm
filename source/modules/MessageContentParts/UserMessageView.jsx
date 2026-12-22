@@ -20,20 +20,19 @@ export function UserMessageView({ content, isEditting, fontSize }) {
         )
       : [],
     text = Array.isArray(content)
-      ? content.find((item) => "text" === item.type)?.text
+      ? content.find((item) => item.type === "text")?.text
       : content.trim() || "";
   return (
-    <Stack layout="row" align="start" className="min-h-8 flex-col" fullWidth>
+    <Stack layout="column" align="start" fullWidth className="min-h-8">
       {items.length ? (
         <Stack
-          mt="1"
-          layout="row"
+          layout="column"
           align="start"
           justify="start"
-          className="flex-col"
           gap="2"
-          mb="2"
           fullWidth
+          mb="2"
+          mt="1"
         >
           {items.map((item, index) => (
             <BlockAllowPreviewView

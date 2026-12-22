@@ -20,7 +20,7 @@ import { CurrentCharacter } from "./CurrentCharacter.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
-import { PrimaryButtonLarge } from "../components/common/PrimaryButtonLarge.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
   let [value, callback] = UserCharactersHook(null),
     [flag, setFlag] = React.useState(false),
@@ -35,7 +35,7 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
         {
           pathname: "/",
         },
-        void 0,
+        undefined,
         {
           shallow: true,
         },
@@ -185,8 +185,7 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
             <Stack my="4" textSize="sm" textAlign="center">
               <TextLink
                 data-element-id="agents-import-view-link"
-                className="text-blue-500"
-                variant="hoverUnderline"
+                variant="link"
                 href={
                   getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
                   `/characters/${state?.id}`
@@ -204,32 +203,47 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
               wrapItems
               gap="2"
             >
-              <button
+              <Button
                 data-element-id="agents-import-use-button"
                 onClick={() =>
                   callback4({
                     saveForLater: false,
                   })
                 }
-                className="inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 disabled:bg-gray-400 gap-2"
+                variant="success"
+                rounded="md"
+                weight="medium"
+                layout="inlineRow"
+                gap="2"
+                focusRing
+                scale="base"
+                padding="md"
                 disabled={flag || flag2}
               >
                 <Trans id="a_CfFR" />
-              </button>
-              <PrimaryButtonLarge
+              </Button>
+              <Button
                 data-element-id="agents-import-save-button"
                 onClick={() =>
                   callback4({
                     saveForLater: true,
                   })
                 }
+                variant="primary"
+                rounded="md"
+                weight="medium"
+                layout="inlineRow"
+                gap="2"
+                focusRing
+                scale="base"
+                padding="md"
                 disabled={flag || flag2}
               >
                 <SaveIcon className="w-4 h-4" />
                 <span>
                   <Trans id="n89h5a" />
                 </span>
-              </PrimaryButtonLarge>
+              </Button>
             </Stack>
           </Stack>
         ) : null}

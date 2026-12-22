@@ -32,8 +32,9 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { ChatBubbleIcon } from "./ChatBubbleIcon.jsx";
 import { ChangelogButton } from "./ChangelogButton.jsx";
 import { WorkspaceProfileButtonView } from "./WorkspaceProfileButtonView.jsx";
-import { CoverImage } from "../components/common/CoverImage.jsx";
+import { Button } from "../components/ui/Button.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CoverImage } from "../components/common/CoverImage.jsx";
 export function WorkspaceBar({
   onNewChatRequested,
   expandedMode = true,
@@ -82,15 +83,19 @@ export function WorkspaceBar({
       className,
       iconClassName,
     }) => (
-      <button
+      <Button
         data-element-id={elementID}
         data-tooltip-id="global"
-        data-tooltip-content={expandedMode ? void 0 : label2}
+        data-tooltip-content={expandedMode ? undefined : label2}
         data-tooltip-place={inlineEndPlace}
-        aria-label={expandedMode ? void 0 : label2}
+        aria-label={expandedMode ? undefined : label2}
+        transition="colors"
+        cursor="default"
+        noShrink
         className={joinClassNames(
+          "focus:outline-0",
           className,
-          "always-dark" === value
+          value === "always-dark"
             ? active
               ? "text-white bg-white/20"
               : "text-white/70 sm:hover:bg-white/20"
@@ -100,7 +105,6 @@ export function WorkspaceBar({
           expandedMode
             ? "inline-flex rounded-xl px-0.5 py-1.5 flex-col justify-start items-center gap-1 md:gap-1.5 flex-1 md:flex-none md:w-full min-w-[62px] md:min-w-0 h-12 md:min-h-[50px] md:h-fit"
             : "flex rounded-[10px] w-9 h-9 items-center justify-center",
-          "shrink-0 transition-colors cursor-default focus:outline-0",
           hidden ? "hidden" : "",
         )}
         onClick={onClick}
@@ -122,7 +126,7 @@ export function WorkspaceBar({
             {label2}
           </span>
         ) : null}
-      </button>
+      </Button>
     );
   return (
     <div
@@ -136,7 +140,7 @@ export function WorkspaceBar({
           onExpand?.();
       }}
       className={joinClassNames(
-        "always-dark" === value
+        value === "always-dark"
           ? "bg-[--workspace-color]"
           : expandedMode
             ? "bg-slate-100 dark:bg-[--workspace-color]"
@@ -147,12 +151,17 @@ export function WorkspaceBar({
           : "hidden md:flex cursor-e-resize md:pt-2 md:pb-0.5 ",
       )}
     >
-      <div
+      <Stack
         style={{
           msOverflowStyle: "none",
           scrollbarWidth: "none",
         }}
-        className="fade-right-edge flex-1 overflow-x-auto scrollbar-hide flex items-center justify-start sm:block"
+        layout="row"
+        align="center"
+        justify="start"
+        grow
+        overflow="xAuto"
+        className="fade-right-edge scrollbar-hide sm:block"
       >
         <div
           className={joinClassNames(
@@ -161,19 +170,25 @@ export function WorkspaceBar({
           )}
         >
           {expandedMode ? null : (
-            <button
+            <Button
               data-element-id="workspace-logo-button-compact"
               onClick={() => {
-                "chat" !== currentTab ? onClickChat?.() : onOpenSidebar?.();
+                currentTab !== "chat" ? onClickChat?.() : onOpenSidebar?.();
               }}
+              rounded="tenPx"
+              layout="rowCenter"
+              transition="colors"
+              box="9"
+              cursor="default"
+              noShrink
               className={joinClassNames(
-                "always-dark" === value
+                "mb-4 focus:outline-0",
+                value === "always-dark"
                   ? "sm:hover:bg-white/20"
                   : "sm:hover:bg-slate-900/20 sm:dark:hover:bg-white/20",
-                "flex rounded-[10px] w-9 h-9 items-center justify-center mb-4 shrink-0 transition-colors cursor-default focus:outline-0",
               )}
             >
-              {"chat" === currentTab ? (
+              {currentTab === "chat" ? (
                 <span className="rounded-lg overflow-hidden w-7 h-7 flex-shrink-0 group-hover:hidden">
                   {hostConfig.logoURL ? (
                     <CoverImage
@@ -190,10 +205,10 @@ export function WorkspaceBar({
                   )}
                 </span>
               ) : null}
-              {"chat" === currentTab ? (
+              {currentTab === "chat" ? (
                 <MirrorInRtlWidthView2
                   className={joinClassNames(
-                    "always-dark" === value
+                    value === "always-dark"
                       ? "text-white/70"
                       : "text-slate-900/70 dark:text-white/70",
                     "w-[18px] h-[18px] flex-shrink-0 hidden group-hover:block",
@@ -202,14 +217,14 @@ export function WorkspaceBar({
               ) : (
                 <Account_FillSecondaryfillView
                   className={joinClassNames(
-                    "always-dark" === value
+                    value === "always-dark"
                       ? "text-white/70"
                       : "text-slate-900/70 dark:text-white/70",
                     "w-[18px] h-[18px] flex-shrink-0",
                   )}
                 />
               )}
-            </button>
+            </Button>
           )}
           {callback({
             icon: PlusIcon,
@@ -239,7 +254,7 @@ export function WorkspaceBar({
               id: "yMBvq0",
             }),
             onClick: onClickChat,
-            active: "chat" === currentTab,
+            active: currentTab === "chat",
             elementID: "workspace-tab-chat",
             hidden: !expandedMode,
           })}
@@ -251,7 +266,7 @@ export function WorkspaceBar({
                   id: "Wl6dAR",
                 }),
                 onClick: () => setOpenCharacterList(true),
-                active: "agents" === currentTab,
+                active: currentTab === "agents",
                 elementID: "workspace-tab-agents",
               })
             : null}
@@ -263,7 +278,7 @@ export function WorkspaceBar({
                   id: "h90C1s",
                 }),
                 onClick: () => setOpenPrompts(true),
-                active: "prompts" === currentTab,
+                active: currentTab === "prompts",
                 elementID: "workspace-tab-prompts",
               })
             : null}
@@ -275,7 +290,7 @@ export function WorkspaceBar({
                   id: "LsrvRK",
                 }),
                 onClick: () => openPluginsSettings(true),
-                active: "plugins" === currentTab,
+                active: currentTab === "plugins",
                 elementID: "workspace-tab-plugins",
               })
             : null}
@@ -287,7 +302,7 @@ export function WorkspaceBar({
                   id: "7ztXIW",
                 }),
                 onClick: () => setOpenGlobalModelSettings(true),
-                active: "models" === currentTab,
+                active: currentTab === "models",
                 elementID: "workspace-tab-models",
               })
             : null}
@@ -300,7 +315,7 @@ export function WorkspaceBar({
                   id: "qAtAKZ",
                 }),
                 onClick: onClickFiles,
-                active: "files" === currentTab,
+                active: currentTab === "files",
               })}
           {isChatFeatureEnabledResult
             ? callback({
@@ -310,7 +325,7 @@ export function WorkspaceBar({
                   id: "RZ3eLt",
                 }),
                 onClick: onClickMemories,
-                active: "memories" === currentTab,
+                active: currentTab === "memories",
               })
             : null}
           {hostConfig.managed || hostConfig?.hosted
@@ -322,7 +337,7 @@ export function WorkspaceBar({
                   id: "h7XMSb",
                 }),
                 onClick: onClickTeams,
-                active: "teams" === currentTab,
+                active: currentTab === "teams",
                 elementID: "workspace-tab-teams",
               })}
           {null}
@@ -333,11 +348,11 @@ export function WorkspaceBar({
               id: "Ip8Za6",
             }),
             onClick: onClickSettings,
-            active: "settings" === currentTab,
+            active: currentTab === "settings",
             elementID: "workspace-tab-settings",
           })}
         </div>
-      </div>
+      </Stack>
       <Stack
         layout="row"
         noShrink

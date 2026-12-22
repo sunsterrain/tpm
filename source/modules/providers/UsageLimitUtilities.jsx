@@ -8,7 +8,7 @@ function roundToBillions(value) {
   return value ? Math.round((value / 1e9) * 100) / 100 : 0;
 }
 function maskEmail(text) {
-  if ("string" != typeof text || !text.includes("@")) return text;
+  if (typeof text != "string" || !text.includes("@")) return text;
   let [value, value2] = text.split("@");
   return value.length <= 2
     ? `${value[0] || "*"}***@${value2}`

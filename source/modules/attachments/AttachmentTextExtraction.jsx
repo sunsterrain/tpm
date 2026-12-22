@@ -168,7 +168,7 @@ async function callback(value, { blobStorageController, rawPDF = false } = {}) {
           props = "";
         return {
           ...((props =
-            "success" === pdfText.state
+            pdfText.state === "success"
               ? pdfText.content
               : "[Could not read PDF text content]")
             ? {
@@ -215,7 +215,7 @@ async function callback(value, { blobStorageController, rawPDF = false } = {}) {
       if (fileFormat === DOCUMENT_FILE_FORMAT.TEXT) {
         let dataUrlToFileResult = dataUrlToFile(base64, value.metadata?.name),
           fileContent = await readFileContent(dataUrlToFileResult);
-        if ("string" == typeof fileContent)
+        if (typeof fileContent == "string")
           return {
             text: AttachmentTextExtractionView(fileContent, value),
             rawText: fileContent,
@@ -247,7 +247,7 @@ let text2 = "attachment_parser",
     { cacheController, blobStorageController, rawPDF = false } = {},
   ) => {
     if (
-      "tm_blob_file" === value.type &&
+      value.type === "tm_blob_file" &&
       getFileFormat(value) === DOCUMENT_FILE_FORMAT.PDF
     ) {
       if (rawPDF)
@@ -262,7 +262,7 @@ let text2 = "attachment_parser",
           return rawText || "";
         },
         props =
-          "function" == typeof cacheController && value.id
+          typeof cacheController == "function" && value.id
             ? await cacheController({
                 cacheKey: `attachment-pdf-text-${value.id}`,
                 cacheGroup: text2,
@@ -275,7 +275,7 @@ let text2 = "attachment_parser",
         text: AttachmentTextExtractionView(props, value),
       };
     }
-    return cacheController && "function" == typeof cacheController && value.id
+    return cacheController && typeof cacheController == "function" && value.id
       ? cacheController({
           cacheKey: `attachment-${value.id}${callback2(value)}${value.includeFullText ? "-full-text" : ""}`,
           cacheGroup: text2,
@@ -289,7 +289,7 @@ let text2 = "attachment_parser",
           console.warn(
             "parseAttachmentWithCache called without cache controller provided. Skipping cache.",
           ),
-        "function" != typeof cacheController &&
+        typeof cacheController != "function" &&
           console.warn(
             "parseAttachmentWithCache called with invalid cache controller. Skipping cache.",
           ),
@@ -311,7 +311,7 @@ const parseAttachmentTextWithCache = (
       rawText,
     };
   };
-  return "function" == typeof cacheController && value.id
+  return typeof cacheController == "function" && value.id
     ? cacheController({
         cacheKey: "attachment-text-" + value.id + callback2(value),
         cacheGroup: text2,

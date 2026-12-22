@@ -16,6 +16,8 @@ import { joinClassNames } from "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 export function ModelHeaders({
   ek: ek2,
@@ -40,13 +42,12 @@ export function ModelHeaders({
         </Stack>
         <Stack mt="3" space="2">
           {ek2.map((item, index) => (
-            <Stack
+            <ResponsiveGrid
               data-element-id="custom-model-header-item"
               data-element-key={item.id}
-              layout="grid"
-              className="grid-cols-[1fr_1fr_auto]"
+              columns="[1fr_1fr_auto]"
+              gap={2}
               align="center"
-              gap="2"
               key={item.id || index}
             >
               <input
@@ -97,9 +98,9 @@ export function ModelHeaders({
               >
                 <CloseBoldIcon className="h-3.5 w-3.5" />
               </ConfirmationButton>
-            </Stack>
+            </ResponsiveGrid>
           ))}
-          <button
+          <Button
             data-element-id="custom-model-header-add-button"
             type="button"
             onClick={() =>
@@ -112,11 +113,18 @@ export function ModelHeaders({
                 },
               ])
             }
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-md transition-colors"
+            variant="linkHover"
+            rounded="md"
+            weight="medium"
+            layout="inlineRow"
+            gap="1.5"
+            transition="colors"
+            scale="sm"
+            className="px-2.5 py-1.5 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/20"
           >
             <PlusIcon className="h-3 w-3" />
             <Trans id="IFU7Nm" />
-          </button>
+          </Button>
         </Stack>
       </section>
       <section>
@@ -125,16 +133,19 @@ export function ModelHeaders({
         </h4>
         <Stack mt="3" space="2">
           {eS2.map((item, index) => (
-            <Stack
+            <ResponsiveGrid
               data-element-id="custom-model-body-param-item"
               data-element-key={item.id}
-              layout="grid"
-              className="grid-cols-[1fr_1fr_auto]"
+              columns="[1fr_1fr_auto]"
+              gap={2}
               align="center"
-              gap="2"
               key={item.id}
             >
-              <div className="grid grid-cols-[120px_1fr] col-span-2 sm:col-span-1 gap-2">
+              <ResponsiveGrid
+                columns="[120px_1fr]"
+                gap={2}
+                className="col-span-2 sm:col-span-1"
+              >
                 <select
                   data-element-id="custom-model-body-param-type-select"
                   className={modelInputClasses}
@@ -171,7 +182,7 @@ export function ModelHeaders({
                     eA2(items);
                   }}
                 />
-              </div>
+              </ResponsiveGrid>
               <input
                 dir="ltr"
                 data-element-id="custom-model-body-param-value-input"
@@ -203,9 +214,9 @@ export function ModelHeaders({
               >
                 <CloseBoldIcon className="h-3.5 w-3.5" />
               </ConfirmationButton>
-            </Stack>
+            </ResponsiveGrid>
           ))}
-          <button
+          <Button
             data-element-id="custom-model-body-param-add-button"
             type="button"
             onClick={() =>
@@ -219,11 +230,18 @@ export function ModelHeaders({
                 },
               ])
             }
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-md transition-colors"
+            variant="linkHover"
+            rounded="md"
+            weight="medium"
+            layout="inlineRow"
+            gap="1.5"
+            transition="colors"
+            scale="sm"
+            className="px-2.5 py-1.5 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/20"
           >
             <PlusIcon className="h-3 w-3" />
             <Trans id="2tuwGz" />
-          </button>
+          </Button>
         </Stack>
       </section>
       {showProxyOptions ? (
@@ -255,9 +273,9 @@ export function ModelHeaders({
                       modelInputClasses,
                       "!w-auto !pe-8",
                     )}
-                    value={null === eQ2 ? "never" : "custom"}
+                    value={eQ2 === null ? "never" : "custom"}
                     onChange={(event) =>
-                      eX2("never" === event.target.value ? null : 24)
+                      eX2(event.target.value === "never" ? null : 24)
                     }
                     disabled={locked}
                   >
@@ -272,7 +290,7 @@ export function ModelHeaders({
                       })}
                     </option>
                   </select>
-                  {null !== eQ2 ? (
+                  {eQ2 !== null ? (
                     <ReactJsxRuntime.Fragment>
                       <input
                         data-element-id="custom-model-proxy-expiration-hours-input"
@@ -298,7 +316,7 @@ export function ModelHeaders({
                   ) : null}
                 </Stack>
                 <Text as="p" scale="xs" tone="soft">
-                  {null !== eQ2 ? <Trans id="YRSh_F" /> : <Trans id="XwEYI2" />}
+                  {eQ2 !== null ? <Trans id="YRSh_F" /> : <Trans id="XwEYI2" />}
                 </Text>
               </div>
             ) : null}

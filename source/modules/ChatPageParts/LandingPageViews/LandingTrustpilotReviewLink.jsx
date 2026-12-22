@@ -13,6 +13,7 @@ import { ConnectorSetupDemo } from "../ConnectorSetupDemo.jsx";
 import { AlternatingArrows } from "../AlternatingArrows.jsx";
 import { DeepResearchDemo } from "../DeepResearchDemo.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 export function LandingTrustpilotReviewLink({
   m: callback,
@@ -31,12 +32,13 @@ export function LandingTrustpilotReviewLink({
         className="rounded-[30px]"
         space="10"
       >
-        <Stack
-          layout="grid"
-          columns="1"
-          columnsAt700="2"
+        <ResponsiveGrid
+          columns={{
+            base: 1,
+            "@700": 2,
+          }}
+          gap={10}
           justify="between"
-          gap="10"
           className="max-w-6xl"
           mx="auto"
         >
@@ -96,7 +98,7 @@ export function LandingTrustpilotReviewLink({
               </a>
             </Text>
           </Stack>
-        </Stack>
+        </ResponsiveGrid>
         <FeatureGrid className="grid-cols-1 @[600px]:grid-cols-2 @[1000px]:grid-cols-6 auto-rows-[23rem]">
           <ContentSectionClassNameTitleSectionClassNameView
             title={callback({

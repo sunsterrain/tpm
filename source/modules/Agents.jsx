@@ -189,7 +189,7 @@ var ChatUtilitiesSection1 = ChatUtilitiesSection1Import;
 let handleTagsOrgUserGroups = ({ tags, orgUserGroups }) =>
   (tags || []).map((item) => {
     let options =
-      "string" == typeof item
+      typeof item == "string"
         ? {
             id: item,
           }
@@ -202,9 +202,9 @@ let handleTagsOrgUserGroups = ({ tags, orgUserGroups }) =>
     };
   });
 let isRuleMissingUserTags = (value5) =>
-  "all" !== value5.appliedRule && !value5.userTags?.length;
+  value5.appliedRule !== "all" && !value5.userTags?.length;
 let resetEmptyExcludeRule = (value5) =>
-  "exclude" !== value5.appliedRule || value5.userTags?.length
+  value5.appliedRule !== "exclude" || value5.userTags?.length
     ? value5
     : {
         ...value5,
@@ -358,7 +358,7 @@ let emptyAgentDefaults = {
   isEnforceAssignedPlugins: false,
   assignedPlugins: {},
   isEnforceSpeechSettings: false,
-  speechSettings: void 0,
+  speechSettings: undefined,
   dynamicContextEndpoints: [],
   isEnforceModelParameters: false,
   appliedLimits: [],

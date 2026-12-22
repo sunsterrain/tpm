@@ -31,7 +31,7 @@ export function Navigation({
   (0, MountEffectHook)(() => {
     isWideViewport() ? setFlag(!!value) : setFlag(false);
     ref.current =
-      "number" == typeof savedSidebarWidth && savedSidebarWidth > 0
+      typeof savedSidebarWidth == "number" && savedSidebarWidth > 0
         ? savedSidebarWidth
         : 384;
     setTimeout(() => {
@@ -145,7 +145,7 @@ export function Navigation({
               ? "translate-x-0 opacity-100"
               : "translate-x-[-100%] rtl:translate-x-full opacity-0",
             "fixed inset-0 w-full md:static md:w-auto",
-            "chat" === currentTab ? "" : "hidden",
+            currentTab === "chat" ? "" : "hidden",
           )}
         >
           {renderNav
@@ -171,9 +171,9 @@ export function Navigation({
         className={joinClassNamesAlias(
           "flex-1 flex-col md:pb-0",
           flag3 ? "" : "transition-[padding] duration-300",
-          "chat" === currentTab ? "" : " pb-[--workspace-height]",
+          currentTab === "chat" ? "" : " pb-[--workspace-height]",
           "ps-0 md:ps-[--current-sidebar-width]",
-          flag && "chat" === currentTab ? "hidden md:flex" : "flex",
+          flag && currentTab === "chat" ? "hidden md:flex" : "flex",
         )}
         onTouchMove={(event) => {
           if (!state) return;

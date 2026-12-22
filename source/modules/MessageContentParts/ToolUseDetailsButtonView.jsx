@@ -52,8 +52,8 @@ export function ToolUseDetailsButtonView({
     })(),
     found2 = items?.find(
       (item) =>
-        "mcp" === item.implementationType ||
-        "mcp_http" === item.implementationType,
+        item.implementationType === "mcp" ||
+        item.implementationType === "mcp_http",
     ),
     value2 = (() => {
       let tryParseJsonResult =
@@ -132,7 +132,7 @@ export function ToolUseDetailsButtonView({
       ? value2.detail
       : tryParseJsonResult2?.[EXPLANATION_ARG_KEY] || value;
   !value2 &&
-    "string" == typeof task_description &&
+    typeof task_description == "string" &&
     task_description.trim() &&
     (detail = task_description.trim());
   return (

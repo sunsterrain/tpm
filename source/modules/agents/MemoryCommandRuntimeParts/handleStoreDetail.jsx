@@ -15,7 +15,7 @@ export const handleStoreDetail = ({
 }) => {
   let { title } = parseMemoryPage(detail),
     items = cloneMemoryList(store),
-    value = "global" === scope ? null : entityID,
+    value = scope === "global" ? null : entityID,
     found = items.find(
       (item) =>
         matchesMemoryScope(item, {

@@ -65,7 +65,7 @@ function FileDepthView({ file, depth }) {
         <Text truncate grow layout="start" title={file.path}>
           {file.name}
         </Text>
-        {"number" == typeof file.size ? (
+        {typeof file.size == "number" ? (
           <span className="shrink-0 text-xs text-slate-500 dark:text-slate-500 tabular-nums">
             {formatBytes(file.size)}
           </span>
@@ -131,7 +131,7 @@ function PluginView({ plugin }) {
           for (let item of items) {
             if (!item?.path) continue;
             let filtered = item.path.split("/").filter(Boolean);
-            if (0 === filtered.length) continue;
+            if (filtered.length === 0) continue;
             let value = result;
             for (let index = 0; index < filtered.length - 1; index++) {
               let filteredEntry = filtered[index];
@@ -153,7 +153,7 @@ function PluginView({ plugin }) {
       [resourcesIndex],
     ),
     [expandedPaths, setExpandedPaths] = React.useState(() => new Set());
-  return Array.isArray(resourcesIndex) && 0 !== resourcesIndex.length ? (
+  return Array.isArray(resourcesIndex) && resourcesIndex.length !== 0 ? (
     <Stack
       as="ul"
       className="bg-slate-50 dark:bg-white/5"
@@ -226,13 +226,13 @@ function SkillResourcesTree({ plugin }) {
         />
       </Stack>
       <Stack mt="4" grow minHeightZero overflow="yAuto" scrollbar>
-        {"Overview" === found.id ? (
+        {found.id === "Overview" ? (
           <PluginSkillOverview plugin={plugin} />
         ) : null}
-        {"Instructions" === found.id ? (
+        {found.id === "Instructions" ? (
           <PluginSkillInstructions plugin={plugin} />
         ) : null}
-        {"Resources" === found.id ? <PluginView plugin={plugin} /> : null}
+        {found.id === "Resources" ? <PluginView plugin={plugin} /> : null}
       </Stack>
     </Stack>
   );

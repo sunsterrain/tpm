@@ -220,7 +220,7 @@ function AppDialog({
         data-element-id="pop-up-modal"
         className={callback(
           "inline-block w-full align-bottom bg-white dark:bg-zinc-950 rounded-3xl text-start  shadow-xl transform transition-all sm:my-8",
-          "top" === position ? " sm:align-top" : " sm:align-middle",
+          position === "top" ? " sm:align-top" : " sm:align-middle",
           hideOverflow ? "overflow-hidden" : "",
           padding ? " sm:p-6 p-4" : "",
           wide
@@ -294,7 +294,7 @@ function AppDialog({
         <div
           className={callback(
             "flex justify-center min-h-screen px-4 pb-20 text-center sm:block sm:p-0",
-            "top" === position ? "items-start pt-12" : "items-center pt-4",
+            position === "top" ? "items-start pt-12" : "items-center pt-4",
           )}
         >
           <TransitionChild

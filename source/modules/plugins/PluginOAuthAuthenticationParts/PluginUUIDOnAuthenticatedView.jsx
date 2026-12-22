@@ -90,7 +90,7 @@ export function PluginUUIDOnAuthenticatedView({ pluginUUID, onAuthenticated }) {
           handleMessage = (value2) => {
             if (
               value2.origin === window.location.origin &&
-              "plugin_oauth_success" === value2.data
+              value2.data === "plugin_oauth_success"
             ) {
               console.log("Plugin OAuth Success");
               callback();

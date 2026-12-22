@@ -17,6 +17,7 @@ import { ProjectInfo } from "../ProjectInfo.jsx";
 import { ChatTitleMenuContainerView } from "../ChatTitleMenuContainerView.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Field } from "../../components/ui/Field.jsx";
 import { Button } from "../../components/ui/Button.jsx";
 export function ChatHeader({
   chatFeatures,
@@ -171,7 +172,7 @@ export function ChatHeader({
                 gap="4"
               >
                 <Stack layout="row" align="center" gap="2">
-                  <input
+                  <Field
                     data-element-id="chat-edit-title-input"
                     dir="auto"
                     autoFocus={true}
@@ -179,7 +180,13 @@ export function ChatHeader({
                     value={chatTitle}
                     onChange={(event) => setChatTitle(event.target.value)}
                     disabled={value4}
-                    className="disabled:cursor-default disabled:bg-gray-200 dark:disabled:bg-white/5 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 px-3 focus:ring-blue-600 focus:ring-2 grow w-full h-full border-none rounded-xl py-3"
+                    variant="insetSelect"
+                    rounded="xl"
+                    layout="plain"
+                    padding="x3"
+                    fullWidth
+                    text="base"
+                    className="dark:disabled:bg-white/5 h-full py-3"
                   />
                   <Button
                     data-element-id="chat-edit-title-regenerate-button"
@@ -366,7 +373,7 @@ export function ChatHeader({
           persisted={persisted}
           currentFolder={value}
           selectMode={selectMode}
-          onToggleSelectMode={iA2 ? dm2 : void 0}
+          onToggleSelectMode={iA2 ? dm2 : undefined}
         />
       ) : null}
     </div>

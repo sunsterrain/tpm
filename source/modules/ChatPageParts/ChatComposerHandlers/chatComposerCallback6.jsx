@@ -63,7 +63,7 @@ export async function chatComposerCallback6(
       enableEnhancedRendering: enhancedRendering,
     });
   } catch (error) {
-    if (!("The user aborted a request." === error.message)) {
+    if (!(error.message === "The user aborted a request.")) {
       if (window.navigator.onLine) {
         console.error(error);
         setText(
@@ -85,7 +85,7 @@ export async function chatComposerCallback6(
           }),
         );
       setTimeout(() => {
-        callback10(void 0, true, "last_message_failed");
+        callback10(undefined, true, "last_message_failed");
       }, 300);
     }
     chatController.setLoading(false);

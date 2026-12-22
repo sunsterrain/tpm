@@ -43,7 +43,7 @@ export function ChatComposerChatRightPanelView({
 }) {
   return (
     <ChatRightPanelView
-      open={null !== activePanel}
+      open={activePanel !== null}
       maxWidth={activePanel?.maxWidth}
     >
       {matches4 ? (
@@ -72,7 +72,7 @@ export function ChatComposerChatRightPanelView({
             setPinArtifacts(false);
             closePanel();
           }}
-          onShareArtifact={matches3 ? void 0 : value56}
+          onShareArtifact={matches3 ? undefined : value56}
           isExampleChat={callback47()}
         />
       ) : matches5 ? (

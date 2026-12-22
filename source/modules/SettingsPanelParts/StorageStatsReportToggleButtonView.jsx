@@ -140,8 +140,7 @@ export function StorageStatsReportToggleButtonView() {
                 <TextLink
                   data-element-id="storage-stats-data-loss-help-link"
                   target="_blank"
-                  className="text-blue-500"
-                  variant="hoverUnderline"
+                  variant="link"
                   href="https://docs.typingmind.com/troubleshooting/your-chat-data-is-lost-causes-and-solutions"
                 />
               ),
@@ -174,8 +173,7 @@ export function StorageStatsReportToggleButtonView() {
               data-element-id="storage-stats-debug-storage-link"
               href="/debug/storage"
               target="_blank"
-              className="text-blue-500"
-              variant="hoverUnderline"
+              variant="link"
             >
               <Trans id="AAcIPu" />
             </TextLink>

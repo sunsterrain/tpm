@@ -6,6 +6,7 @@ import { FolderFilledIcon } from "../agents/MemoryDetailDialog.jsx";
 import { DEFAULT_MEMORY_SETTINGS } from "../agents/MemoryCommandRuntime.jsx";
 import { i18n } from "@lingui/core";
 import { Stack } from "../components/ui/Stack.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { ShrinkableStartBox } from "../components/common/ShrinkableStartBox.jsx";
 import { ContainedImage } from "../components/common/ContainedImage.jsx";
 export function SettingsMemoryGlobalToggleView() {
@@ -33,12 +34,13 @@ export function SettingsMemoryGlobalToggleView() {
         extraClassName="dark:border-slate-700"
         paddingSm="5"
       >
-        <Stack
-          layout="grid"
+        <ResponsiveGrid
+          columns={{
+            base: "[minmax(0,1fr)]",
+            sm: "[minmax(0,1fr),20rem]",
+          }}
+          gapX={4}
           fullWidth
-          className="grid-cols-[minmax(0,1fr)]"
-          gapX="4"
-          extraClassName="sm:grid-cols-[minmax(0,1fr),20rem]"
         >
           <ShrinkableStartBox>
             <ConfigurableToggleSwitch
@@ -78,14 +80,25 @@ export function SettingsMemoryGlobalToggleView() {
               })}
             </Stack>
           </ShrinkableStartBox>
-          <div className="mt-4 sm:mt-0 flex h-36 w-full sm:w-[20rem] shrink-0 items-center justify-center rounded-xl bg-blue-50/70 px-2 dark:bg-blue-500/10">
+          <Stack
+            layout="row"
+            align="center"
+            justify="center"
+            fullWidth
+            noShrink
+            rounded="xl"
+            mt="4"
+            px="2"
+            mtSm="0"
+            className="h-36 sm:w-[20rem] bg-blue-50/70 dark:bg-blue-500/10"
+          >
             <ContainedImage
               src="/assets/memory/global-memory.svg"
               alt={""}
               aria-hidden="true"
             />
-          </div>
-        </Stack>
+          </Stack>
+        </ResponsiveGrid>
       </Stack>
       <Stack
         rounded="2xl"
@@ -95,12 +108,13 @@ export function SettingsMemoryGlobalToggleView() {
         extraClassName="dark:border-slate-700"
         paddingSm="5"
       >
-        <Stack
-          layout="grid"
+        <ResponsiveGrid
+          columns={{
+            base: "[minmax(0,1fr)]",
+            sm: "[minmax(0,1fr),20rem]",
+          }}
+          gapX={4}
           fullWidth
-          className="grid-cols-[minmax(0,1fr)]"
-          gapX="4"
-          extraClassName="sm:grid-cols-[minmax(0,1fr),20rem]"
         >
           <ShrinkableStartBox>
             <ConfigurableToggleSwitch
@@ -140,14 +154,25 @@ export function SettingsMemoryGlobalToggleView() {
               })}
             </Stack>
           </ShrinkableStartBox>
-          <div className="mt-4 sm:mt-0 flex h-36 w-full sm:w-[20rem] shrink-0 items-center justify-center rounded-xl bg-purple-50/70 px-2 dark:bg-purple-500/10">
+          <Stack
+            layout="row"
+            align="center"
+            justify="center"
+            fullWidth
+            noShrink
+            rounded="xl"
+            mt="4"
+            px="2"
+            mtSm="0"
+            className="h-36 sm:w-[20rem] bg-purple-50/70 dark:bg-purple-500/10"
+          >
             <ContainedImage
               src="/assets/memory/agent-memory.svg"
               alt={""}
               aria-hidden="true"
             />
-          </div>
-        </Stack>
+          </Stack>
+        </ResponsiveGrid>
       </Stack>
       <Stack
         rounded="2xl"
@@ -157,12 +182,13 @@ export function SettingsMemoryGlobalToggleView() {
         extraClassName="dark:border-slate-700"
         paddingSm="5"
       >
-        <Stack
-          layout="grid"
+        <ResponsiveGrid
+          columns={{
+            base: "[minmax(0,1fr)]",
+            sm: "[minmax(0,1fr),20rem]",
+          }}
+          gapX={4}
           fullWidth
-          className="grid-cols-[minmax(0,1fr)]"
-          gapX="4"
-          extraClassName="sm:grid-cols-[minmax(0,1fr),20rem]"
         >
           <ShrinkableStartBox>
             <ConfigurableToggleSwitch
@@ -202,14 +228,25 @@ export function SettingsMemoryGlobalToggleView() {
               })}
             </Stack>
           </ShrinkableStartBox>
-          <div className="mt-4 sm:mt-0 flex h-36 w-full sm:w-[20rem] shrink-0 items-center justify-center rounded-xl bg-amber-50/70 px-2 dark:bg-amber-500/10">
+          <Stack
+            layout="row"
+            align="center"
+            justify="center"
+            fullWidth
+            noShrink
+            rounded="xl"
+            mt="4"
+            px="2"
+            mtSm="0"
+            className="h-36 sm:w-[20rem] bg-amber-50/70 dark:bg-amber-500/10"
+          >
             <ContainedImage
               src="/assets/memory/project-memory.svg"
               alt={""}
               aria-hidden="true"
             />
-          </div>
-        </Stack>
+          </Stack>
+        </ResponsiveGrid>
       </Stack>
     </Stack>
   );

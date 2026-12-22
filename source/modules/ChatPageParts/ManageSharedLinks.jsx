@@ -11,6 +11,7 @@ import { toast } from "react-hot-toast";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { RelativePaddedHeaderCell } from "../components/common/RelativePaddedHeaderCell.jsx";
 import { RelativeHeaderCell } from "../components/common/RelativeHeaderCell.jsx";
@@ -139,7 +140,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
           ? {
               sortBy: value,
               order:
-                "asc" === record3.order ? "desc" : record3.order ? null : "asc",
+                record3.order === "asc" ? "desc" : record3.order ? null : "asc",
             }
           : {
               sortBy: value,
@@ -152,11 +153,11 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
     items = React.useMemo(
       () =>
         [...record[state3]].sort((left, right) =>
-          "createdAt" === record3.sortBy
-            ? "asc" === record3.order
+          record3.sortBy === "createdAt"
+            ? record3.order === "asc"
               ? new Date(left.createdAt) - new Date(right.createdAt)
               : new Date(right.createdAt) - new Date(left.createdAt)
-            : "asc" === record3.order
+            : record3.order === "asc"
               ? (right.title || "").localeCompare(left.title || "")
               : (left.title || "").localeCompare(right.title || ""),
         ),
@@ -177,11 +178,12 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
       {flag && (
         <div className="absolute top-0 start-0 w-full h-full bg-opacity-5 bg-black flex items-center justify-center z-10" />
       )}
-      <div
-        className={joinClassNames(
-          "w-full mt-6 mb-4 flex",
-          flag ? "opacity-70" : "",
-        )}
+      <Stack
+        layout="row"
+        fullWidth
+        mb="4"
+        mt="6"
+        className={joinClassNames(flag ? "opacity-70" : "")}
       >
         <Stack mx="auto" overflow="hidden">
           <Stack
@@ -212,13 +214,19 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                 value: shareTypes.ARTIFACT,
               },
             ].map((item) => (
-              <button
+              <Button
                 data-element-id="manage-shared-links-type-tab"
                 data-element-key={item.value}
                 onClick={() => setState3(item.value)}
+                rounded="md"
+                layout="inlineRow"
+                gap="2"
+                transition="colors"
+                scale="sm"
+                padding="cozy"
+                border
                 className={joinClassNames(
-                  "w-fit inline-flex items-center px-3 py-2 border text-sm rounded-md focus:outline-none gap-2 transition-colors justify-between",
-                  "disabled:pointer-events-none",
+                  "w-fit focus:outline-none justify-between disabled:pointer-events-none",
                   state3 === item.value
                     ? "bg-blue-100 hover:bg-blue-200 text-black border-blue-500 dark:bg-gray-700 dark:text-white"
                     : "bg-gray-100 hover:bg-gray-200 border-transparent dark:bg-gray-800 dark:text-gray-300 text-gray-700",
@@ -229,11 +237,11 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                 <Text layout="row" className="justify-center" gap="2">
                   {item.label}
                 </Text>
-              </button>
+              </Button>
             ))}
           </Stack>
         </Stack>
-      </div>
+      </Stack>
       {state && (
         <Stack textSize="sm" textAlign="center" className="text-red-500" my="4">
           {state}
@@ -243,9 +251,13 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
         <div className={joinClassNames(flag ? "opacity-70" : "")}>
           <Stack layout="row" align="center" justify="between">
             <Stack layout="row" position="relative" align="center">
-              <div
+              <Stack
+                layout="row"
+                align="center"
+                position="absolute"
+                fullHeight
                 className={joinClassNames(
-                  "absolute top-0 start-0 h-full flex items-center",
+                  "top-0 start-0",
                   length > 0 ? "opacity-0 -z-10" : "",
                 )}
               >
@@ -259,11 +271,17 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                     <span>{items.length}</span>
                   )}
                 </Stack>
-              </div>
-              <div
+              </Stack>
+              <Stack
+                layout="row"
+                align="center"
+                rounded="full"
+                textSize="sm"
+                px="2"
+                py="1.5"
                 className={joinClassNames(
+                  "bg-gray-100 dark:bg-zinc-700",
                   length > 0 ? "opacity-1" : "opacity-0 pointer-events-none",
-                  "flex items-center text-sm bg-gray-100 dark:bg-zinc-700 px-2 py-1.5 rounded-full",
                 )}
               >
                 <div
@@ -304,7 +322,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                     <Trans id="cnGeoo" />
                   </ConfirmationButton>
                 )}
-              </div>
+              </Stack>
             </Stack>
             <Stack layout="row" align="center" justify="between">
               <ConfirmationButton
@@ -349,10 +367,10 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                       <span
                         className={joinClassNames(
                           "ms-2 flex-none rounded",
-                          "title" === record3.sortBy && record3.order
+                          record3.sortBy === "title" && record3.order
                             ? "text-gray-700 bg-gray-100 dark:bg-zinc-800 dark:text-white group-hover:bg-gray-200 dark:group-hover:bg-zinc-700"
                             : "invisible text-gray-500 group-hover:visible",
-                          "asc" === record3.order ? "-scale-y-100" : "",
+                          record3.order === "asc" ? "-scale-y-100" : "",
                         )}
                       >
                         <SharedLinkSortIcon
@@ -376,10 +394,10 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                       <span
                         className={joinClassNames(
                           "ms-2 flex-none rounded",
-                          "createdAt" === record3.sortBy && record3.order
+                          record3.sortBy === "createdAt" && record3.order
                             ? "text-gray-700 bg-gray-100 dark:bg-zinc-800 dark:text-white group-hover:bg-gray-200 dark:group-hover:bg-zinc-700"
                             : "invisible text-gray-500 group-hover:visible",
-                          "asc" === record3.order ? "-scale-y-100" : "",
+                          record3.order === "asc" ? "-scale-y-100" : "",
                         )}
                       >
                         <SharedLinkSortIcon
@@ -458,13 +476,17 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                         </div>
                         <Stack position="relative">
                           {state2 === item.id && (
-                            <div
-                              className={joinClassNames(
-                                "absolute start-0 top-0 w-full h-full flex items-center justify-center",
-                              )}
+                            <Stack
+                              layout="row"
+                              align="center"
+                              justify="center"
+                              fullWidth
+                              position="absolute"
+                              fullHeight
+                              className={joinClassNames("start-0 top-0")}
                             >
                               <LoadingSpinner />
-                            </div>
+                            </Stack>
                           )}
                           <ConfirmationButton
                             data-element-id="manage-shared-links-item-delete-button"

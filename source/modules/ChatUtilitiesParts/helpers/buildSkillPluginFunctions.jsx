@@ -5,12 +5,12 @@ export let text4 = "read_skill_resource";
 let callback3 = (value2) =>
   (value2 || [])
     .map((item) => item?.skill?.name)
-    .filter((item) => "string" == typeof item && item.length > 0);
+    .filter((item) => typeof item == "string" && item.length > 0);
 let helper2 = (value2) =>
   Array.isArray(value2?.skill?.resourcesIndex) &&
   value2.skill.resourcesIndex.length > 0;
 export const buildSkillPluginFunctions = (value2) => {
-  if (!Array.isArray(value2) || 0 === value2.length) return null;
+  if (!Array.isArray(value2) || value2.length === 0) return null;
   let callback3Result = callback3(value2),
     list = callback3(value2.filter(helper2)),
     items = [

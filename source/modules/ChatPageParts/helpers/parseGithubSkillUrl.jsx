@@ -4,8 +4,8 @@ export let parseGithubSkillUrl = (url) => {
   try {
     let uRL = new URL(url),
       matches =
-        "https:" === uRL.protocol &&
-        "github.com" === uRL.hostname &&
+        uRL.protocol === "https:" &&
+        uRL.hostname === "github.com" &&
         !uRL.username &&
         !uRL.password &&
         !uRL.port,

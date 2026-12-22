@@ -17,6 +17,7 @@ import { joinClassNames } from "../ChatUtilities.jsx";
 import { ExpirationInfoView } from "./McpConnectionAuthenticationParts/ExpirationInfoView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
 function McpConnectionAuthentication({
   connection,
   isConnected,
@@ -158,9 +159,14 @@ function McpConnectionAuthentication({
   return (
     <ReactJsxRuntime.Fragment>
       {!isConnected || authURL ? (
-        <div
+        <Stack
+          layout="row"
+          align="center"
+          justify="between"
+          gap="4"
+          padding="4"
+          rounded="xl"
           className={joinClassNames(
-            "flex items-center justify-between gap-4 p-4 rounded-xl",
             authURL
               ? "bg-yellow-50 dark:bg-yellow-400/20"
               : "bg-blue-50 dark:bg-blue-400/20",
@@ -268,7 +274,7 @@ function McpConnectionAuthentication({
               )}
             </ThemedButton>
           )}
-        </div>
+        </Stack>
       ) : null}
       {isConnected ? (
         <Stack
@@ -308,10 +314,12 @@ function McpConnectionAuthentication({
                       }}
                       components={{
                         0: (
-                          <button
+                          <Button
                             data-element-id="mcp-connection-connector-button"
                             onClick={onViaTextClicked}
-                            className="text-blue-600 dark:text-blue-400 hover:underline font-medium cursor-pointer"
+                            variant="linkSoft"
+                            weight="medium"
+                            cursor="pointer"
                           />
                         ),
                       }}

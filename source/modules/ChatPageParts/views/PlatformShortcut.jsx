@@ -1,5 +1,5 @@
 export function PlatformShortcut({ children }) {
-  if ("string" != typeof children) {
+  if (typeof children != "string") {
     console.error("Error: children must be a string. Received: ", children);
     return children;
   }

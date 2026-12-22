@@ -1,13 +1,20 @@
+import { Stack } from "../../components/ui/Stack.jsx";
 import { joinClassNames } from "../../ChatUtilities.jsx";
 export function FeatureGrid({ children, className }) {
   return (
-    <div
+    <Stack
+      layout="grid"
+      gap="3"
+      fullWidth
+      columnsAt1000="3"
+      columns="1"
+      mx="auto"
       className={joinClassNames(
+        "max-w-6xl auto-rows-[23rem] @[600px]:grid-cols-2",
         className,
-        "grid max-w-6xl mx-auto w-full auto-rows-[23rem] grid-cols-1 @[1000px]:grid-cols-3 @[600px]:grid-cols-2 gap-3",
       )}
     >
       {children}
-    </div>
+    </Stack>
   );
 }

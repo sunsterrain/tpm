@@ -16,13 +16,12 @@ import { toast } from "react-hot-toast";
 import * as React from "react";
 import { McpConnectionForm } from "./McpConnectionForm.jsx";
 import "react/jsx-runtime";
-import { SquareIconButton } from "../components/common/SquareIconButton.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
-import { SubtleTextButton } from "../components/common/SubtleTextButton.jsx";
-import { Text } from "../components/ui/Text.jsx";
-import { SemiboldSlateParagraph } from "../components/common/SemiboldSlateParagraph.jsx";
-import { EmptyStateText } from "../components/common/EmptyStateText.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { ContainerBox } from "../components/ui/ContainerBox.jsx";
+import { EmptyStateText } from "../components/common/EmptyStateText.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 export function McpStore({
   onAddConnections,
   oauthCallbackURL,
@@ -48,7 +47,7 @@ export function McpStore({
     items2 = React.useMemo(
       () =>
         McpIntegrationCatalog.filter((item) => {
-          if ("" === value) return true;
+          if (value === "") return true;
           let lowerCased = value.toLowerCase();
           return (
             (item.name || "").toLowerCase().includes(lowerCased) ||
@@ -69,8 +68,8 @@ export function McpStore({
           items3.map((item) => ({
             url: item.url,
             name: item.name,
-            description: item.description || void 0,
-            iconURL: getPluginIconUrl(item) || void 0,
+            description: item.description || undefined,
+            iconURL: getPluginIconUrl(item) || undefined,
             createdAt: new Date(),
           })),
           value2,
@@ -94,10 +93,17 @@ export function McpStore({
     isChecked =
       mapped.length > 0 && mapped.every((item) => items.includes(item)),
     value3 = (
-      <SquareIconButton
+      <Button
         data-element-id="mcps-store-select-multiple-button"
         type="button"
         onClick={() => setFlag2(true)}
+        variant="menu"
+        rounded="xl"
+        layout="rowCenter"
+        transition="colors"
+        box="square"
+        noShrink
+        className="h-10"
         data-tooltip-id="global"
         data-tooltip-content={_10({
           id: "xwI_lX",
@@ -107,7 +113,7 @@ export function McpStore({
         })}
       >
         <ChecklistIcon className="w-5 h-5" />
-      </SquareIconButton>
+      </Button>
     ),
     value4 = hideAddButton ? null : (
       <ThemedButton
@@ -133,18 +139,19 @@ export function McpStore({
           noShrink
           pb="4"
         >
-          <SubtleTextButton
+          <Button
             data-element-id="mcps-store-new-breadcrumb-button"
             onClick={() => {
               setFlag3(false);
             }}
+            variant="linkMuted"
           >
             <Trans id="-45XiS" />
-          </SubtleTextButton>
+          </Button>
           <Text tone="body">/</Text>
-          <SemiboldSlateParagraph>
+          <Text as="p" tone="strong" weight="semibold">
             <Trans id="dn-x7E" />
-          </SemiboldSlateParagraph>
+          </Text>
         </Stack>
         <Stack
           grow
@@ -190,11 +197,9 @@ export function McpStore({
   }
   let length2 = items.length;
   return (
-    <div
-      className={JoinClassNames(
-        "flex flex-col",
-        embedded ? "" : "h-full min-h-0",
-      )}
+    <Stack
+      layout="column"
+      className={JoinClassNames(embedded ? "" : "h-full min-h-0")}
     >
       <LeadingHiddenView
         hidden={embedded}
@@ -260,7 +265,7 @@ export function McpStore({
                   setItems([]);
                   setFlag2(false);
                 }}
-                disabled={0 === items.length}
+                disabled={items.length === 0}
                 theme="green"
               >
                 <span>
@@ -287,8 +292,8 @@ export function McpStore({
             </Stack>
           </Stack>
         ) : null}
-        <Stack overflow="auto" container>
-          {value && 0 === items2.length ? (
+        <ContainerBox overflow="auto">
+          {value && items2.length === 0 ? (
             <EmptyStateText>
               <Trans
                 id="RPBPwu"
@@ -298,13 +303,14 @@ export function McpStore({
               />
             </EmptyStateText>
           ) : null}
-          <Stack
-            layout="grid"
-            columns="1"
-            gap="4"
-            columnsAt750="2"
-            columnsAt1000="3"
-            columnsAt1500="4"
+          <ResponsiveGrid
+            columns={{
+              base: 1,
+              "@750": 2,
+              "@1000": 3,
+              "@1500": 4,
+            }}
+            gap={4}
           >
             {items2.map((item) => (
               <Stack
@@ -403,16 +409,16 @@ export function McpStore({
                         callback3(item);
                       }}
                       disabled={isDisabled}
-                      className="hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 border-slate-400 dark:border-slate-600"
-                      padding="narrow"
-                      extraClassName="h-9"
-                      scale="sm"
+                      mutedWhenDisabled
+                      rounded="lg"
                       weight="semibold"
                       layout="rowCenter"
                       gap="2"
-                      border
-                      rounded="lg"
+                      scale="sm"
+                      padding="narrow"
                       wrap="nowrap"
+                      border
+                      className="hover:bg-slate-900/20 active:bg-slate-900/25 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 border-slate-400 dark:border-slate-600 h-9"
                     >
                       <Trans id="TKQ7K-" />
                     </Button>
@@ -429,9 +435,9 @@ export function McpStore({
                 <Trans id="Flpsgt" />
               </PluginsView>
             ) : null}
-          </Stack>
-        </Stack>
+          </ResponsiveGrid>
+        </ContainerBox>
       </Stack>
-    </div>
+    </Stack>
   );
 }

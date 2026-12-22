@@ -31,7 +31,7 @@ export function ForceRenderView({
       value?.disconnect();
     };
   }, [inView, children]);
-  let value3 = inView || 0 === count || forceRender;
+  let value3 = inView || count === 0 || forceRender;
   return (
     <div ref={ref} style={style2} className={className}>
       {value3 ? (

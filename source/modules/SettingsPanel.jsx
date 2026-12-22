@@ -186,10 +186,19 @@ function SettingsArchivedChatsViewButtonView({ onViewArchivedChats }) {
       <Text as="h3" scale="xl" weight="bold">
         <LinguiReact.O id="-Lpf4M" />
       </Text>
-      <button
+      <Button
         data-element-id="settings-archived-chats-view-button"
         type="button"
-        className="mt-3 inline-flex items-center px-2 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors"
+        variant="primary"
+        rounded="md"
+        weight="medium"
+        layout="inlineRow"
+        focusRing
+        transition="colors"
+        scale="sm"
+        padding="mini"
+        disabledCursor
+        className="mt-3"
         onClick={onViewArchivedChats}
       >
         <ArchiveIcon
@@ -199,7 +208,7 @@ function SettingsArchivedChatsViewButtonView({ onViewArchivedChats }) {
         <span>
           <LinguiReact.O id="f9_4E5" />
         </span>
-      </button>
+      </Button>
     </Stack>
   );
 }
@@ -211,10 +220,10 @@ class ZipBatchWriter {
     this.batchSize = value.batchSize || 10;
     this.filename = value.filename || `download_${Date.now()}.zip`;
     this.metadata = {};
-    this.includeMetadata = false !== value.includeMetadata;
+    this.includeMetadata = value.includeMetadata !== false;
   }
   queueFile(value, text, value2 = {}) {
-    "string" != typeof text || value.includes(".") || (value = `${value}.txt`);
+    typeof text != "string" || value.includes(".") || (value = `${value}.txt`);
     this.pendingFiles.push({
       path: value,
       contentProvider: text,
@@ -227,17 +236,17 @@ class ZipBatchWriter {
     for (let item of items)
       try {
         let text =
-          "function" == typeof item.contentProvider
+          typeof item.contentProvider == "function"
             ? await item.contentProvider()
             : item.contentProvider;
-        if (null == text) continue;
+        if (text == null) continue;
         let mimeType = item.options.mimeType || "application/octet-stream";
         text instanceof Blob && (mimeType = text.type || mimeType);
         let value = null;
         text instanceof File && (value = text.lastModified);
         this.metadata[item.path] = {
           type: mimeType,
-          size: text.size || ("string" == typeof text ? text.length : 0),
+          size: text.size || (typeof text == "string" ? text.length : 0),
           lastModified: value || Date.now(),
         };
         let parts = item.path.split("/"),
@@ -250,13 +259,13 @@ class ZipBatchWriter {
             level: item.options.compressionLevel || 1,
           },
         };
-        if ("string" == typeof text) {
+        if (typeof text == "string") {
           options.binary = false;
           item.options.compressionLevel ||
             (options.compressionOptions.level = 6);
           this.metadata[item.path].type = item.options.mimeType || "text/plain";
         } else if (
-          "object" != typeof text ||
+          typeof text != "object" ||
           text instanceof Blob ||
           text instanceof ArrayBuffer
         ) {
@@ -620,6 +629,7 @@ import "./SettingsPanelParts/UserIDView.jsx";
 import { UserDataStoreRefOnStartChangeApparanceSettingsView } from "./SettingsPanelParts/UserDataStoreRefOnStartChangeApparanceSettingsView.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { Text } from "./components/ui/Text.jsx";
+import { Button } from "./components/ui/Button.jsx";
 import { StrokePath } from "./components/ui/StrokePath.jsx";
 import { SvgIcon } from "./components/ui/SvgIcon.jsx";
 function SettingsPanel({

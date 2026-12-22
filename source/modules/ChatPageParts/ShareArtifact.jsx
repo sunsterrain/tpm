@@ -19,6 +19,7 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function ShareArtifact({
   source,
   inputParams,
@@ -82,7 +83,7 @@ export function ShareArtifact({
                 return null;
               }));
             options3.base64 ||
-              "string" != typeof attachmentRegistryEntry?.text ||
+              typeof attachmentRegistryEntry?.text != "string" ||
               (options3.base64 = await readFileAsDataURL(
                 new Blob([attachmentRegistryEntry.text], {
                   type: options3.type || "text/plain",
@@ -123,7 +124,7 @@ export function ShareArtifact({
             method: "POST",
           },
         );
-        if (413 === response.status)
+        if (response.status === 413)
           return void setText(
             CoreI18n._({
               id: "lt25TS",
@@ -132,7 +133,7 @@ export function ShareArtifact({
         if (response.status >= 400) {
           let data = await response.json(),
             NumberResult = Number(data.maxShares);
-          if ("artifact_share_daily_limit" === data.error && NumberResult > 0)
+          if (data.error === "artifact_share_daily_limit" && NumberResult > 0)
             return void setText(
               CoreI18n._({
                 id: "Uf_P20",
@@ -141,27 +142,27 @@ export function ShareArtifact({
                 },
               }),
             );
-          if ("artifact_share_public_daily_limit" === data.error)
+          if (data.error === "artifact_share_public_daily_limit")
             return void setText(
               CoreI18n._({
                 id: "g-1v0t",
               }),
             );
-          if ("artifact_share_public_storage_full" === data.error)
+          if (data.error === "artifact_share_public_storage_full")
             return void setText(
               CoreI18n._({
                 id: "4zrChG",
               }),
             );
-          if ("artifact_share_busy" === data.error)
+          if (data.error === "artifact_share_busy")
             return void setText(
               CoreI18n._({
                 id: "O8BEhj",
               }),
             );
-          "artifact_storage_limit" === data.error && setFlag2(true);
+          data.error === "artifact_storage_limit" && setFlag2(true);
           let NumberResult2 = Number(data.maxBytes);
-          if ("artifact_storage_limit" === data.error && NumberResult2 > 0) {
+          if (data.error === "artifact_storage_limit" && NumberResult2 > 0) {
             let formatBytesResult = formatBytes(NumberResult2);
             setText(
               CoreI18n._({
@@ -295,11 +296,12 @@ export function ShareArtifact({
                 id="n6LZjg"
                 components={{
                   0: (
-                    <button
+                    <Button
                       data-element-id="share-artifact-manage-shared-links-button"
                       type="button"
                       onClick={handleClick}
-                      className="font-semibold text-blue-500 hover:underline"
+                      variant="link"
+                      weight="semibold"
                     />
                   ),
                 }}
@@ -340,14 +342,15 @@ export function ShareArtifact({
           {flag2 && showManageSharedLinks ? (
             <ReactJsxRuntime.Fragment>
               {" "}
-              <button
+              <Button
                 type="button"
                 data-element-id="share-artifact-error-manage-shared-links-button"
                 onClick={handleClick}
-                className="font-semibold text-blue-600 hover:underline dark:text-blue-400"
+                variant="linkSoft"
+                weight="semibold"
               >
                 <Trans id="2Q43sq" />
-              </button>
+              </Button>
             </ReactJsxRuntime.Fragment>
           ) : null}
         </div>

@@ -5,6 +5,7 @@ import { tryParseJson } from "../ChatUtilities.jsx";
 import { getToolCalls } from "../MessageContent.jsx";
 import { useLingui } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { Text } from "../components/ui/Text.jsx";
 export function GroupExpandedView({
   group,
   expanded,
@@ -18,12 +19,12 @@ export function GroupExpandedView({
     timestamp = new Date(group.startedAt).getTime(),
     amount = new Date(group.finishedAt).getTime() - timestamp,
     matches =
-      null != group.startedAt &&
-      null != group.finishedAt &&
+      group.startedAt != null &&
+      group.finishedAt != null &&
       Number.isFinite(amount) &&
       amount > 0,
     number = matches ? Math.floor(amount / 1e3) : 0;
-  if (0 === number)
+  if (number === 0)
     text = _({
       id: "PMi4a3",
     });
@@ -32,9 +33,9 @@ export function GroupExpandedView({
     let value2 = Math.floor(number / 60);
     text = `${value2}m ${number % 60}s`;
   }
-  let matches2 = 0 === group.parts.length,
+  let matches2 = group.parts.length === 0,
     isMissing =
-      !matches2 && group.parts.every((part) => "thinking" === part.renderOnly),
+      !matches2 && group.parts.every((part) => part.renderOnly === "thinking"),
     entry = group.parts.at(-1),
     matches3 = entry?.renderOnly === "thinking",
     active =
@@ -44,7 +45,7 @@ export function GroupExpandedView({
       entry?.renderOnly !== "provider-tools",
     value3 = null;
   if (active) {
-    let value2 = group.parts.findLast((part) => "tools" === part.renderOnly);
+    let value2 = group.parts.findLast((part) => part.renderOnly === "tools");
     value3 = getToolCalls(value2?.message).at(-1);
   }
   let lookupPluginByCallParamResult =
@@ -55,7 +56,7 @@ export function GroupExpandedView({
       tryParseJsonResult?.task_description ||
       tryParseJsonResult?.[EXPLANATION_ARG_KEY],
     matches4 =
-      "string" == typeof task_description && task_description.trim().length > 0;
+      typeof task_description == "string" && task_description.trim().length > 0;
   value = group.active
     ? matches2 || matches3
       ? _({
@@ -95,22 +96,23 @@ export function GroupExpandedView({
             },
       );
   let value4 = group.parts.some(
-    (part) => showThinkingBlock || "thinking" !== part.renderOnly,
+    (part) => showThinkingBlock || part.renderOnly !== "thinking",
   );
   return (0, ReactJsxRuntime.jsxs)(value4 ? "button" : "div", {
-    type: value4 ? "button" : void 0,
-    onClick: value4 ? onToggle : void 0,
-    "aria-expanded": value4 ? expanded : void 0,
+    type: value4 ? "button" : undefined,
+    onClick: value4 ? onToggle : undefined,
+    "aria-expanded": value4 ? expanded : undefined,
     "aria-busy": group.active,
     "data-element-id": "assistant-activity-status",
     className:
       "flex items-center gap-2 min-w-0 max-w-full h-12 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200",
     children: [
-      <span
-        className={`truncate ${group.active ? "animate-activity-text" : ""}`}
+      <Text
+        truncate
+        className={`${group.active ? "animate-activity-text" : ""}`}
       >
         {value}
-      </span>,
+      </Text>,
       <ChevronRightIcon
         aria-hidden="true"
         className={`w-4 h-4 shrink-0 transition-transform ${value4 ? "" : "invisible"} ${expanded ? "rotate-90 rtl:-rotate-90" : ""}`}

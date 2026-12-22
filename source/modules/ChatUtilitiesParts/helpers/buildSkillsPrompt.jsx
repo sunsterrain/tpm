@@ -1,5 +1,5 @@
 export const buildSkillsPrompt = (value2) => {
-  if (!Array.isArray(value2) || 0 === value2.length) return "";
+  if (!Array.isArray(value2) || value2.length === 0) return "";
   let filtered = value2
     .map((item) => {
       let name = item?.skill?.name,
@@ -13,7 +13,7 @@ export const buildSkillsPrompt = (value2) => {
         : null;
     })
     .filter(Boolean);
-  return 0 === filtered.length
+  return filtered.length === 0
     ? ""
     : [
         "<SKILLS>",

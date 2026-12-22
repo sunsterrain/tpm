@@ -1,12 +1,22 @@
+import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { CloudIcon } from "../../icons/ReactIconsLargeSolidPack.jsx";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../components/ui/Stack.jsx";
 import { CheckCircleFilledIcon } from "../../icons/CheckCircleFilledIcon.jsx";
 import { TextLink } from "../../components/ui/TextLink.jsx";
 export function CloudLoginPrivacyLink() {
   return (
-    <div className="text-white p-8 bg-gradient-to-br from-blue-700 to-blue-600 h-full relative flex items-center justify-between flex-col gap-2 sm:gap-8">
+    <Stack
+      layout="column"
+      align="center"
+      justify="between"
+      gap="2"
+      position="relative"
+      padding="8"
+      gapSm="8"
+      fullHeight
+      className="text-white bg-gradient-to-br from-blue-700 to-blue-600"
+    >
       <Text
         as="h2"
         scale="xl"
@@ -65,6 +75,6 @@ export function CloudLoginPrivacyLink() {
           <Trans id="xowcRf" />
         </TextLink>
       </div>
-    </div>
+    </Stack>
   );
 }

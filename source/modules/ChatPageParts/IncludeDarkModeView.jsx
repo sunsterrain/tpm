@@ -1,6 +1,7 @@
 import "../ChatPage.jsx";
 import { joinClassNames, REVIEW_SITE_BADGES } from "../ChatUtilities.jsx";
 import { useLingui } from "@lingui/react";
+import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 export function IncludeDarkModeView({
   size = "medium",
@@ -8,23 +9,33 @@ export function IncludeDarkModeView({
 }) {
   let { _: _ } = useLingui();
   return (
-    <Stack container>
-      <div
+    <ContainerBox>
+      <Stack
+        layout="grid"
+        align="center"
+        justify="center"
+        gapX="5"
+        columns="2"
+        mx="auto"
+        fitWidth
         className={joinClassNames(
-          "medium" === size ? "@[650px]:grid-cols-4" : "@[465px]:grid-cols-4",
-          "-mt-5 w-fit mx-auto grid grid-cols-2 items-center justify-center gap-x-5",
+          "-mt-5",
+          size === "medium" ? "@[650px]:grid-cols-4" : "@[465px]:grid-cols-4",
         )}
       >
         {REVIEW_SITE_BADGES.map(({ name, badge, darkBadge }, index) => (
-          <div
+          <Stack
+            layout="row"
+            align="center"
+            justify="between"
             className={joinClassNames(
-              "medium" === size ? "w-[145px] @[420px]:w-[160px]" : "w-[120px]",
-              2 === index || 3 === index
-                ? "medium" === size
+              "aspect-[572/506]",
+              size === "medium" ? "w-[145px] @[420px]:w-[160px]" : "w-[120px]",
+              index === 2 || index === 3
+                ? size === "medium"
                   ? "-mt-8 @[650px]:mt-0"
                   : "-mt-6 @[465px]:mt-0"
                 : "",
-              "flex justify-between items-center aspect-[572/506]",
             )}
             key={index}
           >
@@ -48,9 +59,9 @@ export function IncludeDarkModeView({
                 },
               })}
             />
-          </div>
+          </Stack>
         ))}
-      </div>
-    </Stack>
+      </Stack>
+    </ContainerBox>
   );
 }

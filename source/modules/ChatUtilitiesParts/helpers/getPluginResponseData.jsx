@@ -1,12 +1,12 @@
 export let getPluginResponseData = (value2) => {
   let pluginResponse = value2?.pluginResponse;
-  return pluginResponse && void 0 === pluginResponse.data
-    ? "respond_to_ai" === pluginResponse.type
+  return pluginResponse && pluginResponse.data === undefined
+    ? pluginResponse.type === "respond_to_ai"
       ? Array.isArray(value2.content)
         ? {
             content: value2.content,
           }
         : value2.content
-      : void 0
+      : undefined
     : pluginResponse?.data;
 };

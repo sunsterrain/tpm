@@ -15,7 +15,7 @@ async function purgeExpiredClientCache() {
     filtered = (await appStorage.keys()).filter((item) =>
       item.startsWith(text),
     );
-  if (0 === filtered.length)
+  if (filtered.length === 0)
     return {
       deleted: 0,
       total: 0,

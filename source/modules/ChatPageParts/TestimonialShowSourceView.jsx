@@ -45,10 +45,12 @@ export function TestimonialShowSourceView({ testimonial, showSource = true }) {
                 "text-amber-400"
               }
             />
-            <span
+            <Text
+              layout="row"
+              noShrink
               className={joinClassNames(
+                "justify-center h-3.5 w-3.5",
                 value ? "bg-blue-950 rounded-full overflow-hidden" : "",
-                "flex items-center justify-center h-3.5 w-3.5 shrink-0",
               )}
             >
               <SpriteImage
@@ -56,7 +58,7 @@ export function TestimonialShowSourceView({ testimonial, showSource = true }) {
                 className="h-3.5 w-3.5"
                 alt={testimonial.source}
               />
-            </span>
+            </Text>
           </Stack>
         ) : null}
       </Stack>

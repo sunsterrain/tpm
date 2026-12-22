@@ -16,9 +16,8 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { Stack } from "../components/ui/Stack.jsx";
-import { OptionMenuButton } from "../components/common/OptionMenuButton.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export function ProjectInfo({
   folder,
@@ -85,12 +84,17 @@ export function ProjectInfo({
                   aria-hidden="true"
                 />
               )}
-              <span className="dark:text-white text-slate-900 text-sm truncate max-w-[200px] [unicode-bidi:plaintext]">
+              <Text
+                tone="strong"
+                scale="sm"
+                truncate
+                className="max-w-[200px] [unicode-bidi:plaintext]"
+              >
                 {localizeExamplesFolderTitle(folder) ||
                   i18n._({
                     id: "-8C1tw",
                   })}
-              </span>
+              </Text>
             </PopoverButton>
             <PopoverPanel
               data-element-id="project-info-panel"
@@ -99,8 +103,25 @@ export function ProjectInfo({
             >
               <Stack layout="column" justify="center">
                 {showSettingsAndDetails ? (
-                  <OptionMenuButton
+                  <Button
                     data-element-id="project-info-settings-button"
+                    variant="menu"
+                    mutedWhenDisabled
+                    slateOutline
+                    menuFocus
+                    rounded="lg"
+                    weight="normal"
+                    layout="row"
+                    fullWidth
+                    scale="sm"
+                    padding="slim"
+                    align="start"
+                    cursor="pointer"
+                    truncate
+                    antialiased
+                    outlineOffset
+                    grow
+                    className="gap-x-2"
                     onClick={() => {
                       close();
                       onEditFolderName?.();
@@ -110,10 +131,27 @@ export function ProjectInfo({
                     <span>
                       <Trans id="jXsah0" />
                     </span>
-                  </OptionMenuButton>
+                  </Button>
                 ) : null}
-                <OptionMenuButton
+                <Button
                   data-element-id="project-info-new-chat-button"
+                  variant="menu"
+                  mutedWhenDisabled
+                  slateOutline
+                  menuFocus
+                  rounded="lg"
+                  weight="normal"
+                  layout="row"
+                  fullWidth
+                  scale="sm"
+                  padding="slim"
+                  align="start"
+                  cursor="pointer"
+                  truncate
+                  antialiased
+                  outlineOffset
+                  grow
+                  className="gap-x-2"
                   onClick={() => {
                     close();
                     onNewChatInFolder?.();
@@ -123,7 +161,7 @@ export function ProjectInfo({
                   <span>
                     <Trans id="j7PcTp" />
                   </span>
-                </OptionMenuButton>
+                </Button>
               </Stack>
               {showSettingsAndDetails ? (
                 <ReactJsxRuntime.Fragment>
@@ -134,9 +172,16 @@ export function ProjectInfo({
                     flex
                     extraClassName="bg-slate-200 dark:bg-slate-700"
                   />
-                  <p className="px-2 pt-2 dark:text-slate-400 text-xs text-slate-500 tracking-tight font-medium">
+                  <Text
+                    as="p"
+                    tone="soft"
+                    scale="xs"
+                    weight="medium"
+                    px="2"
+                    className="pt-2 tracking-tight"
+                  >
                     <Trans id="URmyfc" />
-                  </p>
+                  </Text>
                   {_ ? (
                     <Stack layout="column" gap="3" padding="2">
                       {systemMessage ? (

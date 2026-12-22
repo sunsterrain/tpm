@@ -5,10 +5,10 @@ export async function uploadChatFile({
   file,
   onProgress = () => {},
   chatID,
-  saveToUser = !0,
+  saveToUser = true,
   uploadEndpoint,
   temporary,
-  isPublic = !1,
+  isPublic = false,
   signal,
 }) {
   let fetchResult;

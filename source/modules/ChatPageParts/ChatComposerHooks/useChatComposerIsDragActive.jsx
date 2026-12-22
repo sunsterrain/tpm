@@ -1,102 +1,88 @@
 import * as React from "react";
 import {
-  useClickOutside,
-  useIsFirstRender,
-} from "../../ui/InteractionHooks.jsx";
-import { useChatComposerPart4 } from "./useChatComposerPart4.jsx";
-import {
   keyboardShortcuts,
   isChatFeatureEnabled,
   isWideViewport,
-  defaultModelParameters as ChatUtilities_defaultModelParameters,
-  defaultSystemPrompt,
 } from "../../ChatUtilities.jsx";
-import { useDropzone, replaceFirstTextPart } from "../../ChatPage.jsx";
+import { useDropzone } from "../../ChatPage.jsx";
 import { chatComposerCallback } from "../ChatComposerHandlers/chatComposerCallback.jsx";
 import { useLingui } from "@lingui/react";
+import { useIsFirstRender } from "../../ui/InteractionHooks.jsx";
 import * as NextRouter from "next/router";
 import * as Lodash from "lodash";
 import { MountEffectHook } from "../../ui/MountEffectHook.jsx";
 import { chatComposerMountEffect } from "../ChatComposerHandlers/chatComposerMountEffect.jsx";
-import { useChatComposerMaxLength } from "./useChatComposerMaxLength.jsx";
-import { useChatComposerPart5 } from "./useChatComposerPart5.jsx";
-import { useChatComposerPart2 } from "./useChatComposerPart2.jsx";
-import { chatComposerCallback2 } from "../ChatComposerHandlers/chatComposerCallback2.jsx";
-import { chatComposerCallback3 } from "../ChatComposerHandlers/chatComposerCallback3.jsx";
-import { OpenAIChatCompletionsAdapter } from "../../providers/OpenAIChatCompletionsAdapter.jsx";
-import { i18n as CoreI18n } from "@lingui/core";
 export function useChatComposerIsDragActive({
+  allowUserAPIKey,
+  callback14,
   canUseTemporaryChats,
-  charactersByMessageLimitsResult,
   chatFeatures,
-  closePanelResult,
-  fallbackCharacterResult,
-  isNewChat,
+  closePanel,
+  fallbackCharacter,
+  fallbackModel,
+  fileUploadMaxTokens,
+  inert,
+  keyboardShortcuts6,
+  managed,
   messages,
   persisted,
+  selectedMultimodelIDs,
+  setFallbackCharacter,
+  setFallbackModel,
   setIsTemporaryChat,
-  setModelParameters,
-  setState9,
-  setStreaming3,
-  setSystemMessage2,
+  setSelectedMultimodelIDs,
+  setState3,
+  state3,
 }) {
-  let divRef = React.useRef();
-  let divRef2 = React.useRef();
-  let divRef3 = React.useRef();
-  let _ViewlSRef = React.useRef();
-  let ref5 = React.useRef();
-  let divRef4 = React.useRef();
-  let buttonRef = React.useRef();
-  let buttonRef2 = React.useRef();
-  useClickOutside(divRef, () =>
-    charactersByMessageLimitsResult.setFlag3(false),
+  let callback15 = (fallbackCharacter2) => {
+    setFallbackCharacter(fallbackCharacter2);
+    !persisted &&
+      canUseTemporaryChats &&
+      fallbackCharacter2?.temporaryChatByDefault &&
+      setIsTemporaryChat(true);
+    let value6 = fallbackModel;
+    if (
+      fallbackCharacter2?.isEnforceDefaultModel &&
+      fallbackCharacter2?.defaultModel
+    ) {
+      setFallbackModel((value6 = fallbackCharacter2.defaultModel));
+      setSelectedMultimodelIDs([value6]);
+    }
+    callback14({
+      model: value6,
+      character: fallbackCharacter2,
+    });
+  };
+  let callback16 = React.useCallback(
+    (fallbackModel2) => {
+      setFallbackModel(fallbackModel2);
+      callback14({
+        model: fallbackModel2,
+        character: fallbackCharacter,
+      });
+    },
+    [fallbackCharacter, callback14],
   );
-  useClickOutside(divRef2, (event) => {
-    buttonRef2.current?.contains(event.target) ||
-      charactersByMessageLimitsResult.setFlag4(false);
-  });
-  useClickOutside(divRef4, (event) => {
-    buttonRef.current?.contains(event.target) ||
-      charactersByMessageLimitsResult.setFlag6(false);
-  });
-  const part4 = useChatComposerPart4({
-    ...fallbackCharacterResult,
-    canUseTemporaryChats,
-    divRef3,
-    isNewChat,
-    persisted,
-    setIsTemporaryChat,
-    setModelParameters,
-    setState9,
-    setStreaming3,
-    setSystemMessage2,
-  });
   let options = {
     ...keyboardShortcuts,
-    ...charactersByMessageLimitsResult.keyboardShortcuts6,
+    ...keyboardShortcuts6,
   };
   let { getRootProps, isDragActive } = useDropzone({
     onDrop: React.useCallback(
       (value6) =>
         chatComposerCallback(
           {
-            fileUploadMaxTokens:
-              charactersByMessageLimitsResult.fileUploadMaxTokens,
-            setState3: charactersByMessageLimitsResult.setState3,
-            state3: charactersByMessageLimitsResult.state3,
+            fileUploadMaxTokens,
+            setState3,
+            state3,
           },
           value6,
         ),
-      [
-        charactersByMessageLimitsResult.state3,
-        charactersByMessageLimitsResult.fileUploadMaxTokens,
-      ],
+      [state3, fileUploadMaxTokens],
     ),
     noClick: true,
     multiple: true,
-    disabled:
-      charactersByMessageLimitsResult.inert ||
-      !isChatFeatureEnabled("uploadDocument", chatFeatures),
+    disabled: inert || !isChatFeatureEnabled("uploadDocument", chatFeatures),
   });
   let { i18n } = useLingui();
   let ref6 = React.useRef(null);
@@ -114,38 +100,30 @@ export function useChatComposerIsDragActive({
     (value6 || isWideViewport()) && ref6.current?.focus();
   }, []);
   let handleClose = React.useCallback(() => {
-    closePanelResult.closePanel();
+    closePanel();
     requestAnimationFrame(() => callback17(true));
-  }, [closePanelResult.closePanel, callback17]);
-  let isMissing5 =
-    charactersByMessageLimitsResult.managed &&
-    !charactersByMessageLimitsResult.allowUserAPIKey;
+  }, [closePanel, callback17]);
+  let isMissing5 = managed && !allowUserAPIKey;
   let isMissing6 = !isMissing5;
   let isMissing7 = !isMissing5;
   let message2 = messages[messages.length - 1];
-  let matches7 = fallbackCharacterResult.selectedMultimodelIDs.length > 1;
+  let matches7 = selectedMultimodelIDs.length > 1;
   let matches8 =
     matches7 &&
     message2 &&
-    "tm_multi_responses" === message2.type &&
+    message2.type === "tm_multi_responses" &&
     !message2.primaryResponseID &&
-    fallbackCharacterResult.selectedMultimodelIDs.length ===
-      message2.responses.length &&
+    selectedMultimodelIDs.length === message2.responses.length &&
     Lodash.default.isEmpty(
       Lodash.default.xor(
-        fallbackCharacterResult.selectedMultimodelIDs,
+        selectedMultimodelIDs,
         message2.responses.map((response2) => response2.model),
       ),
     );
   return {
-    _ViewlSRef,
-    buttonRef,
-    buttonRef2,
+    callback15,
+    callback16,
     callback17,
-    divRef,
-    divRef2,
-    divRef3,
-    divRef4,
     divRef5,
     divRef6,
     getRootProps,
@@ -161,9 +139,7 @@ export function useChatComposerIsDragActive({
     matches8,
     message2,
     options,
-    part4,
     query,
-    ref5,
     ref6,
     ref7,
     text6,

@@ -47,7 +47,7 @@ export function FolderRenderHeaderView({ folder, renderHeader, children }) {
         droppable.isOver ? "relative bg-blue-500/30 rounded-lg" : "relative"
       }
       style={{
-        opacity: isDragging ? 0.3 : void 0,
+        opacity: isDragging ? 0.3 : undefined,
       }}
     >
       <Stack ref={setNodeRef} position="relative">

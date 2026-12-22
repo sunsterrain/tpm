@@ -74,7 +74,7 @@ export function CurrentCharacter({
                       .join(", ")
                   : "",
                 matches2 =
-                  false === checkPluginsAvailable || !!(found && !text2);
+                  checkPluginsAvailable === false || !!(found && !text2);
               return {
                 assignedPlugin: item,
                 unsupportedModelNames: text2,
@@ -111,11 +111,11 @@ export function CurrentCharacter({
           role="button"
           tabIndex={0}
           data-element-id="current-character-details-button"
-          data-tooltip-id={value ? "global" : void 0}
-          data-tooltip-content={value ? value2 : void 0}
+          data-tooltip-id={value ? "global" : undefined}
+          data-tooltip-content={value ? value2 : undefined}
           onClick={onOpenDetails}
           onKeyDown={(event) => {
-            if ("Enter" === event.key || " " === event.key) {
+            if (event.key === "Enter" || event.key === " ") {
               event.preventDefault();
               onOpenDetails?.();
             }
@@ -178,7 +178,7 @@ export function CurrentCharacter({
               : "text-red-600 dark:text-red-400",
           )}
           data-tooltip-id={text + key}
-          tabIndex={available ? void 0 : 0}
+          tabIndex={available ? undefined : 0}
           key={key}
         >
           {available ? (
@@ -210,7 +210,7 @@ export function CurrentCharacter({
     isMissing = !!(
       character.isEnforceSpeechSettings &&
       speechSource &&
-      "disabled" !== speechSource
+      speechSource !== "disabled"
     );
   if (showDetails) {
     let options = {
@@ -353,7 +353,7 @@ export function CurrentCharacter({
         {
           id: "temporary-chat",
           isVisible:
-            canUseTemporaryChats && true === character.temporaryChatByDefault,
+            canUseTemporaryChats && character.temporaryChatByDefault === true,
           icon: FillSecondaryfillView2,
           label: i18n._({
             id: "Sng7u2",
@@ -427,12 +427,11 @@ export function CurrentCharacter({
       mx="auto"
     >
       <Stack
-        antialiased
-        layout="row"
+        layout="column"
         align="center"
         justify="center"
         gap="4"
-        className="flex-col"
+        antialiased
       >
         <ResolvedImageAndCharacterAvatar character={character} size="default" />
         <Stack textAlign="center">

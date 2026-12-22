@@ -82,22 +82,22 @@ function PluginDetailsAndSettings({ plugin }) {
           ...(plugin.isOrgPlugin
             ? plugin.isServerPlugin
               ? [
-                  "AUTH_TYPE_OAUTH" === plugin.authenticationType
+                  plugin.authenticationType === "AUTH_TYPE_OAUTH"
                     ? "Auth"
                     : null,
                 ]
               : [
                   plugin.userSettings ? "Settings" : null,
-                  "AUTH_TYPE_OAUTH" === plugin.authenticationType
+                  plugin.authenticationType === "AUTH_TYPE_OAUTH"
                     ? "Auth"
                     : null,
                 ]
             : [
                 plugin.userSettings ? "Settings" : null,
-                "AUTH_TYPE_OAUTH" === plugin.authenticationType ? "Auth" : null,
+                plugin.authenticationType === "AUTH_TYPE_OAUTH" ? "Auth" : null,
                 getPluginFunctions(plugin).find(
                   (item) =>
-                    "mcp" === item.implementationType &&
+                    item.implementationType === "mcp" &&
                     !item.mcpDetails?.generated,
                 )
                   ? "MCP Connector"
@@ -113,7 +113,7 @@ function PluginDetailsAndSettings({ plugin }) {
               id: item,
               label: i18n._(_[item]),
               hasIndicator:
-                "Settings" === item &&
+                item === "Settings" &&
                 enabledPluginsMap[plugin.id]?.enabled &&
                 ((items3 = plugin.userSettings),
                 (userPluginSetting = userPluginSettings?.[plugin.id]),
@@ -142,7 +142,7 @@ function PluginDetailsAndSettings({ plugin }) {
         />
       </Stack>
       <Stack mt="4" grow overflow="yAuto" minHeightZero scrollbar>
-        {"Overview" === text ? (
+        {text === "Overview" ? (
           <div>
             {plugin.overviewMarkdown ? (
               <PluginOverview plugin={plugin} />
@@ -171,7 +171,7 @@ function PluginDetailsAndSettings({ plugin }) {
             )}
           </div>
         ) : null}
-        {"Settings" === text ? (
+        {text === "Settings" ? (
           <PluginUserSettingsForm
             entries={entries}
             onSave={(event) => {
@@ -189,7 +189,7 @@ function PluginDetailsAndSettings({ plugin }) {
             )}
           />
         ) : null}
-        {"Tools" === text && value ? (
+        {text === "Tools" && value ? (
           <ReactJsxRuntime.Fragment>
             {value.tools?.length ? (
               <McpToolsList
@@ -211,7 +211,7 @@ function PluginDetailsAndSettings({ plugin }) {
             ) : null}
           </ReactJsxRuntime.Fragment>
         ) : null}
-        {"Functions" === text ? (
+        {text === "Functions" ? (
           <Stack
             className="bg-slate-50 dark:bg-white/5"
             padding="4"
@@ -255,7 +255,7 @@ function PluginDetailsAndSettings({ plugin }) {
             ))}
           </Stack>
         ) : null}
-        {"MCP Connector" === text ? (
+        {text === "MCP Connector" ? (
           <div>
             <McpConnectorCredentialsForm
               credentials={{
@@ -276,9 +276,9 @@ function PluginDetailsAndSettings({ plugin }) {
             />
           </div>
         ) : null}
-        {"Auth" === text ? (
+        {text === "Auth" ? (
           <Stack layout="column" gap="4">
-            {"AUTH_TYPE_OAUTH" !== plugin.authenticationType ||
+            {plugin.authenticationType !== "AUTH_TYPE_OAUTH" ||
             plugin.isServerPlugin ? null : (
               <ReactJsxRuntime.Fragment>
                 <Text as="p" scale="xs" tone="soft">

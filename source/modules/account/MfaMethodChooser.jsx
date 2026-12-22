@@ -71,10 +71,14 @@ function MfaMethodChooser({
           >
             {({ checked }) => (
               <ReactJsxRuntime.Fragment>
-                <span
+                <Text
                   aria-hidden="true"
+                  layout="row"
+                  noShrink
+                  rounded="full"
+                  mt="0.5"
                   className={joinClassNames(
-                    "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border",
+                    "h-5 w-5 justify-center border",
                     checked
                       ? "border-blue-600 bg-blue-600"
                       : "border-slate-400 bg-slate-100 dark:border-slate-600 dark:bg-white/10",
@@ -83,7 +87,7 @@ function MfaMethodChooser({
                   {checked ? (
                     <span className="h-2 w-2 rounded-full bg-white" />
                   ) : null}
-                </span>
+                </Text>
                 <Text minZero grow>
                   <Label
                     as="span"

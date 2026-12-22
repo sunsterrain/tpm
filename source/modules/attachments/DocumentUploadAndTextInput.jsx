@@ -110,7 +110,7 @@ let DocumentUploadAndTextInput = React.forwardRef(function (
     handlePaste = async (event) => {
       if (
         Array.from(event.clipboardData.items).find(
-          (item) => "text/plain" === item.type,
+          (item) => item.type === "text/plain",
         )
       ) {
         let list = event.clipboardData.getData("text/plain");
@@ -168,10 +168,13 @@ let DocumentUploadAndTextInput = React.forwardRef(function (
   return (
     <div>
       {items.length ? (
-        <div
-          className={joinClassNames(
-            "flex items-center justify-start gap-2 flex-wrap mb-2",
-          )}
+        <Stack
+          layout="wrap"
+          align="center"
+          justify="start"
+          gap="2"
+          mb="2"
+          className={joinClassNames()}
         >
           {items.map((item) => (
             <AttachmentAndImageViewer
@@ -186,7 +189,10 @@ let DocumentUploadAndTextInput = React.forwardRef(function (
                     selectionStart = current?.selectionStart,
                     selectionEnd = current?.selectionEnd;
                   setItems(items.filter((item2) => item2.id !== value3.id));
-                  if (void 0 !== selectionStart && void 0 !== selectionEnd) {
+                  if (
+                    selectionStart !== undefined &&
+                    selectionEnd !== undefined
+                  ) {
                     setValue2(
                       value2.slice(0, selectionStart) +
                         text +
@@ -213,7 +219,7 @@ let DocumentUploadAndTextInput = React.forwardRef(function (
               key={item.id}
             />
           ))}
-        </div>
+        </Stack>
       ) : null}
       <Stack layout="row" align="end" justify="center" gap="2">
         <Stack
@@ -241,12 +247,12 @@ let DocumentUploadAndTextInput = React.forwardRef(function (
           disabled={disabled}
           onPaste={handlePaste}
           onKeyDown={(event) => {
-            if (!("Enter" !== event.key || event.shiftKey)) {
+            if (!(event.key !== "Enter" || event.shiftKey)) {
               event.preventDefault();
               callback();
             }
-            "Escape" === event.key &&
-              0 === value2.length &&
+            event.key === "Escape" &&
+              value2.length === 0 &&
               onEscapeWithoutContent?.();
           }}
         />

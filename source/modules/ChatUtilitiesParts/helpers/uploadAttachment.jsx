@@ -29,7 +29,7 @@ export let uploadAttachment = async (
         blob: blob,
       });
       cloneValueResult.metadata.localBlobID = cloneValueResult.id;
-      cloneValueResult.metadata.base64 = void 0;
+      cloneValueResult.metadata.base64 = undefined;
     }
     if (value2?.metadata?.localBlobID) {
       let blob = await getBlob(value2.metadata.localBlobID);
@@ -80,7 +80,7 @@ export let uploadAttachment = async (
         );
         throw Error("Failed to upload cloned attachment: " + errorMessage);
       }
-      cloneValueResult.metadata.localBlobID = void 0;
+      cloneValueResult.metadata.localBlobID = undefined;
       cloneValueResult.sync = {
         blobID,
         at: new Date(),

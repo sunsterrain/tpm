@@ -7,7 +7,7 @@ import { handleInputZipAllPaths } from "./handleInputZipAllPaths.jsx";
 export const handleFile2 = async ({ file }) => {
   let { inputZip, allPaths } = await readSkillZip(file),
     text = ((items) => {
-      if (0 === items.length) return "";
+      if (items.length === 0) return "";
       let parts = items[0].split("/");
       if (parts.length < 2) return "";
       let part = parts[0];
@@ -45,12 +45,12 @@ export const handleFile2 = async ({ file }) => {
       allPath.slice(text.length).startsWith(list),
     )
       ? items2.filter((item) => {
-          if (!item.startsWith(list)) return !1;
+          if (!item.startsWith(list)) return false;
           let sliced = item.slice(list.length);
           return sliced.length > 0 && !sliced.includes("/");
         })
       : items2.filter((item) => item.length > 0 && !item.includes("/"));
-  if (0 === items3.length)
+  if (items3.length === 0)
     throw Error(
       'No SKILL.md found in the zip. Expected a SKILL.md at the root, inside subfolders under a "skills/" folder, or directly in top-level subfolders.',
     );
@@ -73,7 +73,7 @@ export const handleFile2 = async ({ file }) => {
         `Skipping skill folder "${item}": ${error?.message || error}`,
       );
     }
-  if (0 === items4.length)
+  if (items4.length === 0)
     throw Error("No valid skills found in the zip file.");
   return items4;
 };

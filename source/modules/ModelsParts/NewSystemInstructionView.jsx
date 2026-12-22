@@ -22,7 +22,7 @@ import { i18n } from "@lingui/core";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { ModelSettingsSystemInstructionResetButton } from "../components/Models/ModelSettingsSystemInstructionResetButton.jsx";
+import { Button } from "../components/ui/Button.jsx";
 import { OrangeSmallNote } from "../components/common/OrangeSmallNote.jsx";
 import { NewSystemInstruction } from "../components/common/NewSystemInstruction.jsx";
 export function NewSystemInstructionView() {
@@ -50,12 +50,13 @@ export function NewSystemInstructionView() {
       <Stack layout="column" gap="2">
         <Text
           as="p"
-          layout="row"
-          antialiased
+          tone="strong"
           scale="sm"
           weight="semibold"
+          layout="row"
           gap="2"
-          className="text-slate-900 leading-5 dark:text-white"
+          antialiased
+          className="leading-5"
         >
           {value2 ? <Trans id="r_OXi2" /> : <Trans id="OtTlfU" />}
         </Text>
@@ -86,11 +87,14 @@ export function NewSystemInstructionView() {
               className="text-slate-900 leading-5 dark:text-white"
             >
               <Trans id="WUMeSt" />{" "}
-              <ModelSettingsSystemInstructionResetButton
+              <Button
+                data-element-id="model-settings-system-instruction-reset-button"
                 onClick={() => setValue(defaultSystemPrompt)}
+                variant="linkAuto"
+                scale="xs"
               >
                 (<Trans id="L-rMC9" />)
-              </ModelSettingsSystemInstructionResetButton>
+              </Button>
             </Stack>
             {value !== defaultSystemMessage ? (
               <OrangeSmallNote>

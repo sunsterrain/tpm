@@ -1,7 +1,7 @@
 export let getTextOrContent = (text) =>
-  "string" == typeof text
+  typeof text == "string"
     ? text
-    : "string" == typeof text?.content
+    : typeof text?.content == "string"
       ? text.content
       : "";
 export let getAttachmentFiles = (value) =>
@@ -9,7 +9,7 @@ export let getAttachmentFiles = (value) =>
 export let mergeIntoMessageField = (value, value2, value3) => {
   let object = value?.[value2],
     text =
-      object && "object" == typeof object
+      object && typeof object == "object"
         ? {
             ...object,
             ...value3,

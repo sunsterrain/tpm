@@ -64,15 +64,15 @@ let memoryScopeStyles = {
   },
 };
 let getMemoryScopeLabel = (value) =>
-  "global" === value
+  value === "global"
     ? LinguiCore.f._({
         id: "2GT3Hf",
       })
-    : "agent" === value
+    : value === "agent"
       ? LinguiCore.f._({
           id: "iEQQyu",
         })
-      : "project" === value
+      : value === "project"
         ? LinguiCore.f._({
             id: "e0NrBM",
           })
@@ -81,6 +81,8 @@ import { MemorySearchInputView } from "./MemoriesParts/MemorySearchInputView.jsx
 import { ScreenScroller } from "./components/common/ScreenScroller.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { Text } from "./components/ui/Text.jsx";
+import { ContainerBox } from "./components/ui/ContainerBox.jsx";
+import { ResponsiveGrid } from "./components/ui/ResponsiveGrid.jsx";
 import { ContainedCardImage } from "./components/common/ContainedCardImage.jsx";
 let useMemorySettings2 = LocalState("useMemorySettings");
 function Memories() {
@@ -114,7 +116,7 @@ function Memories() {
     enableGlobal =
       options.enableGlobal || options.enableAgent || options.enableProject,
     isMissing = !enableGlobal && !userMemories?.length,
-    matches = isMissing && "saved" === selectedTab.id,
+    matches = isMissing && selectedTab.id === "saved",
     handleClick = () => {
       setMemorySettings2((previousMemorySettings2) => ({
         ...DEFAULT_MEMORY_SETTINGS,
@@ -123,7 +125,7 @@ function Memories() {
         enableAgent: true,
         enableProject: true,
       }));
-      setSelectedTab(tabList.find((item) => "settings" === item.id));
+      setSelectedTab(tabList.find((item) => item.id === "settings"));
     };
   return (
     <ScreenScroller>
@@ -136,13 +138,12 @@ function Memories() {
         pb="6"
       >
         <Stack
-          layout="row"
-          responsiveRow
-          className="flex-col"
+          layout="column"
           align="start"
           justify="between"
           gap="2"
           fullWidth
+          responsiveRow
         >
           <div>
             <Text as="h2" scale="xl3" weight="bold">
@@ -179,7 +180,7 @@ function Memories() {
               : "w-full max-w-[800px] mt-6 flex-grow"
           }
         >
-          {"settings" === selectedTab.id ? (
+          {selectedTab.id === "settings" ? (
             <SettingsMemoryGlobalToggleView />
           ) : isMissing ? (
             <Stack
@@ -221,7 +222,7 @@ function Memories() {
         showCloseButton={false}
         max2={true}
       >
-        <Stack container space="6" antialiased spaceAt600="8">
+        <ContainerBox space="6" antialiased spaceAt600="8">
           <Stack textAlign="center" weight="semibold" className="text-2xl">
             <LinguiReact.O id="WB5-dc" />
           </Stack>
@@ -258,12 +259,15 @@ function Memories() {
             <Text as="p" scale="lg" weight="semibold">
               <LinguiReact.O id="lVnbh6" />
             </Text>
-            <Stack
-              layout="grid"
-              columns="1"
-              gap="3"
-              columnsAt600="3"
-              gapAt600="4"
+            <ResponsiveGrid
+              columns={{
+                base: 1,
+                "@600": 3,
+              }}
+              gap={{
+                base: 3,
+                "@600": 4,
+              }}
             >
               <div className="rounded-xl border border-slate-200 p-4 @[380px]:grid @[380px]:grid-cols-[minmax(0,1fr)_10rem] @[380px]:items-center @[380px]:gap-4 dark:border-slate-700 @[600px]:block @[600px]:p-5">
                 <ContainedCardImage
@@ -325,7 +329,7 @@ function Memories() {
                   </Text>
                 </Stack>
               </div>
-            </Stack>
+            </ResponsiveGrid>
           </Stack>
           <Stack
             rounded="2xl"
@@ -369,7 +373,7 @@ function Memories() {
               </ThemedButton>
             </div>
           )}
-        </Stack>
+        </ContainerBox>
       </AppDialog>
     </ScreenScroller>
   );

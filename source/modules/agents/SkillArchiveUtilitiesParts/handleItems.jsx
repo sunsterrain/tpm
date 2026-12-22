@@ -2,7 +2,7 @@ import { handleUrls } from "./handleUrls.jsx";
 import { handleFile2 } from "./handleFile2.jsx";
 import { handleMetadataSourceUUID2 } from "./handleMetadataSourceUUID2.jsx";
 export const handleItems = async ({ items }) => {
-  if (!Array.isArray(items) || 0 === items.length) return [];
+  if (!Array.isArray(items) || items.length === 0) return [];
   let mapped = items.map((item) => item.sourceURL),
     handleUrlsResult = await handleUrls({
       urls: mapped,

@@ -15,6 +15,7 @@ const HighlightImport = {
 import { RawContentPreview } from "./icons/ReactIconsSingleGlyph.jsx";
 import { MarkdownMathDetector } from "./chat/MarkdownMathDetector.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
+import { Button } from "./components/ui/Button.jsx";
 let value;
 HighlightImport;
 const MathRenderer = (props) => {
@@ -84,7 +85,7 @@ const MathRenderer = (props) => {
           ])
             .then(([value4]) => value4.default)
             .catch((error) => {
-              value = void 0;
+              value = undefined;
               throw error;
             })),
         value).then(
@@ -123,22 +124,27 @@ const MathRenderer = (props) => {
   return showNavbar ? (
     <Stack mt="4">
       <Stack
-        textAlign="center"
-        layout="row"
+        layout="column"
         align="end"
         justify="end"
         gap="2"
-        className="flex-col"
-        responsiveRow
+        textAlign="center"
         mb="2"
+        responsiveRow
       >
         {navbarItem}
         <div className="ms-auto isolate inline-flex rounded-md shadow-sm p-0.5 bg-gray-200 dark:bg-gray-800 gap-1">
-          <button
+          <Button
             data-element-id="code-block-preview-button"
             type="button"
+            rounded="md"
+            layout="inlineRow"
+            gap="1.5"
+            scale="xs"
+            padding="slim"
+            position="relative"
             className={joinClassNames(
-              "relative inline-flex items-center rounded-md px-2 py-2 ring-1 ring-inset focus:z-10 text-xs gap-1.5",
+              "ring-1 ring-inset focus:z-10",
               flag3
                 ? "bg-transparent ring-transparent"
                 : "bg-white dark:bg-gray-700 ring-gray-300 dark:ring-gray-600",
@@ -149,12 +155,18 @@ const MathRenderer = (props) => {
             <span>
               <Trans id="rdUucN" />
             </span>
-          </button>
-          <button
+          </Button>
+          <Button
             data-element-id="code-block-source-button"
             type="button"
+            rounded="md"
+            layout="inlineRow"
+            gap="1.5"
+            scale="xs"
+            padding="slim"
+            position="relative"
             className={joinClassNames(
-              "relative inline-flex items-center rounded-md px-2 py-2 ring-1 ring-inset focus:z-10 text-xs gap-1.5",
+              "ring-1 ring-inset focus:z-10",
               flag3
                 ? "bg-white dark:bg-gray-700 ring-gray-300 dark:ring-gray-600"
                 : "bg-transparent ring-transparent",
@@ -165,13 +177,18 @@ const MathRenderer = (props) => {
             <span>
               <Trans id="wdxz7K" />
             </span>
-          </button>
-          <button
+          </Button>
+          <Button
             data-element-id="code-block-copy-button"
             type="button"
+            rounded="md"
+            layout="inlineRow"
+            gap="1.5"
+            scale="xs"
+            padding="slim"
+            position="relative"
             className={joinClassNames(
-              "relative inline-flex items-center rounded-md px-2 py-2 ring-1 ring-inset focus:z-10 text-xs gap-1.5",
-              "bg-white dark:bg-gray-700 ring-gray-300 dark:ring-gray-600",
+              "ring-1 ring-inset focus:z-10 bg-white dark:bg-gray-700 ring-gray-300 dark:ring-gray-600",
             )}
             onClick={() => {
               setFlag2(true);
@@ -191,14 +208,19 @@ const MathRenderer = (props) => {
             data-tooltip-place="top"
           >
             <CopyIcon className="w-4 h-4" />
-          </button>
+          </Button>
           {onPinArtifact ? (
-            <button
+            <Button
               data-element-id="code-block-pin-artifact-button"
               type="button"
+              rounded="md"
+              layout="inlineRow"
+              gap="1.5"
+              scale="xs"
+              padding="slim"
+              position="relative"
               className={joinClassNames(
-                "relative inline-flex items-center rounded-md px-2 py-2 ring-1 ring-inset focus:z-10 text-xs gap-1.5",
-                "bg-white dark:bg-gray-700 ring-gray-300 dark:ring-gray-600",
+                "ring-1 ring-inset focus:z-10 bg-white dark:bg-gray-700 ring-gray-300 dark:ring-gray-600",
               )}
               onClick={onPinArtifact}
               data-tooltip-id="global"
@@ -208,15 +230,20 @@ const MathRenderer = (props) => {
               data-tooltip-place="top"
             >
               <ReactIconsSingleGlyph className="w-4 h-4 scale-125" />
-            </button>
+            </Button>
           ) : null}
           {onUnpinArtifacts ? (
-            <button
+            <Button
               data-element-id="code-block-unpin-artifact-button"
               type="button"
+              rounded="md"
+              layout="inlineRow"
+              gap="1.5"
+              scale="xs"
+              padding="slim"
+              position="relative"
               className={joinClassNames(
-                "relative inline-flex items-center rounded-md px-2 py-2 ring-1 ring-inset focus:z-10 text-xs gap-1.5",
-                "bg-white dark:bg-gray-700 ring-gray-300 dark:ring-gray-600",
+                "ring-1 ring-inset focus:z-10 bg-white dark:bg-gray-700 ring-gray-300 dark:ring-gray-600",
               )}
               onClick={onUnpinArtifacts}
               data-tooltip-id="global"
@@ -226,7 +253,7 @@ const MathRenderer = (props) => {
               data-tooltip-place="top"
             >
               <ReactIconsSingleGlyph className="w-4 h-4 scale-125" />
-            </button>
+            </Button>
           ) : null}
           {navbarTrailingActions}
         </div>

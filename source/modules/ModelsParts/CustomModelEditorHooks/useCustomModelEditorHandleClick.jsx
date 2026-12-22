@@ -33,19 +33,19 @@ export function useCustomModelEditorHandleClick({
   let [state4, setState4] = React.useState(customModel?.useProxy ?? false);
   let [text, setText] = React.useState("");
   let filtered =
-    customModel?.headerRows?.filter((item) => true === item.isAuthHeader) || [];
+    customModel?.headerRows?.filter((item) => item.isAuthHeader === true) || [];
   let [state5, setState5] = React.useState(
-    customModel?.headerRows?.filter((item) => true !== item.isAuthHeader) || [],
+    customModel?.headerRows?.filter((item) => item.isAuthHeader !== true) || [],
   );
   let [state6, setState6] = React.useState(customModel?.bodyRows || []);
   let [state7, setState7] = React.useState(
-    0 === filtered.length
+    filtered.length === 0
       ? "no-auth"
       : filtered.some(
             (item) =>
-              "awsAccessKey" === item.key ||
-              "awsSecretKey" === item.key ||
-              "awsRegion" === item.key,
+              item.key === "awsAccessKey" ||
+              item.key === "awsSecretKey" ||
+              item.key === "awsRegion",
           )
         ? "aws-credentials"
         : "api-key-header",
@@ -251,8 +251,8 @@ export function useCustomModelEditorHandleClick({
     }
   };
   let callback14 = async () => {
-    "input-manually" === state19 && enabled2
-      ? "completed" === record2.status
+    state19 === "input-manually" && enabled2
+      ? record2.status === "completed"
         ? await callback13()
         : await callback12()
       : await callback11();
@@ -268,7 +268,7 @@ export function useCustomModelEditorHandleClick({
           "Content-Type": "application/json",
         },
       });
-      if (401 === response.status || 403 === response.status)
+      if (response.status === 401 || response.status === 403)
         return void setText(
           _({
             id: "zEycHG",

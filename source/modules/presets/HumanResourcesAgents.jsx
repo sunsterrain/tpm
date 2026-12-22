@@ -1,8 +1,3 @@
 import catalogData from "../catalogs/HumanResourcesAgents.json";
-const options = {
-  exports: {},
-};
-const exports = options.exports;
-options.exports = catalogData;
-const HumanResourcesAgents = options.exports;
+const HumanResourcesAgents = catalogData;
 export { HumanResourcesAgents as default };

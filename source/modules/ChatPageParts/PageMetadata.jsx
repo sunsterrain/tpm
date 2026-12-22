@@ -138,7 +138,7 @@ export function PageMetadata({
     }),
     description2 =
       hostConfig?.description ||
-      (void 0 === description ? value5 : description),
+      (description === undefined ? value5 : description),
     href = hostConfig ? "/api/manifest" : "/manifest.json",
     logoURL = hostConfig?.logoURL;
   return (
@@ -414,7 +414,7 @@ export function PageMetadata({
           />
         </ReactJsxRuntime.Fragment>
       )}
-      {(null === darkMode ? isDarkMode : darkMode) ? (
+      {(darkMode === null ? isDarkMode : darkMode) ? (
         <ReactJsxRuntime.Fragment>
           <meta name="msapplication-TileColor" content="#27272a" />
           <meta name="theme-color" content="#27272a" />
@@ -432,7 +432,7 @@ export function PageMetadata({
       )}
       {hostConfig?.themeSettings ? (
         <style>
-          {"custom" !== hostConfig.themeSettings.selected
+          {hostConfig.themeSettings.selected !== "custom"
             ? buildPageMetadataCss(hostConfig.themeSettings.selected)
             : hostConfig.themeSettings.css}
         </style>

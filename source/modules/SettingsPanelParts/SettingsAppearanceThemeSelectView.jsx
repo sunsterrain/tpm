@@ -13,9 +13,10 @@ import { DEFAULT_SIDEBAR_COLOR_HUE, hueToColor } from "../ChatUtilities.jsx";
 import { Theme } from "../Theme.jsx";
 import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
-import { Stack } from "../components/ui/Stack.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { SemiboldBodyText } from "../components/common/SemiboldBodyText.jsx";
-import { FilledSelect } from "../components/common/FilledSelect.jsx";
+import { Field } from "../components/ui/Field.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function SettingsAppearanceThemeSelectView({
   isOrg = false,
   onClickChangeSidebarColor,
@@ -28,12 +29,17 @@ export function SettingsAppearanceThemeSelectView({
     [contentWidth, setContentWidth] = useContentWidth(DEFAULT_CONTENT_WIDTH);
   return (
     <div>
-      <Stack layout="grid" columns="2" align="center" justify="start" gap="2">
+      <ResponsiveGrid columns={2} gap={2} align="center" justify="start">
         <SemiboldBodyText>
           <Trans id="rg8lHb" />
         </SemiboldBodyText>
-        <FilledSelect
+        <Field
+          as="select"
           data-element-id="settings-appearance-theme-select"
+          variant="insetSelect"
+          scale="selectTall"
+          rounded="lg"
+          layout="plain"
           value={themeMode}
           onChange={(event) => {
             setThemeMode(event.target.value);
@@ -48,15 +54,20 @@ export function SettingsAppearanceThemeSelectView({
           <option value="system">
             <Trans id="D-NlUC" />
           </option>
-        </FilledSelect>
+        </Field>
         {isOrg ? null : (
           <ReactJsxRuntime.Fragment>
             <SemiboldBodyText>
               <Trans id="NZBPIj" />
             </SemiboldBodyText>
             <Stack layout="row" align="center" gap="3">
-              <FilledSelect
+              <Field
+                as="select"
                 data-element-id="settings-appearance-sidebar-theme-select"
+                variant="insetSelect"
+                scale="selectTall"
+                rounded="lg"
+                layout="plain"
                 value={value}
                 onChange={(event) => {
                   callback(event.target.value);
@@ -68,7 +79,7 @@ export function SettingsAppearanceThemeSelectView({
                 <option value="always-dark">
                   <Trans id="WLnQil" />
                 </option>
-              </FilledSelect>
+              </Field>
               {isOrg ? null : (
                 <Stack layout="row" align="center" gap="2" noShrink>
                   <button
@@ -92,11 +103,16 @@ export function SettingsAppearanceThemeSelectView({
         <SemiboldBodyText>
           <Trans id="qqeojV" />
         </SemiboldBodyText>
-        <FilledSelect
+        <Field
+          as="select"
           data-element-id="settings-appearance-sidebar-density-select"
+          variant="insetSelect"
+          scale="selectTall"
+          rounded="lg"
+          layout="plain"
           value={compactSidebarLine ? "1" : ""}
           onChange={(event) => {
-            setCompactSidebarLine("1" === event.target.value);
+            setCompactSidebarLine(event.target.value === "1");
           }}
         >
           <option value={""}>
@@ -105,12 +121,17 @@ export function SettingsAppearanceThemeSelectView({
           <option value="1">
             <Trans id="9S4Fiy" />
           </option>
-        </FilledSelect>
+        </Field>
         <SemiboldBodyText>
           <Trans id="q3il6U" />
         </SemiboldBodyText>
-        <FilledSelect
+        <Field
+          as="select"
           data-element-id="settings-appearance-font-size-select"
+          variant="insetSelect"
+          scale="selectTall"
+          rounded="lg"
+          layout="plain"
           value={fontSize}
           onChange={(event) => {
             setFontSize(event.target.value.toLowerCase());
@@ -131,12 +152,17 @@ export function SettingsAppearanceThemeSelectView({
           <option value="2extra">
             <Trans id="tIa0nY" />
           </option>
-        </FilledSelect>
+        </Field>
         <SemiboldBodyText>
           <Trans id="OkoORa" />
         </SemiboldBodyText>
-        <FilledSelect
+        <Field
+          as="select"
           data-element-id="settings-appearance-content-width-select"
+          variant="insetSelect"
+          scale="selectTall"
+          rounded="lg"
+          layout="plain"
           value={contentWidth}
           onChange={(event) => {
             setContentWidth(
@@ -153,8 +179,8 @@ export function SettingsAppearanceThemeSelectView({
           <option value="9999">
             <Trans id="OwIqiD" />
           </option>
-        </FilledSelect>
-      </Stack>
+        </Field>
+      </ResponsiveGrid>
     </div>
   );
 }

@@ -105,7 +105,7 @@ let callback5 = (current) => {
   for (; parentElement; ) {
     let { overflowY } = window.getComputedStyle(parentElement);
     if (
-      ("auto" === overflowY || "scroll" === overflowY) &&
+      (overflowY === "auto" || overflowY === "scroll") &&
       parentElement.scrollHeight > parentElement.clientHeight
     )
       return parentElement;
@@ -124,7 +124,7 @@ function AccountSecurity({
     [state, setState] = React.useState(() =>
       callback(value)
         ? "codes"
-        : "newCodes" === initialView
+        : initialView === "newCodes"
           ? "newCodes"
           : "overview",
     ),
@@ -244,7 +244,7 @@ function AccountSecurity({
     callback9();
   });
   let matches2 = value5 === value,
-    matches3 = "codes" === state && matches2,
+    matches3 = state === "codes" && matches2,
     value7 = matches3 || loading || flag || flag3 || finishing;
   React.useEffect(() => {
     onBusyChange?.(value7);
@@ -254,7 +254,7 @@ function AccountSecurity({
   React.useLayoutEffect(() => {
     let current = ref4.current;
     ref4.current = null;
-    if (null === current || !sectionRef.current) return;
+    if (current === null || !sectionRef.current) return;
     let current2 = divRef2.current,
       element = callback5(sectionRef.current);
     current2 && (current2.style.height = "0px");
@@ -598,7 +598,7 @@ function AccountSecuritySection({
   let divRef = React.useRef(null),
     { user } = useHostedUser(),
     id = user?.id || "unknown-member",
-    showLoadingPlaceholder = showSecurity && "security" === focusSection;
+    showLoadingPlaceholder = showSecurity && focusSection === "security";
   React.useEffect(() => {
     if (!showLoadingPlaceholder) return;
     let setTimeoutResult = setTimeout(() => {

@@ -60,7 +60,7 @@ export function EditorToolbar({
             lexicalComposerContext.setEditable(false);
             let onRewriteResult = await onRewrite({
               prompt,
-              selectedText: fullyRewrite ? void 0 : value,
+              selectedText: fullyRewrite ? undefined : value,
               content: $convertToMarkdownString(canvasMarkdownTransformers),
             });
             fullyRewrite
@@ -174,7 +174,7 @@ export function EditorToolbar({
         </EditorRefView>
       )}
       <div className="relative min-h-[44px] flex flex-col justify-center bg-white dark:bg-zinc-900 border-b border-gray-200">
-        <div className={state ? "invisible" : void 0}>
+        <div className={state ? "invisible" : undefined}>
           <ExtraFormattingRewriteActionsView
             disabled={loading || isRaw}
             rewriteActions={
@@ -383,19 +383,26 @@ export function EditorToolbar({
                         },
                       ].map((item) => (
                         <MenuItem disabled={item.disabled} key={item.label}>
-                          <button
+                          <Button
                             onClick={item.onClick}
                             disabled={item.disabled}
+                            weight="normal"
+                            gap="2"
+                            fullWidth
+                            scale="sm"
+                            padding="cozy"
+                            align="start"
+                            cursor="pointer"
+                            wrap="nowrap"
+                            disabledCursor
                             className={joinClassNames(
-                              "w-full px-3 py-2 text-sm font-normal cursor-pointer gap-2",
-                              "data-[focus]:bg-gray-100 dark:data-[focus]:bg-gray-700",
-                              "whitespace-nowrap text-start disabled:opacity-50 disabled:cursor-default",
+                              "data-[focus]:bg-gray-100 dark:data-[focus]:bg-gray-700 disabled:opacity-50",
                               item.className,
                             )}
                             key={item.label}
                           >
                             {item.label}
-                          </button>
+                          </Button>
                         </MenuItem>
                       ))}
                     </div>
@@ -411,10 +418,10 @@ export function EditorToolbar({
                 <Button
                   type="button"
                   onClick={onClose}
-                  padding="narrow"
-                  scale="xs"
+                  variant="primaryFlat"
                   weight="semibold"
-                  className="bg-blue-600 text-white hover:bg-blue-700"
+                  scale="xs"
+                  padding="narrow"
                 >
                   <Trans id="DPfwMq" />
                 </Button>

@@ -1,0 +1,15 @@
+{
+  "name": "tpm-tailwind-recovery",
+  "private": true,
+  "description": "Recovered Tailwind v3 setup and a rule-by-rule check against source/styles/site.css. Not part of the build.",
+  "scripts": { "check": "BL=defaults node check.cjs" },
+  "devDependencies": {
+    "@tailwindcss/container-queries": "0.1.1",
+    "@tailwindcss/forms": "0.5.6",
+    "@tailwindcss/typography": "0.5.16",
+    "autoprefixer": "10.7.1",
+    "lightningcss": "1.33.0",
+    "postcss": "8.5.35",
+    "tailwindcss": "3.4.19"
+  }
+}

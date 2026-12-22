@@ -32,6 +32,7 @@ import { MathRenderer } from "../MathRenderer.jsx";
 import { ArtifactPreviewAndToolbar } from "./ArtifactPreviewAndToolbar.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 let ArtifactsPanelApi;
 let items = ["image_generation_via_dalle_3"];
 let joinClassNamesResult = joinClassNames(
@@ -104,10 +105,10 @@ function ArtifactsPanel({
           var object;
           if (
             !(
-              "object" == typeof message &&
+              typeof message == "object" &&
               message &&
-              "tool" === message.role &&
-              ("html" === message.format ||
+              message.role === "tool" &&
+              (message.format === "html" ||
                 message.pluginResponse?.type === "html" ||
                 message.pluginResponse?.type === "render_html")
             )
@@ -115,11 +116,11 @@ function ArtifactsPanel({
             return null;
           let pluginResponse = message.pluginResponse || {},
             source =
-              "string" == typeof (object = pluginResponse.data) && object
+              typeof (object = pluginResponse.data) == "string" && object
                 ? object
                 : object &&
-                    "object" == typeof object &&
-                    "string" == typeof object.source
+                    typeof object == "object" &&
+                    typeof object.source == "string"
                   ? object.source
                   : null;
           return source
@@ -127,7 +128,7 @@ function ArtifactsPanel({
                 source: source,
                 inputParams:
                   pluginResponse.inputParams ||
-                  ("object" == typeof pluginResponse.data
+                  (typeof pluginResponse.data == "object"
                     ? pluginResponse.data?.inputParams
                     : null) ||
                   null,
@@ -178,7 +179,7 @@ function ArtifactsPanel({
                     data-element-id="artifacts-panel-group-menu-item"
                     data-element-key={item.groupKey}
                     type="button"
-                    aria-current={matches ? "true" : void 0}
+                    aria-current={matches ? "true" : undefined}
                     className={joinClassNames(
                       MENU_ITEM_CLASS,
                       matches ? "font-medium" : "",
@@ -203,7 +204,7 @@ function ArtifactsPanel({
     ),
     amount = index + 1,
     length = items2.length,
-    matches2 = 1 === amount,
+    matches2 = amount === 1,
     matches3 = amount === length,
     value6 =
       length > 1 ? (
@@ -302,7 +303,7 @@ function ArtifactsPanel({
       position="relative"
     >
       <div className="isolate">
-        {"html" === selectedArtifact.format ||
+        {selectedArtifact.format === "html" ||
         selectedArtifact.pluginResponse?.type === "render_html" ||
         selectedArtifact.pluginResponse?.type === "html" ? (
           <ArtifactPreviewAndToolbar
@@ -320,7 +321,7 @@ function ArtifactsPanel({
             onUnpinArtifacts={onUnpinArtifacts}
             onShareArtifact={onShareArtifact}
           />
-        ) : "markdown" === selectedArtifact.format ||
+        ) : selectedArtifact.format === "markdown" ||
           selectedArtifact.pluginResponse?.type === "render_markdown" ||
           selectedArtifact.pluginResponse?.type === "markdown" ? (
           <MathRenderer
@@ -342,18 +343,36 @@ function ArtifactsPanel({
         ) : null}
       </div>
       {isMissing2 ? (
-        <div className="bg-white/20 dark:bg-black/20 backdrop-blur-sm absolute top-0 start-0 z-10 w-full h-full flex p-4 flex-col items-center justify-center gap-2 text-center">
+        <Stack
+          layout="column"
+          align="center"
+          justify="center"
+          gap="2"
+          fullWidth
+          position="absolute"
+          padding="4"
+          textAlign="center"
+          fullHeight
+          className="bg-white/20 dark:bg-black/20 backdrop-blur-sm top-0 start-0 z-10"
+        >
           <div className="max-w-lg">
             <FeatureUpgradeNotice />
           </div>
-          <button
+          <Button
             data-element-id="artifacts-panel-view-in-chat-button"
-            className="inline-flex justify-center rounded-md border border-transparent shadow-sm px-2 py-1 bg-blue-600 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 sm:text-sm"
+            variant="primaryFlat"
+            rounded="md"
+            weight="medium"
+            focusRing
+            scale="sm"
+            padding="mini"
+            border
+            className="inline-flex justify-center border-transparent shadow-sm focus:ring-blue-500 sm:text-sm"
             onClick={onUnpinArtifacts}
           >
             <Trans id="xZykeZ" />
-          </button>
-        </div>
+          </Button>
+        </Stack>
       ) : null}
     </Stack>
   );

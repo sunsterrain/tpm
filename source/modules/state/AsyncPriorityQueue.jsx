@@ -45,30 +45,30 @@ class value29 extends Error {
   }
 }
 let callback = (value28) =>
-  void 0 === globalThis.DOMException
+  globalThis.DOMException === undefined
     ? new value29(value28)
     : new DOMException(value28);
 let callback2 = (signal) => {
   let value28 =
-    void 0 === signal.reason
+    signal.reason === undefined
       ? callback("This operation was aborted.")
       : signal.reason;
   return value28 instanceof Error ? value28 : callback(value28);
 };
 var callback3 = function (value28, callback4, value30, value31) {
-  if ("a" === value30 && !value31)
+  if (value30 === "a" && !value31)
     throw TypeError("Private accessor was defined without a getter");
   if (
-    "function" == typeof callback4
+    typeof callback4 == "function"
       ? value28 !== callback4 || !value31
       : !callback4.has(value28)
   )
     throw TypeError(
       "Cannot read private member from an object whose class did not declare it",
     );
-  return "m" === value30
+  return value30 === "m"
     ? value31
-    : "a" === value30
+    : value30 === "a"
       ? value31.call(value28)
       : value31
         ? value31.value
@@ -113,7 +113,7 @@ let value32 = class {
   }
   dequeue() {
     let first = callback3(this, value, "f").shift();
-    return null == first ? void 0 : first.run;
+    return first == null ? undefined : first.run;
   }
   filter(value28) {
     return callback3(this, value, "f")
@@ -125,18 +125,18 @@ let value32 = class {
   }
 };
 var callback5 = function (value28, callback4, value30, value31, value33) {
-  if ("m" === value31) throw TypeError("Private method is not writable");
-  if ("a" === value31 && !value33)
+  if (value31 === "m") throw TypeError("Private method is not writable");
+  if (value31 === "a" && !value33)
     throw TypeError("Private accessor was defined without a setter");
   if (
-    "function" == typeof callback4
+    typeof callback4 == "function"
       ? value28 !== callback4 || !value33
       : !callback4.has(value28)
   )
     throw TypeError(
       "Cannot write private member to an object whose class did not declare it",
     );
-  "a" === value31
+  value31 === "a"
     ? value33.call(value28, value30)
     : value33
       ? (value33.value = value30)
@@ -144,19 +144,19 @@ var callback5 = function (value28, callback4, value30, value31, value33) {
   return value30;
 };
 var callback6 = function (value28, callback4, value30, value31) {
-  if ("a" === value30 && !value31)
+  if (value30 === "a" && !value31)
     throw TypeError("Private accessor was defined without a getter");
   if (
-    "function" == typeof callback4
+    typeof callback4 == "function"
       ? value28 !== callback4 || !value31
       : !callback4.has(value28)
   )
     throw TypeError(
       "Cannot read private member from an object whose class did not declare it",
     );
-  return "m" === value30
+  return value30 === "m"
     ? value31
-    : "a" === value30
+    : value30 === "a"
       ? value31.call(value28)
       : value31
         ? value31.value
@@ -168,55 +168,54 @@ class AsyncPriorityQueue extends Eventemitter3.default {
     var intervalCap, _, interval, value30;
     super();
     value2.add(this);
-    value3.set(this, void 0);
-    value4.set(this, void 0);
+    value3.set(this, undefined);
+    value4.set(this, undefined);
     value5.set(this, 0);
-    value6.set(this, void 0);
-    value7.set(this, void 0);
+    value6.set(this, undefined);
+    value7.set(this, undefined);
     value8.set(this, 0);
-    value9.set(this, void 0);
-    value10.set(this, void 0);
-    value11.set(this, void 0);
-    value12.set(this, void 0);
+    value9.set(this, undefined);
+    value10.set(this, undefined);
+    value11.set(this, undefined);
+    value12.set(this, undefined);
     value13.set(this, 0);
-    value14.set(this, void 0);
-    value15.set(this, void 0);
-    value16.set(this, void 0);
+    value14.set(this, undefined);
+    value15.set(this, undefined);
+    value16.set(this, undefined);
     Object.defineProperty(this, "timeout", {
       enumerable: true,
       configurable: true,
       writable: true,
-      value: void 0,
+      value: undefined,
     });
     if (
       !(
-        "number" ==
-          typeof (value28 = {
-            carryoverConcurrencyCount: false,
-            intervalCap: 1 / 0,
-            interval: 0,
-            concurrency: 1 / 0,
-            autoStart: true,
-            queueClass: value32,
-            ...value28,
-          }).intervalCap && value28.intervalCap >= 1
+        typeof (value28 = {
+          carryoverConcurrencyCount: false,
+          intervalCap: 1 / 0,
+          interval: 0,
+          concurrency: 1 / 0,
+          autoStart: true,
+          queueClass: value32,
+          ...value28,
+        }).intervalCap == "number" && value28.intervalCap >= 1
       )
     )
       throw TypeError(
-        `Expected \`intervalCap\` to be a number from 1 and up, got \`${null != (_ = null == (intervalCap = value28.intervalCap) ? void 0 : intervalCap.toString()) ? _ : ""}\` (${typeof value28.intervalCap})`,
+        `Expected \`intervalCap\` to be a number from 1 and up, got \`${(_ = (intervalCap = value28.intervalCap) == null ? undefined : intervalCap.toString()) != null ? _ : ""}\` (${typeof value28.intervalCap})`,
       );
     if (
-      void 0 === value28.interval ||
+      value28.interval === undefined ||
       !(Number.isFinite(value28.interval) && value28.interval >= 0)
     )
       throw TypeError(
-        `Expected \`interval\` to be a finite number >= 0, got \`${null != (value30 = null == (interval = value28.interval) ? void 0 : interval.toString()) ? value30 : ""}\` (${typeof value28.interval})`,
+        `Expected \`interval\` to be a finite number >= 0, got \`${(value30 = (interval = value28.interval) == null ? undefined : interval.toString()) != null ? value30 : ""}\` (${typeof value28.interval})`,
       );
     callback5(this, value3, value28.carryoverConcurrencyCount, "f");
     callback5(
       this,
       value4,
-      1 / 0 === value28.intervalCap || 0 === value28.interval,
+      1 / 0 === value28.intervalCap || value28.interval === 0,
       "f",
     );
     callback5(this, value6, value28.intervalCap, "f");
@@ -225,14 +224,14 @@ class AsyncPriorityQueue extends Eventemitter3.default {
     callback5(this, value12, value28.queueClass, "f");
     this.concurrency = value28.concurrency;
     this.timeout = value28.timeout;
-    callback5(this, value16, true === value28.throwOnTimeout, "f");
-    callback5(this, value15, false === value28.autoStart, "f");
+    callback5(this, value16, value28.throwOnTimeout === true, "f");
+    callback5(this, value15, value28.autoStart === false, "f");
   }
   get concurrency() {
     return callback6(this, value14, "f");
   }
   set concurrency(number) {
-    if (!("number" == typeof number && number >= 1))
+    if (!(typeof number == "number" && number >= 1))
       throw TypeError(
         `Expected \`concurrency\` to be a number from 1 and up, got \`${number}\` (${typeof number})`,
       );
@@ -269,7 +268,7 @@ class AsyncPriorityQueue extends Eventemitter3.default {
         );
         try {
           let value30, value31;
-          if (null == (signal2 = value28.signal) ? void 0 : signal2.aborted)
+          if ((signal2 = value28.signal) == null ? undefined : signal2.aborted)
             throw new value35("The task was aborted.");
           let value33 = callback4({
             signal: value28.signal,
@@ -278,7 +277,7 @@ class AsyncPriorityQueue extends Eventemitter3.default {
             promise = Promise.resolve(value33);
             number = value28.timeout;
             (value31 = new Promise((resolve2, reject2) => {
-              if ("number" != typeof number || 1 !== Math.sign(number))
+              if (typeof number != "number" || Math.sign(number) !== 1)
                 throw TypeError(
                   `Expected \`milliseconds\` to be a positive number, got \`${number}\``,
                 );
@@ -299,12 +298,12 @@ class AsyncPriorityQueue extends Eventemitter3.default {
                 });
               }
               value30 = options.customTimers.setTimeout.call(
-                void 0,
+                undefined,
                 () => {
                   let value272 = new value27(
                     `Promise timed out after ${number} milliseconds`,
                   );
-                  "function" == typeof promise.cancel && promise.cancel();
+                  typeof promise.cancel == "function" && promise.cancel();
                   reject2(value272);
                 },
                 number,
@@ -315,12 +314,12 @@ class AsyncPriorityQueue extends Eventemitter3.default {
                 } catch (error) {
                   reject2(error);
                 } finally {
-                  options.customTimers.clearTimeout.call(void 0, value30);
+                  options.customTimers.clearTimeout.call(undefined, value30);
                 }
               })();
             })).clear = () => {
               clearTimeout(value30);
-              value30 = void 0;
+              value30 = undefined;
             };
             value33 = value31;
           }
@@ -362,7 +361,7 @@ class AsyncPriorityQueue extends Eventemitter3.default {
     callback5(this, value11, new (callback6(this, value12, "f"))(), "f");
   }
   async onEmpty() {
-    0 !== callback6(this, value11, "f").size &&
+    callback6(this, value11, "f").size !== 0 &&
       (await callback6(this, value2, "m", value26).call(this, "empty"));
   }
   async onSizeLessThan(value28) {
@@ -374,8 +373,8 @@ class AsyncPriorityQueue extends Eventemitter3.default {
       ));
   }
   async onIdle() {
-    (0 !== callback6(this, value13, "f") ||
-      0 !== callback6(this, value11, "f").size) &&
+    (callback6(this, value13, "f") !== 0 ||
+      callback6(this, value11, "f").size !== 0) &&
       (await callback6(this, value2, "m", value26).call(this, "idle"));
   }
   get size() {
@@ -429,14 +428,14 @@ value18 = function () {
 value19 = function () {
   callback6(this, value2, "m", value23).call(this);
   callback6(this, value2, "m", value22).call(this);
-  callback5(this, value10, void 0, "f");
+  callback5(this, value10, undefined, "f");
 };
 value20 = function () {
   let now = Date.now();
-  if (void 0 === callback6(this, value9, "f")) {
+  if (callback6(this, value9, "f") === undefined) {
     let amount = callback6(this, value8, "f") - now;
     if (!(amount < 0)) {
-      void 0 === callback6(this, value10, "f") &&
+      callback6(this, value10, "f") === undefined &&
         callback5(
           this,
           value10,
@@ -457,11 +456,11 @@ value20 = function () {
   return false;
 };
 value21 = function () {
-  if (0 === callback6(this, value11, "f").size) {
+  if (callback6(this, value11, "f").size === 0) {
     callback6(this, value9, "f") && clearInterval(callback6(this, value9, "f"));
-    callback5(this, value9, void 0, "f");
+    callback5(this, value9, undefined, "f");
     this.emit("empty");
-    0 === callback6(this, value13, "f") && this.emit("idle");
+    callback6(this, value13, "f") === 0 && this.emit("idle");
     return false;
   }
   if (!callback6(this, value15, "f")) {
@@ -484,7 +483,9 @@ value21 = function () {
 };
 value22 = function () {
   if (
-    !(callback6(this, value4, "f") || void 0 !== callback6(this, value9, "f"))
+    !(
+      callback6(this, value4, "f") || callback6(this, value9, "f") !== undefined
+    )
   ) {
     callback5(
       this,
@@ -502,12 +503,12 @@ value22 = function () {
 };
 value23 = function () {
   if (
-    0 === callback6(this, value5, "f") &&
-    0 === callback6(this, value13, "f") &&
+    callback6(this, value5, "f") === 0 &&
+    callback6(this, value13, "f") === 0 &&
     callback6(this, value9, "f")
   ) {
     clearInterval(callback6(this, value9, "f"));
-    callback5(this, value9, void 0, "f");
+    callback5(this, value9, undefined, "f");
   }
   callback5(
     this,

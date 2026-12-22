@@ -50,8 +50,11 @@ import { TestimonialsCarousel } from "./TestimonialsCarousel.jsx";
 import { MarketingFooter } from "./MarketingFooter.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
+import { Button } from "../components/ui/Button.jsx";
 import { GradientDot } from "../components/common/GradientDot.jsx";
 import { BottomBannerImage } from "../components/common/BottomBannerImage.jsx";
+import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 export function LandingPage({
   open,
   setOpen,
@@ -79,16 +82,19 @@ export function LandingPage({
         <h2 className="mx-auto text-center text-5xl sm:text-6xl font-semibold">
           {title2}
         </h2>
-        <div
-          className={joinClassNames(
-            className,
-            "grid grid-cols-1 @[1000px]:grid-cols-2 gap-8 w-full",
-          )}
+        <Stack
+          layout="grid"
+          gap="8"
+          fullWidth
+          columnsAt1000="2"
+          columns="1"
+          className={joinClassNames(className)}
         >
-          <div
+          <Stack
+            layout="column"
+            gapY="2"
             className={joinClassNames(
               showImageFirst ? "sm:order-2" : "sm:order-1",
-              "flex flex-col gap-y-2",
             )}
           >
             {items.map((item, index) => (
@@ -168,7 +174,7 @@ export function LandingPage({
                 )}
               </Stack>
             ))}
-          </div>
+          </Stack>
           <div
             className={joinClassNames(
               showImageFirst ? "sm:order-1" : "sm:order-2",
@@ -206,7 +212,7 @@ export function LandingPage({
               </div>
             ))}
           </div>
-        </div>
+        </Stack>
         <Stack layout="row" align="center" justify="center" mx="auto" fullWidth>
           <ThemedButton
             data-element-id="landing-buy-license-button"
@@ -261,22 +267,26 @@ export function LandingPage({
         >
           <ul className="mx-auto w-[1600px] @[970px]:max-w-[950px] columns-6 @[970px]:columns-3 cursor-default">
             {featureGroups.map((featureGroup, index) => (
-              <li
+              <Stack
+                as="li"
+                layout="row"
+                align="start"
+                mb="1"
                 className={joinClassNames(
+                  "text-slate-100 transition-all",
                   featureGroup?.type === "group"
                     ? "text-base font-semibold"
                     : "text-sm",
                   featureGroup?.type === "group"
-                    ? 0 === index
+                    ? index === 0
                       ? ""
                       : "mt-5"
                     : "",
-                  "text-slate-100 transition-all  flex items-start mb-1",
                 )}
                 key={index}
               >
                 {i18n._(featureGroup.name)}
-              </li>
+              </Stack>
             ))}
           </ul>
         </Stack>
@@ -383,12 +393,11 @@ export function LandingPage({
                   <Trans id="ppDL3t" />
                 </p>
               </Stack>
-              <Stack
+              <ResponsiveGrid
+                columns={1}
+                gap={2}
                 mx="auto"
                 className="max-w-sm"
-                gap="2"
-                layout="grid"
-                columns="1"
                 align="center"
                 justify="center"
               >
@@ -405,7 +414,7 @@ export function LandingPage({
                   <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
                 </ThemedButton>
                 {showTryFreeButton ? (
-                  <button
+                  <Button
                     data-element-id="landing-try-free-button"
                     style={{
                       color: "#000",
@@ -415,19 +424,28 @@ export function LandingPage({
                       onTryNow();
                     }}
                     theme="transparent"
-                    className="text-black/80 hover:text-black hover:bg-slate-200 focus-visible:outline-slate-900 antialiased justify-center items-center gap-1.5 inline-flex text-center text-sm sm:text-base font-semibold leading-normal disabled:text-neutral-400 disabled:bg-gray-200 focus-visible:outline-offset-2 transition-colors h-10 px-4 rounded-xl"
+                    rounded="xl"
+                    weight="semibold"
+                    layout="inlineCenter"
+                    gap="1.5"
+                    transition="colors"
+                    scale="sm"
+                    padding="wide"
+                    align="center"
+                    antialiased
+                    outlineOffset
+                    className="text-black/80 hover:text-black hover:bg-slate-200 focus-visible:outline-slate-900 sm:text-base leading-normal disabled:text-neutral-400 disabled:bg-gray-200 h-10"
                   >
                     <Trans id="XjMylT" />
-                  </button>
+                  </Button>
                 ) : null}
-              </Stack>
+              </ResponsiveGrid>
               <Stack
-                layout="row"
+                layout="column"
                 align="center"
                 justify="center"
-                mx="auto"
                 gap="2"
-                className="flex-col"
+                mx="auto"
                 responsiveRow
               >
                 <div className="w-[200px] aspect-[628/143]">
@@ -495,10 +513,11 @@ export function LandingPage({
             <Trans id="qjExl5" />
           </Text>
         </Stack>
-        <Stack
-          layout="grid"
-          columns="2"
-          columnsAt540="5"
+        <ResponsiveGrid
+          columns={{
+            base: 2,
+            "@540": 5,
+          }}
           align="center"
           justify="center"
           mx="auto"
@@ -520,7 +539,7 @@ export function LandingPage({
               </div>
             </Stack>
           ))}
-        </Stack>
+        </ResponsiveGrid>
         <ThemedButton
           data-element-id="landing-buy-license-button"
           data-element-key="trusted-organizations"
@@ -943,15 +962,14 @@ export function LandingPage({
           align="center"
           justify="center"
         >
-          <Stack
+          <ResponsiveGrid
             as="ul"
-            mx="auto"
-            fitWidth
-            className="sm:mx-0 sm:w-full"
-            layout="grid"
-            columns="2"
-            columnsMd="4"
-            gap="4"
+            columns={{
+              base: 2,
+              md: 4,
+            }}
+            gap={4}
+            className="mx-auto w-fit sm:mx-0 sm:w-full"
           >
             {[
               {
@@ -1011,7 +1029,7 @@ export function LandingPage({
                 </Text>
               </Stack>
             ))}
-          </Stack>
+          </ResponsiveGrid>
         </Stack>
         <WebSearchDemo />
         <ThemedButton
@@ -1036,7 +1054,16 @@ export function LandingPage({
         space="10"
         className="max-w-6xl"
       >
-        <Stack layout="grid" columns="1" columnsAt860="2" gap="10" gapSm="16">
+        <ResponsiveGrid
+          columns={{
+            base: 1,
+            "@860": 2,
+          }}
+          gap={{
+            base: 10,
+            sm: 16,
+          }}
+        >
           <Stack gap="4" layout="column">
             <Stack
               fitWidth
@@ -1114,7 +1141,7 @@ export function LandingPage({
               </Stack>
             ))}
           </Stack>
-        </Stack>
+        </ResponsiveGrid>
         <ThemedButton
           data-element-id="landing-buy-license-button"
           data-element-key="security"
@@ -1155,14 +1182,17 @@ export function LandingPage({
             <GradientDot />
             <Trans id="VUZDlr" />
           </Stack>
-          <Stack
-            layout="grid"
-            columns="1"
-            columnsMd="2"
+          <ResponsiveGrid
+            columns={{
+              base: 1,
+              md: 2,
+            }}
+            gap={{
+              base: 5,
+              md: 10,
+            }}
             align="center"
             justify="between"
-            gap="5"
-            gapMd="10"
           >
             <Stack space="2">
               <h2 className="text-5xl sm:text-6xl font-semibold">
@@ -1173,7 +1203,7 @@ export function LandingPage({
               </Text>
             </Stack>
             <IncludeDarkModeView size="small" />
-          </Stack>
+          </ResponsiveGrid>
         </Stack>
         <TestimonialsCarousel />
         <ThemedButton
@@ -1219,7 +1249,7 @@ export function LandingPage({
           >
             <div className="fixed inset-0 bg-black bg-opacity-60 transition-opacity" />
           </TransitionChild>
-          <div className="@container antialiased fixed inset-0">
+          <ContainerBox className="antialiased fixed inset-0">
             <Stack
               className="text-slate-900"
               layout="row"
@@ -1263,7 +1293,7 @@ export function LandingPage({
                 </Root>
               </TransitionChild>
             </Stack>
-          </div>
+          </ContainerBox>
         </Dialog>
       </Transition>
     </ReactJsxRuntime.Fragment>

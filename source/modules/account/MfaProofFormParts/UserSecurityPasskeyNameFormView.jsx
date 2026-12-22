@@ -62,26 +62,27 @@ export function UserSecurityPasskeyNameFormView({
         maxLength={PASSKEY_NAME_MAX_LENGTH}
         autoComplete="off"
         aria-describedby={error ? `${value3} ${value4}` : value3}
-        aria-invalid={!!error || void 0}
+        aria-invalid={!!error || undefined}
         className="bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-400 px-4 focus:ring-blue-600 focus:ring-2 grow border-none rounded-xl h-11 w-full text-base"
         value={value}
         readOnly={loading}
         onChange={(event) => setValue(event.target.value)}
       />
       {error ? (
-        <div
+        <Stack
           id={value4}
           role="alert"
-          className={joinClassNames(
-            ERROR_NOTICE_CLASS,
-            "mt-2 flex items-start gap-2",
-          )}
+          layout="row"
+          align="start"
+          gap="2"
+          mt="2"
+          className={joinClassNames(ERROR_NOTICE_CLASS)}
         >
           <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
           <Stack minZero grow>
             {error}
           </Stack>
-        </div>
+        </Stack>
       ) : null}
       <Stack
         mt="2"

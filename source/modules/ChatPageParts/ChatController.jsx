@@ -123,7 +123,7 @@ export function createChatController() {
       this._multiResponseLoadingStates.add(responseID);
       let callback = () => {
           this._multiResponseLoadingStates.delete(responseID);
-          0 === this._multiResponseLoadingStates.size && this.setLoading(false);
+          this._multiResponseLoadingStates.size === 0 && this.setLoading(false);
         },
         callback2 = (value, callback3) => {
           this.saveMessages((items) =>
@@ -142,7 +142,7 @@ export function createChatController() {
         callback4 = (value) => {
           callback2(value, (value2) => {
             let value3 = value2.messages.findLastIndex(
-                (message) => "user" === message.role || "tool" === message.role,
+                (message) => message.role === "user" || message.role === "tool",
               ),
               sliced = value2.messages.slice(0, value3 + 1);
             return {
@@ -160,7 +160,7 @@ export function createChatController() {
       generator.on("started", () => {
         callback2(responseID, (value) => ({
           ...value,
-          error: void 0,
+          error: undefined,
         }));
       });
       generator.on("tokenUsed", (value) => {
@@ -208,7 +208,7 @@ export function createChatController() {
           (_activeResponseGenerator) =>
             _activeResponseGenerator.getID() !== value.getID(),
         );
-        0 === this._activeResponseGenerators.length &&
+        this._activeResponseGenerators.length === 0 &&
           this._clearSavedControllerState();
       }
     };
@@ -301,11 +301,11 @@ export function createChatController() {
       });
     clearContext = async () => {
       this.saveMessages((items) =>
-        0 === items.length
+        items.length === 0
           ? items
           : [
               ...items.map((item) =>
-                "system" === item.role || "training-message" === item.type
+                item.role === "system" || item.type === "training-message"
                   ? item
                   : {
                       ...item,
@@ -316,7 +316,7 @@ export function createChatController() {
       );
     };
     excludeMessagesFromContext = async ({ messageUUIDs, exclude = true }) => {
-      if (Array.isArray(messageUUIDs) && 0 !== messageUUIDs.length)
+      if (Array.isArray(messageUUIDs) && messageUUIDs.length !== 0)
         return await this.saveMessages((value) => {
           let structuredCloneResult = structuredClone(value),
             items = listMessageEntries({
@@ -339,7 +339,7 @@ export function createChatController() {
         this._chatID,
         ({ messages = [] }) => ({
           messages:
-            "function" == typeof callback ? callback(messages) : callback,
+            typeof callback == "function" ? callback(messages) : callback,
           updatedAt: new Date(),
           syncedAt: null,
         }),
@@ -351,7 +351,7 @@ export function createChatController() {
         ? await this.deleteMessagesByUUIDs([value])
         : void console.error("deleteMessageByUUID: messageUUID is required");
     deleteMessagesByUUIDs = async (value) =>
-      value && Array.isArray(value) && 0 !== value.length
+      value && Array.isArray(value) && value.length !== 0
         ? await this._saveChatData(this._chatID, (value2) => {
             let structuredCloneResult = structuredClone(value2),
               items = listMessageEntries(structuredCloneResult),
@@ -359,19 +359,19 @@ export function createChatController() {
               filtered = items.filter(
                 (item) => item.message.uuid && set.has(item.message.uuid),
               );
-            if (0 === filtered.length) return value2;
+            if (filtered.length === 0) return value2;
             let set2 = new Set(),
               set3 = new Set();
             filtered.forEach((item) => {
               let message = item.message;
               set2.add(message.uuid);
               message._markedForDeletion = true;
-              if ("clear-context" === message.type) {
+              if (message.type === "clear-context") {
                 let parentArray = item.parentArray,
                   index = parentArray.findIndex((item2) => item2 === message);
                 for (
                   let index2 = index - 1;
-                  index2 >= 0 && "clear-context" !== parentArray[index2].type;
+                  index2 >= 0 && parentArray[index2].type !== "clear-context";
                   index2--
                 ) {
                   parentArray[index2] = {
@@ -389,7 +389,7 @@ export function createChatController() {
               items.forEach((item) => {
                 let message = item.message;
                 if (
-                  "tool" === message.role &&
+                  message.role === "tool" &&
                   message.tool_call_id &&
                   set3.has(message.tool_call_id)
                 ) {
@@ -452,7 +452,7 @@ export function createChatController() {
               );
             if (!found) return value;
             let message = found.message;
-            if ("tm_multi_responses" !== message.type) {
+            if (message.type !== "tm_multi_responses") {
               console.error(
                 `deleteResponseItem: message ${messageUUID} is not a multi-response message`,
               );
@@ -474,7 +474,7 @@ export function createChatController() {
               responseID === message.primaryResponseID
                 ? null
                 : message.primaryResponseID;
-            let matches = 0 === message.responses.length;
+            let matches = message.responses.length === 0;
             matches &&
               found.parentArray.splice(
                 found.parentArray.findIndex(
@@ -571,7 +571,7 @@ export function createChatController() {
                 toPlainChatMessages(messages)
                   .map((item) =>
                     [
-                      "user" === item.role ? "User: " : "Assistant: ",
+                      item.role === "user" ? "User: " : "Assistant: ",
                       getMessageText(item.content).trim(),
                     ].join(""),
                   )

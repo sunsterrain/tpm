@@ -10,7 +10,7 @@ export function SkillsSourceLinkView({ sourceURL, className = "" }) {
       !((url) => {
         try {
           let protocol = new URL(url).protocol;
-          return "http:" === protocol || "https:" === protocol;
+          return protocol === "http:" || protocol === "https:";
         } catch (error) {
           return false;
         }

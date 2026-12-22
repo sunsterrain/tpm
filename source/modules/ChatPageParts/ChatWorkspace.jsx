@@ -101,7 +101,6 @@ import { MobileAppTipDismissButtonView } from "./MobileAppTipDismissButtonView.j
 import { CloudUserIDHasSentFirstMessageView } from "./CloudUserIDHasSentFirstMessageView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import "../components/common/PrimaryButtonLarge.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import "../components/ui/TextLink.jsx";
 import "./ChatWorkspaceHandlers/chatWorkspaceHandler.jsx";
@@ -263,12 +262,12 @@ export function ChatWorkspace({ fatalError = false }) {
       });
     return (
       <Stack
-        layout="row"
+        layout="column"
         align="center"
         justify="center"
-        padding="4"
-        className="min-h-screen bg-[#f2edeb] flex-col"
         gap="2"
+        padding="4"
+        className="min-h-screen bg-[#f2edeb]"
       >
         {hostConfig.externalAuthConfig?.type === "setapp" ? (
           <Stack layout="row" align="center" justify="center" gap="2">
@@ -335,7 +334,18 @@ export function ChatWorkspace({ fatalError = false }) {
           </Stack>
         </details>
         {hostConfig.externalAuthConfig?.type === "setapp" ? (
-          <SetappReloadButton />
+          <Stack
+            padding="4"
+            textAlign="center"
+            className="max-w-lg"
+            mx="auto"
+            space="2"
+          >
+            <Stack textSize="xs" className="text-gray-500" my="4">
+              <Trans id="M1bUR8" />
+            </Stack>
+            <SetappReloadButton />
+          </Stack>
         ) : null}
       </Stack>
     );
@@ -343,12 +353,12 @@ export function ChatWorkspace({ fatalError = false }) {
   if (flag19)
     return (
       <Stack
-        layout="row"
+        layout="column"
         align="center"
         justify="center"
-        padding="6"
-        className="min-h-screen bg-gray-100 flex-col"
         gap="4"
+        padding="6"
+        className="min-h-screen bg-gray-100"
       >
         <Stack weight="medium" textAlign="center" className="text-gray-700">
           <Trans id="F7-g6U" />
@@ -362,10 +372,10 @@ export function ChatWorkspace({ fatalError = false }) {
               `width=${window.innerWidth},height=${window.innerHeight}`,
             );
           }}
+          variant="link"
           weight="medium"
-          align="center"
-          className="text-blue-500 hover:underline"
           scale="sm"
+          align="center"
         >
           <Trans id="EItKmT" />
         </Button>
@@ -374,10 +384,10 @@ export function ChatWorkspace({ fatalError = false }) {
           onClick={() => {
             window.open(window.location.href, "_blank");
           }}
+          variant="link"
           weight="medium"
-          align="center"
-          className="text-blue-500 hover:underline"
           scale="sm"
+          align="center"
         >
           <Trans id="3b_hU4" />
         </Button>
@@ -387,12 +397,12 @@ export function ChatWorkspace({ fatalError = false }) {
     let { protocol, hostname } = window.location;
     return (
       <Stack
-        layout="row"
+        layout="column"
         align="center"
         justify="center"
-        padding="6"
-        className="min-h-screen bg-gray-100 flex-col"
         gap="4"
+        padding="6"
+        className="min-h-screen bg-gray-100"
       >
         <Stack
           weight="medium"
@@ -456,7 +466,7 @@ export function ChatWorkspace({ fatalError = false }) {
     <ChatRuntimeContextProvider value={handleExportChatsResult.value37}>
       <InitialContextErrorDialogView
         findCharacterByID={findCharacterByID}
-        userCharactersLoaded={null !== value10}
+        userCharactersLoaded={value10 !== null}
         onInitialSystemMessageLoaded={setInitialChatSystemMessage}
         onNewChatRequested={
           handleNewChatRequestedResultResult.handleNewChatRequestedResult
@@ -816,12 +826,11 @@ export function ChatWorkspace({ fatalError = false }) {
         padding={false}
       >
         <Stack
-          layout="row"
-          fullWidth
+          layout="column"
           align="stretch"
           justify="center"
+          fullWidth
           responsiveRow
-          className="flex-col"
         >
           <div className="sm:w-1/2">
             <CloudLoginPrivacyLink />

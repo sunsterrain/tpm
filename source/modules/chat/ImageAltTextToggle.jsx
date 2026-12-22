@@ -4,6 +4,7 @@ import * as React from "react";
 import { ReactIconsPair } from "../icons/ReactIconsPair.jsx";
 import { IsHttpUrl } from "../state/IsHttpUrl.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
 function ImageAltTextToggle({ ...rest }) {
   let [flag, setFlag] = React.useState(false),
     imgRef = React.useRef(null),
@@ -17,19 +18,25 @@ function ImageAltTextToggle({ ...rest }) {
               {rest.alt}
             </span>
           ) : null}
-          <button
+          <Button
             data-element-id="image-alt-text-toggle-button"
             onClick={() => setFlag(!flag)}
-            className="bg-gray-500/50 text-white font-semibold text-xs px-2 py-1 rounded-md absolute start-2 bottom-2 hover:bg-gray-500 active:bg-gray-600 transition-colors z-20"
+            rounded="md"
+            weight="semibold"
+            transition="colors"
+            scale="xs"
+            padding="mini"
+            position="absolute"
+            className="bg-gray-500/50 text-white start-2 bottom-2 hover:bg-gray-500 active:bg-gray-600 z-20"
           >
             <Trans id="u2HO_d" />
-          </button>
+          </Button>
         </ReactJsxRuntime.Fragment>
       ) : null}
       {flag2 ? (
         <a
           data-element-id="image-open-link"
-          href={IsHttpUrl(rest.src) ? rest.src : void 0}
+          href={IsHttpUrl(rest.src) ? rest.src : undefined}
           target="_blank"
           rel="noopener noreferrer"
           className="px-4 py-8 my-4 text-xs text-gray-500 font-medium rounded-md bg-black/5 text-center flex items-center justify-center gap-1 flex-wrap hover:bg-black/10 active:bg-black/20 transition-colors cursor-pointer"

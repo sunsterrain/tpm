@@ -113,11 +113,16 @@ function MemoryDetailDialog({ memory, open, setOpen }) {
       wide={true}
     >
       <Stack layout="row" align="start" gap="3">
-        <div
-          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${option.className}`}
+        <Stack
+          layout="row"
+          align="center"
+          justify="center"
+          noShrink
+          rounded="xl"
+          className={`h-10 w-10 ${option.className}`}
         >
           <_Viewv className="h-5 w-5" aria-hidden="true" />
-        </div>
+        </Stack>
         <Stack minZero grow>
           <Text
             as="h3"
@@ -130,9 +135,17 @@ function MemoryDetailDialog({ memory, open, setOpen }) {
           </Text>
           <Stack mt="2" layout="wrap" align="center" gapX="2" gapY="1">
             {text ? (
-              <span className="max-w-full truncate rounded-md bg-slate-100 px-1.5 py-0.5 text-xs font-medium text-slate-600 dark:bg-white/10 dark:text-slate-300">
+              <Text
+                scale="xs"
+                weight="medium"
+                truncate
+                rounded="md"
+                px="1.5"
+                py="0.5"
+                className="max-w-full bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300"
+              >
                 {text}
-              </span>
+              </Text>
             ) : null}
             {value3 ? (
               <Text scale="xs" tone="soft">
@@ -147,13 +160,21 @@ function MemoryDetailDialog({ memory, open, setOpen }) {
           </Stack>
         </Stack>
       </Stack>
-      <div className="custom-scrollbar mt-4 max-h-[50vh] overflow-y-auto rounded-xl bg-slate-50 px-4 py-3 dark:bg-white/5">
+      <Stack
+        rounded="xl"
+        mt="4"
+        px="4"
+        py="3"
+        overflow="yAuto"
+        scrollbar
+        className="max-h-[50vh] bg-slate-50 dark:bg-white/5"
+      >
         {memory ? (
           <p className="whitespace-pre-line text-sm leading-relaxed text-slate-800 dark:text-slate-200">
             {memory.detail}
           </p>
         ) : null}
-      </div>
+      </Stack>
     </AppDialog>
   );
 }

@@ -1,8 +1,4 @@
-const options = {
-  exports: {},
-};
-const exports = options.exports;
-options.exports = [
+const CustomerSupportAgents = [
   {
     title: "Customer Email Responder",
     avatarURL:
@@ -174,5 +170,4 @@ options.exports = [
     categories: ["Customer Support"],
   },
 ];
-const CustomerSupportAgents = options.exports;
 export { CustomerSupportAgents as default };

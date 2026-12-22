@@ -1,8 +1,4 @@
-const options = {
-    exports: {},
-  },
-  exports = options.exports;
-options.exports = [
+const LanguageLearningAgents = [
   {
     id: "character-da07da71-248d-44d0-aea8-61d0970cf363",
     color: "#fff",
@@ -109,5 +105,4 @@ options.exports = [
     categories: ["Language Learning"],
   },
 ];
-const LanguageLearningAgents = options.exports;
 export { LanguageLearningAgents as default };

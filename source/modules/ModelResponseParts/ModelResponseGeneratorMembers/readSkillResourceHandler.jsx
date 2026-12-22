@@ -16,9 +16,9 @@ export async function readSkillResourceHandler({ callID, params }) {
   } catch (error2) {
     return callback("Invalid JSON arguments for read_skill_resource.");
   }
-  if ("string" != typeof text || 0 === text.length)
+  if (typeof text != "string" || text.length === 0)
     return callback("read_skill_resource requires a `skill` argument.");
-  if ("string" != typeof text2 || 0 === text2.length)
+  if (typeof text2 != "string" || text2.length === 0)
     return callback("read_skill_resource requires a `path` argument.");
   let value2 = this._advertisedSkillsByName?.get(text) || null;
   if (!value2)

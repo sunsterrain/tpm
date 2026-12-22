@@ -16,19 +16,19 @@ export function ModelView({ size, model = "gpt-3.5-turbo" }) {
             ? "bg-[#0d0d0d]"
             : "bg-[#5bc083]",
         "flex-shrink-0 text-white",
-        "rounded-medium" === size
+        size === "rounded-medium"
           ? "p-1 w-8 h-8 rounded-full"
-          : "extra-small" === size
+          : size === "extra-small"
             ? "p-0.5 w-4 h-4 rounded-full"
-            : "medium" === size
+            : size === "medium"
               ? " p-1 w-9 h-9 rounded-md"
-              : "small" === size
+              : size === "small"
                 ? " p-0.5 w-5 h-5 rounded-sm"
-                : "rounded-small" === size
+                : size === "rounded-small"
                   ? "p-1 w-7 h-7 rounded-full"
-                  : "size6" === size
+                  : size === "size6"
                     ? "w-6 h-6 rounded-full p-[3px]"
-                    : "size4" === size
+                    : size === "size4"
                       ? "w-4 h-4 rounded-full p-[2px]"
                       : " p-0.5 w-6 h-6 rounded-sm",
       )}

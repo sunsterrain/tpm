@@ -28,7 +28,7 @@ export function AgentSelector({
       allAgents[0],
     items = React.useMemo(
       () =>
-        "" === text
+        text === ""
           ? allAgents
           : allAgents.filter((allAgent) =>
               allAgent?.title?.toLowerCase().includes(text.toLowerCase()),
@@ -45,7 +45,7 @@ export function AgentSelector({
         }
       }}
       onClose={() => setText("")}
-      disabled={disabled || 0 === allAgents.length}
+      disabled={disabled || allAgents.length === 0}
     >
       <Stack
         data-element-id="agent-select"
@@ -62,7 +62,7 @@ export function AgentSelector({
         </div>
         <ComboboxButton
           data-element-id="agent-select-button"
-          disabled={disabled || 0 === allAgents.length}
+          disabled={disabled || allAgents.length === 0}
           className="absolute end-2 top-1/2 transform -translate-y-1/2 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500"
         >
           <Text srOnly>
@@ -72,11 +72,11 @@ export function AgentSelector({
         </ComboboxButton>
         <ComboboxInput
           data-element-id="agent-search-input"
-          disabled={disabled || 0 === allAgents.length}
+          disabled={disabled || allAgents.length === 0}
           displayValue={(value) => value?.title || ""}
           onChange={(event) => setText(event.target.value)}
           placeholder={
-            0 === allAgents.length
+            allAgents.length === 0
               ? i18n._({
                   id: "s97dY9",
                 })
@@ -87,7 +87,7 @@ export function AgentSelector({
           className={joinClassNames6(
             found?.id === "" ? "italic" : "",
             "flex-grow disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 border-none focus:ring-2 focus:ring-blue-600 bg-slate-100 dark:bg-white/15 rounded-xl ps-[45px] pe-2 text-slate-900 dark:text-white dark:placeholder:text-slate-400 placeholder:text-slate-600 font-normal leading-normal",
-            "small" === size ? "text-base sm:text-sm py-3" : "text-base py-2.5",
+            size === "small" ? "text-base sm:text-sm py-3" : "text-base py-2.5",
           )}
         />
       </Stack>
@@ -125,16 +125,19 @@ export function AgentSelector({
                       character={item}
                       size="size7"
                     />
-                    <span
+                    <Text
+                      tone="strong"
+                      truncate
+                      block
+                      antialiased
                       className={joinClassNames6(
-                        "" === item.id ? "italic" : "",
+                        item.id === "" ? "italic" : "",
                         selected ? "font-semibold" : "font-normal",
-                        "small" === size ? "text-base sm:text-sm" : "text-base",
-                        "block truncate antialiased text-slate-900 dark:text-white",
+                        size === "small" ? "text-base sm:text-sm" : "text-base",
                       )}
                     >
                       {item.title}
-                    </span>
+                    </Text>
                   </Stack>
                   {selected ? (
                     <span className="text-blue-600 dark:text-blue-500 absolute inset-y-0 end-0 flex items-center pe-2">
@@ -145,11 +148,15 @@ export function AgentSelector({
               )}
             </ComboboxOption>
           ))}
-          {0 === items.length && "" !== text && (
-            <div
+          {items.length === 0 && text !== "" && (
+            <Stack
+              padding="2"
+              textAlign="center"
+              antialiased
+              cursor="default"
               className={joinClassNames6(
-                "text-center antialiased cursor-default p-2 text-slate-600 dark:text-slate-400",
-                "small" === size ? "text-base sm:text-sm" : "text-base",
+                "text-slate-600 dark:text-slate-400",
+                size === "small" ? "text-base sm:text-sm" : "text-base",
               )}
             >
               <Trans
@@ -158,7 +165,7 @@ export function AgentSelector({
                   query: text,
                 }}
               />
-            </div>
+            </Stack>
           )}
         </Stack>
       </ComboboxOptions>

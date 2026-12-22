@@ -1,7 +1,7 @@
 import { AppDialog } from "../../Dialog.jsx";
 import { LicensePricing } from "../LicensePricing.jsx";
 import * as React from "react";
-import { Stack } from "../../components/ui/Stack.jsx";
+import { ContainerBox } from "../../components/ui/ContainerBox.jsx";
 import { LandingHero } from "../LandingHero.jsx";
 import { trackVercelEvent } from "../../Account.jsx";
 import { LandingPage } from "../LandingPage.jsx";
@@ -44,13 +44,7 @@ export function DescriptionIntroView({
 }) {
   let [isOpen, setIsOpen] = React.useState(false);
   return (
-    <Stack
-      position="relative"
-      antialiased
-      container
-      textAlign="center"
-      mx="auto"
-    >
+    <ContainerBox position="relative" antialiased textAlign="center" mx="auto">
       <LandingHero
         title={title2}
         description={description}
@@ -84,6 +78,6 @@ export function DescriptionIntroView({
         setOpen={setIsOpen}
         showAlreadyHasLicense={true}
       />
-    </Stack>
+    </ContainerBox>
   );
 }

@@ -12,7 +12,7 @@ function McpToolsList({
   onChange,
 }) {
   let [state, setState] = React.useState(new Set());
-  if (!tools || 0 === tools.length) return null;
+  if (!tools || tools.length === 0) return null;
   let length = tools.length;
   return (
     <div>
@@ -95,13 +95,16 @@ function McpToolsList({
                   <Stack mt="1">
                     {tool.description.length > 100 && !value ? (
                       <Stack position="relative">
-                        <p
+                        <Text
+                          as="p"
+                          tone="body"
+                          scale="xs"
                           className={joinClassNames(
-                            "text-xs text-slate-600 dark:text-slate-400 line-clamp-2 break-words whitespace-normal",
+                            "line-clamp-2 break-words whitespace-normal",
                           )}
                         >
                           {tool.description}
-                        </p>
+                        </Text>
                         <button
                           data-element-id="mcp-tools-item-show-more-button"
                           onClick={() => {
@@ -118,14 +121,17 @@ function McpToolsList({
                       </Stack>
                     ) : (
                       <ReactJsxRuntime.Fragment>
-                        <p
+                        <Text
+                          as="p"
+                          tone="body"
+                          scale="xs"
                           className={joinClassNames(
-                            "text-xs text-slate-600 dark:text-slate-400 break-words whitespace-pre-wrap",
+                            "break-words whitespace-pre-wrap",
                             !value && "line-clamp-2",
                           )}
                         >
                           {tool.description}
-                        </p>
+                        </Text>
                         {tool.description.length > 100 && value && (
                           <button
                             data-element-id="mcp-tools-item-show-less-button"

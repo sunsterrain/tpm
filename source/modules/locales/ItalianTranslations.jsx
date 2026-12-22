@@ -1,14 +1,9 @@
 import catalogData from "../catalogs/ItalianTranslations.json";
-const options = {
-  exports: {},
-};
-const exports = options.exports;
-options.exports = {
+const ItalianTranslations = {
   messages: catalogData,
 };
-const ItalianTranslations = options.exports;
 const ItalianTranslationsApi = {
-  ...options.exports,
+  ...ItalianTranslations,
   default: ItalianTranslations,
 };
 export { ItalianTranslationsApi };

@@ -13,20 +13,20 @@ export const PageFooterLinkView = ({
     if (link2?.startsWith("/"))
       return {
         ...item,
-        newTab: item.newTab || !1,
+        newTab: item.newTab || false,
       };
-    let isMissing = !0;
+    let flag = true;
     try {
       if (link2) {
         let uRL = new URL(link2);
-        isMissing = "typingmind.com" !== uRL.hostname;
+        flag = uRL.hostname !== "typingmind.com";
       }
     } catch (error) {
-      isMissing = !0;
+      flag = true;
     }
     return {
       ...item,
-      newTab: item.newTab || isMissing,
+      newTab: item.newTab || flag,
     };
   });
   return (
@@ -52,7 +52,7 @@ export const PageFooterLinkView = ({
                   ? localizeHref(item2.link) + "/?ref=typingmind"
                   : localizeHref(item2.link)
               }
-              onClick={"/" === item2.link ? rememberPageLocale : void 0}
+              onClick={item2.link === "/" ? rememberPageLocale : undefined}
             >
               {(({ i18n: i18n2, item }) => {
                 let footerNameMsg = item.footerName

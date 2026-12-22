@@ -1,14 +1,9 @@
 import catalogData from "../catalogs/UkrainianTranslations.json";
-const options = {
-  exports: {},
-};
-const exports = options.exports;
-options.exports = {
+const UkrainianTranslations = {
   messages: catalogData,
 };
-const UkrainianTranslations = options.exports;
 const UkrainianTranslationsApi = {
-  ...options.exports,
+  ...UkrainianTranslations,
   default: UkrainianTranslations,
 };
 export { UkrainianTranslationsApi };

@@ -3,15 +3,15 @@ let PublicNetworkAddressValidationApi;
 let options = {};
 SharedEnvironmentApiImport;
 let callback = ([value, value2, value3]) =>
-    0 === value ||
-    10 === value ||
-    127 === value ||
-    (100 === value && value2 >= 64 && value2 <= 127) ||
-    (169 === value && 254 === value2) ||
-    (172 === value && value2 >= 16 && value2 <= 31) ||
-    (192 === value && 0 === value2 && (0 === value3 || 2 === value3)) ||
-    (192 === value && 168 === value2) ||
-    (198 === value && (18 === value2 || 19 === value2)) ||
+    value === 0 ||
+    value === 10 ||
+    value === 127 ||
+    (value === 100 && value2 >= 64 && value2 <= 127) ||
+    (value === 169 && value2 === 254) ||
+    (value === 172 && value2 >= 16 && value2 <= 31) ||
+    (value === 192 && value2 === 0 && (value3 === 0 || value3 === 2)) ||
+    (value === 192 && value2 === 168) ||
+    (value === 198 && (value2 === 18 || value2 === 19)) ||
     value >= 224,
   callback2 = (value, items) =>
     items.every((item, index) => value[index] === item),
@@ -51,16 +51,16 @@ let callback = ([value, value2, value3]) =>
             if (parts.length > 2) return null;
             let items4 = parts[0] ? parts[0].split(":") : [],
               items5 =
-                2 === parts.length && parts[1] ? parts[1].split(":") : [],
+                parts.length === 2 && parts[1] ? parts[1].split(":") : [],
               items6 =
-                2 === parts.length
+                parts.length === 2
                   ? [
                       ...items4,
                       ...Array(8 - items4.length - items5.length).fill("0"),
                       ...items5,
                     ]
                   : items4;
-            if (8 !== items6.length) return null;
+            if (items6.length !== 8) return null;
             let items7 = [];
             for (let item of items6) {
               let int = parseInt(item, 16);
@@ -77,20 +77,20 @@ let callback = ([value, value2, value3]) =>
           return value9
             ? callback(value9)
             : !!(
-                (value3.slice(0, 10).every((item) => 0 === item) &&
-                  0 === value3[10] &&
-                  0 === value3[11]) ||
+                (value3.slice(0, 10).every((item) => item === 0) &&
+                  value3[10] === 0 &&
+                  value3[11] === 0) ||
                 callback2(value3, [0, 100, 255, 155, 0, 1])
               ) ||
                 (254 & value3[0]) == 252 ||
-                (254 === value3[0] && (192 & value3[1]) == 128) ||
-                (254 === value3[0] && (192 & value3[1]) == 192) ||
-                (32 === value3[0] && 2 === value3[1]) ||
-                (32 === value3[0] &&
-                  1 === value3[1] &&
-                  0 === value3[2] &&
-                  0 === value3[3]) ||
-                255 === value3[0];
+                (value3[0] === 254 && (192 & value3[1]) == 128) ||
+                (value3[0] === 254 && (192 & value3[1]) == 192) ||
+                (value3[0] === 32 && value3[1] === 2) ||
+                (value3[0] === 32 &&
+                  value3[1] === 1 &&
+                  value3[2] === 0 &&
+                  value3[3] === 0) ||
+                value3[0] === 255;
         })(address),
       )
       ? items

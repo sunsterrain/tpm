@@ -34,7 +34,7 @@ import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { MenuRowButton } from "../components/common/MenuRowButton.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function ModelList({
   allModels,
   onToggleModelInstalled,
@@ -129,7 +129,7 @@ export function ModelList({
                   .sort((left, right) =>
                     (left.title || "").localeCompare(
                       right.title || "",
-                      void 0,
+                      undefined,
                       {
                         numeric: true,
                         sensitivity: "base",
@@ -222,33 +222,51 @@ export function ModelList({
                       className="rounded-xl bg-white shadow-lg p-2 ring-1 ring-slate-200 focus:outline-none absolute end-0 z-20 mt-1 dark:ring-white/[15%] dark:bg-[--main-dark-popup-color]"
                     >
                       <MenuItem>
-                        <MenuRowButton
+                        <Button
                           data-element-id="models-list-reorder-menu-item"
                           onClick={() => {
                             setFlag(true);
                             setValue("");
                           }}
+                          variant="menu"
+                          mutedWhenDisabled
+                          rounded="lg"
+                          layout="rowStart"
+                          gap="2"
+                          fullWidth
+                          scale="base"
+                          padding="md"
+                          className="disabled:hover:bg-transparent"
                         >
                           <SortDescendingIcon className="w-5 h-5" />
                           <Text nowrap>
                             <Trans id="toJdZA" />
                           </Text>
-                        </MenuRowButton>
+                        </Button>
                       </MenuItem>
                       <MenuItem>
-                        <MenuRowButton
+                        <Button
                           data-element-id="models-list-bulk-select-menu-item"
                           onClick={() => {
                             setFlag2(true);
                             setState(new Set());
                           }}
+                          variant="menu"
+                          mutedWhenDisabled
+                          rounded="lg"
+                          layout="rowStart"
+                          gap="2"
+                          fullWidth
+                          scale="base"
+                          padding="md"
+                          className="disabled:hover:bg-transparent"
                           disabled={!filtered.length}
                         >
                           <ListLayoutIcon className="w-5 h-5" />
                           <Text nowrap>
                             <Trans id="knMzjB" />
                           </Text>
-                        </MenuRowButton>
+                        </Button>
                       </MenuItem>
                     </MenuItems>
                   </ReactJsxRuntime.Fragment>
@@ -297,7 +315,7 @@ export function ModelList({
                 >
                   <MenuItem>
                     {({ focus }) => (
-                      <button
+                      <Button
                         data-element-id="models-list-bulk-delete-menu-item"
                         onClickCapture={(event) => {
                           if (flag3) callback2();
@@ -306,8 +324,13 @@ export function ModelList({
                             setFlag3(true);
                           }
                         }}
+                        rounded="lg"
+                        layout="row"
+                        gap="2"
+                        transition="colors"
+                        padding="iconMd"
                         className={joinClassNames(
-                          "disabled:opacity-50 transition-colors p-2 hover:bg-red-600 text-red-600 active:bg-red-600/25 rounded-lg flex items-center gap-2",
+                          "disabled:opacity-50 hover:bg-red-600 text-red-600 active:bg-red-600/25",
                           focus ? "bg-red-600 text-white" : "text-red-500",
                           flag3 && "!bg-red-500 text-white",
                         )}
@@ -323,7 +346,7 @@ export function ModelList({
                             <Trans id="cnGeoo" />
                           )}
                         </span>
-                      </button>
+                      </Button>
                     )}
                   </MenuItem>
                 </MenuItems>
@@ -342,7 +365,7 @@ export function ModelList({
           ) : null}
         </Stack>
       )}
-      {value && 0 === items.length ? (
+      {value && items.length === 0 ? (
         <Stack
           textSize="sm"
           my="4"
@@ -370,18 +393,22 @@ export function ModelList({
         }}
       >
         <SortableContext items={items} strategy={verticalListSortingStrategy}>
-          <div
+          <Stack
+            overflow="yAuto"
+            minHeightZero
+            scrollbar
             className={joinClassNames(
-              "flex-grow min-h-0 overflow-y-auto custom-scrollbar",
+              "flex-grow",
               className,
               flag ? "space-y-2" : "",
             )}
           >
-            <div
+            <Stack
               data-element-id="models-list-list"
+              layout="column"
+              fullWidth
               className={joinClassNames(
                 flag ? "gap-2" : " gap-1",
-                "w-full flex flex-col",
                 modelListClassName,
               )}
             >
@@ -408,11 +435,18 @@ export function ModelList({
                           : {})}
                       >
                         <LazyRenderContainer minHeight={56}>
-                          <div
+                          <Stack
                             data-element-id="models-list-model-item"
                             data-element-key={item.id}
+                            layout="row"
+                            align="center"
+                            gap="4"
+                            position="relative"
+                            rounded="xl"
+                            px="2"
+                            py="1"
                             className={joinClassNames(
-                              "relative flex items-center gap-4 transition-all px-2 py-1 rounded-xl",
+                              "transition-all",
                               itemClassName,
                               flag2
                                 ? state.has(item.id)
@@ -463,10 +497,12 @@ export function ModelList({
                                   defaultURL={item.iconUrl}
                                   size="rounded-small"
                                 />
-                                <div
-                                  className={joinClassNames(
-                                    "flex-1 min-w-0 gap-1 flex flex-col",
-                                  )}
+                                <Stack
+                                  layout="column"
+                                  gap="1"
+                                  grow
+                                  minZero
+                                  className={joinClassNames()}
                                 >
                                   <Stack layout="row" align="start" gap="1">
                                     <Text
@@ -524,12 +560,16 @@ export function ModelList({
                                       />
                                     ) : null}
                                   </Stack>
-                                </div>
+                                </Stack>
                               </Stack>
                             </Stack>
-                            <div
+                            <Stack
+                              layout="row"
+                              align="center"
+                              position="relative"
+                              spaceX="2"
                               className={joinClassNames(
-                                "ms-auto flex items-center space-x-2 relative",
+                                "ms-auto",
                                 flag2 ? "pointer-events-none" : "",
                               )}
                             >
@@ -566,16 +606,16 @@ export function ModelList({
                                   }
                                 />
                               ) : null}
-                            </div>
-                          </div>
+                            </Stack>
+                          </Stack>
                         </LazyRenderContainer>
                       </div>
                     )}
                   </SortableItem>
                 );
               })}
-            </div>
-          </div>
+            </Stack>
+          </Stack>
         </SortableContext>
       </Dragging2.f>
     </Stack>

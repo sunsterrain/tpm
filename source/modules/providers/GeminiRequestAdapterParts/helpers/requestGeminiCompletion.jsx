@@ -35,12 +35,12 @@ let text =
 let value2 = /^data\: (.*)(?:\n\n|\r\r|\r\n\r\n)/;
 let callback = (object) => {
   try {
-    if (!object || "object" != typeof object) return null;
+    if (!object || typeof object != "object") return null;
     let mapped = (
       Array.isArray(object.webSearchQueries) ? object.webSearchQueries : []
     ).map((item, index) => {
       let text2 = `gws_call_${md5Hash(`gemini:${index}:${item}`)}`,
-        formatSearchLabelResult = item ? formatSearchLabel(item) : void 0;
+        formatSearchLabelResult = item ? formatSearchLabel(item) : undefined;
       return {
         id: text2,
         provider: "gemini",
@@ -171,7 +171,7 @@ export async function requestGeminiCompletion({
       error: error.message || text,
     };
   }
-  let el = "gemini-pro" !== modelInfo.modelID;
+  let el = modelInfo.modelID !== "gemini-pro";
   !el &&
     systemInstruction &&
     contents.unshift(
@@ -188,12 +188,12 @@ export async function requestGeminiCompletion({
         ],
       },
     );
-  let value4 = el ? systemInstruction : void 0,
+  let value4 = el ? systemInstruction : undefined,
     tryParseJsonResult =
       (extraModelParamsEnabled && tryParseJson(extraModelParamsJSON)) || {},
     value5 = {
       system_instruction:
-        false !== modelInfo.systemMessageSupported ? value4 : void 0,
+        modelInfo.systemMessageSupported !== false ? value4 : undefined,
       contents,
       tools,
       toolConfig:
@@ -201,7 +201,7 @@ export async function requestGeminiCompletion({
           ? {
               includeServerSideToolInvocations: true,
             }
-          : void 0,
+          : undefined,
       generationConfig: {
         ...(modelInfo.responseModalitiesSupported
           ? {
@@ -221,7 +221,7 @@ export async function requestGeminiCompletion({
             category: value,
             threshold: value6,
           }))
-        : void 0,
+        : undefined,
       ...tryParseJsonResult,
       ...extras,
     };
@@ -242,7 +242,7 @@ export async function requestGeminiCompletion({
           let REASONING_EFFORT_RATIOSEntry = reasoningEffort
             ? REASONING_EFFORT_RATIOS[reasoningEffort]
             : 0;
-          if (0 === REASONING_EFFORT_RATIOSEntry) return 0;
+          if (REASONING_EFFORT_RATIOSEntry === 0) return 0;
           let int = parseInt(maxTokens) || modelInfo.maxOutputTokens;
           return int && REASONING_EFFORT_RATIOSEntry
             ? Math.max(
@@ -254,7 +254,7 @@ export async function requestGeminiCompletion({
               )
             : null;
         })();
-        return "number" == typeof number
+        return typeof number == "number"
           ? {
               keyName:
                 parameterDefinition.keyName ||
@@ -309,10 +309,10 @@ export async function requestGeminiCompletion({
       throw error;
     }
   } catch (error) {
-    if ("AbortError" === error.name) return void onAborted();
+    if (error.name === "AbortError") return void onAborted();
     throw error;
   }
-  if (500 === value3.status)
+  if (value3.status === 500)
     return {
       status: value3.status,
       error:
@@ -338,13 +338,13 @@ export async function requestGeminiCompletion({
         status: value3.status,
         error: value.userMessage,
       };
-    if ("tm_not_authorized" === value.code)
+    if (value.code === "tm_not_authorized")
       return {
         status: value3.status,
         error: "Your session has expired. Please reload the app and try again.",
       };
     let message = value.error?.message || value[0]?.error?.message;
-    return "string" == typeof message &&
+    return typeof message == "string" &&
       message.includes("not supported for StreamGenerateContent")
       ? {
           status: value3.status,
@@ -405,7 +405,7 @@ export async function requestGeminiCompletion({
               (value7?.content || []).concat(content || []),
               "",
             ).map((item) =>
-              "text" === item.type && list?.length
+              item.type === "text" && list?.length
                 ? {
                     ...item,
                     textAnnotations: list,
@@ -472,7 +472,7 @@ export async function requestGeminiCompletion({
         }
       }
     } catch (error) {
-      if ("AbortError" === error.name) {
+      if (error.name === "AbortError") {
         reader.releaseLock();
         flag = true;
       } else {
@@ -512,7 +512,7 @@ export async function requestGeminiCompletion({
   });
   Array.isArray(value7?.content) &&
     (value7.content = value7.content.map((item) =>
-      "text" === item.type && list2?.length
+      item.type === "text" && list2?.length
         ? {
             ...item,
             textAnnotations: list2,

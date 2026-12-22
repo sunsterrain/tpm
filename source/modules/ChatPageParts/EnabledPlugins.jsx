@@ -21,7 +21,9 @@ import { PluginsNavPluginMenuItemView } from "./PluginsNavPluginMenuItemView.jsx
 import "react/jsx-runtime";
 import "./PluginPresetDialog.jsx";
 import "./PluginPresetMenuItemView.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 import { OverlapRow } from "../components/common/OverlapRow.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function EnabledPlugins({
   onOpenPluginSettings,
   allowModifyPlugins,
@@ -64,7 +66,7 @@ export function EnabledPlugins({
     ),
     value2 = React.useMemo(
       () =>
-        items.filter((item) => "PLUGIN_TYPE_PROVIDER_TOOL" === item.pluginType),
+        items.filter((item) => item.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL"),
       [items],
     ),
     value3 = React.useMemo(
@@ -92,7 +94,7 @@ export function EnabledPlugins({
     mapped = allPlugins
       .filter(
         (allPlugin) =>
-          "PLUGIN_TYPE_PROVIDER_TOOL" === allPlugin.pluginType &&
+          allPlugin.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL" &&
           callback(allPlugin.providerToolID).length > 0,
       )
       .map((item) => item.uuid),
@@ -176,11 +178,11 @@ export function EnabledPlugins({
               allPlugins: filtered,
             }),
             value7 =
-              0 === presetPlugins.length
+              presetPlugins.length === 0
                 ? i18n._({
                     id: "CBTBO3",
                   })
-                : 0 === presetPlugins2.length
+                : presetPlugins2.length === 0
                   ? i18n._({
                       id: "U0O0Es",
                     })
@@ -233,8 +235,8 @@ export function EnabledPlugins({
       () =>
         items.filter(
           (item) =>
-            "PLUGIN_TYPE_MCP" === item.pluginType ||
-            "PLUGIN_TYPE_MCP_HTTP" === item.pluginType,
+            item.pluginType === "PLUGIN_TYPE_MCP" ||
+            item.pluginType === "PLUGIN_TYPE_MCP_HTTP",
         ),
       [items],
     ),
@@ -246,9 +248,9 @@ export function EnabledPlugins({
       () =>
         items.filter(
           (item) =>
-            "PLUGIN_TYPE_PROVIDER_TOOL" !== item.pluginType &&
-            "PLUGIN_TYPE_MCP" !== item.pluginType &&
-            "PLUGIN_TYPE_MCP_HTTP" !== item.pluginType &&
+            item.pluginType !== "PLUGIN_TYPE_PROVIDER_TOOL" &&
+            item.pluginType !== "PLUGIN_TYPE_MCP" &&
+            item.pluginType !== "PLUGIN_TYPE_MCP_HTTP" &&
             item.pluginType !== PLUGIN_TYPE_SKILL,
         ),
       [items],
@@ -260,17 +262,17 @@ export function EnabledPlugins({
     Component = (props) => {
       let reversed = props.slice(0, 3).reverse();
       return (
-        <div
+        <Stack
           data-element="enabled-plugins-indicator"
-          className={joinClassNames(
-            "flex items-center gap-x-1.5",
-            inactive ? "grayscale" : "",
-          )}
+          layout="row"
+          align="center"
+          gapX="1.5"
+          className={joinClassNames(inactive ? "grayscale" : "")}
         >
           <OverlapRow>
             {reversed.map((item) => {
               let matches =
-                "PLUGIN_TYPE_PROVIDER_TOOL" === item.pluginType &&
+                item.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL" &&
                 item.providerToolID &&
                 !value3.has(item.providerToolID);
               return (
@@ -289,19 +291,21 @@ export function EnabledPlugins({
             })}
           </OverlapRow>
           {props.length > 3 && (
-            <span
+            <Text
               data-element-id="enabled-plugins-count"
-              className="leading-none dark:text-white text-slate-900 text-sm"
+              tone="strong"
+              scale="sm"
+              className="leading-none"
             >
               +{props.length - 3}
-            </span>
+            </Text>
           )}
-        </div>
+        </Stack>
       );
     },
     Component2 = (props) => {
       let items2 =
-        "PLUGIN_TYPE_PROVIDER_TOOL" === props.pluginType
+        props.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL"
           ? callback(props.providerToolID)
           : [];
       return (

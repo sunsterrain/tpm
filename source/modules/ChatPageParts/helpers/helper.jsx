@@ -3,7 +3,7 @@ let callback4 = (url) => {
   try {
     let uRL = new URL(url);
     if (
-      "https://feedback.typingmind.com" === uRL.origin &&
+      uRL.origin === "https://feedback.typingmind.com" &&
       uRL.pathname.startsWith("/changelog/")
     )
       return uRL.href;
@@ -11,7 +11,7 @@ let callback4 = (url) => {
   return CHANGELOG_URL;
 };
 let callback5 = (value) =>
-  Array.isArray(value) ? value.filter((item) => "string" == typeof item) : [];
+  Array.isArray(value) ? value.filter((item) => typeof item == "string") : [];
 export let callback6 = async (url) => {
   let response = await fetch(url, {
     signal: AbortSignal.timeout(15e3),
@@ -20,7 +20,7 @@ export let callback6 = async (url) => {
   let data = await response.json();
   if (!Array.isArray(data.items)) throw Error("Invalid changelog feed");
   let sorted = data.items
-    .filter((item) => "string" == typeof item?.title && item.title.trim())
+    .filter((item) => typeof item?.title == "string" && item.title.trim())
     .map((item) => {
       let sliced = callback5(item.tags).slice(0, 2),
         sliced2 = callback5(item._typingmind?.tag_labels).slice(0, 2),
@@ -28,7 +28,7 @@ export let callback6 = async (url) => {
       return {
         id: item.id || item.url || item.title,
         title: item.title,
-        summary: "string" == typeof item.summary ? item.summary : "",
+        summary: typeof item.summary == "string" ? item.summary : "",
         url: callback4(item.url),
         publishedAt: Date.parse(item.date_published) || 0,
         tags: sliced,

@@ -12,6 +12,7 @@ import { Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function CloudStorageLimitDialog({
   data,
   setData,
@@ -93,16 +94,16 @@ export function CloudStorageLimitDialog({
                         })
                       : formatBytes(syncStats.limitUsageBytes)}
                   </span>
-                  <button
+                  <Button
                     data-element-id="cloud-storage-limit-review-usage-button"
                     onClick={() => {
                       setOpen();
                       onReviewStorage?.();
                     }}
-                    className="text-blue-600 dark:text-blue-400 hover:underline"
+                    variant="linkSoft"
                   >
                     <Trans id="Mpk0a0" />
-                  </button>
+                  </Button>
                 </Stack>
                 {syncStats.storageBreakdown ? (
                   <StorageBreakdownLimitUsageBytesView

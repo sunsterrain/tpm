@@ -8,7 +8,7 @@ import { chatStorage } from "../ChatStorage.jsx";
 import { getLocalStorage } from "../Storage.jsx";
 import { captureException } from "@sentry/browser";
 export const migrateBlobStorage = async () => {
-  if ("done" !== getLocalStorage().getItem("TM_MIGRATE_BLOB"))
+  if (getLocalStorage().getItem("TM_MIGRATE_BLOB") !== "done")
     try {
       let items = await chatStorage.getAllChatIDs(),
         items2 = [];
@@ -41,7 +41,7 @@ export const migrateBlobStorage = async () => {
                 type: mimeType || item2.metadata?.type,
               });
               if (item2?.image_url?.url) {
-                item2.image_url = void 0;
+                item2.image_url = undefined;
                 item2.type = "tm_image_file";
                 item2.metadata = {
                   localBlobID: id,
@@ -51,7 +51,7 @@ export const migrateBlobStorage = async () => {
                   (item3) => item3?.image_url?.url === url,
                 );
                 if (found) {
-                  found.image_url = void 0;
+                  found.image_url = undefined;
                   found.type = "tm_image_file";
                   found.metadata = {
                     localBlobID: id,
@@ -60,7 +60,7 @@ export const migrateBlobStorage = async () => {
                 }
               } else {
                 item2.metadata.localBlobID = id;
-                item2.metadata.base64 = void 0;
+                item2.metadata.base64 = undefined;
               }
               console.log(
                 `Found base64 content in chat ${value.chatID}, message path ${path} (${formatBytes(blob.size || 0)})`,
@@ -75,7 +75,7 @@ export const migrateBlobStorage = async () => {
           if (message.pluginResponse?.data?.cards) {
             for (let item2 of message.pluginResponse.data.cards)
               if (
-                "image" === item2.type &&
+                item2.type === "image" &&
                 item2.image?.url?.startsWith("data:image/")
               ) {
                 let dataUrlToFileResult,
@@ -102,7 +102,7 @@ export const migrateBlobStorage = async () => {
                 let blob = new Blob([dataUrlToFileResult], {
                   type: mimeType,
                 });
-                item2.image.url = void 0;
+                item2.image.url = undefined;
                 item2.type = "tm_image_file";
                 item2.metadata = {
                   localBlobID: uuidv4Result,
@@ -144,7 +144,7 @@ export const migrateBlobStorage = async () => {
                 type: mimeType || item2.metadata?.type,
               });
               if (item2?.image_url?.url) {
-                item2.image_url = void 0;
+                item2.image_url = undefined;
                 item2.type = "tm_image_file";
                 item2.metadata = {
                   localBlobID: id,
@@ -152,7 +152,7 @@ export const migrateBlobStorage = async () => {
                 };
               } else {
                 item2.metadata.localBlobID = id;
-                item2.metadata.base64 = void 0;
+                item2.metadata.base64 = undefined;
               }
               console.log(
                 `Found base64 content in pluginResponse for chat ${value.chatID}, path ${path.join(".")}.pluginResponse.data.content.${index} (${formatBytes(blob.size || 0)})`,
@@ -196,7 +196,7 @@ export const migrateBlobStorage = async () => {
                     type: mimeType || item2.metadata?.type,
                   });
                   if (item2?.image_url?.url) {
-                    item2.image_url = void 0;
+                    item2.image_url = undefined;
                     item2.type = "tm_image_file";
                     item2.metadata = {
                       localBlobID: id,
@@ -204,7 +204,7 @@ export const migrateBlobStorage = async () => {
                     };
                   } else {
                     item2.metadata.localBlobID = id;
-                    item2.metadata.base64 = void 0;
+                    item2.metadata.base64 = undefined;
                   }
                   console.log(
                     `Found base64 content in userMessageContent for chat ${value.chatID}, path ${path.join(".")}.threads.${index}.userMessageContent.${index2} (${formatBytes(blob.size || 0)})`,
@@ -256,13 +256,13 @@ export const migrateBlobStorage = async () => {
               captureException(
                 Error("Migration error: base64 to file conversion failed"),
               );
-              item2.metadata.base64 = void 0;
+              item2.metadata.base64 = undefined;
             }
             let blob = new Blob([dataUrlToFileResult], {
               type: item2.metadata.type,
             });
             item2.metadata.localBlobID = id;
-            item2.metadata.base64 = void 0;
+            item2.metadata.base64 = undefined;
             item.syncedAt = null;
             items5.push(item.id);
             await chatStorage.bulkUpdateAgents({
@@ -332,7 +332,7 @@ export const migrateBlobStorage = async () => {
             item.settings.files.forEach((file) => {
               file.metadata?.localBlobID &&
                 file.metadata?.base64 &&
-                (file.metadata.base64 = void 0);
+                (file.metadata.base64 = undefined);
               return file;
             });
             items6 =

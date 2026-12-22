@@ -1,14 +1,9 @@
 import catalogData from "../catalogs/ArabicTranslations.json";
-const options = {
-  exports: {},
-};
-const exports = options.exports;
-options.exports = {
+const ArabicTranslations = {
   messages: catalogData,
 };
-const ArabicTranslations = options.exports;
 const ArabicTranslationsApi = {
-  ...options.exports,
+  ...ArabicTranslations,
   default: ArabicTranslations,
 };
 export { ArabicTranslationsApi };

@@ -21,6 +21,7 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { PlansRenderBuyButtonView } from "../PlansRenderBuyButtonView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { MobileOnlyText } from "../../components/common/MobileOnlyText.jsx";
 export function PricingPlanItem({
   showBranding,
@@ -46,11 +47,11 @@ export function PricingPlanItem({
         <div className="absolute -inset-x-4 sm:-inset-x-6 top-0 -z-10 block h-full rounded-t-3xl bg-gradient-to-r from-cyan-50 via-blue-200/70 to-yellow-100/60 dark:from-purple-400/25 dark:via-blue-500/25 dark:to-yellow-300/15" />
         <div className="absolute -inset-x-4 sm:-inset-x-6 top-0 -z-10 block h-56 rounded-t-3xl bg-[linear-gradient(to_bottom,rgba(255,255,255,1)_0%,rgba(255,255,255,0.92)_25%,rgba(255,255,255,0.7)_45%,rgba(255,255,255,0.4)_65%,rgba(255,255,255,0.15)_82%,rgba(255,255,255,0)_100%)] dark:bg-[linear-gradient(to_bottom,rgba(9,9,11,1)_0%,rgba(9,9,11,0.92)_25%,rgba(9,9,11,0.7)_45%,rgba(9,9,11,0.4)_65%,rgba(9,9,11,0.15)_82%,rgba(9,9,11,0)_100%)]" />
         <div className="absolute -inset-x-4 sm:-inset-x-6 bottom-0 -z-10 block h-40 bg-[linear-gradient(to_top,rgba(255,255,255,1)_0%,rgba(255,255,255,0.92)_25%,rgba(255,255,255,0.7)_45%,rgba(255,255,255,0.4)_65%,rgba(255,255,255,0.15)_82%,rgba(255,255,255,0)_100%)] dark:bg-[linear-gradient(to_top,rgba(9,9,11,1)_0%,rgba(9,9,11,0.92)_25%,rgba(9,9,11,0.7)_45%,rgba(9,9,11,0.4)_65%,rgba(9,9,11,0.15)_82%,rgba(9,9,11,0)_100%)]" />
-        <div
-          className={joinClassNames(
-            "flex items-center justify-center",
-            showBranding ? "sm:justify-between" : "",
-          )}
+        <Stack
+          layout="row"
+          align="center"
+          justify="center"
+          className={joinClassNames(showBranding ? "sm:justify-between" : "")}
         >
           {showBranding ? (
             <Stack hidden className="sm:flex" align="center" gap="2">
@@ -67,7 +68,17 @@ export function PricingPlanItem({
               </Text>
             </Stack>
           ) : null}
-          <div className="flex w-fit max-w-full items-center gap-2 whitespace-nowrap rounded-full bg-green-500/10 dark:bg-green-500/20 px-3 py-1.5 text-xs">
+          <Stack
+            layout="row"
+            align="center"
+            gap="2"
+            rounded="full"
+            textSize="xs"
+            px="3"
+            py="1.5"
+            fitWidth
+            className="max-w-full whitespace-nowrap bg-green-500/10 dark:bg-green-500/20"
+          >
             <img
               src="/assets/onboarding/four-half-stars-trustpilot.svg"
               alt={callback({
@@ -98,8 +109,8 @@ export function PricingPlanItem({
                 Trustpilot
               </Text>
             </Text>
-          </div>
-        </div>
+          </Stack>
+        </Stack>
         <Stack space="2">
           <Text
             as="h2"
@@ -118,14 +129,17 @@ export function PricingPlanItem({
           </div>
         </Stack>
         <Stack space="2">
-          <Stack
-            layout="grid"
-            columns="1"
-            columnsSm="3"
+          <ResponsiveGrid
+            columns={{
+              base: 1,
+              sm: 3,
+            }}
+            gapX={3}
+            gapY={{
+              base: 3,
+              sm: 3,
+            }}
             className="sm:grid-rows-[auto_auto_1fr]"
-            gapX="3"
-            gapY="3"
-            gapYSm="3"
           >
             {items.map((item) => (
               <div
@@ -146,10 +160,14 @@ export function PricingPlanItem({
                     percent={discountPercentage(item)}
                   />
                 ) : null}
-                <div
+                <Stack
+                  layout="column"
+                  align="center"
+                  justify="center"
+                  gap="3"
+                  fullWidth
                   className={joinClassNames(
                     "col-start-1 row-start-1 sm:col-auto sm:row-auto",
-                    "w-full flex flex-col items-center justify-center gap-3",
                   )}
                 >
                   <Stack
@@ -225,7 +243,7 @@ export function PricingPlanItem({
                       promotion={value2}
                     />
                   ) : null}
-                </div>
+                </Stack>
                 <ThemedButton
                   data-element-id="pricing-plan-buy-button"
                   className="group col-span-2 row-start-2 sm:col-auto sm:row-auto"
@@ -251,18 +269,22 @@ export function PricingPlanItem({
                   <Stack as="ul" space="1">
                     {item.features.map((feature) => (
                       <Stack as="li" cursor="default" key={feature.name.id}>
-                        <div
+                        <Stack
                           data-tooltip-id={
-                            feature?.tooltip ? PRICING_TOOLTIP_ID : void 0
+                            feature?.tooltip ? PRICING_TOOLTIP_ID : undefined
                           }
                           data-tooltip-content={
-                            feature.tooltip ? i18n._(feature.tooltip) : void 0
+                            feature.tooltip
+                              ? i18n._(feature.tooltip)
+                              : undefined
                           }
+                          layout="row"
+                          align="center"
+                          gap="1"
                           className={joinClassNames(
                             feature?.tooltip
                               ? "underline decoration-dotted decoration-slate-500"
                               : "",
-                            "flex items-center gap-1",
                           )}
                         >
                           <CheckCircleFilledIcon className="text-blue-600 dark:text-blue-400 w-3 h-3 shrink-0" />
@@ -280,7 +302,7 @@ export function PricingPlanItem({
                               i18n._(feature.name)
                             )}
                           </Text>
-                        </div>
+                        </Stack>
                         {feature?.logos ? (
                           <Stack
                             layout="wrap"
@@ -312,7 +334,7 @@ export function PricingPlanItem({
                 </div>
               </div>
             ))}
-          </Stack>
+          </ResponsiveGrid>
           <div className="mx-auto flex items-center justify-center gap-x-1 flex-wrap text-xs text-slate-500 dark:text-slate-400 text-center max-w-xl mx-auto">
             <Trans id="6INKCX" /> <span>{" · "}</span>
             <div>

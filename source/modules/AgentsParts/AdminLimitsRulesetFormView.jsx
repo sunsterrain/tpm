@@ -18,8 +18,8 @@ import { toast } from "react-hot-toast";
 import { DialogTitle } from "@headlessui/react";
 import * as React from "react";
 import { AdminLimitsRuleItemView } from "./AdminLimitsRuleItemView.jsx";
-import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export const AdminLimitsRulesetFormView = ({
   group,
@@ -49,7 +49,7 @@ export const AdminLimitsRulesetFormView = ({
         onSavingChange?.(true);
         setText("");
         if (!value.trim()) return;
-        if (0 === rules.length)
+        if (rules.length === 0)
           return void setText(
             _({
               id: "K94kXQ",
@@ -94,16 +94,19 @@ export const AdminLimitsRulesetFormView = ({
       }
     };
   return (
-    <form
+    <Stack
+      as="form"
       data-element-id="admin-limits-ruleset-form"
       onSubmit={(event) => {
         event.preventDefault();
         callback2();
       }}
-      className={joinClassNames(
-        "antialiased border border-slate-200 rounded-xl p-4 bg-white space-y-6",
-        className,
-      )}
+      space="6"
+      padding="4"
+      rounded="xl"
+      bordered
+      antialiased
+      className={joinClassNames("border-slate-200 bg-white", className)}
     >
       {title ? (
         <DialogTitle
@@ -187,7 +190,7 @@ export const AdminLimitsRulesetFormView = ({
           type="submit"
           disabled={isDisabled}
         >
-          {"save" === isDisabled ? <LoadingSpinner /> : null}
+          {isDisabled === "save" ? <LoadingSpinner /> : null}
           {group.id ? (
             <span>
               <Trans id="EkH9pt" />
@@ -199,6 +202,6 @@ export const AdminLimitsRulesetFormView = ({
           )}
         </ThemedButton>
       </Stack>
-    </form>
+    </Stack>
   );
 };

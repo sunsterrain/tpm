@@ -5,7 +5,7 @@ export const handleMessageSlots = ({ message, slots, keptLengths }) => {
       accumulator + item.text.length - keptLengths[index],
     0,
   );
-  if (0 === total) return message;
+  if (total === 0) return message;
   let value = (({
     cutCharacters,
     totalCharacters,
@@ -30,7 +30,7 @@ export const handleMessageSlots = ({ message, slots, keptLengths }) => {
     cutSubject: isToolMessage(message) ? "tool output" : "message",
     isBlockContent: Array.isArray(message.content),
   });
-  if ("string" == typeof message.content) {
+  if (typeof message.content == "string") {
     let sliced = message.content.slice(0, keptLengths[0]);
     return {
       ...message,

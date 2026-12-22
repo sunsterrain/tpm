@@ -130,7 +130,7 @@ export function useChatComposerCharactersByMessageLimits({
       handleContentAttachments({
         content: messages[defaultEdittingIndex].content,
         attachments: attachmentRegistry,
-      }).filter((item) => "text" !== item.type)) ||
+      }).filter((item) => item.type !== "text")) ||
       getAttachmentFiles(draftContentEntry) ||
       [],
   );

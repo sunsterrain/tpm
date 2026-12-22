@@ -5,6 +5,7 @@ import { i18n } from "@lingui/core";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CapitalizedText } from "../components/common/CapitalizedText.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function LicenseUserUpgradeButtonView({
   licensePayload,
   cloudTokenPayload,
@@ -37,16 +38,24 @@ export function LicenseUserUpgradeButtonView({
           {licensePayload?.payload?.plan ? (
             <ReactJsxRuntime.Fragment>
               {licensePayload?.payload?.plan !== "premium" ? (
-                <button
+                <Button
                   data-element-id="license-user-upgrade-button"
                   onClick={onUpgradeClick}
-                  className="text-xs font-semibold bg-green-700 rounded-md px-2 py-0.5 cursor-default hover:bg-green-600 transition-colors flex items-center justify-center gap-1"
+                  rounded="md"
+                  weight="semibold"
+                  layout="rowCenter"
+                  gap="1"
+                  transition="colors"
+                  scale="xs"
+                  padding="chip"
+                  cursor="default"
+                  className="bg-green-700 py-0.5 hover:bg-green-600"
                 >
                   <GemIcon className="w-3.5 h-3.5 inline -ms-1" />
                   <span>
                     <Trans id="kwkhPe" />
                   </span>
-                </button>
+                </Button>
               ) : (
                 <GemIcon className="w-3.5 h-3.5 inline text-green-500 -ms-1" />
               )}

@@ -14,18 +14,18 @@ export function chatComposerCallback7(
   let sliced = messages.slice(0, index + 1),
     slicedEntry = sliced[index],
     isMissing4 = !!(
-      "tool" === slicedEntry.role || slicedEntry.tool_calls?.length
+      slicedEntry.role === "tool" || slicedEntry.tool_calls?.length
     ),
     callback6 = (value6) =>
       !!(
-        "tm_multi_responses" === value6.type &&
+        value6.type === "tm_multi_responses" &&
         value6.responses.some((response2) =>
-          response2.messages.find((message) => "user" === message.role),
+          response2.messages.find((message) => message.role === "user"),
         )
       ) ||
       (isMissing4
-        ? "user" === value6.role || "tool" === value6.role
-        : "user" === value6.role);
+        ? value6.role === "user" || value6.role === "tool"
+        : value6.role === "user");
   for (; sliced.length > 0; ) {
     if (!callback6(sliced[sliced.length - 1])) {
       sliced.pop();
@@ -33,7 +33,7 @@ export function chatComposerCallback7(
     }
     break;
   }
-  if (0 === sliced.length)
+  if (sliced.length === 0)
     return void toast.error(
       CoreI18n._({
         id: "b4ICwD",
@@ -41,7 +41,7 @@ export function chatComposerCallback7(
     );
   let amount = sliced.length - 1,
     structuredCloneResult = structuredClone(sliced.pop());
-  if ("tm_multi_responses" === structuredCloneResult.type)
+  if (structuredCloneResult.type === "tm_multi_responses")
     for (let item of structuredCloneResult.responses)
       for (; item.messages.length > 0; ) {
         if (!callback6(item.messages[item.messages.length - 1])) {
@@ -51,9 +51,9 @@ export function chatComposerCallback7(
         break;
       }
   if (
-    "user" !== structuredCloneResult.role &&
-    "tool" !== structuredCloneResult.role &&
-    "tm_multi_responses" !== structuredCloneResult.type
+    structuredCloneResult.role !== "user" &&
+    structuredCloneResult.role !== "tool" &&
+    structuredCloneResult.type !== "tm_multi_responses"
   )
     return void toast.error(
       CoreI18n._({
@@ -71,7 +71,7 @@ export function chatComposerCallback7(
               content: updatedContent,
             }
           : {}),
-        ...(updatedContent && "user" === structuredCloneResult.role
+        ...(updatedContent && structuredCloneResult.role === "user"
           ? {
               outputSettings: pickOutputSettings(value26) || {},
             }

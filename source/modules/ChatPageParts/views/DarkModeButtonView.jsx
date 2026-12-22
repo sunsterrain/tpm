@@ -1,25 +1,32 @@
 import { Theme } from "../../Theme.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 import { MoonIcon, SunIcon } from "../../icons/ReactIconsSevenGlyphPack.jsx";
 import { i18n } from "@lingui/core";
 import { SystemThemeIcon } from "../SystemThemeIcon.jsx";
 export function DarkModeButtonView() {
   let { themeMode, setThemeMode } = Theme();
   return (
-    <button
+    <Button
       onClick={() =>
         setThemeMode(
-          "light" === themeMode
+          themeMode === "light"
             ? "dark"
-            : "dark" === themeMode
+            : themeMode === "dark"
               ? "system"
               : "light",
         )
       }
       type="button"
       data-element-id="dark-mode-button"
-      className="cursor-default bg-white/20 text-white group flex items-center justify-center rounded-md px-2 py-1 text-xs hover:bg-white/40 transition-all space-x-2"
+      rounded="md"
+      layout="rowCenter"
+      transition="all"
+      scale="xs"
+      padding="mini"
+      cursor="default"
+      className="bg-white/20 text-white group hover:bg-white/40 space-x-2"
     >
-      {"dark" === themeMode ? (
+      {themeMode === "dark" ? (
         <MoonIcon
           data-tooltip-id="global"
           data-tooltip-content={i18n._({
@@ -27,7 +34,7 @@ export function DarkModeButtonView() {
           })}
           className="h-4 w-4"
         />
-      ) : "light" === themeMode ? (
+      ) : themeMode === "light" ? (
         <SunIcon
           data-tooltip-id="global"
           data-tooltip-content={i18n._({
@@ -35,7 +42,7 @@ export function DarkModeButtonView() {
           })}
           className="w-4 h-4"
         />
-      ) : "system" === themeMode ? (
+      ) : themeMode === "system" ? (
         <SystemThemeIcon
           data-tooltip-id="global"
           data-tooltip-content={i18n._({
@@ -44,6 +51,6 @@ export function DarkModeButtonView() {
           className="w-4 h-4"
         />
       ) : null}
-    </button>
+    </Button>
   );
 }

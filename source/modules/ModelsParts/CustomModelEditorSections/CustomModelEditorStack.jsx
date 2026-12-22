@@ -1,6 +1,7 @@
 import { Stack } from "../../components/ui/Stack.jsx";
 import { ModelApiOptions } from "../CustomModelEditorViews/ModelApiOptions.jsx";
 import { CustomModelCapabilitiesAutoCheckCheckbox } from "../CustomModelEditorViews/CustomModelCapabilitiesAutoCheckCheckbox.jsx";
+import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { ModelHeaders } from "../CustomModelEditorViews/ModelHeaders.jsx";
 export function CustomModelEditorStack({
   Component,
@@ -55,7 +56,7 @@ export function CustomModelEditorStack({
 }) {
   return (
     <Stack pt="4">
-      {"authentication" === text2 ? (
+      {text2 === "authentication" ? (
         <ModelApiOptions
           eg={state3}
           eM={setState7}
@@ -72,7 +73,7 @@ export function CustomModelEditorStack({
           Z={_}
           eO={state8}
         />
-      ) : "capabilities" === text2 ? (
+      ) : text2 === "capabilities" ? (
         <CustomModelCapabilitiesAutoCheckCheckbox
           enabled2={enabled2}
           setEnabled2={setEnabled2}
@@ -104,8 +105,15 @@ export function CustomModelEditorStack({
           to={state20}
           tc={setState20}
         />
-      ) : "pricing" === text2 ? (
-        <Stack layout="grid" columns="1" columnsMd="2" gap="5" gapX="3">
+      ) : text2 === "pricing" ? (
+        <ResponsiveGrid
+          columns={{
+            base: 1,
+            md: 2,
+          }}
+          gap={5}
+          gapX={3}
+        >
           {callback15({
             id: "prompt",
             label: _({
@@ -130,8 +138,8 @@ export function CustomModelEditorStack({
               id: "YCXpaX",
             }),
           })}
-        </Stack>
-      ) : "advanced" === text2 ? (
+        </ResponsiveGrid>
+      ) : text2 === "advanced" ? (
         <ModelHeaders
           ek={state5}
           Z={_}
@@ -145,9 +153,7 @@ export function CustomModelEditorStack({
           eQ={state18}
           eX={setState18}
         />
-      ) : (
-        void 0
-      )}
+      ) : undefined}
     </Stack>
   );
 }

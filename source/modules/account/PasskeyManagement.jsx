@@ -10,6 +10,8 @@ import { joinClassNames } from "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { TermLabel } from "../components/common/TermLabel.jsx";
 import { TermValue } from "../components/common/TermValue.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
 let options = {
   year: "numeric",
   month: "short",
@@ -26,7 +28,7 @@ function PasskeyManagement({
   let { i18n, _: _ } = useLingui(),
     items = passkeys.items || [],
     matches = items.length >= passkeys.max,
-    matches2 = 0 === items.length && canUsePasskeysHere,
+    matches2 = items.length === 0 && canUsePasskeysHere,
     callback = (value) => i18n.date(new Date(value), options),
     value2 = null;
   canUsePasskeysHere
@@ -98,7 +100,7 @@ function PasskeyManagement({
                       />
                     )}
                   </div>
-                  {false === item.canSignIn ? (
+                  {item.canSignIn === false ? (
                     <div
                       data-element-id="user-security-passkey-readd-hint"
                       data-element-key={item.id}
@@ -163,25 +165,26 @@ function PasskeyManagement({
           </ul>
         ) : null}
         {value2 ? (
-          <p
+          <Text
+            as="p"
             data-element-id="user-security-passkey-unavailable"
-            className={joinClassNames(MUTED_TEXT_CLASS, "mt-2")}
+            mt="2"
+            className={joinClassNames(MUTED_TEXT_CLASS)}
           >
             {value2}
-          </p>
+          </Text>
         ) : (
-          <button
+          <Button
             type="button"
             data-element-id="user-security-add-passkey-button"
-            className={joinClassNames(
-              LINK_BUTTON_CLASS,
-              "mt-2 -mb-2.5 inline-flex items-center gap-1 py-2.5",
-            )}
+            layout="inlineRow"
+            gap="1"
+            className={joinClassNames("mt-2 -mb-2.5 py-2.5", LINK_BUTTON_CLASS)}
             onClick={onAdd}
           >
             <PlusIcon className="h-4 w-4" aria-hidden="true" />
             <Trans id="Oa4IM-" />
-          </button>
+          </Button>
         )}
       </TermValue>
     </Stack>

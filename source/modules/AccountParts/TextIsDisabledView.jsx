@@ -14,7 +14,7 @@ export function TextIsDisabledView({
   ...rest
 }) {
   let options =
-    "dark" === mode
+    mode === "dark"
       ? {
           default:
             "border-slate-600 text-white hover:bg-white/20 active:bg-white/25",
@@ -23,7 +23,7 @@ export function TextIsDisabledView({
           isDisabled:
             "border-neutral-600 text-neutral-500 disabled:border-neutral-600 disabled:text-neutral-500 disabled:cursor-not-allowed",
         }
-      : "auto" === mode
+      : mode === "auto"
         ? {
             default:
               "border-slate-400 dark:border-slate-600 text-slate-900 dark:text-white hover:bg-slate-900/20 dark:hover:bg-white/20 active:bg-slate-900/25 dark:active:bg-white/25",
@@ -47,9 +47,9 @@ export function TextIsDisabledView({
       className={(0, JoinClassNames)(
         "border text-center justify-center items-center inline-flex cursor-default focus-visible:outline-blue-600 transition-colors",
         className,
-        "small" === size
+        size === "small"
           ? "text-center text-white text-xs font-semibold rounded-md px-3"
-          : "medium" === size
+          : size === "medium"
             ? "text-center text-slate-900 text-base font-semibold rounded-xl"
             : "",
         isActive
@@ -66,7 +66,7 @@ export function TextIsDisabledView({
       {loading ? (
         <RadialSpinnerIcon
           className={(0, JoinClassNames)(
-            "small" === size ? "w-4 h-4" : "medium" === size ? "w-5 h-5" : "",
+            size === "small" ? "w-4 h-4" : size === "medium" ? "w-5 h-5" : "",
             "flex-shrink-0 me-2",
           )}
         />

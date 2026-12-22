@@ -28,7 +28,7 @@ export function WebsearchSourcesButtonView({ sources, onClick }) {
               (faviconDomain =
                 item.faviconDomain ||
                 (function (text) {
-                  if ("string" != typeof text || !text.trim()) return "";
+                  if (typeof text != "string" || !text.trim()) return "";
                   try {
                     return new URL(text).hostname || "";
                   } catch (error) {
@@ -42,7 +42,7 @@ export function WebsearchSourcesButtonView({ sources, onClick }) {
             <span
               className={joinClassNames(
                 "w-6 h-6 rounded-full bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 overflow-hidden flex items-center justify-center",
-                0 === index ? "" : "-ms-2",
+                index === 0 ? "" : "-ms-2",
               )}
               key={item.id || item.url || index}
             >

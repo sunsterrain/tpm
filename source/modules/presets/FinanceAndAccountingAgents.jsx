@@ -1,8 +1,4 @@
-const options = {
-    exports: {},
-  },
-  exports = options.exports;
-options.exports = [
+const FinanceAndAccountingAgents = [
   {
     title: "Invoice Generator",
     premium: true,
@@ -103,5 +99,4 @@ options.exports = [
     categories: ["Finance and Accounting"],
   },
 ];
-const FinanceAndAccountingAgents = options.exports;
 export { FinanceAndAccountingAgents as default };

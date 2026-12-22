@@ -9,7 +9,7 @@ export const normalizeChats = (items) =>
       if (!item) return null;
       try {
         let filtered = (item.messages || []).filter(
-            (item2) => "user" === item2.role || "assistant" === item2.role,
+            (item2) => item2.role === "user" || item2.role === "assistant",
           ),
           value = (item?.messages ?? []).length
             ? getLastMessageDate(item.messages[item.messages.length - 1])
@@ -42,7 +42,7 @@ export const normalizeChats = (items) =>
               let value2 = filtered
                 .filter(
                   (item2) =>
-                    "assistant" === item2.role || "user" === item2.role,
+                    item2.role === "assistant" || item2.role === "user",
                 )
                 .slice(-1)[0];
               if (!value2) return "";
@@ -65,7 +65,7 @@ export const normalizeChats = (items) =>
                 avatarURL: item.character.avatarURL,
                 title: item.character.title,
               }
-            : void 0,
+            : undefined,
           tags: item.tags,
         };
       } catch (error) {

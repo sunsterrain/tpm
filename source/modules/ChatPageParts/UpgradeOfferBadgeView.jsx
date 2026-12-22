@@ -39,7 +39,7 @@ export function UpgradeOfferBadgeView({
         : null,
     value2 = ChatStorageSection2.f || hostConfig.hosted || hostConfig.managed,
     isMissing = !!dismissedUpgradeOfferPromotionIDs?.[promotionId];
-  if (!(value && true === licenseVerified && flag && !value2 && !isMissing))
+  if (!(value && licenseVerified === true && flag && !value2 && !isMissing))
     return null;
   let text = `$${formatPrice(value.price)}`;
   return (

@@ -1,6 +1,7 @@
 import "react/jsx-runtime";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 let PrefixedSelectApi;
 export function PrefixedSelect({
   id: id,
@@ -50,11 +51,11 @@ export function PrefixedSelect({
       </select>
     </label>
   ) : (
-    <div
-      className={joinClassNames(
-        "relative w-full min-w-0 grow",
-        containerClassName,
-      )}
+    <Stack
+      fullWidth
+      minZero
+      position="relative"
+      className={joinClassNames("grow", containerClassName)}
     >
       <select
         className={joinClassNames(
@@ -73,7 +74,7 @@ export function PrefixedSelect({
           </option>
         ))}
       </select>
-    </div>
+    </Stack>
   );
 }
 PrefixedSelectApi = {

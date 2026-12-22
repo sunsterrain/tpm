@@ -2,7 +2,7 @@ export let handlePluginFunctionPluginResponse = ({
   pluginFunction,
   pluginResponse,
 }) => {
-  let matches = "content_blocks" === pluginFunction.outputType;
+  let matches = pluginFunction.outputType === "content_blocks";
   if (pluginResponse?._TM_CUSTOM_OUTPUT && !matches) {
     if (pluginResponse?.type === "markdown")
       return {

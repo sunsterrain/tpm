@@ -1,20 +1,28 @@
 import { ChevronUpIcon } from "../icons/ChevronUpIcon.jsx";
 import { FillSecondaryfillView5 } from "../ChatPage.jsx";
 import { FillSecondaryfillView } from "../ProviderSettings.jsx";
-import { CornerBadgeStack } from "../components/common/CornerBadgeStack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function EffortView({ effort }) {
   if (!effort) return null;
-  if ("xhigh" === effort)
+  if (effort === "xhigh")
     return (
-      <CornerBadgeStack>
+      <Text
+        layout="row"
+        position="absolute"
+        className="bottom-0.5 end-0.5 flex-col"
+      >
         <FillSecondaryfillView width="12px" height="12px" />
-      </CornerBadgeStack>
+      </Text>
     );
-  if ("max" === effort)
+  if (effort === "max")
     return (
-      <CornerBadgeStack>
+      <Text
+        layout="row"
+        position="absolute"
+        className="bottom-0.5 end-0.5 flex-col"
+      >
         <FillSecondaryfillView5 width="12px" height="12px" />
-      </CornerBadgeStack>
+      </Text>
     );
   let value = {
     low: 1,
@@ -22,7 +30,11 @@ export function EffortView({ effort }) {
     high: 3,
   }[effort];
   return value ? (
-    <CornerBadgeStack>
+    <Text
+      layout="row"
+      position="absolute"
+      className="bottom-0.5 end-0.5 flex-col"
+    >
       {Array.from({
         length: value,
       }).map((item, index) => (
@@ -33,6 +45,6 @@ export function EffortView({ effort }) {
           key={index}
         />
       ))}
-    </CornerBadgeStack>
+    </Text>
   ) : null;
 }

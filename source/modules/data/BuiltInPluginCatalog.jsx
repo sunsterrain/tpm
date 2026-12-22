@@ -1,12 +1,7 @@
 import catalogData from "../catalogs/BuiltInPluginCatalog.json";
-const options = {
-  exports: {},
-};
-const exports = options.exports;
-options.exports = catalogData;
-const BuiltInPluginCatalog = options.exports;
+const BuiltInPluginCatalog = catalogData;
 const BuiltInPluginCatalogApi = {
-  ...options.exports,
+  ...BuiltInPluginCatalog,
   default: BuiltInPluginCatalog,
 };
 export { BuiltInPluginCatalogApi };

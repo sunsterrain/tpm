@@ -5,11 +5,11 @@ import {
   LOGIN_EVENT_REQUEST,
 } from "../CloudLoginForm.jsx";
 export function handleIsReadyIsBusy({ isReady, isBusy, send }) {
-  let [state, setState] = React.useState(!1),
-    ref = React.useRef(!1),
-    callback = (state2) => {
-      ref.current = state2;
-      setState(state2);
+  let [flag, setFlag] = React.useState(false),
+    ref = React.useRef(false),
+    callback = (flag2) => {
+      ref.current = flag2;
+      setFlag(flag2);
     },
     callback2 = React.useEffectEvent((value) => {
       let handleIsQueuedIsReadyResult = handleIsQueuedIsReady({
@@ -25,7 +25,7 @@ export function handleIsReadyIsBusy({ isReady, isBusy, send }) {
     callback2(LOGIN_EVENT_TOKEN_CHANGED);
   }, [isReady]);
   return {
-    isQueued: state,
+    isQueued: flag,
     requestSend: () => {
       let handleIsQueuedIsReadyResult = handleIsQueuedIsReady({
         isQueued: ref.current,
@@ -37,8 +37,8 @@ export function handleIsReadyIsBusy({ isReady, isBusy, send }) {
       handleIsQueuedIsReadyResult.shouldSend && send();
     },
     cancelQueuedSend: React.useCallback(() => {
-      ref.current = !1;
-      setState(!1);
+      ref.current = false;
+      setFlag(false);
     }, []),
   };
 }

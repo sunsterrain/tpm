@@ -6,7 +6,7 @@ import {
 import { ATTACHMENTS_PLUGIN } from "../../state/ApplicationConstants.jsx";
 export async function attachmentCmdHandler({ callID, params, modelInfo }) {
   let tryParseJsonResult =
-    "string" == typeof params ? tryParseJson(params) : params;
+    typeof params == "string" ? tryParseJson(params) : params;
   try {
     let handleParamsGetAttachmentsByIDsResult =
       await handleParamsGetAttachmentsByIDs({

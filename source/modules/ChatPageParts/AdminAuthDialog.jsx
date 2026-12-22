@@ -7,7 +7,7 @@ import * as React from "react";
 import { OrganizationLogin } from "./OrganizationLogin.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { AdminUnauthCloseButton } from "../components/Admin/AdminUnauthCloseButton.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
   let { user } = useHostedUser(),
     isMissing = !!hostConfig.orgHadTrial;
@@ -55,9 +55,20 @@ export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
               justify="center"
               spaceX="2"
             >
-              <AdminUnauthCloseButton onClick={() => setOpen(false)}>
+              <Button
+                data-element-id="admin-unauth-close-button"
+                onClick={() => setOpen(false)}
+                variant="field"
+                rounded="md"
+                weight="medium"
+                layout="inlineRow"
+                gap="space1"
+                focusRing
+                scale="sm"
+                padding="md"
+              >
                 <span>Close</span>
-              </AdminUnauthCloseButton>
+              </Button>
             </Stack>
           </div>
         ) : (
@@ -83,9 +94,20 @@ export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
               justify="center"
               spaceX="2"
             >
-              <AdminUnauthCloseButton onClick={() => setOpen(false)}>
+              <Button
+                data-element-id="admin-unauth-close-button"
+                onClick={() => setOpen(false)}
+                variant="field"
+                rounded="md"
+                weight="medium"
+                layout="inlineRow"
+                gap="space1"
+                focusRing
+                scale="sm"
+                padding="md"
+              >
                 <span>I'll login later</span>
-              </AdminUnauthCloseButton>
+              </Button>
             </Stack>
           </div>
         )

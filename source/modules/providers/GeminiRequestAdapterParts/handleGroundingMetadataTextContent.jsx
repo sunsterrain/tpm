@@ -3,7 +3,7 @@ export const handleGroundingMetadataTextContent = ({
   textContent = "",
 }) => {
   try {
-    if (!groundingMetadata || "object" != typeof groundingMetadata) return null;
+    if (!groundingMetadata || typeof groundingMetadata != "object") return null;
     let items = Array.isArray(groundingMetadata.groundingSupports)
       ? groundingMetadata.groundingSupports
       : [];

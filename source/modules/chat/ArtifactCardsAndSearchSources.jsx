@@ -106,11 +106,11 @@ function ResponseTruncatedNotice({ message, reason = "answer" }) {
         <Trans id="mYZR41" />
       </li>
     );
-  if ("thinking" === reason) {
+  if (reason === "thinking") {
     value = <Trans id="g-iCag" />;
     value2 = <Trans id="XhadCl" />;
     items = [value5, value4, value3];
-  } else if ("no-answer" === reason) {
+  } else if (reason === "no-answer") {
     value = <Trans id="zmpPL5" />;
     value2 = <Trans id="9UdA2t" />;
     items = [
@@ -120,7 +120,7 @@ function ResponseTruncatedNotice({ message, reason = "answer" }) {
       value3,
       value5,
     ];
-  } else if ("context-window" === reason) {
+  } else if (reason === "context-window") {
     value = <Trans id="G7m68n" />;
     value2 = <Trans id="THWO8g" />;
     items = [value6, value7];
@@ -185,7 +185,7 @@ function u(...args) {
   return args.filter(Boolean).join(" ");
 }
 function getHostname(text) {
-  if ("string" != typeof text || !text.trim()) return "";
+  if (typeof text != "string" || !text.trim()) return "";
   try {
     return new URL(text).hostname || "";
   } catch (error) {
@@ -321,8 +321,8 @@ function SearchSourcesPopover({
     containerRef,
   ]),
   record.visible &&
-    (("webSearch" === record.popupType && record.sources.length > 0) ||
-      ("file" === record.popupType && record.file))) ? (
+    ((record.popupType === "webSearch" && record.sources.length > 0) ||
+      (record.popupType === "file" && record.file))) ? (
     <div
       id="annotation-popup"
       className="fixed z-50 flex flex-col"
@@ -341,10 +341,10 @@ function SearchSourcesPopover({
     >
       {record.openAbove ? null : <div className="h-2" />}
       <div className="bg-white dark:bg-zinc-800 rounded-2xl shadow-lg border border-gray-200 dark:border-zinc-700 p-2 max-w-sm w-80 max-h-64 overflow-y-auto">
-        {"webSearch" === record.popupType ? (
+        {record.popupType === "webSearch" ? (
           <WebSearchSourcesListView sources={record.sources} compact={true} />
         ) : null}
-        {"file" === record.popupType && record.file ? (
+        {record.popupType === "file" && record.file ? (
           <AttachmentAndImageViewer
             previewImage={false}
             fullWidth={true}
@@ -396,12 +396,21 @@ function ArtifactCards({ cards, title }) {
           {title}
         </Stack>
       )}
-      <div className="flex items-start justify-start max-w-full gap-2 w-full overflow-auto no-scrollbar fade-right-edge py-2 ps-[2px]">
+      <Stack
+        layout="row"
+        align="start"
+        justify="start"
+        gap="2"
+        fullWidth
+        py="2"
+        overflow="auto"
+        className="max-w-full no-scrollbar fade-right-edge ps-[2px]"
+      >
         {filtered.map((item, index) => {
           var value;
           let text;
           value =
-            "image" === item.type ? (
+            item.type === "image" ? (
               <img
                 src={item.image?.url}
                 alt={item.image?.alt}
@@ -411,7 +420,7 @@ function ArtifactCards({ cards, title }) {
                   src: item.image?.url,
                 })}
               />
-            ) : "tm_image_file" === item.type ? (
+            ) : item.type === "tm_image_file" ? (
               <div className="h-[100px]">
                 <AttachmentBlobUrlHook attachment={item}>
                   {({ blobURL }) => (
@@ -443,7 +452,7 @@ function ArtifactCards({ cards, title }) {
               </ReactJsxRuntime.Fragment>
             );
           text =
-            "image" === item.type || "tm_image_file" === item.type
+            item.type === "image" || item.type === "tm_image_file"
               ? "shrink-0 overflow-hidden"
               : "p-2";
           return IsHttpUrl(item.link) ? (
@@ -477,17 +486,17 @@ function ArtifactCards({ cards, title }) {
             </div>
           );
         })}
-      </div>
+      </Stack>
     </div>
   );
 }
 let text2 = "running";
 function Component({ status }) {
-  return "running" === status ? (
+  return status === "running" ? (
     <LoadingSpinner className="w-3 h-3 text-blue-500" />
-  ) : "finished" === status ? (
+  ) : status === "finished" ? (
     <CheckCircleFilledIcon className="w-3 h-3 text-green-500" />
-  ) : "error" === status ? (
+  ) : status === "error" ? (
     <AlertCircleIcon className="w-3 h-3 text-red-500" />
   ) : null;
 }
@@ -519,7 +528,7 @@ function ToolCodeBlock({ block, content }) {
     }),
     found2 =
       (getProviderTools() || []).find(
-        (item) => "PROVIDER_CODE_EXECUTION" === item.providerToolID,
+        (item) => item.providerToolID === "PROVIDER_CODE_EXECUTION",
       ) || null;
   return (
     <Stack

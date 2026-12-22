@@ -53,7 +53,7 @@ const InstalledPluginsHook = (value = []) => {
         serialQueue(async () => {
           let value2 = (await getAppStorage().get(text)) || [],
             state2 =
-              "function" == typeof callback ? callback(value2) : callback;
+              typeof callback == "function" ? callback(value2) : callback;
           setState(state2);
           await getAppStorage().set(text, state2);
           window.dispatchEvent(new Event(text2));

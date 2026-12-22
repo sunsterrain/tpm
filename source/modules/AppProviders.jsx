@@ -70,10 +70,10 @@ let isStorageQuotaError = (value) => {
   if (!value) return false;
   let message = value.message || "";
   return (
-    "QuotaExceededError" === value.name ||
-    "NS_ERROR_DOM_QUOTA_REACHED" === value.name ||
-    22 === value.code ||
-    1014 === value.code ||
+    value.name === "QuotaExceededError" ||
+    value.name === "NS_ERROR_DOM_QUOTA_REACHED" ||
+    value.code === 22 ||
+    value.code === 1014 ||
     /quota|exceeded the quota|exceed(ed)?.*storage/i.test(message)
   );
 };
@@ -86,7 +86,7 @@ let element = {
     fontStyle: "normal",
   },
 };
-null != Font.default.variable && (element.variable = Font.default.variable);
+Font.default.variable != null && (element.variable = Font.default.variable);
 var ChatStorageSection2 = ChatStorageSection2Import;
 polyfillFindLastIndex();
 let LazyStaleVersionReloadDialog = (0, NextDynamic.default)(
@@ -170,7 +170,7 @@ function AppProviders2({ Component: _Viewe, pageProps = {} } = {}) {
     callback = async () => {
       let storedLocale = resolveStoredLocale();
       storedLocale &&
-        "en" !== storedLocale &&
+        storedLocale !== "en" &&
         (await (0, LocalizationApi.f)(storedLocale));
     },
     value6 = (0, NextRouter.useRouter)();
@@ -180,7 +180,7 @@ function AppProviders2({ Component: _Viewe, pageProps = {} } = {}) {
       !ChatStorageSection2.f &&
       !isMissing4 &&
       isMarketingRoute(value6.pathname);
-  return "/sandbox" === value6.pathname ? (
+  return value6.pathname === "/sandbox" ? (
     <_Viewe {...value} />
   ) : (
     <StorageErrorNotice>
@@ -221,7 +221,7 @@ function AppProviders2({ Component: _Viewe, pageProps = {} } = {}) {
                                 ]) +
                                 " " +
                                 ((value &&
-                                  null != value.className &&
+                                  value.className != null &&
                                   value.className) ||
                                   "")
                               }
@@ -237,7 +237,7 @@ function AppProviders2({ Component: _Viewe, pageProps = {} } = {}) {
                             ]) +
                             " " +
                             ((value &&
-                              null != value.className &&
+                              value.className != null &&
                               value.className) ||
                               "")
                           }

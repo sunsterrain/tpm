@@ -3,7 +3,7 @@ function ContextUsageCalculator({
   modelInfo,
   selectedMultimodelIDs,
 }) {
-  let value = messages.findLast((message) => "assistant" === message.role),
+  let value = messages.findLast((message) => message.role === "assistant"),
     total_tokens = value?.usage?.total_tokens || 0,
     number =
       selectedMultimodelIDs.length > 1

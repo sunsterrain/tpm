@@ -1,5 +1,6 @@
 import { Stack } from "../../components/ui/Stack.jsx";
 import { LabeledToggleSwitch } from "../../ui/LabeledToggleSwitch.jsx";
+import { Field } from "../../components/ui/Field.jsx";
 export function AgentsEditorAssignModelCheckbox({
   _,
   enabled2,
@@ -33,9 +34,14 @@ export function AgentsEditorAssignModelCheckbox({
         />
       </div>
       {enabled2 ? (
-        <select
+        <Field
+          as="select"
           data-element-id="agents-editor-model-select"
-          className="block w-full rounded-md border-0 py-1.5 ps-3 pe-10 text-gray-900 dark:text-white dark:bg-zinc-700 ring-1 ring-inset ring-gray-300 dark:ring-gray-500 dark:focus:ring-blue-500 focus:ring-2 focus:ring-blue-600 sm:text-sm sm:leading-6"
+          variant="ringGrayPlain"
+          scale="selectCompact"
+          rounded="md"
+          layout="borderless"
+          className="dark:ring-gray-500 dark:focus:ring-blue-500"
           value={state11 || ""}
           onChange={(event) => {
             let value = event.target.value || null;
@@ -44,7 +50,7 @@ export function AgentsEditorAssignModelCheckbox({
           }}
         >
           {[
-            ...(null !== state11 &&
+            ...(state11 !== null &&
             !items2.map((item) => item.id).includes(state11)
               ? [
                   {
@@ -69,7 +75,7 @@ export function AgentsEditorAssignModelCheckbox({
               {item.title}
             </option>
           ))}
-        </select>
+        </Field>
       ) : null}
     </Stack>
   );

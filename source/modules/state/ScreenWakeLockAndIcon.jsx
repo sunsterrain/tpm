@@ -13,7 +13,7 @@ function ScreenWakeLockAndIcon(props) {
           flag &&
           !flag2 &&
           !value &&
-          "visible" === document.visibilityState
+          document.visibilityState === "visible"
         ) {
           flag2 = true;
           try {
@@ -30,7 +30,7 @@ function ScreenWakeLockAndIcon(props) {
         }
       },
       handleVisibilitychange = () => {
-        "visible" === document.visibilityState && callback();
+        document.visibilityState === "visible" && callback();
       };
     callback();
     document.addEventListener("visibilitychange", handleVisibilitychange);

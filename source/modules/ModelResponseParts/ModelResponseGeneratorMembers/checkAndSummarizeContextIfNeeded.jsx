@@ -29,13 +29,13 @@ export async function checkAndSummarizeContextIfNeeded({
     !message3 ||
     message3.usage.total_tokens / modelInfo.contextLength <
       CONTEXT_SUMMARY_PERCENTAGE_THRESHOLD ||
-    "tm_context_summary" === message.type ||
+    message.type === "tm_context_summary" ||
     messages
-      .filter((message2) => "system" === message2.role)
+      .filter((message2) => message2.role === "system")
       .map((item) => getMessageText(item.content).length)
       .reduce((accumulator, item) => accumulator + item, 0) >
       messages
-        .filter((message2) => "system" !== message2.role)
+        .filter((message2) => message2.role !== "system")
         .map((item) => getMessageText(item.content).length)
         .reduce((accumulator, item) => accumulator + item, 0)
   )
@@ -77,7 +77,7 @@ export async function checkAndSummarizeContextIfNeeded({
       },
     });
   } catch (error2) {
-    if ("AbortError" === error2.name)
+    if (error2.name === "AbortError")
       return {
         result: "aborted",
       };

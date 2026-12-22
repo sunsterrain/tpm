@@ -12,7 +12,7 @@ export function ResponseDeltaMessageView({
   renderMessage,
   renderAvatar,
   lookupPluginByCallParam,
-  showAvatar = !1,
+  showAvatar = false,
   showThinkingBlock,
   contentWidth,
 }) {
@@ -28,7 +28,7 @@ export function ResponseDeltaMessageView({
     hasTextContentResult =
       loading &&
       hasTextContent(deltaMessage) &&
-      0 === getToolCalls(deltaMessage).length;
+      getToolCalls(deltaMessage).length === 0;
   return (
     <ReactJsxRuntime.Fragment>
       <ChatAvatarContainerView
@@ -66,7 +66,10 @@ export function ResponseDeltaMessageView({
             maxWidth: contentWidth,
           }}
         >
-          <LoadingIsAssistantTypingView loading={!0} isAssistantTyping={!0} />
+          <LoadingIsAssistantTypingView
+            loading={true}
+            isAssistantTyping={true}
+          />
         </Stack>
       ) : null}
     </ReactJsxRuntime.Fragment>

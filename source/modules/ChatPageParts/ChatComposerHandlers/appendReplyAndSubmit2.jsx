@@ -68,7 +68,7 @@ export async function appendReplyAndSubmit2(
       outputSettings: pickOutputSettingsResult,
     }),
     callback6Result = callback6({
-      ...("string" == typeof text5
+      ...(typeof text5 == "string"
         ? {
             role: "user",
             content: text5,
@@ -127,7 +127,7 @@ export async function appendReplyAndSubmit2(
     list2 = list;
     setTimeout(() => {
       let role = list2[list2.length - 1]?.role;
-      ("user" !== role && streaming3) ||
+      (role !== "user" && streaming3) ||
         ((value6 = "end", value15) => {
           let elements = document.querySelectorAll(".response-block"),
             element = elements[elements.length - 1];
@@ -135,14 +135,14 @@ export async function appendReplyAndSubmit2(
             Math.max(
               element?.offsetTop -
                 100 +
-                ("end" === value6 ? element?.offsetHeight : 0),
+                (value6 === "end" ? element?.offsetHeight : 0),
               0,
             ),
             true,
             value15,
           );
         })(
-          "user" === role ? "end" : "beginning",
+          role === "user" ? "end" : "beginning",
           "after_non_streaming_message_" + role,
         );
       callback17();

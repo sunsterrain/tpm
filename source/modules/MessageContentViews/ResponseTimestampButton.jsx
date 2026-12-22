@@ -20,6 +20,7 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { RefreshIcon } from "../ChatStorage.jsx";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function ResponseTimestampButton({
   J: J10,
   showTimestamp,
@@ -108,7 +109,7 @@ export function ResponseTimestampButton({
           {isChatFeatureEnabled("actionButtons.regenerate", chatFeatures) &&
           showRegenerate &&
           onlyShowActions.includes("regenerate") ? (
-            <button
+            <Button
               type="button"
               aria-label={J10({
                 id: "MGQhyW",
@@ -122,15 +123,21 @@ export function ResponseTimestampButton({
               onClick={() => {
                 onRegenerateMessage?.(message);
               }}
-              className="group/canvas-btn relative w-9 h-9 rounded-lg text-slate-900 dark:text-white enabled:hover:bg-slate-900/20 enabled:active:bg-slate-900/25 dark:enabled:hover:bg-white/20 dark:enabled:active:bg-white/25 transition-all flex overflow-hidden items-center justify-center disabled:opacity-30"
+              rounded="lg"
+              layout="rowCenter"
+              transition="all"
+              box="9"
+              position="relative"
+              overflowHidden
+              className="group/canvas-btn text-slate-900 dark:text-white enabled:hover:bg-slate-900/20 enabled:active:bg-slate-900/25 dark:enabled:hover:bg-white/20 dark:enabled:active:bg-white/25 disabled:opacity-30"
             >
               <RefreshIcon className="w-5 h-5 shrink-0" />
-            </button>
+            </Button>
           ) : null}
           {isChatFeatureEnabled("messageActions.edit", chatFeatures) &&
           showEdit &&
           onlyShowActions.includes("edit") ? (
-            <button
+            <Button
               aria-label={J10({
                 id: "QjH-ZX",
               })}
@@ -148,15 +155,20 @@ export function ResponseTimestampButton({
               data-tooltip-place="top"
               onClick={() => onEditMessage(index)}
               disabled={editDisabled}
-              className="w-9 h-9 rounded-lg text-slate-900 dark:text-white enabled:hover:bg-slate-900/20  enabled:active:bg-slate-900/25 dark:enabled:hover:bg-white/20 dark:enabled:active:bg-white/25 transition-all flex overflow-hidden items-center justify-center disabled:opacity-30"
+              rounded="lg"
+              layout="rowCenter"
+              transition="all"
+              box="9"
+              overflowHidden
+              className="text-slate-900 dark:text-white enabled:hover:bg-slate-900/20 enabled:active:bg-slate-900/25 dark:enabled:hover:bg-white/20 dark:enabled:active:bg-white/25 disabled:opacity-30"
             >
               <EditPencilIcon className="w-5 h-5 shrink-0" />
-            </button>
+            </Button>
           ) : null}
           {isChatFeatureEnabled("messageActions.copy", chatFeatures) &&
           showCopy &&
           onlyShowActions.includes("copy") ? (
-            <button
+            <Button
               aria-label={
                 ee2
                   ? J10({
@@ -176,10 +188,14 @@ export function ResponseTimestampButton({
                 textContent && navigator.clipboard.writeText(textContent);
                 et2(true);
               }}
-              className={joinClassNames(
-                ee2 ? "w-fit px-2" : "w-9",
-                "gap-1.5 h-9 rounded-lg text-sm text-slate-900 dark:text-white hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25 transition-all flex overflow-hidden items-center justify-center",
-              )}
+              variant="menu"
+              rounded="lg"
+              layout="rowCenter"
+              gap="1.5"
+              transition="all"
+              scale="sm"
+              overflowHidden
+              className={joinClassNames("h-9", ee2 ? "w-fit px-2" : "w-9")}
             >
               <OverlappingSquaresIcon className="w-5 h-5 shrink-0" />
               {ee2 ? (
@@ -187,7 +203,7 @@ export function ResponseTimestampButton({
                   <Trans id="PiH3UR" />
                 </span>
               ) : null}
-            </button>
+            </Button>
           ) : null}
           {ea2.length > 0 && (
             <MenuButton
@@ -224,27 +240,35 @@ export function ResponseTimestampButton({
                 {ea2.map((item) => (
                   <MenuItem key={item.id}>
                     {({ focus }) => (
-                      <button
+                      <Button
                         data-element-id="response-more-menu-item"
                         data-element-key={item.id}
                         onClickCapture={(event) => {
                           item.onClick(event);
                           item.closeOnClick && close();
                         }}
-                        data-tooltip-id={item.tooltip ? "global" : void 0}
+                        data-tooltip-id={item.tooltip ? "global" : undefined}
                         data-tooltip-content={item.tooltip}
                         data-tooltip-place={inlineStartPlace}
+                        rounded="lg"
+                        layout="row"
+                        fullWidth
+                        scale="sm"
+                        padding="slim"
+                        wrap="nowrap"
+                        noShrink
+                        antialiased
                         className={joinClassNames(
+                          "group min-w-[90px] space-x-2",
                           item.className,
                           focus
                             ? "bg-slate-900/20 dark:bg-white/20"
                             : "text-slate-900 dark:text-white active:bg-slate-900/25 dark:active:bg-white/25",
-                          "antialiased group min-w-[90px] flex shrink-0 whitespace-nowrap space-x-2 w-full items-center rounded-lg px-2 py-2 text-sm",
                         )}
                       >
                         <item.Icon className={joinClassNames("w-4 h-4")} />
                         <span>{item.label}</span>
-                      </button>
+                      </Button>
                     )}
                   </MenuItem>
                 ))}

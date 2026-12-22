@@ -20,21 +20,21 @@ export async function toolboxHandler({
 }) {
   let value, handleFunctionNameParamsResult, describeToolboxSessionResult;
   try {
-    value = "string" == typeof params ? JSON.parse(params) : params;
-    if ("string" != typeof value?.code || !value.code.trim())
+    value = typeof params == "string" ? JSON.parse(params) : params;
+    if (typeof value?.code != "string" || !value.code.trim())
       throw Error("Toolbox requires a non-empty code string.");
     if (
-      void 0 !== value.session_id &&
-      ("string" != typeof value.session_id || !value.session_id)
+      value.session_id !== undefined &&
+      (typeof value.session_id != "string" || !value.session_id)
     )
       throw Error("session_id must be a non-empty string.");
     if (!this.pluginRunner?.runPlugin)
       throw Error("Toolbox is unavailable in this environment.");
     if (
-      void 0 !== value.attachmentIDs &&
+      value.attachmentIDs !== undefined &&
       (!Array.isArray(value.attachmentIDs) ||
         value.attachmentIDs.some(
-          (attachmentID) => "string" != typeof attachmentID || !attachmentID,
+          (attachmentID) => typeof attachmentID != "string" || !attachmentID,
         ))
     )
       throw Error("attachmentIDs must be an array of attachment IDs.");

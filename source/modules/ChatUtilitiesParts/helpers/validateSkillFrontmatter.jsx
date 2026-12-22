@@ -2,7 +2,7 @@ let value6 = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 export const validateSkillFrontmatter = (object, { dirName } = {}) => {
   let items = [],
     items2 = [];
-  if (!object || "object" != typeof object) {
+  if (!object || typeof object != "object") {
     items2.push("Frontmatter must be an object.");
     return {
       ok: false,
@@ -11,8 +11,8 @@ export const validateSkillFrontmatter = (object, { dirName } = {}) => {
     };
   }
   let { name, description, compatibility } = object,
-    matches = null != name && "" !== name;
-  if (matches && "string" != typeof name) items2.push("`name` must be text.");
+    matches = name != null && name !== "";
+  if (matches && typeof name != "string") items2.push("`name` must be text.");
   else if (matches) {
     name.length > 64 && items.push("`name` exceeds 64 characters.");
     value6.test(name) ||
@@ -25,7 +25,7 @@ export const validateSkillFrontmatter = (object, { dirName } = {}) => {
         `\`name\` (${name}) does not match parent directory name (${dirName}).`,
       );
   } else items.push("Frontmatter `name` is missing.");
-  "string" != typeof description || 0 === description.trim().length
+  typeof description != "string" || description.trim().length === 0
     ? items2.push(
         "`description` is required (1-1024 chars, what + when to use).",
       )
@@ -33,11 +33,11 @@ export const validateSkillFrontmatter = (object, { dirName } = {}) => {
       items.push(
         "`description` exceeds 1024 characters; it will still be loaded.",
       );
-  "string" == typeof compatibility &&
+  typeof compatibility == "string" &&
     compatibility.length > 500 &&
     items.push("`compatibility` exceeds 500 characters.");
   return {
-    ok: 0 === items2.length,
+    ok: items2.length === 0,
     warnings: items,
     errors: items2,
   };

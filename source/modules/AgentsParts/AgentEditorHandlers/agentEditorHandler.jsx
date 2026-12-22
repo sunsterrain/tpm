@@ -29,7 +29,7 @@ export async function agentEditorHandler({ _, callback }) {
       } catch (error) {
         console.error("Failed to load memory blob:", error);
       }
-      if (!value || (item.metadata?.size > 0 && 0 === value.size))
+      if (!value || (item.metadata?.size > 0 && value.size === 0))
         throw {
           userMessage: _({
             id: "Tibn1I",
@@ -48,7 +48,7 @@ export async function agentEditorHandler({ _, callback }) {
         metadata: {
           ...item.metadata,
           localBlobID: localBlobID,
-          memoryBlobURL: void 0,
+          memoryBlobURL: undefined,
         },
       };
     }),

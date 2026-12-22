@@ -18,7 +18,7 @@ export function ProviderSettingsSecretEditButtonView({
 }) {
   let { i18n, _: _ } = useLingui(),
     inputRef = React.useRef(null),
-    matches = void 0 !== draftValue;
+    matches = draftValue !== undefined;
   return (React.useEffect(() => {
     autoFocus && inputRef.current?.focus();
   }, [autoFocus]),

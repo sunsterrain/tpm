@@ -131,12 +131,11 @@ export function McpServersSetupConnectorButtonView({
     };
   return (
     <Stack
-      className="grow"
-      layout="row"
+      layout="column"
       align="start"
       justify="start"
-      extraClassName="flex-col"
       gap="4"
+      className="grow"
     >
       {flag ? (
         <Stack layout="row" align="center" justify="between" gap="2" fullWidth>
@@ -220,15 +219,16 @@ export function McpServersSetupConnectorButtonView({
         </Stack>
       )}
       {!value && flag ? (
-        <button
+        <Button
           data-element-id="mcp-servers-example-button"
           onClick={() => {
             setDraftMCPServersJSON(mcpServersConfigExample);
           }}
-          className="text-blue-500 hover:underline font-semibold"
+          variant="link"
+          weight="semibold"
         >
           <Trans id="rBufMP" />
-        </button>
+        </Button>
       ) : null}
       {text ? (
         <Stack className="text-red-500" textSize="sm" fullWidth>
@@ -282,14 +282,16 @@ export function McpServersSetupConnectorButtonView({
           />
         </Stack>
       ) : (
-        <div
+        <Stack
+          fullWidth
+          position="relative"
+          fullHeight
           className={joinClassNames(
-            "relative w-full h-full",
             isDisabled ? "opacity-50 pointer-events-none " : "",
           )}
         >
           <Stack space="2">
-            {0 === _.length ? (
+            {_.length === 0 ? (
               <div className="text-slate-500 text-sm w-full p-4 text-center border-2 border-slate-300 border-dashed rounded-lg dark:bg-white/10 dark:border-slate-600">
                 <Trans id="lVU8r2" />
               </div>
@@ -382,7 +384,7 @@ export function McpServersSetupConnectorButtonView({
               );
             })}
           </Stack>
-        </div>
+        </Stack>
       )}
     </Stack>
   );

@@ -107,12 +107,12 @@ export function createConversationMessages() {
     onShareArtifact,
   }) {
     let { _: _ } = useLingui(),
-      isMissing = !renderOnlyPart || "content" === renderOnlyPart,
+      isMissing = !renderOnlyPart || renderOnlyPart === "content",
       value = isMissing && eb(message),
       value2 = value ? getTruncationReason(message) : null,
-      isMissing2 = !renderOnlyPart || "thinking" === renderOnlyPart,
-      isMissing3 = !renderOnlyPart || "tools" === renderOnlyPart,
-      isMissing4 = !renderOnlyPart || "provider-tools" === renderOnlyPart,
+      isMissing2 = !renderOnlyPart || renderOnlyPart === "thinking",
+      isMissing3 = !renderOnlyPart || renderOnlyPart === "tools",
+      isMissing4 = !renderOnlyPart || renderOnlyPart === "provider-tools",
       { attachmentRegistry } = useAttachmentViewer(),
       { getImageProps } = useViewableImageProps(),
       [showRaw, setShowRaw] = React.useState(false),
@@ -137,20 +137,20 @@ export function createConversationMessages() {
                     for (let item3 of Array.isArray(item2?.sources)
                       ? item2.sources
                       : []) {
-                      let url = "string" == typeof item3?.url ? item3.url : "";
+                      let url = typeof item3?.url == "string" ? item3.url : "";
                       if (!url) continue;
                       let title =
-                          "string" == typeof item3?.title
+                          typeof item3?.title == "string"
                             ? item3.title
-                            : void 0,
+                            : undefined,
                         snippet =
-                          "string" == typeof item3?.snippet
+                          typeof item3?.snippet == "string"
                             ? item3.snippet
-                            : void 0,
+                            : undefined,
                         faviconDomain =
-                          "string" == typeof item3?.faviconDomain
+                          typeof item3?.faviconDomain == "string"
                             ? item3.faviconDomain
-                            : void 0,
+                            : undefined,
                         text = `${url}::${snippet || ""}`;
                       if (map.has(text)) continue;
                       let prefixedUrlKey = createPrefixedUrlKey({
@@ -202,11 +202,11 @@ export function createConversationMessages() {
                   : []) {
                   if (item2?.type !== "tm_file_attachment") continue;
                   let fileID =
-                      "string" == typeof item2?.fileID ? item2.fileID : "",
+                      typeof item2?.fileID == "string" ? item2.fileID : "",
                     fileName =
-                      "string" == typeof item2?.fileName ? item2.fileName : "",
+                      typeof item2?.fileName == "string" ? item2.fileName : "",
                     apiType =
-                      "string" == typeof item2?.apiType ? item2.apiType : "",
+                      typeof item2?.apiType == "string" ? item2.apiType : "",
                     text = `${apiType}:${fileID || fileName}`;
                   if (text.trim())
                     if (map.has(text)) {
@@ -248,7 +248,7 @@ export function createConversationMessages() {
         () =>
           Array.isArray(message.content)
             ? message.content.filter((item) =>
-                "thinking" === item.type
+                item.type === "thinking"
                   ? isMissing2
                   : item.type === PROVIDER_TOOL_CALL_TYPE
                     ? isMissing4
@@ -269,13 +269,13 @@ export function createConversationMessages() {
         [message.content, isMissing, isMissing2, isMissing4],
       ),
       text2 = isMissing ? getMessageText(message.content) : "";
-    "assistant" === message.role && (text2 = wrapJsonInCodeFence(text2));
+    message.role === "assistant" && (text2 = wrapJsonInCodeFence(text2));
     MountEffectHook(() => {
       if (!animateCharacters) return;
       let setIntervalResult = setInterval(() => {
         setState2((previousState2) => {
           if (
-            null === previousState2 ||
+            previousState2 === null ||
             !(previousState2.length < text2.length)
           ) {
             clearInterval(setIntervalResult);
@@ -318,8 +318,8 @@ export function createConversationMessages() {
         window.location.href = `${window.location.origin}/#chat=${chatId}&messageId=${message.uuid}`;
       }, [message]);
     if (
-      ("system" === message.role && !showSystemMessage) ||
-      "training-message" === message.type
+      (message.role === "system" && !showSystemMessage) ||
+      message.type === "training-message"
     )
       return null;
     let callback = (value5, { alwaysShowRichContent } = {}) => {
@@ -337,7 +337,7 @@ export function createConversationMessages() {
         );
       },
       plugin =
-        "tool" === message.role &&
+        message.role === "tool" &&
         lookupPluginByCallParam?.({
           pluginUUID: message.pluginUUID,
           function: {
@@ -346,8 +346,8 @@ export function createConversationMessages() {
         }),
       matches =
         plugin?.authenticationType === "AUTH_TYPE_OAUTH" &&
-        false === callback(plugin);
-    if ("tool-response" === message.type && "error" === message.format)
+        callback(plugin) === false;
+    if (message.type === "tool-response" && message.format === "error")
       return null;
     if (matches)
       return (
@@ -366,16 +366,15 @@ export function createConversationMessages() {
         </div>
       );
     if (
-      ("tool" === message.role &&
+      (message.role === "tool" &&
         (!message.content ||
           message.content.startsWith?.(`<${TM_PLUGIN_OUTPUT_TYPE}`) ||
           (plugin &&
-            false ===
-              callback(plugin, {
-                alwaysShowRichContent: true,
-              })) ||
+            callback(plugin, {
+              alwaysShowRichContent: true,
+            }) === false) ||
           message?.pluginResponse?.type === "hidden")) ||
-      ("tool-response" === message.type &&
+      (message.type === "tool-response" &&
         message?.pluginResponse?.type === "respond_to_ai") ||
       (isMissing3 &&
         !value &&
@@ -384,10 +383,10 @@ export function createConversationMessages() {
         message.tool_calls &&
         message.tool_calls
           .filter(Boolean)
-          .every((item) => false === callback(item)))
+          .every((item) => callback(item) === false))
     )
       return null;
-    if ("clear-context" === message.type)
+    if (message.type === "clear-context")
       return (
         <div
           data-element-id="clear-context-divider"
@@ -422,7 +421,7 @@ export function createConversationMessages() {
           />
         </div>
       );
-    if ("tm_context_summary" === message.type) {
+    if (message.type === "tm_context_summary") {
       if (!showContextSummary) return null;
       let isMissing6 = !message.contextSummary?.content;
       return (
@@ -510,11 +509,11 @@ export function createConversationMessages() {
           components={components}
           key={value10}
         >
-          {null !== state2 ? state2 : wrapJsonInCodeFence(value5)}
+          {state2 !== null ? state2 : wrapJsonInCodeFence(value5)}
         </MathRenderer>
       ),
       Component = (props, value5) =>
-        "text" === props.type ? (
+        props.type === "text" ? (
           renderTextContent(
             props.textAnnotations
               ? (function ({ block, webSearchSources, fileAttachments }) {
@@ -529,11 +528,11 @@ export function createConversationMessages() {
                     let startIndex = item.startIndex,
                       endIndex = item.endIndex;
                     if (
-                      "number" == typeof endIndex &&
+                      typeof endIndex == "number" &&
                       !(endIndex < 0) &&
                       !(endIndex > value10.length)
                     ) {
-                      if ("tm_file_attachment" === item.type) {
+                      if (item.type === "tm_file_attachment") {
                         let fileName = item.fileName || "file",
                           fileID = item.fileID || "",
                           value11 =
@@ -548,7 +547,7 @@ export function createConversationMessages() {
                           value12 = value10.slice(0, startIndex).endsWith("]("),
                           value13 = endIndex;
                         value12 &&
-                          ")" === value10[endIndex] &&
+                          value10[endIndex] === ")" &&
                           (value13 = endIndex + 1);
                         let text3 = `[file](#tm-file:${value11}%7C${encodeURIComponent(fileName)})`;
                         value10 =
@@ -557,7 +556,7 @@ export function createConversationMessages() {
                           value10.slice(value13);
                         continue;
                       }
-                      if ("tm_web_search_source" === item.type) {
+                      if (item.type === "tm_web_search_source") {
                         let filtered = (
                           Array.isArray(item.sources) ? item.sources : []
                         )
@@ -570,7 +569,7 @@ export function createConversationMessages() {
                               );
                             return index2 >= 0 ? index2 : null;
                           })
-                          .filter((item2) => null !== item2);
+                          .filter((item2) => item2 !== null);
                         if (!filtered.length) continue;
                         let items = [
                             ...new Set(
@@ -593,8 +592,10 @@ export function createConversationMessages() {
                           joined2 = items.join(","),
                           text3 = `[cite](#tm-cite:${joined}%7C${joined2})`,
                           text4 =
-                            "```" ===
-                            value10.slice(Math.max(0, endIndex - 3), endIndex)
+                            value10.slice(
+                              Math.max(0, endIndex - 3),
+                              endIndex,
+                            ) === "```"
                               ? "\n"
                               : "";
                         value10 =
@@ -614,7 +615,7 @@ export function createConversationMessages() {
               : props.text,
             value5,
           )
-        ) : "thinking" === props.type ? (
+        ) : props.type === "thinking" ? (
           showThinkingBlock && props.thinking ? (
             <ThinkingBlockView
               durationSeconds={Math.round(
@@ -625,10 +626,10 @@ export function createConversationMessages() {
               key={value5}
             />
           ) : null
-        ) : "tool_use" === props.type ? null : props.type ===
+        ) : props.type === "tool_use" ? null : props.type ===
           ATTACHMENT_REF_TYPE ? (
           <ImageContentBlock attachmentID={props.id} key={props.id || value5} />
-        ) : "image_url" === props.type ? (
+        ) : props.type === "image_url" ? (
           <Stack fullWidth>
             <img
               src={props.image_url?.url}
@@ -638,7 +639,7 @@ export function createConversationMessages() {
               })}
             />
           </Stack>
-        ) : "tm_image_file" === props.type ? (
+        ) : props.type === "tm_image_file" ? (
           <Stack fullWidth>
             <AttachmentBlobUrlHook attachment={props}>
               {({ blobURL }) => (
@@ -665,14 +666,13 @@ export function createConversationMessages() {
             props.type,
           ) ? (
           <Stack
-            mt="1"
-            layout="row"
+            layout="column"
             align="start"
             justify="start"
-            className="flex-col"
             gap="2"
-            mb="2"
             fullWidth
+            mb="2"
+            mt="1"
           >
             <BlockAllowPreviewView block={props} />
           </Stack>
@@ -686,13 +686,13 @@ export function createConversationMessages() {
         ),
       isMissing7 =
         !(isMissing3 && (message.function_call || message.tool_calls)) &&
-        "attachment" !== message.type &&
-        "tool-response" !== message.type &&
+        message.type !== "attachment" &&
+        message.type !== "tool-response" &&
         message.content,
       matches2 =
-        "assistant" === message.role &&
+        message.role === "assistant" &&
         Array.isArray(message.content) &&
-        1 !== message.content.filter((item) => "text" === item.type).length,
+        message.content.filter((item) => item.type === "text").length !== 1,
       name = message.function_call?.name,
       amount2 = message.threads?.length
         ? message.threads.findLastIndex(

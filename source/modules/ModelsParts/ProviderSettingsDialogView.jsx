@@ -41,7 +41,7 @@ export const ProviderSettingsDialogView = ({
       Object.values(draftSettings2).some(Boolean),
     handleSettingFieldChange = React.useCallback((value, value2) => {
       setError("");
-      null === value2
+      value2 === null
         ? setDraftSettings((previousDraftSettings) => {
             let result = {
               ...previousDraftSettings,
@@ -198,7 +198,7 @@ export const ProviderSettingsDialogView = ({
               setError("");
             }}
             onClearSettings={handleClearSettings}
-            onTestConnection={onTestSettings ? helper : void 0}
+            onTestConnection={onTestSettings ? helper : undefined}
             key={provider.id}
           />
         ) : null}

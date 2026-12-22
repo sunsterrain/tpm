@@ -99,7 +99,7 @@ let fileToAttachment = async (blob, { saveBlob }) => {
     });
     if (detectFileFormatResult === DOCUMENT_FILE_FORMAT.PDF) {
       let pdfText = await extractPdfText(blob);
-      if ("success" === pdfText.state) {
+      if (pdfText.state === "success") {
         let content = pdfText.content;
         return handleNameType({
           ...options,
@@ -174,7 +174,7 @@ let fileToAttachment = async (blob, { saveBlob }) => {
         throw Error("Could not read the file.");
       }
     let fileContent = await readFileContent(blob);
-    if ("string" == typeof fileContent)
+    if (typeof fileContent == "string")
       return handleNameType({
         ...options,
         fileFormat: DOCUMENT_FILE_FORMAT.TEXT,
@@ -188,7 +188,7 @@ let fileToAttachment = async (blob, { saveBlob }) => {
     });
   } catch (error) {
     console.error("Error parsing attachment", error);
-    if ("QuotaExceededError" === error.name)
+    if (error.name === "QuotaExceededError")
       throw Error("Storage quota exceeded. Please free up some space.");
     throw error;
   }

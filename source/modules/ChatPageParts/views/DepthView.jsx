@@ -11,7 +11,7 @@ export function DepthView({ depth = 0 }) {
       }).map((item, index) => (
         <div
           className={joinClassNames(
-            "always-dark" === value
+            value === "always-dark"
               ? "bg-gray-700"
               : "bg-slate-300 dark:bg-gray-700",
             "absolute top-0 bottom-0 w-px -mt-2",

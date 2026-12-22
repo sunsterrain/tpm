@@ -20,7 +20,7 @@ export function AccountDialogView({
   let { _: _ } = useLingui(),
     [flag, setFlag] = React.useState(false),
     { user } = useHostedUser(),
-    isMissing = !!user && "anonymous" !== user.externalUserID;
+    isMissing = !!user && user.externalUserID !== "anonymous";
   handleEnabled({
     enabled: showSecurity && isMissing,
   });
@@ -40,7 +40,7 @@ export function AccountDialogView({
     );
     if (storedValue) {
       window.sessionStorage.removeItem(MFA_OPEN_SECURITY_SESSION_KEY);
-      setTarget("newCodes" === storedValue ? "newCodes" : "security");
+      setTarget(storedValue === "newCodes" ? "newCodes" : "security");
     }
   });
   let helper = () => {
@@ -81,8 +81,8 @@ export function AccountDialogView({
       {state ? (
         <AccountSecuritySection
           showSecurity={showSecurity}
-          focusSection={"profile" === state ? "profile" : "security"}
-          initialSecurityView={"newCodes" === state ? "newCodes" : "overview"}
+          focusSection={state === "profile" ? "profile" : "security"}
+          initialSecurityView={state === "newCodes" ? "newCodes" : "overview"}
           onBusyChange={handleBusyChange}
           key={`${count}-${user?.id || ""}`}
         />

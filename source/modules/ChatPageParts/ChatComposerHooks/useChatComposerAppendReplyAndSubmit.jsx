@@ -98,7 +98,7 @@ export function useChatComposerAppendReplyAndSubmit({
     }
   });
   React.useEffect(() => {
-    inert && 0 === state4.size && callback39();
+    inert && state4.size === 0 && callback39();
   }, [inert, state4.size]);
   let appendReplyAndSubmit = (...args) =>
     appendReplyAndSubmit2(

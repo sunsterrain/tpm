@@ -16,17 +16,20 @@ export function DynamicContextResultsExpandButtonView({ results }) {
   let { i18n } = useLingui(),
     [flag, setFlag] = React.useState(false),
     [result, setResult] = React.useState(null),
-    value = results.some((result2) => "pending" === result2.status),
-    value2 = results.some((result2) => "error" === result2.status);
+    value = results.some((result2) => result2.status === "pending"),
+    value2 = results.some((result2) => result2.status === "error");
   return (
     <div>
       <Stack pxAt750="2">
-        <button
+        <Button
           data-element-id="dynamic-context-results-expand-button"
           onClick={() => setFlag((previousFlag) => !previousFlag)}
+          layout="rowStart"
+          gap="2"
+          scale="sm"
           className={joinClassNames(
+            "text-gray-500 hover:underline",
             flag ? "flex w-full" : "inline-flex",
-            "text-gray-500 flex items-center justify-start gap-2 text-sm hover:underline",
           )}
         >
           {value2 ? (
@@ -61,7 +64,7 @@ export function DynamicContextResultsExpandButtonView({ results }) {
               </span>
             </ReactJsxRuntime.Fragment>
           )}
-        </button>
+        </Button>
         {flag ? (
           <Stack className="ms-1" padding="2" textSize="xs" space="1">
             {results.map((result2) => {
@@ -76,11 +79,11 @@ export function DynamicContextResultsExpandButtonView({ results }) {
                   gap="2"
                   key={result2.source.id}
                 >
-                  {"pending" === result2.status ? (
+                  {result2.status === "pending" ? (
                     <LoadingSpinner />
-                  ) : "done" === result2.status ? (
+                  ) : result2.status === "done" ? (
                     <CheckIcon className="text-green-600 dark:text-green-500 h-5 w-5 shrink-0" />
-                  ) : "error" === result2.status ? (
+                  ) : result2.status === "error" ? (
                     <CloseIcon className="text-red-600 dark:text-red-500 h-5 w-5 shrink-0" />
                   ) : null}
                   <span className="cursor-default bg-slate-900/10 dark:bg-white/10 text-slate-600 dark:text-white/70 px-1.5 py-0.5 text-xs rounded-md font-semibold capitalize">
@@ -92,11 +95,11 @@ export function DynamicContextResultsExpandButtonView({ results }) {
                     data-element-id="dynamic-context-result-details-button"
                     data-element-key={result2.source.id}
                     onClick={() => setResult(result2)}
-                    className="focus-visible:outline-slate-600 dark:focus-visible:outline-slate-400 rounded-lg -ms-1"
-                    padding="icon"
-                    extraClassName="hover:underline"
+                    rounded="lg"
                     layout="rowCenter"
                     gap="2"
+                    padding="icon"
+                    className="focus-visible:outline-slate-600 dark:focus-visible:outline-slate-400 -ms-1 hover:underline"
                   >
                     <Text weight="medium">
                       {result2.source.name ||

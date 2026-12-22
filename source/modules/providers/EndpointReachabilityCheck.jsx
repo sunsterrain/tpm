@@ -39,7 +39,7 @@ async function checkEndpointReachability(url) {
     });
     if (response.ok) {
       let data = await response.json();
-      flag2 = true === data.reachable;
+      flag2 = data.reachable === true;
     }
   } catch (error) {
     console.error("Server CORS check failed:", error);

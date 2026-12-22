@@ -18,9 +18,12 @@ import { Trans } from "@lingui/react";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { ContainerBox } from "../../components/ui/ContainerBox.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 import { SlateNote } from "../../components/common/SlateNote.jsx";
+import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { MediumBodyText } from "../../components/common/MediumBodyText.jsx";
 export function ModelsDetailEditButton({
   modelInfo,
@@ -51,10 +54,9 @@ export function ModelsDetailEditButton({
   extraTabs,
 }) {
   return (
-    <Stack
+    <ContainerBox
       gap="4"
       py="4"
-      container
       className="bg-slate-50 dark:bg-white/5"
       layout="column"
       extraClassName="sm:h-full"
@@ -62,10 +64,12 @@ export function ModelsDetailEditButton({
       rounded="xl"
     >
       <Stack px="4" antialiased>
-        <div
-          className={joinClassNames(
-            "flex justify-between gap-4 flex-wrap items-center",
-          )}
+        <Stack
+          layout="wrap"
+          align="center"
+          justify="between"
+          gap="4"
+          className={joinClassNames()}
         >
           <Stack layout="row" align="center" justify="start" gap="2">
             <ModelAndProviderIcons
@@ -186,12 +190,19 @@ export function ModelsDetailEditButton({
                     className="z-50 mt-1 ring-1 ring-slate-200 dark:ring-white/[15%] rounded-xl bg-white shadow-lg focus:outline-none p-1 flex flex-col gap-1 dark:bg-[--main-dark-popup-color]"
                   >
                     <MenuItem as={React.Fragment}>
-                      <button
+                      <Button
                         data-element-id="models-detail-multi-default-toggle-menu-item"
                         onClick={onToggleMultiDefault}
+                        rounded="lg"
+                        layout="row"
+                        gap="2"
+                        transition="colors"
+                        scale="sm"
+                        padding="cozy"
+                        align="start"
+                        antialiased
                         className={joinClassNames(
-                          "flex items-center gap-2 px-3 py-2 text-sm rounded-lg text-start antialiased transition-colors text-slate-900 dark:text-white",
-                          "data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20",
+                          "text-slate-900 dark:text-white data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20",
                         )}
                       >
                         {isDefault ? (
@@ -209,14 +220,14 @@ export function ModelsDetailEditButton({
                             </span>
                           </ReactJsxRuntime.Fragment>
                         )}
-                      </button>
+                      </Button>
                     </MenuItem>
                   </MenuItems>
                 </Menu>
               ) : null}
             </Stack>
           </Stack>
-        </div>
+        </Stack>
         <TabBar
           data-element-id="models-detail-tab-list"
           tabList={value}
@@ -295,12 +306,10 @@ export function ModelsDetailEditButton({
                       ]
                     : []),
                 ].map((item) => (
-                  <Stack
-                    fullWidth
-                    className="max-w-md"
-                    layout="grid"
-                    columns="3"
-                    gap="4"
+                  <ResponsiveGrid
+                    columns={3}
+                    gap={4}
+                    className="w-full max-w-md"
                     key={item.label}
                   >
                     <Text as="p" tone="body" className="col-span-1">
@@ -316,15 +325,13 @@ export function ModelsDetailEditButton({
                         {item.value}
                       </Text>
                     </div>
-                  </Stack>
+                  </ResponsiveGrid>
                 ))}
                 {showModelPricing ? (
-                  <Stack
-                    fullWidth
-                    className="max-w-md"
-                    layout="grid"
-                    columns="3"
-                    gap="4"
+                  <ResponsiveGrid
+                    columns={3}
+                    gap={4}
+                    className="w-full max-w-md"
                   >
                     <Text as="p" tone="body" className="col-span-1">
                       <Trans id="aHCEmh" />
@@ -424,13 +431,19 @@ export function ModelsDetailEditButton({
                         </ReactJsxRuntime.Fragment>
                       )}
                     </MediumBodyText>
-                  </Stack>
+                  </ResponsiveGrid>
                 ) : null}
                 <Stack layout="row" gap="4">
                   <Text as="p" tone="body" className="w-[139px]">
                     <Trans id="PpZkda" />
                   </Text>
-                  <Stack layout="grid" columns="2" columnsAt550="3" gap="2">
+                  <ResponsiveGrid
+                    columns={{
+                      base: 2,
+                      "@550": 3,
+                    }}
+                    gap={2}
+                  >
                     {E10.map((item) => {
                       let _Views = item.icon;
                       return (
@@ -441,9 +454,10 @@ export function ModelsDetailEditButton({
                           cursor="default"
                           key={item.label}
                         >
-                          <span
+                          <Text
+                            rounded="md"
+                            padding="1"
                             className={joinClassNames(
-                              "p-1 rounded-md",
                               item.isSupported
                                 ? "bg-blue-100 text-blue-600 dark:bg-blue-800 dark:text-blue-200"
                                 : "bg-neutral-200 text-neutral-400 dark:bg-neutral-600",
@@ -463,21 +477,21 @@ export function ModelsDetailEditButton({
                             ) : (
                               <CloseIcon className="w-3.5 h-3.5" />
                             )}
-                          </span>
-                          <span
+                          </Text>
+                          <Text
+                            scale="sm"
                             className={joinClassNames(
-                              "text-sm",
                               item.isSupported
                                 ? "text-slate-900 dark:text-white"
                                 : "text-neutral-400 dark:text-neutral-500",
                             )}
                           >
                             {item.label}
-                          </span>
+                          </Text>
                         </Stack>
                       );
                     })}
-                  </Stack>
+                  </ResponsiveGrid>
                 </Stack>
                 {L10.length > 0 ? (
                   <Stack layout="row" gap="4">
@@ -513,26 +527,25 @@ export function ModelsDetailEditButton({
                   </Stack>
                 ) : null}
                 {modelInfo.source || modelInfo.system ? null : (
-                  <Stack
-                    className="max-w-md"
-                    fullWidth
-                    layout="grid"
-                    columns="3"
-                    gap="4"
+                  <ResponsiveGrid
+                    columns={3}
+                    gap={4}
+                    className="max-w-md w-full"
                   >
                     <Text as="p" tone="body" className="col-span-1">
                       <Trans id="XDMosx" />
                     </Text>
                     <div className="col-span-2">
-                      <button
+                      <Button
                         data-element-id="models-detail-json-toggle-button"
                         onClick={() => M10(!A10)}
-                        className="text-blue-600 hover:underline font-semibold dark:text-blue-500"
+                        variant="linkAuto"
+                        weight="semibold"
                       >
                         {A10 ? <Trans id="OSyEAt" /> : <Trans id="Y6SK9K" />}
-                      </button>
+                      </Button>
                     </div>
-                  </Stack>
+                  </ResponsiveGrid>
                 )}
               </Stack>
               {A10 ? (
@@ -573,6 +586,6 @@ export function ModelsDetailEditButton({
           ) : null,
         )}
       </Stack>
-    </Stack>
+    </ContainerBox>
   );
 }

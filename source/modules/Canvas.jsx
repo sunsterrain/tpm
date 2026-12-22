@@ -196,7 +196,7 @@ let canvasMarkdownTransformers = [
                 item2,
               ).replace(/\n/g, "\\n"),
             );
-            1 === item2.__headerState && (flag = true);
+            item2.__headerState === 1 && (flag = true);
           }
         items.push(`| ${items2.join(" | ")} |`);
         flag && items.push(`| ${items2.map((item2) => "---").join(" | ")} |`);
@@ -219,19 +219,19 @@ let canvasMarkdownTransformers = [
         return;
       }
       let list2 = callback2(value4[0]);
-      if (null == list2) return;
+      if (list2 == null) return;
       let items = [list2],
         value6 = text.getPreviousSibling(),
         length = list2.length;
       for (
         ;
-        value6 && $isParagraphNode(value6) && 1 === value6.getChildrenSize();
+        value6 && $isParagraphNode(value6) && value6.getChildrenSize() === 1;
 
       ) {
         let node = value6.getFirstChild();
         if (!$isTextNode(node)) break;
         let list = callback2(node.getTextContent());
-        if (null == list) break;
+        if (list == null) break;
         length = Math.max(length, list.length);
         items.unshift(list);
         let value7 = value6.getPreviousSibling();
@@ -267,7 +267,7 @@ let canvasMarkdownTransformers = [
     regExp: /^(---|\*\*\*|___)\s?$/,
     replace: (text, value, value4) => {
       let $createHorizontalRuleNodeResult = $createHorizontalRuleNode();
-      null != text.getNextSibling()
+      text.getNextSibling() != null
         ? text.replace($createHorizontalRuleNodeResult)
         : text.insertBefore($createHorizontalRuleNodeResult);
       $createHorizontalRuleNodeResult.selectNext();
@@ -656,7 +656,7 @@ const Canvas = ({
         maxLength={maxLength}
         onChange={onMessageContentUpdate}
         toolbarProps={{
-          onRewrite: onGetAIResponse ? helper : void 0,
+          onRewrite: onGetAIResponse ? helper : undefined,
           onClose,
         }}
         className="h-full max-h-screen p-4 py-0 overflow-auto"

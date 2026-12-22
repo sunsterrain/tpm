@@ -6,6 +6,7 @@ import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function BlockTypeOnSelectView({ blockType, onSelect, disabled }) {
   let blockTypeOptions = getBlockTypeOptions(),
     found =
@@ -21,7 +22,7 @@ export function BlockTypeOnSelectView({ blockType, onSelect, disabled }) {
             aria-label={i18n._({
               id: "_fn1Fe",
             })}
-            data-tooltip-id={open ? void 0 : "global"}
+            data-tooltip-id={open ? undefined : "global"}
             data-tooltip-content={`${i18n._({
               id: "_fn1Fe",
             })}: ${found.label}`}
@@ -40,11 +41,16 @@ export function BlockTypeOnSelectView({ blockType, onSelect, disabled }) {
           >
             {blockTypeOptions.map((blockTypeOption) => (
               <MenuItem key={blockTypeOption.type}>
-                <button
+                <Button
                   type="button"
                   onClick={() => onSelect(blockTypeOption.type)}
+                  rounded="sm"
+                  layout="rowBetween"
+                  fullWidth
+                  padding="chip"
+                  align="start"
                   className={joinClassNames(
-                    "flex w-full items-center justify-between gap-3 rounded px-2 py-1.5 text-start data-[focus]:bg-gray-100 dark:data-[focus]:bg-gray-700",
+                    "gap-3 py-1.5 data-[focus]:bg-gray-100 dark:data-[focus]:bg-gray-700",
                     found.type === blockTypeOption.type
                       ? "bg-gray-100 dark:bg-gray-700"
                       : "",
@@ -56,7 +62,7 @@ export function BlockTypeOnSelectView({ blockType, onSelect, disabled }) {
                   {found.type === blockTypeOption.type ? (
                     <CheckIcon className="h-3.5 w-3.5 shrink-0" />
                   ) : null}
-                </button>
+                </Button>
               </MenuItem>
             ))}
           </MenuItems>

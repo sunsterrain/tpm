@@ -249,7 +249,9 @@ export function ProvidersProviderSettingsView({
                 }),
               });
             }}
-            onTestConnection={onTestSettings ? () => callback7(item) : void 0}
+            onTestConnection={
+              onTestSettings ? () => callback7(item) : undefined
+            }
             key={item.id}
           />
         );

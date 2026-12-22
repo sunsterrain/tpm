@@ -5,6 +5,8 @@ import "../SettingsPanel.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { i18n } from "@lingui/core";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function SettingsNavigation({ sections = [] }) {
   let [state, setState] = React.useState(
       sections.filter((section) => !section.type)[0],
@@ -28,10 +30,11 @@ export function SettingsNavigation({ sections = [] }) {
       justify="start"
       gap="4"
     >
-      <nav
+      <Stack
+        as="nav"
         data-element-id="settings-nav-list"
+        shrinkNone
         className={joinClassNames(
-          "flex-shrink-0",
           flag ? "w-full" : "w-[220px] bg-white dark:bg-[--main-dark-color]",
         )}
         aria-label={i18n._({
@@ -39,23 +42,32 @@ export function SettingsNavigation({ sections = [] }) {
         })}
       >
         {sections.map((section, index) =>
-          "group-header" === section.type ? (
-            <h2
-              className={joinClassNames(
-                "ps-2 text-xs text-slate-500 dark:text-slate-400 font-semibold",
-                index > 0 ? "mt-4" : "",
-              )}
+          section.type === "group-header" ? (
+            <Text
+              as="h2"
+              tone="soft"
+              scale="xs"
+              weight="semibold"
+              className={joinClassNames("ps-2", index > 0 ? "mt-4" : "")}
               key={section.label}
             >
               {section.label}
-            </h2>
+            </Text>
           ) : (
             <React.Fragment key={section.label}>
-              <button
+              <Button
                 data-element-id="settings-nav-item"
                 data-element-key={section.id}
+                rounded="lg"
+                layout="rowStart"
+                gap="2"
+                fullWidth
+                transition="colors"
+                padding="iconMd"
+                align="start"
+                cursor="default"
                 className={joinClassNames(
-                  "text-slate-900 dark:text-white w-full p-2 rounded-lg transition-colors text-start cursor-default flex items-center justify-start gap-2 my-1",
+                  "text-slate-900 dark:text-white my-1",
                   flag && record[section.label]
                     ? "bg-slate-900/15 dark:bg-white/20"
                     : flag
@@ -72,9 +84,9 @@ export function SettingsNavigation({ sections = [] }) {
                       }))
                     : setState(section);
                 }}
-                aria-expanded={flag ? record[section.label] : void 0}
+                aria-expanded={flag ? record[section.label] : undefined}
                 aria-current={
-                  flag || section.label !== state.label ? void 0 : "page"
+                  flag || section.label !== state.label ? undefined : "page"
                 }
               >
                 {section.icon ? (
@@ -94,7 +106,7 @@ export function SettingsNavigation({ sections = [] }) {
                     />
                   )
                 ) : null}
-              </button>
+              </Button>
               {flag && record[section.label] ? (
                 <Stack
                   data-element-id="settings-section-panel"
@@ -109,7 +121,7 @@ export function SettingsNavigation({ sections = [] }) {
             </React.Fragment>
           ),
         )}
-      </nav>
+      </Stack>
       {flag ? null : (
         <Stack fullWidth minZero>
           {found?.hideLabel ? null : (

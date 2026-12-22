@@ -16,10 +16,8 @@ import { LocalState } from "../LocalState.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { UnderlineButton } from "../components/common/UnderlineButton.jsx";
-import { RangeInput } from "../components/common/RangeInput.jsx";
-import { InsetRingSelectLight } from "../components/common/InsetRingSelectLight.jsx";
+import { Field } from "../components/ui/Field.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { DarkTextInput } from "../components/common/DarkTextInput.jsx";
 import { StartBorderedBlock } from "../components/common/StartBorderedBlock.jsx";
 function SpeechVolumeSettingView() {
   let [value, callback] = useClampedSpeechVolume(),
@@ -44,12 +42,16 @@ function SpeechVolumeSettingView() {
         </UnderlineButton>
       </FieldLabel>
       <Stack fullWidth>
-        <RangeInput
+        <Field
           data-element-id="settings-speech-volume-input"
           type="range"
           aria-label={i18n._({
             id: "tmbEZW",
           })}
+          variant="filled"
+          scale="slider"
+          rounded="lg"
+          className="transparent cursor-pointer appearance-none"
           min={0}
           max={1}
           step={0.05}
@@ -88,10 +90,10 @@ function SpeechVolumeSettings({ showOpenAI = true, showElevenLabs = true }) {
     [showPlayButton, setShowPlayButton] = useShowPlayButton(false),
     [autoSpeech, setAutoSpeech] = useAutoSpeech(false);
   MountEffectHook(() => {
-    "openai-text-to-speech" !== speechSource ||
+    speechSource !== "openai-text-to-speech" ||
       showOpenAI ||
       setSpeechSource("disabled");
-    "elevenlabs" !== speechSource ||
+    speechSource !== "elevenlabs" ||
       showElevenLabs ||
       setSpeechSource("disabled");
   });
@@ -101,9 +103,14 @@ function SpeechVolumeSettings({ showOpenAI = true, showElevenLabs = true }) {
         <FieldLabel weight="semibold" fixed>
           <Trans id="GPIMoy" />
         </FieldLabel>
-        <InsetRingSelectLight
+        <Field
+          as="select"
           data-element-id="settings-speech-source-select"
           id="model"
+          variant="ringGray"
+          scale="selectCompact"
+          rounded="md"
+          layout="borderless"
           value={speechSource}
           onChange={(event) => setSpeechSource(event.target.value)}
         >
@@ -123,22 +130,22 @@ function SpeechVolumeSettings({ showOpenAI = true, showElevenLabs = true }) {
           <option value="disabled">
             <Trans id="E_QGRL" />
           </option>
-        </InsetRingSelectLight>
+        </Field>
       </Stack>
       <Text as="h3" scale="lg" weight="semibold">
         <Trans id="M7vN5_" />
       </Text>
-      {"elevenlabs" === speechSource ? (
+      {speechSource === "elevenlabs" ? (
         <ElevenLabsSpeechSettings
           showAdvanced={showAdvanced}
           setShowAdvanced={setShowAdvanced}
         />
-      ) : "openai-text-to-speech" === speechSource ? (
+      ) : speechSource === "openai-text-to-speech" ? (
         <OpenAISpeechSettings
           showAdvanced={showAdvanced}
           setShowAdvanced={setShowAdvanced}
         />
-      ) : "browser" === speechSource ? (
+      ) : speechSource === "browser" ? (
         <BrowserSpeechSettings />
       ) : (
         <Stack space="4">
@@ -147,18 +154,22 @@ function SpeechVolumeSettings({ showOpenAI = true, showElevenLabs = true }) {
           </div>
         </Stack>
       )}
-      {"disabled" === speechSource ? null : <SpeechVolumeSettingView />}
-      {"disabled" === speechSource ? null : (
+      {speechSource === "disabled" ? null : <SpeechVolumeSettingView />}
+      {speechSource === "disabled" ? null : (
         <Stack space="2">
           <FieldLabel weight="semibold" fixed>
             <Trans id="oRX7OJ" />
           </FieldLabel>
-          <DarkTextInput
+          <Field
             data-element-id="settings-speech-test-input"
             type="text"
             placeholder={i18n._({
               id: "y8MW1k",
             })}
+            variant="raised"
+            scale="field"
+            rounded="md"
+            layout="none"
             autoComplete="off"
             value={content}
             onChange={(event) => setContent(event.target.value)}

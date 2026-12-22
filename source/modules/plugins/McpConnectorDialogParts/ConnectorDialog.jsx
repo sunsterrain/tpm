@@ -21,6 +21,7 @@ import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 import { GreenBanner } from "../../components/common/GreenBanner.jsx";
 export function ConnectorDialog({
   open,
@@ -118,7 +119,7 @@ export function ConnectorDialog({
       try {
         let uRL = new URL(savedMCPConnectorDetails.url),
           hostname = uRL.hostname,
-          port = uRL.port || ("https:" === uRL.protocol ? "443" : "80");
+          port = uRL.port || (uRL.protocol === "https:" ? "443" : "80");
         return `${hostname}:${port}`;
       } catch {
         return savedMCPConnectorDetails.url;
@@ -144,7 +145,7 @@ export function ConnectorDialog({
             setFlag(false);
             let found = availableConnectors.find(
               (availableConnector) =>
-                "MCP_CONNECTOR_PRIVATE" === availableConnector.id,
+                availableConnector.id === "MCP_CONNECTOR_PRIVATE",
             );
             found && (await callback2(found));
           }}
@@ -167,7 +168,7 @@ export function ConnectorDialog({
                 setFlag2(false);
                 let found = availableConnectors.find(
                   (availableConnector) =>
-                    "MCP_CONNECTOR_TM_CLOUD" === availableConnector.id,
+                    availableConnector.id === "MCP_CONNECTOR_TM_CLOUD",
                 );
                 found && (await callback2(found));
               }}
@@ -262,12 +263,16 @@ export function ConnectorDialog({
           </Stack>
           <Stack space="3" mb="6">
             {availableConnectors.map((availableConnector) => (
-              <button
+              <Button
                 data-element-id="mcp-connector-item"
                 data-element-key={availableConnector.id}
                 onClick={() => setState(availableConnector.id)}
+                rounded="lg"
+                fullWidth
+                transition="all"
+                align="start"
                 className={joinClassNames(
-                  "w-full text-start p-4 rounded-lg border-2 transition-all",
+                  "p-4 border-2",
                   state === availableConnector.id
                     ? "border-blue-500 bg-blue-50 dark:bg-blue-900/20"
                     : "border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600",
@@ -280,9 +285,15 @@ export function ConnectorDialog({
                   className="sm:items-start"
                   gap="3"
                 >
-                  <div
+                  <Stack
+                    layout="row"
+                    align="center"
+                    justify="center"
+                    rounded="full"
+                    mt="0.5"
+                    shrinkNone
                     className={joinClassNames(
-                      "w-5 h-5 rounded-full border-2 mt-0.5 flex items-center justify-center flex-shrink-0",
+                      "w-5 h-5 border-2",
                       state === availableConnector.id
                         ? "border-blue-500 bg-blue-500"
                         : "border-gray-400 dark:border-gray-500",
@@ -291,7 +302,7 @@ export function ConnectorDialog({
                     {state === availableConnector.id ? (
                       <div className="w-2 h-2 rounded-full bg-white" />
                     ) : null}
-                  </div>
+                  </Stack>
                   <Stack
                     grow
                     layout="column"
@@ -308,10 +319,10 @@ export function ConnectorDialog({
                         weight="semibold"
                         className="text-gray-900 dark:text-white"
                       >
-                        {"MCP_CONNECTOR_TM_CLOUD" === availableConnector.id ? (
+                        {availableConnector.id === "MCP_CONNECTOR_TM_CLOUD" ? (
                           <CloudIcon className="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0" />
-                        ) : "MCP_CONNECTOR_PRIVATE" ===
-                          availableConnector.id ? (
+                        ) : availableConnector.id ===
+                          "MCP_CONNECTOR_PRIVATE" ? (
                           <DisconnectedPlugIcon className="w-5 h-5 text-purple-600 dark:text-purple-400 flex-shrink-0" />
                         ) : null}
                         <span>{availableConnector.name}</span>
@@ -324,23 +335,27 @@ export function ConnectorDialog({
                     </Stack>
                     {record[availableConnector.id] ? (
                       <Stack layout="row" align="center" gap="2" shrinkNone>
-                        {"checking" === record[availableConnector.id] ? (
+                        {record[availableConnector.id] === "checking" ? (
                           <ReactJsxRuntime.Fragment>
                             <LoadingSpinner className="w-3 h-3 text-gray-400" />
                             <span className="text-xs text-gray-600 dark:text-gray-400">
                               <Trans id="pWT04I" />
                             </span>
                           </ReactJsxRuntime.Fragment>
-                        ) : "ready" === record[availableConnector.id] ? (
+                        ) : record[availableConnector.id] === "ready" ? (
                           <ReactJsxRuntime.Fragment>
-                            <button
+                            <Button
                               data-element-id="mcp-connector-refresh-button"
                               onClick={(event) =>
                                 callback3(event, availableConnector)
                               }
                               disabled={record2[availableConnector.id]}
+                              rounded="md"
+                              focusRing
+                              transition="colors"
+                              padding="icon"
                               className={joinClassNames(
-                                "p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500",
+                                "text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 focus:ring-gray-500",
                                 record2[availableConnector.id] &&
                                   "opacity-50 cursor-not-allowed",
                               )}
@@ -355,7 +370,7 @@ export function ConnectorDialog({
                                     "animate-spin",
                                 )}
                               />
-                            </button>
+                            </Button>
                             <div className="w-3 h-3 rounded-full bg-green-500" />
                             <Text
                               scale="xs"
@@ -366,16 +381,20 @@ export function ConnectorDialog({
                               <Trans id="oXOSPE" />
                             </Text>
                           </ReactJsxRuntime.Fragment>
-                        ) : "not-ready" === record[availableConnector.id] ? (
+                        ) : record[availableConnector.id] === "not-ready" ? (
                           <ReactJsxRuntime.Fragment>
-                            <button
+                            <Button
                               data-element-id="mcp-connector-refresh-button"
                               onClick={(event) =>
                                 callback3(event, availableConnector)
                               }
                               disabled={record2[availableConnector.id]}
+                              rounded="md"
+                              focusRing
+                              transition="colors"
+                              padding="icon"
                               className={joinClassNames(
-                                "p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500",
+                                "text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 focus:ring-gray-500",
                                 record2[availableConnector.id] &&
                                   "opacity-50 cursor-not-allowed",
                               )}
@@ -390,7 +409,7 @@ export function ConnectorDialog({
                                     "animate-spin",
                                 )}
                               />
-                            </button>
+                            </Button>
                             <div className="w-3 h-3 rounded-full bg-gray-400" />
                             <Text
                               scale="xs"
@@ -405,11 +424,11 @@ export function ConnectorDialog({
                     ) : null}
                   </Stack>
                 </Stack>
-              </button>
+              </Button>
             ))}
           </Stack>
-          {"MCP_CONNECTOR_TM_CLOUD" === state &&
-          "ready" === record[state] &&
+          {state === "MCP_CONNECTOR_TM_CLOUD" &&
+          record[state] === "ready" &&
           cloudTokenPayload?.user?.email ? (
             <GreenBanner>
               <div>
@@ -439,8 +458,8 @@ export function ConnectorDialog({
                 </Text>
               </div>
             </GreenBanner>
-          ) : "MCP_CONNECTOR_PRIVATE" === state &&
-            "ready" === record[state] &&
+          ) : state === "MCP_CONNECTOR_PRIVATE" &&
+            record[state] === "ready" &&
             savedMCPConnectorDetails?.url ? (
             <GreenBanner>
               <div>
@@ -479,7 +498,7 @@ export function ConnectorDialog({
                 </Text>
               </div>
             </GreenBanner>
-          ) : state && "not-ready" === record[state] ? (
+          ) : state && record[state] === "not-ready" ? (
             <div className="mb-6 p-4 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg">
               <Stack layout="row" align="center" justify="between" gap="4">
                 <Stack grow>
@@ -489,7 +508,7 @@ export function ConnectorDialog({
                     weight="medium"
                     className="text-yellow-900 dark:text-yellow-100"
                   >
-                    {"MCP_CONNECTOR_TM_CLOUD" === state
+                    {state === "MCP_CONNECTOR_TM_CLOUD"
                       ? i18n._({
                           id: "SYIxS6",
                         })
@@ -503,7 +522,7 @@ export function ConnectorDialog({
                     className="text-yellow-700 dark:text-yellow-300"
                     mt="1"
                   >
-                    {"MCP_CONNECTOR_TM_CLOUD" === state
+                    {state === "MCP_CONNECTOR_TM_CLOUD"
                       ? i18n._({
                           id: "D1RVvv",
                         })
@@ -512,7 +531,7 @@ export function ConnectorDialog({
                         })}
                   </Text>
                 </Stack>
-                {"MCP_CONNECTOR_TM_CLOUD" === state ? (
+                {state === "MCP_CONNECTOR_TM_CLOUD" ? (
                   <ThemedButton
                     data-element-id="mcp-connector-login-button"
                     theme="blue"
@@ -529,7 +548,7 @@ export function ConnectorDialog({
                       </span>
                     </Stack>
                   </ThemedButton>
-                ) : "MCP_CONNECTOR_PRIVATE" === state ? (
+                ) : state === "MCP_CONNECTOR_PRIVATE" ? (
                   <ThemedButton
                     data-element-id="mcp-connector-private-setup-button"
                     theme="slate"
@@ -579,7 +598,7 @@ export function ConnectorDialog({
                   setIsChecked(false);
                 }
               }}
-              disabled={!state || "ready" !== record[state]}
+              disabled={!state || record[state] !== "ready"}
               className="px-6"
             >
               <Trans id="ojBKr2" />

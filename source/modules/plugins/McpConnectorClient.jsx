@@ -140,7 +140,7 @@ const McpConnectorClient = class {
         },
         timeout: 3e4,
       });
-      if (404 === publicUrl.status)
+      if (publicUrl.status === 404)
         throw new McpConnectorUpgradeRequiredError(
           "Update required. Please restart your MCP Connector to upgrade to the latest version that support Remote MCP servers with authentication.",
         );

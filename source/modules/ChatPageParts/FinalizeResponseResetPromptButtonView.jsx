@@ -38,13 +38,15 @@ export function FinalizeResponseResetPromptButtonView({
               <Trans id="Ha21G-" />
             </span>
             {value !== trimmed ? (
-              <button
+              <Button
                 data-element-id="finalize-response-reset-prompt-button"
                 onClick={() => setValue(trimmed)}
-                className="text-blue-500 hover:underline text-xs font-normal"
+                variant="link"
+                weight="normal"
+                scale="xs"
               >
                 (<Trans id="L-rMC9" />)
-              </button>
+              </Button>
             ) : null}
           </Stack>
           <textarea
@@ -63,19 +65,19 @@ export function FinalizeResponseResetPromptButtonView({
         <Button
           data-element-id="edit-finalize-prompt-button"
           onClick={() => setFlag(true)}
+          variant="link"
           layout="rowStart"
           gap="1.5"
           scale="sm"
-          className="text-blue-500 hover:underline"
         >
           <EditPencilIcon className="w-4 h-4" />
           <Trans id="o7tDCG" />
         </Button>
       )}
-      <div
+      <Stack
+        space="2"
         className={joinClassNames(
           flag ? "border-t border-gray-200 dark:border-gray-600 pt-3" : "",
-          "space-y-2",
         )}
       >
         <MutedCaptionBlock>
@@ -91,7 +93,7 @@ export function FinalizeResponseResetPromptButtonView({
           size="small"
           allModels={availableModels}
         />
-      </div>
+      </Stack>
     </Stack>
   );
 }

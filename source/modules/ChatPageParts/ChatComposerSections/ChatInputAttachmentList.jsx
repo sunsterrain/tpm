@@ -1,7 +1,7 @@
+import { Stack } from "../../components/ui/Stack.jsx";
 import { joinClassNames4 } from "../../ChatPage.jsx";
 import { chatComposerHandler5 } from "../ChatComposerHandlers/chatComposerHandler5.jsx";
 import { InfoCircleIcon } from "../../icons/InfoCircleIcon.jsx";
-import { Stack } from "../../components/ui/Stack.jsx";
 import { Trans } from "@lingui/react";
 export function ChatInputAttachmentList({
   allowToShowCostEstimation,
@@ -29,11 +29,14 @@ export function ChatInputAttachmentList({
   return (
     <div inert={inert} className={inert ? "opacity-50" : ""}>
       {state3.length ? (
-        <div
+        <Stack
           data-element-id="chat-input-attachment-list"
-          className={joinClassNames4(
-            "flex items-center justify-start gap-2 flex-wrap mb-2",
-          )}
+          layout="wrap"
+          align="center"
+          justify="start"
+          gap="2"
+          mb="2"
+          className={joinClassNames4()}
         >
           {state3.map((item, index) =>
             chatComposerHandler5(
@@ -60,7 +63,7 @@ export function ChatInputAttachmentList({
               index,
             ),
           )}
-        </div>
+        </Stack>
       ) : null}
       {flag11 && (content || "").indexOf("\n----") > -1 ? (
         <div className="w-full antialiased dark:text-white text-slate-900 p-3 mb-2 bg-white dark:bg-[--main-dark-color] rounded-xl ring-inset ring-1 ring-slate-400 dark:ring-slate-600 justify-start inline-flex gap-2">

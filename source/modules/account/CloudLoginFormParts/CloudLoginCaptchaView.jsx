@@ -31,11 +31,11 @@ export function CloudLoginCaptchaView({
     onVerify("");
     setCount(0);
     setText((previousText) =>
-      "blocked" === previousText ? previousText : "loading",
+      previousText === "blocked" ? previousText : "loading",
     );
     let setTimeoutResult = setTimeout(() => {
       setText((previousText) =>
-        "loading" === previousText ? "blocked" : previousText,
+        previousText === "loading" ? "blocked" : previousText,
       );
     }, 8e3);
     return () => clearTimeout(setTimeoutResult);
@@ -51,27 +51,27 @@ export function CloudLoginCaptchaView({
       )
         return;
       let { status, token, height } = value.data;
-      if ("off" === status) {
+      if (status === "off") {
         setText("off");
         onOff();
         return;
       }
-      "ready" === status &&
+      status === "ready" &&
         setText((previousText) =>
-          "blocked" === previousText ? previousText : "ready",
+          previousText === "blocked" ? previousText : "ready",
         );
-      if ("error" === status) {
+      if (status === "error") {
         setText("error");
         onVerify("");
         onError?.();
       }
-      "number" == typeof height &&
+      typeof height == "number" &&
         value.source === iframeRef.current?.contentWindow &&
         setCount(height);
-      if ("string" == typeof token) {
+      if (typeof token == "string") {
         token &&
           setText((previousText) =>
-            "error" === previousText ? "ready" : previousText,
+            previousText === "error" ? "ready" : previousText,
           );
         onVerify(token);
       }
@@ -79,8 +79,8 @@ export function CloudLoginCaptchaView({
     window.addEventListener("message", handleMessage);
     return () => window.removeEventListener("message", handleMessage);
   }, [state, onError, onOff, onVerify]);
-  if (!state || "off" === text) return null;
-  let matches = count > 4 && "error" !== text;
+  if (!state || text === "off") return null;
+  let matches = count > 4 && text !== "error";
   return (
     <Stack fullWidth minZero data-element-id="cloud-login-captcha">
       {matches ? (
@@ -100,7 +100,7 @@ export function CloudLoginCaptchaView({
         }}
         key={refreshKey}
       />
-      {"blocked" === text ? (
+      {text === "blocked" ? (
         <Button
           type="button"
           onClick={() => {
@@ -111,16 +111,16 @@ export function CloudLoginCaptchaView({
             );
           }}
           data-element-id="cloud-login-captcha-popup-button"
-          fullWidth
-          align="center"
-          scale="sm"
+          variant="link"
           weight="medium"
-          className="text-blue-500 hover:underline"
+          fullWidth
+          scale="sm"
+          align="center"
         >
           <Trans id="sUiYaz" />
         </Button>
       ) : null}
-      {"error" === text ? (
+      {text === "error" ? (
         <Text as="p" role="alert" mt="2" scale="sm" tone="error">
           <Trans id="cPEOrV" />
         </Text>

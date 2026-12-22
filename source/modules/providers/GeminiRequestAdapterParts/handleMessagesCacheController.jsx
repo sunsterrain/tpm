@@ -34,12 +34,12 @@ export const handleMessagesCacheController = async ({
       .map((item) => {
         let responsesItemAllowedField =
             responsesItemAllowedFields[item.type] ||
-            (item.role && (!item.type || "message" === item.type)
+            (item.role && (!item.type || item.type === "message")
               ? responsesMessageAllowedFields
               : []),
           value = Lodash.default.pickBy(
             Lodash.default.pick(item, responsesItemAllowedField),
-            (value2) => null != value2,
+            (value2) => value2 != null,
           );
         "content" in value &&
           (value.content = filterResponsesContentParts({
@@ -62,7 +62,7 @@ export const handleMessagesCacheController = async ({
                   let omitAnimatedGifImageResult = omitAnimatedGifImage(item);
                   if (omitAnimatedGifImageResult)
                     return omitAnimatedGifImageResult;
-                  if ("tm_image_file" === item.type) {
+                  if (item.type === "tm_image_file") {
                     let url;
                     if (item.metadata?.localBlobID) {
                       if (!blobStorageController)
@@ -142,7 +142,7 @@ export const handleMessagesCacheController = async ({
               .filter(Boolean)
               .filter(
                 (item) =>
-                  "string" != typeof item.text || "" !== item.text.trim(),
+                  typeof item.text != "string" || item.text.trim() !== "",
               );
             return {
               ...message,
@@ -158,27 +158,27 @@ export const handleMessagesCacheController = async ({
           ? {
               ...item,
               content: item.content.map((item2) => {
-                if ("text" === item2.type) {
+                if (item2.type === "text") {
                   let { textAnnotations, ...value } = item2;
                   return {
                     ...value,
                     type:
-                      "assistant" === item.role ? "output_text" : "input_text",
+                      item.role === "assistant" ? "output_text" : "input_text",
                   };
                 }
-                if ("file" === item2.type)
+                if (item2.type === "file")
                   return {
                     ...item2.file,
                     type: "input_file",
                   };
-                if ("refusal" === item2.type) {
+                if (item2.type === "refusal") {
                   let { text, ...value } = item2;
                   return {
                     ...value,
                     refusal: text,
                   };
                 }
-                return "image_url" === item2.type
+                return item2.type === "image_url"
                   ? {
                       type: "input_image",
                       image_url: item2.image_url?.url,
@@ -190,7 +190,7 @@ export const handleMessagesCacheController = async ({
           : item,
       )
       .map((item) =>
-        Array.isArray(item.content) && "assistant" === item.role
+        Array.isArray(item.content) && item.role === "assistant"
           ? {
               ...item,
               content: item.content.filter(
@@ -203,7 +203,7 @@ export const handleMessagesCacheController = async ({
       )
       .flatMap((item) =>
         (({ message, reasoningSupported: reasoningSupported2 }) => {
-          if ("tool" === message.role) {
+          if (message.role === "tool") {
             var text;
             return [
               {
@@ -222,13 +222,13 @@ export const handleMessagesCacheController = async ({
                               text: JSON.stringify(item2),
                             },
                       )
-                    : "string" == typeof text
+                    : typeof text == "string"
                       ? text
                       : JSON.stringify(text),
               },
             ];
           }
-          if ("assistant" !== message.role) return [message];
+          if (message.role !== "assistant") return [message];
           let {
               tool_calls,
               reasoning_summary,
@@ -288,7 +288,7 @@ export const handleMessagesCacheController = async ({
                   })(value)
                 : [];
           return (({ items, outputOrder: outputOrder2 }) => {
-            if (!Array.isArray(outputOrder2) || 0 === outputOrder2.length)
+            if (!Array.isArray(outputOrder2) || outputOrder2.length === 0)
               return items;
             let map = new Map();
             outputOrder2.forEach((item2, index) => {
@@ -319,15 +319,15 @@ export const handleMessagesCacheController = async ({
         }),
       )
       .map((item, index, list) =>
-        "code_interpreter_call" === item.type ||
-        ("reasoning" === item.type &&
+        item.type === "code_interpreter_call" ||
+        (item.type === "reasoning" &&
           list[index + 1]?.type === "code_interpreter_call")
           ? item
           : Lodash.default.omit(item, "id"),
       )
       .filter(
         (item, index, list) =>
-          "reasoning" !== item.type ||
+          item.type !== "reasoning" ||
           list[index + 1]?.role !== "user" ||
           (metrics.count("invalid_reasoning_message", 1), false),
       ),

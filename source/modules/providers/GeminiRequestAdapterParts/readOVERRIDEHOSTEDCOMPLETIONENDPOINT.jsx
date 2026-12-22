@@ -33,13 +33,13 @@ export const readOVERRIDEHOSTEDCOMPLETIONENDPOINT = async ({
     }),
     _ = modelInfo.apiType || providerApiType?.type,
     callback =
-      "claude" === _ || "bedrock-claude" === _
+      _ === "claude" || _ === "bedrock-claude"
         ? requestClaudeCompletion
-        : "gemini" === _
+        : _ === "gemini"
           ? requestGeminiCompletion
-          : "openai" === _ || "setapp" === _
+          : _ === "openai" || _ === "setapp"
             ? requestOpenAICompletion
-            : "openai-response-api" === _
+            : _ === "openai-response-api"
               ? requestOpenAIResponsesCompletion
               : null;
   if (!callback) throw Error("Unsupported API Type");
@@ -48,7 +48,7 @@ export const readOVERRIDEHOSTEDCOMPLETIONENDPOINT = async ({
     proxyEndpoint ||
     modelInfo.endpoint ||
     providerApiType?.endpoint ||
-    ("bedrock-claude" === _ ? "tm_internal_bedrock_sdk://" : "");
+    (_ === "bedrock-claude" ? "tm_internal_bedrock_sdk://" : "");
   if (!storedValue) throw Error("No target API endpoint found");
   let useTypingMindProxy =
       modelInfo?.useTypingMindProxy &&
@@ -69,7 +69,7 @@ export const readOVERRIDEHOSTEDCOMPLETIONENDPOINT = async ({
       (message) =>
         Array.isArray(message.content) &&
         message.content.some(
-          (item) => "image_url" === item.type || "tm_image_file" === item.type,
+          (item) => item.type === "image_url" || item.type === "tm_image_file",
         ),
     ) &&
     !modelInfo.visionSupported
@@ -77,12 +77,12 @@ export const readOVERRIDEHOSTEDCOMPLETIONENDPOINT = async ({
     return {
       error: `The model you are using (${modelInfo.title}) doesn't support image input. Please select a different model and try again.`,
     };
-  let filtered = messages.filter((message) => "clear-context" !== message.type);
+  let filtered = messages.filter((message) => message.type !== "clear-context");
   filtered.length !== messages.length &&
     console.warn("Some messages have been filtered out due to invalid role.");
   let filtered2 = (items = filtered.filter(
     (item) =>
-      ("tool" !== item.role || !!item.tool_call_id) &&
+      (item.role !== "tool" || !!item.tool_call_id) &&
       (!item.tool_call_id ||
         filtered.some(
           (item2) =>
@@ -201,8 +201,8 @@ export const readOVERRIDEHOSTEDCOMPLETIONENDPOINT = async ({
             Array.isArray(result.content) &&
               (result.content = result.content
                 .map((item2) =>
-                  item2 && "object" == typeof item2
-                    ? "thinking" === item2.type
+                  item2 && typeof item2 == "object"
+                    ? item2.type === "thinking"
                       ? null
                       : omitKeysDeep(item2, signatureFieldNames)
                     : item2,
@@ -210,7 +210,7 @@ export const readOVERRIDEHOSTEDCOMPLETIONENDPOINT = async ({
                 .filter(Boolean));
             Array.isArray(result.tool_calls) &&
               (result.tool_calls = result.tool_calls.map((tool_call) =>
-                tool_call && "object" == typeof tool_call
+                tool_call && typeof tool_call == "object"
                   ? omitKeysDeep(tool_call, signatureFieldNames)
                   : tool_call,
               ));
@@ -259,9 +259,9 @@ export const readOVERRIDEHOSTEDCOMPLETIONENDPOINT = async ({
         [...(providerInfo?.bodyRows || []), ...(modelInfo?.bodyRows || [])].map(
           (item) => {
             let value = item.value;
-            "number" === item.type && (value = Number(value));
-            "boolean" === item.type && (value = "true" === value.trim());
-            if ("object" === item.type)
+            item.type === "number" && (value = Number(value));
+            item.type === "boolean" && (value = value.trim() === "true");
+            if (item.type === "object")
               try {
                 value = JSON.parse(value);
               } catch (error) {

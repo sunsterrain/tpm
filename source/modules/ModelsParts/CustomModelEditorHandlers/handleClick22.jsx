@@ -42,7 +42,7 @@ export async function handleClick22({
         skipAPIKey: true,
         pricePerMillionTokens: showPricingInput
           ? selectedOrModel.pricePerMillionTokens
-          : void 0,
+          : undefined,
         createdAt: new Date(),
       })),
     );

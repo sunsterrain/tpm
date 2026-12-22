@@ -17,7 +17,7 @@ export function HostConfigSmallView({
   return loading && !user ? null : (
     <div>
       {user ? (
-        "anonymous" === user.externalUserID ? (
+        user.externalUserID === "anonymous" ? (
           hostConfig?.publicModeAllowLogin ? (
             <LoginButtonView
               hostConfig={hostConfig}

@@ -16,7 +16,7 @@ let EndpointsVariablesView = async ({
       await Promise.all(
         endpoints.slice(0, 10).map(async (item) => {
           try {
-            if ("static" === item.source)
+            if (item.source === "static")
               return {
                 name: item.name,
                 text: callback2(item.staticContent, variables),
@@ -33,7 +33,7 @@ let EndpointsVariablesView = async ({
               text: handleEndpointVariablesResult,
             };
           } catch (error) {
-            if ("AbortError" === error.name) throw error;
+            if (error.name === "AbortError") throw error;
             console.error("endpoint failed", error);
             return null;
           }
@@ -56,14 +56,14 @@ let EndpointsVariablesView = async ({
     extraCacheKey,
     signal,
   }) => {
-    let requestBody = endpoint.hasBody ? endpoint.requestBody : void 0,
+    let requestBody = endpoint.hasBody ? endpoint.requestBody : undefined,
       json =
         endpoint.hasBody && requestBody
           ? callback2(requestBody, variables)
-          : void 0,
+          : undefined,
       json2 = endpoint.requestHeaders
         ? callback2(endpoint.requestHeaders, variables)
-        : void 0;
+        : undefined;
     if (json)
       try {
         JSON.parse(json);
@@ -98,7 +98,7 @@ let EndpointsVariablesView = async ({
               }
             : {}),
         },
-        ...("POST" === endpoint.method
+        ...(endpoint.method === "POST"
           ? {
               body: json,
             }
@@ -115,10 +115,10 @@ let EndpointsVariablesView = async ({
               _,
               endpoint.method,
               variables?.userID,
-              ...("REFRESH_PER_CHAT" === endpoint.cacheRefreshPolicy
+              ...(endpoint.cacheRefreshPolicy === "REFRESH_PER_CHAT"
                 ? [variables?.chatID]
                 : []),
-              ...("REFRESH_PER_MESSAGE" === endpoint.cacheRefreshPolicy
+              ...(endpoint.cacheRefreshPolicy === "REFRESH_PER_MESSAGE"
                 ? [variables?.lastUserMessage]
                 : []),
             ].filter(Boolean),
@@ -153,13 +153,13 @@ let EndpointsVariablesView = async ({
     text
       ? text.replace(/{(.+?)}/g, (value, value2) => {
           let escapeJsonStringResult =
-            "string" == typeof variables[value2]
+            typeof variables[value2] == "string"
               ? escapeJsonString(variables[value2])
-              : "object" == typeof variables[value2] ||
-                  "array" == typeof variables[value2]
+              : typeof variables[value2] == "object" ||
+                  typeof variables[value2] == "array"
                 ? JSON.stringify(variables[value2])
                 : variables[value2];
-          return void 0 !== escapeJsonStringResult
+          return escapeJsonStringResult !== undefined
             ? escapeJsonStringResult
             : value;
         })

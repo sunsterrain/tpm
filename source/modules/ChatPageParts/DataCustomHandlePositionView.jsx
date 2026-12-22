@@ -22,10 +22,10 @@ export function DataCustomHandlePositionView({
     <div
       ref={setNodeRef}
       style={{
-        opacity: isDragging ? 0.3 : void 0,
+        opacity: isDragging ? 0.3 : undefined,
       }}
-      {...(customHandlePosition ? void 0 : listeners)}
-      {...(customHandlePosition ? void 0 : attributes)}
+      {...(customHandlePosition ? undefined : listeners)}
+      {...(customHandlePosition ? undefined : attributes)}
       className="min-w-0 w-full"
     >
       <div className="select-none lg:select-auto touch-manipulation">

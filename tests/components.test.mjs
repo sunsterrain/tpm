@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { buildSync } from "esbuild";
-import { componentsDir, cover, classesOf, loadSpec, featureOf } from "../scripts/components.mjs";
+import { componentsDir, cover, coverSet, classesOf, loadSpec, featureOf, layoutOf } from "../scripts/components.mjs";
 
 const require = createRequire(import.meta.url);
 const { renderToStaticMarkup } = require("react-dom/server");
@@ -19,7 +19,8 @@ const normalise = (html) =>
 const tmp = (name) => fs.mkdtempSync(path.join(os.tmpdir(), name));
 
 // Writes the sources, runs the pass, bundles the result and returns { before, after } markup of `view`.
-function run(files, table = []) {
+// { ordered: true } runs the pass with class reordering off, as the spec had it before reordering was allowed.
+function run(files, table = [], opts = {}) {
   const dir = tmp("components-");
   const render = (root) => {
     const out = buildSync({ entryPoints: [path.join(root, "Page.jsx")], bundle: true, write: false, format: "cjs", jsx: "automatic", external: ["react", "react/jsx-runtime"] });
@@ -34,7 +35,12 @@ function run(files, table = []) {
   const before = render(dir);
   const tablePath = path.join(dir, "table.json");
   fs.writeFileSync(tablePath, JSON.stringify(table));
-  const total = componentsDir(dir, tablePath);
+  let specPath;
+  if (opts.ordered) {
+    specPath = path.join(dir, "spec.json");
+    fs.writeFileSync(specPath, JSON.stringify({ ...JSON.parse(fs.readFileSync(new URL("../scripts/ui-spec.json", import.meta.url), "utf8")), reorder: false }));
+  }
+  const total = componentsDir(dir, tablePath, specPath);
   const after = render(dir);
   const read = (name) => fs.readFileSync(path.join(dir, name), "utf8");
   return { dir, before, after, total, read, exists: (n) => fs.existsSync(path.join(dir, n)) };
@@ -58,13 +64,13 @@ test("buttons that differ only in colour, shape and state become one Button", ()
 
 test("an option whose tokens are split up by other classes is not used, so the class order is never changed", () => {
   const cls = "text-white inline-flex bg-blue-600 items-center border border-transparent shadow-sm px-4 py-2";
-  const r = run({ "Page.jsx": `export const view = <button className="${cls}">x</button>;\n` });
+  const r = run({ "Page.jsx": `export const view = <button className="${cls}">x</button>;\n` }, [], { ordered: true });
   assert.equal(r.after, r.before);
   assert.ok(r.after.includes(`class="${cls}"`));
 });
 
 test("props are written in class order and the classes come back in that order", () => {
-  const r = run({ "Page.jsx": `export const view = <div className="mt-2 grid grid-cols-1 gap-3 @[600px]:grid-cols-3 @[600px]:gap-4 custom mb-4"><div className="@container w-full"><div className="grid grid-cols-1 @[1000px]:grid-cols-2 gap-6">x</div></div></div>;\n` });
+  const r = run({ "Page.jsx": `export const view = <div className="mt-2 grid grid-cols-1 gap-3 @[600px]:grid-cols-3 @[600px]:gap-4 custom mb-4"><div className="@container w-full"><div className="grid grid-cols-1 @[1000px]:grid-cols-2 gap-6">x</div></div></div>;\n` }, [], { ordered: true });
   assert.equal(r.after, r.before);
   const page = r.read("Page.jsx");
   assert.match(page, /<Stack mt="2" layout="grid" columns="1" gap="3" columnsAt600="3" gapAt600="4" className="custom" mb="4">/);
@@ -208,4 +214,78 @@ test("a table entry used once is left as plain markup", () => {
   const r = run({ "Page.jsx": `export const view = <button className="${cls}" data-element-id="one">a</button>;\n` }, [{ tag: "button", className: cls, name: "BlueLinkAction" }]);
   assert.equal(r.after, r.before);
   assert.doesNotMatch(r.read("Page.jsx"), /BlueLinkAction/);
+});
+
+// ---- reordering (spec.reorder) --------------------------------------------------------------------------------------
+// The class attribute may come back in another order, never with another set of tokens.
+const sortClasses = (html) => html.replace(/class="([^"]*)"/g, (_, c) => `class="${c.split(/\s+/).filter(Boolean).sort().join(" ")}"`);
+
+test("with reordering an option split up by other classes is used, and the same tokens come back", () => {
+  const cls = "text-white inline-flex bg-blue-600 items-center border border-transparent shadow-sm px-4 py-2";
+  const r = run({ "Page.jsx": `export const view = <button className="${cls}">x</button>;\n` });
+  assert.notEqual(r.after, r.before);
+  assert.equal(sortClasses(r.after), sortClasses(r.before));
+  assert.match(r.read("Page.jsx"), /<Button /);
+});
+
+test("the ordered cover still wins when it carries as many tokens as the reordered one", () => {
+  const p = prim("Stack");
+  const ordered = cover(p, "flex flex-col gap-2");
+  const either = cover(p, "flex flex-col gap-2", { reorder: true });
+  assert.deepEqual(either.seq, ordered.seq);
+  assert.ok(!either.reordered);
+});
+
+test("a reordered cover keeps the unclaimed tokens in their written order", () => {
+  const cls = "zz-one flex items-center yy-two flex-col gap-2 w-full";
+  const c = coverSet(prim("Stack"), cls);
+  assert.ok(c);
+  assert.equal(c.rest, "zz-one yy-two");
+  assert.deepEqual([...classesOf(prim("Stack"), c.seq).split(" ")].sort(), cls.split(" ").sort());
+});
+
+test("grids become ResponsiveGrid with columns and gaps per breakpoint, @container becomes ContainerBox", () => {
+  const r = run({ "Page.jsx": `export const view = <div className="mt-2 grid grid-cols-1 gap-3 @[600px]:grid-cols-3 @[600px]:gap-4 custom mb-4"><section className="@container/side w-full"><ul className="grid grid-cols-1 @[1000px]:grid-cols-2 gap-6"><li>x</li></ul></section><div className="grid grid-cols-2 sm:grid-cols-3 gap-x-2 gap-y-[3px]">y</div></div>;\n` });
+  assert.equal(sortClasses(r.after), sortClasses(r.before));
+  const page = r.read("Page.jsx");
+  assert.match(page, /<ResponsiveGrid columns=\{\{\s*base: 1,\s*"@600": 3\s*\}\} gap=\{\{\s*base: 3,\s*"@600": 4\s*\}\}/);
+  assert.match(page, /<ResponsiveGrid as="ul" columns=\{\{\s*base: 1,\s*"@1000": 2\s*\}\} gap=\{6\}/);
+  assert.match(page, /<ResponsiveGrid columns=\{\{\s*base: 2,\s*sm: 3\s*\}\} gapX=\{2\} gapY="\[3px\]"/);
+  assert.match(page, /<ContainerBox as="section" name="side"/);
+  assert.ok(r.exists("components/ui/ResponsiveGrid.jsx") && r.exists("components/ui/ContainerBox.jsx") && r.exists("components/ui/breakpoints.js"));
+});
+
+test("layoutOf refuses a grid it cannot write back exactly", () => {
+  assert.equal(layoutOf("grid grid-cols-1 grid-cols-2"), null); // two base column counts
+  assert.equal(layoutOf("md:grid grid-cols-2"), null); // no plain `grid`
+  assert.deepEqual(layoutOf("grid grid-cols-[1fr_auto] gap-0.5").props, [["columns", "[1fr_auto]"], ["gap", "0.5"]]);
+});
+
+test("fixed tokens in a join helper call and a template move into props, the computed parts stay in order", () => {
+  const r = run({
+    "join.jsx": `export function joinClassNames(...a) { return a.filter(Boolean).join(" "); }\n`,
+    "Page.jsx": `import { joinClassNames } from "./join.jsx";\nconst on = true, off = false, tone = "text-red-500";\nexport const view = <div><div className={joinClassNames("flex flex-col keep-me", on && "bg-x", off && "bg-y", "gap-2")}>a</div><div className={\`flex flex-col \${tone} w-\${on ? "1" : "2"} pre-\${tone}x odd\`}>b</div><div className={\`flex \${off}\`}>c</div></div>;\n`,
+  });
+  assert.equal(sortClasses(r.after), sortClasses(r.before));
+  const page = r.read("Page.jsx");
+  assert.match(page, /className=\{joinClassNames\("keep-me", on && "bg-x", off && "bg-y"\)\}/);
+  assert.ok(page.includes("className={`${tone} w-${on ? \"1\" : \"2\"} pre-${tone}x odd`}"), page);
+  assert.ok(page.includes("className={`${off}`}"), page);
+  assert.equal(r.total.dynamic, 3);
+});
+
+test("a join helper that is not imported, a conditional and a spread keep the element as it is", () => {
+  const files = {
+    "Page.jsx": `const joinClassNames = (...a) => a.join(" "); const on = true, rest = { id: "x" };\nexport const view = <div><div className={joinClassNames("flex flex-col")}>a</div><div className={on ? "flex flex-col" : "block"}>b</div><div {...rest} className="flex flex-col">c</div></div>;\n`,
+  };
+  const r = run(files);
+  assert.equal(r.after, r.before);
+  assert.equal(r.read("Page.jsx").includes("Stack"), false);
+});
+
+test("an attribute named like an axis keeps that primitive off the element", () => {
+  const r = run({ "Page.jsx": `export const view = <div hidden className="hidden flex flex-col">x</div>;\n` });
+  assert.equal(sortClasses(r.after), sortClasses(r.before));
+  assert.ok(r.after.includes("hidden=\"\""));
+  assert.doesNotMatch(r.read("Page.jsx"), /<Stack[^>]*\bhidden\b[^>]*className/);
 });

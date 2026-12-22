@@ -15,7 +15,7 @@ export function WorkspaceChangelogUpdateLinkView({ update }) {
     value4 = i18n.date(date, {
       month: "short",
       day: "numeric",
-      year: matches ? void 0 : "numeric",
+      year: matches ? undefined : "numeric",
     });
   return (
     <a
@@ -49,15 +49,19 @@ export function WorkspaceChangelogUpdateLinkView({ update }) {
           tone="soft"
         >
           {value ? (
-            <span
+            <Text
+              weight="medium"
+              noShrink
+              rounded="full"
+              px="1.5"
               className={joinClassNames(
+                "text-[10px] leading-4",
                 changelogLabelClasses[value] ||
                   "bg-slate-900/5 text-slate-600 dark:bg-white/10 dark:text-slate-300",
-                "shrink-0 rounded-full px-1.5 text-[10px] font-medium leading-4",
               )}
             >
               {value3}
-            </span>
+            </Text>
           ) : null}
           <Text truncate>{update.summary}</Text>
         </Text>

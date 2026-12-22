@@ -6,6 +6,7 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { SettingsCharacterSpeechSourceSelectView } from "../SettingsCharacterSpeechSourceSelectView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { TextLink } from "../../components/ui/TextLink.jsx";
 export function AgentsEditorAssignPluginsCheckbox({
   se: se2,
   D: D10,
@@ -159,7 +160,7 @@ export function AgentsEditorAssignPluginsCheckbox({
                       plugins: eQ2.plugins,
                     })}
                   </ReactJsxRuntime.Fragment>
-                ) : 0 === eC2.length ? (
+                ) : eC2.length === 0 ? (
                   <Stack
                     textSize="sm"
                     layout="wrap"
@@ -175,14 +176,15 @@ export function AgentsEditorAssignPluginsCheckbox({
                     extraClassName="text-gray-500"
                   >
                     <Trans id="wWk1sO" />
-                    <a
+                    <TextLink
                       data-element-id="agents-editor-add-tools-link"
                       target="_blank"
                       href="/admin/plugins"
-                      className="text-blue-600 flex hover:underline"
+                      variant="linkPlain"
+                      className="flex"
                     >
                       <Trans id="u6B27V" />
-                    </a>
+                    </TextLink>
                   </Stack>
                 ) : null}
               </div>

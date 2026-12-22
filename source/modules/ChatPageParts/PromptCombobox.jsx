@@ -19,6 +19,7 @@ import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
   let callback = OrganizationUsageMetricsHook(),
     [items, callback2] = SyncResponseParser(null),
@@ -137,9 +138,9 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
                   id: "z-mgCt",
                 })}
                 onKeyDownCapture={(event) => {
-                  "Escape" === event.key && callback3();
-                  "Backspace" === event.key &&
-                    0 === text.length &&
+                  event.key === "Escape" && callback3();
+                  event.key === "Backspace" &&
+                    text.length === 0 &&
                     callback3({
                       reset: true,
                     });
@@ -163,7 +164,7 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
                     <Trans id="m1DS6L" />
                   </p>
                 ) : null}
-                {matches ? null : text.length > 0 && 0 === items3.length ? (
+                {matches ? null : text.length > 0 && items3.length === 0 ? (
                   <div className="text-center text-slate-600 dark:text-slate-400 p-4">
                     <Trans id="KaEIDi" />
                   </div>
@@ -222,7 +223,7 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
                             </Stack>
                           </Stack>
                           <div className="group-hover:opacity-100 opacity-100 sm:opacity-0 p-1">
-                            <button
+                            <Button
                               data-element-id="prompt-library-combobox-preview-button"
                               data-element-key={item.id}
                               onClick={(event) => {
@@ -232,11 +233,22 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
                               onPointerDown={(event) => {
                                 event.preventDefault();
                               }}
-                              className="text-xs antialiased p-2 gap-1.5 text-center transition-colors dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 text-slate-900 dark:text-white rounded-lg inline-flex justify-center items-center"
+                              variant="menu"
+                              mutedWhenDisabled
+                              slateOutline
+                              rounded="lg"
+                              layout="inlineCenter"
+                              gap="1.5"
+                              transition="colors"
+                              scale="xs"
+                              padding="iconMd"
+                              align="center"
+                              antialiased
+                              outlineOffset
                             >
                               <EyeIcon className="w-4 h-4 shrink-0" />
                               <Trans id="rdUucN" />
-                            </button>
+                            </Button>
                           </div>
                         </Stack>
                       </ComboboxOption>

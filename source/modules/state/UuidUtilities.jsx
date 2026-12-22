@@ -5,7 +5,7 @@ let uint8Array = new Uint8Array(16),
   value =
     /^(?:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/i;
 function isUuid(text) {
-  return "string" == typeof text && value.test(text);
+  return typeof text == "string" && value.test(text);
 }
 UuidUtilitiesSection2 = {
   f: isUuid,

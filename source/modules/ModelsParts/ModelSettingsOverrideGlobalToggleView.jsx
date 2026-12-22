@@ -11,7 +11,7 @@ import {
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { ModelSettingsSystemInstructionResetButton } from "../components/Models/ModelSettingsSystemInstructionResetButton.jsx";
+import { Button } from "../components/ui/Button.jsx";
 import { NewSystemInstruction } from "../components/common/NewSystemInstruction.jsx";
 export function ModelSettingsOverrideGlobalToggleView({
   modelInfo,
@@ -59,11 +59,10 @@ export function ModelSettingsOverrideGlobalToggleView({
           setEnabled={(enabled2) => setEnabled(enabled2)}
         />
       </div>
-      <div
-        className={joinClassNames(
-          "mt-6 space-y-4",
-          !enabled && "opacity-30 pointer-events-none",
-        )}
+      <Stack
+        space="4"
+        mt="6"
+        className={joinClassNames(!enabled && "opacity-30 pointer-events-none")}
       >
         <Stack layout="column" gap="2">
           <Stack layout="row" align="center" justify="between" wrapItems>
@@ -77,15 +76,18 @@ export function ModelSettingsOverrideGlobalToggleView({
               className="text-slate-900 leading-5 dark:text-white"
             >
               <Trans id="WUMeSt" />{" "}
-              <ModelSettingsSystemInstructionResetButton
+              <Button
+                data-element-id="model-settings-system-instruction-reset-button"
                 onClick={() =>
                   setModelParameters({
                     systemMessage: defaultSystemPrompt,
                   })
                 }
+                variant="linkAuto"
+                scale="xs"
               >
                 (<Trans id="L-rMC9" />)
-              </ModelSettingsSystemInstructionResetButton>
+              </Button>
             </Stack>
           </Stack>
           <NewSystemInstruction
@@ -125,7 +127,7 @@ export function ModelSettingsOverrideGlobalToggleView({
           }
           allowCustomParams={true}
         />
-      </div>
+      </Stack>
     </Stack>
   ) : null;
 }

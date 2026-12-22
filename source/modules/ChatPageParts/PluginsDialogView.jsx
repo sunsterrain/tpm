@@ -35,7 +35,7 @@ export function PluginsDialogView({ open, setOpen, plugin }) {
         <div>
           <ConfigurableToggleSwitch
             data-element-id="plugins-dialog-enable-toggle"
-            className={internalPlugin ? "mb-4" : void 0}
+            className={internalPlugin ? "mb-4" : undefined}
             allowShrink={true}
             enabled={!!enabledPluginsMap4[plugin.id]?.enabled}
             setEnabled={(value) => {
@@ -71,7 +71,7 @@ export function PluginsDialogView({ open, setOpen, plugin }) {
                   {plugin?.title}
                 </Text>
                 {getPluginFunctions(plugin).find(
-                  (item) => "mcp" === item.implementationType,
+                  (item) => item.implementationType === "mcp",
                 ) ? (
                   <Text
                     className="bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200"

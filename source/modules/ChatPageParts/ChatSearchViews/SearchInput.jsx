@@ -20,6 +20,7 @@ import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { StickyListHeader } from "../../components/common/StickyListHeader.jsx";
 import { OrangeDot } from "../../components/common/OrangeDot.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 import { KeyboardKey } from "../../components/common/KeyboardKey.jsx";
 export function SearchInput({
   G: G10,
@@ -82,9 +83,9 @@ export function SearchInput({
                   id: "sAePxr",
                 })}
                 onKeyDownCapture={(event) => {
-                  "Escape" === event.key && G10();
-                  "Backspace" === event.key &&
-                    0 === N10.length &&
+                  event.key === "Escape" && G10();
+                  event.key === "Backspace" &&
+                    N10.length === 0 &&
                     G10({
                       reset: true,
                     });
@@ -283,7 +284,7 @@ export function SearchInput({
                           >
                             <item.icon className="w-[18px] h-[18px] shrink-0" />
                             <span>{i18n._(item.titleMsg)}</span>
-                            {"open-output-settings" === item.id &&
+                            {item.id === "open-output-settings" &&
                             hasOutputEffect ? (
                               <OrangeDot />
                             ) : null}
@@ -298,7 +299,7 @@ export function SearchInput({
                             ) : null}
                           </Text>
                           <Stack px="1" py="1" fitWidth>
-                            <button
+                            <Button
                               data-element-id="search-action-pin-button"
                               aria-label={
                                 hiddenInputActions.includes(item.id)
@@ -329,14 +330,21 @@ export function SearchInput({
                               onClick={(event) => {
                                 event.stopPropagation();
                               }}
-                              className="transition-colors dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 text-slate-900 dark:text-white p-2 rounded-lg inline-flex justify-center items-center"
+                              variant="menu"
+                              mutedWhenDisabled
+                              slateOutline
+                              rounded="lg"
+                              layout="inlineCenter"
+                              transition="colors"
+                              padding="iconMd"
+                              outlineOffset
                             >
                               {hiddenInputActions.includes(item.id) ? (
                                 <PinOutlineIcon className="w-[18px] h-[18px] shrink-0" />
                               ) : (
                                 <PinFilledIcon className="w-[18px] h-[18px] shrink-0" />
                               )}
-                            </button>
+                            </Button>
                           </Stack>
                         </ComboboxOption>
                       ))}
@@ -421,7 +429,7 @@ export function SearchInput({
                             </Switch>
                           </Field>
                           <Stack px="1" py="1" fitWidth>
-                            <button
+                            <Button
                               data-element-id="search-toggle-action-pin-button"
                               aria-label={
                                 hiddenInputActions.includes(item.id)
@@ -452,14 +460,22 @@ export function SearchInput({
                               onClick={(event) => {
                                 event.stopPropagation();
                               }}
-                              className="w-fit transition-colors dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 text-slate-900 dark:text-white p-2 rounded-lg inline-flex justify-center items-center"
+                              variant="menu"
+                              mutedWhenDisabled
+                              slateOutline
+                              rounded="lg"
+                              layout="inlineCenter"
+                              transition="colors"
+                              padding="iconMd"
+                              outlineOffset
+                              className="w-fit"
                             >
                               {hiddenInputActions.includes(item.id) ? (
                                 <PinOutlineIcon className="w-[18px] h-[18px] shrink-0" />
                               ) : (
                                 <PinFilledIcon className="w-[18px] h-[18px] shrink-0" />
                               )}
-                            </button>
+                            </Button>
                           </Stack>
                         </div>
                       ))}

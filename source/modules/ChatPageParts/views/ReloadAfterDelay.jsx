@@ -10,12 +10,12 @@ export function ReloadAfterDelay() {
   }, []);
   return (
     <Stack
-      layout="row"
+      layout="column"
       align="center"
       justify="center"
-      padding="4"
-      className="min-h-screen bg-gray-50 flex-col"
       gap="6"
+      padding="4"
+      className="min-h-screen bg-gray-50"
     >
       <div className="text-5xl text-gray-900 text-center">
         <Trans id="eNdQmV" />

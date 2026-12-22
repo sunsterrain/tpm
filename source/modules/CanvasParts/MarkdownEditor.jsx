@@ -82,7 +82,7 @@ export const MarkdownEditor = ({
     callback2 = (value3) => {
       let current = ref.current;
       if (current[value3].length) {
-        current["undo" === value3 ? "redo" : "undo"].push(value2);
+        current[value3 === "undo" ? "redo" : "undo"].push(value2);
         handleChange(current[value3].pop());
         current.lastEdit = null;
         textareaRef.current?.focus();
@@ -90,15 +90,16 @@ export const MarkdownEditor = ({
     },
     [count, setCount] = React.useState(0);
   return (
-    <div
-      className={joinClassNames(className, "flex flex-col")}
+    <Stack
+      layout="column"
+      className={joinClassNames(className)}
       onKeyDownCapture={(event) => {
         event.stopPropagation();
         if (isRaw && (event.metaKey || event.ctrlKey) && !event.altKey) {
           let lowerCased = event.key.toLowerCase();
-          if ("z" === lowerCased || "y" === lowerCased) {
+          if (lowerCased === "z" || lowerCased === "y") {
             event.preventDefault();
-            callback2(event.shiftKey || "y" === lowerCased ? "redo" : "undo");
+            callback2(event.shiftKey || lowerCased === "y" ? "redo" : "undo");
           }
         }
       }}
@@ -255,6 +256,6 @@ export const MarkdownEditor = ({
           children,
         ],
       })}
-    </div>
+    </Stack>
   );
 };

@@ -20,7 +20,7 @@ export function CorsErrorEnableProxyButtonView({ modelID, modelInfo }) {
   });
   let callback = async () => {
       let value = (() => {
-        if (!modelInfo || "setapp" === modelInfo.apiType) return null;
+        if (!modelInfo || modelInfo.apiType === "setapp") return null;
         if (modelInfo.endpoint) return modelInfo.endpoint;
         if (modelInfo.providerID) {
           let providerWithSettingsByID = getProviderWithSettingsByID(
@@ -56,7 +56,7 @@ export function CorsErrorEnableProxyButtonView({ modelID, modelInfo }) {
       ? getProviderWithSettingsByID(modelInfo.providerID)
       : null,
     found = (value2?.settingDefinitions || []).find(
-      (item) => "useTypingMindProxy" === item.name,
+      (item) => item.name === "useTypingMindProxy",
     ),
     isMissing =
       !!found &&

@@ -9,6 +9,7 @@ import * as React from "react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { HiddenInput } from "../../components/common/HiddenInput.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 export function SkillsZipFileInputView({ file, setFile, disabled }) {
   let { _: _ } = useLingui(),
     inputRef = React.useRef(null),
@@ -21,8 +22,8 @@ export function SkillsZipFileInputView({ file, setFile, disabled }) {
       file2 &&
         (file2.name.toLowerCase().endsWith(".zip") ||
         file2.name.toLowerCase().endsWith(".skill") ||
-        "application/zip" === file2.type ||
-        "SKILL.md" === file2.name
+        file2.type === "application/zip" ||
+        file2.name === "SKILL.md"
           ? setFile(file2)
           : toast.error(
               _({
@@ -67,15 +68,18 @@ export function SkillsZipFileInputView({ file, setFile, disabled }) {
               {formatBytes(file.size)}
             </Text>
           </Stack>
-          <button
+          <Button
             data-element-id="skills-zip-change-button"
             type="button"
             onClick={handleClick}
             disabled={disabled}
-            className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline disabled:opacity-50"
+            variant="linkSoft"
+            weight="medium"
+            scale="xs"
+            className="disabled:opacity-50"
           >
             <Trans id="o-XJ9D" />
-          </button>
+          </Button>
           <button
             data-element-id="skills-zip-remove-button"
             type="button"

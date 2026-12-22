@@ -205,7 +205,7 @@ function PluginsPermissionCheckboxView({
   setPermissions,
   disabled,
 }) {
-  return 0 === PLUGIN_PERMISSION_OPTIONS.length ? null : (
+  return PLUGIN_PERMISSION_OPTIONS.length === 0 ? null : (
     <Stack space="4">
       {PLUGIN_PERMISSION_OPTIONS.map((item) => (
         <LabeledCheckbox
@@ -225,7 +225,7 @@ function PluginsPermissionCheckboxView({
           containerClassName="items-start"
           labelClassName="text-sm"
           label={
-            <Text flex className="flex-wrap items-center" gap="2">
+            <Text layout="row" gap="2" className="flex-wrap">
               <span>{item.label}</span>
               <ThemedBadge
                 theme="default-light"
@@ -297,10 +297,13 @@ function PluginsView({
 }
 function LeadingHiddenView({ title, leading, children, hidden = false }) {
   return !hidden && (title || leading || children) ? (
-    <div
+    <Stack
+      layout="column"
+      justify="between"
+      gap="4"
+      noShrink
       className={JoinClassNames(
-        "flex lg:flex-row flex-col justify-between gap-4 shrink-0",
-        "lg:items-center",
+        "lg:flex-row lg:items-center",
         leading
           ? "lg:border-b lg:border-slate-200 lg:dark:border-white/20 mb-6"
           : "pb-6",
@@ -313,17 +316,21 @@ function LeadingHiddenView({ title, leading, children, hidden = false }) {
       ) : null}
       {leading}
       {children ? (
-        <div
+        <Stack
+          layout="wrap"
+          align="center"
+          gap="2"
+          fullWidth
           className={JoinClassNames(
-            "flex flex-wrap md:flex-nowrap items-center w-full gap-2",
+            "md:flex-nowrap",
             leading ? "md:justify-end" : "justify-between",
             title ? "md:w-fit" : "",
           )}
         >
           {children}
-        </div>
+        </Stack>
       ) : null}
-    </div>
+    </Stack>
   ) : null;
 }
 function SearchExpandButtonView({ value, placeholder, onBlur, ...rest }) {
@@ -398,6 +405,7 @@ let messageFWsBTs = {
 import { PluginsShareLinkButtonView } from "./PluginsParts/PluginsShareLinkButtonView.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { Text } from "./components/ui/Text.jsx";
+import { Button } from "./components/ui/Button.jsx";
 function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
   let [text, setText] = React.useState(""),
     [plugin, setPlugin] = React.useState(null),
@@ -530,12 +538,20 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
               className="w-full text-sm border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500 dark:bg-zinc-800"
             />
             <Stack textAlign="center">
-              <button
+              <Button
                 data-element-id="continue-import-plugin-button"
-                className="inline-flex items-center px-3 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2 whitespace-nowrap"
+                variant="primary"
+                rounded="md"
+                weight="medium"
+                layout="inlineRow"
+                gap="2"
+                focusRing
+                scale="sm"
+                padding="cozy"
+                wrap="nowrap"
               >
                 <LinguiReact.O id="xGVfLh" />
-              </button>
+              </Button>
             </Stack>
           </Stack>
         </div>

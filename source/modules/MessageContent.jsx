@@ -334,7 +334,7 @@ let MessageItem = React.memo(function ({
 });
 import "./MessageContentParts/ThinkingBlockView.jsx";
 function BlockView({ block }) {
-  return "text" === block.type ? (
+  return block.type === "text" ? (
     <RawContentPreview rawContent={block.text} />
   ) : block.type === ATTACHMENT_REF_TYPE ? (
     <ImageContentBlock attachmentID={block.id} />
@@ -368,7 +368,7 @@ function joinClassNames(...args) {
 }
 import "./MessageContentParts/WebsearchSourcesButtonView.jsx";
 let createPrefixedUrlKey = ({ prefix, url }) =>
-  url && "string" == typeof url ? `${prefix}_${md5Hash(url)}` : null;
+  url && typeof url == "string" ? `${prefix}_${md5Hash(url)}` : null;
 let getToolCalls = (value) => {
   let list = Array.isArray(value?.tool_calls)
     ? value.tool_calls.filter(Boolean)
@@ -385,7 +385,7 @@ let getToolCalls = (value) => {
 };
 let hasTextContent = (value) => {
   let content = value?.content;
-  return "string" == typeof content
+  return typeof content == "string"
     ? !!content.trim()
     : !!Array.isArray(content) &&
         content.some((item) => item?.type === "text" && !!item.text?.trim());
@@ -393,7 +393,7 @@ let hasTextContent = (value) => {
 let hasReasoningContent = (value) =>
   !!value?.reasoning_content ||
   (!!Array.isArray(value?.content) &&
-    value.content.some((item) => "thinking" === item.type && item.thinking));
+    value.content.some((item) => item.type === "thinking" && item.thinking));
 let getTruncationReason = (value) =>
   value?.finish === "model_context_window_exceeded"
     ? "context-window"
@@ -413,7 +413,7 @@ let getTruncationReason = (value) =>
           ? "thinking"
           : "no-answer";
 let isMessageIncomplete = (value) =>
-  "incomplete" === value.finish || !!getTruncationReason(value);
+  value.finish === "incomplete" || !!getTruncationReason(value);
 let hasVisibleContent = (value) =>
   !!hasTextContent(value) ||
   (Array.isArray(value.content) &&
@@ -456,8 +456,8 @@ let callback2 = (value, value2) => {
       active: false,
       id: `activity-${value.activityGroupAnchor}`,
       index: value2.index,
-      startedAt: void 0,
-      finishedAt: void 0,
+      startedAt: undefined,
+      finishedAt: undefined,
       parts: [],
     };
     value.currentActivityGroup = options;
@@ -465,18 +465,18 @@ let callback2 = (value, value2) => {
   }
   let currentActivityGroup = value.currentActivityGroup,
     { message } = value2;
-  ("tool" === message.role || "function" === message.role) &&
+  (message.role === "tool" || message.role === "function") &&
     callback({
       activityGroup: currentActivityGroup,
       ...message.toolExecution,
     });
-  "provider-tools" === value2.renderOnly &&
+  value2.renderOnly === "provider-tools" &&
     callback({
       activityGroup: currentActivityGroup,
       ...message.providerToolTiming,
     });
   if (
-    "thinking" === value2.renderOnly &&
+    value2.renderOnly === "thinking" &&
     (message.reasoning_content &&
       callback({
         activityGroup: currentActivityGroup,
@@ -486,7 +486,7 @@ let callback2 = (value, value2) => {
     Array.isArray(message.content))
   )
     for (let item of message.content)
-      "thinking" === item.type &&
+      item.type === "thinking" &&
         item.thinking &&
         callback({
           activityGroup: currentActivityGroup,
@@ -521,7 +521,7 @@ let callback4 = (value, value2) => {
     });
     return;
   }
-  if ("tool" === text || "function" === text)
+  if (text === "tool" || text === "function")
     return void callback2(value, value2);
   let hasReasoningContentResult = hasReasoningContent(message),
     matches = getToolCalls(message).length > 0,
@@ -584,10 +584,10 @@ const appendDeltaToDisplayPlan = ({ displayPlan, loading, deltaMessage }) => {
     });
   let currentActivityGroup = value2.currentActivityGroup,
     matches2 = value2.displayPlan.length > displayPlan.length,
-    matches3 = entry?.kind === "message" && "content" === entry.renderOnly;
+    matches3 = entry?.kind === "message" && entry.renderOnly === "content";
   if (currentActivityGroup) {
     currentActivityGroup.active = true;
-    currentActivityGroup.finishedAt = void 0;
+    currentActivityGroup.finishedAt = undefined;
   } else
     matches2 ||
       matches3 ||
@@ -653,7 +653,7 @@ function wrapJsonInCodeFence(value) {
   let json = value || "";
   try {
     let parsed = JSON.parse(json);
-    ("object" == typeof parsed || Array.isArray(parsed)) &&
+    (typeof parsed == "object" || Array.isArray(parsed)) &&
       (json = `\`\`\`json
 ${json}
 \`\`\``);
@@ -696,7 +696,7 @@ ${json}
         let match = text3.replace(/\r?\n$/, "").match(value5);
         if (!match) return null;
         let [, list, value4] = match;
-        return "`" === list[0] && value4.includes("`")
+        return list[0] === "`" && value4.includes("`")
           ? null
           : {
               char: list[0],
@@ -709,7 +709,7 @@ ${json}
       }
       text2 += part;
     }
-    callback6(null !== value2);
+    callback6(value2 !== null);
     return items2;
   })(json || "")
     .map((item) => {

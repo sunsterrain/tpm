@@ -8,6 +8,7 @@ import { useChatRuntimeContext } from "../../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 export function PluginOAuthCredentialsFormView() {
   let { i18n, _: _ } = useLingui(),
     { serverHostConfig } = useChatRuntimeContext(),
@@ -37,15 +38,14 @@ export function PluginOAuthCredentialsFormView() {
         <Trans id="XUSmtV" />{" "}
         {managed ? <Trans id="Srp5ck" /> : <Trans id="-p1zA3" />}
       </Text>
-      <Stack
+      <ResponsiveGrid
         as="ul"
-        className="m-0"
-        layout="grid"
-        extraClassName="list-none"
-        columns="1"
+        columns={{
+          base: 1,
+          sm: 2,
+        }}
         gap="2.5"
-        padding="0"
-        columnsSm="2"
+        className="m-0 list-none p-0"
       >
         {documentFormatFeatures.map(({ title, icon: _Viewa, badges }) => (
           <li
@@ -68,7 +68,7 @@ export function PluginOAuthCredentialsFormView() {
             </Stack>
           </li>
         ))}
-      </Stack>
+      </ResponsiveGrid>
       <Stack
         layout="row"
         align="start"

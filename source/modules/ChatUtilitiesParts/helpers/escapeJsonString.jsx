@@ -1,5 +1,5 @@
 export let escapeJsonString = (text) =>
-  "string" != typeof text
+  typeof text != "string"
     ? text
     : text.replace(/[\\"\u0000-\u001F\u2028\u2029]/g, function (text5) {
         switch (text5) {

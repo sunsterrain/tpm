@@ -13,6 +13,7 @@ import {
 } from "@headlessui/react";
 import { EffortView } from "./EffortView.jsx";
 import * as React from "react";
+import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 export function ThinkingEffortButton({
@@ -30,15 +31,20 @@ export function ThinkingEffortButton({
       : thinkingEffortOptions,
     value = items.some((item) => item.value === reasoningEffort);
   return enabled ? (
-    <button
+    <Button
       onClick={() => {
         onUpdateThinkingOptions(null);
         onTrack?.();
       }}
       data-element-id="toggle-thinking-button"
+      mutedWhenDisabled
+      rounded="lg"
+      layout="inlineCenter"
+      gap="1.5"
+      box="9"
+      position="relative"
       className={JoinClassNames(
-        "relative focus-visible:outline-blue-600 h-9 rounded-lg justify-center items-center gap-1.5 inline-flex disabled:text-neutral-400 dark:disabled:text-neutral-500",
-        "bg-blue-200 dark:bg-blue-800 text-blue-600 dark:text-blue-200 hover:bg-blue-300 active:bg-blue-400 hover:bg-blue-300/80 active:bg-blue-400/80 w-9",
+        "focus-visible:outline-blue-600 bg-blue-200 dark:bg-blue-800 text-blue-600 dark:text-blue-200 hover:bg-blue-300 active:bg-blue-400 hover:bg-blue-300/80 active:bg-blue-400/80",
       )}
       data-tooltip-content={i18n._({
         id: "mQepIa",
@@ -54,7 +60,7 @@ export function ThinkingEffortButton({
       </Text>
       <RadialIndicatorIcon className="w-5 h-5 flex-shrink-0" />
       <EffortView effort={value ? reasoningEffort : null} />
-    </button>
+    </Button>
   ) : (
     <Menu as={React.Fragment}>
       <MenuButton
@@ -103,7 +109,7 @@ export function ThinkingEffortButton({
           </Stack>
           {items.map((item) => (
             <MenuItem key={item.value}>
-              <button
+              <Button
                 data-element-id="model-settings-thinking-effort-menu-item"
                 data-element-key={item.value}
                 onClick={() => {
@@ -113,14 +119,21 @@ export function ThinkingEffortButton({
                   });
                   onTrack?.();
                 }}
+                menuFocus
+                rounded="md"
+                layout="row"
+                gap="2"
+                fullWidth
+                scale="sm"
+                padding="slim"
+                cursor="default"
                 className={JoinClassNames(
-                  "cursor-default group flex w-full items-center gap-2 rounded-md px-2 py-2 text-sm",
-                  "data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 text-slate-900 dark:text-white",
+                  "group text-slate-900 dark:text-white",
                 )}
               >
                 <CountIconView count={item.arrowCount} icon={item.icon} />
                 <span>{item.label()}</span>
-              </button>
+              </Button>
             </MenuItem>
           ))}
         </MenuItems>

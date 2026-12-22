@@ -33,6 +33,7 @@ import * as React from "react";
 import { AgentSelector } from "./AgentSelector.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { AmberNotice } from "../components/common/AmberNotice.jsx";
 import { OrangeSmallNote } from "../components/common/OrangeSmallNote.jsx";
 export function ProjectSettings({
@@ -123,7 +124,7 @@ export function ProjectSettings({
             } catch (error) {
               console.error("Failed to load memory blob:", error);
             }
-            if (!value3 || (item.metadata?.size > 0 && 0 === value3.size))
+            if (!value3 || (item.metadata?.size > 0 && value3.size === 0))
               throw {
                 userMessage: i18n._({
                   id: "e0KUgA",
@@ -142,7 +143,7 @@ export function ProjectSettings({
               metadata: {
                 ...item.metadata,
                 localBlobID: localBlobID,
-                memoryBlobURL: void 0,
+                memoryBlobURL: undefined,
               },
             };
           }),
@@ -234,8 +235,8 @@ export function ProjectSettings({
               onChange={(event) => setValue2(event.target.value)}
               onBlur={() => setFlag(false)}
               onKeyDown={(event) => {
-                "Enter" === event.key && setFlag(false);
-                if ("Escape" === event.key) {
+                event.key === "Enter" && setFlag(false);
+                if (event.key === "Escape") {
                   setValue2(folder?.title || "");
                   setFlag(false);
                 }
@@ -269,7 +270,13 @@ export function ProjectSettings({
         <Trans id="0_N6LP" />
       </div>
       {isMissing ? <FeatureUpgradeNotice /> : null}
-      <Stack layout="grid" columns="1" columnsLg="2" gap="6">
+      <ResponsiveGrid
+        columns={{
+          base: 1,
+          lg: 2,
+        }}
+        gap={6}
+      >
         <Stack layout="column" gap="2">
           {callback4({
             title: i18n._({
@@ -447,7 +454,7 @@ export function ProjectSettings({
             </div>
           ) : null}
         </Stack>
-      </Stack>
+      </ResponsiveGrid>
       <Stack layout="row" align="center" justify="end" gap="2">
         {matches ? (
           <OrangeSmallNote>

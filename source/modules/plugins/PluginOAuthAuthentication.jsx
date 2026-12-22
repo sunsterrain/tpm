@@ -27,7 +27,7 @@ let useUserPluginSettings2 = LocalState("useUserPluginSettings");
 function PluginOAuthAuthentication({ plugin, onAuthenticated }) {
   let [userPluginSettings2] = useUserPluginSettings2({}),
     userSettingEntries = userPluginSettings2?.[plugin.id] || {};
-  return "AUTH_TYPE_OAUTH" === plugin.authenticationType ? (
+  return plugin.authenticationType === "AUTH_TYPE_OAUTH" ? (
     plugin.isServerPlugin ? (
       <PluginUUIDOnAuthenticatedView
         pluginUUID={plugin.uuid}

@@ -1,4 +1,4 @@
-export async function handleCodeFunctionBody({ code, functionBody = !1 }) {
+export async function handleCodeFunctionBody({ code, functionBody = false }) {
   let { parse } = await import("acorn"),
     text = functionBody
       ? `async function toolbox_run_js(files, output, SESSION_STATE, console) {

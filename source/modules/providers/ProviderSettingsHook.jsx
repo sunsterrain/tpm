@@ -70,8 +70,8 @@ const ProviderSettingsHook = () => {
           matches = Object.keys(record).length > 0,
           value4 = settingDefinitions.some(
             (settingDefinition) =>
-              "useTypingMindProxy" === settingDefinition.name &&
-              true !== settingDefinition.defaultValue,
+              settingDefinition.name === "useTypingMindProxy" &&
+              settingDefinition.defaultValue !== true,
           ),
           { useTypingMindProxy, ...value5 } = providerSetting,
           value6 = Object.fromEntries(
@@ -80,11 +80,11 @@ const ProviderSettingsHook = () => {
               ...record,
             }).map(([value7, text]) =>
               text &&
-              "string" == typeof text &&
+              typeof text == "string" &&
               settingDefinitions.some(
                 (settingDefinition) =>
                   settingDefinition.name === value7 &&
-                  "password" === settingDefinition.type,
+                  settingDefinition.type === "password",
               )
                 ? [
                     value7,
@@ -155,7 +155,7 @@ const ProviderSettingsHook = () => {
               ...(previousProviderSettings[item.id] || {}),
             },
             mapped = (item.settingDefinitions || [])
-              .filter((item2) => "password" === item2.type)
+              .filter((item2) => item2.type === "password")
               .map((item2) => item2.name);
           if (mapped.length) {
             mapped.forEach((item2) => {

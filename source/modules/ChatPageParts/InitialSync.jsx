@@ -51,7 +51,7 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
             callback();
           },
           helper2 = (state3) => {
-            null !== state3.fraction &&
+            state3.fraction !== null &&
               (items = appendProgressSample(items, {
                 at: Date.now(),
                 fraction: state3.fraction,
@@ -82,12 +82,12 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
       enabled: active,
     }),
     matches = progress.phase === SYNC_PHASE.finishing,
-    matches2 = null !== progress.fraction,
+    matches2 = progress.fraction !== null,
     value2 = matches2 ? Math.floor(100 * progress.fraction) : null,
     index = syncPhaseOrder.indexOf(progress.phase);
   return (
     <ReactJsxRuntime.Fragment>
-      {"error" === syncStatus ? (
+      {syncStatus === "error" ? (
         <Stack layout="column" align="center" textAlign="center">
           <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400">
             <AlertCircleIcon width="24px" height="24px" />
@@ -163,7 +163,7 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
                 {(() => {
                   if (matches) return <Trans id="e8n_SQ" />;
                   if (!matches2) return <Trans id="JD3In6" />;
-                  if (null === secondsRemaining) return <Trans id="eqG_ck" />;
+                  if (secondsRemaining === null) return <Trans id="eqG_ck" />;
                   if (secondsRemaining < 10) return <Trans id="SA5YVz" />;
                   if (secondsRemaining < 55) {
                     let amount = 5 * Math.round(secondsRemaining / 5);
@@ -195,7 +195,7 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
               })}
               aria-valuemin={0}
               aria-valuemax={100}
-              aria-valuenow={matches2 ? value2 : void 0}
+              aria-valuenow={matches2 ? value2 : undefined}
               data-element-id="first-sync-progress-bar"
               className="relative mt-3 h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-800"
             >
@@ -231,26 +231,30 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
                   textSize="sm"
                   key={visibleSyncPhase}
                 >
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center">
-                    {"done" === value ? (
+                  <Text
+                    layout="row"
+                    noShrink
+                    className="h-5 w-5 justify-center"
+                  >
+                    {value === "done" ? (
                       <CheckCircleFilledIcon
                         width="20px"
                         height="20px"
                         className="text-blue-600"
                       />
-                    ) : "active" === value ? (
+                    ) : value === "active" ? (
                       <LoadingSpinner className="text-blue-600" />
                     ) : (
                       <span className="block h-[17px] w-[17px] rounded-full border-2 border-gray-200 dark:border-gray-700" />
                     )}
-                  </span>
-                  <span
+                  </Text>
+                  <Text
+                    grow
                     className={joinClassNames(
-                      "flex-1",
-                      "pending" === value
+                      value === "pending"
                         ? "text-gray-400 dark:text-gray-500"
                         : "text-gray-900 dark:text-gray-100",
-                      "active" === value ? "font-medium" : "",
+                      value === "active" ? "font-medium" : "",
                     )}
                   >
                     {visibleSyncPhase === SYNC_PHASE.downloading ? (
@@ -260,8 +264,8 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
                     ) : (
                       <Trans id="kjCMjx" />
                     )}
-                  </span>
-                  {"active" === value ? (
+                  </Text>
+                  {value === "active" ? (
                     <Text className="tabular-nums" tone="grayMuted">
                       {(() => {
                         let value3 = i18n.number(progress.completedChats);
@@ -277,7 +281,7 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
                             />
                           );
                         }
-                        return null === progress.totalChats &&
+                        return progress.totalChats === null &&
                           progress.completedChats > 0
                           ? value3
                           : null;

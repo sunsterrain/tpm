@@ -17,6 +17,7 @@ import { Stack } from "./components/ui/Stack.jsx";
 import { Text } from "./components/ui/Text.jsx";
 import { RedBlock } from "./components/common/RedBlock.jsx";
 import { TextLink } from "./components/ui/TextLink.jsx";
+import { ContainerBox } from "./components/ui/ContainerBox.jsx";
 import { IndentedStack } from "./components/common/IndentedStack.jsx";
 let FilesApi;
 let messageFWsBTs = {
@@ -66,14 +67,13 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
     <ScreenScroller>
       <Stack fullWidth fullHeight layout="column">
         <Stack
-          padding="6"
-          layout="row"
-          responsiveRow
-          className="flex-col"
+          layout="column"
           align="start"
           justify="between"
           gap="2"
           fullWidth
+          padding="6"
+          responsiveRow
         >
           <div>
             <Text as="h2" scale="xl3" weight="bold" layout="rowStart" gap="2">
@@ -118,10 +118,10 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
           </ReactJsxRuntime.Fragment>
         ) : (
           <Stack
-            layout="row"
+            layout="column"
             align="center"
             justify="center"
-            className="flex-grow flex-col"
+            className="flex-grow"
           >
             <img
               src="/assets/kb-connections-small.png"
@@ -154,8 +154,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                 <TextLink
                   data-element-id="kb-files-docs-link"
                   href="https://docs.typingmind.com/knowledge-base-(rag)"
-                  className="text-blue-500"
-                  variant="hoverUnderline"
+                  variant="link"
                   weight="semibold"
                   target="_blank"
                 >
@@ -175,7 +174,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
         showCloseButton={false}
         wide={true}
       >
-        <Stack container antialiased space="5" spaceSm="7">
+        <ContainerBox antialiased space="5" spaceSm="7">
           <Stack textAlign="center" weight="semibold" className="text-2xl">
             <Trans id="8AULTO" />
           </Stack>
@@ -250,17 +249,17 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                 <Trans id="ItbKtc" />
               </span>
             </ThemedButton>
-            <a
+            <TextLink
               data-element-id="kb-files-guide-docs-link"
               href="https://docs.typingmind.com/knowledge-base-(rag)"
-              className="text-blue-600 hover:underline dark:text-blue-500"
+              variant="linkAuto"
               target="_blank"
             >
               <Trans id="BpKSYw" />
               {" →"}
-            </a>
+            </TextLink>
           </Stack>
-        </Stack>
+        </ContainerBox>
       </AppDialog>
     </ScreenScroller>
   );

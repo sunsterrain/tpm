@@ -38,6 +38,7 @@ import { Trans } from "@lingui/react";
 import * as React from "react";
 import { MarkdownEditor$ } from "./MarkdownEditor$.jsx";
 import { BlockTypeOnSelectView } from "./BlockTypeOnSelectView.jsx";
+import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
@@ -56,7 +57,7 @@ export function ExtraFormattingRewriteActionsView({
         let mapped = Array.from(
           current.querySelectorAll("[data-formatting-group]"),
         )
-          .filter((item) => "none" !== getComputedStyle(item).display)
+          .filter((item) => getComputedStyle(item).display !== "none")
           .map((item) => item.dataset.formattingGroup);
         setItems((previousItems) =>
           previousItems.join(",") === mapped.join(",") ? previousItems : mapped,
@@ -121,7 +122,7 @@ export function ExtraFormattingRewriteActionsView({
         let $getSelectionResult = $getSelection();
         $isRangeSelection($getSelectionResult) &&
           $setBlocksType($getSelectionResult, () =>
-            "paragraph" === blockType2
+            blockType2 === "paragraph"
               ? $createParagraphNode()
               : $createHeadingNode(blockType2),
           );
@@ -261,14 +262,14 @@ export function ExtraFormattingRewriteActionsView({
                     item2.format,
                   )
                 : ((value2) => {
-                    if ("bullet" === value2 || "number" === value2) {
+                    if (value2 === "bullet" || value2 === "number") {
                       let value3 = REMOVE_LIST_COMMAND;
                       blockType !== value2 &&
                         (value3 =
-                          "bullet" === value2
+                          value2 === "bullet"
                             ? INSERT_UNORDERED_LIST_COMMAND
                             : INSERT_ORDERED_LIST_COMMAND);
-                      lexicalComposerContext.dispatchCommand(value3, void 0);
+                      lexicalComposerContext.dispatchCommand(value3, undefined);
                       return;
                     }
                     lexicalComposerContext.update(() => {
@@ -276,7 +277,7 @@ export function ExtraFormattingRewriteActionsView({
                       if ($isRangeSelection(node))
                         if (blockType === value2)
                           $setBlocksType(node, $createParagraphNode);
-                        else if ("quote" === value2)
+                        else if (value2 === "quote")
                           $setBlocksType(node, $createQuoteNode);
                         else if (node.isCollapsed())
                           $setBlocksType(node, () => $createCodeNode());
@@ -293,13 +294,12 @@ export function ExtraFormattingRewriteActionsView({
     ),
     blockTypeOptions = getBlockTypeOptions();
   return (
-    <Stack
+    <ContainerBox
       ref={divRef}
-      className="@container/editor-toolbar"
-      layout="row"
-      minZero
-      extraClassName="flex-col"
+      name="editor-toolbar"
+      layout="column"
       gap="2"
+      minZero
       py="2"
     >
       <Stack
@@ -457,12 +457,11 @@ export function ExtraFormattingRewriteActionsView({
           />
           <Button
             type="submit"
+            variant="primaryFlat"
             rounded="md"
-            className="bg-blue-600"
-            padding="cozy"
-            scale="xs"
             weight="semibold"
-            extraClassName="text-white hover:bg-blue-700"
+            scale="xs"
+            padding="cozy"
           >
             <Trans id="DB8zMK" />
           </Button>
@@ -492,6 +491,6 @@ export function ExtraFormattingRewriteActionsView({
           ) : null}
         </Stack>
       ) : null}
-    </Stack>
+    </ContainerBox>
   );
 }

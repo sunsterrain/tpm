@@ -1,9 +1,5 @@
 import { SharedEnvironmentApi as SharedEnvironmentApiImport } from "../state/SharedEnvironment.jsx";
 import SharedEnvironment from "../state/SharedEnvironment.jsx";
-const options = {
-    exports: {},
-  },
-  exports = options.exports;
 let { sharedEnv } = SharedEnvironment ?? SharedEnvironmentApiImport,
   callback = (...args) => String(args.find(Boolean) || "").replace(/\/+$/, ""),
   callbackResult = callback(
@@ -94,7 +90,7 @@ let { sharedEnv } = SharedEnvironment ?? SharedEnvironmentApiImport,
       permanent: false,
     },
   ]);
-options.exports = {
+const PublicSiteRouting = {
   FIRST_PARTY_HOSTNAME_PATTERN: text,
   FIRST_PARTY_URL: value,
   FIRST_PARTY_ONLY_PAGES: items,
@@ -115,5 +111,4 @@ options.exports = {
   LICENSE_MANAGER_LEGACY_PAGES: items2,
   licenseManagerLegacyPageRedirects: value2,
 };
-const PublicSiteRouting = options.exports;
 export { PublicSiteRouting as default };

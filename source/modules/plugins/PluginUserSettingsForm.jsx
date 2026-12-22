@@ -8,7 +8,9 @@ import { ToolboxApi as ToolboxApiImport } from "../Toolbox.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { MutedCaptionBlock } from "../components/common/MutedCaptionBlock.jsx";
+import { Field } from "../components/ui/Field.jsx";
 var ToolboxApi = ToolboxApiImport;
 let text =
   "disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base sm:text-sm dark:placeholder:text-slate-400 px-3 py-2.5 focus:ring-blue-600 focus:ring-2 focus:ring-inset grow w-full border-none rounded-lg";
@@ -36,7 +38,7 @@ function PluginUserSettingsForm({
   let value = Object.keys(state).some((item) => state[item] !== entries[item]);
   return (
     <Stack layout="column" gap="4">
-      {0 === (userSettings || []).length ? (
+      {(userSettings || []).length === 0 ? (
         <Text as="p" layout="center" tone="soft" padding="4">
           <Trans id="saqKEO" />
         </Text>
@@ -51,9 +53,12 @@ function PluginUserSettingsForm({
             key={index}
           >
             <div>
-              <label
+              <FieldLabel
+                scale="sm"
+                weight="medium"
+                layout="block"
+                leading="6"
                 className={joinClassNames(
-                  "block text-sm font-medium leading-6",
                   item.required && !state[item.name]
                     ? "text-red-600 dark:text-red-400"
                     : "",
@@ -61,18 +66,22 @@ function PluginUserSettingsForm({
               >
                 {item.label}
                 {item.required ? " *" : ""}
-              </label>
+              </FieldLabel>
               {item.description ? (
                 <MutedCaptionBlock>{item.description}</MutedCaptionBlock>
               ) : null}
             </div>
             {showInput ? (
               <ReactJsxRuntime.Fragment>
-                {"enum" === item.type ? (
-                  <select
+                {item.type === "enum" ? (
+                  <Field
+                    as="select"
                     data-element-id="plugins-user-settings-select"
                     id="model"
-                    className="h-10 sm:text-sm disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 px-3 focus:ring-blue-600 focus:ring-2 focus:ring-inset grow w-full border-none rounded-lg"
+                    variant="inset"
+                    scale="selectTall"
+                    rounded="lg"
+                    layout="plain"
                     value={state[item.name]}
                     onChange={(event) => {
                       setState((previousState) => ({
@@ -90,8 +99,8 @@ function PluginUserSettingsForm({
                         {item.valueLabels?.[item2] ?? item2}
                       </option>
                     ))}
-                  </select>
-                ) : "password" === item.type ||
+                  </Field>
+                ) : item.type === "password" ||
                   (0, ToolboxApi.v)(entries[item.name]) ? (
                   <SecretInput
                     data-element-id="plugins-user-settings-secret-input"
@@ -120,7 +129,7 @@ function PluginUserSettingsForm({
                     disabled={flag || readOnly}
                     onChange={(event) => {
                       let NumberResult =
-                        "number" === item.type
+                        item.type === "number"
                           ? Number(event.target.value)
                           : event.target.value;
                       setState((previousState) => ({
@@ -135,7 +144,7 @@ function PluginUserSettingsForm({
           </Stack>
         ))}
       </Stack>
-      {readOnly || 0 === (userSettings || []).length ? null : (
+      {readOnly || (userSettings || []).length === 0 ? null : (
         <ThemedButton
           data-element-id="plugins-user-settings-save-button"
           onClick={handleClick}

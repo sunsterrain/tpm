@@ -10,8 +10,8 @@ export function ChatIDUserDataStoreRefView({
   systemCharacters,
   shouldScrollToMessage,
 }) {
-  let [state, setState] = React.useState(void 0),
-    [state2, setState2] = React.useState(void 0),
+  let [state, setState] = React.useState(undefined),
+    [state2, setState2] = React.useState(undefined),
     [value] = UserCharactersHook(null),
     [value2] = InstalledPluginsHook(null);
   React.useEffect(() => {
@@ -33,8 +33,8 @@ export function ChatIDUserDataStoreRefView({
     })();
   }, [chatID, value]);
   React.useEffect(() => {
-    null === value ||
-      (null !== value2 &&
+    value === null ||
+      (value2 !== null &&
         setState2({
           userCharacters: value,
           installedPlugins: value2,
@@ -46,7 +46,7 @@ export function ChatIDUserDataStoreRefView({
       ? findSearchMatchInChat(state, createSearchRegex(trimmed))
       : null;
   }, [state, shouldScrollToMessage]);
-  return void 0 === state || void 0 === state2
+  return state === undefined || state2 === undefined
     ? null
     : children({
         preloadChatData: state,

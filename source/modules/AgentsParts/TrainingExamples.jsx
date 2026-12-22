@@ -42,11 +42,11 @@ export const TrainingExamples = ({
               id: "PDJ-fA",
             }),
           value =
-            "include" === item.appliedRule
+            item.appliedRule === "include"
               ? _({
                   id: "CgnWAt",
                 })
-              : "exclude" === item.appliedRule
+              : item.appliedRule === "exclude"
                 ? _({
                     id: "dEuLtQ",
                   })
@@ -535,7 +535,7 @@ export const TrainingExamples = ({
                             {item.applyForUsers}
                           </Text>
                         </Stack>
-                        {"all" != item.appliedRule ? (
+                        {item.appliedRule != "all" ? (
                           <Stack mt="4">
                             <Stack weight="semibold">
                               <Trans id="or5TTa" />

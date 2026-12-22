@@ -21,7 +21,9 @@ import {
 import * as React from "react";
 import * as LodashSortBy from "lodash/sortBy";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function PinnedCharacters({
   systemCharacters = [],
   onCharacterSelected,
@@ -44,7 +46,7 @@ export function PinnedCharacters({
           () =>
             showDefaultCharacters
               ? value
-              : (value || []).filter((item) => "system" !== item.type),
+              : (value || []).filter((item) => item.type !== "system"),
           [showDefaultCharacters, value],
         ) || []
       ).length + (systemCharacters || []).length,
@@ -75,9 +77,8 @@ export function PinnedCharacters({
     onCharacterSelected(value4);
   };
   return items2.length ? (
-    <Stack
+    <ContainerBox
       data-element-id="pinned-characters-container"
-      container
       mx="auto"
       antialiased
       mb="4"
@@ -85,24 +86,18 @@ export function PinnedCharacters({
         maxWidth: DEFAULT_CONTENT_WIDTH,
       }}
     >
-      <Stack
-        pt="8"
-        layout="row"
-        align="center"
-        justify="center"
-        className="flex-col"
-        gapY="4"
-      >
-        <div
+      <Stack layout="column" align="center" justify="center" gapY="4" pt="8">
+        <Stack
           data-element-id="pinned-characters-header"
-          className={joinClassNames(
-            "w-full justify-between inline-flex",
-            flag ? "" : "items-center",
-          )}
+          layout="inline"
+          justify="between"
+          fullWidth
+          className={joinClassNames(flag ? "" : "items-center")}
         >
-          <div
+          <Stack
+            layout="row"
+            group
             className={joinClassNames(
-              "group flex",
               flag
                 ? "flex-col space-y-0.5 items-start"
                 : "items-center gap-2 sm:gap-4",
@@ -123,21 +118,27 @@ export function PinnedCharacters({
                 className="opacity-100 group-hover:opacity-100 sm:opacity-0"
               />
             ) : null}
-          </div>
+          </Stack>
           {allowOpen ? (
             flag ? (
               <Stack layout="row" gapX="2">
-                <button
+                <Button
                   data-element-id="agents-pinned-cancel-button"
                   onClick={() => {
                     setItems(pinnedCharacterOrder);
                     setRecord({});
                     setFlag(false);
                   }}
-                  className="h-9 rounded-lg hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25 leading-5 text-sm font-semibold text-slate-900 dark:text-white px-3.5 flex items-center  focus-visible:outline-slate-600 focus-visible:outline-offset-2 dark:outline-slate-400"
+                  variant="menu"
+                  rounded="lg"
+                  weight="semibold"
+                  layout="row"
+                  scale="sm"
+                  outlineOffset
+                  className="h-9 leading-5 px-3.5 focus-visible:outline-slate-600 dark:outline-slate-400"
                 >
                   <Trans id="dEgA5A" />
-                </button>
+                </Button>
                 <button
                   data-element-id="agents-pinned-save-button"
                   onClick={() => {
@@ -185,22 +186,32 @@ export function PinnedCharacters({
                 gap="4"
                 layout="row"
               >
-                <button
+                <Button
                   data-element-id="agents-pinned-edit-button"
                   onClick={() => {
                     setItems(pinnedCharacterOrder);
                     setRecord({});
                     setFlag(true);
                   }}
-                  className="text-center text-sm md:text-base font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 transition-colors leading-normal font-inter"
+                  variant="linkHover"
+                  weight="semibold"
+                  transition="colors"
+                  scale="sm"
+                  align="center"
+                  className="md:text-base leading-normal font-inter"
                 >
                   <Trans id="ePK91l" />
-                </button>
+                </Button>
                 <div className="h-6 w-[1px] bg-slate-200 dark:bg-slate-700" />
-                <button
+                <Button
                   data-element-id="agents-pinned-view-all-button"
                   onClick={onOpen}
-                  className="text-center text-sm md:text-base font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 transition-colors leading-normal font-inter"
+                  variant="linkHover"
+                  weight="semibold"
+                  transition="colors"
+                  scale="sm"
+                  align="center"
+                  className="md:text-base leading-normal font-inter"
                 >
                   <Trans
                     id="nDMP_Q"
@@ -208,11 +219,11 @@ export function PinnedCharacters({
                       count: amount,
                     }}
                   />
-                </button>
+                </Button>
               </Stack>
             )
           ) : null}
-        </div>
+        </Stack>
         <Dragging2.f
           onDragEnd={({ active, over }) => {
             if (over && active.id !== over.id) {
@@ -231,7 +242,7 @@ export function PinnedCharacters({
             <div
               data-element-id="pinned-characters-list"
               className={joinClassNames(
-                "list" === pinnedCharacterLayout
+                pinnedCharacterLayout === "list"
                   ? "w-full grid grid-cols-1 @[641px]:grid-cols-2 gap-4"
                   : "grid grid-cols-2 @[641px]:grid-cols-3 @[769px]:grid-cols-4 gap-x-4 gap-y-8 w-full",
               )}
@@ -243,21 +254,21 @@ export function PinnedCharacters({
                     data-element-key={item.id}
                     tabIndex="0"
                     onKeyDown={(event) => {
-                      "Enter" === event.key && _(item);
+                      event.key === "Enter" && _(item);
                     }}
                     onClick={() => {
                       flag || _(item);
                     }}
                     className={joinClassNames(
                       "h-full min-h-[76px]",
-                      "list" === pinnedCharacterLayout
+                      pinnedCharacterLayout === "list"
                         ? "w-full inline-flex justify-start relative group rounded-lg"
                         : "w-full inline-flex justify-center items-center relative group rounded-lg",
                       flag
                         ? "hover:bg-slate-900/10 dark:hover:bg-white/20 border border-solid shadow-sm border-slate-200 dark:border-slate-700 cursor-grab"
                         : "cursor-pointer",
                       flag
-                        ? "list" === pinnedCharacterLayout
+                        ? pinnedCharacterLayout === "list"
                           ? "py-[calc(0.5rem-1px)] ps-[29px] pe-7"
                           : "p-[calc(0.5rem-1px)]"
                         : "",
@@ -266,7 +277,7 @@ export function PinnedCharacters({
                     {flag ? null : (
                       <span
                         className={joinClassNames(
-                          "list" === pinnedCharacterLayout
+                          pinnedCharacterLayout === "list"
                             ? "w-[calc(100%+16px)] h-[calc(100%+8px)] -mx-2 -my-1"
                             : "w-[calc(100%+16px)] h-[calc(100%+16px)] -m-2",
                           "absolute inset-0 -z-0 rounded-lg group-hover:bg-slate-900/10 transition-colors dark:group-hover:bg-white/20",
@@ -275,16 +286,21 @@ export function PinnedCharacters({
                     )}
                     {allowOpen && flag ? (
                       <ReactJsxRuntime.Fragment>
-                        <div
+                        <Stack
+                          layout="row"
+                          align="center"
+                          justify="center"
+                          position="absolute"
+                          rounded="full"
                           className={joinClassNames(
-                            "absolute rounded-full text-slate-600 dark:text-slate-400 items-center justify-center flex",
-                            "list" === pinnedCharacterLayout
+                            "text-slate-600 dark:text-slate-400",
+                            pinnedCharacterLayout === "list"
                               ? "top-1/2 -translate-y-1/2 start-1"
                               : "top-1.5 start-1.5",
                           )}
                         >
                           <Dragging.f className="w-[18px] h-[18px] shrink-0" />
-                        </div>
+                        </Stack>
                         <button
                           data-element-id="agents-pinned-unpin-button"
                           data-element-key={item.id}
@@ -307,17 +323,17 @@ export function PinnedCharacters({
                         </button>
                       </ReactJsxRuntime.Fragment>
                     ) : null}
-                    <div
+                    <Stack
+                      fullHeight
                       className={joinClassNames(
-                        "h-full",
-                        "list" === pinnedCharacterLayout
+                        pinnedCharacterLayout === "list"
                           ? "flex items-center justify-start gap-4"
                           : "inline-flex flex-col justify-start items-center gap-2",
                       )}
                     >
                       <div
                         className={joinClassNames(
-                          "list" === pinnedCharacterLayout
+                          pinnedCharacterLayout === "list"
                             ? "flex-shrink-0 flex-col justify-start items-start inline-flex"
                             : "shrink basis-0 flex-col justify-start items-start flex",
                         )}
@@ -325,7 +341,7 @@ export function PinnedCharacters({
                         <ResolvedImageAndCharacterAvatar
                           character={item}
                           size={
-                            "list" === pinnedCharacterLayout
+                            pinnedCharacterLayout === "list"
                               ? "size10"
                               : "size16"
                           }
@@ -333,7 +349,7 @@ export function PinnedCharacters({
                       </div>
                       <div
                         className={joinClassNames(
-                          "list" === pinnedCharacterLayout
+                          pinnedCharacterLayout === "list"
                             ? "flex-col justify-start items-start gap-1 inline-flex"
                             : "flex-col justify-start items-start gap-1 flex",
                         )}
@@ -341,7 +357,7 @@ export function PinnedCharacters({
                         <div
                           data-element-id="character-title"
                           className={joinClassNames(
-                            "list" === pinnedCharacterLayout
+                            pinnedCharacterLayout === "list"
                               ? "font-semibold text-slate-900 dark:text-white text-base font-inter line-clamp-1"
                               : "font-semibold text-slate-900 dark:text-white text-base font-inter text-center self-stretch line-clamp-1",
                           )}
@@ -351,7 +367,7 @@ export function PinnedCharacters({
                         <div
                           data-element-id="character-description"
                           className={joinClassNames(
-                            "list" === pinnedCharacterLayout
+                            pinnedCharacterLayout === "list"
                               ? "font-normal text-slate-600 dark:text-slate-400 line-clamp-2 text-xs font-inter"
                               : "font-normal text-slate-600 dark:text-slate-400 line-clamp-2 text-xs font-inter text-center",
                           )}
@@ -359,7 +375,7 @@ export function PinnedCharacters({
                           {item.description}
                         </div>
                       </div>
-                    </div>
+                    </Stack>
                   </div>
                 </SortableItem>
               ))}
@@ -367,6 +383,6 @@ export function PinnedCharacters({
           </SortableContext>
         </Dragging2.f>
       </Stack>
-    </Stack>
+    </ContainerBox>
   ) : null;
 }

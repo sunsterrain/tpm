@@ -64,16 +64,16 @@ let parseResponsesApiOutput = (value) => {
         : value3.slice(value4 + 1);
     })(value.output),
     value5 = items2.flatMap((item) => {
-      if ("message" === item.type)
+      if (item.type === "message")
         return (item.content || []).map((item2) => ({
           id: item.id,
           output_item_id: item.id,
-          type: "refusal" === item2.type ? "refusal" : "text",
+          type: item2.type === "refusal" ? "refusal" : "text",
           text: item2.text || item2.refusal || "",
           ...(Array.isArray(item2.annotations) && item2.annotations.length
             ? {
                 textAnnotations: item2.annotations.map((annotation) =>
-                  "url_citation" === annotation.type
+                  annotation.type === "url_citation"
                     ? {
                         apiType: "openai",
                         startIndex: annotation.start_index,
@@ -87,7 +87,7 @@ let parseResponsesApiOutput = (value) => {
                         type: "tm_web_search_source",
                         originalAnnotation: annotation,
                       }
-                    : "container_file_citation" === annotation.type
+                    : annotation.type === "container_file_citation"
                       ? {
                           apiType: "openai",
                           startIndex: annotation.start_index,
@@ -106,8 +106,8 @@ let parseResponsesApiOutput = (value) => {
               }
             : {}),
         }));
-      if ("code_interpreter_call" === item.type) {
-        if (!item || "code_interpreter_call" !== item.type) return [];
+      if (item.type === "code_interpreter_call") {
+        if (!item || item.type !== "code_interpreter_call") return [];
         let items3 = [];
         items3.push({
           type: PROVIDER_TOOL_CALL_TYPE,
@@ -118,8 +118,8 @@ let parseResponsesApiOutput = (value) => {
           },
           originalCall: item,
         });
-        if (item.status && "in_progress" !== item.status) {
-          let matches = "completed" === item.status;
+        if (item.status && item.status !== "in_progress") {
+          let matches = item.status === "completed";
           items3.push({
             type: PROVIDER_TOOL_CALL_RESULT_TYPE,
             callID: item.id,
@@ -135,12 +135,12 @@ let parseResponsesApiOutput = (value) => {
       }
       return [];
     }),
-    filtered = items2.filter((item) => "reasoning" === item.type),
+    filtered = items2.filter((item) => item.type === "reasoning"),
     joined = filtered
       .flatMap((item) => (item.summary || []).map((item2) => item2.text || ""))
       .join("\n\n"),
     mapped = items2
-      .filter((item) => "function_call" === item.type)
+      .filter((item) => item.type === "function_call")
       .map((item) => ({
         id: item.call_id,
         output_item_id: item.id,
@@ -166,7 +166,7 @@ let parseResponsesApiOutput = (value) => {
         : {}),
     },
     text2 =
-      "max_output_tokens" === (reason = value.incomplete_details?.reason)
+      (reason = value.incomplete_details?.reason) === "max_output_tokens"
         ? "length"
         : reason,
     options3 = {
@@ -174,10 +174,10 @@ let parseResponsesApiOutput = (value) => {
       tool_calls: mapped,
       otherOutputs: items2.filter(
         (item) =>
-          "message" !== item.type &&
-          "function_call" !== item.type &&
-          "reasoning" !== item.type &&
-          "code_interpreter_call" !== item.type,
+          item.type !== "message" &&
+          item.type !== "function_call" &&
+          item.type !== "reasoning" &&
+          item.type !== "code_interpreter_call",
       ),
       outputOrder: items2.map((item, index) =>
         Lodash.default.pickBy(
@@ -187,7 +187,7 @@ let parseResponsesApiOutput = (value) => {
             id: item?.id,
             call_id: item?.call_id,
           },
-          (value3) => void 0 !== value3,
+          (value3) => value3 !== undefined,
         ),
       ),
       usage: options,
@@ -200,7 +200,7 @@ let parseResponsesApiOutput = (value) => {
     value6 = null;
   try {
     value6 = (({ processedResponse }) => {
-      if (!processedResponse || "object" != typeof processedResponse)
+      if (!processedResponse || typeof processedResponse != "object")
         return null;
       let mapped2 = (
         Array.isArray(processedResponse.otherOutputs)
@@ -210,16 +210,16 @@ let parseResponsesApiOutput = (value) => {
         .filter((item) => item?.type === "web_search_call")
         .map((item, index) => {
           let formatSearchLabelResult,
-            id = "string" == typeof item?.id ? item.id : void 0,
+            id = typeof item?.id == "string" ? item.id : undefined,
             type = item?.action?.type,
             query = item?.action?.query,
             url = item?.action?.url,
             pattern = item?.action?.pattern;
-          "search" === type && query
+          type === "search" && query
             ? (formatSearchLabelResult = formatSearchLabel(query))
-            : "open_page" === type && url
+            : type === "open_page" && url
               ? (formatSearchLabelResult = formatOpenLabel(url))
-              : "find_in_page" === type &&
+              : type === "find_in_page" &&
                 pattern &&
                 url &&
                 (formatSearchLabelResult = formatFindInPageLabel({
@@ -350,7 +350,7 @@ async function requestOpenAIResponsesCompletion({
         .filter((message) => items3.includes(message.role))
         .map((item) => ({
           ...item,
-          type: void 0,
+          type: undefined,
         }))
         .map((item) =>
           item.tool_calls
@@ -387,7 +387,7 @@ async function requestOpenAIResponsesCompletion({
           return item;
         })
         .map((item) =>
-          "system" === item.role && false === modelInfo.systemMessageSupported
+          item.role === "system" && modelInfo.systemMessageSupported === false
             ? {
                 ...item,
                 role: "user",
@@ -420,7 +420,7 @@ async function requestOpenAIResponsesCompletion({
       reasoningSupported:
         modelInfo?.reasoningSupported || modelInfo?.thinkingSupported,
       pdfSupported: modelInfo?.pdfSupported,
-      pdfDetail: modelInfo?.providerID === "openai" ? "low" : void 0,
+      pdfDetail: modelInfo?.providerID === "openai" ? "low" : undefined,
       externalImageURLSupported: modelInfo?.externalImageURLSupported,
     });
   } catch (error) {
@@ -432,7 +432,7 @@ async function requestOpenAIResponsesCompletion({
   let value4 = runInBackground && ["o3", "o4-mini"].includes(model2),
     value5 =
       runInBackground || providerTools?.includes("PROVIDER_CODE_EXECUTION"),
-    matches = "gpt-5-chat-latest" !== model2;
+    matches = model2 !== "gpt-5-chat-latest";
   try {
     let options = {
         "Content-Type": "application/json",
@@ -443,16 +443,16 @@ async function requestOpenAIResponsesCompletion({
         ...(modelInfo?.reasoningSupported || modelInfo?.thinkingSupported
           ? {
               reasoning: {
-                summary: thinkingOptions ? "auto" : void 0,
+                summary: thinkingOptions ? "auto" : undefined,
               },
               include: matches ? ["reasoning.encrypted_content"] : [],
             }
           : {}),
         stream: isMissing,
         input: handleMessagesCacheControllerResult,
-        store: !!value5 || void 0,
-        background: !!runInBackground || void 0,
-        service_tier: value4 ? "flex" : void 0,
+        store: !!value5 || undefined,
+        background: !!runInBackground || undefined,
+        service_tier: value4 ? "flex" : undefined,
         ...(functions?.length || providerTools?.length
           ? {
               tools: [
@@ -463,7 +463,7 @@ async function requestOpenAIResponsesCompletion({
                 }),
                 ...(functions || []).map((item) => {
                   let type = item.type || "function";
-                  return "function" !== type
+                  return type !== "function"
                     ? {
                         ...item,
                         type: type,
@@ -504,11 +504,11 @@ async function requestOpenAIResponsesCompletion({
             }
           : value.reasoning,
     };
-    false === promptCachingEnabled
+    promptCachingEnabled === false
       ? (value.prompt_cache_options = {
           mode: "explicit",
         })
-      : "extended" === promptCachingEnabled &&
+      : promptCachingEnabled === "extended" &&
         (value.prompt_cache_options = {
           ...value.prompt_cache_options,
           ttl: "12h",
@@ -535,10 +535,10 @@ async function requestOpenAIResponsesCompletion({
       throw error;
     }
   } catch (error) {
-    if ("AbortError" === error.name) return void onAborted();
+    if (error.name === "AbortError") return void onAborted();
     throw error;
   }
-  if (500 === value3.status)
+  if (value3.status === 500)
     return {
       status: value3.status,
       error:
@@ -557,7 +557,7 @@ async function requestOpenAIResponsesCompletion({
           "Sorry, this model is currently experiencing a problem from the server side. Please try again later or select another model. Open the console log to see the original error message.",
       };
     }
-    if ("access_denied" === value.error)
+    if (value.error === "access_denied")
       return {
         status: value3.status,
         error:
@@ -579,7 +579,7 @@ async function requestOpenAIResponsesCompletion({
         error:
           "Your OpenAI API key has run out of quota. Please go to your OpenAI Dashboard to fix this: https://platform.openai.com/account/billing/overview",
       };
-    if (429 === value3.status) {
+    if (value3.status === 429) {
       if (value.userMessage)
         return {
           status: value3.status,
@@ -593,7 +593,7 @@ async function requestOpenAIResponsesCompletion({
           (value.error?.message || ""),
       };
     }
-    if (value.error && "invalid_api_key" === value.error.code) {
+    if (value.error && value.error.code === "invalid_api_key") {
       let Authorization = headers?.Authorization || headers?.authorization;
       return Authorization && Authorization.includes("encrypted-")
         ? {
@@ -605,7 +605,7 @@ async function requestOpenAIResponsesCompletion({
             error: "Invalid API key or the API key has been revoked.",
           };
     }
-    if (value.error && "context_length_exceeded" === value.error.code)
+    if (value.error && value.error.code === "context_length_exceeded")
       return {
         status: value3.status,
         code: "context_length_exceeded",
@@ -635,7 +635,7 @@ async function requestOpenAIResponsesCompletion({
           status: value3.status,
           error: value.userMessage,
         }
-      : "tm_not_authorized" === value.code
+      : value.code === "tm_not_authorized"
         ? {
             status: value3.status,
             error:
@@ -681,7 +681,7 @@ async function requestOpenAIResponsesCompletion({
         let { value, done } = await reader.read();
         if (done) break;
         let match = (text2 += value).match(value8);
-        for (; match && "[DONE]" !== match[1].trim(); ) {
+        for (; match && match[1].trim() !== "[DONE]"; ) {
           let parsed = JSON.parse(match[1]);
           value10 = handleDataBuffer({
             data: parsed,
@@ -701,7 +701,7 @@ async function requestOpenAIResponsesCompletion({
             reasoning_content) &&
             onStreamTextChunk({
               content,
-              tool_calls: tool_calls?.length ? tool_calls : void 0,
+              tool_calls: tool_calls?.length ? tool_calls : undefined,
               reasoning_content,
               _reasoning_start,
               _reasoning_finish,
@@ -718,7 +718,7 @@ async function requestOpenAIResponsesCompletion({
       }
     } catch (error) {
       console.error("Error while reading streaming response:", error);
-      if ("AbortError" === error.name) {
+      if (error.name === "AbortError") {
         reader.releaseLock();
         flag = true;
       } else onStreamError(error);
@@ -766,7 +766,7 @@ async function requestOpenAIResponsesCompletion({
     value9 = responsesApiOutput.usage;
   }
   value7?.tool_calls &&
-    0 === value7.tool_calls.length &&
+    value7.tool_calls.length === 0 &&
     value7.content &&
     delete value7.tool_calls;
   if (providerTools?.includes("PROVIDER_CODE_EXECUTION")) {

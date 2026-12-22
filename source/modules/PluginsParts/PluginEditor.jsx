@@ -33,6 +33,7 @@ import "./PluginFunctions.jsx";
 import "./PluginsJsonDocsLinkView.jsx";
 import { PluginsPreviewSettingsButtonView } from "./PluginsPreviewSettingsButtonView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 export function PluginEditor({
   plugin,
   onCanceled,
@@ -134,7 +135,7 @@ export function PluginEditor({
         value5,
         pluginFunctions,
         value6;
-      if ("json" === text)
+      if (text === "json")
         try {
           let parsed = JSON.parse(state9);
           ({
@@ -186,7 +187,7 @@ export function PluginEditor({
         id = plugin.id || plugin.uuid;
         plugin.id ||
           state2?.length !== 1 ||
-          "LEGACY_DEFAULT_FUNCTION" !== state2[0].id ||
+          state2[0].id !== "LEGACY_DEFAULT_FUNCTION" ||
           (id = state2[0].openaiSpec?.name || plugin.uuid);
         try {
           if (state6?.trim()) {
@@ -230,13 +231,13 @@ export function PluginEditor({
       return {
         ...plugin,
         ...value6,
-        implementationType: void 0,
-        openaiSpec: void 0,
-        code: void 0,
-        networkAccess: void 0,
-        httpAction: void 0,
-        mcpDetails: void 0,
-        outputType: void 0,
+        implementationType: undefined,
+        openaiSpec: undefined,
+        code: undefined,
+        networkAccess: undefined,
+        httpAction: undefined,
+        mcpDetails: undefined,
+        outputType: undefined,
         uuid: plugin.uuid,
         id: id,
         title,
@@ -287,7 +288,7 @@ export function PluginEditor({
     items2 = [
       ...(0, PluginImportAndValidation.parsedVariablesFromSpec)(null, state6),
       ...extraHTTPActionVariables,
-      ...("AUTH_TYPE_OAUTH" === state7 ? ["OAUTH_PLUGIN_ACCESS_TOKEN"] : []),
+      ...(state7 === "AUTH_TYPE_OAUTH" ? ["OAUTH_PLUGIN_ACCESS_TOKEN"] : []),
     ],
     value7 = React.useMemo(() => {
       try {
@@ -382,7 +383,7 @@ export function PluginEditor({
                       <PlusIcon className="w-4 h-4" />
                     )}
                     <span>
-                      {"create" === isAdmin
+                      {isAdmin === "create"
                         ? _({
                             id: "tZF1VG",
                           })
@@ -450,14 +451,21 @@ export function PluginEditor({
               )}
             </Stack>
             {error ? (
-              <div className={joinClassNames(ERROR_NOTICE_CLASS, "w-full")}>
+              <Stack fullWidth className={joinClassNames(ERROR_NOTICE_CLASS)}>
                 {error}
-              </div>
+              </Stack>
             ) : null}
           </ReactJsxRuntime.Fragment>
         )}
       </Stack>
-      <Stack layout="grid" columns="1" columnsSm="2" gap="4" mb="8">
+      <ResponsiveGrid
+        columns={{
+          base: 1,
+          sm: 2,
+        }}
+        gap={4}
+        mb="8"
+      >
         <PluginsEditorModeTab
           isSystemPlugin={isSystemPlugin}
           plugin={plugin}
@@ -569,7 +577,7 @@ export function PluginEditor({
             )}
           </Stack>
         </Stack>
-      </Stack>
+      </ResponsiveGrid>
     </Stack>
   );
 }

@@ -1,5 +1,5 @@
 export function isMacOS() {
   return window.navigator.userAgentData
-    ? "macOS" === window.navigator.userAgentData.platform
+    ? window.navigator.userAgentData.platform === "macOS"
     : window.navigator.userAgent.includes("Mac OS X");
 }

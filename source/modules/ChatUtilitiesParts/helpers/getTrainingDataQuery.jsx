@@ -13,12 +13,12 @@ export let getTrainingDataQuery = (value2) => {
       value2.trainingDataAcessibility === TRAINING_DATA_ACCESSIBILITY.WITH_TAGS,
     list = Array.isArray(value2.trainingDataTags)
       ? value2.trainingDataTags
-          .filter((trainingDataTag) => "string" == typeof trainingDataTag)
+          .filter((trainingDataTag) => typeof trainingDataTag == "string")
           .map((item) => item.trim())
           .filter(Boolean)
       : [],
-    value3 = matches ? list : void 0,
-    matches2 = 0 === list.length;
+    value3 = matches ? list : undefined,
+    matches2 = list.length === 0;
   return {
     shouldQueryTrainingData:
       value2.trainingDataAcessibility !== TRAINING_DATA_ACCESSIBILITY.NONE &&

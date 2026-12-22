@@ -18,7 +18,7 @@ export function ModelPickerSearchInputView({ value, onChange }) {
       data-element-id="model-picker-search-input"
       value={value}
       onKeyDown={function (event) {
-        " " === event.key && event.stopPropagation();
+        event.key === " " && event.stopPropagation();
       }}
       autoComplete="off"
       onChange={(event) => onChange(event.target.value)}

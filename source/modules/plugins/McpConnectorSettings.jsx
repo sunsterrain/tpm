@@ -12,18 +12,17 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { GrayCaption } from "../components/common/GrayCaption.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+import { Field } from "../components/ui/Field.jsx";
 import { GreenSmallBlock } from "../components/common/GreenSmallBlock.jsx";
-import { PrimaryButtonSmall } from "../components/common/PrimaryButtonSmall.jsx";
-import { SuccessButtonSmall } from "../components/common/SuccessButtonSmall.jsx";
-import { DangerButtonSmall } from "../components/common/DangerButtonSmall.jsx";
+import { Button } from "../components/ui/Button.jsx";
 function McpConnectorSettings({ type }) {
   return (
     <div className="w-8 h-8 shrink-0 rounded-full flex items-center justify-center bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-white">
-      {"mcp" === type || "mcp_http" === type ? (
+      {type === "mcp" || type === "mcp_http" ? (
         <HammerIcon className="w-4 h-4" />
-      ) : "javascript" === type ? (
+      ) : type === "javascript" ? (
         <CodeFileIcon className="w-4 h-4" />
-      ) : "http" === type ? (
+      ) : type === "http" ? (
         <GlobeIcon className="w-4 h-4" />
       ) : (
         <Text
@@ -93,9 +92,8 @@ function McpConnectorCredentialsForm({
               0: (
                 <TextLink
                   data-element-id="plugins-mcp-connector-learn-more-link"
-                  className="text-blue-500"
+                  variant="link"
                   weight="semibold"
-                  variant="hoverUnderline"
                   href="https://www.typingmind.com/mcp"
                   target="_blank"
                 />
@@ -115,14 +113,18 @@ function McpConnectorCredentialsForm({
             <Trans id="drkIWs" />*
           </FieldLabel>
           <Stack fullWidth my="1">
-            <input
+            <Field
               data-element-id="plugins-mcp-connector-url-input"
               disabled={disabled || flag}
               type="text"
               placeholder={_({
                 id: "SAMK08",
               })}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm dark:bg-zinc-700"
+              variant="raisedLight"
+              scale="field"
+              rounded="md"
+              layout="none"
+              className="dark:border-gray-500 dark:focus:border-blue-500"
               autoComplete="off"
               value={value}
               onChange={(event) => setValue(event.target.value)}
@@ -158,20 +160,28 @@ function McpConnectorCredentialsForm({
           <Stack layout="row" align="center" justify="between" gap="2" my="4">
             <Stack layout="row" align="center" justify="start" gap="2">
               {connectionTestFunction ? (
-                <PrimaryButtonSmall
+                <Button
                   data-element-id="plugins-mcp-connector-test-button"
                   onClick={handleClick}
                   type="submit"
                   data-tooltip-id="global"
+                  variant="primary"
+                  rounded="md"
+                  weight="medium"
+                  layout="inlineRow"
+                  gap="2"
+                  focusRing
+                  scale="sm"
+                  padding="compact"
                   disabled={disabled || flag}
                 >
                   {flag ? <LoadingSpinner /> : null}
                   <span>
                     <Trans id="s7uMvM" />
                   </span>
-                </PrimaryButtonSmall>
+                </Button>
               ) : null}
-              <SuccessButtonSmall
+              <Button
                 data-element-id="plugins-mcp-connector-save-button"
                 onClick={() => {
                   setCredentials({
@@ -181,14 +191,22 @@ function McpConnectorCredentialsForm({
                   setState(!connectionTestFunction);
                 }}
                 type="submit"
+                variant="success"
+                rounded="md"
+                weight="medium"
+                layout="inlineRow"
+                gap="2"
+                focusRing
+                scale="sm"
+                padding="compact"
                 disabled={disabled || !state || flag}
               >
                 <span>
                   <Trans id="tfDRzk" />
                 </span>
-              </SuccessButtonSmall>
+              </Button>
             </Stack>
-            <DangerButtonSmall
+            <Button
               data-element-id="plugins-mcp-connector-discard-button"
               onClick={() => {
                 setState(!connectionTestFunction);
@@ -196,12 +214,20 @@ function McpConnectorCredentialsForm({
                 setValue2(credentials?.connectorAuthToken || "");
               }}
               type="submit"
+              variant="danger"
+              rounded="md"
+              weight="medium"
+              layout="inlineRow"
+              gap="2"
+              focusRing
+              scale="sm"
+              padding="compact"
               disabled={disabled || flag}
             >
               <span>
                 <Trans id="9C6X7Q" />
               </span>
-            </DangerButtonSmall>
+            </Button>
           </Stack>
         ) : null}
       </div>

@@ -1,14 +1,15 @@
 import { feedbackSupportItems } from "../ChatPage.jsx";
 import { useLingui } from "@lingui/react";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
-export function FeedbackSupportItemView({ showContact = !0 }) {
+export function FeedbackSupportItemView({ showContact = true }) {
   let { i18n } = useLingui();
   return (
     <div>
-      <Stack layout="grid" columns="1" gap="4">
+      <ResponsiveGrid columns={1} gap={4}>
         {feedbackSupportItems.map((feedbackSupportItem, index) =>
-          showContact || "Contact us" !== feedbackSupportItem.title ? (
+          showContact || feedbackSupportItem.title !== "Contact us" ? (
             <a
               data-element-id="feedback-support-item"
               data-element-key={feedbackSupportItem.link}
@@ -31,7 +32,7 @@ export function FeedbackSupportItemView({ showContact = !0 }) {
             </a>
           ) : null,
         )}
-      </Stack>
+      </ResponsiveGrid>
     </div>
   );
 }

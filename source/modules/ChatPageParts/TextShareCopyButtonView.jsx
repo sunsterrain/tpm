@@ -4,7 +4,7 @@ import { formatMessagesAsTranscript } from "../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { Stack } from "../components/ui/Stack.jsx";
-import { PillButton } from "../components/common/PillButton.jsx";
+import { Button } from "../components/ui/Button.jsx";
 import { BorderedPre } from "../components/common/BorderedPre.jsx";
 export function TextShareCopyButtonView({ chatData }) {
   let [flag, setFlag] = React.useState(false),
@@ -15,7 +15,7 @@ export function TextShareCopyButtonView({ chatData }) {
         <Trans id="AfcPqM" />
       </Stack>
       <Stack textAlign="center" spaceX="2">
-        <PillButton
+        <Button
           data-element-id="text-share-copy-button"
           onClick={() => {
             navigator.clipboard.writeText(callback());
@@ -24,6 +24,11 @@ export function TextShareCopyButtonView({ chatData }) {
               setFlag(false);
             }, 2e3);
           }}
+          variant="outline"
+          rounded="full"
+          weight="semibold"
+          scale="sm"
+          padding="tight"
         >
           {flag
             ? i18n._({
@@ -32,8 +37,8 @@ export function TextShareCopyButtonView({ chatData }) {
             : i18n._({
                 id: "EXTouI",
               })}
-        </PillButton>
-        <PillButton
+        </Button>
+        <Button
           data-element-id="text-share-download-button"
           onClick={() => {
             let element = window.document.createElement("a");
@@ -44,9 +49,14 @@ export function TextShareCopyButtonView({ chatData }) {
             element.setAttribute("download", `chat-${chatData.chatID}.md`);
             element.click();
           }}
+          variant="outline"
+          rounded="full"
+          weight="semibold"
+          scale="sm"
+          padding="tight"
         >
           <Trans id="zQtsZm" />
-        </PillButton>
+        </Button>
       </Stack>
       <BorderedPre>{callback()}</BorderedPre>
     </div>

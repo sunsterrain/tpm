@@ -9,7 +9,7 @@ const Theme = () => {
         window.matchMedia("(prefers-color-scheme: dark)").matches,
     );
   React.useEffect(() => {
-    if ("system" === themeMode)
+    if (themeMode === "system")
       try {
         let handleChange = (value) => {
             setState(value.matches);
@@ -31,7 +31,7 @@ const Theme = () => {
       }
   }, [themeMode]);
   return {
-    isDarkMode: "system" === themeMode ? state : "dark" === themeMode,
+    isDarkMode: themeMode === "system" ? state : themeMode === "dark",
     setThemeMode,
     themeMode,
   };

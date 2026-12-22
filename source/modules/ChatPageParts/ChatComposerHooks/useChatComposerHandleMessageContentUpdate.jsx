@@ -52,10 +52,10 @@ export function useChatComposerHandleMessageContentUpdate({
   }, [state, setDraftContent]);
   let handleMessageContentUpdate = React.useCallback(
     (callback6) => {
-      if ("function" == typeof callback6)
+      if (typeof callback6 == "function")
         setContent((previousContent) => {
           let text5 = callback6(previousContent);
-          "string" != typeof text5 ||
+          typeof text5 != "string" ||
             -1 !== edittingIndex ||
             isTemporaryChat ||
             setDraftContent((previousDraftContent) =>
@@ -67,7 +67,7 @@ export function useChatComposerHandleMessageContentUpdate({
         });
       else {
         setContent(callback6);
-        "string" != typeof callback6 ||
+        typeof callback6 != "string" ||
           -1 !== edittingIndex ||
           isTemporaryChat ||
           setDraftContent((previousDraftContent) =>

@@ -4,7 +4,7 @@ import { captureException } from "@sentry/browser";
 export function useKeyboardShortcut(
   text,
   value,
-  { enabled = !0, preventDefault = !0, enableOnFormTags = !1 } = {},
+  { enabled = true, preventDefault = true, enableOnFormTags = false } = {},
 ) {
   let ref = React.useRef(value);
   React.useEffect(() => {

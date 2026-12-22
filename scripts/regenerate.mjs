@@ -86,6 +86,10 @@ step("statements", "source/modules");
 step("jsx-natural", "source/modules");
 step("components", "source/modules");
 step("svg-icons", "source/modules");
+// CommonJS module records the bundler kept (catalogs, model lists, translations) become plain declarations.
+step("unwrap-cjs", "source/modules");
+// Minifier literals (!0, !1, void 0, literal-first equality checks) back to plain code.
+step("literals", "source/modules");
 // Local names: renamed only where the code names them; alpha-check proves nothing but names changed.
 fs.cpSync(path.join(cwd, "source/modules"), path.join(cwd, "pre-locals"), { recursive: true });
 step("locals", "source/modules");

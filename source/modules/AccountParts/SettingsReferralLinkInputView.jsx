@@ -14,6 +14,7 @@ import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { TextIsDisabledView } from "./TextIsDisabledView.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { SemiboldSlateSpan } from "../components/common/SemiboldSlateSpan.jsx";
@@ -117,7 +118,7 @@ export function SettingsReferralLinkInputView() {
   return (
     <div>
       <AccountView4 />
-      <Stack layout="grid" columns="2" gap="3" mb="6">
+      <ResponsiveGrid columns={2} gap={3} mb="6">
         <LabelView
           label={i18n._({
             id: "z4ZWde",
@@ -130,7 +131,7 @@ export function SettingsReferralLinkInputView() {
           })}
           value={friendsPurchased}
         />
-      </Stack>
+      </ResponsiveGrid>
       <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-2">
         <Trans id="GLkg7p" />
       </label>
@@ -172,7 +173,7 @@ export function SettingsReferralLinkInputView() {
           </Text>
         </button>
       </Stack>
-      <Stack layout="grid" columns="3" gap="2" mb="8">
+      <ResponsiveGrid columns={3} gap={2} mb="8">
         <TextIsDisabledView
           data-element-id="settings-referral-share-email-button"
           mode="auto"
@@ -227,7 +228,7 @@ export function SettingsReferralLinkInputView() {
             <Trans id="gggTBm" />
           </span>
         </TextIsDisabledView>
-      </Stack>
+      </ResponsiveGrid>
       {recentReferrals && recentReferrals.length ? (
         <div>
           <Text

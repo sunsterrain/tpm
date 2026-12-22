@@ -16,17 +16,17 @@ export const handleRemoteMessagesLocalMessages = ({
       for (let item of items2) callback(item);
       return result;
     })(remoteMessages),
-    isMissing = !1,
+    flag = false,
     set = new Set(deletedMessageUUIDs);
   for (let localMessage of localMessages) {
     let valueEntry = value[localMessage.uuid];
     if (!set.has(localMessage.uuid)) {
       if (!valueEntry) {
         items.push(localMessage);
-        isMissing = !0;
+        flag = true;
         continue;
       }
-      if (valueEntry && "tm_multi_responses" === localMessage.type) {
+      if (valueEntry && localMessage.type === "tm_multi_responses") {
         let { hasChanges, resolvedResponses } =
           handleRemoteResponsesLocalResponses({
             remoteResponses: valueEntry.responses || [],
@@ -41,17 +41,17 @@ export const handleRemoteMessagesLocalMessages = ({
               ...items[index],
               responses: resolvedResponses,
             });
-          isMissing = !0;
+          flag = true;
         }
       }
     }
   }
-  isMissing &&
+  flag &&
     items.sort(
       (left, right) => new Date(left?.createdAt) - new Date(right?.createdAt),
     );
   return {
-    hasChanges: isMissing,
+    hasChanges: flag,
     resolvedMessages: items,
   };
 };

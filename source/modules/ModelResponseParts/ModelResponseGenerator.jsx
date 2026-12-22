@@ -350,7 +350,7 @@ export function createModelResponseGenerator() {
               ),
             )
           ).flatMap((item2) =>
-            "string" == typeof item2
+            typeof item2 == "string"
               ? [
                   {
                     type: "text",
@@ -361,7 +361,7 @@ export function createModelResponseGenerator() {
           );
           return {
             ...item,
-            content: items2.every((item2) => "text" === item2.type)
+            content: items2.every((item2) => item2.type === "text")
               ? items2.map((item2) => item2.text).join("\n")
               : items2,
           };
@@ -395,7 +395,7 @@ export function createModelResponseGenerator() {
       });
     };
     _getPluginOAuthToken = async (value) => {
-      if ("AUTH_TYPE_OAUTH" !== value.authenticationType) return null;
+      if (value.authenticationType !== "AUTH_TYPE_OAUTH") return null;
       let value2 = await this.getPluginAccessToken(value);
       if (!value2) throw new PluginAuthRequiredError(value);
       return value2;
@@ -405,10 +405,10 @@ export function createModelResponseGenerator() {
       generationParams,
       postMessageReminder,
     }) => {
-      let value = messages.findLastIndex((message) => "user" === message.role);
+      let value = messages.findLastIndex((message) => message.role === "user");
       return messages.map((message, index) => {
         let matches = index === value,
-          matches2 = "user" === message.role && !message.type;
+          matches2 = message.role === "user" && !message.type;
         if (!matches && !matches2) return message;
         let outputSettings =
             message.outputSettings || (matches ? generationParams : null),
@@ -436,7 +436,7 @@ export function createModelResponseGenerator() {
     _convertMultiResponseMessages = async (items, { modelID } = {}) =>
       items
         .map((item) => {
-          if ("tm_multi_responses" === item.type) {
+          if (item.type === "tm_multi_responses") {
             let found = item.responses.find(
                 (response) => response.id === item.primaryResponseID,
               ),
@@ -455,9 +455,9 @@ export function createModelResponseGenerator() {
       });
     _subtituteTextFromMessages = async (items) => {
       if (!this.substituteConcealedTexts) return items;
-      let callback = (value) => "text" === value.type,
+      let callback = (value) => value.type === "text",
         value2 = items.flatMap((item) =>
-          "string" == typeof item.content
+          typeof item.content == "string"
             ? [item.content]
             : Array.isArray(item.content)
               ? item.content.filter(callback).map((item2) => item2.text)
@@ -467,7 +467,7 @@ export function createModelResponseGenerator() {
         count = 0,
         callback2 = () => value3[count++];
       return items.map((item) =>
-        "string" == typeof item.content
+        typeof item.content == "string"
           ? {
               ...item,
               content: callback2(),
@@ -490,7 +490,7 @@ export function createModelResponseGenerator() {
     _filterOutEmptySystemMessage = (items) =>
       items.filter(
         (item) =>
-          "system" !== item.role ||
+          item.role !== "system" ||
           (Array.isArray(item.content)
             ? item.content.some((item2) => item2.text?.trim())
             : item.content?.trim()),
@@ -500,10 +500,10 @@ export function createModelResponseGenerator() {
     _createPresignedURLsForMessageAttachments = (items) =>
       createPresignedURLsForMessageAttachments.call(this, items);
     _cutOffContextSummaries = (items) => {
-      let filtered = items.filter((item) => "system" === item.role),
-        filtered2 = items.filter((item) => "system" !== item.role),
+      let filtered = items.filter((item) => item.role === "system"),
+        filtered2 = items.filter((item) => item.role !== "system"),
         value = filtered2.findLast(
-          (item) => "tm_context_summary" === item.type,
+          (item) => item.type === "tm_context_summary",
         );
       if (!value) return items;
       let contextCutOffAtUUID = value.contextSummary?.contextCutOffAtUUID;
@@ -547,7 +547,7 @@ export function createModelResponseGenerator() {
             data: value2,
           })
         : this._emitEvent(value, value2);
-      "messagesAdded" === value && this.emit(INTERNAL_MESSAGES_ADDED, value2);
+      value === "messagesAdded" && this.emit(INTERNAL_MESSAGES_ADDED, value2);
     };
     _emitEvent = (value, value2) => {
       this.emit(value, value2);
@@ -558,7 +558,7 @@ export function createModelResponseGenerator() {
       for (let item of items)
         for (let item2 of getPluginFunctions(item)) {
           let id =
-            "mcp" === item2.implementationType
+            item2.implementationType === "mcp"
               ? item2?.mcpDetails?.id
               : item2?.openaiSpec?.name;
           if (id) {
@@ -641,9 +641,9 @@ export function createModelResponseGenerator() {
       let content = mcpResponse.content || [],
         value = content.some(
           (item) =>
-            "text" === item.type &&
-            "string" == typeof item.text &&
-            "" !== item.text.trim(),
+            item.type === "text" &&
+            typeof item.text == "string" &&
+            item.text.trim() !== "",
         ),
         items =
           mcpResponse.structuredContent && !value

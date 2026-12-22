@@ -6,7 +6,7 @@ import { i18n } from "@lingui/core";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { OrangeNote } from "../components/common/OrangeNote.jsx";
-import { PrimaryButtonSmall } from "../components/common/PrimaryButtonSmall.jsx";
+import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function SettingsExtensionsLearnMoreLinkView() {
   let [extensionURLs, setExtensionURLs] = useExtensionURLs([]),
@@ -42,11 +42,11 @@ export function SettingsExtensionsLearnMoreLinkView() {
           })}
           className="w-full px-3 py-2 border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm dark:bg-zinc-700  disabled:text-gray-500 w-full"
         />
-        <PrimaryButtonSmall
+        <Button
           data-element-id="settings-extensions-install-button"
           onClick={function () {
             let value2;
-            if ("" === value.trim())
+            if (value.trim() === "")
               setText(
                 i18n._({
                   id: "9Rz3G_",
@@ -91,26 +91,36 @@ export function SettingsExtensionsLearnMoreLinkView() {
               document.head.appendChild(value2);
             }
           }}
+          variant="primary"
+          rounded="md"
+          weight="medium"
+          layout="inlineRow"
+          gap="2"
+          focusRing
+          scale="sm"
+          padding="compact"
           disabled={isDisabled}
         >
           {isDisabled ? <LoadingSpinner /> : null}
           <span>
             <Trans id="TKQ7K-" />
           </span>
-        </PrimaryButtonSmall>
+        </Button>
       </Stack>
       {flag ? (
         <OrangeNote>
           <Trans id="ZbQrfp" />{" "}
-          <button
+          <Button
             data-element-id="settings-extensions-restart-button"
-            className="text-blue-500 hover:underline font-semibold text-xs"
+            variant="link"
+            weight="semibold"
+            scale="xs"
             onClick={() => {
               window.location.reload();
             }}
           >
             <Trans id="u6QeR6" />
-          </button>
+          </Button>
         </OrangeNote>
       ) : null}
       {text && (

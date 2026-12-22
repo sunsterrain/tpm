@@ -1,8 +1,4 @@
-const options = {
-    exports: {},
-  },
-  exports = options.exports;
-options.exports = [
+const SupportedLocaleCatalog = [
   {
     locale: "en",
     name: "English",
@@ -85,9 +81,8 @@ options.exports = [
     nativeName: "日本語",
   },
 ];
-const SupportedLocaleCatalog = options.exports;
 const SupportedLocaleCatalogApi = {
-  ...options.exports,
+  ...SupportedLocaleCatalog,
   default: SupportedLocaleCatalog,
 };
 export { SupportedLocaleCatalogApi };

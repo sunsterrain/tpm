@@ -3,9 +3,9 @@ import { getLocalStorage } from "../Storage.jsx";
 export const migrateDefaultModel = async () => {
   let text,
     text2 = tryParseJson(getLocalStorage().getItem("TM_useDefaultModel"));
-  "gpt-3.5-turbo-0613" === text2 && (text = "gpt-3.5-turbo");
-  "setapp-gpt-3.5-turbo-0613" === text2 && (text = "setapp-gpt-3.5-turbo");
-  "gpt-4-0613" === text2 && (text = "gpt-4");
+  text2 === "gpt-3.5-turbo-0613" && (text = "gpt-3.5-turbo");
+  text2 === "setapp-gpt-3.5-turbo-0613" && (text = "setapp-gpt-3.5-turbo");
+  text2 === "gpt-4-0613" && (text = "gpt-4");
   [
     "claude-v1",
     "claude-v1-100k",

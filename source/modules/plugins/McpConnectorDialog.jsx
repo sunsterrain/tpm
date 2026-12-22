@@ -299,7 +299,7 @@ function McpConnectorDialog({ connectionID }) {
           ) : null}
           <McpConnectionAuthentication
             connection={found}
-            isConnected={"MCP_CONNECTED" === found.status}
+            isConnected={found.status === "MCP_CONNECTED"}
             authURL={authURL}
             onAuthURLUsed={() => setAuthURL(null)}
             onAuthenticated={handleAuthenticated}

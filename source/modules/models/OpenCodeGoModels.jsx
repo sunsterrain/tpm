@@ -1,8 +1,3 @@
 import catalogData from "../catalogs/OpenCodeGoModels.json";
-const options = {
-  exports: {},
-};
-const exports = options.exports;
-options.exports = catalogData;
-const OpenCodeGoModels = options.exports;
+const OpenCodeGoModels = catalogData;
 export { OpenCodeGoModels as default };

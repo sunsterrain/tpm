@@ -18,17 +18,26 @@ export function PluginPresetMenuItemView({
   onEdit,
 }) {
   return (
-    <div
+    <Stack
       role="menuitemradio"
       aria-checked={active}
       aria-disabled={disabled}
       tabIndex={disabled ? -1 : 0}
       data-element-id="plugin-preset-menu-item"
       data-element-key={preset.id}
-      data-tooltip-id={disabled && disabledReason ? "global" : void 0}
-      data-tooltip-content={disabled ? disabledReason : void 0}
+      data-tooltip-id={disabled && disabledReason ? "global" : undefined}
+      data-tooltip-content={disabled ? disabledReason : undefined}
+      layout="row"
+      align="center"
+      justify="between"
+      gap="2"
+      fullWidth
+      textSize="base"
+      px="2"
+      py="1.5"
+      group
       className={joinClassNames(
-        "group w-full rounded-[10px] flex items-center justify-between px-2 py-1.5 sm:text-sm text-base gap-2 transition-colors outline-none focus-visible:bg-slate-900/10 dark:focus-visible:bg-white/20",
+        "rounded-[10px] sm:text-sm transition-colors outline-none focus-visible:bg-slate-900/10 dark:focus-visible:bg-white/20",
         active ? "font-semibold" : "font-normal",
         disabled
           ? "opacity-50 cursor-not-allowed"
@@ -38,7 +47,7 @@ export function PluginPresetMenuItemView({
         disabled || onApply(preset);
       }}
       onKeyDown={(event) => {
-        if (!(disabled || ("Enter" !== event.key && " " !== event.key))) {
+        if (!(disabled || (event.key !== "Enter" && event.key !== " "))) {
           event.preventDefault();
           event.stopPropagation();
           onApply(preset);
@@ -90,6 +99,6 @@ export function PluginPresetMenuItemView({
           <EditPencilIcon className="w-4 h-4" />
         </button>
       </Stack>
-    </div>
+    </Stack>
   );
 }

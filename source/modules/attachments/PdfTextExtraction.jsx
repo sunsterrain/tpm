@@ -11,7 +11,7 @@ async function extractPdfText(value2) {
           }
           return value5;
         })().catch((error) => {
-          value = void 0;
+          value = undefined;
           throw error;
         })),
       value),

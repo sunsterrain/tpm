@@ -1,8 +1,4 @@
-const options = {
-    exports: {},
-  },
-  exports = options.exports;
-options.exports = [
+const WebpAssetFilenameCatalog = [
   "012f4ae-1132-432a-bbb4-8d27bb361c3e.webp",
   "25ZeKj.webp",
   "2894cc59-f7e2-42a6-8500-08bf35bf3ef6.webp",
@@ -70,9 +66,8 @@ options.exports = [
   "yI6s5W.webp",
   "zw2LVO.webp",
 ];
-const WebpAssetFilenameCatalog = options.exports;
 const WebpAssetFilenameCatalogApi = {
-  ...options.exports,
+  ...WebpAssetFilenameCatalog,
   default: WebpAssetFilenameCatalog,
 };
 export { WebpAssetFilenameCatalogApi };

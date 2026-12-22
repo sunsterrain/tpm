@@ -5,8 +5,8 @@ export function createModelResponseStreamDecoder() {
   return (value2) => {
     if (Array.isArray(value2)) {
       if (
-        2 !== value2.length ||
-        ("d" !== value2[0] && "f" !== value2[0]) ||
+        value2.length !== 2 ||
+        (value2[0] !== "d" && value2[0] !== "f") ||
         !Array.isArray(value2[1])
       )
         throw Error("Invalid model response stream delta");
@@ -15,8 +15,8 @@ export function createModelResponseStreamDecoder() {
         data: value2[1],
       };
     }
-    if ("f" === value2.event) {
-      if (null === value)
+    if (value2.event === "f") {
+      if (value === null)
         throw Error("Missing model response stream delta base");
       let total = value2.data.reduce(applyOperation, value);
       if (total?.role !== "assistant")
@@ -32,8 +32,8 @@ export function createModelResponseStreamDecoder() {
       };
     }
     return (completesStream(value2) && (value = null),
-    "streamTextChunk" === value2.event && (value = value2.data),
-    "d" !== value2.event)
+    value2.event === "streamTextChunk" && (value = value2.data),
+    value2.event !== "d")
       ? value2
       : {
           event: "streamTextChunk",

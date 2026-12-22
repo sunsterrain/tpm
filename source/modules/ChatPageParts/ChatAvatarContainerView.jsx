@@ -6,18 +6,19 @@ import {
 } from "../MessageContent.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { GroupExpandedView } from "./GroupExpandedView.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 export function ChatAvatarContainerView({
   messages,
   loading,
   deltaMessage,
   renderMessage,
   renderAvatar,
-  showAvatar = !0,
-  showThinkingBlock = !1,
+  showAvatar = true,
+  showThinkingBlock = false,
   contentWidth,
   activityGroupClassName,
   lookupPluginByCallParam,
-  expandAllActivityGroups = !1,
+  expandAllActivityGroups = false,
   visibleRange = {
     start: -1 / 0,
     end: 1 / 0,
@@ -63,14 +64,14 @@ export function ChatAvatarContainerView({
       {items.map((item) => {
         if (
           !showThinkingBlock &&
-          "activity-group" === item.kind &&
+          item.kind === "activity-group" &&
           !item.active &&
-          item.parts.every((part) => "thinking" === part.renderOnly)
+          item.parts.every((part) => part.renderOnly === "thinking")
         )
           return null;
         let callback2Result = callback2(item) && callback2(value22);
         value22 = item;
-        if ("message" === item.kind)
+        if (item.kind === "message")
           return callback(item) ? callback3(item, callback2Result) : null;
         let index = item.index;
         if (
@@ -90,8 +91,10 @@ export function ChatAvatarContainerView({
                 .join(" ")}
               className={activityGroupClassName}
             >
-              <div
-                className={`relative mx-auto ${showAvatar ? "ps-12" : "ps-2"} pe-2`}
+              <Stack
+                position="relative"
+                mx="auto"
+                className={`${showAvatar ? "ps-12" : "ps-2"} pe-2`}
                 style={{
                   maxWidth: contentWidth,
                 }}
@@ -101,7 +104,7 @@ export function ChatAvatarContainerView({
                     data-element-id="chat-avatar-container"
                     className="absolute top-2 start-2"
                   >
-                    {renderAvatar(isMissing ? void 0 : value2.message)}
+                    {renderAvatar(isMissing ? undefined : value2.message)}
                   </div>
                 ) : null}
                 <GroupExpandedView
@@ -118,21 +121,21 @@ export function ChatAvatarContainerView({
                   }
                   lookupPluginByCallParam={lookupPluginByCallParam}
                 />
-              </div>
+              </Stack>
             </div>
             {item.parts.map((part) => {
               if (
-                (!showThinkingBlock && "thinking" === part.renderOnly) ||
+                (!showThinkingBlock && part.renderOnly === "thinking") ||
                 !callback(part)
               )
                 return null;
               let { message } = part,
                 matches =
-                  ("tool" === message.role ||
-                    "function" === message.role ||
-                    "tool-response" === message.type) &&
+                  (message.role === "tool" ||
+                    message.role === "function" ||
+                    message.type === "tool-response") &&
                   message.pluginResponse?.type !== "respond_to_ai";
-              return expanded || matches ? callback3(part, !0) : null;
+              return expanded || matches ? callback3(part, true) : null;
             })}
           </React.Fragment>
         );

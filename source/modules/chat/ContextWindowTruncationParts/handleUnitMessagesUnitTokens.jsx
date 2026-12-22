@@ -26,7 +26,7 @@ export const handleUnitMessagesUnitTokens = ({
     }),
     mapped2 = mapped.flat().map((item) => item.text.length),
     total = mapped2.reduce((accumulator, item) => accumulator + item, 0);
-  if (0 === total) return unitMessages;
+  if (total === 0) return unitMessages;
   let callback = (value) => {
     let value2 = (({ lengths, totalBudget }) => {
         let ArrayResult = Array(lengths.length),
@@ -84,7 +84,7 @@ export const handleUnitMessagesUnitTokens = ({
     value7 = unitMessages,
     value8 = unitTokens ?? countUnitTokens(value7);
   for (let index = 0; index < 8; index++) {
-    if (value8 <= tokenBudget || 0 === value6) return value7;
+    if (value8 <= tokenBudget || value6 === 0) return value7;
     value8 = countUnitTokens(
       (value7 = callback(
         (value6 = Math.max(

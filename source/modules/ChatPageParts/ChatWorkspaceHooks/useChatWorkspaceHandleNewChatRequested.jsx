@@ -72,10 +72,14 @@ export function useChatWorkspaceHandleNewChatRequested({
   );
   let callback8 = (currentTab2) => {
     setCurrentTab(currentTab2);
-    if ("chat" === currentTab2)
-      window.history.replaceState(void 0, void 0, window.location.pathname);
+    if (currentTab2 === "chat")
+      window.history.replaceState(
+        undefined,
+        undefined,
+        window.location.pathname,
+      );
     else {
-      window.history.replaceState(void 0, void 0, "#" + currentTab2);
+      window.history.replaceState(undefined, undefined, "#" + currentTab2);
       setViewArchivedChats(false);
     }
   };
@@ -104,7 +108,7 @@ export function useChatWorkspaceHandleNewChatRequested({
       setChatID(current);
       setLastOpenedChatID(current);
       setState3(character2);
-      window.history.replaceState(void 0, void 0, "#chat=" + current);
+      window.history.replaceState(undefined, undefined, "#chat=" + current);
       setTimeout(() => {
         window.document.getElementById("chat-input-textbox")?.focus();
       }, 100);

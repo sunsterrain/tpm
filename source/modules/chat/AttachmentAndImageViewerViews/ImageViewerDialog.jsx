@@ -92,7 +92,7 @@ export function ImageViewerDialogView({
                 data-element-id="image-viewer-zoom-out-button"
                 type="button"
                 onClick={() => ee2(1 / 1.5)}
-                disabled={"loaded" !== V10 || !Q10}
+                disabled={V10 !== "loaded" || !Q10}
                 aria-label={callback({
                   id: "FjkaiT",
                 })}
@@ -104,7 +104,7 @@ export function ImageViewerDialogView({
                 data-element-id="image-viewer-zoom-in-button"
                 type="button"
                 onClick={() => ee2(1.5)}
-                disabled={"loaded" !== V10 || _.scale >= 8}
+                disabled={V10 !== "loaded" || _.scale >= 8}
                 aria-label={callback({
                   id: "AWOSPo",
                 })}
@@ -116,7 +116,7 @@ export function ImageViewerDialogView({
                 data-element-id="image-viewer-reset-zoom-button"
                 type="button"
                 onClick={et2}
-                disabled={"loaded" !== V10 || !Q10}
+                disabled={V10 !== "loaded" || !Q10}
                 aria-label={callback({
                   id: "1xdJD7",
                 })}
@@ -166,12 +166,12 @@ export function ImageViewerDialogView({
           <div
             ref={divRef}
             onPointerDown={(event) => {
-              if ("mouse" === event.pointerType && 0 !== event.button) return;
+              if (event.pointerType === "mouse" && event.button !== 0) return;
               event.currentTarget.setPointerCapture(event.pointerId);
               let callback2Result = callback2(event);
               S10.current.set(event.pointerId, callback2Result);
               er2();
-              let matches = 1 === S10.current.size;
+              let matches = S10.current.size === 1;
               I10.current &&
                 (I10.current.tap = matches
                   ? {
@@ -191,8 +191,8 @@ export function ImageViewerDialogView({
               current.tap &&
                 R10(callback2Result, current.tap.point) > 8 &&
                 (current.tap.moved = true);
-              if ("loaded" === V10) {
-                if ("pan" === current.type) {
+              if (V10 === "loaded") {
+                if (current.type === "pan") {
                   let amount = callback2Result.x - current.start.x,
                     amount2 = callback2Result.y - current.start.y;
                   if (current.startView.scale <= 1) return;
@@ -205,7 +205,7 @@ export function ImageViewerDialogView({
                     },
                     animated: false,
                   });
-                } else if ("pinch" === current.type && 2 === list.length) {
+                } else if (current.type === "pinch" && list.length === 2) {
                   let U10Result = U10(list[0], list[1]),
                     callback3Result = callback3({
                       view: current.startView,
@@ -235,7 +235,7 @@ export function ImageViewerDialogView({
             onPointerCancel={ea2}
             className="relative flex min-h-0 flex-1 touch-none select-none items-center justify-center overflow-hidden p-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] transition-transform duration-200 ease-out group-data-[closed]:scale-95 motion-reduce:duration-0 sm:p-6"
           >
-            {"error" === V10 || B10 ? (
+            {V10 === "error" || B10 ? (
               <Stack
                 role="alert"
                 px="6"
@@ -260,7 +260,7 @@ export function ImageViewerDialogView({
                 className={joinClassNames(
                   "max-h-full max-w-full object-contain",
                   imageClassName,
-                  "loaded" === V10 ? "" : "opacity-0",
+                  V10 === "loaded" ? "" : "opacity-0",
                   Q10
                     ? H10
                       ? "cursor-grabbing"
@@ -269,7 +269,7 @@ export function ImageViewerDialogView({
                 )}
               />
             )}
-            {"loading" !== V10 || B10 ? null : (
+            {V10 !== "loading" || B10 ? null : (
               <Stack
                 role="status"
                 position="absolute"

@@ -56,7 +56,7 @@ export function useChatWorkspacePart({
       let { chatId } = parseChatHash(window.location.href),
         found = chats.find((chat) => chat.id === chatId);
       found &&
-        callback21(found, void 0, {
+        callback21(found, undefined, {
           replaceURL: false,
         });
     }

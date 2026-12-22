@@ -30,7 +30,7 @@ export function PluginsMcpConfigExampleButtonView({
     parser = React.useCallback(
       (json) => {
         let parsed = JSON.parse(json);
-        if ("object" != typeof parsed)
+        if (typeof parsed != "object")
           throw Error(
             _({
               id: "2fpb_E",
@@ -42,7 +42,7 @@ export function PluginsMcpConfigExampleButtonView({
               id: "R3r8EV",
             }),
           );
-        if (1 !== Object.keys(parsed.mcpServers).length)
+        if (Object.keys(parsed.mcpServers).length !== 1)
           throw Error(
             _({
               id: "zhuEOK",
@@ -73,7 +73,7 @@ export function PluginsMcpConfigExampleButtonView({
             <Trans id="o1czPW" />
             {" *"}
           </label>
-          <div className={joinClassNames(MUTED_TEXT_CLASS, "mt-1")}>
+          <Stack mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
             <Trans id="ECF1fC" /> <Trans id="TJCWpw" />
             {":"}{" "}
             {variables.length
@@ -86,7 +86,7 @@ export function PluginsMcpConfigExampleButtonView({
               : _({
                   id: "DzGwzA",
                 })}
-          </div>
+          </Stack>
         </div>
         <button
           data-element-id="plugins-mcp-config-example-button"

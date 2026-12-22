@@ -41,7 +41,7 @@ export function ResponseCitationsToggleButtonView({ citations }) {
             <a
               data-element-id="response-citations-link"
               data-element-key={citation.url}
-              href={IsHttpUrl(citation.url) ? citation.url : void 0}
+              href={IsHttpUrl(citation.url) ? citation.url : undefined}
               target="_blank"
               rel="noopener noreferrer"
               className="text-slate-600 dark:text-slate-400 text-sm hover:underline hover:!text-blue-500"

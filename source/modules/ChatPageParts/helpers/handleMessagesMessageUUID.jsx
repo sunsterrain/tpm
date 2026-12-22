@@ -7,7 +7,7 @@ export function handleMessagesMessageUUID({
 }) {
   return [
     ...messages.map((message) =>
-      "tm_multi_responses" === message.type && message.uuid === messageUUID
+      message.type === "tm_multi_responses" && message.uuid === messageUUID
         ? ChatUtilitiesView3(message)
         : message,
     ),

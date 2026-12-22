@@ -32,7 +32,7 @@ export function UnsyncedChatsDialog({
       () =>
         new Set(
           (unsyncedChats || [])
-            .filter(({ reason }) => "too_large" === reason)
+            .filter(({ reason }) => reason === "too_large")
             .map(({ chatID }) => chatID),
         ),
       [unsyncedChats],

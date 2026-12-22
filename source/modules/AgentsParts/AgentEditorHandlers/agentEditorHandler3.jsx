@@ -75,11 +75,11 @@ Only output the JSON object for the new character. Your answer must be a strictl
       console.error("Error on auto-filling content", simpleCompletion.content);
       throw Error("Error on auto-filling content");
     }
-    "description" === value &&
+    value === "description" &&
       setState3(state3 || tryParseJsonResult.description || "");
-    "system-instruction" === value &&
+    value === "system-instruction" &&
       setState4(state4 || tryParseJsonResult.instruction || "");
-    "welcome-message" === value &&
+    value === "welcome-message" &&
       setValue2(value2 || tryParseJsonResult.welcomeMessage || "");
   } catch (error) {
     console.error(error);

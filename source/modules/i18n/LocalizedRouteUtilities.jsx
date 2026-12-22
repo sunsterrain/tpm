@@ -2,10 +2,6 @@ import { SiteLocaleAndPathUtilitiesApi as SiteLocaleAndPathUtilitiesApiImport } 
 import SiteLocaleAndPathUtilities from "./SiteLocaleAndPathUtilities.jsx";
 import { SharedLocaleCookieUtilitiesApi as SharedLocaleCookieUtilitiesApiImport } from "./SharedLocaleCookieUtilities.jsx";
 import SharedLocaleCookieUtilities from "./SharedLocaleCookieUtilities.jsx";
-const options = {
-    exports: {},
-  },
-  exports = options.exports;
 let { DEFAULT_SITE_LOCALE } =
     SiteLocaleAndPathUtilities ?? SiteLocaleAndPathUtilitiesApiImport,
   { toSharedLocale } =
@@ -13,11 +9,11 @@ let { DEFAULT_SITE_LOCALE } =
   items = ["api", "manage", "signup"],
   items2 = ["feedback.typingmind.com", "typingmind.com", "www.typingmind.com"],
   items3 = ["/changelog", "/changelog/"];
-options.exports = {
+const LocalizedRouteUtilities = {
   localizeCrossSiteURL: (value, value2) => {
     let sharedLocale = toSharedLocale(value2),
       value3 = ((text) => {
-        if ("string" != typeof text || !/^https?:\/\//i.test(text)) return null;
+        if (typeof text != "string" || !/^https?:\/\//i.test(text)) return null;
         try {
           return new URL(text);
         } catch {
@@ -28,12 +24,12 @@ options.exports = {
       (sharedLocale &&
         sharedLocale !== DEFAULT_SITE_LOCALE &&
         value3 &&
-        ("custom.typingmind.com" === value3.hostname
+        (value3.hostname === "custom.typingmind.com"
           ? (({ url, locale }) => {
               let [, value4] = url.pathname.split("/");
               if (items.includes(value4) || toSharedLocale(value4)) return null;
               let text =
-                "/" === url.pathname
+                url.pathname === "/"
                   ? `/${locale}`
                   : `/${locale}${url.pathname}`;
               return `${url.origin}${text}${url.search}${url.hash}`;
@@ -58,5 +54,4 @@ options.exports = {
     );
   },
 };
-const LocalizedRouteUtilities = options.exports;
 export { LocalizedRouteUtilities as default };

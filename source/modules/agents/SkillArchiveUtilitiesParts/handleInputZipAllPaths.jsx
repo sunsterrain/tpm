@@ -42,7 +42,7 @@ export const handleInputZipAllPaths = async ({
     let sliced = allPath.slice(skillPrefix.length);
     if (
       !sliced ||
-      "SKILL.md" === sliced ||
+      sliced === "SKILL.md" ||
       sliced.split("/").some((item) => isInvalidSkillPathSegment(item)) ||
       !isValidSkillResourcePath(sliced)
     )

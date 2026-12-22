@@ -209,15 +209,15 @@ let SystemInstructionBuilderView = async (
     attachmentsPrompt && (text += ["", attachmentsPrompt, ""].join("\n"));
   }
   (modelInfo?.reasoningSupported || modelInfo?.thinkingSupported) &&
-    ("openai" === modelInfo.apiType ||
-      "openai-response-api" === modelInfo.apiType) &&
+    (modelInfo.apiType === "openai" ||
+      modelInfo.apiType === "openai-response-api") &&
     modelInfo.modelID?.startsWith("o") &&
     (text += "\n\n`Formating re-enabled`\n\n");
   enableEnhancedRendering &&
     (text +=
       "\n<RENDERING_CAPABILITIES>\nThe app renders Mermaid diagrams. When a diagram would help explain your answer, use a fenced code block labeled mermaid (```mermaid) containing the diagram source.\n</RENDERING_CAPABILITIES>\n");
   let date = new Date();
-  if (void 0 !== timezoneOffset) {
+  if (timezoneOffset !== undefined) {
     let value2 = date.getTimezoneOffset();
     date.setTime(date.getTime() + (value2 - timezoneOffset) * 6e4);
   }

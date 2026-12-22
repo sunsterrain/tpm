@@ -6,7 +6,7 @@ import { getOAuthStorageKey } from "../ModelResponse.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { PrimaryButtonSmall } from "../components/common/PrimaryButtonSmall.jsx";
+import { Button } from "../components/ui/Button.jsx";
 import { RedBlock } from "../components/common/RedBlock.jsx";
 export function OauthCallbackDialogView() {
   let value = (0, NextRouter.useRouter)(),
@@ -41,12 +41,11 @@ export function OauthCallbackDialogView() {
       showCloseButton={false}
     >
       <Stack
-        padding="4"
-        layout="row"
+        layout="column"
         align="center"
         justify="center"
-        className="flex-col"
         gap="2"
+        padding="4"
       >
         <Stack textAlign="center">
           {state ? (
@@ -61,16 +60,24 @@ export function OauthCallbackDialogView() {
           <Stack my="2">
             <Trans id="acFGPW" />
           </Stack>
-          <PrimaryButtonSmall
+          <Button
             data-element-id="oauth-callback-close-button"
             onClick={() => {
               window.close();
             }}
+            variant="primary"
+            rounded="md"
+            weight="medium"
+            layout="inlineRow"
+            gap="2"
+            focusRing
+            scale="sm"
+            padding="compact"
           >
             <span>
               <Trans id="aRI3Om" />
             </span>
-          </PrimaryButtonSmall>
+          </Button>
         </Stack>
         {state ? <RedBlock>{state}</RedBlock> : null}
       </Stack>

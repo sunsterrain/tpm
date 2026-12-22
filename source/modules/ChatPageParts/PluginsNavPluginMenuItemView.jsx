@@ -22,13 +22,22 @@ export function PluginsNavPluginMenuItemView({
   let enabled = enabledPluginsMap[plugin.id]?.enabled || false;
   return (
     <MenuItem>
-      <div
+      <Stack
         data-element-id="plugins-nav-plugin-menu-item"
         data-element-key={plugin.uuid}
-        data-tooltip-id={disabled ? "global" : void 0}
-        data-tooltip-content={disabled ? disabledReason : void 0}
+        data-tooltip-id={disabled ? "global" : undefined}
+        data-tooltip-content={disabled ? disabledReason : undefined}
+        layout="row"
+        align="center"
+        justify="between"
+        gap="2"
+        fullWidth
+        textSize="base"
+        weight="normal"
+        px="2"
+        py="1.5"
         className={joinClassNames(
-          "data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 w-full rounded-[10px] flex items-center justify-between px-2 py-1.5 sm:text-sm font-normal text-base gap-2 transition-colors",
+          "data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 rounded-[10px] sm:text-sm transition-colors",
           disabled
             ? "opacity-50 cursor-not-allowed"
             : "cursor-pointer active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10",
@@ -42,7 +51,7 @@ export function PluginsNavPluginMenuItemView({
             <PluginIcon plugin={plugin} size="size6" />
             <Stack truncate>{plugin.title}</Stack>
             {getPluginFunctions(plugin).find(
-              (item) => "mcp" === item.implementationType,
+              (item) => item.implementationType === "mcp",
             ) ? (
               <Text
                 className="bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200"
@@ -78,7 +87,7 @@ export function PluginsNavPluginMenuItemView({
             }}
           />
         </Stack>
-      </div>
+      </Stack>
     </MenuItem>
   );
 }

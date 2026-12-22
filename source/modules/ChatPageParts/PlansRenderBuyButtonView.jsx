@@ -78,10 +78,10 @@ export function PlansRenderBuyButtonView({ plans, renderBuyButton }) {
                   >
                     <span
                       data-tooltip-id={
-                        feature.tooltip ? PRICING_TOOLTIP_ID : void 0
+                        feature.tooltip ? PRICING_TOOLTIP_ID : undefined
                       }
                       data-tooltip-content={
-                        feature.tooltip ? i18n._(feature.tooltip) : void 0
+                        feature.tooltip ? i18n._(feature.tooltip) : undefined
                       }
                       className={
                         feature.tooltip

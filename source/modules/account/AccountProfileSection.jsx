@@ -15,6 +15,7 @@ import {
   FIELD_LABEL_CLASS,
 } from "../ui/AccountFormStyles.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { Text } from "../components/ui/Text.jsx";
 let messageE4hqYD = {
@@ -116,12 +117,13 @@ function AccountProfileSection() {
         <Trans id="vERlcd" />
       </h3>
       {!user && flag3 ? (
-        <div
+        <Stack
           role="alert"
-          className={joinClassNames(
-            ERROR_NOTICE_CLASS,
-            "mt-3 flex items-start gap-2",
-          )}
+          layout="row"
+          align="start"
+          gap="2"
+          mt="3"
+          className={joinClassNames(ERROR_NOTICE_CLASS)}
         >
           <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
           <Stack minZero grow>
@@ -140,7 +142,7 @@ function AccountProfileSection() {
               <Trans id="KDw4GX" />
             </ThemedButton>
           </Stack>
-        </div>
+        </Stack>
       ) : null}
       <Stack
         as="form"
@@ -150,7 +152,13 @@ function AccountProfileSection() {
         gap="5"
         onSubmit={handleSubmit}
       >
-        <Stack layout="grid" columns="1" gap="4" columnsSm="2">
+        <ResponsiveGrid
+          columns={{
+            base: 1,
+            sm: 2,
+          }}
+          gap={4}
+        >
           <FieldLabel layout="column" gap="2">
             <span className={FIELD_LABEL_CLASS}>
               <Trans id="V1EGGU" />
@@ -168,7 +176,7 @@ function AccountProfileSection() {
               aria-describedby={
                 flag2 && !state.firstName.trim()
                   ? "account-profile-first-name-error"
-                  : void 0
+                  : undefined
               }
               value={state.firstName}
               onChange={handleChange}
@@ -202,7 +210,7 @@ function AccountProfileSection() {
               aria-describedby={
                 flag2 && !state.lastName.trim()
                   ? "account-profile-last-name-error"
-                  : void 0
+                  : undefined
               }
               value={state.lastName}
               onChange={handleChange}
@@ -219,7 +227,7 @@ function AccountProfileSection() {
               </Text>
             ) : null}
           </FieldLabel>
-        </Stack>
+        </ResponsiveGrid>
         <FieldLabel layout="column" gap="2">
           <span className={FIELD_LABEL_CLASS}>
             <Trans id="IJbwnu" />

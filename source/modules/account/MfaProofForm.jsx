@@ -51,7 +51,7 @@ function MfaProofForm({
     [error, setError] = React.useState(null),
     [state2, setState2] = React.useState(null),
     [state3, setState3] = React.useState(null),
-    value = loading || "name" === state;
+    value = loading || state === "name";
   React.useEffect(() => {
     onBusyChange?.(value);
   }, [value, onBusyChange]);
@@ -102,7 +102,7 @@ function MfaProofForm({
             }
           : await callback2(value2);
       if (options.error)
-        return (setLoading(false), "code_required" === options.error.error)
+        return (setLoading(false), options.error.error === "code_required")
           ? void setState("code")
           : void setError(
               getMfaErrorMessage({
@@ -164,7 +164,7 @@ function MfaProofForm({
     <div data-element-id="user-security-add-passkey-panel">
       <Stack space="0.5" mb="5">
         <DialogSectionHeading inDialog={inDialog}>
-          {"name" === state ? (
+          {state === "name" ? (
             <Trans id="uc0BGW" />
           ) : isFirstFactor ? (
             <Trans id="ATqnD6" />
@@ -173,23 +173,23 @@ function MfaProofForm({
           )}
         </DialogSectionHeading>
         <p className={MUTED_TEXT_CLASS}>
-          {"name" === state && isFirstFactor && domain ? (
+          {state === "name" && isFirstFactor && domain ? (
             <Trans
               id="MYXSnN"
               values={{
                 domain,
               }}
             />
-          ) : "name" === state ? (
+          ) : state === "name" ? (
             <Trans id="HLyVK-" />
-          ) : "code" === state ? (
+          ) : state === "code" ? (
             <Trans id="O_6Ru0" />
           ) : (
             <Trans id="T0RvWL" />
           )}
         </p>
       </Stack>
-      {"code" === state ? (
+      {state === "code" ? (
         <MfaProofCancelButtonView
           data-element-id="user-security-add-passkey-code-form"
           submitLabel={_({
@@ -203,21 +203,21 @@ function MfaProofForm({
           error={error}
         />
       ) : null}
-      {"intro" === state || "prompt" === state ? (
+      {state === "intro" || state === "prompt" ? (
         <Stack layout="column" gap="3">
           {error ? (
-            <div
+            <Stack
               role="alert"
-              className={joinClassNames(
-                ERROR_NOTICE_CLASS,
-                "flex items-start gap-2",
-              )}
+              layout="row"
+              align="start"
+              gap="2"
+              className={joinClassNames(ERROR_NOTICE_CLASS)}
             >
               <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
               <Stack minZero grow>
                 {error}
               </Stack>
-            </div>
+            </Stack>
           ) : null}
           <Stack
             layout="row"
@@ -245,7 +245,7 @@ function MfaProofForm({
           </Stack>
         </Stack>
       ) : null}
-      {"name" === state ? (
+      {state === "name" ? (
         <UserSecurityPasskeyNameFormView
           initialName={detectBrowserName()}
           submitLabel={

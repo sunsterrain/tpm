@@ -24,7 +24,7 @@ export function PluginPresetDialog({
   onSave,
   onDelete,
 }) {
-  let isOpen = null !== preset,
+  let isOpen = preset !== null,
     isMissing = !preset?.id,
     [value, setValue] = React.useState(""),
     [items, setItems] = React.useState([]),
@@ -115,7 +115,7 @@ export function PluginPresetDialog({
           data-element-id="plugin-preset-plugin-list"
           className="max-h-[45vh] overflow-y-auto custom-scrollbar rounded-xl border border-slate-200 dark:border-white/10 divide-y divide-slate-100 dark:divide-white/5"
         >
-          {0 === items3.length ? (
+          {items3.length === 0 ? (
             <Stack
               textSize="sm"
               textAlign="center"

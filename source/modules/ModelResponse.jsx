@@ -139,18 +139,18 @@ let redactBodyObject = (value) => {
 };
 import { redactRequestBody } from "./ModelResponseParts/redactRequestBody.jsx";
 let redactOAuthRequestParams = (object) => {
-  if (!object || "object" != typeof object) return object;
+  if (!object || typeof object != "object") return object;
   let result = {
     ...object,
   };
-  if (result.headers && "object" == typeof result.headers) {
+  if (result.headers && typeof result.headers == "object") {
     let record = {
       ...result.headers,
     };
     for (let item of Object.keys(record)) {
       let lowerCased = item.toLowerCase();
-      ("authorization" === lowerCased ||
-        "proxy-authorization" === lowerCased) &&
+      (lowerCased === "authorization" ||
+        lowerCased === "proxy-authorization") &&
         (record[item] = REDACTED_PLACEHOLDER);
     }
     result.headers = record;
@@ -241,7 +241,7 @@ let getFileAttachmentsCharacterLength = (value) =>
         .filter(
           (item) =>
             !!item &&
-            "object" == typeof item &&
+            typeof item == "object" &&
             ["tm_text_file", "tm_blob_file"].includes(item.type),
         )
         .reduce(
@@ -251,7 +251,7 @@ let getFileAttachmentsCharacterLength = (value) =>
         )
     : 0;
 let getLastHumanMessage = (items = []) => {
-  let value = items.filter((item) => "user" === item.role).slice(-1)[0],
+  let value = items.filter((item) => item.role === "user").slice(-1)[0],
     value2 = (0, ChatUtilitiesApiBinding3.il)(
       (0, ChatUtilitiesApiBinding3.getMessageText)(value?.content),
     );
@@ -290,14 +290,14 @@ var ProviderCatalogApiBinding2 = ProviderCatalogApiBinding;
 let MODEL_RESPONSE_STREAM_DELTA_VERSION = 1;
 function normalizeJSONValue(callback, value) {
   callback &&
-    "function" == typeof callback.toJSON &&
+    typeof callback.toJSON == "function" &&
     (callback = callback.toJSON(value));
   if (
-    void 0 !== callback &&
-    "function" != typeof callback &&
-    "symbol" != typeof callback
+    callback !== undefined &&
+    typeof callback != "function" &&
+    typeof callback != "symbol"
   )
-    return "number" != typeof callback || Number.isFinite(callback)
+    return typeof callback != "number" || Number.isFinite(callback)
       ? callback
       : null;
 }
@@ -305,14 +305,14 @@ import { diffValues } from "./ModelResponseParts/diffValues.jsx";
 import { applyOperation } from "./ModelResponseParts/applyOperation.jsx";
 function completesStream({ event: event2, data }) {
   return (
-    "messagesAdded" === event2 && data.some((item) => "assistant" === item.role)
+    event2 === "messagesAdded" && data.some((item) => item.role === "assistant")
   );
 }
 function encodeFinalMessage(value, value2) {
-  return null === value2 ||
-    "messagesAdded" !== value.event ||
-    1 !== value.data.length ||
-    "assistant" !== value.data[0].role
+  return value2 === null ||
+    value.event !== "messagesAdded" ||
+    value.data.length !== 1 ||
+    value.data[0].role !== "assistant"
     ? value
     : {
         event: "f",
@@ -323,7 +323,7 @@ function encodeFinalMessage(value, value2) {
       };
 }
 function toModelResponseStreamWireEvent(value) {
-  return "d" === value.event || "f" === value.event
+  return value.event === "d" || value.event === "f"
     ? [value.event, value.data]
     : value;
 }
@@ -335,8 +335,8 @@ function createModelResponseStreamEncoder() {
       value = null;
       return encodeFinalMessageResult;
     }
-    if ("streamTextChunk" !== value2.event) return value2;
-    if (null === value2.data) {
+    if (value2.event !== "streamTextChunk") return value2;
+    if (value2.data === null) {
       value = null;
       return value2;
     }
@@ -488,7 +488,7 @@ function getWrapper() {
 }
 import "./ModelResponseParts/createPluginSandbox.jsx";
 function getSandboxParamsExpression(text) {
-  let text2 = "string" == typeof text ? text : JSON.stringify(text ?? {});
+  let text2 = typeof text == "string" ? text : JSON.stringify(text ?? {});
   return `JSON.parse(${JSON.stringify(text2.trim() || "{}")})`;
 }
 let SESSION_IDLE_TIMEOUT = 36e5;
@@ -592,7 +592,7 @@ import "./ModelResponseParts/deleteSyncedBlobsViaCloudStorage.jsx";
 import { deleteSkillPluginBlobs } from "./ModelResponseParts/deleteSkillPluginBlobs.jsx";
 let deleteSkillPluginBlobsForPlugins = async ({ plugins }) => {
   Array.isArray(plugins) &&
-    0 !== plugins.length &&
+    plugins.length !== 0 &&
     (await Promise.all(
       plugins.filter(ChatUtilitiesSection1Binding4.Z).map((item) =>
         deleteSkillPluginBlobs({
@@ -630,8 +630,8 @@ let loadSkillResourceFromLocalBlob = async ({ skillPlugin, path }) => {
   let skill = skillPlugin?.skill || {},
     name = skill.name || skillPlugin?.id || "unknown";
   if (
-    0 ===
-    (Array.isArray(skill.resourcesIndex) ? skill.resourcesIndex : []).length
+    (Array.isArray(skill.resourcesIndex) ? skill.resourcesIndex : []).length ===
+    0
   )
     throw Error(`Skill "${name}" has no bundled resources to read.`);
   let ensureSkillPluginBlobHydratedResult =

@@ -1,8 +1,8 @@
 import { SvgIcon } from "../../components/ui/SvgIcon.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
 import { joinClassNames } from "../../ChatUtilities.jsx";
 import { ERROR_NOTICE_CLASS } from "../../ui/AccountFormStyles.jsx";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../components/ui/Stack.jsx";
 export function ExclamationIcon({
   className = "",
   width = "18px",
@@ -37,13 +37,16 @@ export function ExclamationIcon({
 }
 function ForAdminView({ forAdmin = false }) {
   return (
-    <div
+    <Stack
       role="alert"
-      className={joinClassNames(ERROR_NOTICE_CLASS, "flex items-start gap-2")}
+      layout="row"
+      align="start"
+      gap="2"
+      className={joinClassNames(ERROR_NOTICE_CLASS)}
     >
       <ExclamationIcon className="mt-0.5 h-4 w-4 shrink-0" />
       <span>{forAdmin ? <Trans id="5v-u56" /> : <Trans id="1KZwxJ" />}</span>
-    </div>
+    </Stack>
   );
 }
 export function SuspendedOrganization() {

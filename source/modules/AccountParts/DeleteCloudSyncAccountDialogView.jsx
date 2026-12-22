@@ -12,6 +12,7 @@ import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function DeleteCloudSyncAccountDialogView({ open, setOpen, cloudUser }) {
   let { i18n } = useLingui(),
     [isDisabled, setIsDisabled] = React.useState(false),
@@ -142,22 +143,28 @@ export function DeleteCloudSyncAccountDialogView({ open, setOpen, cloudUser }) {
         </Text>
       ) : null}
       <Stack
-        mt="8"
-        textAlign="center"
-        gap="2"
-        layout="row"
+        layout="column"
         align="center"
         justify="center"
-        className="flex-col"
+        gap="2"
+        textAlign="center"
+        mt="8"
       >
-        <button
+        <Button
           data-element-id="delete-cloud-sync-account-confirm-button"
           onClick={handleClick}
           disabled={isDisabled || !value2 || value !== value2}
-          className={joinClassNames(
-            "inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:bg-gray-400 disabled:cursor-default transition-colors whitespace-nowrap space-x-2",
-            "bg-red-600 hover:bg-red-700 focus:ring-red-500",
-          )}
+          variant="danger"
+          rounded="md"
+          weight="medium"
+          layout="inlineCenter"
+          focusRing
+          transition="colors"
+          scale="sm"
+          padding="md"
+          wrap="nowrap"
+          disabledCursor
+          className={joinClassNames("space-x-2")}
         >
           {isDisabled ? (
             <ReactJsxRuntime.Fragment>
@@ -171,15 +178,26 @@ export function DeleteCloudSyncAccountDialogView({ open, setOpen, cloudUser }) {
               <Trans id="GBtlRy" />
             </span>
           )}
-        </button>
-        <button
+        </Button>
+        <Button
           data-element-id="delete-cloud-sync-account-cancel-button"
           onClick={() => setOpen(false)}
           disabled={isDisabled}
-          className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors whitespace-nowrap space-x-1 dark:text-gray-200 disabled:text-white"
+          rounded="md"
+          weight="medium"
+          layout="inlineRow"
+          gap="space1"
+          focusRing
+          transition="colors"
+          scale="sm"
+          padding="md"
+          wrap="nowrap"
+          border
+          disabledCursor
+          className="border-transparent text-gray-800 focus:ring-blue-500 disabled:bg-gray-400 dark:text-gray-200 disabled:text-white"
         >
           <Trans id="dEgA5A" />
-        </button>
+        </Button>
       </Stack>
     </AppDialog>
   );

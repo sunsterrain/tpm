@@ -61,7 +61,7 @@ export function ChangelogButton({
               }
           },
           handleVisibilitychange = () => {
-            "visible" === document.visibilityState && callback();
+            document.visibilityState === "visible" && callback();
           };
         document.addEventListener("visibilitychange", handleVisibilitychange);
         return () => {
@@ -85,7 +85,7 @@ export function ChangelogButton({
         ref = React.useRef(null),
         ref2 = React.useRef(false),
         callback = React.useCallback(() => {
-          if (null !== ref.current && ref.current.locale === locale) return;
+          if (ref.current !== null && ref.current.locale === locale) return;
           ref2.current = true;
           setFlag(true);
           setFlag2(false);
@@ -119,7 +119,7 @@ export function ChangelogButton({
       React.useEffect(() => {
         ref2.current && callback();
       }, [callback]);
-      let matches = null !== state && state.locale === locale,
+      let matches = state !== null && state.locale === locale,
         value2 = null;
       matches ? (value2 = state.homeURL) : flag2 && (value2 = CHANGELOG_URL);
       return {
@@ -141,7 +141,7 @@ export function ChangelogButton({
       : CoreI18n._({
           id: "3ePd3I",
         }),
-    value4 = showChangelog ? loadUpdates : void 0;
+    value4 = showChangelog ? loadUpdates : undefined;
   return (
     <Popover className="relative flex items-center justify-center">
       {({ open }) => (
@@ -157,7 +157,7 @@ export function ChangelogButton({
             onFocus={value4}
             className={joinClassNames(
               (({ sidebarTheme, open: open2 }) =>
-                "always-dark" === sidebarTheme
+                sidebarTheme === "always-dark"
                   ? open2
                     ? "text-white bg-white/20"
                     : "text-white/70 sm:hover:bg-white/20"

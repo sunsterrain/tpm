@@ -13,7 +13,7 @@ export const handleRemoteResponsesLocalResponses = ({
       ]),
     ),
     set = new Set(deletedResponseIDs),
-    isMissing = !1;
+    flag = false;
   for (let localResponse of localResponses) {
     if (set.has(localResponse.id)) continue;
     let valueEntry = value[localResponse.id];
@@ -41,15 +41,15 @@ export const handleRemoteResponsesLocalResponses = ({
               : {}),
             messages: resolvedMessages,
           });
-        isMissing = !0;
+        flag = true;
       }
     } else {
       items.push(localResponse);
-      isMissing = !0;
+      flag = true;
     }
   }
   return {
-    hasChanges: isMissing,
+    hasChanges: flag,
     resolvedResponses: items,
   };
 };

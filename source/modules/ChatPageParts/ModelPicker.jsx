@@ -27,6 +27,7 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { ModelSettingsPresetNameInputView } from "./ModelSettingsPresetNameInputView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
 import { MenuSectionLabel } from "../components/common/MenuSectionLabel.jsx";
 import { DividerBlock } from "../components/common/DividerBlock.jsx";
 export function createModelPicker() {
@@ -194,7 +195,7 @@ export function createModelPicker() {
                 <ModelCapabilityIndicators modelInfo={value2} />
               )}
               {showMultiModelSelection ? (
-                <button
+                <Button
                   data-element-id="model-picker-add-to-selection-button"
                   aria-label={i18n._({
                     id: "idM8Hu",
@@ -205,19 +206,25 @@ export function createModelPicker() {
                   data-tooltip-id="global"
                   data-tooltip-content={
                     selectedMultimodelIDs.length > 1
-                      ? void 0
+                      ? undefined
                       : i18n._({
                           id: "PGA9Wi",
                         })
                   }
-                  className="ring-1 ring-slate-400 dark:ring-slate-600 justify-center items-center inline-flex focus-visible:outline-blue-600 aspect-square transition-colors p-2 md:p-1 rounded-lg md:rounded-md active:bg-slate-900/25 hover:bg-slate-900/20  text-slate-900 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25"
+                  variant="menu"
+                  rounded="lg"
+                  layout="inlineCenter"
+                  transition="colors"
+                  padding="iconMd"
+                  box="square"
+                  className="ring-1 ring-slate-400 dark:ring-slate-600 focus-visible:outline-blue-600 md:p-1 md:rounded-md"
                   onClick={(event) => {
                     event.stopPropagation();
                     onModelsSelected?.([...selectedMultimodelIDs, value2.id]);
                   }}
                 >
                   <PlusIcon className="w-4 h-4" />
-                </button>
+                </Button>
               ) : null}
             </Stack>
           </div>
@@ -247,9 +254,15 @@ export function createModelPicker() {
                     defaultURL={items5[0]?.iconUrl || fallbackModelIcon}
                   />
                   {items5[0]?.title ? (
-                    <span className="leading-tight hidden @[430px]/chat-composer:block @[430px]/chat-composer:max-w-[110px] dark:text-white text-slate-900 text-sm truncate @[500px]/chat-composer:max-w-[150px] @[1500px]/chat-composer:max-w-[200px]">
+                    <Text
+                      tone="strong"
+                      scale="sm"
+                      truncate
+                      hidden
+                      className="leading-tight @[430px]/chat-composer:block @[430px]/chat-composer:max-w-[110px] @[500px]/chat-composer:max-w-[150px] @[1500px]/chat-composer:max-w-[200px]"
+                    >
                       {items5[0].title}
-                    </span>
+                    </Text>
                   ) : null}
                   <ChevronDownIcon className="w-[18px] h-[18px] dark:text-slate-400 text-slate-600" />
                 </ReactJsxRuntime.Fragment>
@@ -390,10 +403,15 @@ export function createModelPicker() {
                           >
                             <ModelCapabilityIndicators modelInfo={item} />
                             {items5.length > 1 ? (
-                              <button
+                              <Button
                                 data-element-id="model-picker-selected-model-remove-button"
                                 data-element-key={item.id}
-                                className="ring-1 ring-slate-400 dark:ring-slate-600 justify-center items-center focus-visible:outline-blue-600 aspect-square transition-colors p-2 md:p-1 rounded-lg md:rounded-md active:bg-slate-900/25 hover:bg-slate-900/20  text-slate-900 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25"
+                                variant="menu"
+                                rounded="lg"
+                                transition="colors"
+                                padding="iconMd"
+                                box="square"
+                                className="ring-1 ring-slate-400 dark:ring-slate-600 justify-center items-center focus-visible:outline-blue-600 md:p-1 md:rounded-md"
                                 onClick={() => {
                                   onModelsSelected?.(
                                     selectedMultimodelIDs.filter(
@@ -410,7 +428,7 @@ export function createModelPicker() {
                                 })}
                               >
                                 <MinusIcon className="w-4 h-4" />
-                              </button>
+                              </Button>
                             ) : null}
                           </Stack>
                         </Stack>
@@ -506,10 +524,16 @@ export function createModelPicker() {
                                         {item.name}
                                       </Text>
                                     </Stack>
-                                    <button
+                                    <Button
                                       data-element-id="model-picker-preset-remove-button"
                                       type="button"
-                                      className="flex justify-center items-center focus-visible:outline-blue-600 aspect-square transition-colors p-2 md:p-1 rounded-lg md:rounded-md active:bg-slate-900/25 hover:bg-slate-900/20 text-slate-900 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25"
+                                      variant="menu"
+                                      rounded="lg"
+                                      layout="rowCenter"
+                                      transition="colors"
+                                      padding="iconMd"
+                                      box="square"
+                                      className="focus-visible:outline-blue-600 md:p-1 md:rounded-md"
                                       data-tooltip-id="global"
                                       data-tooltip-content={i18n._({
                                         id: "BcUx6b",
@@ -533,7 +557,7 @@ export function createModelPicker() {
                                       })}
                                     >
                                       <CloseIcon className="w-4 h-4" />
-                                    </button>
+                                    </Button>
                                   </div>
                                 )}
                               </MenuItem>
@@ -560,7 +584,7 @@ export function createModelPicker() {
                             (item) => !selectedMultimodelIDs.includes(item.id),
                           )
                           .map((item) => _(item))}
-                        {value && 0 === items4.length ? (
+                        {value && items4.length === 0 ? (
                           <Stack
                             textSize="sm"
                             textAlign="center"
@@ -575,7 +599,7 @@ export function createModelPicker() {
                             />
                           </Stack>
                         ) : null}
-                        {0 === list.length ? (
+                        {list.length === 0 ? (
                           <MenuItem disabled={true} key="no-models">
                             <Stack
                               data-element-id="model-picker-no-models-item"
@@ -602,9 +626,19 @@ export function createModelPicker() {
                     </Stack>
                   ) : null}
                   <MenuItem>
-                    <button
+                    <Button
                       data-element-id="model-picker-model-settings-button"
-                      className="data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 w-full rounded-[10px] antialiased flex-none text-base sm:text-sm flex items-center gap-2 truncate px-2 py-2.5 cursor-pointer hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25"
+                      menuFocus
+                      rounded="tenPx"
+                      layout="row"
+                      gap="2"
+                      fullWidth
+                      scale="base"
+                      padding="chip"
+                      cursor="pointer"
+                      truncate
+                      antialiased
+                      className="flex-none sm:text-sm py-2.5 hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25"
                       onClick={() => {
                         isNewChat
                           ? onGlobalModelSettingsClick()
@@ -623,7 +657,7 @@ export function createModelPicker() {
                           <Trans id="JIuCwL" />
                         </Stack>
                       )}
-                    </button>
+                    </Button>
                   </MenuItem>
                 </Stack>
               </MenuItems>

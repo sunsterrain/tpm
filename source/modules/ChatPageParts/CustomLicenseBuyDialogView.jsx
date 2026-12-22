@@ -6,6 +6,7 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function CustomLicenseBuyDialogView({
   open,
   licensePayload,
@@ -74,16 +75,24 @@ export function CustomLicenseBuyDialogView({
             ) : null}
           </Stack>
           <Stack my="2" textAlign="center">
-            <button
+            <Button
               data-element-id="custom-license-buy-another-button"
               onClick={() => setFlag(true)}
-              className="inline-flex items-center px-3 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-green-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 hover:bg-green-500 transition-all group"
+              rounded="md"
+              weight="medium"
+              layout="inlineRow"
+              focusRing
+              transition="all"
+              scale="base"
+              padding="narrow"
+              border
+              className="py-3 border-transparent shadow-sm text-white bg-green-600 focus:ring-indigo-500 hover:bg-green-500 group"
             >
               <span className="group-hover:scale-125 transition-all me-2">
                 →
               </span>{" "}
               <Trans id="lAkf2Q" />
-            </button>
+            </Button>
           </Stack>
         </Stack>
       ) : (

@@ -55,14 +55,14 @@ export function UpgradeLicenseButtonView() {
         }
         let data2 = await response.json();
         if (
-          "paddle" === data2.paymentProvider ||
-          "migrate-from-stripe" === data2.paymentProvider
+          data2.paymentProvider === "paddle" ||
+          data2.paymentProvider === "migrate-from-stripe"
         ) {
           let initializePaddleResult = await initializePaddle({
             environment: getBillingEnvironment(),
             token: SharedEnvironment.sharedEnv.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN,
             eventCallback: function (value) {
-              "checkout.completed" === value.name &&
+              value.name === "checkout.completed" &&
                 window.alert(
                   _({
                     id: "AuQKQz",

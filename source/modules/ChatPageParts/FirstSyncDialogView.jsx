@@ -27,7 +27,7 @@ export function FirstSyncDialogView({ open, onClose, onPutToBackground }) {
         <InitialSync
           active={open}
           footer={
-            "error" === syncStatus ? (
+            syncStatus === "error" ? (
               <ThemedButton
                 data-element-id="first-sync-close-button"
                 theme="light-slate"

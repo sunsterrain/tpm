@@ -117,9 +117,9 @@ export async function requestOpenAICompletion({
           return item;
         })
         .map((item) => {
-          if (Array.isArray(item.content) && 1 === item.content.length) {
+          if (Array.isArray(item.content) && item.content.length === 1) {
             let value = item.content[0];
-            if ("text" === value.type)
+            if (value.type === "text")
               return {
                 ...item,
                 content: value.text || "",
@@ -128,7 +128,7 @@ export async function requestOpenAICompletion({
           return item;
         })
         .map((item) =>
-          "system" === item.role && false === modelInfo.systemMessageSupported
+          item.role === "system" && modelInfo.systemMessageSupported === false
             ? {
                 ...item,
                 role: "user",
@@ -153,18 +153,18 @@ export async function requestOpenAICompletion({
   let tryParseJsonResult =
     (extraModelParamsEnabled && tryParseJson(extraModelParamsJSON)) || {};
   try {
-    let matches = "https://openrouter.ai/api/v1/chat/completions" === endpoint,
+    let matches = endpoint === "https://openrouter.ai/api/v1/chat/completions",
       items2 = [
         ...(matches ? ["reasoning_details"] : []),
-        ...("https://api.moonshot.ai/v1/chat/completions" === endpoint ||
-        "https://api.deepseek.com/chat/completions" === endpoint ||
-        "https://api.deepseek.com/v1/chat/completions" === endpoint
+        ...(endpoint === "https://api.moonshot.ai/v1/chat/completions" ||
+        endpoint === "https://api.deepseek.com/chat/completions" ||
+        endpoint === "https://api.deepseek.com/v1/chat/completions"
           ? ["reasoning_content"]
           : []),
       ],
       options = {
         ...(matches ||
-        "https://ai-gateway.vercel.sh/v1/chat/completions" === endpoint
+        endpoint === "https://ai-gateway.vercel.sh/v1/chat/completions"
           ? {
               assistant: ["image_url"],
             }
@@ -200,7 +200,7 @@ export async function requestOpenAICompletion({
           ],
           value = Lodash.default.pickBy(
             Lodash.default.pick(item, items5),
-            (value3) => null != value3,
+            (value3) => value3 != null,
           );
         "content" in value &&
           (value.content = (({
@@ -221,24 +221,24 @@ export async function requestOpenAICompletion({
                   if (!fieldsByTypeEntry) return null;
                   let value3 = Lodash.default.pickBy(
                     Lodash.default.pick(contentPart, fieldsByTypeEntry),
-                    (value4) => null != value4,
+                    (value4) => value4 != null,
                   );
-                  "image_url" === contentPart.type &&
+                  contentPart.type === "image_url" &&
                     (value3.image_url = Lodash.default.pickBy(
                       Lodash.default.pick(contentPart.image_url, [
                         "url",
                         "detail",
                       ]),
-                      (value4) => null != value4,
+                      (value4) => value4 != null,
                     ));
-                  "file" === contentPart.type &&
+                  contentPart.type === "file" &&
                     (value3.file = Lodash.default.pickBy(
                       Lodash.default.pick(contentPart.file, [
                         "file_data",
                         "file_id",
                         "filename",
                       ]),
-                      (value4) => null != value4,
+                      (value4) => value4 != null,
                     ));
                   return value3;
                 })({
@@ -265,18 +265,18 @@ export async function requestOpenAICompletion({
                             "name",
                             "arguments",
                           ]),
-                          (value3) => null != value3,
+                          (value3) => value3 != null,
                         )
-                      : void 0,
+                      : undefined,
                   },
-                  (value3) => null != value3,
+                  (value3) => value3 != null,
                 ),
               )
             : items4);
         value.function_call &&
           (value.function_call = Lodash.default.pickBy(
             Lodash.default.pick(value.function_call, ["name", "arguments"]),
-            (value3) => null != value3,
+            (value3) => value3 != null,
           ));
         return value;
       }))(handleMessagesCacheControllerResult, {
@@ -299,7 +299,7 @@ export async function requestOpenAICompletion({
         stream,
         ...(modelInfo.hasStreamUsageReport &&
         stream &&
-        "https://api.openai.com/v1/chat/completions" === endpoint
+        endpoint === "https://api.openai.com/v1/chat/completions"
           ? {
               stream_options: {
                 include_usage: true,
@@ -370,10 +370,10 @@ export async function requestOpenAICompletion({
       throw error;
     }
   } catch (error) {
-    if ("AbortError" === error.name) return void onAborted();
+    if (error.name === "AbortError") return void onAborted();
     throw error;
   }
-  if (500 === value2.status)
+  if (value2.status === 500)
     return {
       status: value2.status,
       error:
@@ -392,7 +392,7 @@ export async function requestOpenAICompletion({
           "Sorry, this model is currently experiencing a problem from the server side. Please try again later or select another model. Open the console log to see the original error message.",
       };
     }
-    if ("access_denied" === value.error)
+    if (value.error === "access_denied")
       return {
         status: value2.status,
         error:
@@ -423,7 +423,7 @@ export async function requestOpenAICompletion({
         error:
           "Your OpenAI API key has run out of quota. Please go to your OpenAI Dashboard to fix this: https://platform.openai.com/account/billing/overview",
       };
-    if (429 === value2.status) {
+    if (value2.status === 429) {
       if (value.userMessage)
         return {
           status: value2.status,
@@ -437,7 +437,7 @@ export async function requestOpenAICompletion({
           formatProviderError(value.error),
       };
     }
-    if (value.error && "invalid_api_key" === value.error.code) {
+    if (value.error && value.error.code === "invalid_api_key") {
       let Authorization = headers?.Authorization || headers?.authorization;
       return Authorization && Authorization.includes("encrypted-")
         ? {
@@ -449,7 +449,7 @@ export async function requestOpenAICompletion({
             error: "Invalid API key or the API key has been revoked.",
           };
     }
-    if (value.error && "context_length_exceeded" === value.error.code)
+    if (value.error && value.error.code === "context_length_exceeded")
       return {
         status: value2.status,
         code: "context_length_exceeded",
@@ -482,7 +482,7 @@ export async function requestOpenAICompletion({
           status: value2.status,
           error: value.userMessage,
         }
-      : "tm_not_authorized" === value.code
+      : value.code === "tm_not_authorized"
         ? {
             status: value2.status,
             error:
@@ -528,9 +528,9 @@ export async function requestOpenAICompletion({
         if (done || flag2) break;
         for (let item of value) {
           text += item;
-          ":" === item && "data:" === text && (text = "");
-          if ("\n" === item) {
-            if ("[DONE]" === text.trim()) {
+          item === ":" && text === "data:" && (text = "");
+          if (item === "\n") {
+            if (text.trim() === "[DONE]") {
               flag2 = true;
               text = "";
               break;
@@ -553,7 +553,7 @@ export async function requestOpenAICompletion({
         }
       }
     } catch (error) {
-      if ("AbortError" === error.name) {
+      if (error.name === "AbortError") {
         reader.releaseLock();
         flag = true;
       } else onStreamError(error);
@@ -595,14 +595,14 @@ export async function requestOpenAICompletion({
   }
   if (
     message &&
-    "string" == typeof message.reasoning &&
+    typeof message.reasoning == "string" &&
     !message.reasoning_content
   ) {
     message.reasoning_content = message.reasoning;
     delete message.reasoning;
   }
   message?.tool_calls &&
-    0 === message.tool_calls.length &&
+    message.tool_calls.length === 0 &&
     message.content &&
     delete message.tool_calls;
   message?.annotations && delete message.annotations;
@@ -642,7 +642,7 @@ export async function requestOpenAICompletion({
     message,
     citations,
   }));
-  "object" == typeof citations?.[0] &&
+  typeof citations?.[0] == "object" &&
     (citations = citations
       .map((citation) =>
         citation.url_citation?.url
@@ -658,7 +658,7 @@ export async function requestOpenAICompletion({
             : null,
       )
       .filter(Boolean));
-  "string" == typeof citations?.[0] &&
+  typeof citations?.[0] == "string" &&
     (citations = citations.map((citation) => ({
       title: citation,
       url: citation,

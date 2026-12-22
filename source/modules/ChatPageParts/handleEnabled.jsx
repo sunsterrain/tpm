@@ -10,20 +10,20 @@ export function handleEnabled({ enabled }) {
   let [state, setState] = React.useState(MfaVerificationForm);
   React.useEffect(() => {
     if (!enabled) return;
-    let isMissing = !1,
+    let flag = false,
       helper = (value) => setState(value.detail);
     window.addEventListener(MFA_STATUS_CHANGED_EVENT, helper);
     handlePathBody({
       path: "",
       method: "GET",
     }).then(({ ok: ok, json }) => {
-      if (!isMissing && ok) {
+      if (!flag && ok) {
         setMfaVerificationState(json);
         setState(json);
       }
     });
     return () => {
-      isMissing = !0;
+      flag = true;
       window.removeEventListener(MFA_STATUS_CHANGED_EVENT, helper);
     };
   }, [enabled]);

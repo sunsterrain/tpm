@@ -7,7 +7,7 @@ export let createSerialQueue = () => {
         let value3 = await promise;
         return callback(value3);
       } catch (error) {
-        return callback(void 0, error);
+        return callback(undefined, error);
       }
     })(value2));
 };

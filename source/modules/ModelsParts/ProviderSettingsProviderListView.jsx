@@ -8,10 +8,10 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { ProviderSettingsDialogView } from "./ProviderSettingsDialogView.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 import { ProviderSettingsProviderSelectButton } from "../components/Models/ProviderSettingsProviderSelectButton.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { SmallFaintSpan } from "../components/common/SmallFaintSpan.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export const ProviderSettingsProviderListView = ({
   providers,
@@ -44,13 +44,18 @@ export const ProviderSettingsProviderListView = ({
         data-element-id="provider-settings-provider-list"
         className="flex flex-row gap-2 overflow-x-auto pb-2 custom-scrollbar lg:h-full lg:flex-col lg:gap-1 lg:overflow-x-hidden lg:overflow-y-auto lg:pb-0"
       >
-        <div
+        <Stack
           data-element-id="provider-settings-provider-item"
           data-element-key="all"
           data-provider-item={true}
+          layout="row"
+          align="center"
+          position="relative"
+          rounded="xl"
+          shrinkNone
           className={joinClassNames(
-            "relative flex items-center transition-all rounded-xl flex-shrink-0",
-            "all" === selectedProviderID
+            "transition-all",
+            selectedProviderID === "all"
               ? "bg-slate-900/10 dark:bg-white/10 text-slate-900 dark:text-white"
               : "hover:bg-slate-900/10 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300",
           )}
@@ -80,16 +85,21 @@ export const ProviderSettingsProviderListView = ({
               </SmallFaintSpan>
             </Text>
           </ProviderSettingsProviderSelectButton>
-        </div>
+        </Stack>
         {providers.map((provider) => {
           let matches = selectedProviderID === provider.id;
           return (
-            <div
+            <Stack
               data-element-id="provider-settings-provider-item"
               data-element-key={provider.id}
               data-provider-item={true}
+              layout="row"
+              align="center"
+              position="relative"
+              rounded="xl"
+              shrinkNone
               className={joinClassNames(
-                "relative flex items-center transition-all rounded-xl flex-shrink-0",
+                "transition-all",
                 matches
                   ? "bg-slate-900/10 dark:bg-white/10 text-slate-900 dark:text-white"
                   : "hover:bg-slate-900/10 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300",
@@ -187,7 +197,7 @@ export const ProviderSettingsProviderListView = ({
                   </Button>
                 ) : null}
               </Stack>
-            </div>
+            </Stack>
           );
         })}
       </div>
@@ -210,7 +220,7 @@ export const ProviderSettingsProviderListView = ({
                   providerID: found?.id,
                   settings,
                 })
-            : void 0
+            : undefined
         }
       />
     </ReactJsxRuntime.Fragment>

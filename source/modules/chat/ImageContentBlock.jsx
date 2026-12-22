@@ -41,8 +41,8 @@ function BlockAllowPreviewView({ block, allowPreview = true }) {
           "max-w-full rounded-lg block bg-black/20 w-full border-gray-200 dark:border-gray-600 border",
         enabled: allowPreview,
       })}
-      data-width={width || void 0}
-      data-height={height || void 0}
+      data-width={width || undefined}
+      data-height={height || undefined}
       style={handleWidthHeight({
         width,
         height,
@@ -51,7 +51,7 @@ function BlockAllowPreviewView({ block, allowPreview = true }) {
   );
   return (
     <Stack fullWidth>
-      {"image_url" === block.type ? (
+      {block.type === "image_url" ? (
         <Stack fullWidth>
           {callback({
             src: block.image_url?.url,
@@ -65,7 +65,7 @@ function BlockAllowPreviewView({ block, allowPreview = true }) {
             height: block.metadata?.height,
           })}
         </Stack>
-      ) : "tm_image_file" === block.type ? (
+      ) : block.type === "tm_image_file" ? (
         <Stack
           fullWidth
           style={
@@ -74,7 +74,7 @@ function BlockAllowPreviewView({ block, allowPreview = true }) {
                   width: block.metadata.width,
                   height: block.metadata.height,
                 })
-              : void 0
+              : undefined
           }
         >
           <AttachmentBlobUrlHook attachment={block}>
@@ -116,17 +116,17 @@ function ImageContentBlock({
     let name = attachment?.metadata?.name || children || alt || attachmentID,
       isMissing = !!(attachment && onViewAttachment);
     return (0, ReactJsxRuntime.jsxs)(isMissing ? "button" : "span", {
-      type: isMissing ? "button" : void 0,
-      title: "string" == typeof name ? name : void 0,
+      type: isMissing ? "button" : undefined,
+      title: typeof name == "string" ? name : undefined,
       className: `inline-flex max-w-full items-center gap-1.5 rounded-md border border-slate-200 bg-slate-100 px-1.5 py-0.5 align-middle text-start text-xs font-medium leading-4 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 ${isMissing ? "cursor-pointer transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:hover:border-blue-700 dark:hover:bg-blue-950 dark:hover:text-blue-300" : ""}`,
       onClick: isMissing
         ? () =>
             onViewAttachment({
               attachment: attachment,
             })
-        : void 0,
+        : undefined,
       children: [
-        <Text aria-hidden="true" flex noShrink className="items-center">
+        <Text aria-hidden="true" layout="row" noShrink>
           {attachment ? (
             <AttachmentTypeIcon
               attachment={attachment}

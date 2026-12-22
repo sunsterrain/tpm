@@ -3,11 +3,11 @@ export let extractPluginInput = (value2) => {
   let text = "",
     items = [];
   value2 &&
-    ("string" == typeof value2.content
+    (typeof value2.content == "string"
       ? (text = value2.content)
       : Array.isArray(value2.content) &&
         value2.content.forEach((item) => {
-          "text" === item.type
+          item.type === "text"
             ? (text += item.text + "\n")
             : item.id && SYNCABLE_BLOCK_TYPES.includes(item.type)
               ? items.push({

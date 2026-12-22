@@ -5,8 +5,8 @@ export const migrateAnthropicEndpoint = async () => {
     getLocalStorage().getItem("TM_useCurrentAnthropicEndpoint"),
   );
   if (
-    "https://anthropic-proxy.typingmind.com/api/claude/v1" ===
-    tryParseJsonResult
+    tryParseJsonResult ===
+    "https://anthropic-proxy.typingmind.com/api/claude/v1"
   ) {
     console.log("migrateNewClaudeProxy: done");
     getLocalStorage().setItem(
@@ -14,7 +14,7 @@ export const migrateAnthropicEndpoint = async () => {
       JSON.stringify("https://cloud2.typingmind.com/api/claude/v1/messages"),
     );
   }
-  if ("https://cloud2.typingmind.com/api/claude/v1" === tryParseJsonResult) {
+  if (tryParseJsonResult === "https://cloud2.typingmind.com/api/claude/v1") {
     console.log("migrateNewClaudeProxy 2: done");
     getLocalStorage().setItem(
       "TM_useCurrentAnthropicEndpoint",

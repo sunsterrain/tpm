@@ -5,7 +5,8 @@ import * as React from "react";
 import { BlueSummary } from "../components/common/BlueSummary.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { BodyText } from "../components/common/BodyText.jsx";
-import { UnderlineButtonXs } from "../components/common/UnderlineButtonXs.jsx";
+import { Field } from "../components/ui/Field.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function SettingsTitleGenerationModelSelectView({
   modelOptions,
   initialValues,
@@ -41,9 +42,14 @@ export function SettingsTitleGenerationModelSelectView({
           >
             <Trans id="_WLkpC" />
           </Stack>
-          <select
+          <Field
+            as="select"
             data-element-id="settings-title-generation-model-select"
-            className="mt-1 h-10 sm:text-sm disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 px-3 focus:ring-blue-600 focus:ring-2 grow w-full border-none rounded-lg"
+            variant="insetSelect"
+            scale="selectTall"
+            rounded="lg"
+            layout="plain"
+            className="mt-1"
             value={value2[state] ? state : ""}
             onChange={(event) => {
               setState(event.target.value);
@@ -58,7 +64,7 @@ export function SettingsTitleGenerationModelSelectView({
                 {modelOption.title}
               </option>
             ))}
-          </select>
+          </Field>
         </Stack>
         <Stack mt="4" fullWidth space="1">
           <Stack textSize="sm" spaceX="1">
@@ -66,21 +72,29 @@ export function SettingsTitleGenerationModelSelectView({
               <Trans id="p7xApR" />
             </span>
             {value !== chatTitlePrompt ? (
-              <UnderlineButtonXs
+              <Button
                 data-element-id="settings-title-generation-reset-button"
                 onClick={() => {
                   setValue(chatTitlePrompt);
                   onUpdate("prompt", chatTitlePrompt);
                 }}
+                variant="link"
+                scale="xs"
               >
                 (<Trans id="L-rMC9" />)
-              </UnderlineButtonXs>
+              </Button>
             ) : null}
           </Stack>
-          <textarea
+          <Field
+            as="textarea"
             data-element-id="settings-title-generation-prompt-textarea"
             type="text"
-            className="disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 p-3 focus:ring-blue-600 focus:ring-2 grow w-full h-full border-none rounded-xl"
+            variant="insetSelect"
+            rounded="xl"
+            layout="plain"
+            fullWidth
+            text="base"
+            className="p-3 h-full"
             value={value}
             onChange={(event) => {
               setValue(event.target.value);

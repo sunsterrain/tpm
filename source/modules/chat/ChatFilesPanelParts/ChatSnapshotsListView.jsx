@@ -46,7 +46,7 @@ export function ChatSnapshotsListView({
             setItems([]);
             return;
           }
-          if (404 === fetchResult.status) return void setItems([]);
+          if (fetchResult.status === 404) return void setItems([]);
           if (fetchResult.status >= 400) {
             let data = await fetchResult.json(),
               SnapshotErrorTranslationsResult = SnapshotErrorTranslations(
@@ -86,7 +86,7 @@ export function ChatSnapshotsListView({
           {state}
         </Text>
       </Stack>
-    ) : 0 === items.length ? (
+    ) : items.length === 0 ? (
       <Stack
         layout="column"
         align="center"
@@ -159,11 +159,12 @@ export function ChatSnapshotsListView({
                 data-element-id="chat-snapshots-view-button"
                 type="button"
                 onClick={() => onViewSnapshot?.(item.id)}
-                noShrink
-                scale="sm"
+                variant="linkHover"
                 weight="medium"
-                className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300"
                 transition="colors"
+                scale="sm"
+                noShrink
+                className="dark:hover:text-blue-300"
               >
                 <Trans id="jpctdh" />
               </Button>
@@ -197,12 +198,12 @@ export function ChatSnapshotsListView({
           data-element-id="chat-snapshots-cloud-login-button"
           type="button"
           onClick={onRequestCloudLogin}
-          padding="md"
-          scale="sm"
-          weight="medium"
-          className="text-white bg-blue-600 hover:bg-blue-700"
+          variant="primaryFlat"
           rounded="lg"
+          weight="medium"
           transition="colors"
+          scale="sm"
+          padding="md"
         >
           <Trans id="c8Vv2J" />
         </Button>

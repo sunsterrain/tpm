@@ -83,7 +83,7 @@ WebCryptoUtilitiesSection5 = {
 };
 let callback5 = (value2) => {
     let text = value2;
-    "string" == typeof text && (text = textEncoder.encode(text));
+    typeof text == "string" && (text = textEncoder.encode(text));
     let items = [];
     for (let index = 0; index < text.length; index += 32768)
       items.push(
@@ -112,14 +112,14 @@ let callback5 = (value2) => {
   };
 function callback8(object) {
   if (
-    "object" != typeof object ||
-    null === object ||
-    "[object Object]" !== Object.prototype.toString.call(object)
+    typeof object != "object" ||
+    object === null ||
+    Object.prototype.toString.call(object) !== "[object Object]"
   )
     return false;
-  if (null === Object.getPrototypeOf(object)) return true;
+  if (Object.getPrototypeOf(object) === null) return true;
   let value2 = object;
-  for (; null !== Object.getPrototypeOf(value2); )
+  for (; Object.getPrototypeOf(value2) !== null; )
     value2 = Object.getPrototypeOf(value2);
   return Object.getPrototypeOf(object) === value2;
 }
@@ -286,16 +286,16 @@ WebCryptoUtilitiesSection1 = {
 };
 function WebCryptoUtilities(props) {
   let callback7Result, object;
-  if ("string" != typeof props)
+  if (typeof props != "string")
     throw new value14(
       "JWTs must use Compact JWS serialization, JWT must be a string",
     );
   let { 1: value2, length } = props.split(".");
-  if (5 === length)
+  if (length === 5)
     throw new value14(
       "Only JWTs using Compact JWS serialization can be decoded",
     );
-  if (3 !== length) throw new value14("Invalid JWT");
+  if (length !== 3) throw new value14("Invalid JWT");
   if (!value2) throw new value14("JWTs must contain a payload");
   try {
     callback7Result = callback7(value2);

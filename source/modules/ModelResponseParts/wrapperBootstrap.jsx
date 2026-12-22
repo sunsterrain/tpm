@@ -5,7 +5,7 @@ export function wrapperBootstrap() {
     if (event.source === window.parent) {
       if (
         event.data?.type !== "typingmind-plugin-create" ||
-        1 !== event.ports.length
+        event.ports.length !== 1
       )
         return;
       let value2 = event.ports[0],
@@ -19,7 +19,7 @@ export function wrapperBootstrap() {
       let options = {
           iframe: element,
           port: value2,
-          loaded: !1,
+          loaded: false,
           activeID: null,
         },
         callback = (value3) => {
@@ -39,9 +39,9 @@ export function wrapperBootstrap() {
         else if (
           data?.type === "execute" &&
           options.loaded &&
-          null === options.activeID &&
-          "string" == typeof data.id &&
-          "string" == typeof data.code
+          options.activeID === null &&
+          typeof data.id == "string" &&
+          typeof data.code == "string"
         ) {
           options.activeID = data.id;
           element.contentWindow.postMessage(
@@ -59,7 +59,7 @@ export function wrapperBootstrap() {
         if (options.loaded)
           callback("Plugin execution frame navigated and was terminated.");
         else {
-          options.loaded = !0;
+          options.loaded = true;
           value2.postMessage({
             type: "ready",
           });
@@ -73,7 +73,7 @@ export function wrapperBootstrap() {
       return;
     }
     let value4 = map.get(event.source);
-    if (value4 && null !== value4.activeID) {
+    if (value4 && value4.activeID !== null) {
       try {
         value = JSON.parse(event.data);
       } catch {

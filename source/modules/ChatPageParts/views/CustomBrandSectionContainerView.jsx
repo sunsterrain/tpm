@@ -1,14 +1,18 @@
 import { Theme } from "../../Theme.jsx";
-import { joinClassNames } from "../../ChatUtilities.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { joinClassNames } from "../../ChatUtilities.jsx";
 export function CustomBrandSectionContainerView({ hostConfig, align = "top" }) {
   let { isDarkMode } = Theme();
   return (
-    <div
+    <Stack
       data-element-id="custom-brand-section-container"
+      layout="row"
+      align="center"
+      justify="center"
+      pb="6"
+      px="6"
       className={joinClassNames(
-        "px-6 pb-6 flex items-center justify-center",
-        "top" === align ? "pt-6" : "pt-[calc(50svh-200px)]",
+        align === "top" ? "pt-6" : "pt-[calc(50svh-200px)]",
       )}
     >
       {hostConfig.bannerURL ? (
@@ -46,6 +50,6 @@ export function CustomBrandSectionContainerView({ hostConfig, align = "top" }) {
           </div>
         </div>
       )}
-    </div>
+    </Stack>
   );
 }

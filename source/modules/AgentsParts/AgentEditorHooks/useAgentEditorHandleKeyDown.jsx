@@ -17,6 +17,7 @@ import "../AgentEditorHandlers/agentEditorHandler2.jsx";
 import "react-hot-toast";
 import "../AgentEditorHandlers/agentEditorHandler3.jsx";
 import "../../state/ApplicationConstants.jsx";
+import "../../components/ui/Button.jsx";
 import "../../icons/ReactIconsStrokePack.jsx";
 import "../MagicWandIcon.jsx";
 import "@headlessui/react";
@@ -116,20 +117,20 @@ export function useAgentEditorHandleKeyDown({
     let items = allPlugins || [];
     return {
       modelTools: items.filter(
-        (item) => "PLUGIN_TYPE_PROVIDER_TOOL" === item.pluginType,
+        (item) => item.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL",
       ),
       mcp: items.filter(
         (item) =>
-          "PLUGIN_TYPE_MCP" === item.pluginType ||
-          "PLUGIN_TYPE_MCP_HTTP" === item.pluginType,
+          item.pluginType === "PLUGIN_TYPE_MCP" ||
+          item.pluginType === "PLUGIN_TYPE_MCP_HTTP",
       ),
       skills: items.filter((item) => isSkillPlugin(item)),
       plugins: items
         .filter(
           (item) =>
-            "PLUGIN_TYPE_PROVIDER_TOOL" !== item.pluginType &&
-            "PLUGIN_TYPE_MCP" !== item.pluginType &&
-            "PLUGIN_TYPE_MCP_HTTP" !== item.pluginType &&
+            item.pluginType !== "PLUGIN_TYPE_PROVIDER_TOOL" &&
+            item.pluginType !== "PLUGIN_TYPE_MCP" &&
+            item.pluginType !== "PLUGIN_TYPE_MCP_HTTP" &&
             !isSkillPlugin(item),
         )
         .sort(
@@ -231,9 +232,9 @@ export function useAgentEditorHandleKeyDown({
     isEnforceAssignedPlugins: enabled3,
     assignedPlugins: state12,
     isEnforceSpeechSettings: enabled4,
-    speechSettings: enabled4 ? speechSettings : void 0,
+    speechSettings: enabled4 ? speechSettings : undefined,
     isEnforceModelParameters: enabled5,
-    modelParameters: enabled5 ? modelParameters : void 0,
+    modelParameters: enabled5 ? modelParameters : undefined,
     dynamicContextEndpoints,
     trainingFiles: state7,
     appliedLimits: limits,

@@ -34,8 +34,8 @@ export async function sessionProviderCallback({ ref6, setFolderList }) {
         try {
           let localBlobID = item.localBlobID;
           if (
-            "blob_source_draft" === item.source ||
-            ("blob_source_skill" === item.source &&
+            item.source === "blob_source_draft" ||
+            (item.source === "blob_source_skill" &&
               item.plugin?.skill?.sync?.blobID)
           )
             return;
@@ -60,14 +60,14 @@ export async function sessionProviderCallback({ ref6, setFolderList }) {
             file: file,
           });
           if (errorMessage) {
-            "storage_limit_exceeded" === error
+            error === "storage_limit_exceeded"
               ? (number3 = Math.min(number3, file.size))
-              : "upload_rate_limited" === error && (flag2 = true);
+              : error === "upload_rate_limited" && (flag2 = true);
             if (error) throw new value8(errorMessage);
             throw new value9("Unexpected upload error: " + errorMessage);
           }
           number2 += 1;
-          if ("blob_source_chat" === item.source) {
+          if (item.source === "blob_source_chat") {
             let id = item.chat.id || item.chat.chatID;
             await chatStorage.bulkUpdateChatFields({
               [id]: (value11) => {
@@ -91,9 +91,9 @@ export async function sessionProviderCallback({ ref6, setFolderList }) {
                 return result;
               },
             });
-            "attachmentRegistry" === item.path[0] &&
+            item.path[0] === "attachmentRegistry" &&
               ref6.current?.emit("syncChatAttachmentRegistryUpdated", id);
-          } else if ("blob_source_agent" === item.source) {
+          } else if (item.source === "blob_source_agent") {
             let agent = item.agent,
               found = (agent.trainingFiles || []).find(
                 (item2) => item2.metadata?.localBlobID === localBlobID,
@@ -102,7 +102,7 @@ export async function sessionProviderCallback({ ref6, setFolderList }) {
               throw new value8(
                 "Training file not found for the blob source: " + localBlobID,
               );
-            found.metadata.localBlobID = void 0;
+            found.metadata.localBlobID = undefined;
             found.sync = {
               at: new Date(),
               blobID,
@@ -112,7 +112,7 @@ export async function sessionProviderCallback({ ref6, setFolderList }) {
             await chatStorage.bulkUpdateAgents({
               [agent.id]: agent,
             });
-          } else if ("blob_source_project" === item.source) {
+          } else if (item.source === "blob_source_project") {
             let found = folderList2.find(
                 (item2) => item2.id === item.project?.id,
               ),
@@ -123,7 +123,7 @@ export async function sessionProviderCallback({ ref6, setFolderList }) {
               throw new value8(
                 "File not found for the blob source: " + localBlobID,
               );
-            found2.metadata.localBlobID = void 0;
+            found2.metadata.localBlobID = undefined;
             found2.sync = {
               at: new Date(),
               blobID,
@@ -132,7 +132,7 @@ export async function sessionProviderCallback({ ref6, setFolderList }) {
             found.syncedAt = null;
             found.updatedAt = new Date();
             setFolderList(folderList2);
-          } else if ("blob_source_skill" === item.source) {
+          } else if (item.source === "blob_source_skill") {
             let uuid = item.plugin?.uuid,
               skill = item.plugin?.skill;
             if (!uuid || !skill || skill.localBlobID !== localBlobID)

@@ -71,7 +71,7 @@ export function chatWorkspaceMountEffect({
         ? {
             debounceMs: 200,
           }
-        : void 0,
+        : undefined,
     callback2 = async () => {
       if (!hostConfig.hosted && !hostConfig.firstParty)
         try {
@@ -188,7 +188,8 @@ export function chatWorkspaceMountEffect({
           ...Object.fromEntries(
             serverHostConfig.plugins
               .filter((plugin2) => {
-                let matches = void 0 === previousEnabledPluginsMap5[plugin2.id];
+                let matches =
+                  previousEnabledPluginsMap5[plugin2.id] === undefined;
                 return plugin2.turnedOnByDefault && matches;
               })
               .map((item) => [
@@ -204,7 +205,7 @@ export function chatWorkspaceMountEffect({
   exec(() =>
     (function () {
       if (isInIframe())
-        if ("function" == typeof window.document.hasStorageAccess)
+        if (typeof window.document.hasStorageAccess == "function")
           window.document.hasStorageAccess().then(
             function (result) {
               setFlag19(!result);
@@ -233,8 +234,8 @@ export function chatWorkspaceMountEffect({
   exec(
     () =>
       void (
-        "http:" === window.location.protocol &&
-        "localhost" !== window.location.hostname &&
+        window.location.protocol === "http:" &&
+        window.location.hostname !== "localhost" &&
         window.location.hostname !==
           SharedEnvironment.sharedEnv.NEXT_PUBLIC_LOCAL_HOSTNAME &&
         setFlag20(true)
@@ -254,7 +255,7 @@ export function chatWorkspaceMountEffect({
   exec(() => {
     let value;
     value = (event) => {
-      "TM_crossTabLastSynced" === event.key && callback5();
+      event.key === "TM_crossTabLastSynced" && callback5();
     };
     window.addEventListener("storage", value);
     return () => {
@@ -264,7 +265,7 @@ export function chatWorkspaceMountEffect({
   exec(
     () =>
       void (
-        "#pricing" === window.location.hash &&
+        window.location.hash === "#pricing" &&
         (setFlag2(true), (window.location.hash = ""))
       ),
   );
@@ -336,7 +337,7 @@ export function chatWorkspaceMountEffect({
   exec(() => {
     let value;
     value = () => {
-      if ("visible" === document.visibilityState) {
+      if (document.visibilityState === "visible") {
         setShowNotification(false);
         scheduleSync();
         callback20();
@@ -378,7 +379,7 @@ export function chatWorkspaceMountEffect({
       if (chatHash?.chatId) {
         let value3 = await chatStoreRef.current.getChatData(chatHash.chatId);
         value3 &&
-          callback21(value3, void 0, {
+          callback21(value3, undefined, {
             replaceURL: false,
           });
       }

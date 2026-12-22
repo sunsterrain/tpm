@@ -18,6 +18,7 @@ import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { CapitalizedText } from "../components/common/CapitalizedText.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function AdminAccountMenuButtonView({ setOpenOrgUserProfilePopup }) {
   let { user, logout } = useHostedUser();
   return (
@@ -87,9 +88,18 @@ export function AdminAccountMenuButtonView({ setOpenOrgUserProfilePopup }) {
             <Stack px="1" py="1">
               <MenuItem>
                 {({ focus }) => (
-                  <button
+                  <Button
                     data-element-id="admin-account-edit-info-menu-item"
-                    className={`${focus ? "bg-blue-600 text-white" : "text-gray-900"} relative cursor-default group flex shrink-0 whitespace-nowrap space-x-2 w-full items-center rounded-md ps-2 pe-3 py-2 text-sm font-medium`}
+                    rounded="md"
+                    weight="medium"
+                    layout="row"
+                    fullWidth
+                    scale="sm"
+                    cursor="default"
+                    wrap="nowrap"
+                    noShrink
+                    position="relative"
+                    className={`${focus ? "bg-blue-600 text-white" : "text-gray-900"} group space-x-2 ps-2 pe-3 py-2`}
                     onClick={() => setOpenOrgUserProfilePopup(true)}
                   >
                     <UserEditIcon className="w-4 h-4" />
@@ -100,24 +110,32 @@ export function AdminAccountMenuButtonView({ setOpenOrgUserProfilePopup }) {
                     user.profile?.lastName ? null : (
                       <div className="absolute top-2 start-3 w-1.5 h-1.5 rounded-full bg-orange-500" />
                     )}
-                  </button>
+                  </Button>
                 )}
               </MenuItem>
               <MenuItem>
                 {({ focus }) => (
-                  <button
+                  <Button
                     data-element-id="admin-account-logout-menu-item"
                     onClick={() => {
                       window.confirm("Are you sure you want to logout?") &&
                         logout();
                     }}
-                    className={`${focus ? "bg-blue-600 text-white" : "text-gray-900"} cursor-default group flex shrink-0 whitespace-nowrap space-x-2 w-full items-center rounded-md ps-2 pe-3 py-2 text-sm font-medium`}
+                    rounded="md"
+                    weight="medium"
+                    layout="row"
+                    fullWidth
+                    scale="sm"
+                    cursor="default"
+                    wrap="nowrap"
+                    noShrink
+                    className={`${focus ? "bg-blue-600 text-white" : "text-gray-900"} group space-x-2 ps-2 pe-3 py-2`}
                   >
                     <PowerIcon className="w-4 h-4" />
                     <span>
                       <Trans id="nOhz3x" />
                     </span>
-                  </button>
+                  </Button>
                 )}
               </MenuItem>
             </Stack>

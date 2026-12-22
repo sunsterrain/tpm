@@ -9,7 +9,8 @@ import { useSession } from "../Session.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { Text } from "../components/ui/Text.jsx";
 import { SmallFaintSpan } from "../components/common/SmallFaintSpan.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
+import { Field } from "../components/ui/Field.jsx";
 export function SettingsSyncOptionCheckboxView() {
   let [syncSettingsEnabledMap, setSyncSettingsEnabledMap] =
       useSyncSettingsEnabledMap({}),
@@ -30,16 +31,17 @@ export function SettingsSyncOptionCheckboxView() {
         </Text>
         <ChevronRightIcon className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-open:rotate-90 rtl:group-open:-rotate-90" />
       </summary>
-      <Stack
+      <ResponsiveGrid
+        columns={{
+          base: 1,
+          xs: 2,
+        }}
+        gapX={6}
+        gapY={2}
         mx="4"
         pb="4"
         fullWidth
         className="max-w-max xs:max-w-[700px]"
-        layout="grid"
-        columns="1"
-        columnsXs="2"
-        gapX="6"
-        gapY="2"
         textAlign="start"
       >
         {syncOptionSections.map((syncOptionSection) => {
@@ -54,11 +56,15 @@ export function SettingsSyncOptionCheckboxView() {
               )}
               key={syncOptionSection.id}
             >
-              <input
+              <Field
                 data-element-id="settings-sync-option-checkbox"
                 data-element-key={syncOptionSection.id}
                 type="checkbox"
-                className="w-6 h-6 bg-slate-100 rounded-lg border border-slate-400 appearance-none focus:outline-none focus:ring-0 focus:ring-offset-0 focus-visible:outline-none focus-visible:ring-0"
+                variant="soft"
+                scale="box"
+                rounded="lg"
+                layout="none"
+                className="appearance-none focus:ring-0 focus:ring-offset-0 focus-visible:outline-none focus-visible:ring-0"
                 checked={isChecked}
                 onChange={() => {
                   setSyncSettingsEnabledMap({
@@ -72,7 +78,7 @@ export function SettingsSyncOptionCheckboxView() {
             </label>
           );
         })}
-      </Stack>
+      </ResponsiveGrid>
     </details>
   );
 }

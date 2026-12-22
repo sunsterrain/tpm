@@ -3,7 +3,7 @@ export function handleHistoryMessagesResponseID({
   responseID,
 }) {
   return historyMessages.map((historyMessage) =>
-    "tm_multi_responses" !== historyMessage.type ||
+    historyMessage.type !== "tm_multi_responses" ||
     historyMessage.primaryResponseID
       ? historyMessage
       : {

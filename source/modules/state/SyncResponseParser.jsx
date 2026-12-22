@@ -21,20 +21,20 @@ let parseSyncResponse = async (value, { onItem } = {}) => {
       response: value,
     });
   eventStreamParser.on("data", (value4) => {
-    if ("stats" === value4.type)
+    if (value4.type === "stats")
       for (let key in value4.data) options[key] = value4.data[key];
     else
-      "chat" === value4.type
+      value4.type === "chat"
         ? options.updatedChats.push(value4.data)
-        : "character" === value4.type
+        : value4.type === "character"
           ? options.updatedCharacters.push(value4.data)
-          : "folder" === value4.type
+          : value4.type === "folder"
             ? options.updatedFolders.push(value4.data)
-            : "prompt" === value4.type
+            : value4.type === "prompt"
               ? options.updatedPrompts.push(value4.data)
-              : "plugin" === value4.type
+              : value4.type === "plugin"
                 ? options.updatedPlugins.push(value4.data)
-                : "memory" === value4.type &&
+                : value4.type === "memory" &&
                   options.updatedMemories.push(value4.data);
     onItem?.(value4);
   });
@@ -116,13 +116,13 @@ const createSyncProgressReporter = ({ onProgress }) => {
     };
   return {
     onItemReceived: (value2) => {
-      if ("stats" === value2.type) {
+      if (value2.type === "stats") {
         value = value2.data?.chatsToDownload || null;
         preparing = SYNC_PHASE.downloading;
         callback2({
           force: true,
         });
-      } else if ("chat" === value2.type) {
+      } else if (value2.type === "chat") {
         number += 1;
         number2 += Number(value2.data?.size) || 0;
         callback2();
@@ -179,7 +179,7 @@ const SyncResponseParser = (value = []) => {
     state,
     React.useCallback(async (callback2) => {
       let value2 = (await getAppStorage().get("TM_useUserPrompts")) || [],
-        state2 = "function" == typeof callback2 ? callback2(value2) : callback2;
+        state2 = typeof callback2 == "function" ? callback2(value2) : callback2;
       setState(state2);
       await getAppStorage().set("TM_useUserPrompts", state2);
       {

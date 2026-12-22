@@ -4,7 +4,7 @@ import { chatStorage } from "../ChatStorage.jsx";
 import { getLocalStorage } from "../Storage.jsx";
 export const removeUnusedOpenRouterImages = async () => {
   if (
-    "done" === getLocalStorage().getItem("TM_MIGRATE_OPENROUTER_UNUSED_IMAGES")
+    getLocalStorage().getItem("TM_MIGRATE_OPENROUTER_UNUSED_IMAGES") === "done"
   )
     return;
   let items = await chatStorage.getAllChatIDs(),

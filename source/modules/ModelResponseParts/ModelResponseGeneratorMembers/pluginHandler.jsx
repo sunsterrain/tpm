@@ -55,7 +55,7 @@ export async function pluginHandler({
       mcpDetails,
       mcpConnectionID,
     } = targetPluginFunction;
-    if ("http" === implementationType)
+    if (implementationType === "http")
       try {
         if (
           !hasRequiredPluginSettings(plugin, {
@@ -88,7 +88,7 @@ export async function pluginHandler({
         );
         options = {
           response:
-            "content_blocks" === targetPluginFunction.outputType
+            targetPluginFunction.outputType === "content_blocks"
               ? parseContentBlocksHTTPResponse(runHTTPActionResult)
               : runHTTPActionResult,
         };
@@ -98,7 +98,7 @@ export async function pluginHandler({
           error: "Plugin Error: " + error2.message,
         };
       }
-    else if ("mcp" === implementationType) {
+    else if (implementationType === "mcp") {
       let value3,
         value4,
         value5 = await this._getPluginMCPConnectorClient(plugin);
@@ -136,7 +136,7 @@ export async function pluginHandler({
           }),
         },
       };
-    } else if ("mcp_http" === implementationType) {
+    } else if (implementationType === "mcp_http") {
       let value3, value4;
       try {
         value3 = JSON.parse(params);
@@ -174,7 +174,7 @@ export async function pluginHandler({
       };
     } else {
       if (!this.pluginRunner) throw Error("pluginRunner is not provided");
-      if ("boolean" != typeof networkAccess)
+      if (typeof networkAccess != "boolean")
         throw Error("networkAccess must be a boolean.");
       let value3 = await this._processAuthorizedResourcesBeforeExposing({
         ...((plugin.permissions || []).includes("read_user_message")
@@ -214,27 +214,27 @@ export async function pluginHandler({
         pluginFunction: targetPluginFunction,
         pluginResponse: options.response,
       }),
-      text2 = "content_blocks" === outputType ? "respond_to_ai" : outputType;
+      text2 = outputType === "content_blocks" ? "respond_to_ai" : outputType;
     if (!text2)
       throw Error(
         "Plugin output type can't be determined. Please check the plugin configuration or contact the plugin's developer.",
       );
-    let text3 = void 0 === response ? "[Empty]" : response;
-    if ("render_markdown" === text2)
+    let text3 = response === undefined ? "[Empty]" : response;
+    if (text2 === "render_markdown")
       text = "The output has been rendered to the user in markdown format.";
-    else if ("render_html" === text2)
+    else if (text2 === "render_html")
       text = "The output has been rendered to the user in HTML format.";
-    else if ("cards" === text2)
+    else if (text2 === "cards")
       text =
         "The tool output has already been displayed to the user directly below the tool call. Do NOT repeat, embed, or link the output again in your reply; only add a short comment if needed.";
-    else if ("respond_to_ai" === text2) {
-      if ("mcp" === implementationType || "mcp_http" === implementationType) {
+    else if (text2 === "respond_to_ai") {
+      if (implementationType === "mcp" || implementationType === "mcp_http") {
         text = response.content || [];
-        text3 = void 0;
-      } else if ("content_blocks" === outputType) {
+        text3 = undefined;
+      } else if (outputType === "content_blocks") {
         if (
           !Array.isArray(response?.content) ||
-          response.content.some((item) => !item || "string" != typeof item.type)
+          response.content.some((item) => !item || typeof item.type != "string")
         )
           throw Error(
             "Structured output must be an object with a content array of blocks, each with a type.",
@@ -250,21 +250,21 @@ export async function pluginHandler({
             toolCallID: callID,
           },
         });
-        text3 = void 0;
+        text3 = undefined;
       } else {
         text =
-          "string" == typeof response
+          typeof response == "string"
             ? response
             : JSON.stringify(response, null, 2) || "";
-        "string" == typeof response && (text3 = void 0);
+        typeof response == "string" && (text3 = undefined);
       }
     } else text = "Error: Invalid output type";
     let items = [];
     if (
-      "cards" === text2 &&
+      text2 === "cards" &&
       (response.cards || []).filter(
         (item) =>
-          "image" === item.type &&
+          item.type === "image" &&
           item.image?.url?.startsWith("data:image/") &&
           !item.image?.syncedAt,
       ).length
@@ -272,12 +272,12 @@ export async function pluginHandler({
       try {
         let mapped = response.cards.map((card) => {
             if (
-              "image" !== card.type ||
+              card.type !== "image" ||
               !card.image?.url?.startsWith("data:image/")
             )
               return card;
             let text4 =
-                "string" == typeof card.image.filename &&
+                typeof card.image.filename == "string" &&
                 card.image.filename.trim()
                   ? card.image.filename
                       .trim()
@@ -341,7 +341,7 @@ export async function pluginHandler({
       content: text,
       pluginUUID: plugin.uuid,
       pluginResponse: {
-        ...(void 0 === text3
+        ...(text3 === undefined
           ? {}
           : {
               data: text3,

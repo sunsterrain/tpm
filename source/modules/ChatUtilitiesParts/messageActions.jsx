@@ -49,7 +49,7 @@ export function createMessageActions() {
       },
       icon: ReturnArrowIcon,
       dataElementID: "reset-chat-button",
-      defaultUnpinned: !0,
+      defaultUnpinned: true,
     },
     {
       id: "clear-context",
@@ -59,7 +59,7 @@ export function createMessageActions() {
       },
       icon: EraserIcon,
       dataElementID: "clear-context-button",
-      defaultUnpinned: !0,
+      defaultUnpinned: true,
     },
     {
       id: "new-chat",
@@ -72,7 +72,7 @@ export function createMessageActions() {
       label: "Select Mode",
       icon: ChecklistIcon,
       dataElementID: "select-mode-button",
-      defaultUnpinned: !0,
+      defaultUnpinned: true,
     },
   ];
 }

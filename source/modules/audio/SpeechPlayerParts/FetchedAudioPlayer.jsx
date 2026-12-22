@@ -36,15 +36,12 @@ export function FetchedAudioPlayer({
   let callback = async () => {
       setFlag(true);
       ref.current = false;
-      speechRequestQueue.add(
-        () => {
-          if (!ref.current) {
-            setFlag(false);
-            return callback3();
-          }
-        },
-        void 0,
-      );
+      speechRequestQueue.add(() => {
+        if (!ref.current) {
+          setFlag(false);
+          return callback3();
+        }
+      }, undefined);
     },
     callback2 = async (value) => {
       if (value.errorMessage) return value.errorMessage;
@@ -143,7 +140,7 @@ export function FetchedAudioPlayer({
             } catch (error) {
               if (
                 error instanceof DOMException &&
-                "NotAllowedError" === error.name
+                error.name === "NotAllowedError"
               ) {
                 setState(
                   _10({

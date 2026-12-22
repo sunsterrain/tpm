@@ -103,12 +103,12 @@ export function AgentsWidgetDirectUrlLinkView({
           >
             <Button
               data-element-id="agents-widget-api-copy-button"
+              weight="semibold"
+              layout="row"
+              gap="1"
               scale="sm"
               align="center"
-              weight="semibold"
-              className="w-24 items-center"
-              gap="1"
-              extraClassName="flex"
+              className="w-24"
               onClick={() => callback(text)}
             >
               <CodeBracketsIcon className="size-4" />

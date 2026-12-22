@@ -9,13 +9,13 @@ import "../Agents.jsx";
 import "../providers/UsageLimitUtilities.jsx";
 import "../providers/ModelParametersEditor.jsx";
 import "../agents/PromptTagsInput.jsx";
-import { UserIcon, PlusIcon } from "../icons/ReactIconsLargeSolidPack.jsx";
+import { UserIcon } from "../icons/ReactIconsLargeSolidPack.jsx";
 import "../plugins/PluginIcon.jsx";
 import "../agents/DynamicContextEndpointEditor.jsx";
 import "../icons/ReactIconsStrokePack.jsx";
 import "../state/ApplicationConstants.jsx";
 import "../ChatStorage.jsx";
-import { uuidv4 } from "../state/UuidUtilities.jsx";
+import "../state/UuidUtilities.jsx";
 import "../chat/ChatRuntimeContext.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import "../ChatUtilities.jsx";
@@ -31,20 +31,22 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import "./SettingsCharacterSpeechSourceSelectView.jsx";
 import "./AdminLimitsAssignedLimitItemView.jsx";
 import "./AgentsWidgetDirectUrlLinkView.jsx";
+import "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import "../components/common/SpacedDisclosure.jsx";
 import { GrayCaptionBlock } from "../components/common/GrayCaptionBlock.jsx";
+import { ContainerBox } from "../components/ui/ContainerBox.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
+import "../components/ui/Field.jsx";
 import "../components/common/StartBorderedBlock.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import "../components/common/BorderedSelect.jsx";
 import "./AgentEditorHandlers/agentEditorHandler.jsx";
 import "./AgentEditorHandlers/agentEditorHandler2.jsx";
 import "./AgentEditorHandlers/agentEditorHandler3.jsx";
 import "./AgentEditorSections/AgentsEditorAutoFillModelButton.jsx";
 import "./AgentEditorSections/AgentsEditorAssignModelCheckbox.jsx";
 import { AgentEditorStack } from "./AgentEditorSections/AgentEditorStack.jsx";
-import { AgentsEditorConversationStarterInput } from "./AgentEditorSections/AgentsEditorConversationStarterInput.jsx";
+import { AgentsEditorConversationStarterAddButton } from "./AgentEditorSections/AgentsEditorConversationStarterAddButton.jsx";
 import "./AgentEditorSections/AgentsEditorVisibilitySelect.jsx";
 import { AgentEditorStack2 } from "./AgentEditorSections/AgentEditorStack2.jsx";
 import { runAgentEditorComponent } from "./AgentEditorHooks/runAgentEditorComponent.jsx";
@@ -248,8 +250,13 @@ export function AgentEditor({
           tq={callback4}
           t2={callback8}
         />
-        <Stack container>
-          <div className="grid @[700px]:grid-cols-2 @[700px]:divide-y-0 @[700px]:divide-x flex-1 dark:divide-zinc-700 divide-y divide-x-0 h-auto sm:h-full pt-16 sm:pt-0">
+        <ContainerBox>
+          <ResponsiveGrid
+            columns={{
+              "@700": 2,
+            }}
+            className="@[700px]:divide-y-0 @[700px]:divide-x flex-1 dark:divide-zinc-700 divide-y divide-x-0 h-auto sm:h-full pt-16 sm:pt-0"
+          >
             <AgentIdentity
               se={callback12}
               inputRef={inputRef}
@@ -457,41 +464,13 @@ export function AgentEditor({
                         <GrayCaptionBlock>
                           <Trans id="yAyOUJ" />
                         </GrayCaptionBlock>
-                        <Stack space="4">
-                          {state6.map((item, index) => (
-                            <AgentsEditorConversationStarterInput
-                              key={item.id}
-                              _={_}
-                              flag={flag}
-                              index={index}
-                              isUpdating={isUpdating}
-                              item={item}
-                              setState6={setState6}
-                            />
-                          ))}
-                          <Button
-                            data-element-id="agents-editor-conversation-starter-add-button"
-                            onClick={() => {
-                              setState6((previousState6) => [
-                                ...previousState6,
-                                {
-                                  id: uuidv4(),
-                                  text: "",
-                                },
-                              ]);
-                            }}
-                            className="text-blue-500"
-                            weight="semibold"
-                            layout="rowCenter"
-                            gap="1"
-                            extraClassName="hover:underline"
-                          >
-                            <PlusIcon className="w-4 h-4" />
-                            <span>
-                              <Trans id="-7MTQz" />
-                            </span>
-                          </Button>
-                        </Stack>
+                        <AgentsEditorConversationStarterAddButton
+                          _={_}
+                          flag={flag}
+                          isUpdating={isUpdating}
+                          setState6={setState6}
+                          state6={state6}
+                        />
                       </ReactJsxRuntime.Fragment>
                     ),
                   })}
@@ -529,8 +508,8 @@ export function AgentEditor({
                 ) : null}
               </Stack>
             </Stack>
-          </div>
-        </Stack>
+          </ResponsiveGrid>
+        </ContainerBox>
       </div>
     </Stack>
   );

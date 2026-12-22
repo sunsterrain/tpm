@@ -1,8 +1,4 @@
-const options = {
-    exports: {},
-  },
-  exports = options.exports;
-options.exports = [
+const MiniMaxModels = [
   {
     id: "minimax/MiniMax-M3.1-Flash",
     providerID: "minimax",
@@ -275,5 +271,4 @@ options.exports = [
     maxOutputTokens: 131072,
   },
 ];
-const MiniMaxModels = options.exports;
 export { MiniMaxModels as default };

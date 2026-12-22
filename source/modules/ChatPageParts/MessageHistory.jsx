@@ -115,7 +115,7 @@ export function createMessageHistory() {
         ...value2,
         inlineCharacterInfo:
           value2?.inlineCharacterInfo ??
-          (entry?.role === "user" ? entry.inlineCharacterInfo : void 0),
+          (entry?.role === "user" ? entry.inlineCharacterInfo : undefined),
       },
       value3 = React.useMemo(
         () => [
@@ -135,12 +135,12 @@ export function createMessageHistory() {
             chatScrollerRef.current.scrollTo({
               top: chatScrollerRef.current.scrollTop + 1,
             });
-          "previous" === value4 &&
+          value4 === "previous" &&
             setVisibleRange((previousVisibleRange) => ({
               start: Math.max(previousVisibleRange.start - int, 0),
               end: previousVisibleRange.end,
             }));
-          "next" === value4 &&
+          value4 === "next" &&
             setVisibleRange((previousVisibleRange) => ({
               start: previousVisibleRange.start,
               end: Math.min(
@@ -307,13 +307,13 @@ export function createMessageHistory() {
             let message2 = streaming ? options : message,
               matches =
                 streaming &&
-                "content" === renderOnly &&
+                renderOnly === "content" &&
                 hasTextContent(message2) &&
                 message2.content === entry?.content;
             if (index > visibleRange.end || index < visibleRange.start)
               return null;
             let isLastMessageInThread = index === messages.length - 1,
-              matches2 = "tm_multi_responses" === message2.type,
+              matches2 = message2.type === "tm_multi_responses",
               uuid = message2.uuid,
               renderMessage = ({
                 message: message3,
@@ -332,10 +332,10 @@ export function createMessageHistory() {
                 return (
                   <ArtifactErrorBoundary>
                     <ConversationMessages
-                      onlyShowActions={matches2 ? value3 : void 0}
+                      onlyShowActions={matches2 ? value3 : undefined}
                       showAvatar={showAvatar}
                       renderOnlyPart={renderOnly2}
-                      showActions={!isStreaming && !value6 && void 0}
+                      showActions={!isStreaming && !value6 && undefined}
                       invisibleAvatar={suppressAvatar2}
                       index={index}
                       isEditting={!isStreaming && index === edittingIndex}
@@ -343,7 +343,7 @@ export function createMessageHistory() {
                       modelLabel={`${modelInfo.title} (${modelInfo.modelID})`}
                       lookupPluginByCallParam={lookupPluginByCallParam}
                       functionInfo={
-                        message3.function_call || "function" === message3.role
+                        message3.function_call || message3.role === "function"
                           ? allPlugins.find(
                               (allPlugin) =>
                                 allPlugin.id === message3.function_call?.name ||
@@ -402,7 +402,7 @@ export function createMessageHistory() {
                                   responseID,
                                   responseMessageUUID: value7.uuid,
                                 })
-                            : void 0
+                            : undefined
                           : onRegenerateMessage
                       }
                       onSetMessageThreadIndex={onSetMessageThreadIndex}
@@ -427,7 +427,7 @@ export function createMessageHistory() {
                 let isMissing;
                 return (
                   <div
-                    data-element-id={streaming ? "streaming-block" : void 0}
+                    data-element-id={streaming ? "streaming-block" : undefined}
                     className={(0, Classnames.default)(
                       "-mx-2 rounded-lg",
                       matches ? "opacity-0" : "",
@@ -440,16 +440,16 @@ export function createMessageHistory() {
                     id={
                       index === highlightedMessageIndex
                         ? "highlighted-message"
-                        : void 0
+                        : undefined
                     }
-                    key={void 0}
+                    key={undefined}
                   >
                     {matches2 ? (
                       <MultiResponseGroup
                         searchMatchedResponseID={
                           index === highlightedMessageIndex
                             ? matchedResponseID
-                            : void 0
+                            : undefined
                         }
                         showThinkingBlock={showThinkingBlock}
                         lookupPluginByCallParam={lookupPluginByCallParam}
@@ -482,7 +482,7 @@ export function createMessageHistory() {
                         isStreaming: streaming,
                       })
                     )}
-                    {streaming && "content" === renderOnly
+                    {streaming && renderOnly === "content"
                       ? ((isMissing = !!(
                           value2?.tool_calls?.length || value2?.function_call
                         )),
@@ -509,7 +509,7 @@ export function createMessageHistory() {
               messages.length < 100 ||
               Math.min(visibleRange.end, messages.length) - visibleRange.start <
                 100 ||
-              0 === int ? (
+              int === 0 ? (
               callback2()
             ) : (
               <ForceRenderView

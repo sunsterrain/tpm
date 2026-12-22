@@ -96,7 +96,7 @@ export function ChatSearch({
           [
             ...(isChatFeatureEnabled("defaultCharacters", chatFeatures)
               ? value || []
-              : (value || []).filter((item) => "system" !== item.type)),
+              : (value || []).filter((item) => item.type !== "system")),
             ...(systemCharacters || []).map((item) => ({
               ...item,
               isFromOrg: true,
@@ -130,11 +130,11 @@ export function ChatSearch({
         SIDEBAR_NAV_ITEMS.filter(
           (item) =>
             !item.isToggle &&
-            ("open-prompt-library" !== item.id || !!showPromptsLibrary) &&
-            ("open-ai-characters" !== item.id || !!showCharacters) &&
-            ("open-output-settings" !== item.id || !!showOutputSettings) &&
-            ("upload-files" !== item.id || !!showFileUpload) &&
-            ("voice-input" !== item.id || !!showVoiceInput) &&
+            (item.id !== "open-prompt-library" || !!showPromptsLibrary) &&
+            (item.id !== "open-ai-characters" || !!showCharacters) &&
+            (item.id !== "open-output-settings" || !!showOutputSettings) &&
+            (item.id !== "upload-files" || !!showFileUpload) &&
+            (item.id !== "voice-input" || !!showVoiceInput) &&
             true,
         ),
       [
@@ -150,9 +150,9 @@ export function ChatSearch({
         SIDEBAR_NAV_ITEMS.filter(
           (item) =>
             !!item.isToggle &&
-            ("toggle-kb" !== item.id || !!showKBToggle) &&
-            ("toggle-thinking" !== item.id || !!showThinkingToggle) &&
-            ("toggle-background-mode" !== item.id ||
+            (item.id !== "toggle-kb" || !!showKBToggle) &&
+            (item.id !== "toggle-thinking" || !!showThinkingToggle) &&
+            (item.id !== "toggle-background-mode" ||
               !!showBackgroundModeToggle),
         ),
       [showKBToggle, showThinkingToggle, showBackgroundModeToggle],

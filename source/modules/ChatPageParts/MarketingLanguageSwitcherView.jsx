@@ -14,7 +14,7 @@ import { SiteLocaleHook } from "../i18n/SiteLocaleHook.jsx";
 import { useLingui } from "@lingui/react";
 import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
 import * as NextRouter from "next/router";
-import { Stack } from "../components/ui/Stack.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function MarketingLanguageSwitcherView({
   tone = "light",
@@ -63,14 +63,13 @@ export function MarketingLanguageSwitcherView({
           dropdownAnchorClasses[anchor],
         )}
       >
-        <Stack
+        <ResponsiveGrid
           as="ul"
           aria-label={_({
             id: "vXIe7J",
           })}
-          layout="grid"
-          columns="2"
-          gap="1"
+          columns={2}
+          gap={1}
         >
           {SiteLocaleAndPathUtilities.SITE_LANGUAGES.map((item) => {
             let matches = item.locale === pageLocale;
@@ -85,28 +84,31 @@ export function MarketingLanguageSwitcherView({
                   )}
                   hrefLang={item.locale}
                   lang={item.locale}
-                  aria-current={matches ? "page" : void 0}
+                  aria-current={matches ? "page" : undefined}
                   className={joinClassNames(
                     "w-full rounded-lg px-2 py-2 flex items-center gap-2 text-sm text-slate-900 hover:bg-slate-900/20 active:bg-slate-900/25 focus-visible:outline-offset-2 focus-visible:outline-slate-500",
                     matches ? "font-medium" : null,
                   )}
                   onClick={() => setLocaleCookies(item.locale)}
                 >
-                  <span
+                  <Text
                     aria-hidden="true"
-                    className="relative flex h-5 w-5 shrink-0 items-center justify-center"
+                    layout="row"
+                    noShrink
+                    position="relative"
+                    className="h-5 w-5 justify-center"
                   >
                     <LocaleView locale={item.locale} size="small" />
                     {matches ? (
                       <CheckCircleFilledIcon className="absolute -bottom-1 -end-1 h-3.5 w-3.5 rounded-full bg-white text-blue-600" />
                     ) : null}
-                  </span>
+                  </Text>
                   <Text truncate>{item.nativeName}</Text>
                 </a>
               </li>
             );
           })}
-        </Stack>
+        </ResponsiveGrid>
       </PopoverPanel>
     </Popover>
   ) : null;

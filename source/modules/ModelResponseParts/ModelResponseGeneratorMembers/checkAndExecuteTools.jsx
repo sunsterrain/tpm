@@ -117,7 +117,7 @@ export async function checkAndExecuteTools({
                   .filter(Boolean),
                 value2 = activeMessages.findLast(
                   (activeMessage) =>
-                    "tool" === activeMessage.role &&
+                    activeMessage.role === "tool" &&
                     activeMessage.pluginResponse &&
                     !["respond_to_ai", "hidden"].includes(
                       activeMessage.pluginResponse.type || activeMessage.format,
@@ -149,7 +149,7 @@ export async function checkAndExecuteTools({
             _ = Date.now(),
             object = await callback(),
             now = Date.now();
-          return ((object && "object" == typeof object) ||
+          return ((object && typeof object == "object") ||
             (console.error(
               `Plugin (${item.function.name}) response is not valid:`,
               typeof object,
@@ -160,7 +160,7 @@ export async function checkAndExecuteTools({
               message: "Error: Plugin response is not valid",
               pluginUUID: pluginUUID,
             }))),
-          "tool-response" === object.type)
+          object.type === "tool-response")
             ? {
                 ...object,
                 toolExecution: {

@@ -43,6 +43,8 @@ import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 export function ProfileSettings({ hostConfig, onDone }) {
   let { i18n } = useLingui(),
     [userProfiles5, setUserProfiles5] = useUserProfiles5([]),
@@ -182,7 +184,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
       setUserProfiles5(
         userProfiles5.map((item) => ({
           ...item,
-          isCurrent: void 0,
+          isCurrent: undefined,
         })),
       );
     };
@@ -208,30 +210,30 @@ export function ProfileSettings({ hostConfig, onDone }) {
       </Text>
       {selectedProfile ? (
         <ReactJsxRuntime.Fragment>
-          <div
+          <Stack
             data-element-id="profile-setting-description"
-            className={joinClassNames(MUTED_TEXT_CLASS, "mt-1")}
+            mt="1"
+            className={joinClassNames(MUTED_TEXT_CLASS)}
           >
             <Trans id="IaRlsW" />
-          </div>
+          </Stack>
           <Stack mt="4" space="4">
-            <button
+            <Button
               data-element-id="profile-setting-back-button"
               disabled={isDisabled}
               onClick={() => {
                 setSelectedProfile(null);
                 setFlag(false);
               }}
-              className={joinClassNames(
-                LINK_BUTTON_CLASS,
-                "inline-flex items-center gap-1",
-              )}
+              layout="inlineRow"
+              gap="1"
+              className={joinClassNames(LINK_BUTTON_CLASS)}
             >
               <ChevronLeftIcon className="w-4 h-4" />
               <span>
                 <Trans id="tgg7_2" />
               </span>
-            </button>
+            </Button>
             <Stack space="2">
               <label
                 data-element-id="profile-setting-name"
@@ -309,9 +311,9 @@ export function ProfileSettings({ hostConfig, onDone }) {
                 >
                   <Trans id="4B4RQ4" />
                 </label>
-                <div className={joinClassNames(MUTED_TEXT_CLASS, "mt-1")}>
+                <Stack mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
                   <Trans id="sbk2AF" />
-                </div>
+                </Stack>
               </div>
               <StyledTextarea
                 data-element-id="profile-setting-information-input"
@@ -336,9 +338,9 @@ export function ProfileSettings({ hostConfig, onDone }) {
                 >
                   <Trans id="_VY1tU" />
                 </label>
-                <div className={joinClassNames(MUTED_TEXT_CLASS, "mt-1")}>
+                <Stack mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
                   <Trans id="A2go2m" />
-                </div>
+                </Stack>
               </div>
               <StyledTextarea
                 data-element-id="profile-setting-custom-instruction-input"
@@ -417,9 +419,11 @@ export function ProfileSettings({ hostConfig, onDone }) {
         </ReactJsxRuntime.Fragment>
       ) : (
         <ReactJsxRuntime.Fragment>
-          <div
+          <Stack
             data-element-id="profile-setting-description"
-            className={joinClassNames(MUTED_TEXT_CLASS, "mt-1 space-y-1")}
+            space="1"
+            mt="1"
+            className={joinClassNames(MUTED_TEXT_CLASS)}
           >
             <div>
               <Trans id="2B2riu" />
@@ -431,15 +435,16 @@ export function ProfileSettings({ hostConfig, onDone }) {
                 <Trans id="8nSiib" />
               )}
             </Stack>
-          </div>
-          <Stack
+          </Stack>
+          <ResponsiveGrid
             data-element-id="profile-setting-profile-list"
             ref={divRef}
+            columns={{
+              base: 3,
+              sm: 4,
+            }}
+            gap={4}
             mt="2"
-            layout="grid"
-            columns="3"
-            columnsSm="4"
-            gap="4"
           >
             {userProfiles5.map((item) => {
               let name =
@@ -473,7 +478,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
                         <CheckCircleFilledIcon className="h-5 w-5" />
                       </button>
                     ) : null}
-                    <button
+                    <Button
                       data-element-id="profile-setting-select-profile-button"
                       type="button"
                       aria-pressed={found?.id === item.id}
@@ -483,7 +488,18 @@ export function ProfileSettings({ hostConfig, onDone }) {
                           profileName: name,
                         },
                       })}
-                      className="border-slate-200 dark:border-slate-700 transition-all flex items-center justify-center w-full h-full aspect-square gap-2 rounded-xl border overflow-hidden group cursor-pointer hover:bg-slate-900/5 dark:hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                      rounded="xl"
+                      layout="rowCenter"
+                      gap="2"
+                      fullWidth
+                      transition="all"
+                      box="square"
+                      cursor="pointer"
+                      border
+                      overflowHidden
+                      outlineOffset
+                      ring
+                      className="border-slate-200 dark:border-slate-700 h-full group hover:bg-slate-900/5 dark:hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-blue-600"
                       onClick={() => {
                         setUserProfiles5(
                           userProfiles5.map((item2) => ({
@@ -522,18 +538,18 @@ export function ProfileSettings({ hostConfig, onDone }) {
                           className="h-6 w-6"
                         />
                       )}
-                    </button>
+                    </Button>
                   </Stack>
                   <Stack layout="column" align="center" gap="1">
                     <Text
                       as="p"
-                      flex
-                      fullWidth
-                      className="items-center justify-center"
-                      gap="1"
+                      tone="strong"
                       scale="sm"
                       weight="semibold"
-                      tone="strong"
+                      layout="row"
+                      gap="1"
+                      fullWidth
+                      className="justify-center"
                     >
                       {callback4(item) ? (
                         <span
@@ -552,7 +568,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
                       <Text truncate>{name}</Text>
                     </Text>
                     <Stack layout="row" align="center" justify="center" gap="1">
-                      <button
+                      <Button
                         data-element-id="profile-setting-edit-profile-button"
                         type="button"
                         data-profile-edit-id={item.id}
@@ -562,13 +578,19 @@ export function ProfileSettings({ hostConfig, onDone }) {
                             profileName: name,
                           },
                         })}
-                        className="h-9 aspect-square flex items-center justify-center rounded-lg hover:bg-slate-900/10 dark:hover:bg-white/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                        rounded="lg"
+                        layout="rowCenter"
+                        transition="colors"
+                        box="square"
+                        outlineOffset
+                        ring
+                        className="h-9 hover:bg-slate-900/10 dark:hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-blue-600"
                         onClick={() => {
                           setSelectedProfile(item);
                         }}
                       >
                         <EditPencilIcon className="w-[18px] h-[18px]" />
-                      </button>
+                      </Button>
                       <ConfirmationButton
                         data-element-id="profile-setting-delete-profile-button"
                         aria-label={CoreI18n._({
@@ -608,12 +630,20 @@ export function ProfileSettings({ hostConfig, onDone }) {
               );
             })}
             <Stack layout="column" align="center" gap="2">
-              <button
+              <Button
                 data-element-id="profile-setting-add-profile-button"
                 aria-label={CoreI18n._({
                   id: "aoFVdB",
                 })}
-                className="border-dashed border-blue-600 dark:border-blue-400 transition-all flex items-center justify-center w-full aspect-square gap-2 rounded-xl border group cursor-pointer hover:bg-slate-900/5 dark:hover:bg-white/5"
+                rounded="xl"
+                layout="rowCenter"
+                gap="2"
+                fullWidth
+                transition="all"
+                box="square"
+                cursor="pointer"
+                border
+                className="border-dashed border-blue-600 dark:border-blue-400 group hover:bg-slate-900/5 dark:hover:bg-white/5"
                 onClick={() => {
                   let selectedProfile2 = {
                     id: uuidv4(),
@@ -624,12 +654,12 @@ export function ProfileSettings({ hostConfig, onDone }) {
                 }}
               >
                 <PlusIcon className="h-6 w-6 text-blue-600 dark:text-blue-400" />
-              </button>
+              </Button>
               <Text as="p" scale="sm" weight="semibold" tone="strong">
                 <Trans id="aoFVdB" />
               </Text>
             </Stack>
-          </Stack>
+          </ResponsiveGrid>
           <Stack mt="6" layout="row" justify="end">
             <ThemedButton
               data-element-id="profile-setting-save-button"

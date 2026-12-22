@@ -115,12 +115,12 @@ export function SettingsCloudAccountSyncButtonView({
     ),
     filtered3 = paddleSubscriptions.filter(
       (paddleSubscription) =>
-        "active" === paddleSubscription.status &&
+        paddleSubscription.status === "active" &&
         paddleSubscription.scheduledChange?.action !== "cancel",
     ),
     _ = paddleSubscriptions.filter(
       (paddleSubscription) =>
-        "active" !== paddleSubscription.status ||
+        paddleSubscription.status !== "active" ||
         paddleSubscription.scheduledChange?.action === "cancel",
     ),
     isMissing = cloudUser && !cloudUser.orgID,
@@ -219,7 +219,7 @@ export function SettingsCloudAccountSyncButtonView({
           <Text as="p" className="leading-none" scale="base" weight="medium">
             <Trans id="AeXO77" />
           </Text>
-          <button
+          <Button
             data-element-id="settings-cloud-account-sync-button"
             type="button"
             onClick={() => {
@@ -232,12 +232,21 @@ export function SettingsCloudAccountSyncButtonView({
               id: "lCF0wC",
             })}
             data-tooltip-place="top"
-            className="text-slate-900 dark:text-white hover:bg-slate-900/10 active:bg-slate-900/20 dark:hover:bg-white/10 dark:active:bg-white/20 antialiased p-2 rounded-lg justify-center items-center inline-flex disabled:text-neutral-400 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors focus-visible:outline-slate-600 aspect-square"
+            variant="ghost"
+            mutedWhenDisabled
+            rounded="lg"
+            layout="inlineCenter"
+            transition="colors"
+            padding="iconMd"
+            box="square"
+            antialiased
+            outlineOffset
+            className="text-slate-900 dark:text-white focus-visible:outline-slate-600"
           >
             <RefreshIcon
               className={`w-4 h-4 ${syncLoading || loading ? "animate-spin" : ""}`}
             />
-          </button>
+          </Button>
         </Stack>
         <Stack layout="row" align="center" textAlign="start" gap="2" fitWidth>
           <UserOutlineIcon className="w-4 h-4 shrink-0 text-slate-600 dark:text-slate-300" />
@@ -286,11 +295,22 @@ export function SettingsCloudAccountSyncButtonView({
                 </Button>
               </MenuItem>
               <MenuItem>
-                <button
+                <Button
                   data-element-id="settings-cloud-account-logout-others-menu-item"
                   onClick={handleClick2}
                   disabled={isDisabled}
-                  className="text-sm text-red-600 dark:text-red-400 data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 w-full rounded-[10px] antialiased flex-none flex items-center gap-2 truncate px-2 py-2 cursor-pointer hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25"
+                  variant="menuDanger"
+                  menuFocus
+                  rounded="tenPx"
+                  layout="row"
+                  gap="2"
+                  fullWidth
+                  scale="sm"
+                  padding="slim"
+                  cursor="pointer"
+                  truncate
+                  antialiased
+                  className="flex-none"
                 >
                   {isDisabled ? (
                     <LoadingSpinner />
@@ -298,19 +318,30 @@ export function SettingsCloudAccountSyncButtonView({
                     <SignOutIcon className="w-4 h-4 shrink-0" />
                   )}
                   <Trans id="8EbbNt" />
-                </button>
+                </Button>
               </MenuItem>
               {isMissing ? (
                 <MenuItem>
-                  <button
+                  <Button
                     data-element-id="settings-cloud-account-delete-menu-item"
                     onClick={() => setIsOpen(true)}
                     disabled={isDisabled}
-                    className="text-sm text-red-600 dark:text-red-400 data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 w-full rounded-[10px] antialiased flex-none flex items-center gap-2 truncate px-2 py-2 cursor-pointer hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25"
+                    variant="menuDanger"
+                    menuFocus
+                    rounded="tenPx"
+                    layout="row"
+                    gap="2"
+                    fullWidth
+                    scale="sm"
+                    padding="slim"
+                    cursor="pointer"
+                    truncate
+                    antialiased
+                    className="flex-none"
                   >
                     <TrashIcon className="w-4 h-4 shrink-0" />
                     <Trans id="ZDGm40" />
-                  </button>
+                  </Button>
                 </MenuItem>
               ) : null}
             </MenuItems>

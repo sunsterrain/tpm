@@ -22,6 +22,7 @@ import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
 import "react/jsx-runtime";
 import "lodash/range";
+import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
@@ -98,7 +99,7 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
           record2?.sortBy === value3
             ? {
                 sortBy: value3,
-                order: "asc" === record2.order ? "desc" : "asc",
+                order: record2.order === "asc" ? "desc" : "asc",
               }
             : {
                 sortBy: value3,
@@ -431,19 +432,19 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
   }, [flag2]);
   let amount = Math.ceil(count2 / 50) - 1;
   return (
-    <Stack container layout="column" gapY="4" className="min-h-[450px]">
+    <ContainerBox layout="column" gapY="4" className="min-h-[450px]">
       <Stack layout="column" gapY="4">
         <Button
           data-element-id="cloud-files-back-button"
           onClick={() => {
             onBackButtonClicked();
           }}
+          variant="linkHover"
           weight="medium"
-          className="hover:text-blue-700 dark:hover:text-blue-400"
           layout="row"
           gap="2"
           scale="sm"
-          extraClassName="text-blue-600 dark:text-blue-400"
+          className="dark:hover:text-blue-400"
         >
           <ChevronLeftIcon className="w-3.5 h-3.5 shrink-0" />
           <Trans id="h4ON-K" />
@@ -500,10 +501,21 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
                 />
               </Stack>
               <Stack layout="row" align="center" gap="2">
-                <button
+                <Button
                   data-element-id="cloud-files-delete-all-confirm-button"
                   type="button"
-                  className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-red-600/80 active:bg-red-600/75 transition-colors text-center text-sm font-medium px-3 py-2 whitespace-nowrap rounded-lg bg-red-600 text-white justify-center items-center inline-flex focus-visible:outline-red-600 focus-visible:outline-offset-2 overflow-hidden relative"
+                  rounded="lg"
+                  weight="medium"
+                  layout="inlineCenter"
+                  transition="colors"
+                  scale="sm"
+                  padding="cozy"
+                  align="center"
+                  wrap="nowrap"
+                  position="relative"
+                  overflowHidden
+                  outlineOffset
+                  className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-red-600/80 active:bg-red-600/75 bg-red-600 text-white focus-visible:outline-red-600"
                   onClick={() => callback()}
                   disabled={
                     flag || flag3 || value2.trim().toLowerCase() !== text
@@ -517,11 +529,22 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
                       <LoadingSpinner />
                     </div>
                   ) : null}
-                </button>
-                <button
+                </Button>
+                <Button
                   data-element-id="cloud-files-delete-all-cancel-button"
                   type="button"
-                  className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 dark:bg-white dark:text-slate-900 dark:hover:bg-white/80 dark:active:bg-white/75 active:bg-slate-900/75 transition-colors text-center text-sm font-medium px-3 py-2 whitespace-nowrap rounded-lg bg-slate-900 text-white justify-center items-center inline-flex focus-visible:outline-slate-900 focus-visible:outline-offset-2 overflow-hidden relative"
+                  rounded="lg"
+                  weight="medium"
+                  layout="inlineCenter"
+                  transition="colors"
+                  scale="sm"
+                  padding="cozy"
+                  align="center"
+                  wrap="nowrap"
+                  position="relative"
+                  overflowHidden
+                  outlineOffset
+                  className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 dark:bg-white dark:text-slate-900 dark:hover:bg-white/80 dark:active:bg-white/75 active:bg-slate-900/75 bg-slate-900 text-white focus-visible:outline-slate-900"
                   onClick={() => {
                     setFlag2(false);
                     setValue2("");
@@ -529,7 +552,7 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
                   disabled={flag || flag3}
                 >
                   <Trans id="dEgA5A" />
-                </button>
+                </Button>
               </Stack>
             </YellowNoticeColumn>
           </Stack>
@@ -566,11 +589,16 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
               value: "folder",
             },
           ].map((item) => (
-            <div
+            <Stack
               data-element-id="cloud-files-type-tab"
               data-element-key={item.value}
+              layout="row"
+              align="center"
+              position="relative"
+              rounded="xl"
+              shrinkNone
               className={joinClassNames(
-                "relative flex items-center transition-all rounded-xl flex-shrink-0",
+                "transition-all",
                 state5 === item.value
                   ? "bg-slate-900/10 dark:bg-white/10 text-slate-900 dark:text-white"
                   : "hover:bg-slate-900/10 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300",
@@ -593,7 +621,7 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
               >
                 {item.label}
               </Button>
-            </div>
+            </Stack>
           ))}
         </Stack>
       ) : null}
@@ -679,6 +707,6 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
           <Trans id="Ev2r9A" />
         </Stack>
       )}
-    </Stack>
+    </ContainerBox>
   );
 }

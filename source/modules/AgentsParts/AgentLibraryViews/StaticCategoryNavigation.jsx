@@ -24,6 +24,7 @@ import { toast } from "react-hot-toast";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { AgentsEmptyCreateButtonView } from "../AgentsEmptyCreateButtonView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { ContainerBox } from "../../components/ui/ContainerBox.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 export function StaticCategoryNavigation({
   em: em2,
@@ -57,7 +58,7 @@ export function StaticCategoryNavigation({
 }) {
   return (
     <Stack position="relative" layout="row" fullWidth pt="2" pb="8">
-      {em2 || !F10 || 0 === ej2.length ? null : (
+      {em2 || !F10 || ej2.length === 0 ? null : (
         <nav className="h-5/6 fixed ms-6 w-48 lg:block hidden">
           <Root className="h-full w-full -ms-3 ps-1" type="hover">
             <Viewport className="h-full w-full">
@@ -79,7 +80,7 @@ export function StaticCategoryNavigation({
                         : "hover:bg-gray-200",
                       "text-sm w-full truncate max-w-[180px] text-start font-medium cursor-default px-2 py-2 transition-all rounded-md dark:hover:bg-gray-600/70 focus-visible:outline-blue-500",
                     )}
-                    aria-current={selectedCategory === item.id || void 0}
+                    aria-current={selectedCategory === item.id || undefined}
                     key={item.id}
                   >
                     <Trans
@@ -103,7 +104,7 @@ export function StaticCategoryNavigation({
       )}
       <div className={sx("flex-grow lg:ps-48 lg:ms-5")}>
         {F10 ? (
-          <Stack container px="6">
+          <ContainerBox px="6">
             {ej2?.length > 0 ? (
               <ReactJsxRuntime.Fragment>
                 <Stack
@@ -183,7 +184,7 @@ export function StaticCategoryNavigation({
                           <div
                             className={sx(
                               "",
-                              "list" === characterListLayout
+                              characterListLayout === "list"
                                 ? "grid grid-cols-1 gap-4"
                                 : "grid @[640px]:grid-cols-2 @[1000px]:grid-cols-3 @[1400px]:grid-cols-4 grid-cols-1 gap-4",
                             )}
@@ -192,8 +193,8 @@ export function StaticCategoryNavigation({
                               let length =
                                 showButtons &&
                                 showButtons.length &&
-                                "org-system" !== item2.type &&
-                                "system" !== item2.type &&
+                                item2.type !== "org-system" &&
+                                item2.type !== "system" &&
                                 showButtons.includes("edit");
                               return (
                                 <div
@@ -224,11 +225,10 @@ export function StaticCategoryNavigation({
                                       />
                                     </Stack>
                                     <Stack
-                                      layout="row"
+                                      layout="column"
                                       align="start"
                                       justify="start"
                                       gap="1"
-                                      className="flex-col"
                                     >
                                       <Stack
                                         className="leading-5"
@@ -282,7 +282,7 @@ export function StaticCategoryNavigation({
                                         }}
                                       >
                                         {showButtons.includes("clone") &&
-                                        "org-system" !== item2.type
+                                        item2.type !== "org-system"
                                           ? ey2({
                                               icon: CopyIcon,
                                               tooltipContent: i18n._({
@@ -293,7 +293,7 @@ export function StaticCategoryNavigation({
                                                   let { title } = value3,
                                                     options = {
                                                       ...cloneValue(value3),
-                                                      syncedAt: void 0,
+                                                      syncedAt: undefined,
                                                       title: i18n._({
                                                         id: "d3xB1J",
                                                         values: {
@@ -302,7 +302,7 @@ export function StaticCategoryNavigation({
                                                       }),
                                                       id: "a-" + uuidv4(),
                                                       type: "user",
-                                                      sourceID: void 0,
+                                                      sourceID: undefined,
                                                     };
                                                   toast.success(
                                                     i18n._({
@@ -318,9 +318,9 @@ export function StaticCategoryNavigation({
                                             })
                                           : null}
                                         {showButtons.includes("edit") &&
-                                        "org-system" !== item2.type
+                                        item2.type !== "org-system"
                                           ? ey2({
-                                              disabled: "system" === item2.type,
+                                              disabled: item2.type === "system",
                                               disabledContent: i18n._({
                                                 id: "EqTwmj",
                                               }),
@@ -333,9 +333,9 @@ export function StaticCategoryNavigation({
                                             })
                                           : null}
                                         {showButtons.includes("share") &&
-                                        "org-system" !== item2.type
+                                        item2.type !== "org-system"
                                           ? ey2({
-                                              disabled: "system" === item2.type,
+                                              disabled: item2.type === "system",
                                               disabledContent: i18n._({
                                                 id: "kgSpG5",
                                               }),
@@ -347,7 +347,7 @@ export function StaticCategoryNavigation({
                                             })
                                           : null}
                                         {showButtons.includes("remove") &&
-                                        "org-system" !== item2.type ? (
+                                        item2.type !== "org-system" ? (
                                           <ConfirmationButton
                                             data-element-id="agents-card-delete-button"
                                             data-element-key={item2.id}
@@ -422,8 +422,8 @@ export function StaticCategoryNavigation({
                                               let isMissing;
                                               event.stopPropagation();
                                               if (
-                                                "org-system" === item2.type ||
-                                                "system" === item2.type
+                                                item2.type === "org-system" ||
+                                                item2.type === "system"
                                               ) {
                                                 isMissing = characterSettings[
                                                   item2.id
@@ -545,7 +545,7 @@ export function StaticCategoryNavigation({
                 </Stack>
               </ReactJsxRuntime.Fragment>
             ) : null}
-          </Stack>
+          </ContainerBox>
         ) : null}
       </div>
       {F10 && ej2?.length === 0 ? (

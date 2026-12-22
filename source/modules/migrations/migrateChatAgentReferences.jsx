@@ -2,7 +2,7 @@ import "../ChatUtilities.jsx";
 import { chatStorage } from "../ChatStorage.jsx";
 import { getLocalStorage } from "../Storage.jsx";
 export const migrateChatAgentReferences = async () => {
-  if ("done" === getLocalStorage().getItem("TM_MIGRATE_CHAT_REMOVE_AGENT"))
+  if (getLocalStorage().getItem("TM_MIGRATE_CHAT_REMOVE_AGENT") === "done")
     return;
   let items = await chatStorage.getAllChatIDs(),
     items2 = [];

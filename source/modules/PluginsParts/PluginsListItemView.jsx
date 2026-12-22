@@ -16,7 +16,7 @@ export function PluginsListItemView({
   isSelected,
   onToggleSelection,
 }) {
-  let isDisabled = "PLUGIN_TYPE_PROVIDER_TOOL" === plugin.pluginType;
+  let isDisabled = plugin.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL";
   return (
     <button
       data-element-id="plugins-list-item"
@@ -49,13 +49,7 @@ export function PluginsListItemView({
           />
         </span>
       ) : null}
-      <Text
-        flex
-        className="flex-row items-center justify-start"
-        gap="2"
-        minZero
-        grow
-      >
+      <Text layout="rowStart" gap="2" minZero grow className="flex-row">
         <span className="flex items-center justify-center w-4 h-4 text-base flex-shrink-0">
           <PluginIcon plugin={plugin} />
         </span>
@@ -66,7 +60,7 @@ export function PluginsListItemView({
       {isBulkActionMode ? null : enabledPluginsMap[plugin.id]?.enabled ? (
         plugin.mcpHttpPlugin ? (
           getMCPConnectionByPluginID(plugin.id)?.status === "MCP_CONNECTED" ||
-          "PLUGIN_TYPE_PROVIDER_TOOL" === plugin.pluginType ? (
+          plugin.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL" ? (
             <GreenBulletDot />
           ) : (
             <span className="w-2 h-2 bg-orange-500 rounded-full shrink-0" />

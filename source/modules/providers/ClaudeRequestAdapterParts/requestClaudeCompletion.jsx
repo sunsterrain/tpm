@@ -95,10 +95,10 @@ export async function requestClaudeCompletion({
   let thinkingSupported =
       modelInfo.thinkingSupported &&
       reasoningEffort &&
-      "none" !== reasoningEffort,
+      reasoningEffort !== "none",
     filtered = contextMessages
       .map((contextMessage) => {
-        if ("tool" === contextMessage.role)
+        if (contextMessage.role === "tool")
           return {
             role: "user",
             content: [
@@ -106,7 +106,7 @@ export async function requestClaudeCompletion({
                 type: "tool_result",
                 tool_use_id: contextMessage.tool_call_id,
                 content: contextMessage.content,
-                ...("error" === contextMessage.format
+                ...(contextMessage.format === "error"
                   ? {
                       is_error: true,
                     }
@@ -134,7 +134,7 @@ export async function requestClaudeCompletion({
                   ]),
               ...mapped,
             ].filter(
-              (item) => "text" !== item.type || (item.text || "").trim(),
+              (item) => item.type !== "text" || (item.text || "").trim(),
             ),
           };
         }
@@ -146,7 +146,7 @@ export async function requestClaudeCompletion({
               ...item,
               content: item.content
                 .map((item2) =>
-                  "thinking" === item2.type
+                  item2.type === "thinking"
                     ? thinkingSupported && item2.signature?.trim()
                       ? Lodash.default.pick(item2, [
                           "type",
@@ -161,29 +161,29 @@ export async function requestClaudeCompletion({
           : item,
       )
       .filter(
-        (item) => !Array.isArray(item.content) || 0 !== item.content.length,
+        (item) => !Array.isArray(item.content) || item.content.length !== 0,
       ),
-    found = (filtered || []).find((item) => "system" === item.role) || {
+    found = (filtered || []).find((item) => item.role === "system") || {
       role: "system",
       content: "",
     };
   try {
     items = await handleMessagesCacheController({
       messages: ((items3) => {
-        let found2 = items3.find((item) => "system" !== item.role);
+        let found2 = items3.find((item) => item.role !== "system");
         if (!found2) return items3;
-        let filtered2 = items3.filter((item) => "system" === item.role);
-        return "assistant" === found2.role
+        let filtered2 = items3.filter((item) => item.role === "system");
+        return found2.role === "assistant"
           ? [
               ...filtered2,
               {
                 role: "user",
                 content: "Hello",
               },
-              ...items3.filter((item) => "system" !== item.role),
+              ...items3.filter((item) => item.role !== "system"),
             ]
           : items3;
-      })((filtered || []).filter((item) => "system" !== item.role)).map(
+      })((filtered || []).filter((item) => item.role !== "system")).map(
         (item) =>
           Lodash.default.pick(item, [
             "role",
@@ -235,12 +235,12 @@ export async function requestClaudeCompletion({
           Array.isArray(item.content) &&
           item.content.some(
             (item2) =>
-              "tool_use" === item2.type || "tool_result" === item2.type,
+              item2.type === "tool_use" || item2.type === "tool_result",
           )
         ) {
           let filtered2 = item.content.filter(
             (item2) =>
-              "tool_use" !== item2.type && "tool_result" !== item2.type,
+              item2.type !== "tool_use" && item2.type !== "tool_result",
           );
           return filtered2.length
             ? {
@@ -393,7 +393,7 @@ export async function requestClaudeCompletion({
         },
       });
     } catch (error) {
-      if ("invalid_parameter" === error.code)
+      if (error.code === "invalid_parameter")
         return {
           error: error.message,
         };
@@ -405,7 +405,7 @@ export async function requestClaudeCompletion({
       ...extras,
     };
     if (promptCachingEnabled && modelInfo.promptCachingSupported) {
-      let text = "extended" === promptCachingEnabled ? "1h" : "5m";
+      let text = promptCachingEnabled === "extended" ? "1h" : "5m";
       [found] = processMessages({
         messages: [found],
         mode: text,
@@ -419,7 +419,7 @@ export async function requestClaudeCompletion({
         } catch (error) {
           return false;
         }
-        return "api.anthropic.com" === value4.hostname;
+        return value4.hostname === "api.anthropic.com";
       })({
         endpoint,
         headers: options,
@@ -454,7 +454,7 @@ export async function requestClaudeCompletion({
         headers: options,
         body: value,
       });
-    if ("tm_internal_bedrock_sdk://" === endpoint) {
+    if (endpoint === "tm_internal_bedrock_sdk://") {
       let { getBedrockClaudeResponse } =
         customLLMDependencies?.["tm_internal_bedrock_sdk://"] || {};
       if (getBedrockClaudeResponse) {
@@ -497,10 +497,10 @@ export async function requestClaudeCompletion({
         throw error;
       }
   } catch (error) {
-    if ("AbortError" === error.name) return void onAborted();
+    if (error.name === "AbortError") return void onAborted();
     throw error;
   }
-  if (500 === el.status) {
+  if (el.status === 500) {
     let value = await el
       .clone()
       .json()
@@ -530,12 +530,12 @@ export async function requestClaudeCompletion({
         status: el.status,
         error: value.userMessage,
       };
-    if ("tm_not_authorized" === value.code)
+    if (value.code === "tm_not_authorized")
       return {
         status: el.status,
         error: "Your session has expired. Please reload the app and try again.",
       };
-    if ("access_denied" === value.error)
+    if (value.error === "access_denied")
       return {
         status: el.status,
         error:
@@ -551,7 +551,7 @@ export async function requestClaudeCompletion({
           "Your login session has expired. Please close the app and reopen again.",
       };
     }
-    if (429 === el.status)
+    if (el.status === 429)
       return value.userMessage
         ? {
             status: el.status,
@@ -563,9 +563,9 @@ export async function requestClaudeCompletion({
               "Claude has rejected your request with error code 429. Here are the possible reasons: 1. You are sending requests too quickly; 2. You have hit your maximum monthly spend (hard limit); 3. The model is currently overloaded. Here is the error message from Claude: " +
               (value.error?.message || ""),
           };
-    if (value.error && "authentication_error" === value.error.type) {
+    if (value.error && value.error.type === "authentication_error") {
       let text = headers?.["x-api-key"];
-      return "string" == typeof text && text.startsWith("encrypted-")
+      return typeof text == "string" && text.startsWith("encrypted-")
         ? {
             status: el.status,
             error: "API Key is locked, please unlock it first.",
@@ -575,14 +575,14 @@ export async function requestClaudeCompletion({
             error: "Invalid API key or the API key has been revoked.",
           };
     }
-    return value.error && "context_length_exceeded" === value.error.code
+    return value.error && value.error.code === "context_length_exceeded"
       ? {
           status: el.status,
           code: "context_length_exceeded",
           error: value.error?.message,
         }
       : value.error &&
-          "invalid_request_error" === value.error.type &&
+          value.error.type === "invalid_request_error" &&
           value.error.message
         ? {
             status: el.status,
@@ -644,7 +644,7 @@ export async function requestClaudeCompletion({
             transformAnthropicCodeExecution(value?.content),
           ),
           items3 = Array.isArray(value?.content)
-            ? value.content.filter((item) => "tool_use" === item.type)
+            ? value.content.filter((item) => item.type === "tool_use")
             : [];
         onStreamTextChunk({
           ...value,
@@ -667,11 +667,11 @@ export async function requestClaudeCompletion({
                   function: {
                     name: item.name,
                     arguments:
-                      "string" == typeof item.input_json_string
+                      typeof item.input_json_string == "string"
                         ? item.input_json_string
                         : JSON.stringify(item.input ?? {}),
                   },
-                  ...("string" == typeof item.input_json_string
+                  ...(typeof item.input_json_string == "string"
                     ? {
                         incomplete: true,
                       }
@@ -690,9 +690,9 @@ export async function requestClaudeCompletion({
         if (done || flag2) break;
         for (let item of value) {
           text2 += item;
-          ":" === item && "data:" === text2 && (text2 = "");
-          if ("\n" === item && text2) {
-            if ("[DONE]" === text2.trim()) {
+          item === ":" && text2 === "data:" && (text2 = "");
+          if (item === "\n" && text2) {
+            if (text2.trim() === "[DONE]") {
               flag2 = true;
               break;
             }
@@ -714,7 +714,7 @@ export async function requestClaudeCompletion({
         }
       }
     } catch (error) {
-      if ("AbortError" === error.name) {
+      if (error.name === "AbortError") {
         reader.releaseLock();
         flag = true;
       } else callback(error);
@@ -789,7 +789,7 @@ export async function requestClaudeCompletion({
     (value6.content = value6.content.filter(
       (item) =>
         !(
-          ("tool_use" === item.type || "server_tool_use" === item.type) &&
+          (item.type === "tool_use" || item.type === "server_tool_use") &&
           item.name?.startsWith("openrouter:")
         ),
     ));
@@ -806,12 +806,12 @@ export async function requestClaudeCompletion({
   }
   let items4 =
     Array.isArray(value6.content) &&
-    value6.content.filter((item) => "tool_use" === item.type);
+    value6.content.filter((item) => item.type === "tool_use");
   if (items4?.length) {
-    let filtered2 = value6.content.filter((item) => "tool_use" !== item.type);
+    let filtered2 = value6.content.filter((item) => item.type !== "tool_use");
     value6.content = filtered2.length ? filtered2 : "";
     let filtered3 = items4.filter(
-      (item) => "string" != typeof item.input_json_string,
+      (item) => typeof item.input_json_string != "string",
     );
     filtered3.length &&
       (value6.tool_calls = filtered3.map((item, index) => ({
@@ -845,7 +845,7 @@ export async function requestClaudeCompletion({
       ...value6,
       usage: value7,
       finish:
-        "max_tokens" === (stop_reason = value6?.stop_reason)
+        (stop_reason = value6?.stop_reason) === "max_tokens"
           ? "length"
           : stop_reason,
     },

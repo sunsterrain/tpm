@@ -16,6 +16,7 @@ import { Text } from "../../components/ui/Text.jsx";
 import { AmberNotice } from "../../components/common/AmberNotice.jsx";
 import { GrayCaptionBlock } from "../../components/common/GrayCaptionBlock.jsx";
 import { OrangeNote } from "../../components/common/OrangeNote.jsx";
+import { Field } from "../../components/ui/Field.jsx";
 import { OneTrainingExampleBlock } from "../../components/common/OneTrainingExampleBlock.jsx";
 import { Button } from "../../components/ui/Button.jsx";
 export function AgentMemory({
@@ -204,15 +205,15 @@ export function AgentMemory({
             }),
             indicator: () =>
               callback(
-                "NONE" === tg2
+                tg2 === "NONE"
                   ? D10({
                       id: "oPoLg-",
                     })
-                  : "WITH_TAGS" === tg2
+                  : tg2 === "WITH_TAGS"
                     ? D10({
                         id: "7M6lLY",
                       })
-                    : "ALL" === tg2 || void 0 === tg2
+                    : tg2 === "ALL" || tg2 === undefined
                       ? D10({
                           id: "y24CQi",
                         })
@@ -220,10 +221,14 @@ export function AgentMemory({
               ),
             children: (
               <Stack space="5">
-                <select
+                <Field
+                  as="select"
                   data-element-id="agents-editor-training-data-access-select"
-                  className="w-full border border-gray-300 rounded-md py-2 ps-3 pe-10 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"
-                  value={void 0 === tg2 ? "ALL" : tg2}
+                  scale="selectLoose"
+                  rounded="md"
+                  layout="animated"
+                  className="border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-zinc-700"
+                  value={tg2 === undefined ? "ALL" : tg2}
                   onChange={(event) => {
                     tf2(event.target.value);
                     event.target.value !==
@@ -239,7 +244,7 @@ export function AgentMemory({
                   <option value={TRAINING_DATA_ACCESSIBILITY.WITH_TAGS}>
                     <Trans id="TnJB0v" />
                   </option>
-                </select>
+                </Field>
                 {tg2 === TRAINING_DATA_ACCESSIBILITY.WITH_TAGS ? (
                   <Stack space="3">
                     <Stack weight="semibold">
@@ -364,11 +369,16 @@ export function AgentMemory({
                             <Trans id="t_YqKh" />
                           </ConfirmationButton>
                         </Stack>
-                        <textarea
+                        <Field
+                          as="textarea"
                           data-element-id="agents-editor-training-example-user-textarea"
                           data-element-key={item.id}
                           disabled={en2 || isUpdating}
-                          className="w-full border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-md shadow-sm py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"
+                          variant="raisedLight"
+                          scale="roomy"
+                          rounded="md"
+                          layout="animated"
+                          className="dark:border-gray-500 dark:focus:border-blue-500"
                           rows={3}
                           placeholder={D10({
                             id: "QOqjv5",
@@ -388,11 +398,16 @@ export function AgentMemory({
                         <Stack weight="semibold" my="2">
                           <Trans id="fyOcj3" />
                         </Stack>
-                        <textarea
+                        <Field
+                          as="textarea"
                           data-element-id="agents-editor-training-example-assistant-textarea"
                           data-element-key={item.id}
                           disabled={en2 || isUpdating}
-                          className="w-full border border-gray-300 dark:border-gray-600 rounded-md shadow-sm py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"
+                          variant="raisedLight"
+                          scale="roomy"
+                          rounded="md"
+                          layout="animated"
+                          className="dark:border-gray-600"
                           rows={3}
                           placeholder={D10({
                             id: "4rpXj6",
@@ -426,11 +441,10 @@ export function AgentMemory({
                     },
                   ]);
                 }}
-                className="text-blue-500"
+                variant="link"
                 weight="semibold"
                 layout="rowCenter"
                 gap="1"
-                extraClassName="hover:underline"
               >
                 <PlusIcon className="w-4 h-4" />
                 <span>

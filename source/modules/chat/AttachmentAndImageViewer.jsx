@@ -200,7 +200,7 @@ function useViewableImageProps() {
           });
         },
         onKeyDown: (event) => {
-          if ("Enter" === event.key || " " === event.key) {
+          if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
             onViewImage({
               src,
@@ -307,12 +307,12 @@ function ImageViewerDialog({
         event.metaKey ||
           event.ctrlKey ||
           event.altKey ||
-          ("loaded" === text2 &&
-            ("+" === event.key || "=" === event.key
+          (text2 === "loaded" &&
+            (event.key === "+" || event.key === "="
               ? callback10(1.5)
-              : "-" === event.key
+              : event.key === "-"
                 ? callback10(1 / 1.5)
-                : "0" === event.key && callback11()));
+                : event.key === "0" && callback11()));
       },
       handleResize = () => {
         setFlag(false);
@@ -330,7 +330,7 @@ function ImageViewerDialog({
     if (!current) return;
     let handleWheel = (event) => {
       event.preventDefault();
-      if ("loaded" !== text2) return;
+      if (text2 !== "loaded") return;
       let number = event.ctrlKey ? 0.01 : 0.0015;
       setFlag(false);
       callback6((value4) => {
@@ -361,13 +361,13 @@ function ImageViewerDialog({
   }, [text2, callback8]);
   let callback12 = () => {
       let list = [...ref.current.values()];
-      1 === list.length
+      list.length === 1
         ? (ref2.current = {
             type: "pan",
             start: list[0],
             startView: _,
           })
-        : 2 === list.length
+        : list.length === 2
           ? (ref2.current = {
               type: "pinch",
               startDistance: callback4(list[0], list[1]),
@@ -382,7 +382,7 @@ function ImageViewerDialog({
       ref.current.delete(value4.pointerId);
       setFlag2(false);
       callback12();
-      "pointerup" === value4.type &&
+      value4.type === "pointerup" &&
         tap2 &&
         !tap2.moved &&
         (({ event, tap }) => {
@@ -397,7 +397,7 @@ function ImageViewerDialog({
               }),
               animated: true,
             });
-          if ("mouse" === event.pointerType && !matches) {
+          if (event.pointerType === "mouse" && !matches) {
             ref3.current = null;
             callback13();
             return;
@@ -518,10 +518,10 @@ function AttachmentAndImageViewer({
       setFlag(false);
     },
     helper2 = (event) => {
-      if ("Enter" === event.key) {
+      if (event.key === "Enter") {
         event.preventDefault();
         callback6();
-      } else "Escape" === event.key && setFlag(false);
+      } else event.key === "Escape" && setFlag(false);
     },
     helper3 = async ({ blobURL }) => {
       let url = blobURL || metadata.base64;
@@ -685,7 +685,7 @@ function AttachmentAndImageViewer({
         />
       );
     };
-  return "image_url" === attachmentFile.type ? (
+  return attachmentFile.type === "image_url" ? (
     callback7({
       blobURL: attachmentFile.image_url?.url,
     })

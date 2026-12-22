@@ -19,6 +19,7 @@ import {
   useHiddenInputActions,
   useShortcutRenderer,
   useEnableFloatingToolbar2,
+  replaceFirstTextPart,
 } from "../../ChatPage.jsx";
 import {
   getMessageText,
@@ -38,6 +39,14 @@ import { useUserMemories } from "../../Session.jsx";
 import { DEFAULT_CONTENT_WIDTH } from "../../state/ApplicationConstants.jsx";
 import { OAuthClient } from "../../plugins/OAuthClient.jsx";
 import { useChatComposerHandleMessageContentUpdate } from "./useChatComposerHandleMessageContentUpdate.jsx";
+import { useClickOutside } from "../../ui/InteractionHooks.jsx";
+import { useChatComposerPart3 } from "./useChatComposerPart3.jsx";
+import { useChatComposerIsDragActive } from "./useChatComposerIsDragActive.jsx";
+import { MountEffectHook } from "../../ui/MountEffectHook.jsx";
+import { chatComposerMountEffect } from "../ChatComposerHandlers/chatComposerMountEffect.jsx";
+import { useChatComposerMaxLength } from "./useChatComposerMaxLength.jsx";
+import { useChatComposerPart5 } from "./useChatComposerPart5.jsx";
+import { useChatComposerPart2 } from "./useChatComposerPart2.jsx";
 export function useChatComposerSelectArtifact({
   allowChangeModel,
   chatController,
@@ -79,7 +88,7 @@ export function useChatComposerSelectArtifact({
     },
     [chatController],
   );
-  let isNewChat = 0 === messages.length;
+  let isNewChat = messages.length === 0;
   let [content, setContent] = React.useState(
     getTextOrContent(draftContentEntry) ||
       (defaultEdittingIndex > -1 &&
@@ -168,7 +177,7 @@ export function useChatComposerSelectArtifact({
     autoOpenEnabled:
       pinArtifacts &&
       (!closePanelResult.activePanel ||
-        "artifacts" === closePanelResult.activePanel.type),
+        closePanelResult.activePanel.type === "artifacts"),
     onSelect: closePanelResult.value13,
     onClose: closePanelResult.closePanel,
   });
@@ -254,12 +263,60 @@ export function useChatComposerSelectArtifact({
       state,
       state3: charactersByMessageLimitsResult.state3,
     });
+  let divRef = React.useRef();
+  let divRef2 = React.useRef();
+  let divRef3 = React.useRef();
+  let _ViewlSRef = React.useRef();
+  let ref5 = React.useRef();
+  let divRef4 = React.useRef();
+  let buttonRef = React.useRef();
+  let buttonRef2 = React.useRef();
+  useClickOutside(divRef, () =>
+    charactersByMessageLimitsResult.setFlag3(false),
+  );
+  useClickOutside(divRef2, (event) => {
+    buttonRef2.current?.contains(event.target) ||
+      charactersByMessageLimitsResult.setFlag4(false);
+  });
+  useClickOutside(divRef4, (event) => {
+    buttonRef.current?.contains(event.target) ||
+      charactersByMessageLimitsResult.setFlag6(false);
+  });
+  const { callback10, callback11, callback12, callback13, callback14 } =
+    useChatComposerPart3({
+      callback3: fallbackCharacterResult.callback3,
+      callback4: fallbackCharacterResult.callback4,
+      divRef3,
+      isNewChat,
+      setModelParameters,
+      setState9,
+      setStreaming3,
+      setSystemMessage2,
+    });
+  const isDragActiveResult = useChatComposerIsDragActive({
+    ...charactersByMessageLimitsResult,
+    callback14,
+    canUseTemporaryChats,
+    chatFeatures,
+    closePanel: closePanelResult.closePanel,
+    ...fallbackCharacterResult,
+    messages,
+    persisted,
+    setIsTemporaryChat,
+  });
   return {
+    _ViewlSRef,
     allPlugins,
     artifactVersions,
     artifactsGroupsMap,
     attachmentRegistry,
+    buttonRef,
+    buttonRef2,
     callback,
+    callback10,
+    callback11,
+    callback12,
+    callback13,
     callback8,
     canUseTemporaryChats,
     character,
@@ -269,6 +326,10 @@ export function useChatComposerSelectArtifact({
     content,
     contentWidth3,
     deltaMessage,
+    divRef,
+    divRef2,
+    divRef3,
+    divRef4,
     enableBackgroundMode,
     enableFloatingToolbar2,
     enableKB,
@@ -288,6 +349,7 @@ export function useChatComposerSelectArtifact({
     inputQueue,
     int,
     isChatFeatureEnabledResult,
+    isDragActiveResult,
     isMissing3,
     isNewChat,
     isOpen4,
@@ -309,6 +371,7 @@ export function useChatComposerSelectArtifact({
     queueDelaySeconds,
     ref,
     ref4,
+    ref5,
     renderShortcut,
     response,
     results,

@@ -117,9 +117,9 @@ export function OrgLoginPanel({
                         {value3}
                       </Text>
                     </Stack>
-                    <div className={joinClassNames(FIELD_LABEL_CLASS, "mb-2")}>
+                    <Stack mb="2" className={joinClassNames(FIELD_LABEL_CLASS)}>
                       <Trans id="qF0AL2" />
-                    </div>
+                    </Stack>
                     <StyledTextInput
                       data-element-id="org-login-code-input"
                       ref={J10}
@@ -129,7 +129,7 @@ export function OrgLoginPanel({
                       value={value5}
                       onChange={(event) => callback(event.target.value)}
                       onKeyDown={(event) => {
-                        if ("Enter" === event.key) {
+                        if (event.key === "Enter") {
                           event.preventDefault();
                           er2();
                         }
@@ -156,16 +156,17 @@ export function OrgLoginPanel({
                     </div>
                   )}
                   {value7 ? (
-                    <div
+                    <Stack
                       role="alert"
-                      className={joinClassNames(
-                        ERROR_NOTICE_CLASS,
-                        "my-3 flex items-center gap-2",
-                      )}
+                      layout="row"
+                      align="center"
+                      gap="2"
+                      my="3"
+                      className={joinClassNames(ERROR_NOTICE_CLASS)}
                     >
                       <WarningTriangleIcon className="h-4 w-4 shrink-0" />
                       {value7}
-                    </div>
+                    </Stack>
                   ) : null}
                   <Stack mt="4" layout="row" align="center" gap="2">
                     <ThemedButton
@@ -192,22 +193,23 @@ export function OrgLoginPanel({
               ) : (
                 <div>
                   {value6 ? (
-                    <div
-                      className={joinClassNames(
-                        WARNING_NOTICE_CLASS,
-                        "my-2 flex items-start gap-2",
-                      )}
+                    <Stack
+                      layout="row"
+                      align="start"
+                      gap="2"
+                      my="2"
+                      className={joinClassNames(WARNING_NOTICE_CLASS)}
                     >
                       <ExclamationIcon className="mt-0.5 h-4 w-4 shrink-0" />
                       <span>
                         <Trans id="UQfGo_" />
                       </span>
-                    </div>
+                    </Stack>
                   ) : null}
                   <Stack my="4">
-                    <div className={joinClassNames(FIELD_LABEL_CLASS, "mb-2")}>
+                    <Stack mb="2" className={joinClassNames(FIELD_LABEL_CLASS)}>
                       <Trans id="C3nD_1" />
-                    </div>
+                    </Stack>
                     <StyledTextInput
                       data-element-id="org-login-email-input"
                       type="email"
@@ -223,7 +225,7 @@ export function OrgLoginPanel({
                         cancelQueuedSend();
                       }}
                       onKeyDown={(event) => {
-                        if ("Enter" === event.key) {
+                        if (event.key === "Enter") {
                           event.preventDefault();
                           ep2();
                         }
@@ -241,12 +243,13 @@ export function OrgLoginPanel({
                     </Stack>
                   ) : null}
                   {value8 ? (
-                    <div
+                    <Stack
                       role="alert"
-                      className={joinClassNames(
-                        WARNING_NOTICE_CLASS,
-                        "my-3 flex items-start gap-2",
-                      )}
+                      layout="row"
+                      align="start"
+                      gap="2"
+                      my="3"
+                      className={joinClassNames(WARNING_NOTICE_CLASS)}
                     >
                       <Account_WidthHeightView8 className="mt-0.5 h-4 w-4 shrink-0" />
                       <Stack minZero grow>
@@ -285,19 +288,20 @@ export function OrgLoginPanel({
                           </ReactJsxRuntime.Fragment>
                         )}
                       </Stack>
-                    </div>
+                    </Stack>
                   ) : null}
                   {ev2 ? (
-                    <div
+                    <Stack
                       role="alert"
-                      className={joinClassNames(
-                        ERROR_NOTICE_CLASS,
-                        "my-3 flex items-center gap-2",
-                      )}
+                      layout="row"
+                      align="center"
+                      gap="2"
+                      my="3"
+                      className={joinClassNames(ERROR_NOTICE_CLASS)}
                     >
                       <WarningTriangleIcon className="h-4 w-4 shrink-0" />
                       {ev2}
-                    </div>
+                    </Stack>
                   ) : null}
                   <Stack mt="4">
                     <ThemedButton
@@ -429,9 +433,11 @@ export function OrgLoginPanel({
         )
       ) : null}
       {ed2 ? (
-        <div
+        <Stack
           data-element-id="org-login-owner-email-link-container"
-          className={joinClassNames(MUTED_TEXT_CLASS, "mt-6 text-center")}
+          textAlign="center"
+          mt="6"
+          className={joinClassNames(MUTED_TEXT_CLASS)}
         >
           <button
             type="button"
@@ -444,16 +450,20 @@ export function OrgLoginPanel({
           >
             <Trans id="IqAWxf" />
           </button>
-        </div>
+        </Stack>
       ) : null}
       {hostConfig.allowSSOLogin ||
       value9 ||
       hostConfig.allowLoginWithEmail ||
       hostConfig.allowGoogleLogin ||
       hostConfig.oauthConnections?.length ? null : (
-        <div className={joinClassNames(ERROR_NOTICE_CLASS, "mt-4 text-center")}>
+        <Stack
+          textAlign="center"
+          mt="4"
+          className={joinClassNames(ERROR_NOTICE_CLASS)}
+        >
           <Trans id="_6BsWs" />
-        </div>
+        </Stack>
       )}
     </Stack>
   );

@@ -3,6 +3,7 @@ import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { JoinClassNames } from "../ui/JoinClassNames.jsx";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import { Trans } from "@lingui/react";
+import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export function SplitButtonMenuButtonView({
@@ -14,7 +15,7 @@ export function SplitButtonMenuButtonView({
   "data-element-id": value,
 }) {
   return (
-    <div className={JoinClassNames("inline-flex items-center", className)}>
+    <Stack layout="inline" align="center" className={JoinClassNames(className)}>
       <ThemedButton
         data-element-id={value}
         onClick={onClick}
@@ -45,15 +46,14 @@ export function SplitButtonMenuButtonView({
                   type="button"
                   data-element-id="split-button-menu-item"
                   data-element-key={id}
-                  fullWidth
+                  variant="menu"
                   rounded="lg"
-                  className="text-slate-900"
-                  padding="slim"
-                  scale="base"
                   layout="rowStart"
                   gap="2"
+                  fullWidth
+                  scale="base"
+                  padding="slim"
                   wrap="nowrap"
-                  extraClassName="hover:bg-slate-900/20 active:bg-slate-900/25 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25"
                   onClick={onClick2}
                   disabled={disabled}
                 >
@@ -65,6 +65,6 @@ export function SplitButtonMenuButtonView({
           )}
         </MenuItems>
       </Menu>
-    </div>
+    </Stack>
   );
 }

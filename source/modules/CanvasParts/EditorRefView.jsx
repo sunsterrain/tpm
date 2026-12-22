@@ -8,25 +8,25 @@ import * as React from "react";
 import * as ReactDom from "react-dom";
 export const EditorRefView = ({ editorRef, children }) => {
   let [lexicalComposerContext] = useLexicalComposerContext(),
-    [state, setState] = React.useState(!1),
+    [flag, setFlag] = React.useState(false),
     divRef = React.useRef(null),
     handleSelectionchange = React.useCallback(() => {
       lexicalComposerContext.getEditorState().read(() => {
-        setState(!1);
+        setFlag(false);
         if (lexicalComposerContext.isComposing()) return;
         let node = $getSelection(),
           value = window.getSelection(),
           element = lexicalComposerContext.getRootElement();
         if (
-          null !== value &&
+          value !== null &&
           (!$isRangeSelection(node) ||
-            null === element ||
+            element === null ||
             !element.contains(value.anchorNode))
         )
-          return void setState(!1);
+          return void setFlag(false);
         if (!$isRangeSelection(node)) return;
         let replaced = node.getTextContent().replace(/\n/g, "");
-        node.isCollapsed() || "" === replaced || setState(!0);
+        node.isCollapsed() || replaced === "" || setFlag(true);
       });
     }, [lexicalComposerContext]),
     callback = React.useCallback(() => {
@@ -37,7 +37,7 @@ export const EditorRefView = ({ editorRef, children }) => {
             rect = editorRef.current.getBoundingClientRect(),
             rect2 = divRef.current.getBoundingClientRect(),
             value2 = window.getSelection();
-          if (!value2 || 0 === value2.rangeCount) return;
+          if (!value2 || value2.rangeCount === 0) return;
           let list = value2.getRangeAt(0).getClientRects();
           if (!list.length) return;
           let listEntry = value ? list[0] : list[list.length - 1];
@@ -67,26 +67,26 @@ export const EditorRefView = ({ editorRef, children }) => {
           handleSelectionchange();
         }),
         lexicalComposerContext.registerRootListener(() => {
-          null === lexicalComposerContext.getRootElement() && setState(!1);
+          lexicalComposerContext.getRootElement() === null && setFlag(false);
         }),
       ),
     [lexicalComposerContext, handleSelectionchange],
   ),
   React.useEffect(() => {
-    if (state) {
+    if (flag) {
       callback();
       return lexicalComposerContext.registerUpdateListener(() => {
         callback();
       });
     }
-  }, [lexicalComposerContext, state, callback]),
+  }, [lexicalComposerContext, flag, callback]),
   React.useEffect(() => {
-    if (!divRef?.current || !state) return;
+    if (!divRef?.current || !flag) return;
     let handleMousemove = (event) => {
         if (
           divRef?.current &&
-          (1 === event.buttons || 3 === event.buttons) &&
-          "none" !== divRef.current.style.pointerEvents
+          (event.buttons === 1 || event.buttons === 3) &&
+          divRef.current.style.pointerEvents !== "none"
         ) {
           let clientX = event.clientX,
             clientY = event.clientY,
@@ -97,7 +97,7 @@ export const EditorRefView = ({ editorRef, children }) => {
       },
       handleMouseup = () => {
         divRef?.current &&
-          "auto" !== divRef.current.style.pointerEvents &&
+          divRef.current.style.pointerEvents !== "auto" &&
           (divRef.current.style.pointerEvents = "auto");
       };
     document.addEventListener("mousemove", handleMousemove);
@@ -106,8 +106,8 @@ export const EditorRefView = ({ editorRef, children }) => {
       document.removeEventListener("mousemove", handleMousemove);
       document.removeEventListener("mouseup", handleMouseup);
     };
-  }, [state]),
-  state && editorRef.current)
+  }, [flag]),
+  flag && editorRef.current)
     ? (0, ReactDom.createPortal)(
         <div ref={divRef} className="absolute z-10 top-0 start-0">
           {children}

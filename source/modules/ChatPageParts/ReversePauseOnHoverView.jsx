@@ -1,10 +1,10 @@
 import * as Classnames from "classnames";
 export function ReversePauseOnHoverView({
   className,
-  reverse = !1,
-  pauseOnHover = !1,
+  reverse = false,
+  pauseOnHover = false,
   children,
-  vertical = !1,
+  vertical = false,
   repeat = 4,
   ...rest
 }) {

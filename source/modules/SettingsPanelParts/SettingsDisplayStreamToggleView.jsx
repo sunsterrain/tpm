@@ -12,7 +12,7 @@ import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { IndentedColumn } from "../components/common/IndentedColumn.jsx";
 import { BodyText } from "../components/common/BodyText.jsx";
-import { FilledSelect } from "../components/common/FilledSelect.jsx";
+import { Field } from "../components/ui/Field.jsx";
 export function SettingsDisplayStreamToggleView() {
   let [streaming, setStreaming] = useStreaming(true),
     [enhancedRendering, setEnhancedRendering] = useEnhancedRendering(true),
@@ -80,11 +80,14 @@ export function SettingsDisplayStreamToggleView() {
             <BodyText>
               <Trans id="50-Rqx" />
             </BodyText>
-            <input
+            <Field
               data-element-id="settings-display-messages-to-load-input"
               type="number"
               min={1}
-              className="h-10 sm:text-sm disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 px-3 focus:ring-blue-600 focus:ring-2 grow w-full border-none rounded-lg"
+              variant="insetSelect"
+              scale="selectTall"
+              rounded="lg"
+              layout="plain"
               value={customNumberMessagesToLoad}
               onChange={(event) => {
                 setCustomNumberMessagesToLoad(event.target.value);
@@ -113,8 +116,13 @@ export function SettingsDisplayStreamToggleView() {
             <BodyText>
               <Trans id="aVHK3q" />
             </BodyText>
-            <FilledSelect
+            <Field
+              as="select"
               data-element-id="settings-display-floating-toolbar-position-select"
+              variant="insetSelect"
+              scale="selectTall"
+              rounded="lg"
+              layout="plain"
               value={floatingToolbarPosition}
               onChange={(event) => {
                 setFloatingToolbarPosition(event.target.value);
@@ -126,7 +134,7 @@ export function SettingsDisplayStreamToggleView() {
               <option value="bottom">
                 <Trans id="zsiX7I" />
               </option>
-            </FilledSelect>
+            </Field>
           </IndentedColumn>
         ) : null}
       </Stack>

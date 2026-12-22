@@ -13,7 +13,8 @@ import JsCookieJsCookie from "js-cookie";
 import * as LodashSnakeCase from "lodash/snakeCase";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { PrimaryButton } from "../components/common/PrimaryButton.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function ShareAgent({
   character,
   onOpenManageSharedLinks,
@@ -116,12 +117,13 @@ export function ShareAgent({
       ) : (
         <div>
           <Stack my="4">
-            <Stack
-              layout="grid"
-              columns="1"
+            <ResponsiveGrid
+              columns={{
+                base: 1,
+                sm: "[auto,1fr]",
+              }}
+              gap={4}
               align="center"
-              gap="4"
-              className="sm:grid-cols-[auto,1fr]"
             >
               <Stack
                 layout="row"
@@ -129,16 +131,24 @@ export function ShareAgent({
                 justify="start"
                 className="sm:justify-end"
               >
-                <PrimaryButton
+                <Button
                   data-element-id="agents-share-cloud-button"
                   disabled={isDisabled || isMissing}
                   onClick={handleClick}
+                  variant="primary"
+                  rounded="md"
+                  weight="medium"
+                  layout="inlineRow"
+                  gap="space1"
+                  focusRing
+                  scale="sm"
+                  padding="md"
                 >
                   <CloudIcon className="h-5 w-5" />
                   <span>
                     <Trans id="WNypG5" />
                   </span>
-                </PrimaryButton>
+                </Button>
               </Stack>
               <div>
                 <Trans id="HlMu3W" />
@@ -149,7 +159,7 @@ export function ShareAgent({
                 justify="start"
                 className="sm:justify-end"
               >
-                <PrimaryButton
+                <Button
                   data-element-id="agents-share-download-json-button"
                   disabled={isDisabled}
                   onClick={() =>
@@ -183,17 +193,25 @@ export function ShareAgent({
                       element.click();
                     })()
                   }
+                  variant="primary"
+                  rounded="md"
+                  weight="medium"
+                  layout="inlineRow"
+                  gap="space1"
+                  focusRing
+                  scale="sm"
+                  padding="md"
                 >
                   <JsonFileIcon className="h-5 w-5" />
                   <span>
                     <Trans id="B2Zb_F" />
                   </span>
-                </PrimaryButton>
+                </Button>
               </Stack>
               <div>
                 <Trans id="A-GBJc" />
               </div>
-            </Stack>
+            </ResponsiveGrid>
           </Stack>
         </div>
       )}

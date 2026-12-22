@@ -13,10 +13,10 @@ export function ModelSettingsPresetNameInputView({
   onSave,
   onRename,
 }) {
-  let [state, setState] = React.useState(!1),
+  let [flag, setFlag] = React.useState(false),
     [value, setValue] = React.useState(""),
     handleBlur = () => {
-      setState(!1);
+      setFlag(false);
       setValue("");
     };
   return existingPreset ? (
@@ -27,10 +27,10 @@ export function ModelSettingsPresetNameInputView({
       textSize="sm"
       className="text-slate-600 dark:text-slate-400"
     >
-      {state ? (
+      {flag ? (
         <input
           data-element-id="model-settings-preset-name-input"
-          autoFocus={!0}
+          autoFocus={true}
           className="bg-transparent border-0 rounded-md px-2 py-1 text-sm text-slate-900 dark:text-white w-full max-w-[220px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[--main-dark-popup-color]"
           value={value}
           onChange={(event) => {
@@ -39,14 +39,14 @@ export function ModelSettingsPresetNameInputView({
           onBlur={handleBlur}
           onKeyDown={(event) => {
             event.stopPropagation();
-            if ("Enter" === event.key) {
+            if (event.key === "Enter") {
               let value2;
               (value2 = value.trim()) && onRename?.(value2);
               handleBlur();
               event.preventDefault();
               event.stopPropagation();
             }
-            if ("Escape" === event.key) {
+            if (event.key === "Escape") {
               handleBlur();
               event.preventDefault();
               event.stopPropagation();
@@ -66,7 +66,7 @@ export function ModelSettingsPresetNameInputView({
             })}
             onClick={() => {
               if (existingPreset) {
-                setState(!0);
+                setFlag(true);
                 setValue(existingPreset.name || "");
               }
             }}
@@ -82,10 +82,11 @@ export function ModelSettingsPresetNameInputView({
   ) : (
     <Button
       data-element-id="model-settings-preset-save-button"
-      scale="sm"
-      className="text-blue-600 dark:text-blue-400 hover:underline focus-visible:outline-blue-600"
+      variant="linkSoft"
       layout="inlineRow"
       gap="1"
+      scale="sm"
+      className="focus-visible:outline-blue-600"
       onClick={onSave}
     >
       <PlusIcon className="w-4 h-4" />

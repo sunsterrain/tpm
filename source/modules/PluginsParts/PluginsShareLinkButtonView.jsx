@@ -11,7 +11,8 @@ import JsCookieJsCookie from "js-cookie";
 import { PluginsShareJsonCopyButtonView } from "./PluginsShareJsonCopyButtonView.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { PrimaryButton } from "../components/common/PrimaryButton.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function PluginsShareLinkButtonView({
   plugin,
   onOpenManageSharedLinks,
@@ -102,38 +103,54 @@ export function PluginsShareLinkButtonView({
             </Stack>
           )}
           <Stack my="4">
-            <Stack layout="grid" columns="2" align="center" gap="4">
+            <ResponsiveGrid columns={2} gap={4} align="center">
               <Stack layout="row" align="center" justify="end">
-                <PrimaryButton
+                <Button
                   data-element-id="plugins-share-link-button"
                   disabled={flag || isMissing}
                   onClick={handleClick}
+                  variant="primary"
+                  rounded="md"
+                  weight="medium"
+                  layout="inlineRow"
+                  gap="space1"
+                  focusRing
+                  scale="sm"
+                  padding="md"
                 >
                   <CloudIcon className="h-5 w-5" />
                   <span>
                     <Trans id="WNypG5" />
                   </span>
-                </PrimaryButton>
+                </Button>
               </Stack>
               <div>
                 <Trans id="xGQeda" />
               </div>
               <Stack layout="row" align="center" justify="end">
-                <PrimaryButton
+                <Button
                   data-element-id="plugins-share-json-button"
                   disabled={flag || isMissing}
                   onClick={() => setFlag2(true)}
+                  variant="primary"
+                  rounded="md"
+                  weight="medium"
+                  layout="inlineRow"
+                  gap="space1"
+                  focusRing
+                  scale="sm"
+                  padding="md"
                 >
                   <JsonFileIcon className="h-5 w-5" />
                   <span>
                     <Trans id="B2Zb_F" />
                   </span>
-                </PrimaryButton>
+                </Button>
               </Stack>
               <div>
                 <Trans id="nntTLt" />
               </div>
-            </Stack>
+            </ResponsiveGrid>
           </Stack>
         </div>
       )}

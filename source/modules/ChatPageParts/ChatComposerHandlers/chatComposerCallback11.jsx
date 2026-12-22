@@ -21,7 +21,7 @@ export function chatComposerCallback11(
               let sliced = (response2.messages || []).slice(0, index + 1);
               for (
                 ;
-                sliced.length > 0 && "user" !== sliced[sliced.length - 1].role;
+                sliced.length > 0 && sliced[sliced.length - 1].role !== "user";
 
               )
                 sliced.pop();
@@ -42,7 +42,7 @@ export function chatComposerCallback11(
         .find((item) => item.uuid === messageUUID)
         ?.responses.find((item) => item.id === responseID)?.messages || [],
     items =
-      found.combined && !messages2.some((item) => "user" === item.role)
+      found.combined && !messages2.some((item) => item.role === "user")
         ? handleMessagesMessageUUID({
             messages: mapped,
             messageUUID,

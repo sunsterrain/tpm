@@ -1,8 +1,3 @@
 import catalogData from "../catalogs/MarketingAgents.json";
-const options = {
-  exports: {},
-};
-const exports = options.exports;
-options.exports = catalogData;
-const MarketingAgents = options.exports;
+const MarketingAgents = catalogData;
 export { MarketingAgents as default };

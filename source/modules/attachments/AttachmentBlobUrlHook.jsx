@@ -64,12 +64,12 @@ function useAttachmentBlobUrl(value) {
         setState(value.metadata.memoryBlobURL);
         setFlag2(true);
       } else {
-        if ("tm_text_file" === value.type && "string" == typeof value.text)
+        if (value.type === "tm_text_file" && typeof value.text == "string")
           return new Blob([value.text], {
             type: value.metadata?.type || "text/plain",
           });
         value.metadata?.base64 ||
-          "string" == typeof value.text ||
+          typeof value.text == "string" ||
           setFlag("No valid blob source found for this attachment.");
         setFlag2(true);
       }
@@ -115,7 +115,7 @@ function AttachmentBlobUrlHook({
           <WarningTriangleIcon className="w-5 h-5 text-red-500" />
         </div>
         <Stack layout="column">
-          <div className="flex items-start flex-col max-w-[300px]">
+          <Stack layout="column" align="start" className="max-w-[300px]">
             <div className="dark:text-white text-slate-900 text-sm font-medium leading-5 truncate">
               {attachment.metadata?.name ? (
                 <span>{attachment.metadata?.name}</span>
@@ -128,7 +128,7 @@ function AttachmentBlobUrlHook({
             <div className="dark:text-white text-slate-900 text-xs leading-tight">
               <Trans id="_p3htb" />
             </div>
-          </div>
+          </Stack>
         </Stack>
       </div>
     </div>

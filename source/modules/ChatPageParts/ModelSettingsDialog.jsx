@@ -15,11 +15,13 @@ import { InstalledModelsHook } from "../providers/InstalledModelsHook.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import { Stack } from "../components/ui/Stack.jsx";
+import { ContainerBox } from "../components/ui/ContainerBox.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 import { YellowNoticeColumn } from "../components/common/YellowNoticeColumn.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
-import { UnderlineButtonXs } from "../components/common/UnderlineButtonXs.jsx";
+import { Button } from "../components/ui/Button.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
 export function ModelSettingsDialog({
   open,
@@ -52,7 +54,7 @@ export function ModelSettingsDialog({
       chatRuntimeContext.serverHostConfig?.chatFeatures,
     );
   React.useEffect(() => {
-    if (void 0 !== model2) {
+    if (model2 !== undefined) {
       setModel2(model2);
       setValue(systemMessage);
       setModelParameters2(modelParameters);
@@ -74,8 +76,14 @@ export function ModelSettingsDialog({
       setOpen={setOpen}
       showCloseButton={false}
     >
-      <Stack container fullWidth>
-        <Stack layout="grid" columns="1" columnsAt1000="2" gap="6">
+      <ContainerBox fullWidth>
+        <ResponsiveGrid
+          columns={{
+            base: 1,
+            "@1000": 2,
+          }}
+          gap={6}
+        >
           {showHeader ? (
             <div>
               <Text
@@ -148,12 +156,14 @@ export function ModelSettingsDialog({
                 <Stack layout="row" align="center" justify="between">
                   <div className="block text-sm font-medium leading-6">
                     <Trans id="MfdckZ" />{" "}
-                    <UnderlineButtonXs
+                    <Button
                       data-element-id="model-settings-system-instruction-reset-button"
                       onClick={() => setValue(defaultSystemPrompt)}
+                      variant="link"
+                      scale="xs"
                     >
                       (<Trans id="L-rMC9" />)
-                    </UnderlineButtonXs>
+                    </Button>
                   </div>
                   <TextLink
                     data-element-id="model-settings-system-instruction-help-link"
@@ -181,7 +191,7 @@ export function ModelSettingsDialog({
                   onChange={(event) => setValue(event.target.value)}
                   onKeyDown={(event) => {
                     if (
-                      "Enter" === event.key &&
+                      event.key === "Enter" &&
                       (event.metaKey || event.ctrlKey)
                     ) {
                       callback2();
@@ -204,13 +214,15 @@ export function ModelSettingsDialog({
             />
             {isChatFeatureEnabledResult ? (
               <div>
-                <button
+                <Button
                   data-element-id="model-settings-advanced-toggle-button"
                   onClick={() => setFlag((previousFlag) => !previousFlag)}
-                  className="text-blue-500 font-semibold cursor-pointer hover:underline"
+                  variant="link"
+                  weight="semibold"
+                  cursor="pointer"
                 >
                   {flag ? "⏷" : "⏵"} <Trans id="mGLgVd" />
-                </button>
+                </Button>
                 {flag ? (
                   <Stack mt="2">
                     <ModelParametersEditor
@@ -242,20 +254,30 @@ export function ModelSettingsDialog({
             justify="center"
             gap="2"
           >
-            <button
+            <Button
               data-element-id="save-model-settings-button"
               onClick={() => {
                 callback2();
                 setOpen(false);
               }}
-              className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors whitespace-nowrap space-x-1"
+              variant="primary"
+              rounded="md"
+              weight="medium"
+              layout="inlineRow"
+              gap="space1"
+              focusRing
+              transition="colors"
+              scale="sm"
+              padding="md"
+              wrap="nowrap"
+              disabledCursor
             >
               <CheckIcon className="w-4 h-4" />
               <span>
                 <Trans id="5zTU9p" />
               </span>
-            </button>
-            <button
+            </Button>
+            <Button
               data-element-id="model-settings-cancel-button"
               onClick={() => {
                 setModel2(model2);
@@ -264,13 +286,24 @@ export function ModelSettingsDialog({
                 setEnabled(streaming);
                 setOpen(false);
               }}
-              className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors whitespace-nowrap space-x-1 dark:text-gray-200"
+              rounded="md"
+              weight="medium"
+              layout="inlineRow"
+              gap="space1"
+              focusRing
+              transition="colors"
+              scale="sm"
+              padding="md"
+              wrap="nowrap"
+              border
+              disabledCursor
+              className="border-transparent text-gray-800 focus:ring-blue-500 disabled:bg-gray-400 dark:text-gray-200"
             >
               <Trans id="dEgA5A" />
-            </button>
+            </Button>
           </Stack>
-        </Stack>
-      </Stack>
+        </ResponsiveGrid>
+      </ContainerBox>
     </AppDialog>
   );
 }

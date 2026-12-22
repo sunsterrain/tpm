@@ -128,7 +128,7 @@ export const buildSyncChangeSet = async ({
     number += filtered.length + list.length;
   }
   for (let item of ((result.userSettings = {}),
-  e3.filter((item2) => "apiKeys" !== item2 || !skipAPIKeys)))
+  e3.filter((item2) => item2 !== "apiKeys" || !skipAPIKeys)))
     if (settingsEnabledMap[item])
       for (let item2 of Object.keys(userSettings).filter(
         (item3) => userSettings[item3].section === item,
@@ -153,7 +153,7 @@ export const buildSyncChangeSet = async ({
             throw Error(`Setting ${item2} does not have storage key defined.`);
       }
   result.changesCount = number;
-  if (!(0 !== number || window.__INTEGRITY_CHECKED_FOR_THIS_SESSION)) {
+  if (!(number !== 0 || window.__INTEGRITY_CHECKED_FOR_THIS_SESSION)) {
     window.__INTEGRITY_CHECKED_FOR_THIS_SESSION = true;
     result.integrityChecksum = toolbox.getChecksum();
   }

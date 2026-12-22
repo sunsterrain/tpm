@@ -194,7 +194,7 @@ export function OrganizationLogin({
             });
           if (response.status >= 400) {
             let data = await response.json();
-            if ("org_unverified" === data.error) {
+            if (data.error === "org_unverified") {
               setState3({
                 maskedAdminEmail: data.maskedAdminEmail,
                 verificationEmailSent: false,

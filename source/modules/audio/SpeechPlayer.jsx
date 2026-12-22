@@ -53,6 +53,7 @@ let useOpenAISpeechSpeed = LocalState("useOpenAISpeechSpeed");
 import { OpenAISpeechPlayer } from "./SpeechPlayerParts/OpenAISpeechPlayer.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { RedBlock } from "../components/common/RedBlock.jsx";
+import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
 let useSpeechSource = LocalState("useSpeechSource");
 let useElevenAPIKey2 = LocalState("useElevenAPIKey");
@@ -71,7 +72,7 @@ let SpeechPlayer = React.forwardRef(function (
     content2 = React.useMemo(
       () =>
         ((text) => {
-          if ("string" != typeof text) return text;
+          if (typeof text != "string") return text;
           let replaced = text.replace(/^#+\s(.*)/gm, "$1");
           return (replaced = (replaced = (replaced = (replaced = (replaced =
             (replaced = (replaced = (replaced = replaced.replace(
@@ -105,7 +106,7 @@ let SpeechPlayer = React.forwardRef(function (
     speechSource2 = speechSettings?.speechSource ?? speechSource;
   MountEffectHook(() => {
     playOnMount && !flag && handleClick();
-    "browser" === speechSource2 &&
+    speechSource2 === "browser" &&
       window.speechSynthesis &&
       window.speechSynthesis.getVoices();
   });
@@ -130,12 +131,12 @@ let SpeechPlayer = React.forwardRef(function (
       setState(null);
       if (!chatRuntimeContext.userCanUse("textToSpeech"))
         return void setState(<FeatureUpgradeNotice name="Text-to-Speech" />);
-      if (!speechSource2 || "disabled" === speechSource2) {
+      if (!speechSource2 || speechSource2 === "disabled") {
         onSettingClick && onSettingClick();
         return;
       }
-      "browser" !== speechSource2 || window.speechSynthesis
-        ? "elevenlabs" !== speechSource2 ||
+      speechSource2 !== "browser" || window.speechSynthesis
+        ? speechSource2 !== "elevenlabs" ||
           elevenAPIKey2 ||
           chatRuntimeContext.serverHostConfig?.hasElevenLabsAPIKey ||
           isOrgAdmin
@@ -179,7 +180,7 @@ let SpeechPlayer = React.forwardRef(function (
           </span>
         </button>
       )}
-      {"browser" === speechSource2 ? (
+      {speechSource2 === "browser" ? (
         flag ? (
           <SpeechPlayerPauseButtonView
             content={content2}
@@ -190,7 +191,7 @@ let SpeechPlayer = React.forwardRef(function (
             speechSettings={speechSettings}
           />
         ) : null
-      ) : "openai-text-to-speech" === speechSource2 ? (
+      ) : speechSource2 === "openai-text-to-speech" ? (
         flag ? (
           <OpenAISpeechPlayer
             content={content2}
@@ -215,16 +216,21 @@ let SpeechPlayer = React.forwardRef(function (
       ) : null}
       {state ? <RedBlock>{state}</RedBlock> : null}
       {onSettingClick ? (
-        <button
+        <Button
           data-element-id="audio-control-settings-button"
           onClick={onSettingClick}
-          className="dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 hover:bg-slate-900/20 active:bg-slate-900/25 focus-visible:outline-offset-4 focus-visible:outline-slate-500 text-slate-900 w-9 h-9 rounded-lg inline-flex group-hover:inline-flex items-center justify-center sm:hidden"
+          variant="menu"
+          slateOutline
+          rounded="lg"
+          layout="inlineCenter"
+          box="9"
+          className="focus-visible:outline-offset-4 group-hover:inline-flex sm:hidden"
         >
           <Text srOnly>
             <Trans id="Tz0i8g" />
           </Text>
           <SettingsGearIcon className="w-5 h-5" />
-        </button>
+        </Button>
       ) : null}
     </Stack>
   );

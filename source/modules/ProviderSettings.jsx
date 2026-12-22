@@ -222,7 +222,7 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
             !!providerSettingsByID &&
             item.settingDefinitions?.some?.(
               (settingDefinition) =>
-                "apiKey" === settingDefinition.name &&
+                settingDefinition.name === "apiKey" &&
                 !!providerSettingsByID?.[settingDefinition.name],
             )
           );
@@ -334,8 +334,7 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
                       0: (
                         <TextLink
                           data-element-id="api-keys-openai-billing-link"
-                          className="text-blue-500"
-                          variant="hoverUnderline"
+                          variant="link"
                           target="_blank"
                           rel="noopener noreferrer"
                           href="https://platform.openai.com/account/billing/overview"
@@ -353,8 +352,7 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
           <Stack textAlign="center">
             <TextLink
               data-element-id="api-keys-openrouter-guide-link"
-              className="text-blue-500"
-              variant="hoverUnderline"
+              variant="link"
               weight="semibold"
               target="_blank"
               rel="noreferrer"

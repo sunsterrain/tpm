@@ -5,7 +5,7 @@ import {
   ROUTE_THROUGH_TYPINGMIND_PATTERN,
 } from "../ProviderSettings.jsx";
 export function handleI18nText({ i18n, text }) {
-  if ("string" != typeof text) return text;
+  if (typeof text != "string") return text;
   let value = apiSettingTextMessages.get(text);
   if (value) return i18n._(value);
   let match = text.match(API_KEY_USED_FOR_PATTERN);

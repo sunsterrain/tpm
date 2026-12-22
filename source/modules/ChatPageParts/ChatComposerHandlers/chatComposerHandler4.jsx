@@ -9,7 +9,7 @@ export function chatComposerHandler4(
   } = (function ({ draft, prompt, selectionStart, selectionEnd }) {
     let text5 = draft || "",
       list = prompt || "",
-      matches10 = "/" === text5.trim();
+      matches10 = text5.trim() === "/";
     if (!text5.trim() || matches10)
       return {
         content: list,

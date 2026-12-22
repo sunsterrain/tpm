@@ -5,7 +5,7 @@ export async function createPresignedURLsForAgentTrainingFiles(value) {
   let items = [],
     items2 = [],
     items3 = [];
-  if ("org" === value.blobSource) {
+  if (value.blobSource === "org") {
     let callback = (value2) =>
         SYNCABLE_BLOCK_TYPES.includes(value2.type) &&
         value2.sync?.url &&

@@ -4,9 +4,9 @@ import { Highlight } from "../ChatPage.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { Stack } from "../components/ui/Stack.jsx";
-import { PillButton } from "../components/common/PillButton.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function ShareFineTuneCopyButtonView({ chatData }) {
-  let [state, setState] = React.useState(!1),
+  let [flag, setFlag] = React.useState(false),
     callback = () =>
       JSON.stringify({
         messages: chatData.messages.map((message) =>
@@ -24,25 +24,30 @@ export function ShareFineTuneCopyButtonView({ chatData }) {
         <Trans id="_hc_Aq" />
       </Stack>
       <Stack textAlign="center" spaceX="2">
-        <PillButton
+        <Button
           data-element-id="share-fine-tune-copy-button"
           onClick={() => {
             navigator.clipboard.writeText(callback());
-            setState(!0);
+            setFlag(true);
             setTimeout(() => {
-              setState(!1);
+              setFlag(false);
             }, 2e3);
           }}
+          variant="outline"
+          rounded="full"
+          weight="semibold"
+          scale="sm"
+          padding="tight"
         >
-          {state
+          {flag
             ? i18n._({
                 id: "PiH3UR",
               })
             : i18n._({
                 id: "EXTouI",
               })}
-        </PillButton>
-        <PillButton
+        </Button>
+        <Button
           data-element-id="share-fine-tune-download-button"
           onClick={() => {
             let element = window.document.createElement("a");
@@ -57,9 +62,14 @@ export function ShareFineTuneCopyButtonView({ chatData }) {
             );
             element.click();
           }}
+          variant="outline"
+          rounded="full"
+          weight="semibold"
+          scale="sm"
+          padding="tight"
         >
           <Trans id="egdeNe" />
-        </PillButton>
+        </Button>
       </Stack>
       <Highlight.U language="json">{callback()}</Highlight.U>
     </div>

@@ -122,7 +122,7 @@ export function useChatComposerHandleModelsSelected({
         setSelectedMultimodelIDs(filtered);
         callback16(filtered[0]);
         isMissing &&
-          setDefaultModel(1 === filtered.length ? filtered[0] : filtered);
+          setDefaultModel(filtered.length === 1 ? filtered[0] : filtered);
         setTimeout(() => {
           callback17();
         }, 400);

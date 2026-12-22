@@ -10,6 +10,7 @@ import { filesToAttachments } from "./AttachmentContentBuilders.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { useFileUploader } from "../ModelResponse.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
+import { Button } from "../components/ui/Button.jsx";
 import { HiddenInput } from "../components/common/HiddenInput.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 let TrainingDataFileUploader = React.memo(function ({
@@ -65,7 +66,7 @@ let TrainingDataFileUploader = React.memo(function ({
                   ...item,
                   metadata: {
                     ...item.metadata,
-                    localBlobID: void 0,
+                    localBlobID: undefined,
                     memoryBlobURL: value,
                   },
                 }
@@ -85,7 +86,7 @@ let TrainingDataFileUploader = React.memo(function ({
                 ...item,
                 metadata: {
                   ...item.metadata,
-                  localBlobID: void 0,
+                  localBlobID: undefined,
                 },
                 blobID,
                 sync: {
@@ -123,11 +124,18 @@ let TrainingDataFileUploader = React.memo(function ({
     };
   return (
     <ReactJsxRuntime.Fragment>
-      <button
+      <Button
         data-element-id="admin-training-data-add-files-button"
         disabled={disabled || isDisabled}
+        rounded="md"
+        weight="semibold"
+        layout="inlineCenter"
+        gap="1"
+        transition="all"
+        noShrink
+        disabledCursor
         className={joinClassNames(
-          "rounded-md py-1 px-1 inline-flex items-center justify-center transition-all gap-1 shrink-0 text-blue-500 hover:text-blue-600 font-semibold disabled:text-gray-500 disabled:cursor-default",
+          "py-1 px-1 text-blue-500 hover:text-blue-600 disabled:text-gray-500",
           isDisabled ? "cursor-default" : "cursor-pointer",
         )}
         onClick={() => inputRef.current?.click()}
@@ -140,7 +148,7 @@ let TrainingDataFileUploader = React.memo(function ({
         <span>
           <Trans id="Vhdpu5" />
         </span>
-      </button>
+      </Button>
       <HiddenInput
         data-element-id="admin-training-data-file-input"
         ref={inputRef}

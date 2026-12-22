@@ -1,8 +1,14 @@
+import { Button } from "../ui/Button.jsx";
 export function ProviderSettingsProviderSelectButton(props) {
   return (
-    <button
+    <Button
       data-element-id="provider-settings-provider-select-button"
-      className="p-2 flex flex-1 items-center gap-2 whitespace-nowrap outline-none"
+      layout="row"
+      gap="2"
+      padding="iconMd"
+      wrap="nowrap"
+      grow
+      className="outline-none"
       {...props}
     />
   );

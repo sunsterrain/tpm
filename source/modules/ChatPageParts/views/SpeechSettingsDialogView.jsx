@@ -6,7 +6,7 @@ import { SpacedRule } from "../../components/common/SpacedRule.jsx";
 import { SpeechVolumeSettings } from "../../audio/SpeechVolumeSettings.jsx";
 import { isChatFeatureEnabled } from "../../ChatUtilities.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { PrimaryButtonLarge } from "../../components/common/PrimaryButtonLarge.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 export function SpeechSettingsDialogView({ open, setOpen }) {
   let chatRuntimeContext = useChatRuntimeContext();
   return (
@@ -39,15 +39,23 @@ export function SpeechSettingsDialogView({ open, setOpen }) {
         }
       />
       <Stack textAlign="center" mt="4">
-        <PrimaryButtonLarge
+        <Button
           data-element-id="speech-settings-done-button"
           onClick={() => setOpen(false)}
           type="submit"
+          variant="primary"
+          rounded="md"
+          weight="medium"
+          layout="inlineRow"
+          gap="2"
+          focusRing
+          scale="base"
+          padding="md"
         >
           <span>
             <Trans id="DPfwMq" />
           </span>
-        </PrimaryButtonLarge>
+        </Button>
       </Stack>
     </AppDialog>
   );

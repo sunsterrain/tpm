@@ -8,9 +8,9 @@ export async function extractFunctionsFromPlugin({ plugin, contextVariables }) {
     await Promise.all(
       getPluginFunctions(plugin).map(async (item) => {
         if (
-          "http" === item.implementationType ||
-          "javascript" === item.implementationType ||
-          "tm_internal" === item.implementationType ||
+          item.implementationType === "http" ||
+          item.implementationType === "javascript" ||
+          item.implementationType === "tm_internal" ||
           !item.implementationType
         ) {
           if (!item.openaiSpec)
@@ -20,7 +20,7 @@ export async function extractFunctionsFromPlugin({ plugin, contextVariables }) {
             extractedOpenaiSpecs: [item.openaiSpec],
           };
         }
-        if ("mcp_http" === item.implementationType) {
+        if (item.implementationType === "mcp_http") {
           let items;
           if (!this.getMCPClientWithLock)
             throw new PluginMCPConnectionError(
@@ -61,7 +61,7 @@ export async function extractFunctionsFromPlugin({ plugin, contextVariables }) {
               })),
           };
         }
-        if ("mcp" === item.implementationType) {
+        if (item.implementationType === "mcp") {
           let items,
             value = await this._getPluginMCPConnectorClient(plugin),
             value2 = await this._getPluginOAuthToken(plugin);

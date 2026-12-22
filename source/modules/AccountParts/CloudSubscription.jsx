@@ -36,8 +36,8 @@ export function CloudSubscription({ subscription }) {
     quantity2 = item?.quantity || 1,
     status = subscription?.status,
     matches = subscription?.scheduledChange?.action === "cancel",
-    matches2 = "active" === status && !matches,
-    matches3 = "canceled" === status || matches,
+    matches2 = status === "active" && !matches,
+    matches3 = status === "canceled" || matches,
     filtered = CLOUD_STORAGE_ADDON_OPTIONS.filter((item2) => item2.priceId),
     matches4 = state === id && _ === quantity2,
     billingCycle = subscription?.billingCycle,
@@ -227,7 +227,7 @@ export function CloudSubscription({ subscription }) {
             ? i18n2._(billingIntervalLabel, {
                 count,
               })
-            : 1 === count
+            : count === 1
               ? `every ${interval}`
               : `every ${count} ${interval}s`;
         })({

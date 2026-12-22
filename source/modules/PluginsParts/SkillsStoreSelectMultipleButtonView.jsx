@@ -16,12 +16,12 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { SkillsStoreItemView } from "./SkillsStoreItemView.jsx";
-import { SquareIconButton } from "../components/common/SquareIconButton.jsx";
+import { Button } from "../components/ui/Button.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { SubtleTextButton } from "../components/common/SubtleTextButton.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { SemiboldSlateParagraph } from "../components/common/SemiboldSlateParagraph.jsx";
+import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { EmptyStateText } from "../components/common/EmptyStateText.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 export function SkillsStoreSelectMultipleButtonView({
   onSelected,
   installedUUIDs,
@@ -54,7 +54,7 @@ export function SkillsStoreSelectMultipleButtonView({
     };
   }, []);
   let callback2 = async (items, value2) => {
-      if (!items || 0 === items.length) return false;
+      if (!items || items.length === 0) return false;
       setState((previousState) => {
         let set = new Set(previousState);
         items.forEach((item) => set.add(item));
@@ -84,7 +84,7 @@ export function SkillsStoreSelectMultipleButtonView({
     ),
     items2 = React.useMemo(() => {
       let items = multiSelectMode ? filtered : skillCatalog;
-      if ("" === value) return items;
+      if (value === "") return items;
       let lowerCased = value.toLowerCase();
       return items.filter(
         (item) =>
@@ -93,10 +93,17 @@ export function SkillsStoreSelectMultipleButtonView({
       );
     }, [value, multiSelectMode, filtered]),
     value3 = (
-      <SquareIconButton
+      <Button
         data-element-id="skills-store-select-multiple-button"
         type="button"
         onClick={() => setMultiSelectMode(true)}
+        variant="menu"
+        rounded="xl"
+        layout="rowCenter"
+        transition="colors"
+        box="square"
+        noShrink
+        className="h-10"
         data-tooltip-id="global"
         data-tooltip-content={_10({
           id: "xwI_lX",
@@ -106,7 +113,7 @@ export function SkillsStoreSelectMultipleButtonView({
         })}
       >
         <ChecklistIcon className="w-5 h-5" />
-      </SquareIconButton>
+      </Button>
     ),
     value4 = onAddSkill ? (
       <ThemedButton
@@ -121,11 +128,9 @@ export function SkillsStoreSelectMultipleButtonView({
       </ThemedButton>
     ) : null;
   return (
-    <div
-      className={JoinClassNames(
-        "flex flex-col",
-        embedded && !plugin ? "" : "h-full min-h-0",
-      )}
+    <Stack
+      layout="column"
+      className={JoinClassNames(embedded && !plugin ? "" : "h-full min-h-0")}
     >
       <LeadingHiddenView
         hidden={embedded}
@@ -154,26 +159,32 @@ export function SkillsStoreSelectMultipleButtonView({
       </LeadingHiddenView>
       {plugin ? (
         <Stack grow minHeightZero layout="column">
-          <div
-            className={JoinClassNames(
-              "shrink-0 pb-4 flex items-center justify-between gap-2 flex-wrap",
-              headerLeading ? "pt-4" : "",
-            )}
+          <Stack
+            layout="wrap"
+            align="center"
+            justify="between"
+            gap="2"
+            noShrink
+            pb="4"
+            className={JoinClassNames(headerLeading ? "pt-4" : "")}
           >
             <Stack layout="row" align="center" gap="2" textSize="base">
-              <SubtleTextButton
+              <Button
                 data-element-id="skills-store-detail-breadcrumb-button"
                 onClick={() => {
                   setPlugin(null);
                   onDetailChange?.(false);
                 }}
+                variant="linkMuted"
               >
                 <Trans id="PCSkw2" />
-              </SubtleTextButton>
+              </Button>
               <Text tone="body">/</Text>
               <Stack layout="row" align="center" justify="start" gap="2">
                 <PluginIcon plugin={plugin} size="small" />
-                <SemiboldSlateParagraph>{plugin.title}</SemiboldSlateParagraph>
+                <Text as="p" tone="strong" weight="semibold">
+                  {plugin.title}
+                </Text>
               </Stack>
             </Stack>
             <ThemedButton
@@ -194,7 +205,7 @@ export function SkillsStoreSelectMultipleButtonView({
               )}
               <Trans id="TKQ7K-" />
             </ThemedButton>
-          </div>
+          </Stack>
           <SkillResourcesTree plugin={plugin} />
         </Stack>
       ) : (
@@ -237,7 +248,7 @@ export function SkillsStoreSelectMultipleButtonView({
                     }
                   }}
                   type="button"
-                  disabled={0 === _.length || isDisabled}
+                  disabled={_.length === 0 || isDisabled}
                   theme="green"
                 >
                   {isDisabled ? (
@@ -270,19 +281,20 @@ export function SkillsStoreSelectMultipleButtonView({
               </Stack>
             </Stack>
           ) : null}
-          <Stack overflow="auto" container>
-            {value && 0 === items2.length ? (
+          <ContainerBox overflow="auto">
+            {value && items2.length === 0 ? (
               <EmptyStateText>
                 <Trans id="RLsYrv" />"{value}"
               </EmptyStateText>
             ) : null}
-            <Stack
-              layout="grid"
-              columns="1"
-              gap="4"
-              columnsAt750="2"
-              columnsAt1000="3"
-              columnsAt1500="4"
+            <ResponsiveGrid
+              columns={{
+                base: 1,
+                "@750": 2,
+                "@1000": 3,
+                "@1500": 4,
+              }}
+              gap={4}
             >
               {items2.map((item) => {
                 let uuid3;
@@ -335,10 +347,10 @@ export function SkillsStoreSelectMultipleButtonView({
                   <Trans id="C_t3EV" />
                 </PluginsView>
               ) : null}
-            </Stack>
-          </Stack>
+            </ResponsiveGrid>
+          </ContainerBox>
         </Stack>
       )}
-    </div>
+    </Stack>
   );
 }

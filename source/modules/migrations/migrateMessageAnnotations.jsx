@@ -3,7 +3,7 @@ import { listMessageEntries } from "../ChatStorage.jsx";
 import { chatStorage } from "../ChatStorage.jsx";
 import { getLocalStorage } from "../Storage.jsx";
 export const migrateMessageAnnotations = async () => {
-  if ("done" === getLocalStorage().getItem("TM_MIGRATE_MESSAGE_ANNOTATIONS"))
+  if (getLocalStorage().getItem("TM_MIGRATE_MESSAGE_ANNOTATIONS") === "done")
     return;
   let items = await chatStorage.getAllChatIDs(),
     items2 = [];

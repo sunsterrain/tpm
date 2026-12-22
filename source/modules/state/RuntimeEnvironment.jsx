@@ -12,8 +12,8 @@ let items = ["development", "staging", "production"],
       );
     return APP_ENV;
   },
-  isProduction = () => "production" === callback(),
-  isDevelopment = () => "development" === callback();
+  isProduction = () => callback() === "production",
+  isDevelopment = () => callback() === "development";
 const getBillingEnvironment = () => (isProduction() ? "production" : "sandbox");
 let text = "https://www.typingmind.com",
   text2 = "http://localhost:8151",

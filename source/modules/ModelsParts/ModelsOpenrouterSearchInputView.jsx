@@ -18,7 +18,7 @@ export function ModelsOpenrouterSearchInputView({
     [value, setValue] = React.useState(""),
     selectedOrModels2 = React.useMemo(
       () =>
-        "" === value
+        value === ""
           ? models
           : models.filter(
               (model) =>
@@ -117,8 +117,8 @@ export function ModelsOpenrouterSearchInputView({
                   </td>
                   <td className="py-2 px-4 text-sm whitespace-nowrap text-slate-700 dark:text-slate-300">
                     {item.pricePerMillionTokens ? (
-                      0 === item.pricePerMillionTokens.prompt &&
-                      0 === item.pricePerMillionTokens.completion ? (
+                      item.pricePerMillionTokens.prompt === 0 &&
+                      item.pricePerMillionTokens.completion === 0 ? (
                         <Trans id="2POOFK" />
                       ) : (
                         <ReactJsxRuntime.Fragment>

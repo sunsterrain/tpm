@@ -6,14 +6,14 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function OnVerifyRefreshKeyView({ onVerify, refreshKey = 0 }) {
   let divRef = React.useRef(null),
-    [state, setState] = React.useState(!1),
+    [flag, setFlag] = React.useState(false),
     [text, setText] = React.useState(""),
-    [state2, setState2] = React.useState(null);
+    [state, setState] = React.useState(null);
   return (React.useEffect(() => {
     let current = divRef.current;
     if (!current) return;
     let resizeObserver = new ResizeObserver(([value]) => {
-      setState2(value.contentRect.width < 300 ? "compact" : "flexible");
+      setState(value.contentRect.width < 300 ? "compact" : "flexible");
     });
     resizeObserver.observe(current);
     return () => resizeObserver.disconnect();
@@ -21,8 +21,8 @@ export function OnVerifyRefreshKeyView({ onVerify, refreshKey = 0 }) {
   React.useEffect(() => {
     onVerify("");
     if (
+      !flag ||
       !state ||
-      !state2 ||
       !NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY ||
       !divRef.current
     )
@@ -33,7 +33,7 @@ export function OnVerifyRefreshKeyView({ onVerify, refreshKey = 0 }) {
     let value = turnstile.render(divRef.current, {
       sitekey: NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY,
       action: "newsletter",
-      size: state2,
+      size: state,
       callback: (value2) => {
         setText("");
         onVerify(value2);
@@ -52,13 +52,13 @@ export function OnVerifyRefreshKeyView({ onVerify, refreshKey = 0 }) {
       },
     });
     return () => turnstile.remove(value);
-  }, [onVerify, state, refreshKey, state2]),
+  }, [onVerify, flag, refreshKey, state]),
   NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY) ? (
     <Stack fullWidth minZero>
       <NextScript.default
         src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
-        onLoad={() => setState(!0)}
-        onReady={() => setState(!0)}
+        onLoad={() => setFlag(true)}
+        onReady={() => setFlag(true)}
         onError={() => {
           onVerify("");
           setText("load");
@@ -67,7 +67,7 @@ export function OnVerifyRefreshKeyView({ onVerify, refreshKey = 0 }) {
       <div ref={divRef} />
       {text ? (
         <Text as="p" role="alert" mt="2" scale="sm" tone="error">
-          {"load" === text ? <Trans id="cPEOrV" /> : <Trans id="22Z-iM" />}
+          {text === "load" ? <Trans id="cPEOrV" /> : <Trans id="22Z-iM" />}
         </Text>
       ) : null}
     </Stack>

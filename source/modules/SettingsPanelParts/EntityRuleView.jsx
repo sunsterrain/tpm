@@ -27,7 +27,7 @@ export function EntityRuleView({ entity, rule, isFirstOfMetric }) {
             ? i18n2._({
                 id: "6RDwJM",
               })
-            : void 0)({
+            : undefined)({
       rule,
       entity: entity.entity,
       i18n,
@@ -87,16 +87,17 @@ export function EntityRuleView({ entity, rule, isFirstOfMetric }) {
                 })}
               </Text>
             </Stack>
-            <span
+            <Text
+              weight="medium"
+              noShrink
               className={joinClassNames(
-                "shrink-0 font-medium",
                 number >= 100
                   ? "text-red-600"
                   : "text-slate-900 dark:text-white",
               )}
             >
               {number > 0 ? `${Math.max(1, Math.floor(number))}%` : "0%"}
-            </span>
+            </Text>
           </Stack>
           <div
             className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/20"
@@ -111,9 +112,11 @@ export function EntityRuleView({ entity, rule, isFirstOfMetric }) {
               },
             })}
           >
-            <div
+            <Stack
+              rounded="full"
+              fullHeight
               className={joinClassNames(
-                "h-full rounded-full transition-all",
+                "transition-all",
                 number >= 100
                   ? "bg-red-500"
                   : number >= 80

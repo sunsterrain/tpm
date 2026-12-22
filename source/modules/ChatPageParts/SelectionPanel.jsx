@@ -19,6 +19,7 @@ import {
   Transition,
 } from "@headlessui/react";
 import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
   let [flag, setFlag] = React.useState(false),
     [record, setRecord] = React.useState({
@@ -56,7 +57,7 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
           if (!flag2) return;
           let rect = value.getRangeAt(0).getBoundingClientRect(),
             amount =
-              "bottom" === floatingToolbarPosition
+              floatingToolbarPosition === "bottom"
                 ? rect.bottom + window.scrollY + 10
                 : rect.top + window.scrollY - 40 - 10;
           setText(
@@ -64,7 +65,7 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
               let element,
                 innerText,
                 value3 = value2.toString();
-              if (0 === value2.rangeCount) return value3;
+              if (value2.rangeCount === 0) return value3;
               let value4 = value2.getRangeAt(0).cloneRange(),
                 closestKatexElementResult = closestKatexElement(
                   value4.startContainer,
@@ -78,13 +79,13 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
                 value4.setEndAfter(closestKatexElementResult2);
               let element2 = value4.cloneContents(),
                 elements = element2.querySelectorAll(".katex");
-              return 0 === elements.length
+              return elements.length === 0
                 ? value3
                 : (elements.forEach((element3) => {
                     let textContent = element3.querySelector(
                       'annotation[encoding="application/x-tex"]',
                     )?.textContent;
-                    if (null == textContent) return;
+                    if (textContent == null) return;
                     let element4 = element3.closest(".katex-display"),
                       element5 = document.createElement(
                         element4 ? "div" : "span",
@@ -193,10 +194,18 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
               <div className="p-1 rounded-xl bg-white text-slate-900 dark:bg-[--main-dark-popup-color] dark:text-white shadow-lg ring-1 ring-slate-200 dark:ring-white/[15%]">
                 <MenuItem>
                   {({ focus }) => (
-                    <button
+                    <Button
                       data-element-id="text-selection-hide-menu-item"
                       onClick={handleClick}
-                      className={`${focus ? "bg-slate-900/10 dark:bg-white/10" : ""} group flex min-h-8 w-full items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm whitespace-nowrap transition-colors`}
+                      rounded="lg"
+                      layout="row"
+                      gap="1.5"
+                      fullWidth
+                      transition="colors"
+                      scale="sm"
+                      padding="chip"
+                      wrap="nowrap"
+                      className={`${focus ? "bg-slate-900/10 dark:bg-white/10" : ""} group min-h-8 py-1.5`}
                     >
                       <EyeOffIcon
                         width="16px"
@@ -204,7 +213,7 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
                         className="shrink-0 text-slate-500 dark:text-slate-400"
                       />
                       <Trans id="qPpLAS" />
-                    </button>
+                    </Button>
                   )}
                 </MenuItem>
               </div>

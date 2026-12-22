@@ -114,7 +114,7 @@ export function useChatComposerMaxLength({
       fallbackCharacter?.avatarURL ||
       modelInfo.iconUrl ||
       overrideBotAvatarURL ||
-      void 0,
+      undefined,
     [fallbackCharacter?.avatarURL, modelInfo.iconUrl, overrideBotAvatarURL],
   );
   let value22 = React.useMemo(() => {
@@ -164,7 +164,7 @@ export function useChatComposerMaxLength({
           }),
         0,
       )
-    : void 0;
+    : undefined;
   let value23 = React.useMemo(
     () =>
       Object.keys(enabledPluginsMap2)
@@ -183,11 +183,11 @@ export function useChatComposerMaxLength({
       found = mergeByName(
         providerApiType?.supportedParameters || [],
         modelInfo?.supportedParameters || [],
-      ).find((item) => "reasoningEffort" === item.name);
+      ).find((item) => item.name === "reasoningEffort");
     return Array.isArray(found?.options) ? found.options : null;
   }, [getProviderInfoByID, modelInfo]);
   let isMissing8 =
-    thinkingSupported && (!items4 || items4.some((item) => "none" !== item));
+    thinkingSupported && (!items4 || items4.some((item) => item !== "none"));
   let value24 = React.useCallback(
     (value6) => {
       let reasoningEffort = value6?.reasoningEffort || null,

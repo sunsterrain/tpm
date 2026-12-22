@@ -26,7 +26,7 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
       () =>
         isChatFeatureEnabled("defaultCharacters", chatFeatures)
           ? value || []
-          : (value || []).filter((item) => "system" !== item.type),
+          : (value || []).filter((item) => item.type !== "system"),
       [chatFeatures, value],
     ),
     items2 = React.useMemo(
@@ -123,9 +123,9 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
                 id: "4IdIIf",
               })}
               onKeyDownCapture={(event) => {
-                "Escape" === event.key && callback2();
-                "Backspace" === event.key &&
-                  0 === text.length &&
+                event.key === "Escape" && callback2();
+                event.key === "Backspace" &&
+                  text.length === 0 &&
                   callback2({
                     reset: true,
                   });
@@ -196,7 +196,7 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
                     </Stack>
                   </ComboboxOption>
                 ))}
-                {0 === items3.length ? (
+                {items3.length === 0 ? (
                   <CenteredMutedText>
                     <Trans id="2Pl7Xj" />
                   </CenteredMutedText>

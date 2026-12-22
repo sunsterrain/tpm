@@ -23,7 +23,7 @@ export let loadExportArchive = async (value2, callback) => {
       }
     for (let key in files) {
       let file = files[key];
-      if (!file.dir && "metadata.json" !== key && callback) {
+      if (!file.dir && key !== "metadata.json" && callback) {
         let value4 = await file.async("blob"),
           option = options[key] || {},
           type =

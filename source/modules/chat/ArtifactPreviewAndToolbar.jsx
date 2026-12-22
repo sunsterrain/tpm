@@ -28,8 +28,8 @@ import {
 } from "../ui/TabButtonStyles.jsx";
 import { ChatStorageSection2 as ChatStorageSection2Import } from "../ChatStorage.jsx";
 import { IS_TYPINGMIND_MAC_APP, joinClassNames } from "../ChatUtilities.jsx";
-import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 let callback = async (items) => {
   let filtered = items.filter(
@@ -223,7 +223,7 @@ function ArtifactPreviewAndToolbar({
     })(data.source);
   React.useEffect(() => {
     iframeRef.current &&
-      (flag2 || null === html || (iframeRef.current.srcdoc = html));
+      (flag2 || html === null || (iframeRef.current.srcdoc = html));
   }, [flag2, html]);
   let items2 = [
       {
@@ -261,7 +261,7 @@ function ArtifactPreviewAndToolbar({
           <OverlappingSquaresIcon className="w-4 h-4 shrink-0" />
         ),
         onClick: () => {
-          if (null !== html) {
+          if (html !== null) {
             setFlag(true);
             setTimeout(() => setFlag(false), 2e3);
             navigator.clipboard.writeText(html);
@@ -272,7 +272,7 @@ function ArtifactPreviewAndToolbar({
             );
           }
         },
-        disabled: null === html,
+        disabled: html === null,
       },
       isMissing
         ? {
@@ -404,14 +404,14 @@ function ArtifactPreviewAndToolbar({
         }
       >
         {navbarItem ? (
-          <div
-            className={joinClassNames(
-              "flex min-w-0 items-center",
-              fillViewport ? "flex-1" : "",
-            )}
+          <Stack
+            layout="row"
+            align="center"
+            minZero
+            className={joinClassNames(fillViewport ? "flex-1" : "")}
           >
             {navbarItem}
-          </div>
+          </Stack>
         ) : null}
         {hasMissingAttachments ? (
           <WarningTriangleIcon
@@ -504,7 +504,7 @@ function ArtifactPreviewAndToolbar({
                   data-element-id="artifact-toolbar-view-menu-item"
                   data-element-key={item.key}
                   type="button"
-                  aria-current={item.selected ? "true" : void 0}
+                  aria-current={item.selected ? "true" : undefined}
                   className={MENU_ITEM_CLASS}
                   onClick={item.onClick}
                 >
@@ -544,13 +544,13 @@ function ArtifactPreviewAndToolbar({
           </Stack>
         ) : null}
       </div>
-      <div
+      <Stack
+        position="relative"
         className={joinClassNames(
-          "relative",
           fillViewport ? "min-h-0 flex-1 overflow-hidden" : "my-4",
         )}
       >
-        {null === html ? (
+        {html === null ? (
           <div className="absolute inset-0 flex items-center justify-center text-gray-500 dark:text-gray-400">
             <LoadingSpinner />
           </div>
@@ -587,7 +587,7 @@ function ArtifactPreviewAndToolbar({
             sandbox="allow-scripts allow-modals"
           />
         )}
-      </div>
+      </Stack>
     </div>
   );
 }

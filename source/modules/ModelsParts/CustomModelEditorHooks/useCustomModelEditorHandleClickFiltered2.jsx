@@ -74,7 +74,7 @@ export function useCustomModelEditorHandleClickFiltered2({
     },
   ].filter(Boolean);
   let callback4 = (value) =>
-    "" === value.trim() || Number.isNaN(Number(value)) ? null : Number(value);
+    value.trim() === "" || Number.isNaN(Number(value)) ? null : Number(value);
   let options2 = {
     title: el,
     description: value2,
@@ -85,7 +85,7 @@ export function useCustomModelEditorHandleClickFiltered2({
     apiType: state3,
     contextLength: value3,
     headerRows:
-      "no-auth" === state7
+      state7 === "no-auth"
         ? state5
         : [
             ...state8
@@ -128,14 +128,14 @@ export function useCustomModelEditorHandleClickFiltered2({
       : {}),
   };
   React.useEffect(() => {
-    void 0 !== error && setText(error);
+    error !== undefined && setText(error);
   }, [error]);
   React.useEffect(() => {
-    "input-manually" === state19 && enabled2
+    state19 === "input-manually" && enabled2
       ? setRecord2((previousRecord2) => ({
           status:
-            "completed" === previousRecord2.status ||
-            "failed" === previousRecord2.status
+            previousRecord2.status === "completed" ||
+            previousRecord2.status === "failed"
               ? "idle"
               : previousRecord2.status,
           result: null,

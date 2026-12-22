@@ -56,6 +56,7 @@ import { FolderSelectDialogView } from "./FolderSelectDialogView.jsx";
 import { FolderDeleteDialogView } from "./FolderDeleteDialogView.jsx";
 import { ChatTagsDialogView } from "./ChatTagsDialogView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function createChatSidebar() {
   return React.memo(function ({
     chats,
@@ -106,7 +107,7 @@ export function createChatSidebar() {
         (callback2) => {
           setFolderList4((previousFolderList4) =>
             normalizeFolderOrder(
-              "function" == typeof callback2
+              typeof callback2 == "function"
                 ? callback2(previousFolderList4)
                 : callback2,
             ),
@@ -146,7 +147,7 @@ export function createChatSidebar() {
             onFolderSelected: async (value3) => {
               await moveChatsToFolder(
                 [value2.id],
-                "ROOT" === value3 ? null : value3,
+                value3 === "ROOT" ? null : value3,
               );
             },
           });
@@ -161,7 +162,7 @@ export function createChatSidebar() {
             let items2 = [...items];
             items2[index] = {
               ...items2[index],
-              parentID: "ROOT" === value3 ? null : value3,
+              parentID: value3 === "ROOT" ? null : value3,
               updatedAt: new Date(),
               syncedAt: null,
             };
@@ -505,8 +506,8 @@ export function createChatSidebar() {
       handleDeleteFolder = React.useCallback(
         (value2) => {
           let deletionCounts = getDeletionCounts(value2.id);
-          0 === deletionCounts.chatsCount &&
-          0 === deletionCounts.subfoldersCount
+          deletionCounts.chatsCount === 0 &&
+          deletionCounts.subfoldersCount === 0
             ? callback6(value2.id)
             : setState4({
                 folder: value2,
@@ -566,7 +567,7 @@ export function createChatSidebar() {
                 }}
               >
                 <DepthView depth={value3} />
-                <button
+                <Button
                   data-element-id="sidebar-show-earlier-chats-button"
                   data-element-key={value2}
                   onClick={() => {
@@ -581,11 +582,16 @@ export function createChatSidebar() {
                       },
                     }));
                   }}
+                  rounded="lg"
+                  layout="rowCenter"
+                  fullWidth
+                  transition="colors"
+                  scale="xs"
                   className={joinClassNames(
-                    "always-dark" === value
+                    "py-2 ms-2",
+                    value === "always-dark"
                       ? "hover:bg-white/10 active:bg-white/15 text-white/70 hover:text-white/90"
                       : "hover:bg-slate-900/10 active:bg-slate-900/15 dark:hover:bg-white/10 dark:active:bg-white/15 text-slate-900/70 hover:text-slate-900/90 dark:text-white/70 dark:hover:text-white/90",
-                    "flex items-center justify-center w-full py-2 transition-colors text-xs rounded-lg ms-2",
                   )}
                 >
                   <Trans
@@ -594,7 +600,7 @@ export function createChatSidebar() {
                       0: record2[value2]?.start,
                     }}
                   />
-                </button>
+                </Button>
               </Stack>
             ) : null}
             {value7Entry
@@ -646,7 +652,7 @@ export function createChatSidebar() {
                         overrideBotAvatarURL={
                           hostConfig && hostConfig.useLogoAsChatAvatar
                             ? hostConfig.botAvatarURL
-                            : void 0
+                            : undefined
                         }
                         fallbackAvatarURL={hostConfig.botAvatarURL}
                         onSelectTag={handleSelectTag}
@@ -680,7 +686,7 @@ export function createChatSidebar() {
                   }}
                 >
                   <DepthView depth={value3} />
-                  <button
+                  <Button
                     data-element-id="sidebar-show-more-chats-button"
                     data-element-key={value2}
                     onClick={() => {
@@ -692,11 +698,16 @@ export function createChatSidebar() {
                         },
                       }));
                     }}
+                    rounded="lg"
+                    layout="rowCenter"
+                    fullWidth
+                    transition="colors"
+                    scale="xs"
                     className={joinClassNames(
-                      "always-dark" === value
+                      "py-2 ms-2",
+                      value === "always-dark"
                         ? "hover:bg-white/10 active:bg-white/15 text-white/70 hover:text-white/90"
                         : "hover:bg-slate-900/10 active:bg-slate-900/15 dark:hover:bg-white/10 dark:active:bg-white/15 text-slate-900/70 hover:text-slate-900/90 dark:text-white/70 dark:hover:text-white/90",
-                      "flex items-center justify-center w-full py-2 transition-colors text-xs rounded-lg ms-2",
                     )}
                   >
                     <Trans
@@ -705,7 +716,7 @@ export function createChatSidebar() {
                         0: length - 1 - end,
                       }}
                     />
-                  </button>
+                  </Button>
                 </Stack>
               ) : null)
             }
@@ -833,13 +844,18 @@ export function createChatSidebar() {
         }}
         className="jsx-7078ffb922cb3c38 flex min-h-0 flex-1 flex-col bg-gray-800 max-w-[100vw] hide-when-print"
       >
-        <div id="navbar" className="jsx-7078ffb922cb3c38 flex flex-1 flex-col">
+        <Stack
+          id="navbar"
+          layout="column"
+          grow
+          className="jsx-7078ffb922cb3c38"
+        >
           <nav
             data-element-id="side-bar-background"
             className={
               "jsx-7078ffb922cb3c38 " +
               (joinClassNames(
-                "always-dark" === value
+                value === "always-dark"
                   ? "bg-[color:--sidebar-color]"
                   : "text-slate-900 dark:text-white bg-slate-100 dark:bg-[color:--sidebar-color]",
                 "flex flex-col h-[calc(100dvh)] md:h-svh md:ps-[--workspace-width] pb-[--workspace-height] md:pb-0",
@@ -928,7 +944,7 @@ export function createChatSidebar() {
               {isMissing3 && setOpenSecurityPopup ? (
                 <NavSecuritySectionView
                   hostConfig={hostConfig}
-                  isAlwaysDark={"always-dark" === value}
+                  isAlwaysDark={value === "always-dark"}
                   onOpen={() => setOpenSecurityPopup(true)}
                 />
               ) : null}
@@ -940,7 +956,7 @@ export function createChatSidebar() {
               />
             </div>
           </nav>
-        </div>
+        </Stack>
         <StyledJsxStyle.default id="7078ffb922cb3c38">
           {
             "#navbar.jsx-7078ffb922cb3c38{--lightningcss-light: ;--lightningcss-dark:initial;--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}"

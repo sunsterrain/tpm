@@ -53,7 +53,7 @@ export function ChatRightPanelView({ open, children, maxWidth }) {
       if (current && current.pointerId === value.pointerId) {
         ref.current = null;
         setState2(null);
-        "pointerup" === value.type &&
+        value.type === "pointerup" &&
           current.width !== current.startWidth &&
           setChatRightPanelWidth(callback(current.width));
       }
@@ -73,7 +73,7 @@ export function ChatRightPanelView({ open, children, maxWidth }) {
         }}
         className={joinClassNames(
           "transition-[width,flex-basis,opacity,transform] duration-300 ease-in-out motion-reduce:duration-0 shadow-lg fixed z-[70] w-[min(100%,var(--panel-max-width))] h-full top-0 end-0 lg:relative lg:z-20 lg:block lg:w-0 min-w-0 shrink-0 overflow-hidden lg:basis-[var(--panel-width)] bg-white dark:bg-zinc-900 data-[closed]:opacity-0 max-lg:data-[closed]:translate-x-full rtl:max-lg:data-[closed]:-translate-x-full lg:data-[closed]:basis-0",
-          null !== state2 ? "!transition-none select-none" : "",
+          state2 !== null ? "!transition-none select-none" : "",
         )}
       >
         <div
@@ -89,7 +89,7 @@ export function ChatRightPanelView({ open, children, maxWidth }) {
           tabIndex={open ? 0 : -1}
           className="absolute inset-y-0 start-0 z-20 hidden w-1.5 touch-none cursor-col-resize lg:block hover:bg-blue-500/50 focus-visible:bg-blue-500/50 focus-visible:outline-none"
           onPointerDown={(event) => {
-            if (0 !== event.button) return;
+            if (event.button !== 0) return;
             event.preventDefault();
             event.currentTarget.focus({
               preventScroll: true,
@@ -121,7 +121,7 @@ export function ChatRightPanelView({ open, children, maxWidth }) {
           onDoubleClick={() => setChatRightPanelWidth(null)}
           onKeyDown={(event) => {
             let value;
-            if ("Escape" === event.key && ref.current) {
+            if (event.key === "Escape" && ref.current) {
               ref.current = null;
               setState2(null);
               event.preventDefault();
@@ -133,16 +133,16 @@ export function ChatRightPanelView({ open, children, maxWidth }) {
               text2 = isRtlDocument() ? "ArrowLeft" : "ArrowRight";
             if (event.key === text) value = callbackResult + number3;
             else if (event.key === text2) value = callbackResult - number3;
-            else if ("Home" === event.key) value = number2;
+            else if (event.key === "Home") value = number2;
             else {
-              if ("End" !== event.key) return;
+              if (event.key !== "End") return;
               value = number;
             }
             event.preventDefault();
             setChatRightPanelWidth(callback(value));
           }}
         />
-        {null !== state2 ? (
+        {state2 !== null ? (
           <div
             className="fixed inset-0 z-10 cursor-col-resize"
             aria-hidden="true"

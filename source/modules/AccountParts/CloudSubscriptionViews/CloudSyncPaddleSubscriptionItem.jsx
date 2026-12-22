@@ -240,7 +240,7 @@ export function CloudSyncPaddleSubscriptionItem({
           borderTop
           className="border-slate-200 dark:border-white/10"
         >
-          {"select" === value4 ? (
+          {value4 === "select" ? (
             <Stack ref={divRef} layout="column" gap="3">
               <Text as="p" scale="sm" weight="medium">
                 <Trans id="lS-PQK" />
@@ -427,7 +427,7 @@ export function CloudSyncPaddleSubscriptionItem({
                   ? {
                       minHeight: B10,
                     }
-                  : void 0
+                  : undefined
               }
             >
               <Text as="p" scale="sm" weight="medium">
@@ -604,7 +604,7 @@ export function CloudSyncPaddleSubscriptionItem({
                       ) : null}
                       {value9.updateSummary.result ? (
                         <Text as="p" weight="medium">
-                          {"credit" === value9.updateSummary.result.action ? (
+                          {value9.updateSummary.result.action === "credit" ? (
                             <Trans
                               id="7pz1wv"
                               values={{

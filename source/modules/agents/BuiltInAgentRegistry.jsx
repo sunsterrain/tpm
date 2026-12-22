@@ -56,7 +56,7 @@ const getBuiltInAgents = () =>
       type: "system",
     }));
 const filterAgentsBySearch = (items, text) =>
-  ("" === text
+  (text === ""
     ? items
     : items.filter(
         (item) =>
@@ -81,11 +81,11 @@ const sortAgentCategories = (items, value) =>
   });
 const sortAgents = (value, value2) =>
   [...(value || [])].sort((left, right) =>
-    "title" === value2
+    value2 === "title"
       ? left.title.localeCompare(right.title)
-      : "createdAt" === value2
+      : value2 === "createdAt"
         ? new Date(right.createdAt) - new Date(left.createdAt)
-        : "lastUsedAt" === value2
+        : value2 === "lastUsedAt"
           ? new Date(right.lastUsedAt) - new Date(left.lastUsedAt)
           : 0,
   );

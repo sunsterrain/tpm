@@ -9,6 +9,7 @@ import { ImageViewerDialog } from "./chat/AttachmentAndImageViewer.jsx";
 import { Theme } from "./Theme.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { Text } from "./components/ui/Text.jsx";
+import { Button } from "./components/ui/Button.jsx";
 import { SvgIcon } from "./components/ui/SvgIcon.jsx";
 let options = {
   js: "js",
@@ -42,7 +43,7 @@ function MermaidView({
             {language}
           </Text>
         ) : null}
-        <button
+        <Button
           data-element-id="response-code-block-copy-button"
           onClick={() => {
             navigator.clipboard.writeText(code2);
@@ -51,7 +52,12 @@ function MermaidView({
               setFlag(false);
             }, 2e3);
           }}
-          className="rounded-full flex items-center gap-1 dark:bg-gray-900 dark:text-white py-1 px-2.5 text-xs font-light text-gray-900 font-sans select-none"
+          rounded="full"
+          layout="row"
+          gap="1"
+          scale="xs"
+          padding="tight"
+          className="dark:bg-gray-900 dark:text-white font-light text-gray-900 font-sans select-none"
         >
           {flag ? (
             <CheckIcon className="w-3 h-3" />
@@ -67,7 +73,7 @@ function MermaidView({
                   id: "NmPNJJ",
                 },
           )}
-        </button>
+        </Button>
       </div>
       <div>{children}</div>
       <Stack textAlign="center" spaceX="2">
@@ -87,14 +93,21 @@ function MermaidView({
                 [options[language]]: code2,
               })}
             />
-            <button
+            <Button
               data-element-id="response-code-block-codepen-button"
               type="submit"
-              className="mb-2 sm:mb-0 flex items-center justify-center rounded-full py-1 px-2.5 text-sm font-semibold text-slate-900 dark:text-white ring-1 ring-inset ring-slate-400 dark:ring-slate-600 hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25 font-sans transition-all"
+              variant="menu"
+              rounded="full"
+              weight="semibold"
+              layout="rowCenter"
+              transition="all"
+              scale="sm"
+              padding="tight"
+              className="mb-2 sm:mb-0 ring-1 ring-inset ring-slate-400 dark:ring-slate-600 font-sans"
             >
               <Trans id="jZlMgr" />{" "}
               <OpenInSquareIcon className="h-3 w-3 inline-block" />
-            </button>
+            </Button>
           </form>
         ) : null}
       </Stack>
@@ -190,7 +203,7 @@ function MermaidDiagram({ code: code2 }) {
                   svg2,
                   "image/svg+xml",
                 ).documentElement;
-                if ("svg" !== documentElement.localName)
+                if (documentElement.localName !== "svg")
                   throw Error("Invalid diagram output.");
                 let mapped = documentElement
                   .getAttribute("viewBox")

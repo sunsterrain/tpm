@@ -32,7 +32,7 @@ let REMARK_PLUGINS = [
   function () {
     return (value) => {
       value.children = value.children.map((item) =>
-        "definition" === item.type
+        item.type === "definition"
           ? {
               type: "paragraph",
               children: [
@@ -49,10 +49,10 @@ let REMARK_PLUGINS = [
   function () {
     return (value) => {
       let callback = (value2) => {
-        if ("tableCell" === value2.type && value2.children)
+        if (value2.type === "tableCell" && value2.children)
           for (let index = value2.children.length - 1; index >= 0; index--) {
             let value3 = value2.children[index];
-            if ("html" === value3.type) {
+            if (value3.type === "html") {
               let parts = value3.value.split(/(<br\s*\/?>)/gi);
               if (parts.length > 1) {
                 let mapped = parts.filter(Boolean).map((item) =>

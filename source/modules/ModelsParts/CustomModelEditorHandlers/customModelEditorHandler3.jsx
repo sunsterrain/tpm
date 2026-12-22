@@ -35,7 +35,7 @@ export async function customModelEditorHandler3(
   },
   value,
 ) {
-  if ("import-json" === state19) {
+  if (state19 === "import-json") {
     await onAdd([
       {
         ...value,
@@ -44,7 +44,7 @@ export async function customModelEditorHandler3(
     ]);
     onClose?.();
   } else if (
-    ("bedrock-claude" === value.apiType ? callback5(value) : state2) &&
+    (value.apiType === "bedrock-claude" ? callback5(value) : state2) &&
     el &&
     value4 &&
     state3

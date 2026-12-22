@@ -34,7 +34,7 @@ function callback2({ Formatter, locale, options }) {
 function DateTimeFormatting(props, value) {
   if (!props) return null;
   let format = value?.format,
-    value2 = "object" == typeof props ? props : new Date(props),
+    value2 = typeof props == "object" ? props : new Date(props),
     date = new Date(),
     date2 = new Date(date - 864e5),
     value3 = Math.round((date - value2) / 1e3),
@@ -46,7 +46,7 @@ function DateTimeFormatting(props, value) {
     matches = date.toDateString() === value2.toDateString(),
     matches2 = date2.toDateString() === value2.toDateString(),
     matches3 = date.getFullYear() === value2.getFullYear();
-  if ("short" === format)
+  if (format === "short")
     if (value3 <= 60) return "1m";
     else if (value4 < 60) return `${value4}m`;
     else if (value5 < 24) return `${value5}h`;
@@ -58,7 +58,7 @@ function DateTimeFormatting(props, value) {
     else return `${value8}y`;
   let localeAlias = resolveLocaleAlias(value?.locale),
     isMissing = !Number.isNaN(value2.getTime());
-  if ("en" !== localeAlias && isMissing)
+  if (localeAlias !== "en" && isMissing)
     return (function ({ locale, date: date3, elapsed }) {
       let callback2Result = callback2({
           Formatter: Intl.RelativeTimeFormat,

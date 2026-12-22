@@ -28,7 +28,7 @@ export function CustomLicenseReminderDialogView({
       wide={true}
       open={open}
       setOpen={(open2) => {
-        0 === count && setOpen(open2);
+        count === 0 && setOpen(open2);
       }}
       showCloseButton={false}
     >
@@ -54,21 +54,29 @@ export function CustomLicenseReminderDialogView({
         wrapItems
         gap="2"
       >
-        <button
+        <Button
           data-element-id="custom-license-reminder-buy-button"
           onClick={() => {
-            0 === count && setOpen(false);
+            count === 0 && setOpen(false);
             setTimeout(() => {
               setOpenBuy(true);
             }, 1);
           }}
-          className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 space-x-1 disabled:bg-gray-500"
+          rounded="md"
+          weight="medium"
+          layout="inlineRow"
+          gap="space1"
+          focusRing
+          scale="sm"
+          padding="md"
+          border
+          className="border-transparent shadow-sm text-white bg-green-600 hover:bg-green-700 focus:ring-green-500 disabled:bg-gray-500"
         >
           <span>
             {"→ "}
             <Trans id="5B9kHs" />
           </span>
-        </button>
+        </Button>
       </Stack>
       <Text as="p" mt="4" scale="xs" layout="center">
         <Trans id="Wkdy65" />
@@ -82,21 +90,30 @@ export function CustomLicenseReminderDialogView({
         wrapItems
         gap="2"
       >
-        <button
+        <Button
           data-element-id="custom-license-reminder-enter-key-button"
           onClick={() => {
-            0 === count && setOpen(false);
+            count === 0 && setOpen(false);
             setTimeout(() => {
               setOpenLicenseKey(true);
             }, 1);
           }}
-          className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-500"
+          variant="primaryFlat"
+          rounded="md"
+          weight="medium"
+          layout="inlineRow"
+          gap="space1"
+          focusRing
+          scale="sm"
+          padding="md"
+          border
+          className="border-transparent shadow-sm focus:ring-blue-500 disabled:bg-gray-500"
         >
           <KeyAngledIcon className="w-4 h-4" />
           <span>
             <Trans id="IRwH-C" />
           </span>
-        </button>
+        </Button>
       </Stack>
       <Stack
         mt="4"
@@ -115,12 +132,14 @@ export function CustomLicenseReminderDialogView({
             }, 1);
           }}
           disabled={count > 0}
+          variant="field"
+          rounded="md"
+          weight="medium"
           layout="inlineRow"
-          padding="md"
-          scale="sm"
-          className="font-medium rounded-md text-gray-800 dark:text-zinc-100 dark:disabled:text-zinc-600"
+          gap="space1"
           focusRing
-          extraClassName="focus:ring-blue-500 space-x-1 disabled:text-gray-400"
+          scale="sm"
+          padding="md"
         >
           <span>
             <Trans

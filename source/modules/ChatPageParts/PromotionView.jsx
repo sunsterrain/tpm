@@ -31,7 +31,7 @@ export function PromotionView({ className, promotion = null }) {
     let setIntervalResult = setInterval(interval, 1e3);
     return () => clearInterval(setIntervalResult);
   }, [endsAt, advertisedEndDate]);
-  if (null === state) return null;
+  if (state === null) return null;
   let { days, hours, minutes, seconds } = {
     days: Math.floor((value = Math.max(0, Math.floor(state / 1e3))) / 86400),
     hours: (callback = (value2) => String(value2).padStart(2, "0"))(

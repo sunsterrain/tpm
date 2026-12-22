@@ -6,7 +6,7 @@ const SidebarThemeHook = (value = FOLLOW_APP_THEME) => {
   let serverHostConfig = useServerHostConfig(),
     [sidebarTheme, setSidebarTheme] = useSidebarTheme(value),
     selected = serverHostConfig?.themeSettings?.selected;
-  return "green" === selected || "purple" === selected
+  return selected === "green" || selected === "purple"
     ? ["always-dark", setSidebarTheme]
     : [
         serverHostConfig?.metadata?.sidebarTheme || sidebarTheme,

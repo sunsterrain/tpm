@@ -67,7 +67,7 @@ export function SidebarMiddlePart({
                 "jsx-7078ffb922cb3c38 " +
                 (joinClassNames(
                   "rounded-lg cursor-default px-2 py-2 text-sm text-center mb-2 font-semibold w-full transition-colors flex items-center justify-center gap-1",
-                  "always-dark" === eb2
+                  eb2 === "always-dark"
                     ? "text-white/70 hover:text-white"
                     : "text-slate-900/70 hover:text-slate-900 dark:text-white/70 dark:hover:text-white",
                 ) || "")
@@ -83,7 +83,7 @@ export function SidebarMiddlePart({
                 "jsx-7078ffb922cb3c38 " +
                 (joinClassNames(
                   "font-semibold px-2 py-2",
-                  "always-dark" === eb2
+                  eb2 === "always-dark"
                     ? "text-white"
                     : "dark:text-slate-300 text-slate-900",
                 ) || "")
@@ -98,7 +98,7 @@ export function SidebarMiddlePart({
             </p>
           </ReactJsxRuntime.Fragment>
         ) : null}
-        {!(viewArchivedChats && 0 === tr2.length) && (
+        {!(viewArchivedChats && tr2.length === 0) && (
           <div
             onClick={() => {
               setFolderCategoryExpanded(
@@ -110,7 +110,7 @@ export function SidebarMiddlePart({
             className={
               "jsx-7078ffb922cb3c38 " +
               (joinClassNames(
-                "always-dark" === eb2
+                eb2 === "always-dark"
                   ? "sm:hover:bg-white/10 sm:active:bg-white/15"
                   : "sm:hover:bg-slate-900/10 sm:active:bg-slate-900/15 dark:sm:hover:bg-white/10 dark:sm:active:bg-white/15",
                 "flex items-center justify-between pe-0.5 rounded-lg",
@@ -122,7 +122,7 @@ export function SidebarMiddlePart({
                 "jsx-7078ffb922cb3c38 " +
                 (joinClassNames(
                   "cursor-default font-semibold text-sm px-2 py-2.5 flex items-center justify-start gap-2",
-                  "always-dark" === eb2
+                  eb2 === "always-dark"
                     ? "text-white"
                     : "dark:text-slate-300 text-slate-900",
                 ) || "")
@@ -140,7 +140,7 @@ export function SidebarMiddlePart({
                 className={
                   "jsx-7078ffb922cb3c38 " +
                   (joinClassNames(
-                    "always-dark" === eb2
+                    eb2 === "always-dark"
                       ? "text-white/70 bg-white/10"
                       : "text-slate-900/70 bg-slate-900/10 dark:text-white/70 dark:bg-white/10",
                     "whitespace-nowrap text-xs h-4 px-1 rounded-full flex items-center justify-center",
@@ -205,7 +205,7 @@ export function SidebarMiddlePart({
                     id: "oQ_KtC",
                   })}
                   className={joinClassNames(
-                    "always-dark" === eb2
+                    eb2 === "always-dark"
                       ? "text-white sm:hover:bg-white/20 active:bg-white/25 active:text-white disabled:text-neutral-400"
                       : "dark:text-white sm:dark:hover:bg-white/20 dark:active:bg-white/25 text-slate-900 sm:hover:bg-slate-900/15 active:bg-slate-900/25 dark:disabled:text-neutral-400 disabled:text-neutral-50",
                     "flex items-center justify-center aspect-square p-1 rounded-md cursor-default transition-all group-[&[data-open=true]]:opacity-100 group-[&[data-open=true]]:w-auto",
@@ -303,7 +303,7 @@ export function SidebarMiddlePart({
             </Stack>
           </div>
         )}
-        {0 === filteredChats.length && 0 === asArray(folderList4).length ? (
+        {filteredChats.length === 0 && asArray(folderList4).length === 0 ? (
           K10 ? (
             <Stack
               className="jsx-7078ffb922cb3c38"
@@ -329,7 +329,7 @@ export function SidebarMiddlePart({
               className={
                 "jsx-7078ffb922cb3c38 " +
                 (joinClassNames(
-                  "always-dark" === eb2
+                  eb2 === "always-dark"
                     ? "border-slate-900/20 text-white/70"
                     : "border-slate-900/20 text-slate-900/60 dark:border-white/20 dark:text-white/70",
                   "text-center space-y-1 flex flex-col items-center justify-center p-4 border-dashed border-2 rounded-lg mx-2 my-2",

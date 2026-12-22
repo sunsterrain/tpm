@@ -11,6 +11,8 @@ import { VisibleView } from "./VisibleView.jsx";
 import { WorkspaceChangelogUpdateLinkView } from "./WorkspaceChangelogUpdateLinkView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function WorkspaceUpdates({
   updates,
   homeURL,
@@ -25,8 +27,8 @@ export function WorkspaceUpdates({
     value = (
       <a
         data-element-id="workspace-changelog-all-updates-link"
-        href={homeURL ?? void 0}
-        aria-disabled={homeURL ? void 0 : "true"}
+        href={homeURL ?? undefined}
+        aria-disabled={homeURL ? undefined : "true"}
         target="_blank"
         rel="noopener noreferrer"
         className="group inline-flex items-center gap-1 rounded-md text-sm font-medium text-blue-600 transition-colors hover:text-blue-700 focus-visible:outline-blue-500 focus-visible:outline-offset-2 aria-disabled:cursor-default aria-disabled:opacity-50 dark:text-blue-400 dark:hover:text-blue-300"
@@ -39,7 +41,7 @@ export function WorkspaceUpdates({
       </a>
     );
   return (
-    <Stack layout="row" minHeightZero className="flex-col">
+    <Stack layout="column" minHeightZero>
       <Stack noShrink px="4" pb="2" pt="3.5">
         <Text as="h2" scale="sm" weight="semibold" tone="strong">
           <Trans id="3ePd3I" />
@@ -56,7 +58,7 @@ export function WorkspaceUpdates({
         pb="1.5"
         className="focus:outline-none"
       >
-        <Stack position="relative" layout="grid" columns="1">
+        <ResponsiveGrid columns={1} position="relative">
           <VisibleView
             visible={isMissing}
             className={
@@ -92,17 +94,21 @@ export function WorkspaceUpdates({
               </ol>
             ) : error ? (
               <Stack
-                layout="row"
-                grow
-                className="flex-col"
+                layout="column"
                 align="center"
                 justify="center"
-                px="6"
+                grow
                 textAlign="center"
+                px="6"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-900/5 text-slate-500 dark:bg-white/10 dark:text-slate-400">
+                <Text
+                  tone="soft"
+                  layout="row"
+                  rounded="full"
+                  className="h-10 w-10 justify-center bg-slate-900/5 dark:bg-white/10"
+                >
                   <CloudOffIcon className="h-5 w-5" aria-hidden="true" />
-                </span>
+                </Text>
                 <Text
                   as="p"
                   role="alert"
@@ -112,38 +118,48 @@ export function WorkspaceUpdates({
                 >
                   <Trans id="V0dXB5" />
                 </Text>
-                <button
+                <Button
                   data-element-id="workspace-changelog-retry-button"
                   type="button"
                   onClick={() => {
                     divRef.current?.focus();
                     onRetry();
                   }}
-                  className="mt-2 cursor-default rounded-lg px-3 py-1.5 text-sm font-medium text-blue-600 transition-colors hover:bg-blue-600/10 focus-visible:outline-blue-500 dark:text-blue-400 dark:hover:bg-blue-400/10"
+                  rounded="lg"
+                  weight="medium"
+                  transition="colors"
+                  scale="sm"
+                  padding="compact"
+                  cursor="default"
+                  className="mt-2 text-blue-600 hover:bg-blue-600/10 focus-visible:outline-blue-500 dark:text-blue-400 dark:hover:bg-blue-400/10"
                 >
                   <Trans id="6gRgw8" />
-                </button>
+                </Button>
               </Stack>
             ) : (
               <Stack
-                layout="row"
-                grow
-                className="flex-col"
+                layout="column"
                 align="center"
                 justify="center"
-                px="6"
+                grow
                 textAlign="center"
+                px="6"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-900/5 text-slate-500 dark:bg-white/10 dark:text-slate-400">
+                <Text
+                  tone="soft"
+                  layout="row"
+                  rounded="full"
+                  className="h-10 w-10 justify-center bg-slate-900/5 dark:bg-white/10"
+                >
                   <NewspaperIcon className="h-5 w-5" aria-hidden="true" />
-                </span>
+                </Text>
                 <Text as="p" mt="3" scale="sm" tone="soft">
                   <Trans id="xwh17S" />
                 </Text>
               </Stack>
             )}
           </div>
-        </Stack>
+        </ResponsiveGrid>
       </Stack>
       {newVersionAvailable ? (
         <Stack

@@ -33,9 +33,11 @@ import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { Text } from "../../components/ui/Text.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { CoverImage } from "../../components/common/CoverImage.jsx";
-import { Text } from "../../components/ui/Text.jsx";
+import { Button } from "../../components/ui/Button.jsx";
+import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { DividedColumn } from "../../components/common/DividedColumn.jsx";
 export function ChatFileActions({
   attachments,
@@ -84,7 +86,7 @@ export function ChatFileActions({
             attachment.blobID ||
             attachment.localBlobID,
         })),
-        ...(null == internalDataSize
+        ...(internalDataSize == null
           ? []
           : [
               {
@@ -140,7 +142,7 @@ export function ChatFileActions({
       let isMissing = !!value3.blobID,
         isMissing2 = !isMissing && attachments2;
       return (
-        <span
+        <Text
           data-tooltip-id="global"
           data-tooltip-content={
             isMissing
@@ -155,7 +157,9 @@ export function ChatFileActions({
                     id: "mMm4ha",
                   })
           }
-          className={joinClassNames("inline-flex shrink-0", value4)}
+          layout="inlineFlex"
+          noShrink
+          className={joinClassNames(value4)}
         >
           {isMissing ? (
             <CloudFilledIcon className="w-4 h-4 text-blue-600 dark:text-blue-500" />
@@ -164,7 +168,7 @@ export function ChatFileActions({
           ) : (
             <CloudOffIcon className="w-4 h-4 text-slate-400 dark:text-slate-500" />
           )}
-        </span>
+        </Text>
       );
     },
     text =
@@ -331,14 +335,21 @@ export function ChatFileActions({
           {items.map((item) => {
             let matches = state === item.id;
             return (
-              <button
+              <Button
                 data-element-id="chat-files-filter-button"
                 data-element-key={item.id}
                 type="button"
                 aria-pressed={matches}
                 onClick={() => setState(item.id)}
+                rounded="full"
+                weight="medium"
+                transition="all"
+                scale="sm"
+                padding="compact"
+                wrap="nowrap"
+                outlineOffset
                 className={joinClassNames(
-                  "whitespace-nowrap text-sm font-medium px-3 py-1.5 rounded-full transition-all focus-visible:outline-blue-500 focus-visible:outline-offset-2",
+                  "focus-visible:outline-blue-500",
                   matches
                     ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900"
                     : "text-gray-600 hover:text-black bg-gray-100 hover:bg-gray-200 dark:text-gray-200 dark:hover:text-white dark:bg-gray-700 dark:hover:bg-gray-600",
@@ -348,7 +359,7 @@ export function ChatFileActions({
                 {item.label}
                 {" ("}
                 {value5[item.id]})
-              </button>
+              </Button>
             );
           })}
         </Stack>
@@ -412,34 +423,47 @@ export function ChatFileActions({
           value={value}
           onChange={(event) => setValue(event.target.value)}
           onKeyDown={(event) => {
-            "Escape" === event.key && callback6();
+            event.key === "Escape" && callback6();
           }}
         />
       ) : null}
-      {0 === items3.length ? (
+      {items3.length === 0 ? (
         <Stack
           py="10"
           textAlign="center"
           textSize="sm"
           className="text-slate-500 dark:text-slate-400"
         >
-          {0 === items2.length ? <Trans id="hxASOt" /> : <Trans id="sVa9ZP" />}
+          {items2.length === 0 ? <Trans id="hxASOt" /> : <Trans id="sVa9ZP" />}
         </Stack>
       ) : state2 === VIEW_GRID ? (
-        <Stack layout="grid" columns="3" columnsSm="4" columnsMd="5" gap="2">
+        <ResponsiveGrid
+          columns={{
+            base: 3,
+            sm: 4,
+            md: 5,
+          }}
+          gap={2}
+        >
           {items3.map((item) => (
-            <div
+            <Stack
               data-element-id="chat-files-item"
               data-element-key={item.key}
+              position="relative"
+              rounded="xl"
+              overflow="hidden"
+              bordered
+              squareAspect
+              group
               className={joinClassNames(
-                "group relative aspect-square rounded-xl overflow-hidden bg-slate-100 dark:bg-white/10 border border-slate-200 dark:border-white/15",
+                "bg-slate-100 dark:bg-white/10 border-slate-200 dark:border-white/15",
                 item.internal ? "cursor-default" : "cursor-pointer",
               )}
-              role={item.internal ? void 0 : "button"}
-              tabIndex={item.internal ? void 0 : 0}
+              role={item.internal ? undefined : "button"}
+              tabIndex={item.internal ? undefined : 0}
               onClick={() => callback(item)}
               onKeyDown={(event) => {
-                ("Enter" === event.key || " " === event.key) && callback(item);
+                (event.key === "Enter" || event.key === " ") && callback(item);
               }}
               data-tooltip-id="global"
               data-tooltip-content={
@@ -493,9 +517,9 @@ export function ChatFileActions({
                   </div>
                 </ReactJsxRuntime.Fragment>
               )}
-            </div>
+            </Stack>
           ))}
-        </Stack>
+        </ResponsiveGrid>
       ) : (
         <DividedColumn>
           {items3.map((item) => (

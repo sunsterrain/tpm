@@ -19,7 +19,7 @@ export const handleMessagesCacheController = async ({
     items.map((item) => {
       let value = Lodash.default.pickBy(
         Lodash.default.pick(item, claudeMessageFields[item.role] || []),
-        (value2) => null != value2,
+        (value2) => value2 != null,
       );
       Array.isArray(value.content) &&
         (value.content = sanitizeClaudeContentBlocks(value.content, {
@@ -44,13 +44,13 @@ export const handleMessagesCacheController = async ({
             )
           ).filter(Boolean);
           (filtered = joinTextParts(filtered)).some(
-            (item) => "image" === item.type,
+            (item) => item.type === "image",
           ) &&
             !filtered.some(
-              (item) => "text" === item.type && (item.text || "").trim(),
+              (item) => item.type === "text" && (item.text || "").trim(),
             ) &&
             (filtered = filtered.map((item) =>
-              "text" === item.type
+              item.type === "text"
                 ? {
                     ...item,
                     text: "(Image)",

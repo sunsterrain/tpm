@@ -1,8 +1,3 @@
 import catalogData from "../catalogs/PerplexityModels.json";
-const options = {
-  exports: {},
-};
-const exports = options.exports;
-options.exports = catalogData;
-const PerplexityModels = options.exports;
+const PerplexityModels = catalogData;
 export { PerplexityModels as default };

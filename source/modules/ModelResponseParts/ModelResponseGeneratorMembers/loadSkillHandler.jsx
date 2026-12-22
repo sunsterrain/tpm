@@ -12,7 +12,7 @@ export async function loadSkillHandler({ callID, params }) {
   } catch (error2) {
     return callback("Invalid JSON arguments for load_skill.");
   }
-  if ("string" != typeof name || 0 === name.length)
+  if (typeof name != "string" || name.length === 0)
     return callback("load_skill requires a non-empty `name` argument.");
   let value2 = this._advertisedSkillsByName?.get(name) || null;
   if (!value2)
@@ -47,7 +47,7 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
         "<skill_resources>",
         ...items.map((item) => {
           let text =
-            "number" == typeof item?.size ? ` size="${item.size}"` : "";
+            typeof item?.size == "number" ? ` size="${item.size}"` : "";
           return `  <file path="${item?.path || ""}"${text} />`;
         }),
         "</skill_resources>",

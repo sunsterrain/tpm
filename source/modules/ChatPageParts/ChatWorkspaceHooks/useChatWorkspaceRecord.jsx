@@ -27,9 +27,9 @@ export function useChatWorkspaceRecord({
   let value12 = React.useCallback(
     ({ action, memory } = {}) => {
       if (memory?.id) {
-        "delete" === action && callback((items) => [...items, memory.id]);
+        action === "delete" && callback((items) => [...items, memory.id]);
         setUserMemories((previousUserMemories) =>
-          "delete" === action
+          action === "delete"
             ? handleStore2({
                 store: previousUserMemories,
                 id: memory.id,

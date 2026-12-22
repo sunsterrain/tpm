@@ -14,7 +14,7 @@ function ActivePromotionHook() {
     setState(Date.now());
   }, []);
   React.useEffect(() => {
-    if (null === state) return;
+    if (state === null) return;
     let nextPromotionChangeTime = getNextPromotionChangeTime(state);
     if (!nextPromotionChangeTime) return;
     let setTimeoutResult = setTimeout(
@@ -24,7 +24,7 @@ function ActivePromotionHook() {
     return () => clearTimeout(setTimeoutResult);
   }, [state]);
   return React.useMemo(() => {
-    if (null === state) return null;
+    if (state === null) return null;
     let activePromotion = getActivePromotion(state);
     if (!activePromotion.phase) return null;
     let date = new Date(getPromotionEnd(activePromotion, state));

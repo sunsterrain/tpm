@@ -14,6 +14,7 @@ import { modelPricing } from "../ProviderCatalog.jsx";
 import { useLingui } from "@lingui/react";
 import * as React from "react";
 import "react/jsx-runtime";
+import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 export function ModelDetails({
   onEdit,
@@ -56,9 +57,11 @@ export function ModelDetails({
     },
     modelPricingEntry = modelPricing[modelInfo?.id] || {},
     Component = ({ price, label: label2, tooltip, id: id }) => (
-      <span
+      <Text
+        layout="row"
+        gap="1"
         className={joinClassNames(
-          "flex items-center gap-1 cursor-default",
+          "cursor-default",
           tooltip
             ? "underline underline-offset-2 decoration-dashed decoration-slate-400"
             : "",
@@ -66,17 +69,17 @@ export function ModelDetails({
         data-tooltip-id="global"
         data-tooltip-content={label2 + (tooltip ? ` (${tooltip})` : "")}
       >
-        {"input_price" === id ? (
+        {id === "input_price" ? (
           <WidthHeightView2 className="rotate-180 w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
-        ) : "output_price" === id ? (
+        ) : id === "output_price" ? (
           <ArrowUpIcon className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
-        ) : "cache_read_price" === id ? (
+        ) : id === "cache_read_price" ? (
           <HistoryRefreshIcon className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
-        ) : "cache_creation_price" === id ? (
+        ) : id === "cache_creation_price" ? (
           <AddCircleDashedIcon className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
         ) : null}
         <span>${price}</span>
-      </span>
+      </Text>
     ),
     items2 = [
       {

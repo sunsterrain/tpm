@@ -116,7 +116,7 @@ let useShowNextMessageContentTokens = LocalState(
 let messageFWsBTs2 = {
   id: "fWsBTs",
 };
-let helper = (value) => (null == value ? "0" : value.toLocaleString("en-US"));
+let helper = (value) => (value == null ? "0" : value.toLocaleString("en-US"));
 function ChatFilesPanel({
   chatID,
   modelInfo,
@@ -154,7 +154,7 @@ function ChatFilesPanel({
       selectedMultimodelIDs,
     }),
     totalTokens = estimatedCost?.totalTokens || 0,
-    createdAt = messages.find((message) => "user" === message.role)?.createdAt,
+    createdAt = messages.find((message) => message.role === "user")?.createdAt,
     el = [
       {
         label: LinguiCore.f._({
@@ -196,7 +196,7 @@ function ChatFilesPanel({
       () =>
         messages
           .map((message) =>
-            "tm_multi_responses" === message.type
+            message.type === "tm_multi_responses"
               ? message.responses.map((response) => response.messages).flat()
               : message,
           )

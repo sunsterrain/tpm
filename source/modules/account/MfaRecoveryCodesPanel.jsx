@@ -176,7 +176,7 @@ function MfaRecoveryCodesSetupPanel({
       setFlag3(false);
       let { ok: ok, json } = await handlePathBody({
         path: "/totp/setup",
-        body: value || void 0,
+        body: value || undefined,
       });
       return ok
         ? (setState2(json), setState("scan"), setState3(false), true)
@@ -293,10 +293,10 @@ function MfaRecoveryCodesSetupPanel({
           {isSecondFactor ? <Trans id="ULm7Fz" /> : <Trans id="gHXLSB" />}
         </DialogSectionHeading>
         <p className={MUTED_TEXT_CLASS}>
-          {"proof" === state ? <Trans id="bQXkWP" /> : <Trans id="T2RepC" />}
+          {state === "proof" ? <Trans id="bQXkWP" /> : <Trans id="T2RepC" />}
         </p>
       </Stack>
-      {"proof" === state ? (
+      {state === "proof" ? (
         <MfaProofCancelButtonView
           data-element-id="mfa-setup-proof-form"
           submitLabel={_({
@@ -310,13 +310,13 @@ function MfaRecoveryCodesSetupPanel({
           error={error}
         />
       ) : null}
-      {"proof" === state ? null : state4 ? (
-        <div
+      {state === "proof" ? null : state4 ? (
+        <Stack
           role="alert"
-          className={joinClassNames(
-            ERROR_NOTICE_CLASS,
-            "flex items-start gap-2",
-          )}
+          layout="row"
+          align="start"
+          gap="2"
+          className={joinClassNames(ERROR_NOTICE_CLASS)}
         >
           <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
           <Stack minZero grow>
@@ -340,7 +340,7 @@ function MfaRecoveryCodesSetupPanel({
               </ThemedButton>
             </Stack>
           </Stack>
-        </div>
+        </Stack>
       ) : (
         <ReactJsxRuntime.Fragment>
           <Stack
@@ -379,9 +379,13 @@ function MfaRecoveryCodesSetupPanel({
                 <div className={FIELD_LABEL_CLASS}>
                   <Trans id="5Onwpd" />
                 </div>
-                <p className={joinClassNames(MUTED_TEXT_CLASS, "mt-0.5")}>
+                <Text
+                  as="p"
+                  mt="0.5"
+                  className={joinClassNames(MUTED_TEXT_CLASS)}
+                >
                   <Trans id="SaiVRo" />
-                </p>
+                </Text>
                 <Stack
                   mt="1.5"
                   layout="row"

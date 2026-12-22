@@ -18,7 +18,7 @@ const UserCharactersHook = (value = []) => {
     state,
     React.useCallback(async (callback) => {
       let value2 = (await getAppStorage().get("TM_useUserCharacters")) || [],
-        state2 = "function" == typeof callback ? callback(value2) : callback;
+        state2 = typeof callback == "function" ? callback(value2) : callback;
       setState(state2);
       await getAppStorage().set("TM_useUserCharacters", state2);
       {

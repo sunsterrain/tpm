@@ -44,14 +44,14 @@ export function PluginsPreviewSettingsButtonView({ plugin }) {
           <Button
             data-element-id="plugins-preview-settings-button"
             onClick={() => setState2((previousState2) => !previousState2)}
-            className="flex min-w-0 items-center"
-            gap="1.5"
             rounded="md"
+            weight="semibold"
+            layout="row"
+            gap="1.5"
+            scale="base"
             padding="slim"
             align="start"
-            scale="base"
-            weight="semibold"
-            extraClassName="text-slate-900 dark:text-white"
+            className="min-w-0 text-slate-900 dark:text-white"
           >
             {state2 ? (
               <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 rotate-90 rtl:-rotate-90" />
@@ -129,7 +129,7 @@ export function PluginsPreviewSettingsButtonView({ plugin }) {
               }}
             />
             {getPluginFunctions(plugin).find(
-              (item) => "mcp" === item.implementationType,
+              (item) => item.implementationType === "mcp",
             ) ? (
               <div>
                 <McpConnectorCredentialsForm
@@ -165,10 +165,18 @@ export function PluginsPreviewSettingsButtonView({ plugin }) {
           className="border-slate-200 dark:border-white/10"
           padding="2"
         >
-          <button
+          <Button
             data-element-id="plugins-preview-debug-button"
             onClick={() => setFlag((previousFlag) => !previousFlag)}
-            className="flex w-full items-center gap-1.5 rounded-md px-2 py-2 text-start text-base font-semibold text-slate-900 dark:text-white"
+            rounded="md"
+            weight="semibold"
+            layout="row"
+            gap="1.5"
+            fullWidth
+            scale="base"
+            padding="slim"
+            align="start"
+            className="text-slate-900 dark:text-white"
           >
             {flag ? (
               <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 rotate-90 rtl:-rotate-90" />
@@ -178,7 +186,7 @@ export function PluginsPreviewSettingsButtonView({ plugin }) {
             <span>
               <Trans id="a5Zg1q" />
             </span>
-          </button>
+          </Button>
           {flag ? (
             state ? (
               <Stack className="ps-7 pe-2" pt="2" pb="2" space="4">
@@ -201,7 +209,7 @@ export function PluginsPreviewSettingsButtonView({ plugin }) {
                     </RedSemiboldText>
                     <pre className="text-xs whitespace-pre-wrap break-words bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-400 p-3 rounded-xl overflow-auto max-h-[400px]">
                       <code>
-                        {"string" == typeof state.error
+                        {typeof state.error == "string"
                           ? state.error
                           : JSON.stringify(state.error, null, 2)}
                       </code>
@@ -215,7 +223,7 @@ export function PluginsPreviewSettingsButtonView({ plugin }) {
                     </SemiboldSmallText>
                     <CodeOutput>
                       <code>
-                        {"string" == typeof state.toolResponse
+                        {typeof state.toolResponse == "string"
                           ? state.toolResponse
                           : JSON.stringify(state.toolResponse, null, 2)}
                       </code>

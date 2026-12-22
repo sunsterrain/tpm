@@ -31,10 +31,10 @@ export function CloudSyncStripeSubscriptionItemView({ subscription }) {
     status = subscription?.data?.status,
     isMissing = !!subscription?.data?.cancel_at_period_end,
     matches2 =
-      "cancelled" === status ||
-      "canceled" === status ||
-      ("active" === status && isMissing),
-    matches3 = "active" === status && !isMissing,
+      status === "cancelled" ||
+      status === "canceled" ||
+      (status === "active" && isMissing),
+    matches3 = status === "active" && !isMissing,
     cloudStoragePlanName = getCloudStoragePlanName(
       getSubscriptionItemProduct(dataEntry) ||
         subscription?.data?.plan?.product,
@@ -163,13 +163,14 @@ export function CloudSyncStripeSubscriptionItemView({ subscription }) {
           type="button"
           onClick={handleClick}
           disabled={isDisabled}
-          noShrink
+          variant="linkSoft"
+          weight="medium"
           layout="inlineRow"
           gap="1.5"
-          scale="xs"
-          weight="medium"
-          className="text-blue-600 dark:text-blue-400 hover:underline focus-visible:underline disabled:text-slate-400 dark:disabled:text-slate-500 disabled:no-underline"
           transition="colors"
+          scale="xs"
+          noShrink
+          className="focus-visible:underline disabled:text-slate-400 dark:disabled:text-slate-500 disabled:no-underline"
         >
           {isDisabled ? <LoadingSpinner /> : null}
           <span>

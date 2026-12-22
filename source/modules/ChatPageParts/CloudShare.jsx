@@ -18,10 +18,9 @@ import * as LodashPick from "lodash/pick";
 import * as FastJsonStableStringify from "fast-json-stable-stringify";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
-import { TextInput } from "../components/common/TextInput.jsx";
+import { Field } from "../components/ui/Field.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
-import { PrimaryButton } from "../components/common/PrimaryButton.jsx";
 export function CloudShare({
   chatData,
   onOpenManageSharedLinks,
@@ -97,7 +96,7 @@ export function CloudShare({
                 return {
                   metadata: {
                     ...value2.metadata,
-                    localBlobID: void 0,
+                    localBlobID: undefined,
                     base64: base64,
                   },
                 };
@@ -119,7 +118,7 @@ export function CloudShare({
               c: md5HashResult,
             }),
           });
-        if (413 === response.status) {
+        if (response.status === 413) {
           setState2(
             CoreI18n._({
               id: "3IkOye",
@@ -170,8 +169,8 @@ export function CloudShare({
                     <Button
                       data-element-id="cloud-share-manage-links-button"
                       onClick={onOpenManageSharedLinks}
+                      variant="link"
                       weight="semibold"
-                      className="text-blue-500 hover:underline"
                       layout="inlineCenter"
                       gap="1"
                     />
@@ -197,12 +196,16 @@ export function CloudShare({
                   : ""}
               </div>
             </Stack>
-            <TextInput
+            <Field
               data-element-id="cloud-share-share-link-input"
               onClick={() => {
                 setFlag(true);
                 navigator.clipboard?.writeText(apiOrigin2 + state.shareLink);
               }}
+              variant="raisedLight"
+              scale="field"
+              rounded="md"
+              layout="none"
               value={apiOrigin2 + state.shareLink}
               readOnly={true}
             />
@@ -225,12 +228,16 @@ export function CloudShare({
                   : ""}
               </div>
             </Stack>
-            <TextInput
+            <Field
               data-element-id="cloud-share-delete-link-input"
               onClick={() => {
                 setFlag2(true);
                 navigator.clipboard?.writeText(apiOrigin2 + state.deleteLink);
               }}
+              variant="raisedLight"
+              scale="field"
+              rounded="md"
+              layout="none"
               value={apiOrigin2 + state.deleteLink}
               readOnly={true}
             />
@@ -307,16 +314,24 @@ export function CloudShare({
             </FieldLabel>
           </Stack>
           <Stack my="4" textAlign="center">
-            <PrimaryButton
+            <Button
               data-element-id="cloud-share-create-button"
               disabled={flag3 || !isChecked}
               onClick={handleClick}
+              variant="primary"
+              rounded="md"
+              weight="medium"
+              layout="inlineRow"
+              gap="space1"
+              focusRing
+              scale="sm"
+              padding="md"
             >
               <ShareOutlineIcon className="w-4 h-4" />
               <span>
                 <Trans id="QxxWAu" />
               </span>
-            </PrimaryButton>
+            </Button>
           </Stack>
         </div>
       )}

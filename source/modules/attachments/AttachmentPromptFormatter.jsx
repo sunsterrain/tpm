@@ -11,12 +11,12 @@ let formatAttachmentDescription = (value) => {
       name: metadata.name,
       type: metadata.type,
       source: value.source?.kind,
-      size: metadata.size ? formatBytes(metadata.size) : void 0,
+      size: metadata.size ? formatBytes(metadata.size) : undefined,
       totalLines: metadata.totalLines,
       width: metadata.width,
       height: metadata.height,
     })
-      .filter(([, value2]) => null != value2)
+      .filter(([, value2]) => value2 != null)
       .map(
         ([value2, value3]) =>
           `${value2}="${String(value3).replace(/"/g, "&quot;")}"`,

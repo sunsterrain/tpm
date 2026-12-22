@@ -18,6 +18,7 @@ import { VoiceInputButtonView } from "../VoiceInputButtonView.jsx";
 import { ToggleKbButtonView } from "../ToggleKbButtonView.jsx";
 import { ThinkingEffortButton } from "../ThinkingEffortButton.jsx";
 import { BackgroundModeButton } from "../BackgroundModeButton.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 export function ComposerActions({
   inert,
@@ -76,10 +77,15 @@ export function ComposerActions({
   showEstimatedCost2,
 }) {
   return (
-    <div
+    <Stack
       inert={inert}
+      layout="row"
+      align="center"
+      justify="start"
+      gap="2"
+      grow
+      minZero
       className={joinClassNames4(
-        "flex items-center justify-start gap-2 min-w-0 flex-1",
         inert ? "opacity-50 grayscale" : "scroll-indicator-gradient",
       )}
     >
@@ -315,12 +321,12 @@ export function ComposerActions({
             })}
             data-tooltip-content={
               aV2
-                ? void 0
+                ? undefined
                 : i18n._({
                     id: "-2KIdc",
                   })
             }
-            data-tooltip-id={aV2 ? void 0 : "global"}
+            data-tooltip-id={aV2 ? undefined : "global"}
             onClick={() => {
               ng2();
               setOpenEditorClicked(true);
@@ -337,14 +343,15 @@ export function ComposerActions({
           >
             <PencilLineIcon className="w-5 h-5 shrink-0" />
             {aV2 ? (
-              <span
+              <Text
+                scale="sm"
+                nowrap
                 className={joinClassNames4(
-                  "text-sm whitespace-nowrap",
                   openEditorClicked ? "" : "animate-activity-text",
                 )}
               >
                 <Trans id="-2KIdc" />
-              </span>
+              </Text>
             ) : null}
           </button>
         ) : null}
@@ -361,6 +368,6 @@ export function ComposerActions({
           modelInfo={t_2}
         />
       ) : null}
-    </div>
+    </Stack>
   );
 }

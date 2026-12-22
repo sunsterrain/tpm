@@ -1,5 +1,5 @@
 export let normalizeFolderOrder = (items) => {
-  if (!items || 0 === items.length) return items;
+  if (!items || items.length === 0) return items;
   let sorted = [...items].sort(
       (left, right) => (left.order || 0) - (right.order || 0),
     ),

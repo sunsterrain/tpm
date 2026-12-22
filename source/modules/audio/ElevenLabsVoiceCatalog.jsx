@@ -1,8 +1,4 @@
-const options = {
-    exports: {},
-  },
-  exports = options.exports;
-options.exports = {
+const ElevenLabsVoiceCatalog = {
   voices: [
     {
       voice_id: "21m00Tcm4TlvDq8ikWAM",
@@ -204,5 +200,4 @@ options.exports = {
     },
   ],
 };
-const ElevenLabsVoiceCatalog = options.exports;
 export { ElevenLabsVoiceCatalog as default };

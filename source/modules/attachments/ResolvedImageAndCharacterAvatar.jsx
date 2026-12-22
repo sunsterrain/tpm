@@ -5,6 +5,7 @@ import { getBlobPresignTokens } from "./SyncBlobPresigning.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { FOLLOW_APP_THEME } from "../state/ApplicationConstants.jsx";
 import { SidebarThemeHook } from "../state/SidebarThemeHook.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 function SrcView({ src, className, ...rest }) {
   let [src2, setSrc2] = React.useState(src);
   React.useEffect(() => {
@@ -92,13 +93,16 @@ function ResolvedImageAndCharacterAvatar({ character, size }) {
       )}
     />
   ) : (
-    <div
+    <Stack
       data-element-id="current-character-avatar"
+      layout="row"
+      align="center"
+      justify="center"
+      shrinkNone
       className={joinClassNames(
-        "always-dark" === value
+        value === "always-dark"
           ? "text-slate-500 bg-slate-200"
           : "text-slate-700 bg-slate-300 dark:text-slate-500 dark:bg-slate-200",
-        "flex-shrink-0 flex items-center justify-center",
         value2,
       )}
     >
@@ -118,7 +122,7 @@ function ResolvedImageAndCharacterAvatar({ character, size }) {
           }[size || "default"],
         )}
       />
-    </div>
+    </Stack>
   );
 }
 export { SrcView };

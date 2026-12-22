@@ -74,7 +74,6 @@ export function useChatComposerFallbackCharacter({
   let [characterSettings2] = useCharacterSettings2({});
   let userCharacters = preloadUserData?.userCharacters;
   let text4 =
-    0 ===
     React.useMemo(
       () =>
         [...(userCharacters || []), ...(systemCharacters || [])]
@@ -86,7 +85,7 @@ export function useChatComposerFallbackCharacter({
             }),
           ),
       [userCharacters, systemCharacters, characterSettings2],
-    ).length
+    ).length === 0
       ? "center"
       : "top";
   let findCharacterByID = React.useCallback(

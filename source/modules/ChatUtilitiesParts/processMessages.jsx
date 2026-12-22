@@ -7,7 +7,7 @@ export function processMessages({ messages, mode }) {
     };
   for (let index = list.length - 1; index >= 0; index--) {
     let listEntry = list[index];
-    if ("string" == typeof listEntry.content && listEntry.content.trim()) {
+    if (typeof listEntry.content == "string" && listEntry.content.trim()) {
       listEntry.content = [
         {
           type: "text",
@@ -21,9 +21,9 @@ export function processMessages({ messages, mode }) {
       for (let index2 = listEntry.content.length - 1; index2 >= 0; index2--) {
         let value = listEntry.content[index2];
         if (
-          "thinking" !== value.type &&
-          ("text" !== value.type ||
-            "string" != typeof value.text ||
+          value.type !== "thinking" &&
+          (value.type !== "text" ||
+            typeof value.text != "string" ||
             value.text.trim())
         ) {
           listEntry.content[index2] = {

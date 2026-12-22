@@ -6,8 +6,8 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { ToolboxApi as ToolboxApiImport } from "../Toolbox.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
-import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 var ToolboxApi = ToolboxApiImport;
 let text =
     "-my-1 p-1 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 disabled:opacity-50",
@@ -27,12 +27,15 @@ export function SecretInput({
     [flag, setFlag] = React.useState(false),
     [state, setState] = React.useState(null),
     value2 = (0, ToolboxApi.v)(value),
-    autoFocus = null !== state && state.lastSentValue === value,
-    matches = "password" === type && !!value && !value2;
+    autoFocus = state !== null && state.lastSentValue === value,
+    matches = type === "password" && !!value && !value2;
   return value2 && !autoFocus ? (
-    <div
+    <Stack
       data-element-id={rest["data-element-id"]}
-      className={joinClassNames(className, "flex items-center gap-3")}
+      layout="row"
+      align="center"
+      gap="3"
+      className={joinClassNames(className)}
     >
       <Text className="grow" truncate>
         ••••••••{(0, ToolboxApi.a)(value)}
@@ -69,7 +72,7 @@ export function SecretInput({
           <TrashIcon width="16px" height="16px" />
         </button>
       )}
-    </div>
+    </Stack>
   ) : (
     <Stack
       data-element-id="secret-input-field-panel"

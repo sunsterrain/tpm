@@ -70,3 +70,15 @@ What a reviewer should look for: a `joinClassNames("fixed part", cond && "x")` w
 - **Matched (checked by a command):** rendered class strings for every converted element (generation-time guard plus unit tests that render before and after), build, parity (49 33 296 and landing controls), audit (0 issues), orphans (0), startup test.
 - **Not matched (known gaps):** the deviations above. No claim that every repeated pattern is merged.
 - **Unverified:** visual identity in a real browser for every screen. Parity covers the landing screen and the logged-out flows only; the licensed app screens are not rendered here.
+
+## Repeated shapes left after regeneration au
+
+Measured on the regeneration `au` module tree (397 files, 4497 intrinsic elements, 120 shared components, 94 layouts, 318 elements with dynamic class names, 227 spread elements skipped, 44 render helpers converted to components at 47 call sites). A scan of every JSX element two levels deep, with class tokens sorted, found 47 multi-element shapes used at least 3 times in at least 2 files. By kind:
+
+- Plain wrappers around one translation (`span`, `option`, `div`, `p`, `label`, `button`, `li`, `b`, `a`, `h4` holding only `<Trans>`, no class): about 780 uses. Left as they are: a component would only rename the tag and hide which element is rendered.
+- SVG groups (`g` holding `path` or `StrokePath` children): about 70 uses in icon files. Each icon has different path data, so a shared component would only take the paths as props. Left inline.
+- Real candidates, not merged in this round (each would need two new regenerations and a parity pass):
+  - a label above a helper line, `div > label > Trans` plus `Stack > Trans`: 8 uses in 3 files (ProfileSettings, PluginFunctions, ApiKeysEncryptCheckboxView);
+  - a label with a translated name and a `Text` hint: 6 uses in 4 custom model inputs (CustomModelIdInput, CustomModelNameInput, CustomModelOpenrouterApiKeyInput and one more);
+  - a field heading over a grey caption, `Stack > Trans` plus `GrayCaptionBlock > Trans`: 4 uses in 2 files (AgentIdentity, PromptEditor);
+  - a span holding a small chevron icon: 4 uses in 2 files (CloudFilesSelectAllCheckbox, SharedLinks).

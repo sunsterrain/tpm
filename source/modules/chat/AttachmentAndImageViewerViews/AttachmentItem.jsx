@@ -8,9 +8,9 @@ import { joinClassNames, formatBytes } from "../../ChatUtilities.jsx";
 import { AttachmentTypeIcon } from "../../attachments/AttachmentTypeIcon.jsx";
 import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { Button } from "../../components/ui/Button.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
-import { Button } from "../../components/ui/Button.jsx";
 import { AttachmentRemoveButton } from "../../components/Attachments/AttachmentRemoveButton.jsx";
 export function AttachmentItem({
   attachmentFile,
@@ -66,7 +66,7 @@ export function AttachmentItem({
         />
       ) : null}
       {C10 ? (
-        <button
+        <Button
           data-element-id="attachment-view-button"
           type="button"
           aria-label={R10({
@@ -80,7 +80,11 @@ export function AttachmentItem({
               attachment: attachmentFile,
             })
           }
-          className="absolute inset-0 z-10 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+          rounded="xl"
+          position="absolute"
+          outlineOffset
+          ring
+          className="inset-0 z-10 focus-visible:outline-2 focus-visible:outline-blue-500"
         />
       ) : null}
       <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-slate-400">
@@ -128,7 +132,7 @@ export function AttachmentItem({
               {V10}
             </Text>
           )}
-          {"clipboard" === $10.source && onRename && !D10 ? (
+          {$10.source === "clipboard" && onRename && !D10 ? (
             <button
               data-element-id="attachment-rename-button"
               type="button"
@@ -168,19 +172,19 @@ export function AttachmentItem({
           ) : null}
           {showPasteAsText &&
           onPasteAsText &&
-          "clipboard" === $10.source &&
+          $10.source === "clipboard" &&
           !D10 ? (
             <Button
               data-element-id="attachment-paste-as-text-button"
               type="button"
               onClick={onPasteAsText}
+              variant="linkSoft"
+              weight="medium"
+              scale="xs"
+              wrap="nowrap"
+              noShrink
               position="relative"
               className="z-20"
-              noShrink
-              wrap="nowrap"
-              scale="xs"
-              weight="medium"
-              extraClassName="text-blue-600 hover:underline dark:text-blue-400"
             >
               <Trans id="U42vrt" />
             </Button>
@@ -201,12 +205,12 @@ export function AttachmentItem({
                         id: "J2eKUI",
                       }))}
               </span>
-              {null != $10.size ? (
+              {$10.size != null ? (
                 <ReactJsxRuntime.Fragment>
                   {" · "}
                   {formatBytes($10.size)}
                 </ReactJsxRuntime.Fragment>
-              ) : null != $10.characters ? (
+              ) : $10.characters != null ? (
                 <ReactJsxRuntime.Fragment>
                   {" "}
                   {"·"}{" "}

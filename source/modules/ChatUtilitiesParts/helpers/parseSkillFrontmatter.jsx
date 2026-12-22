@@ -2,7 +2,7 @@ import JsYamlJsYaml from "js-yaml";
 export const parseSkillFrontmatter = (text) => {
   let object,
     items = [];
-  if ("string" != typeof text)
+  if (typeof text != "string")
     return {
       frontmatter: {},
       body: "",
@@ -37,7 +37,7 @@ export const parseSkillFrontmatter = (text) => {
   }
   return {
     frontmatter:
-      object && "object" == typeof object && !Array.isArray(object)
+      object && typeof object == "object" && !Array.isArray(object)
         ? object
         : {},
     body: trimmed,

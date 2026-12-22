@@ -25,27 +25,26 @@ export function ContentSectionClassNameTitleSectionClassNameView({
         extraClassName="bg-white"
         rounded="2xl"
       >
-        <div className={joinClassNames(contentSectionClassName, "flex-1")}>
+        <Stack grow className={joinClassNames(contentSectionClassName)}>
           {children}
-        </div>
-        <div
-          className={joinClassNames(
-            titleSectionClassName,
-            "flex flex-col gap-1 p-4",
-          )}
+        </Stack>
+        <Stack
+          layout="column"
+          gap="1"
+          padding="4"
+          className={joinClassNames(titleSectionClassName)}
         >
-          <div
-            className={joinClassNames(
-              titleClassName || "text-lg sm:text-xl",
-              "text-start font-medium",
-            )}
+          <Stack
+            textAlign="start"
+            weight="medium"
+            className={joinClassNames(titleClassName || "text-lg sm:text-xl")}
           >
             {title2}
-          </div>
+          </Stack>
           <Text as="p" layout="start" scale="sm" className="text-slate-700">
             {description}
           </Text>
-        </div>
+        </Stack>
       </Stack>
     </div>
   );

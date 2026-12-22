@@ -1,6 +1,7 @@
 import { JoinClassNames } from "./JoinClassNames.jsx";
 import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function TabBar({
   tabList,
@@ -28,25 +29,36 @@ export function TabBar({
     },
     option = options[theme] || options.blue;
   return (
-    <ul
+    <Stack
+      as="ul"
       role="tablist"
       data-element-id={value}
+      layout="row"
+      gap="2"
+      overflow="auto"
+      antialiased
+      scrollbar
       className={JoinClassNames(
         inline
           ? "shrink-0"
           : "w-full border-b border-slate-200 dark:border-white/20",
-        "flex gap-2 antialiased overflow-auto custom-scrollbar",
         className,
       )}
     >
       {tabList.map((item) => (
         <Stack as="li" layout="row" justify="end" key={item.id}>
-          <button
+          <Button
             type="button"
             data-element-id="tab-bar-tab"
             data-element-key={item.id}
+            layout="rowStart"
+            gap="1"
+            padding="wide"
+            cursor="pointer"
+            position="relative"
+            disabledCursor
             className={JoinClassNames(
-              "relative py-4 px-4 flex justify-start items-center gap-1 cursor-pointer disabled:cursor-default disabled:text-neutral-400",
+              "py-4 disabled:text-neutral-400",
               selectedTab?.id === item.id
                 ? JoinClassNames("border-b-2", option.active)
                 : JoinClassNames(
@@ -61,7 +73,7 @@ export function TabBar({
               {item.label}
             </Text>
             {item.hasIndicator ? (
-              "error" === item.indicatorStatus ? (
+              item.indicatorStatus === "error" ? (
                 <span
                   className={JoinClassNames(
                     "absolute top-4 end-0 bg-red-500 w-2 h-2 rounded-full",
@@ -73,9 +85,9 @@ export function TabBar({
                 <span className="absolute top-4 end-0 bg-green-500 w-2 h-2 rounded-full" />
               )
             ) : null}
-          </button>
+          </Button>
         </Stack>
       ))}
-    </ul>
+    </Stack>
   );
 }

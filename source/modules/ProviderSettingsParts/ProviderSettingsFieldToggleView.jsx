@@ -15,15 +15,15 @@ export function ProviderSettingsFieldToggleView({
 }) {
   let { i18n } = useLingui(),
     amount = provider.id + setting.name,
-    matches = void 0 !== draftValue,
+    matches = draftValue !== undefined,
     value = (
       <FieldLabel
         htmlFor={amount}
-        className="antialiased"
+        tone="strong"
         scale="sm"
         weight="semibold"
         leading="5"
-        extraClassName="text-slate-900 dark:text-white"
+        className="antialiased"
       >
         {handleI18nText({
           i18n,
@@ -39,12 +39,12 @@ export function ProviderSettingsFieldToggleView({
         })}
       </Text>
     ) : null;
-  if ("boolean" === setting.type) {
+  if (setting.type === "boolean") {
     let isMissing =
-      "boolean" == typeof savedValue ? savedValue : !!setting.defaultValue;
+      typeof savedValue == "boolean" ? savedValue : !!setting.defaultValue;
     return (
       <Stack layout="row" align="center" gap="3">
-        <Stack layout="row" grow className="flex-col">
+        <Stack layout="column" grow>
           {value}
           {value2}
         </Stack>
@@ -59,7 +59,7 @@ export function ProviderSettingsFieldToggleView({
       </Stack>
     );
   }
-  return "password" === setting.type ? (
+  return setting.type === "password" ? (
     <Stack layout="column" gap="2">
       <Stack layout="column">
         {value}

@@ -1,6 +1,6 @@
 import * as FastJsonStableStringify from "fast-json-stable-stringify";
 function helper(value, number) {
-  if ("number" == typeof number) {
+  if (typeof number == "number") {
     let text3 = number.toString();
     if (text3.includes(".")) {
       let [value2, text4] = text3.split(".");

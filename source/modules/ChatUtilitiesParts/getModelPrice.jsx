@@ -6,11 +6,11 @@ export const getModelPrice = (value) => {
     cache_creation2 = value.modelInfo?.pricePerMillionTokens?.cache_creation,
     cache_read2 = value.modelInfo?.pricePerMillionTokens?.cache_read,
     options = {
-      prompt: "number" != typeof prompt2 ? 0 : prompt2 / 1e3,
-      completion: "number" != typeof completion2 ? 0 : completion2 / 1e3,
+      prompt: typeof prompt2 != "number" ? 0 : prompt2 / 1e3,
+      completion: typeof completion2 != "number" ? 0 : completion2 / 1e3,
       cache_creation:
-        "number" != typeof cache_creation2 ? 0 : cache_creation2 / 1e3,
-      cache_read: "number" != typeof cache_read2 ? 0 : cache_read2 / 1e3,
+        typeof cache_creation2 != "number" ? 0 : cache_creation2 / 1e3,
+      cache_read: typeof cache_read2 != "number" ? 0 : cache_read2 / 1e3,
     },
     number = 0,
     number2 = 0,
@@ -76,7 +76,7 @@ export const getModelPrice = (value) => {
     }),
     reasoning_tokens =
       value.usage?.completion_tokens_details?.reasoning_tokens || 0;
-  if ("message" === value.type) {
+  if (value.type === "message") {
     number += amount;
     number2 += value2;
   } else {

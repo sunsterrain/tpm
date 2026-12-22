@@ -233,7 +233,7 @@ export function WebSearchDemo() {
         className="h-full w-20 end-0 inset-y-0 absolute z-10"
       />
       <ReversePauseOnHoverView
-        pauseOnHover={!0}
+        pauseOnHover={true}
         className="bg-white rounded-lg"
       >
         <Stack layout="row" align="center" gapX="4">
@@ -247,8 +247,8 @@ export function WebSearchDemo() {
         </Stack>
       </ReversePauseOnHoverView>
       <ReversePauseOnHoverView
-        pauseOnHover={!0}
-        reverse={!0}
+        pauseOnHover={true}
+        reverse={true}
         className="bg-white rounded-lg"
       >
         <Stack layout="row" align="center" gapX="4">

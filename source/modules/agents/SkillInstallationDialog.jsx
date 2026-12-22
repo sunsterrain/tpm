@@ -53,7 +53,7 @@ function SkillInstallationDialog({
           type="button"
           theme="green"
           onClick={onInstall}
-          disabled={installing || 0 === installCount}
+          disabled={installing || installCount === 0}
         >
           {installing ? (
             <LoadingSpinner className="text-white" />
@@ -151,6 +151,7 @@ import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { GreenCard } from "../components/common/GreenCard.jsx";
+import { Button } from "../components/ui/Button.jsx";
 import { StrokePath } from "../components/ui/StrokePath.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 function SkillPreview({ preview }) {
@@ -237,7 +238,7 @@ function SkillPreviewList({
             }}
           />
         </div>
-        <button
+        <Button
           data-element-id="skills-selection-toggle-all-button"
           type="button"
           onClick={() => {
@@ -246,10 +247,14 @@ function SkillPreviewList({
               : setSelectedNames(new Set(filtered));
           }}
           disabled={disabled}
-          className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline disabled:opacity-50 shrink-0"
+          variant="linkSoft"
+          weight="medium"
+          scale="xs"
+          noShrink
+          className="disabled:opacity-50"
         >
           {matches ? <Trans id="U-R4tW" /> : <Trans id="wgNoIs" />}
-        </button>
+        </Button>
       </Stack>
       <Stack as="ul" layout="column" gap="2">
         {previews.map((preview) => {

@@ -10,6 +10,7 @@ import { useLingui, Trans } from "@lingui/react";
 import { IncludeDarkModeView } from "./IncludeDarkModeView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 export function LandingHero({
   title: title2,
   description,
@@ -20,7 +21,16 @@ export function LandingHero({
 }) {
   let { i18n, _: _ } = useLingui();
   return (
-    <section className="relative isolate px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 pb-24 sm:pb-32">
+    <Stack
+      as="section"
+      position="relative"
+      pxLg="8"
+      pb="24"
+      pt="28"
+      px="4"
+      pxSm="6"
+      className="isolate sm:pt-36 sm:pb-32"
+    >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[760px] overflow-hidden"
@@ -130,20 +140,15 @@ export function LandingHero({
           </Text>
         </Stack>
       </div>
-      <Stack
+      <ResponsiveGrid
         as="ul"
-        mx="auto"
-        mt="14"
-        mtSm="16"
-        layout="grid"
-        className="max-w-6xl"
-        columns="1"
-        columnsSm="2"
-        columnsLg="4"
+        columns={{
+          base: 1,
+          sm: 2,
+          lg: 4,
+        }}
         gap="px"
-        overflow="hidden"
-        rounded="2xl"
-        extraClassName="bg-slate-200 ring-1 ring-slate-200 shadow-sm"
+        className="mx-auto mt-14 sm:mt-16 max-w-6xl overflow-hidden rounded-2xl bg-slate-200 ring-1 ring-slate-200 shadow-sm"
       >
         {(
           benefits ||
@@ -170,11 +175,11 @@ export function LandingHero({
             </span>
           </Stack>
         ))}
-      </Stack>
+      </ResponsiveGrid>
       <Stack mt="14" mtSm="16">
         <IncludeDarkModeView />
       </Stack>
       <GradientBackdrop className="mt-10 sm:mt-14" />
-    </section>
+    </Stack>
   );
 }

@@ -62,7 +62,15 @@ export function TagFilterMenuButtonView({
           "flex flex-col absolute start-0 z-20 mt-2 w-56 rounded-xl bg-white dark:bg-[--main-dark-popup-color] dark:border-slate-700 shadow-lg border border-slate-200 focus:outline-none !overflow-hidden",
         )}
       >
-        <div className="p-2 max-h-[300px] w-full flex-1 overflow-y-auto overflow-x-hidden custom-scrollbar h-fit space-y-1">
+        <Stack
+          space="1"
+          fullWidth
+          grow
+          padding="2"
+          overflow="yAuto"
+          scrollbar
+          className="max-h-[300px] overflow-x-hidden h-fit"
+        >
           <input
             data-element-id="tag-filter-search-input"
             type="search"
@@ -112,9 +120,9 @@ export function TagFilterMenuButtonView({
               <Trans id="WRRjA9" />
             </Text>
           )}
-        </div>
+        </Stack>
         {tagsForFilter.length > 0 &&
-        ("" === value2.trim() || items.length > 0) ? (
+        (value2.trim() === "" || items.length > 0) ? (
           <Stack
             px="2"
             py="1"

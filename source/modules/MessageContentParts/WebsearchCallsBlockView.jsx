@@ -17,15 +17,15 @@ export function WebsearchCallsBlockView({ calls }) {
   if (!items.length) return null;
   let found =
     (getProviderTools() || []).find(
-      (item) => "PROVIDER_WEB_SEARCH" === item.providerToolID,
+      (item) => item.providerToolID === "PROVIDER_WEB_SEARCH",
     ) || null;
   return (
     <Stack data-element-id="websearch-calls-block" mb="2">
       {items.map((item, index) => {
         let description2 =
-            "string" == typeof item?.description ? item.description : "",
-          query2 = "string" == typeof item?.query ? item.query : "",
-          status2 = "string" == typeof item?.status ? item.status : "",
+            typeof item?.description == "string" ? item.description : "",
+          query2 = typeof item?.query == "string" ? item.query : "",
+          status2 = typeof item?.status == "string" ? item.status : "",
           value = description2
             ? (function ({ description, i18n: i18n2 }) {
                 let match = description.match(SEARCH_ACTION_PATTERN);
@@ -75,7 +75,7 @@ export function WebsearchCallsBlockView({ calls }) {
                 i18n,
               })
             : (function ({ status, query, i18n: i18n2 }) {
-                return "completed" === status
+                return status === "completed"
                   ? query
                     ? i18n2._({
                         id: "rpif_d",
@@ -86,7 +86,7 @@ export function WebsearchCallsBlockView({ calls }) {
                     : i18n2._({
                         id: "Lv5YgE",
                       })
-                  : "in_progress" === status || "running" === status
+                  : status === "in_progress" || status === "running"
                     ? query
                       ? i18n2._({
                           id: "nBSB4s",

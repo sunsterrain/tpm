@@ -33,8 +33,11 @@ import { ChatBubbleIcon } from "../ChatBubbleIcon.jsx";
 import { UserProfileImageView } from "../UserProfileImageView.jsx";
 import { ChatFilterSort } from "../ChatFilterSort.jsx";
 import * as React from "react";
-import { Stack } from "../../components/ui/Stack.jsx";
+import { ContainerBox } from "../../components/ui/ContainerBox.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Button } from "../../components/ui/Button.jsx";
+import { Field } from "../../components/ui/Field.jsx";
 export function SidebarBeginningPart({
   eb: eb2,
   eJ: eJ2,
@@ -75,20 +78,19 @@ export function SidebarBeginningPart({
         className={
           "jsx-7078ffb922cb3c38 " +
           (joinClassNames(
-            "always-dark" === eb2
+            eb2 === "always-dark"
               ? "bg-[--workspace-color]"
               : "bg-slate-100 dark:bg-[--workspace-color]",
             "p-2 space-y-3",
           ) || "")
         }
       >
-        <Stack
+        <ContainerBox
           className="jsx-7078ffb922cb3c38"
           layout="row"
           align="center"
           justify="center"
           gapX="2"
-          container
         >
           <IconIconPositionView
             onClick={eJ2}
@@ -114,7 +116,7 @@ export function SidebarBeginningPart({
               className={
                 "jsx-7078ffb922cb3c38 " +
                 (joinClassNames(
-                  "always-dark" === eb2
+                  eb2 === "always-dark"
                     ? "hover:bg-white/20 focus:bg-white/20"
                     : "hover:bg-slate-900/15 focus:bg-slate-900/15 dark:hover:bg-white/20 dark:focus:bg-white/20",
                   "p-1 -m-1 cursor-default group flex items-center justify-center font-medium flex-col focus:outline-none focus:ring-0 rounded-[15px] flex-shrink-0 focus:outline-0 transition-colors",
@@ -138,7 +140,7 @@ export function SidebarBeginningPart({
               size="extra-medium"
             />
           )}
-        </Stack>
+        </ContainerBox>
         <Stack
           className="jsx-7078ffb922cb3c38 h-11"
           justify="start"
@@ -165,13 +167,13 @@ export function SidebarBeginningPart({
               value={K10}
               onChange={(event) => V10(event.target.value)}
               onKeyDown={(event) => {
-                27 === event.keyCode && V10("");
+                event.keyCode === 27 && V10("");
               }}
               className={
                 "jsx-7078ffb922cb3c38 " +
                 (joinClassNames(
                   "w-full grow h-full ps-8 pe-6 text-base leading-normal rounded-xl col-start-1 row-start-1 border-0 focus:ring-2 focus:ring-blue-600 focus:ring-inset",
-                  "always-dark" === eb2
+                  eb2 === "always-dark"
                     ? "placeholder:text-white/70 text-white bg-[color:--sidebar-color] "
                     : "dark:placeholder:text-white/70 placeholder:text-slate-500 text-slate-900 bg-slate-900/10 dark:text-white dark:bg-[color:--sidebar-color] ",
                 ) || "")
@@ -182,7 +184,7 @@ export function SidebarBeginningPart({
                 "jsx-7078ffb922cb3c38 " +
                 (joinClassNames(
                   "pointer-events-none absolute inset-x-0 ps-2 self-center justify-self-start",
-                  "always-dark" === eb2
+                  eb2 === "always-dark"
                     ? "text-white/70"
                     : "dark:text-white/70 text-slate-500",
                 ) || "")
@@ -199,7 +201,7 @@ export function SidebarBeginningPart({
               className={
                 "jsx-7078ffb922cb3c38 " +
                 (joinClassNames(
-                  "always-dark" === eb2
+                  eb2 === "always-dark"
                     ? "text-white"
                     : "dark:text-white text-slate-500",
                   K10 ? "block" : "hidden",
@@ -268,7 +270,7 @@ export function SidebarBeginningPart({
             align="center"
           >
             {tags.map((tag, index) => (
-              <button
+              <Button
                 data-element-id="sidebar-tag-filter-button"
                 data-element-key={tag.id}
                 onClick={(event) => {
@@ -281,12 +283,17 @@ export function SidebarBeginningPart({
                 style={{
                   backgroundColor: nameToHexColor(tag.name),
                 }}
-                className="jsx-7078ffb922cb3c38 cursor-default text-white text-xs space-x-1 flex items-center px-1 py-[2px] rounded-sm whitespace-nowrap hover:opacity-70"
+                layout="row"
+                gap="space1"
+                scale="xs"
+                cursor="default"
+                wrap="nowrap"
+                className="jsx-7078ffb922cb3c38 text-white px-1 py-[2px] rounded-sm hover:opacity-70"
                 key={tag.id}
               >
                 <span className="jsx-7078ffb922cb3c38">{tag.name}</span>
                 <CloseThinIcon />
-              </button>
+              </Button>
             ))}
             {selectedModelIDs.map((selectedModelID) => {
               let found = eU2.find((item) => item.id === selectedModelID);
@@ -322,7 +329,7 @@ export function SidebarBeginningPart({
             gapX="2"
             align="center"
           >
-            <input
+            <Field
               data-element-id="sidebar-select-all-checkbox"
               type="checkbox"
               checked={eq2.length > 0 && eq2.length === filteredChats.length}
@@ -331,7 +338,11 @@ export function SidebarBeginningPart({
                   ? eW2(filteredChats.map((filteredChat) => filteredChat.id))
                   : eW2([]);
               }}
-              className="jsx-7078ffb922cb3c38 w-6 h-6 bg-slate-100 rounded-lg border border-slate-400 appearance-none focus:outline-none focus:ring-0 focus:ring-offset-0 focus-visible:outline-none focus-visible:ring-0"
+              variant="soft"
+              scale="box"
+              rounded="lg"
+              layout="none"
+              className="jsx-7078ffb922cb3c38 appearance-none focus:ring-0 focus:ring-offset-0 focus-visible:outline-none focus-visible:ring-0"
             />
             <Menu as="div" className="relative w-full grow">
               <MenuButton
@@ -339,7 +350,7 @@ export function SidebarBeginningPart({
                 disabled={!eq2.length}
                 className={joinClassNames(
                   "w-full rounded-lg border ps-3.5 pe-2.5 group flex items-center justify-center h-9 text-center text-sm font-semibold leading-tight gap-x-1.5 transition-all cursor-default disabled:bg-transparent",
-                  "always-dark" === eb2
+                  eb2 === "always-dark"
                     ? "hover:bg-gray-500 disabled:border-neutral-600 disabled:text-neutral-500 border-slate-600 text-white hover:bg-white/20 active:bg-white/25"
                     : "text-slate-900 border-slate-400 hover:bg-slate-900/10 active:bg-slate-900/15 disabled:text-neutral-400 disabled:border-neutral-300 dark:disabled:border-neutral-600 dark:disabled:text-neutral-500 dark:border-slate-600 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25",
                 )}
@@ -351,7 +362,7 @@ export function SidebarBeginningPart({
                       "jsx-7078ffb922cb3c38 " +
                       (joinClassNames(
                         "text-sm font-medium leading-tight",
-                        "always-dark" === eb2
+                        eb2 === "always-dark"
                           ? "group-disabled:text-neutral-500 text-slate-400 "
                           : "text-slate-400 group-disabled:text-neutral-300 dark:group-disabled:text-neutral-500 dark:text-slate-400 ",
                       ) || "")
@@ -388,7 +399,7 @@ export function SidebarBeginningPart({
                             onFolderSelected: async (value) => {
                               await moveChatsToFolder(
                                 eq2,
-                                "ROOT" === value ? null : value,
+                                value === "ROOT" ? null : value,
                               );
                               callback();
                             },

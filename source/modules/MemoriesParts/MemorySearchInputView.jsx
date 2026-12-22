@@ -71,13 +71,13 @@ export function MemorySearchInputView() {
         [
           ...new Set(
             items2
-              .filter((item) => "agent" === item.scope && item.entityID)
+              .filter((item) => item.scope === "agent" && item.entityID)
               .map((item) => item.entityID),
           ),
         ].sort((left, right) =>
           (value4.get(left) || left).localeCompare(
             value4.get(right) || right,
-            void 0,
+            undefined,
             {
               sensitivity: "base",
             },
@@ -90,13 +90,13 @@ export function MemorySearchInputView() {
         [
           ...new Set(
             items2
-              .filter((item) => "project" === item.scope && item.entityID)
+              .filter((item) => item.scope === "project" && item.entityID)
               .map((item) => item.entityID),
           ),
         ].sort((left, right) =>
           (value5.get(left) || left).localeCompare(
             value5.get(right) || right,
-            void 0,
+            undefined,
             {
               sensitivity: "base",
             },
@@ -123,7 +123,7 @@ export function MemorySearchInputView() {
     ),
     value8 = React.useMemo(
       () =>
-        "all" === value2
+        value2 === "all"
           ? value7
           : value2 === MEMORY_SCOPE_GLOBAL
             ? [
@@ -147,16 +147,16 @@ export function MemorySearchInputView() {
     ),
     callback2 = React.useCallback(
       ({ scope, entityID }) =>
-        "global" === scope
+        scope === "global"
           ? i18n._({
               id: "2GT3Hf",
             })
-          : "agent" === scope
+          : scope === "agent"
             ? value4.get(entityID) ||
               i18n._({
                 id: "Ef7StM",
               })
-            : "project" === scope
+            : scope === "project"
               ? value5.get(entityID) ||
                 i18n._({
                   id: "Ef7StM",
@@ -231,7 +231,7 @@ export function MemorySearchInputView() {
       scheduleSync();
     },
     value10 =
-      0 === items2.length
+      items2.length === 0
         ? i18n._({
             id: "Tpp4Di",
           })
@@ -259,7 +259,7 @@ export function MemorySearchInputView() {
           className="!w-auto"
         />
       </Stack>
-      {0 === items5.length ? (
+      {items5.length === 0 ? (
         <div className="text-slate-500 dark:text-slate-400 text-sm w-full py-8 px-4 text-center border-2 border-slate-300 border-dashed rounded-xl dark:border-slate-600">
           {value10}
         </div>
@@ -267,7 +267,7 @@ export function MemorySearchInputView() {
         <Stack as="ul" space="1">
           {items5.map((item) => {
             let callback2Result =
-                "global" === item.scope
+                item.scope === "global"
                   ? getMemoryScopeLabel(item.scope)
                   : callback2({
                       scope: item.scope,
@@ -305,11 +305,17 @@ export function MemorySearchInputView() {
                   onClick={() => setMemory(item)}
                   className="flex min-w-0 flex-1 cursor-pointer items-start gap-3 text-start"
                 >
-                  <div
-                    className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${memoryScopeStyle.className}`}
+                  <Stack
+                    layout="row"
+                    align="center"
+                    justify="center"
+                    noShrink
+                    rounded="lg"
+                    mt="0.5"
+                    className={`h-8 w-8 ${memoryScopeStyle.className}`}
                   >
                     <_Viewr className="h-4 w-4" aria-hidden="true" />
-                  </div>
+                  </Stack>
                   <Stack minZero>
                     <div className="truncate font-semibold text-slate-900 dark:text-slate-100">
                       {value6.get(item.id).title}
@@ -321,9 +327,17 @@ export function MemorySearchInputView() {
                       gapX="2"
                       gapY="1"
                     >
-                      <span className="max-w-full truncate rounded-md bg-slate-100 px-1.5 py-0.5 text-xs font-medium text-slate-600 dark:bg-white/10 dark:text-slate-300">
+                      <Text
+                        scale="xs"
+                        weight="medium"
+                        truncate
+                        rounded="md"
+                        px="1.5"
+                        py="0.5"
+                        className="max-w-full bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300"
+                      >
                         {callback2Result}
-                      </span>
+                      </Text>
                       {value9 ? (
                         <Text scale="xs" tone="soft">
                           <Trans

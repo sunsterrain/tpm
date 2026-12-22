@@ -1,4 +1,5 @@
 {
+  "reorder": true,
   "features": {
     "Admin": "Admin",
     "Agents": "Agents",

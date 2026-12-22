@@ -18,18 +18,18 @@ export function SortableItem({
     options = {
       transform: CSS.Translate.toString(transform),
       transition,
-      zIndex: isDragging ? 10 : void 0,
-      position: isDragging ? "relative" : void 0,
-      opacity: isDragging ? 0.3 : void 0,
+      zIndex: isDragging ? 10 : undefined,
+      position: isDragging ? "relative" : undefined,
+      opacity: isDragging ? 0.3 : undefined,
     },
-    matches = "function" == typeof children;
+    matches = typeof children == "function";
   return (
     <div
       className={className}
       ref={setNodeRef}
       style={options}
-      {...(customHandlePosition ? void 0 : listeners)}
-      {...(customHandlePosition ? void 0 : attributes)}
+      {...(customHandlePosition ? undefined : listeners)}
+      {...(customHandlePosition ? undefined : attributes)}
     >
       {matches && customHandlePosition
         ? children({

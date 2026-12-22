@@ -29,7 +29,7 @@ export async function memoryCmdHandler({ callID, params }) {
       pluginUUID: MEMORY_PLUGIN_UUID,
       pluginResponse: {
         type: "respond_to_ai",
-        inputParams: "string" == typeof params ? tryParseJson(params) : params,
+        inputParams: typeof params == "string" ? tryParseJson(params) : params,
       },
     });
   } catch (error2) {

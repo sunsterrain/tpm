@@ -1,14 +1,10 @@
 import { SupportedLocaleCatalogApi as SupportedLocaleCatalogApiImport } from "../data/SupportedLocaleCatalog.jsx";
 import SupportedLocaleCatalog from "../data/SupportedLocaleCatalog.jsx";
-const options = {
-    exports: {},
-  },
-  exports = options.exports;
 let filtered = (
     SupportedLocaleCatalog ?? SupportedLocaleCatalogApiImport
   ).filter((item) => !item.hidden),
   mapped = filtered.map((item) => item.locale),
-  filtered2 = mapped.filter((item) => "en" !== item),
+  filtered2 = mapped.filter((item) => item !== "en"),
   items = ["/apikey", "/apps", "/buy", "/contact", "/faqs", "/self-host-guide"],
   items2 = ["/blog", "/guide", "/mcp", "/self-hosted-ai", "/skills"],
   text = "/home",
@@ -36,12 +32,12 @@ let filtered = (
   callback5 = (value) => {
     let [value2, value3] = callback3(value || "/"),
       list = callback4(value2);
-    return "en" === list
+    return list === "en"
       ? value2 + value3
       : (value2.slice(list.length + 1) || text) + value3;
   },
   _ = "siteLocale";
-options.exports = {
+const SiteLocaleAndPathUtilities = {
   SITE_LOCALE_QUERY_PARAM: _,
   getPathWithQuery: ({ pathname, query }) => {
     let uRLSearchParams = new URLSearchParams();
@@ -67,7 +63,7 @@ options.exports = {
   SITE_LOCALE_COOKIE_DAYS: 30,
   getLocalizedPath: (value, value2) => {
     let [text2, value3] = callback3(callback5(value));
-    return "en" !== value2 && callback2(value2) && callback(text2)
+    return value2 !== "en" && callback2(value2) && callback(text2)
       ? (text2 === text ? `/${value2}` : `/${value2}${text2}`) + value3
       : text2 + value3;
   },
@@ -76,9 +72,8 @@ options.exports = {
   isSiteLocale: callback2,
   removeSiteLocaleFromPath: callback5,
 };
-const SiteLocaleAndPathUtilities = options.exports;
 const SiteLocaleAndPathUtilitiesApi = {
-  ...options.exports,
+  ...SiteLocaleAndPathUtilities,
   default: SiteLocaleAndPathUtilities,
 };
 export { SiteLocaleAndPathUtilitiesApi };

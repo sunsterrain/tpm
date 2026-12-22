@@ -4,7 +4,7 @@ export let hueToColor = ({
   format = "string",
   saturation = 76,
 }) =>
-  "string" === format
+  format === "string"
     ? `hsl(${hue}deg ${saturation}% ${level}%)`
     : {
         h: hue,

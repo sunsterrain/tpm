@@ -81,7 +81,7 @@ export function useChatComposerRenderAvatar({
                     (item2) => item2.openaiSpec?.name === value6.function.name,
                   ) || item.id === value6.function.name,
             )
-          : void 0,
+          : undefined,
     [items6],
   );
   let renderAvatar = React.useCallback(

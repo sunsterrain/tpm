@@ -3,13 +3,13 @@ export let createSyncExecutor = () => {
   let items = [];
   return {
     exec: (callback) => {
-      if ("function" != typeof callback)
+      if (typeof callback != "function")
         throw Error("exec must be called with a function");
-      if ("AsyncFunction" === callback.constructor.name)
+      if (callback.constructor.name === "AsyncFunction")
         throw Error("Async functions are not supported");
       try {
         let callback5 = callback();
-        if ("function" != typeof callback5 && void 0 !== callback5)
+        if (typeof callback5 != "function" && callback5 !== undefined)
           throw Error(
             `Function "${callback.name}" must return another function or undefined. Got ${typeof callback5} instead (${JSON.stringify(callback5)})`,
           );

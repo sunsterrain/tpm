@@ -19,6 +19,7 @@ import {
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function TrustConnection({
   maskedEmail,
   connectionType,
@@ -41,14 +42,14 @@ export function TrustConnection({
       id: "fWsBTs",
     }),
     _10Result =
-      "sso" === connectionType
+      connectionType === "sso"
         ? _10({
             id: "YEOVrT",
           })
         : _10({
             id: "b_j06W",
           }),
-    _ = 8 === value.length && !readOnly && !flag;
+    _ = value.length === 8 && !readOnly && !flag;
   React.useEffect(() => {
     ref.current?.focus();
   }, []);
@@ -124,16 +125,16 @@ export function TrustConnection({
       </Stack>
       {flag2 ? (
         <div>
-          <div
+          <Stack
             role="alert"
-            className={joinClassNames(
-              WARNING_NOTICE_CLASS,
-              "flex items-start gap-2",
-            )}
+            layout="row"
+            align="start"
+            gap="2"
+            className={joinClassNames(WARNING_NOTICE_CLASS)}
           >
             <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{text}</span>
-          </div>
+          </Stack>
           <ThemedButton
             data-element-id="login-connection-trust-start-over-button"
             className="mt-4 !h-11 w-full !text-sm"
@@ -152,7 +153,12 @@ export function TrustConnection({
           layout="column"
           gap="2"
         >
-          <p id={value3} className={joinClassNames(MUTED_TEXT_CLASS, "mb-2")}>
+          <Text
+            as="p"
+            id={value3}
+            mb="2"
+            className={joinClassNames(MUTED_TEXT_CLASS)}
+          >
             <Trans
               id="Q_P2Af"
               values={{
@@ -169,7 +175,7 @@ export function TrustConnection({
                 ),
               }}
             />
-          </p>
+          </Text>
           <label htmlFor={value2} className={FIELD_LABEL_CLASS}>
             <Trans id="4rEOLU" />
           </label>
@@ -184,7 +190,7 @@ export function TrustConnection({
             spellCheck={false}
             placeholder="12345678"
             aria-describedby={text ? `${value3} ${value4}` : value3}
-            aria-invalid={!!text || void 0}
+            aria-invalid={!!text || undefined}
             className="font-mono tracking-widest"
             value={value}
             readOnly={readOnly}
@@ -205,24 +211,25 @@ export function TrustConnection({
           </Stack>
           <div aria-live="polite">
             {text ? (
-              <div
+              <Stack
                 id={value4}
                 role="alert"
-                className={joinClassNames(
-                  ERROR_NOTICE_CLASS,
-                  "mt-2 flex items-start gap-2",
-                )}
+                layout="row"
+                align="start"
+                gap="2"
+                mt="2"
+                className={joinClassNames(ERROR_NOTICE_CLASS)}
               >
                 <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
                 <Stack minZero grow>
                   {text}
                 </Stack>
-              </div>
+              </Stack>
             ) : null}
             {text2 && !text ? (
-              <div className={joinClassNames(MUTED_TEXT_CLASS, "mt-2")}>
+              <Stack mt="2" className={joinClassNames(MUTED_TEXT_CLASS)}>
                 {text2}
-              </div>
+              </Stack>
             ) : null}
           </div>
           <Stack mt="2" layout="column" gap="2">

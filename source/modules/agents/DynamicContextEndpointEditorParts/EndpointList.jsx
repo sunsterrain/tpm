@@ -28,6 +28,7 @@ import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { RedSemiboldText } from "../../components/common/RedSemiboldText.jsx";
 import { GreenSemiboldText } from "../../components/common/GreenSemiboldText.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 export function EndpointList({
   onDelete,
   onFieldChange,
@@ -89,10 +90,12 @@ export function EndpointList({
       </div>
     );
   return flag ? (
-    <div
+    <Stack
       data-element-id="dynamic-context-endpoint-item"
       data-element-key={endpoint.id}
-      className={JoinClassNames(CARD_BORDER_CLASS, "p-4 space-y-4")}
+      space="4"
+      padding="4"
+      className={JoinClassNames(CARD_BORDER_CLASS)}
     >
       <Stack layout="wrap" align="center" justify="between" gap="3">
         <Stack layout="row" align="center" gap="3" minZero>
@@ -100,7 +103,7 @@ export function EndpointList({
             theme="default-light"
             className="dark:bg-white/10 dark:text-white"
           >
-            {"static" === endpoint.source
+            {endpoint.source === "static"
               ? _({
                   id: "xeiujy",
                 })
@@ -191,7 +194,7 @@ export function EndpointList({
           ]}
         />
       </Stack>
-      {"static" === endpoint.source ? (
+      {endpoint.source === "static" ? (
         <Stack space="2">
           {callback2()}
           <StyledTextarea
@@ -267,7 +270,7 @@ export function EndpointList({
                 labelClassName="text-sm"
                 label={<Trans id="Ghn0ZA" />}
               />
-              {"POST" === endpoint.method ? (
+              {endpoint.method === "POST" ? (
                 <LabeledCheckbox
                   data-element-id="dynamic-context-endpoint-body-checkbox"
                   checked={!!endpoint.hasBody}
@@ -280,7 +283,7 @@ export function EndpointList({
                 />
               ) : null}
             </Stack>
-            {"POST" === endpoint.method && endpoint.hasBody ? (
+            {endpoint.method === "POST" && endpoint.hasBody ? (
               <Stack space="2">
                 <div className={FIELD_LABEL_CLASS}>
                   <Trans id="yWOswz" />
@@ -454,18 +457,23 @@ export function EndpointList({
           ) : null}
         </Stack>
       )}
-    </div>
+    </Stack>
   ) : (
-    <button
+    <Button
       data-element-id="dynamic-context-endpoint-edit-button"
       data-element-key={endpoint.id}
       onClick={() => setFlag(true)}
+      layout="row"
+      fullWidth
+      transition="colors"
+      padding="wide"
+      align="start"
       className={JoinClassNames(
+        "py-3 gap-3 hover:bg-slate-900/5 dark:hover:bg-white/10",
         CARD_BORDER_CLASS,
-        "w-full px-4 py-3 flex items-center gap-3 text-start hover:bg-slate-900/5 dark:hover:bg-white/10 transition-colors",
       )}
     >
-      {"static" === endpoint.source ? (
+      {endpoint.source === "static" ? (
         <ReactJsxRuntime.Fragment>
           <ThemedBadge
             theme="default-light"
@@ -501,6 +509,6 @@ export function EndpointList({
         </ReactJsxRuntime.Fragment>
       )}
       <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400" />
-    </button>
+    </Button>
   );
 }

@@ -18,11 +18,11 @@ export function useChatComposerHandleExcludeFromContext({
       new Map(
         messages
           .flatMap((message) =>
-            "tm_multi_responses" === message.type
+            message.type === "tm_multi_responses"
               ? message.responses.flatMap((response2) => response2.messages)
               : message,
           )
-          .filter((item) => "tool" === item.role && item.tool_call_id)
+          .filter((item) => item.role === "tool" && item.tool_call_id)
           .map((item) => [item.tool_call_id, item]),
       ),
     [messages],
@@ -80,7 +80,7 @@ export function useChatComposerHandleExcludeFromContext({
   }, [messages]);
   let handleIncludeInContext = React.useCallback(() => {
     let array = Array.from(selectedMessageUUIDs);
-    if (0 !== array.length) {
+    if (array.length !== 0) {
       chatController.excludeMessagesFromContext({
         messageUUIDs: array,
         exclude: false,
@@ -91,7 +91,7 @@ export function useChatComposerHandleExcludeFromContext({
   }, [selectedMessageUUIDs, chatController, handleExit]);
   let handleExcludeFromContext = React.useCallback(() => {
     let array = Array.from(selectedMessageUUIDs);
-    if (0 !== array.length) {
+    if (array.length !== 0) {
       chatController.excludeMessagesFromContext({
         messageUUIDs: array,
         exclude: true,
@@ -102,7 +102,7 @@ export function useChatComposerHandleExcludeFromContext({
   }, [selectedMessageUUIDs, chatController, handleExit]);
   let db = React.useCallback(() => {
     let array = Array.from(selectedMessageUUIDs);
-    if (0 !== array.length) {
+    if (array.length !== 0) {
       chatController.deleteMessagesByUUIDs(array);
       setSelectedMessageUUIDs(new Set());
       handleExit();

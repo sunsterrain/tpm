@@ -21,6 +21,8 @@ import { Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function OnboardingChecklist({
   setOpenAPIKeysPopup,
   setOpenCloudLoginPopup,
@@ -73,7 +75,7 @@ export function OnboardingChecklist({
       },
       {
         id: "LICENSE_KEY",
-        value: false !== licenseVerified,
+        value: licenseVerified !== false,
         name: i18n._({
           id: "FKZXRo",
         }),
@@ -121,7 +123,7 @@ export function OnboardingChecklist({
         >
           <Trans id="pcGj5q" />
         </div>
-        <Stack mt="4" layout="grid" columns="2" gap="2">
+        <ResponsiveGrid columns={2} gap={2} mt="4">
           <a
             data-element-id="onboarding-checklist-docs-link"
             href="https://docs.typingmind.com"
@@ -134,17 +136,25 @@ export function OnboardingChecklist({
             </span>
             ↗
           </a>
-          <button
+          <Button
             data-element-id="onboarding-checklist-dismiss-button"
             onClick={() => setDismissedOnboarding(true)}
             type="submit"
-            className="cursor-default flex justify-center items-center px-3 py-1.5 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
+            variant="primary"
+            rounded="md"
+            weight="medium"
+            layout="rowCenter"
+            gap="2"
+            focusRing
+            scale="sm"
+            padding="compact"
+            cursor="default"
           >
             <span>
               <Trans id="JmZ_-d" />
             </span>
-          </button>
-        </Stack>
+          </Button>
+        </ResponsiveGrid>
       </div>
     </Stack>
   ) : (

@@ -239,17 +239,36 @@ Results: the active tree is regeneration `ap`, digest `77d0bb8e6be8d6078c6a24466
 
 Deviations (full list and the hand-review list in `docs/COMPONENT-SURVEY.md`): elements whose option tokens are interleaved stay plain rather than being reordered (about 365 buttons); dynamic `className` (915), spread elements, plain `svg` and `path` with `fill="currentColor"` stay inline; 93 two-use shapes are not named yet. Not verified: pixel identity of licensed app screens.
 
-## 13. Deferred: recover a real Tailwind setup (only when the user says so)
+## 13. Tailwind setup recovered (2026-12-22, reference only)
 
-Status: not started, on hold by the user's decision (2026-12-21). Nothing in the tree was changed for it.
+Status: recovered as a reference in `tailwind/` (config, pinned versions, and a rule-by-rule check). The build still ships `source/styles/site.css` unchanged, so the appearance can't change. The recovered setup is:
+- tailwindcss 3.4.19 with `darkMode: "class"`
+- @tailwindcss/forms 0.5.6, using the class strategy
+- @tailwindcss/typography 0.5.16, with an override that drops the code, pre and blockquote quote styles at every size. Versions 0.5.14 to 0.5.16 give identical output.
+- @tailwindcss/container-queries 0.1.1
+- autoprefixer with the `defaults` browserslist
 
-Findings so far (read-only): `source/styles/site.css` (362 KB) is compiled Tailwind v3 output (colours as `rgb(r g b / var(--tw-bg-opacity,1))`, `--tw-*` variables, no `@property --tw` or `@layer`, class-based `dark:`), with the typography plugin (`--tw-prose-*`, `prose-invert`) and the container-query utilities (`@[600px]:`). The project has no `tailwindcss` package, config or PostCSS step; components keep Tailwind-style class names that `site.css` already styles.
+Result against site.css (4634 rules): 4079 identical, 3 differing but not visible, 552 that are not Tailwind, and 5 extra. The 552 non-Tailwind rules break down as:
+- katex: 228
+- slick: 47
+- prism theme: 36
+- react-tooltip: 21
+- custom animations and keyframes: 38
+- other custom CSS: 60
 
-Plan when asked: (1) build a default v3 config plus the typography and container-queries plugins and compile every class used in the source; (2) diff against `site.css` rule by rule, and every difference marks a custom theme value (colours, spacing, fonts, the `475px` and `360px` breakpoints); (3) write those values into `tailwind.config`; (4) keep non-Tailwind rules (`--workspace-width`, `--skeleton-shimmer-highlight`, third-party styles) in a separate CSS file; (5) check that the rebuilt CSS gives the same rules and that parity still matches. Limits: key names and entry order of the original config cannot be recovered, only values.
+See `tailwind/README.md`. Run the check with `cd tailwind && npm install && npm run check`.
 
+Not done, and why:
+- Switching the build to compile Tailwind needs the exact source order and `@layer` placement of the 60 custom rules and 38 animations. Those can't be proven from the bundle, and any reordering risks the cascade.
 
 ## 19. Stale utility names and self-calling wrappers (regenerations `ar`, `as`)
 
 Results: the active tree is regeneration `ar`, digest `3c259c6729ab35b461d55dbb064edc4a7d0c9f3e10e7bdcacd086a65931e5d36`; a second run, `as`, gave the same digest and an identical module tree. On the promoted tree: unit tests 202 of 202, audit-source 1518 files and 0 issues (new contract and self-call gates included), orphans 0, utility audit 31 entries, 146 table keys, 0 stale, `next build source` exit 0, parity matched (49 33 296), `npm run test-start` no page errors, `npm run test-send -- source/out ../src` passed with identical request payloads (Authorization header, roles system and user, last user message, model id, stream, reply shown). The previous tree `ap` failed the send test (stack overflow). Rollbacks outside the project: `modules.pre-ar` and `recovery.pre-ar.json`.
 
 Not verified at runtime: file upload and cloud blob deletion (need a signed-in cloud account and licence state); they are covered only by the static contract gate. See HANDOFF section 19.
+
+## 20. CommonJS wrappers, minifier literals and a steadier appearance check (regenerations `au`, `av`)
+
+Results: the active tree is regeneration `av`, digest `dad0e05b4cb8b14e7f2ebf185d70c8259c6e8c5f46184b861a0641a324b8e773`; regeneration `au` gave the same digest. On the promoted tree: unit tests 219 of 219, audit-source 1483 files and 0 issues, orphans 0, utility audit 31 entries, 146 table keys, 0 contract errors, `next build source` exit 0, parity matched (49 33 296, appearance entries 2701 417 2636) on the second of two runs, `npm run test-start` no page errors, `npm run test-send -- source/out ../src` passed with identical request payloads. The first parity run on the promoted tree failed once on the landing look: a `textarea` box at 530,0,750,24 appeared in the rebuilt page at element 322 of 2521 and not at that spot in the original. This looks like the hidden measuring textarea used by the auto-growing input, caught at a different moment; it is recorded as an open timing flake, not fixed. Rollbacks outside the project: `modules.pre-av` and `recovery.pre-av.json`.
+
+See HANDOFF section 20 and docs/COMPONENT-SURVEY.md (repeated shapes after `au`).

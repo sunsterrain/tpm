@@ -15,7 +15,7 @@ export function ProjectSettingsDialogView({
   return (
     <AppDialog
       data-element-id="project-settings-dialog"
-      open={null !== currentOpenProjectSettingsPopup}
+      open={currentOpenProjectSettingsPopup !== null}
       setOpen={() => setCurrentOpenProjectSettingsPopup(null)}
       max2={true}
       showCloseButton={false}

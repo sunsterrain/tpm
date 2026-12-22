@@ -232,7 +232,9 @@ export async function customModelEditorHandler(
     record3 = Object.fromEntries(
       providerToolDefinitions.map((providerToolDefinition) => [
         providerToolDefinition.id,
-        !!hasProviderToolsResult && void 0 === value7.pluginSupported && void 0,
+        !!hasProviderToolsResult &&
+          value7.pluginSupported === undefined &&
+          undefined,
       ]),
     );
   if (value7.pluginSupported && hasProviderToolsResult)

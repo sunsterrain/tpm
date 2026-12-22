@@ -177,7 +177,7 @@ export const handleDataBuffer = ({ data, buffer = {} }) => {
       let { item } = data;
       return {
         ...buffer,
-        ...("reasoning" === item.type
+        ...(item.type === "reasoning"
           ? {
               _reasoning_finish: Date.now(),
             }

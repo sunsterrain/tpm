@@ -82,7 +82,7 @@ export function createRemoteModelResponseGenerator() {
             signal: this.abortController.signal,
           });
         if (!response.ok) {
-          if (401 === response.status)
+          if (response.status === 401)
             return void this.emit("error", {
               code: "unauthorized",
               message: "Unauthorized.",
@@ -114,9 +114,9 @@ export function createRemoteModelResponseGenerator() {
           flag3 = false,
           modelResponseStreamDecoder = createModelResponseStreamDecoder();
         eventStreamParser.on("data", (value8) => {
-          if ("ping" === value8.event) return;
+          if (value8.event === "ping") return;
           let object = modelResponseStreamDecoder(value8);
-          if ("saveChatAttachments" === object.event)
+          if (object.event === "saveChatAttachments")
             return void items2.push(
               Promise.resolve(this.saveChatAttachments?.(object.data)).catch(
                 (error) => {
@@ -130,29 +130,29 @@ export function createRemoteModelResponseGenerator() {
               ),
             );
           if (object.event) {
-            "messagesAdded" === object.event && items.push(...object.data);
-            "queuedMessagesChanged" === object.event &&
+            object.event === "messagesAdded" && items.push(...object.data);
+            object.event === "queuedMessagesChanged" &&
               (queuedMessages = object.data);
-            if ("continuationRequired" === object.event) {
+            if (object.event === "continuationRequired") {
               if (!object.data?.continuationToken)
                 throw Error("Missing response continuation token.");
               continuationToken = object.data.continuationToken;
               return;
             }
             if (
-              ("closed" === object.event &&
+              (object.event === "closed" &&
                 ((flag2 = true), continuationToken)) ||
-              ("finished" === object.event && continuationToken)
+              (object.event === "finished" && continuationToken)
             )
               return;
-            if ("streamTextChunk" === object.event) {
-              if (null === object.data && null === this.lastIncompleteMessage)
+            if (object.event === "streamTextChunk") {
+              if (object.data === null && this.lastIncompleteMessage === null)
                 return;
               this.lastIncompleteMessage = object.data;
             }
-            "backgroundModeStateChanged" === object.event &&
+            object.event === "backgroundModeStateChanged" &&
               (this.stateful = true);
-            if ("background_poll_timeout" === object.event) {
+            if (object.event === "background_poll_timeout") {
               this.pendingRestart = true;
               setTimeout(() => {
                 this.pendingRestart = false;
@@ -161,18 +161,18 @@ export function createRemoteModelResponseGenerator() {
                 });
               }, 6e3);
             }
-            if ("closed" === object.event && this.pendingRestart) return;
+            if (object.event === "closed" && this.pendingRestart) return;
             let matches =
-              "messagesAdded" === object.event &&
+              object.event === "messagesAdded" &&
               this.lastIncompleteMessage &&
-              object.data.some((item) => "assistant" === item.role);
+              object.data.some((item) => item.role === "assistant");
             matches && (this.lastIncompleteMessage = null);
             this.emit(object.event, object.data);
             matches && this.emit("streamTextChunk", null);
           } else
             console.error(
               "Unknown item type",
-              object && "object" == typeof object
+              object && typeof object == "object"
                 ? Object.keys(object)
                 : typeof object,
             );
@@ -226,8 +226,8 @@ export function createRemoteModelResponseGenerator() {
         Array.isArray(options.content) &&
           (options.content = options.content.filter(
             (item) =>
-              "tool_use" !== item.type ||
-              "string" != typeof item.input_json_string,
+              item.type !== "tool_use" ||
+              typeof item.input_json_string != "string",
           ));
         if (options.tool_calls) {
           options.tool_calls = options.tool_calls.filter(
@@ -241,7 +241,7 @@ export function createRemoteModelResponseGenerator() {
           reason: "success",
         });
       } catch (error2) {
-        if ("AbortError" === error2.name) return;
+        if (error2.name === "AbortError") return;
         console.error("Error in RemoteModelResponseGenerator", error2);
         this.emit("error", {
           code: "internal",

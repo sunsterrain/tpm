@@ -3,7 +3,7 @@ import { formatBytes } from "../ChatUtilities.jsx";
 let list = ["byte", "kilobyte", "megabyte", "gigabyte", "terabyte"];
 function LocalizedFileSizeFormatter(props, number = 2) {
   let locale = i18n.locale || "en";
-  if ("en" === locale) return formatBytes(props, number);
+  if (locale === "en") return formatBytes(props, number);
   let number2 =
     props >= 1
       ? Math.min(Math.floor(Math.log(props) / Math.log(1e3)), list.length - 1)

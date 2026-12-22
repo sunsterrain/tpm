@@ -76,16 +76,22 @@ let buildAnthropicWebSearchCalls = (value) => {
         )
         .map((item, index) => {
           let formatSearchLabelResult,
-            id = "string" == typeof item?.id ? item.id : void 0,
+            id = typeof item?.id == "string" ? item.id : undefined,
             name = item?.name;
-          if ("web_search" === name) {
+          if (name === "web_search") {
             let query =
-              "string" == typeof item?.input?.query ? item.input.query : void 0;
-            formatSearchLabelResult = query ? formatSearchLabel(query) : void 0;
-          } else if ("web_fetch" === name) {
+              typeof item?.input?.query == "string"
+                ? item.input.query
+                : undefined;
+            formatSearchLabelResult = query
+              ? formatSearchLabel(query)
+              : undefined;
+          } else if (name === "web_fetch") {
             let url =
-              "string" == typeof item?.input?.url ? item.input.url : void 0;
-            formatSearchLabelResult = url ? formatReadPageLabel(url) : void 0;
+              typeof item?.input?.url == "string" ? item.input.url : undefined;
+            formatSearchLabelResult = url
+              ? formatReadPageLabel(url)
+              : undefined;
           }
           return {
             id: `aws_call_${md5Hash(id || `${index}:${formatSearchLabelResult || ""}`)}`,
@@ -134,7 +140,7 @@ let mergeTextContentsWithCitations = (value) => {
         value2 = null;
       };
     for (let item of value) {
-      if ("text" !== item.type) {
+      if (item.type !== "text") {
         callback();
         items.push(item);
         continue;
@@ -191,8 +197,8 @@ let resolveMetaBlobText = async (
   { cacheController, blobStorageController },
 ) => {
   if (!text) return null;
-  if ("string" == typeof text) return text;
-  if ("object" != typeof text || !text.metaBlobID) return null;
+  if (typeof text == "string") return text;
+  if (typeof text != "object" || !text.metaBlobID) return null;
   let found = items?.find((item) => item.id === text.metaBlobID);
   if (!found) return null;
   let { rawText } = await parseAttachmentWithCache(found, {
@@ -216,7 +222,7 @@ let handleMessageCacheController = async ({
       : [],
     items2 = Array.isArray(message.content)
       ? message.content.filter(
-          (item) => "text" === item.type && !item.text && item.thoughtSignature,
+          (item) => item.type === "text" && !item.text && item.thoughtSignature,
         )
       : [];
   return [
@@ -245,7 +251,7 @@ let callback2 = (value, value2) => {
     return ["enum", "required", "type"].includes(value2) &&
       mapped.every(
         (item) =>
-          null === item ||
+          item === null ||
           ["string", "number", "boolean"].includes(typeof item),
       )
       ? mapped.sort((left, right) => {
@@ -255,7 +261,7 @@ let callback2 = (value, value2) => {
         })
       : mapped;
   }
-  return value && "object" == typeof value
+  return value && typeof value == "object"
     ? Object.fromEntries(
         Object.keys(value)
           .sort()
@@ -266,7 +272,7 @@ let callback2 = (value, value2) => {
 let normalizeToolParametersSchema = (object) => {
   if (
     !object ||
-    "object" != typeof object ||
+    typeof object != "object" ||
     Array.isArray(object) ||
     (!object.type && !object.anyOf && !object.oneOf && !object.allOf)
   )
@@ -287,14 +293,14 @@ let normalizeToolParametersSchema = (object) => {
       return null;
     record.type = object.type;
   }
-  "string" == typeof object.description &&
+  typeof object.description == "string" &&
     (record.description = object.description);
-  "string" == typeof object.title && (record.title = object.title);
-  void 0 !== object.enum &&
+  typeof object.title == "string" && (record.title = object.title);
+  object.enum !== undefined &&
     Array.isArray(object.enum) &&
-    object.enum.every((item) => "string" == typeof item) &&
+    object.enum.every((item) => typeof item == "string") &&
     (record.enum = object.enum);
-  if ("string" == typeof object.format) {
+  if (typeof object.format == "string") {
     let lowerCased = object.format.toLowerCase();
     ({
       number: ["float", "double"],
@@ -302,21 +308,21 @@ let normalizeToolParametersSchema = (object) => {
       string: ["enum", "date-time"],
     })[record.type]?.includes(lowerCased) && (record.format = lowerCased);
   }
-  "boolean" == typeof object.nullable && (record.nullable = object.nullable);
-  "boolean" == typeof object.nullable && (record.nullable = object.nullable);
-  void 0 !== object.default && (record.default = object.default);
-  void 0 !== object.example && (record.example = object.example);
-  void 0 !== object.minLength &&
-    "string" == typeof object.minLength &&
+  typeof object.nullable == "boolean" && (record.nullable = object.nullable);
+  typeof object.nullable == "boolean" && (record.nullable = object.nullable);
+  object.default !== undefined && (record.default = object.default);
+  object.example !== undefined && (record.example = object.example);
+  object.minLength !== undefined &&
+    typeof object.minLength == "string" &&
     /^\d+$/.test(object.minLength) &&
     (record.minLength = object.minLength);
-  void 0 !== object.maxLength &&
-    "string" == typeof object.maxLength &&
+  object.maxLength !== undefined &&
+    typeof object.maxLength == "string" &&
     /^\d+$/.test(object.maxLength) &&
     (record.maxLength = object.maxLength);
-  "string" == typeof object.pattern && (record.pattern = object.pattern);
-  "number" == typeof object.minimum && (record.minimum = object.minimum);
-  "number" == typeof object.maximum && (record.maximum = object.maximum);
+  typeof object.pattern == "string" && (record.pattern = object.pattern);
+  typeof object.minimum == "number" && (record.minimum = object.minimum);
+  typeof object.maximum == "number" && (record.maximum = object.maximum);
   ["anyOf", "oneOf", "allOf"].forEach((item) => {
     if (Array.isArray(object[item])) {
       let filtered = object[item]
@@ -325,15 +331,15 @@ let normalizeToolParametersSchema = (object) => {
       filtered.length > 0 && (record[item] = filtered);
     }
   });
-  if ("object" === object.type) {
-    "string" == typeof object.minProperties &&
+  if (object.type === "object") {
+    typeof object.minProperties == "string" &&
       /^\d+$/.test(object.minProperties) &&
       (record.minProperties = object.minProperties);
-    "string" == typeof object.maxProperties &&
+    typeof object.maxProperties == "string" &&
       /^\d+$/.test(object.maxProperties) &&
       (record.maxProperties = object.maxProperties);
     Array.isArray(object.propertyOrdering) &&
-      object.propertyOrdering.every((item) => "string" == typeof item) &&
+      object.propertyOrdering.every((item) => typeof item == "string") &&
       (record.propertyOrdering = object.propertyOrdering);
     record.properties = {};
     Object.keys(object.properties || {}).forEach((item) => {
@@ -343,16 +349,16 @@ let normalizeToolParametersSchema = (object) => {
       toolParametersSchema && (record.properties[item] = toolParametersSchema);
     });
     Array.isArray(object.required) &&
-      object.required.every((item) => "string" == typeof item) &&
+      object.required.every((item) => typeof item == "string") &&
       (record.required = object.required.filter(
         (item) => record.properties[item],
       ));
   }
-  if ("array" === object.type) {
-    "string" == typeof object.minItems &&
+  if (object.type === "array") {
+    typeof object.minItems == "string" &&
       /^\d+$/.test(object.minItems) &&
       (record.minItems = object.minItems);
-    "string" == typeof object.maxItems &&
+    typeof object.maxItems == "string" &&
       /^\d+$/.test(object.maxItems) &&
       (record.maxItems = object.maxItems);
     record.items = normalizeToolParametersSchema(object.items) || {};
@@ -413,7 +419,7 @@ const parseGeminiCandidates = (value) => {
                     : item.codeExecutionResult
                       ? "codeExecutionResult"
                       : Object.keys(item).find(
-                          (item2) => "thoughtSignature" !== item2,
+                          (item2) => item2 !== "thoughtSignature",
                         ) || "unknown",
       });
       if (item.functionCall) {
@@ -433,7 +439,7 @@ const parseGeminiCandidates = (value) => {
         items2.push(options);
         return;
       }
-      if ("string" == typeof item.text)
+      if (typeof item.text == "string")
         return void items5.push({
           id: id,
           type: "text",
@@ -500,7 +506,7 @@ const parseGeminiCandidates = (value) => {
                     : {}),
                 };
               if (part.codeExecutionResult) {
-                let matches = "OUTCOME_OK" === part.codeExecutionResult.outcome;
+                let matches = part.codeExecutionResult.outcome === "OUTCOME_OK";
                 return {
                   type: PROVIDER_TOOL_CALL_RESULT_TYPE,
                   callID: id2,
@@ -581,7 +587,7 @@ const parseGeminiCandidates = (value) => {
     cachedContentTokenCount = value.usageMetadata?.cachedContentTokenCount || 0,
     tokenCount =
       value.usageMetadata?.candidatesTokensDetails?.find(
-        (item) => "IMAGE" === item.modality,
+        (item) => item.modality === "IMAGE",
       )?.tokenCount || 0;
   return {
     content: items5,
@@ -609,9 +615,9 @@ const parseGeminiCandidates = (value) => {
           thinking_tokens: value.usageMetadata?.thoughtsTokenCount || 0,
           image_completion_tokens: tokenCount,
         }
-      : void 0,
+      : undefined,
     finish:
-      "MAX_TOKENS" === (finishReason = value.candidates?.[0]?.finishReason)
+      (finishReason = value.candidates?.[0]?.finishReason) === "MAX_TOKENS"
         ? "length"
         : ["SAFETY", "PROHIBITED_CONTENT"].includes(finishReason)
           ? "incomplete"

@@ -32,7 +32,7 @@ export function EntityView({ entity }) {
                       ? i18n3._({
                           id: "fOuPPd",
                         })
-                      : void 0)({
+                      : undefined)({
             entity: entity2.entity,
             i18n: i18n2,
           });

@@ -255,10 +255,10 @@ ChatUtilitiesApi = {
     return function e(object, object2) {
       if (object === object2) return true;
       if (
-        "object" != typeof object ||
-        null === object ||
-        "object" != typeof object2 ||
-        null === object2
+        typeof object != "object" ||
+        object === null ||
+        typeof object2 != "object" ||
+        object2 === null
       )
         return object === object2;
       if (Array.isArray(object) && Array.isArray(object2)) {
@@ -553,7 +553,7 @@ let ATTACHMENT_FORMAT = Object.freeze({
   BINARY: "binary",
 });
 let getAttachmentFormatFromMime = (text) =>
-  ("string" == typeof text ? text.toLowerCase() : "").startsWith("image/")
+  (typeof text == "string" ? text.toLowerCase() : "").startsWith("image/")
     ? ATTACHMENT_FORMAT.IMAGE
     : getFileFormatFromMimeType(text) || ATTACHMENT_FORMAT.BINARY;
 let handleZipSourcePath = async ({ zipSource, path }) => {
@@ -655,10 +655,9 @@ import "./ChatUtilitiesParts/getModelPrice.jsx";
 let isChatFeatureEnabled = (text, value2) => {
   let record,
     [value3, value4] = text.split(".");
-  return "object" ==
-    typeof (record = value4
-      ? (value2?.[value3]?.[value4] ?? defaultChatFeatures[value3]?.[value4])
-      : (value2?.[value3] ?? defaultChatFeatures[value3]))
+  return typeof (record = value4
+    ? (value2?.[value3]?.[value4] ?? defaultChatFeatures[value3]?.[value4])
+    : (value2?.[value3] ?? defaultChatFeatures[value3])) == "object"
     ? Object.keys(record).some((item) =>
         isChatFeatureEnabled(`${text}.${item}`, value2),
       )
@@ -719,7 +718,7 @@ Object.fromEntries(
       ...((value = Object.values(builtInModels).filter((item) => {
         let amount = 1e3 * (modelPricing[item.id]?.completion || 0);
         return (
-          "openai" === item.providerID &&
+          item.providerID === "openai" &&
           item.id.startsWith("gpt-") &&
           !item.id.includes("codex") &&
           !item.deprecated &&
@@ -807,7 +806,7 @@ let migrateDarkThemeToThemeMode = async () => {
   let tryParseJsonResult = tryParseJson(
     getLocalStorage().getItem("TM_useDarkTheme"),
   );
-  if (null !== tryParseJsonResult) {
+  if (tryParseJsonResult !== null) {
     getLocalStorage().setItem(
       "TM_useThemeMode",
       JSON.stringify(tryParseJsonResult ? "dark" : "light"),
@@ -1130,7 +1129,7 @@ let registerPasskey = async () => {
         optionsJSON: data,
       });
   } catch (error) {
-    if ("InvalidStateError" === error.name)
+    if (error.name === "InvalidStateError")
       throw Error("Passkey already registered with this device.");
     console.error("create passkey failed", error);
     captureException(error);
@@ -1262,7 +1261,7 @@ let getOAuthClientMetadata = (value2) => ({
                 value3.hostname &&
                 (allowCustomDomain || ChatStorageSection2.f)
               )
-                "localhost" === (hostname = value3.hostname).split(":")[0] &&
+                (hostname = value3.hostname).split(":")[0] === "localhost" &&
                   (text = "http");
               else {
                 let INSTANCE_BASE_HOSTNAME = isDevelopment()
@@ -1309,10 +1308,10 @@ function isPluginAllowed(value2, value3) {
   return (
     !!value2 &&
     (value2.uuid === ToolboxSection6.f.uuid ||
-      "PROVIDER_WEB_SEARCH" === value2.providerToolID ||
-      "get_web_search_results" === value2.id ||
-      "gpt_image_editor" === value2.id ||
-      "get_calculation_result" === value2.id ||
+      value2.providerToolID === "PROVIDER_WEB_SEARCH" ||
+      value2.id === "get_web_search_results" ||
+      value2.id === "gpt_image_editor" ||
+      value2.id === "get_calculation_result" ||
       value3)
   );
 }

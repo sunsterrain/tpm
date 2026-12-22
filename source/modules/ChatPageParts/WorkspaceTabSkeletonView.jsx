@@ -4,6 +4,7 @@ import {
 } from "../ChatPage.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 export function WorkspaceTabSkeletonView({ tab, error, pastDelay }) {
   if (error)
     return (
@@ -12,7 +13,7 @@ export function WorkspaceTabSkeletonView({ tab, error, pastDelay }) {
   if (!pastDelay) return null;
   let value = ["agents", "prompts", "plugins"].includes(tab),
     value2 = ["settings", "test"].includes(tab),
-    matches = "teams" === tab;
+    matches = tab === "teams";
   return (
     <Stack
       aria-busy="true"
@@ -33,21 +34,23 @@ export function WorkspaceTabSkeletonView({ tab, error, pastDelay }) {
               : "flex flex-wrap items-start justify-between gap-4"
           }
         >
-          <div
-            className={`w-full max-w-md space-y-3 ${matches ? "flex flex-col items-center" : ""}`}
+          <Stack
+            space="3"
+            fullWidth
+            className={`max-w-md ${matches ? "flex flex-col items-center" : ""}`}
           >
             <div className={`${skeletonBlockClasses} h-8 w-40`} />
             <div className={`${skeletonBlockClasses} h-3 w-full`} />
-          </div>
+          </Stack>
           <div className={`${skeletonBlockClasses} h-9 w-28 shrink-0`} />
         </div>
         {matches ? (
-          <Stack
-            mx="auto"
-            layout="grid"
-            className="max-w-4xl"
-            gap="4"
-            columnsSm="3"
+          <ResponsiveGrid
+            columns={{
+              sm: 3,
+            }}
+            gap={4}
+            className="mx-auto max-w-4xl"
           >
             {[0, 1, 2].map((item) => (
               <Stack
@@ -65,7 +68,7 @@ export function WorkspaceTabSkeletonView({ tab, error, pastDelay }) {
                 <div className={`${skeletonBlockClasses} h-3 w-2/3`} />
               </Stack>
             ))}
-          </Stack>
+          </ResponsiveGrid>
         ) : (
           <ReactJsxRuntime.Fragment>
             <Stack layout="row" gap="3">
@@ -73,7 +76,7 @@ export function WorkspaceTabSkeletonView({ tab, error, pastDelay }) {
               <div className={`${skeletonBlockClasses} h-9 w-20 shrink-0`} />
             </Stack>
             <Stack layout="row" gap="6">
-              {"models" === tab ? (
+              {tab === "models" ? (
                 <Stack
                   hidden
                   className="w-60"
@@ -91,8 +94,10 @@ export function WorkspaceTabSkeletonView({ tab, error, pastDelay }) {
                   ))}
                 </Stack>
               ) : null}
-              <div
-                className={`min-w-0 flex-1 ${value ? "grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3" : "space-y-3"}`}
+              <Stack
+                grow
+                minZero
+                className={`${value ? "grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3" : "space-y-3"}`}
               >
                 {[0, 1, 2, 3, 4, 5].map((item) => (
                   <Stack
@@ -131,7 +136,7 @@ export function WorkspaceTabSkeletonView({ tab, error, pastDelay }) {
                     ) : null}
                   </Stack>
                 ))}
-              </div>
+              </Stack>
             </Stack>
           </ReactJsxRuntime.Fragment>
         )}

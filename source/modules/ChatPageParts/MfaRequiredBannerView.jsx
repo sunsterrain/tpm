@@ -14,6 +14,7 @@ import { AccountDialogView } from "./AccountDialogView.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function MfaRequiredBannerView({
   requirement,
   orgID,
@@ -33,7 +34,7 @@ export function MfaRequiredBannerView({
     setFlag(
       (function (value) {
         try {
-          return "1" === window.localStorage.getItem(value);
+          return window.localStorage.getItem(value) === "1";
         } catch (error) {
           return false;
         }
@@ -66,14 +67,20 @@ export function MfaRequiredBannerView({
         className={
           fullWidth
             ? "sticky top-0 z-40 bg-white dark:bg-[--main-dark-color]"
-            : void 0
+            : undefined
         }
       >
-        <div
+        <Stack
           data-element-id="mfa-required-banner"
           role="status"
+          layout="row"
+          align="start"
+          gap="2"
+          textSize="sm"
+          px="3"
+          py="2"
           className={joinClassNames(
-            "flex items-start gap-2 bg-blue-50 px-3 py-2 text-sm text-blue-700 dark:bg-blue-500/10 dark:text-blue-400",
+            "bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400",
             fullWidth ? "w-full" : "rounded-lg",
           )}
         >
@@ -118,13 +125,17 @@ export function MfaRequiredBannerView({
               <Trans id="TqD3H5" />
             </ThemedButton>
           </Stack>
-          <button
+          <Button
             type="button"
             data-element-id="mfa-required-banner-dismiss-button"
             aria-label={_({
               id: "1QfxQT",
             })}
-            className="-me-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg hover:bg-blue-100 focus-visible:outline-blue-600 dark:hover:bg-blue-500/20"
+            rounded="lg"
+            layout="inlineCenter"
+            box="9"
+            noShrink
+            className="-me-1 hover:bg-blue-100 focus-visible:outline-blue-600 dark:hover:bg-blue-500/20"
             onClick={() => {
               try {
                 window.localStorage.setItem(mfaBannerDismissedKey, "1");
@@ -135,8 +146,8 @@ export function MfaRequiredBannerView({
             }}
           >
             <CloseIcon aria-hidden="true" className="h-4 w-4" />
-          </button>
-        </div>
+          </Button>
+        </Stack>
       </div>
       {value2}
     </ReactJsxRuntime.Fragment>

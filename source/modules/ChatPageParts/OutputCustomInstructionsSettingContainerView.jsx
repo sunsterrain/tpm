@@ -6,13 +6,14 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { OrangeDot } from "../components/common/OrangeDot.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function OutputCustomInstructionsSettingContainerView({
   outputCustomInstructions,
   setOutputCustomInstructions,
   maxLength,
 }) {
   let value = React.useId(),
-    matches = "" !== outputCustomInstructions.trim();
+    matches = outputCustomInstructions.trim() !== "";
   return (
     <Stack
       data-element-id="output-custom-instructions-setting-container"
@@ -29,7 +30,7 @@ export function OutputCustomInstructionsSettingContainerView({
         <FieldLabel
           data-element-id="output-custom-instructions-setting-title"
           htmlFor={value}
-          className="text-slate-900 dark:text-white"
+          tone="strong"
           scale="base"
           weight="semibold"
           leading="normal"
@@ -39,16 +40,18 @@ export function OutputCustomInstructionsSettingContainerView({
         {matches ? (
           <ReactJsxRuntime.Fragment>
             <OrangeDot />
-            <button
+            <Button
               type="button"
               data-element-id="output-custom-instructions-reset-button"
               onClick={() => {
                 setOutputCustomInstructions("");
               }}
-              className="text-blue-600 dark:text-blue-400 font-semibold hover:underline text-sm"
+              variant="linkSoft"
+              weight="semibold"
+              scale="sm"
             >
               <Trans id="OfhWJH" />
-            </button>
+            </Button>
           </ReactJsxRuntime.Fragment>
         ) : null}
       </Stack>

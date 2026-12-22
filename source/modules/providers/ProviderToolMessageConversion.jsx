@@ -56,8 +56,8 @@ const convertAnthropicCodeExecutionContent = ({ content }) =>
               code: ((value) => {
                 let name = value?.name,
                   input = value?.input;
-                if ("bash_code_execution" === name) return input?.command || "";
-                if ("text_editor_code_execution" === name) {
+                if (name === "bash_code_execution") return input?.command || "";
+                if (name === "text_editor_code_execution") {
                   if (input?.file_text) return input.file_text;
                   let command = input?.command || "",
                     path = input?.path || "";
@@ -167,9 +167,9 @@ let sanitizeClaudeContentBlocks = (items2 = [], { role } = {}) =>
       (({ block, role: role2 }) => {
         var cache_control, object;
         if (
-          ("assistant" === role2 && block?.type === "image") ||
+          (role2 === "assistant" && block?.type === "image") ||
           (block?.type === "text" &&
-            "string" == typeof block.text &&
+            typeof block.text == "string" &&
             !block.text.trim())
         )
           return null;
@@ -177,21 +177,21 @@ let sanitizeClaudeContentBlocks = (items2 = [], { role } = {}) =>
         if (!options2Entry) return null;
         let value = Lodash.default.pickBy(
           Lodash.default.pick(block, options2Entry),
-          (value2) => null != value2,
+          (value2) => value2 != null,
         );
         value.cache_control &&
           (value.cache_control = (cache_control = value.cache_control)
             ? Lodash.default.pickBy(
                 Lodash.default.pick(cache_control, ["type", "ttl"]),
-                (value2) => null != value2,
+                (value2) => value2 != null,
               )
             : cache_control);
         value.source &&
           (value.source = ((object2) => {
-            if (!object2 || "object" != typeof object2) return object2;
+            if (!object2 || typeof object2 != "object") return object2;
             let value2 = Lodash.default.pickBy(
               Lodash.default.pick(object2, options3[object2.type] || []),
-              (value3) => null != value3,
+              (value3) => value3 != null,
             );
             Array.isArray(value2.content) &&
               (value2.content = sanitizeClaudeContentBlocks(value2.content));
@@ -199,14 +199,14 @@ let sanitizeClaudeContentBlocks = (items2 = [], { role } = {}) =>
           })(value.source));
         value.caller &&
           (value.caller =
-            (object = value.caller) && "object" == typeof object
+            (object = value.caller) && typeof object == "object"
               ? Lodash.default.pickBy(
                   Lodash.default.pick(object, options4[object.type] || []),
-                  (value2) => null != value2,
+                  (value2) => value2 != null,
                 )
               : object);
         Array.isArray(value.content) &&
-          "web_search_tool_result" !== block.type &&
+          block.type !== "web_search_tool_result" &&
           (value.content = sanitizeClaudeContentBlocks(value.content));
         return value;
       })({
@@ -232,7 +232,7 @@ const ProviderToolMessageConversion = (
       if ((value2 = JSON.parse(json)).error) {
         let text = "";
         text =
-          "server_error" === value2.error.type
+          value2.error.type === "server_error"
             ? "Claude is currently experiencing a server error. This could be a temporary issue caused by high demand. Please try again. Original error message: " +
               value2.error.message
             : "Claude is currently experiencing a problem. This could be a temporary issue caused by high demand. Please try again. Original error message: " +
@@ -240,26 +240,26 @@ const ProviderToolMessageConversion = (
         callback2(Error(text));
         return;
       }
-      if ("message_start" === props) {
+      if (props === "message_start") {
         let message = value2.message;
         for (let key in message) value[key] = message[key];
-      } else if ("message_delta" === props) {
+      } else if (props === "message_delta") {
         let delta = value2?.delta;
         for (let key in delta) value[key] = delta[key];
         for (let key in value2.usage) {
           value.usage = value.usage || {};
           value.usage[key] = value2.usage[key];
         }
-      } else if ("content_block_delta" === props) {
+      } else if (props === "content_block_delta") {
         let delta = value2?.delta;
         if (delta?.type === "text_delta") {
-          if ("string" == typeof value.content) value.content += delta.text;
+          if (typeof value.content == "string") value.content += delta.text;
           else {
             let value3 = value.content[value.content.length - 1];
             value3.text += delta.text;
           }
         } else if (delta?.type === "citations_delta") {
-          if ("string" == typeof value.content);
+          if (typeof value.content == "string");
           else {
             let value3 = value.content[value.content.length - 1];
             Array.isArray(value3.citations) || (value3.citations = []);
@@ -277,19 +277,19 @@ const ProviderToolMessageConversion = (
           let value3 = value.content[value.content.length - 1];
           value3.signature += delta.signature || "";
         }
-      } else if ("content_block_start" === props) {
+      } else if (props === "content_block_start") {
         let content_block = value2.content_block;
         value.content = value.content || [];
         content_block?.type === "thinking" &&
           (content_block._reasoning_start = Date.now());
         content_block &&
-          "text" === content_block.type &&
+          content_block.type === "text" &&
           !Array.isArray(content_block.citations) &&
           (content_block.citations = []);
         value.content.push(content_block);
-      } else if ("content_block_stop" === props) {
+      } else if (props === "content_block_stop") {
         let value3 = value.content[value.content.length - 1];
-        if ("string" == typeof value3.input_json_string)
+        if (typeof value3.input_json_string == "string")
           try {
             value3.input_json_string &&
               (value3.input = JSON.parse(value3.input_json_string));

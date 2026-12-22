@@ -34,7 +34,7 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
           return providerSettingsByID
             ? settingDefinitions
                 .filter(
-                  (settingDefinition) => "password" === settingDefinition.type,
+                  (settingDefinition) => settingDefinition.type === "password",
                 )
                 .map((item) => providerSettingsByID[item.name] || "")
             : [];
@@ -47,7 +47,7 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
           item?.providerSettings
             ? providers.flatMap((provider) =>
                 (provider.settingDefinitions || [])
-                  .filter((item2) => "password" === item2.type)
+                  .filter((item2) => item2.type === "password")
                   .map(
                     (item2) =>
                       item.providerSettings?.[provider.id]?.[item2.name] || "",
@@ -60,7 +60,7 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
     value3 = React.useMemo(
       () =>
         [...items, ...items2].some(
-          (item) => "string" == typeof item && item.startsWith("encrypted-"),
+          (item) => typeof item == "string" && item.startsWith("encrypted-"),
         ),
       [items, items2],
     );
@@ -88,7 +88,7 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
         let flag = false;
         [...items, ...items2]
           .filter(
-            (item) => "string" == typeof item && item.startsWith("encrypted-"),
+            (item) => typeof item == "string" && item.startsWith("encrypted-"),
           )
           .forEach((item) => {
             decryptPayload(item, value) && (flag = true);
@@ -135,9 +135,13 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
         >
           <Trans id="f7sXvi" />
         </Text>
-        <div className={joinClassNames(MUTED_TEXT_CLASS, "mt-1 text-center")}>
+        <Stack
+          textAlign="center"
+          mt="1"
+          className={joinClassNames(MUTED_TEXT_CLASS)}
+        >
           <Trans id="gLj__H" />
-        </div>
+        </Stack>
         <Stack mt="4" space="4">
           <StyledTextInput
             data-element-id="api-keys-decrypt-password-input"
@@ -167,9 +171,12 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
               <Trans id="VAOn4r" />
             </span>
           </ThemedButton>
-          <div className={joinClassNames(MUTED_TEXT_CLASS, "text-center")}>
+          <Stack
+            textAlign="center"
+            className={joinClassNames(MUTED_TEXT_CLASS)}
+          >
             <Trans id="-hdF_5" />
-          </div>
+          </Stack>
           <Stack layout="row" justify="center">
             <ConfirmationButton
               data-element-id="api-keys-decrypt-reset-button"

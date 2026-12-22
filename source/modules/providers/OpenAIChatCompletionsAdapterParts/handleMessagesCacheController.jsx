@@ -55,11 +55,11 @@ export const handleMessagesCacheController = async ({
             message.content.map(async (item) => {
               let value = g(item);
               if (value) return value;
-              if ("tm_image_file" === item.type) return await callback(item);
+              if (item.type === "tm_image_file") return await callback(item);
               if (["tm_text_file", "tm_blob_file"].includes(item.type)) {
                 if (
                   _ &&
-                  "user" === message.role &&
+                  message.role === "user" &&
                   item.metadata?.fileFormat === "pdf" &&
                   item.metadata?.size < 0x3200000
                 ) {
@@ -100,20 +100,20 @@ export const handleMessagesCacheController = async ({
             }),
           )
         ).filter(
-          (item) => "string" != typeof item.text || "" !== item.text.trim(),
+          (item) => typeof item.text != "string" || item.text.trim() !== "",
         );
         return {
           ...message,
           content: joinTextParts(filtered),
         };
       }
-      if ("assistant" === message.role) {
+      if (message.role === "assistant") {
         let value = await Promise.all(
           message.content.map(async (item) => {
             let value2 = g(item);
             return (
               value2 ||
-              ("tm_image_file" === item.type ? await callback(item) : item)
+              (item.type === "tm_image_file" ? await callback(item) : item)
             );
           }),
         );

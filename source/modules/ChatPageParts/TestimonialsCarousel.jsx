@@ -5,6 +5,7 @@ import { joinClassNames } from "../ChatUtilities.jsx";
 import { useLingui } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function TestimonialsCarousel() {
   let { _: _ } = useLingui(),
@@ -30,31 +31,37 @@ export function TestimonialsCarousel() {
         justify="end"
         gap="2"
       >
-        <button
+        <Button
           data-element-id="testimonials-previous-button"
           onClick={() => {
             setCount((previousCount) => (previousCount - 1 + value) % value);
           }}
+          rounded="full"
+          transition="all"
+          border
           className={joinClassNames(
-            "py-2 transition-all border-slate-200 border rounded-full",
-            0 === count
+            "py-2 border-slate-200",
+            count === 0
               ? "px-2 opacity-50"
               : "hover:bg-slate-900/5 active:bg-slate-900/10 px-7 hover:opacity-75",
           )}
           aria-label={_({
             id: "pRjlio",
           })}
-          disabled={0 === count}
+          disabled={count === 0}
         >
           <ArrowRightIcon className="-rotate-180 h-6 w-6" />
-        </button>
-        <button
+        </Button>
+        <Button
           data-element-id="testimonials-next-button"
           onClick={() => {
             setCount((previousCount) => (previousCount + 1) % value);
           }}
+          rounded="full"
+          transition="all"
+          border
           className={joinClassNames(
-            "py-2 transition-all border-slate-200 border rounded-full",
+            "py-2 border-slate-200",
             count === value - 1
               ? "px-2 opacity-50"
               : "hover:bg-slate-900/5 active:bg-slate-900/10 px-7 hover:opacity-75",
@@ -65,16 +72,22 @@ export function TestimonialsCarousel() {
           disabled={count === value - 1}
         >
           <ArrowRightIcon className="h-6 w-6" />
-        </button>
+        </Button>
       </Stack>
       <div className="min-h-[404px] sm:min-h-0 columns-1 sm:columns-2 lg:columns-3 gap-4">
         {testimonials
           .slice(count * count2, (count + 1) * count2)
           .map((item, index) => (
-            <div
+            <Stack
               data-element-id="testimonials-item"
               data-element-key={item.sourceLink}
-              className="text-start border border-slate-200 bg-white p-6 rounded-3xl shadow-sm mb-4 sm:mb-6 break-inside-avoid"
+              padding="6"
+              rounded="3xl"
+              textAlign="start"
+              mb="4"
+              mbSm="6"
+              bordered
+              className="border-slate-200 bg-white shadow-sm break-inside-avoid"
               key={index}
             >
               <Stack layout="row" align="center" justify="between" mb="4">
@@ -120,17 +133,17 @@ export function TestimonialsCarousel() {
                       <SpriteImage
                         className="block w-3 h-3 rounded-full"
                         src={
-                          "g2" === item.source
+                          item.source === "g2"
                             ? "/assets/landing-page/g2-logo.svg"
-                            : "capterra" === item.source
+                            : item.source === "capterra"
                               ? "/assets/landing-page/capterra-small-logo.png"
-                              : "setapp" === item.source
+                              : item.source === "setapp"
                                 ? "/assets/landing-page/setapp-small-logo.svg"
-                                : "producthunt" === item.source
+                                : item.source === "producthunt"
                                   ? "/assets/landing-page/product-hunt-small-logo.png"
-                                  : "trustpilot" === item.source
+                                  : item.source === "trustpilot"
                                     ? "/assets/landing-page/trustpilot-logo.svg"
-                                    : "twitter" === item.source
+                                    : item.source === "twitter"
                                       ? "/assets/landing-page/twitter-logo.webp"
                                       : null
                         }
@@ -148,7 +161,7 @@ export function TestimonialsCarousel() {
                 </Stack>
               </Stack>
               <div className="text-slate-600">{item.quote}</div>
-            </div>
+            </Stack>
           ))}
       </div>
     </Stack>

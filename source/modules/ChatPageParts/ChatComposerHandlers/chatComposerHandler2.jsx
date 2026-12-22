@@ -24,7 +24,7 @@ export async function chatComposerHandler2(
   let replaceFirstTextPartResult,
     items = [...messages],
     item = items[edittingIndex2];
-  if ("assistant" === item.role && Array.isArray(item.content))
+  if (item.role === "assistant" && Array.isArray(item.content))
     replaceFirstTextPartResult = replaceFirstTextPart(item.content, content2);
   else {
     let items2 = [],
@@ -56,7 +56,7 @@ export async function chatComposerHandler2(
         ]
       : content2;
   }
-  if (regenerate && "user" === item.role)
+  if (regenerate && item.role === "user")
     callback44({
       index: edittingIndex2,
       updatedContent: replaceFirstTextPartResult,

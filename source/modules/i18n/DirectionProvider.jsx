@@ -1,7 +1,7 @@
 import * as React from "react";
 import "react/jsx-runtime";
 let DirectionProviderApi;
-var value = React.createContext(void 0);
+var value = React.createContext(undefined);
 const Provider = (props) => {
   let { dir, children } = props;
   return <value.Provider value={dir}>{children}</value.Provider>;

@@ -28,7 +28,7 @@ export let filterResponsesContentParts = ({ content, role }) => {
     .map((item) =>
       Lodash.default.pickBy(
         Lodash.default.pick(item, options2[item.type]),
-        (value) => null != value,
+        (value) => value != null,
       ),
     );
 };

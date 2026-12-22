@@ -59,7 +59,7 @@ function describeToolboxSession({ session, response, language }) {
     ? {
         id: session.id,
         variables: response?.variables || [],
-        ...("python" === language
+        ...(language === "python"
           ? {
               packages: response?.packages || [],
             }
@@ -67,7 +67,7 @@ function describeToolboxSession({ session, response, language }) {
               libraries: response?.libraries || [],
             }),
         instructions:
-          "python" === language
+          language === "python"
             ? `${text} Use toolbox_run_python; listed variables and loaded packages remain available. Declare any additional packages before code.`
             : `${text} Use toolbox_run_js; access saved variables through SESSION_STATE.`,
       }
@@ -103,7 +103,7 @@ let truncateTextsToBudget = (items) => {
   });
   return items.map((item, index) =>
     ((text5, value4 = number) => {
-      if ("string" != typeof text5 || text5.length <= value4) return text5;
+      if (typeof text5 != "string" || text5.length <= value4) return text5;
       let value5 = Math.floor(value4 / 2);
       callback(text5, value5) && value5--;
       let amount = text5.length - (value4 - value5);
@@ -127,7 +127,7 @@ const Toolbox_W = (props) => {
   );
   return props.map((prop) => {
     let value3 = map.get(prop);
-    return void 0 === value3 || value3 === prop.text
+    return value3 === undefined || value3 === prop.text
       ? prop
       : {
           ...prop,
@@ -700,15 +700,15 @@ const resolveVariableDefaults = (value3, value4 = []) => {
   for (let item of [...(value4 || []), ...items2].filter(
     (item2) => !mapped.includes(item2?.name),
   ))
-    item.name in value3 && "" !== value3[item.name]
+    item.name in value3 && value3[item.name] !== ""
       ? (result[item.name] = value3[item.name])
       : "defaultValue" in item
         ? (result[item.name] = item.defaultValue)
-        : "enum" === item.type
+        : item.type === "enum"
           ? (result[item.name] = item.values?.[0])
-          : "number" === item.type
+          : item.type === "number"
             ? (result[item.name] = 0)
-            : ("text" === item.type || "password" === item.type) &&
+            : (item.type === "text" || item.type === "password") &&
               (result[item.name] = "");
   return result;
 };
@@ -722,7 +722,7 @@ let callback2 = (value3) => {
   let StringResult = String(value3);
   return list2 + (StringResult.length > 3 ? StringResult.slice(-3) : "");
 };
-let callback3 = (text5) => "string" == typeof text5 && text5.startsWith(list2);
+let callback3 = (text5) => typeof text5 == "string" && text5.startsWith(list2);
 new Set(items3.map((item) => item.name));
 ToolboxApi = {
   a: (text5) => (callback3(text5) ? text5.slice(list2.length) : ""),

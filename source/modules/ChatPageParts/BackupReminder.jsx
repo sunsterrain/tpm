@@ -9,8 +9,9 @@ import { AppDialog } from "../Dialog.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as React from "react";
-import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
@@ -33,16 +34,23 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
       max={true}
       position="top"
     >
-      <h2 className="text-3xl font-bold tracking-tight my-4 text-center flex items-center justify-center gap-2">
+      <Text
+        as="h2"
+        scale="xl3"
+        weight="bold"
+        layout="row"
+        gap="2"
+        my="4"
+        className="tracking-tight text-center justify-center"
+      >
         <ShieldHalfIcon className="inline-block text-green-500" />
         <Trans id="y-HKwM" />
-      </h2>
+      </Text>
       <Stack
-        layout="row"
+        layout="column"
         align="center"
         justify="start"
         gap="2"
-        className="flex-col"
         responsiveRow
       >
         <img
@@ -82,16 +90,15 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
         </Stack>
       </Stack>
       <Stack
-        textAlign="center"
-        layout="row"
+        layout="column"
         align="center"
         justify="center"
         gap="2"
+        textAlign="center"
         wrapItems
-        className="flex-col"
       >
-        <Stack layout="grid" columns="1" gap="2">
-          <button
+        <ResponsiveGrid columns={1} gap={2}>
+          <Button
             data-element-id="remind-backup-sync-setup-button"
             onClick={() => {
               setOpen(false);
@@ -104,13 +111,20 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
               }, 700);
             }}
             type="submit"
-            className="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
+            variant="primary"
+            rounded="md"
+            weight="medium"
+            layout="inlineCenter"
+            gap="2"
+            focusRing
+            scale="sm"
+            padding="md"
           >
             <DatabaseIcon className="w-4 h-4" />
             <span>
               <Trans id="ah70YE" />
             </span>
-          </button>
+          </Button>
           <Button
             data-element-id="remind-backup-sync-skip-button"
             onClick={() => {
@@ -128,7 +142,7 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
               <Trans id="TSjITo" />
             </span>
           </Button>
-        </Stack>
+        </ResponsiveGrid>
       </Stack>
       {flag ? (
         <Stack mt="4">
@@ -169,7 +183,7 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
               </FieldLabel>
             </div>
           </Stack>
-          <button
+          <Button
             data-element-id="remind-backup-sync-confirm-skip-button"
             disabled={!isChecked}
             onClick={() => {
@@ -182,13 +196,21 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
               setOpen(false);
             }}
             type="submit"
-            className="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-orange-600 hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 disabled:bg-gray-400 gap-2"
+            rounded="md"
+            weight="medium"
+            layout="inlineCenter"
+            gap="2"
+            focusRing
+            scale="sm"
+            padding="md"
+            border
+            className="border-transparent shadow-sm text-white bg-orange-600 hover:bg-orange-700 focus:ring-orange-500 disabled:bg-gray-400"
           >
             <span>{" →"}</span>
             <span>
               <Trans id="7VpPHA" />
             </span>
-          </button>
+          </Button>
         </Stack>
       ) : null}
     </AppDialog>

@@ -241,7 +241,7 @@ export function ConversationBody({
         ) : null}
         {fallbackCharacter ? (
           <CurrentCharacter
-            showResetButtons={0 === messages.length && allowResetCharacter}
+            showResetButtons={messages.length === 0 && allowResetCharacter}
             onReset={() => {
               value && !persisted
                 ? onNewChatRequested()
@@ -269,18 +269,24 @@ export function ConversationBody({
         ) : null}
         {initialChatSystemMessage ? (
           <Stack px="6" layout="row" justify="center">
-            <button
+            <Button
               data-element-id="chat-initial-context-button"
               onClick={() => sI2(true)}
+              rounded="md"
+              layout="inlineRow"
+              gap="2"
+              scale="sm"
+              padding="iconMd"
+              cursor="pointer"
               className={joinClassNames4(
-                "inline-flex items-center justify-start gap-2 bg-gray-100 hover:bg-gray-200 rounded-md p-2 text-gray-500 text-sm cursor-pointer dark:bg-gray-800 dark:hover:bg-gray-700 dark:text-gray-400",
+                "justify-start bg-gray-100 hover:bg-gray-200 text-gray-500 dark:bg-gray-800 dark:hover:bg-gray-700 dark:text-gray-400",
               )}
             >
               <CheckIcon className="text-green-500" />
               <span>
                 <Trans id="BjFC8p" />
               </span>
-            </button>
+            </Button>
           </Stack>
         ) : null}
         {results.length ? (
@@ -293,10 +299,12 @@ export function ConversationBody({
             <DynamicContextResultsExpandButtonView results={results} />
           </Stack>
         ) : null}
-        {0 === messages.length && lA2().length
+        {messages.length === 0 && lA2().length
           ? lA2().map((item, index) => (
-              <div
-                className={joinClassNames4("px-4 rounded-lg")}
+              <Stack
+                rounded="lg"
+                px="4"
+                className={joinClassNames4()}
                 key={"prefillMessage-" + item.type + "-" + index}
               >
                 <ConversationMessages
@@ -318,7 +326,7 @@ export function ConversationBody({
                   contentWidth={contentWidth3}
                   showOpenInCodePen={iM2}
                 />
-              </div>
+              </Stack>
             ))
           : null}
         <MemoizedMessageHistory
@@ -347,7 +355,7 @@ export function ConversationBody({
           selectMode={selectMode}
           selectedMessageUUIDs={selectedMessageUUIDs}
           setSelectedMessageUUIDs={setSelectedMessageUUIDs}
-          onToggleSelectMode={iA2 ? dm2 : void 0}
+          onToggleSelectMode={iA2 ? dm2 : undefined}
           getGeneratorByResponseID={dR2}
           getModelInfo={getModelInfo}
           findCharacterByID={tc2}
@@ -373,7 +381,7 @@ export function ConversationBody({
           setPrimaryResponse={dA2}
           selectArtifact={selectArtifact}
           setArtifactsPinned={setPinArtifacts}
-          onShareArtifact={ah2 ? void 0 : dJ2}
+          onShareArtifact={ah2 ? undefined : dJ2}
         />
       </Stack>
       <Stack
@@ -466,13 +474,13 @@ export function ConversationBody({
                   data-element-key={item}
                   onClick={(event) => {
                     let uRL = new URL(
-                      "ddg" === searchEngine
+                      searchEngine === "ddg"
                         ? "https://duckduckgo.com"
-                        : "bing" === searchEngine
+                        : searchEngine === "bing"
                           ? "https://www.bing.com/search"
-                          : "brave" === searchEngine
+                          : searchEngine === "brave"
                             ? "https://search.brave.com/search"
-                            : "google" === searchEngine
+                            : searchEngine === "google"
                               ? "https://www.google.com/search"
                               : searchEngine,
                     );
@@ -495,13 +503,13 @@ export function ConversationBody({
                   extraClassName="dark:border-gray-500 dark:hover:bg-zinc-700"
                   key={index}
                 >
-                  {"google" === searchEngine ? (
+                  {searchEngine === "google" ? (
                     <GoogleSearchIcon className="w-4 h-4" />
-                  ) : "ddg" === searchEngine ? (
+                  ) : searchEngine === "ddg" ? (
                     <DuckDuckGoSearchIcon className="w-4 h-4" />
-                  ) : "bing" === searchEngine ? (
+                  ) : searchEngine === "bing" ? (
                     <BingSearchIcon className="w-4 h-4" />
-                  ) : "brave" === searchEngine ? (
+                  ) : searchEngine === "brave" ? (
                     <BraveSearchIcon className="w-4 h-4" />
                   ) : (
                     <FallbackSearchIcon className="w-4 h-4" />
@@ -519,17 +527,24 @@ export function ConversationBody({
               <Trans id="vBSaD3" />
             </GrayNote>
             <Stack textAlign="center" my="4">
-              <button
+              <Button
                 data-element-id="chat-start-new-chat-button"
                 onClick={() => onNewChatRequested()}
                 type="submit"
-                className="inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-full shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
+                variant="primary"
+                rounded="full"
+                weight="medium"
+                layout="inlineRow"
+                gap="2"
+                focusRing
+                scale="base"
+                padding="md"
               >
                 <span>→</span>
                 <span>
                   <Trans id="vPF04k" />
                 </span>
-              </button>
+              </Button>
             </Stack>
           </Stack>
         ) : null}
@@ -616,30 +631,44 @@ export function ConversationBody({
                     modelInfo={t_2}
                   />
                 ) : null}
-                {"max_execution_reached" === eT2 ? (
-                  <button
+                {eT2 === "max_execution_reached" ? (
+                  <Button
                     data-element-id="chat-error-continue-button"
                     onClick={() => {
                       lX2(messages);
                     }}
                     type="submit"
-                    className="inline-flex items-center px-4 py-2 border border-transparent text-base font-semibold rounded-full shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
+                    variant="primary"
+                    rounded="full"
+                    weight="semibold"
+                    layout="inlineRow"
+                    gap="2"
+                    focusRing
+                    scale="base"
+                    padding="md"
                     disabled={loading}
                   >
                     {"→ "}
                     <span>
                       <Trans id="xGVfLh" />
                     </span>
-                  </button>
-                ) : "agent_not_found" === eT2 ? (
-                  <button
+                  </Button>
+                ) : eT2 === "agent_not_found" ? (
+                  <Button
                     data-element-id="chat-error-remove-agent-button"
                     onClick={() => {
                       callback();
                       os();
                     }}
                     type="submit"
-                    className="inline-flex items-center px-4 py-2 border border-transparent text-base font-semibold rounded-full shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:bg-gray-400 gap-2"
+                    variant="danger"
+                    rounded="full"
+                    weight="semibold"
+                    layout="inlineRow"
+                    gap="2"
+                    focusRing
+                    scale="base"
+                    padding="md"
                     disabled={loading}
                   >
                     <CloseIcon className="w-4 h-4" />
@@ -651,36 +680,50 @@ export function ConversationBody({
                         }}
                       />
                     </span>
-                  </button>
+                  </Button>
                 ) : (
-                  <button
+                  <Button
                     data-element-id="chat-error-regenerate-button"
                     onClick={oa2}
                     type="submit"
-                    className="inline-flex items-center px-4 py-2 border border-transparent text-base font-semibold rounded-full shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
+                    variant="primary"
+                    rounded="full"
+                    weight="semibold"
+                    layout="inlineRow"
+                    gap="2"
+                    focusRing
+                    scale="base"
+                    padding="md"
                     disabled={loading}
                   >
                     <RefreshIcon className="w-4 h-4" />
                     <span>
                       <Trans id="6exX-8" />
                     </span>
-                  </button>
+                  </Button>
                 )}
               </Stack>
             ) : null}
             {aS2 ? (
               <Stack textAlign="center" my="4">
-                <button
+                <Button
                   data-element-id="chat-error-buy-license-button"
                   onClick={() => setOpenBuy(true)}
                   type="submit"
-                  className="inline-flex items-center px-5 py-2 border border-transparent text-base font-semibold rounded-full shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 disabled:bg-gray-400 gap-2"
+                  variant="success"
+                  rounded="full"
+                  weight="semibold"
+                  layout="inlineRow"
+                  gap="2"
+                  focusRing
+                  scale="base"
+                  className="px-5 py-2"
                 >
                   <GiftIcon className="w-4 h-4" />
                   <span>
                     <Trans id="ldcOo7" />
                   </span>
-                </button>
+                </Button>
               </Stack>
             ) : null}
           </Stack>

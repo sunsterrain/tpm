@@ -1,5 +1,5 @@
 export function buildPageMetadataCss(value3) {
-  if (!value3 || "default" === value3) return "";
+  if (!value3 || value3 === "default") return "";
   if (["green", "purple"].includes(value3)) {
     let text2 = "#190728",
       text3 = "#160E1F",
@@ -16,7 +16,7 @@ export function buildPageMetadataCss(value3) {
       text14 = "#e59dfe",
       text15 = "#5b02cd",
       text16 = "rgba(117, 89, 197, 0.6)";
-    if ("green" === value3) {
+    if (value3 === "green") {
       text2 = "#1C2C0B";
       text3 = "#131B09";
       text4 = "#37402f";
@@ -863,7 +863,7 @@ color: var(--side-bar-btn);
 }
   `;
   }
-  if ("citrus-sunset" === value3)
+  if (value3 === "citrus-sunset")
     return `:root {
         --light-bg: #f2f2fc;
         --border-color: #d1d5db;

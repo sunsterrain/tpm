@@ -10,7 +10,7 @@ export function createPluginSandbox({ name, networkAccess, onClose }) {
     callback2,
     wrapper = getWrapper(),
     { port1, port2 } = new MessageChannel(),
-    isMissing = !1,
+    flag = false,
     promise = new Promise((resolve, reject) => {
       callback = resolve;
       callback2 = reject;
@@ -23,7 +23,7 @@ export function createPluginSandbox({ name, networkAccess, onClose }) {
       error2 ? value.reject(error2) : value.resolve(result);
     },
     _ = {
-      isConnected: () => !isMissing && wrapper.iframe.isConnected,
+      isConnected: () => !flag && wrapper.iframe.isConnected,
       fail(value) {
         callback2(value);
         callback3({
@@ -32,8 +32,8 @@ export function createPluginSandbox({ name, networkAccess, onClose }) {
         _.destroy();
       },
       destroy() {
-        if (!isMissing) {
-          isMissing = !0;
+        if (!flag) {
+          flag = true;
           wrapper.clients.delete(_);
           port1.postMessage({
             type: "destroy",
@@ -67,7 +67,7 @@ export function createPluginSandbox({ name, networkAccess, onClose }) {
                 promise
                   .then(() => {
                     options &&
-                      !isMissing &&
+                      !flag &&
                       port1.postMessage({
                         type: "execute",
                         id: id,
@@ -97,7 +97,7 @@ export function createPluginSandbox({ name, networkAccess, onClose }) {
   promise.catch(() => {});
   wrapper.ready
     .then(() => {
-      isMissing ||
+      flag ||
         wrapper.iframe.contentWindow.postMessage(
           {
             type: "typingmind-plugin-create",

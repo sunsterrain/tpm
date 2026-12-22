@@ -1,14 +1,9 @@
 import catalogData from "../catalogs/LuxembourgishTranslations.json";
-const options = {
-  exports: {},
-};
-const exports = options.exports;
-options.exports = {
+const LuxembourgishTranslations = {
   messages: catalogData,
 };
-const LuxembourgishTranslations = options.exports;
 const LuxembourgishTranslationsApi = {
-  ...options.exports,
+  ...LuxembourgishTranslations,
   default: LuxembourgishTranslations,
 };
 export { LuxembourgishTranslationsApi };

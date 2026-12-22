@@ -47,10 +47,10 @@ export function createCustomBlockNode() {
         length2 = __ids2.length,
         markOverlap = value3.theme.markOverlap;
       length !== length2 &&
-        (1 === length
-          ? 2 === length2 && addClassNamesToElement(value2, markOverlap)
-          : 1 === length2 && removeClassNamesFromElement(value2, markOverlap));
-      return !1;
+        (length === 1
+          ? length2 === 2 && addClassNamesToElement(value2, markOverlap)
+          : length2 === 1 && removeClassNamesFromElement(value2, markOverlap));
+      return false;
     }
     hasID(value) {
       return this.getIDs().includes(value);
@@ -77,25 +77,25 @@ export function createCustomBlockNode() {
       array.splice(index, 1);
       return value2.setIDs(array);
     }
-    insertNewAfter(value, value2 = !0) {
+    insertNewAfter(value, value2 = true) {
       let $createCustomBlockNodeResult = $createCustomBlockNode(this.__ids);
       this.insertAfter($createCustomBlockNodeResult, value2);
       return $createCustomBlockNodeResult;
     }
     canInsertTextBefore() {
-      return !1;
+      return false;
     }
     canInsertTextAfter() {
-      return !1;
+      return false;
     }
     canBeEmpty() {
-      return !1;
+      return false;
     }
     isInline() {
-      return !0;
+      return true;
     }
     extractWithChild(value, element, value2) {
-      if (!$isRangeSelection(element) || "html" === value2) return !1;
+      if (!$isRangeSelection(element) || value2 === "html") return false;
       let anchor = element.anchor,
         focus = element.focus,
         value3 = anchor.getNode(),
@@ -110,7 +110,7 @@ export function createCustomBlockNode() {
       );
     }
     excludeFromCopy(value) {
-      return "clone" !== value;
+      return value !== "clone";
     }
   };
 }

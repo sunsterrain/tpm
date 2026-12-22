@@ -3,7 +3,7 @@ export function AnimatedEllipsis() {
   let [text, setText] = React.useState("...");
   React.useEffect(() => {
     let setIntervalResult = setInterval(() => {
-      3 === text.length ? setText("") : setText(text + ".");
+      text.length === 3 ? setText("") : setText(text + ".");
     }, 200);
     return () => clearInterval(setIntervalResult);
   }, [text]);

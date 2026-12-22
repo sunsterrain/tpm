@@ -110,7 +110,7 @@ const MfaVerificationForm = () => value;
 function getMfaErrorMessage({ json, method }) {
   switch (json?.error) {
     case "invalid_code":
-      return "recovery_code" === method
+      return method === "recovery_code"
         ? i18n._({
             id: "82cEKV",
           })
@@ -127,7 +127,7 @@ function getMfaErrorMessage({ json, method }) {
       });
     case "rate_limited": {
       let value4 = Math.max(1, Math.ceil((json.retryAfterSeconds || 900) / 60));
-      return 1 === value4
+      return value4 === 1
         ? i18n._({
             id: "_k24Ze",
           })
@@ -258,8 +258,8 @@ function MfaCodeForm({
     value7 = React.useId(),
     value8 = React.useId(),
     value9 = React.useId(),
-    matches = "recovery_code" === state,
-    matches2 = matches ? value6.trim().length > 0 : 6 === value6.length;
+    matches = state === "recovery_code",
+    matches2 = matches ? value6.trim().length > 0 : value6.length === 6;
   React.useEffect(() => {
     ref.current?.focus();
   }, [state]);
@@ -309,9 +309,9 @@ function MfaCodeForm({
         aria-describedby={
           [showHelp ? value8 : null, error ? value9 : null]
             .filter(Boolean)
-            .join(" ") || void 0
+            .join(" ") || undefined
         }
-        aria-invalid={!!error || void 0}
+        aria-invalid={!!error || undefined}
         className="bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-400 px-4 focus:ring-blue-600 focus:ring-2 grow border-none rounded-xl h-11 w-full font-mono text-base tracking-widest"
         value={value6}
         readOnly={loading || disabled}
@@ -345,25 +345,28 @@ function MfaCodeForm({
       ) : null}
       <div>
         {error ? (
-          <div
+          <Stack
             id={value9}
             role="alert"
-            className={joinClassNames(
-              ERROR_NOTICE_CLASS,
-              "mt-2 flex items-start gap-2",
-            )}
+            layout="row"
+            align="start"
+            gap="2"
+            mt="2"
+            className={joinClassNames(ERROR_NOTICE_CLASS)}
           >
             <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
             <Stack minZero grow>
               <div>{error}</div>
               {errorAction ? <Stack mt="2">{errorAction}</Stack> : null}
             </Stack>
-          </div>
+          </Stack>
         ) : null}
       </div>
-      <div
+      <Stack
+        layout="row"
+        gap="2"
+        mt="2"
         className={joinClassNames(
-          "mt-2 flex gap-2",
           fullWidthSubmit
             ? "flex-col"
             : "flex-col-reverse sm:flex-row sm:justify-end",
@@ -406,7 +409,7 @@ function MfaCodeForm({
               })}
           </ThemedButton>
         ) : null}
-      </div>
+      </Stack>
     </Stack>
   );
 }

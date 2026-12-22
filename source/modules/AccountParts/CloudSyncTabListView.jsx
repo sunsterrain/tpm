@@ -147,7 +147,7 @@ export function CloudSyncTabListView({
     <div>
       {cloudTokenPayload ? (
         <div>
-          {"MAIN" === text ? (
+          {text === "MAIN" ? (
             <Stack gap="4" layout="column">
               <Text
                 as="h3"
@@ -171,7 +171,7 @@ export function CloudSyncTabListView({
                 />
               )}
               {state ? <RedBlock>{state}</RedBlock> : null}
-              {"cloud-data" === selectedTab.id ? (
+              {selectedTab.id === "cloud-data" ? (
                 <ReactJsxRuntime.Fragment>
                   {flag2 ? (
                     <div
@@ -213,10 +213,21 @@ export function CloudSyncTabListView({
                             />
                           </Stack>
                           <Stack layout="row" align="center" gap="2">
-                            <button
+                            <Button
                               data-element-id="cloud-sync-clear-all-confirm-button"
                               type="button"
-                              className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-red-600/80 active:bg-red-600/75 transition-colors text-center text-sm font-medium px-3 py-2 whitespace-nowrap rounded-lg bg-red-600 text-white justify-center items-center inline-flex focus-visible:outline-red-600 focus-visible:outline-offset-2 overflow-hidden relative"
+                              rounded="lg"
+                              weight="medium"
+                              layout="inlineCenter"
+                              transition="colors"
+                              scale="sm"
+                              padding="cozy"
+                              align="center"
+                              wrap="nowrap"
+                              position="relative"
+                              overflowHidden
+                              outlineOffset
+                              className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-red-600/80 active:bg-red-600/75 bg-red-600 text-white focus-visible:outline-red-600"
                               onClick={() => callback()}
                               disabled={
                                 loading ||
@@ -236,11 +247,22 @@ export function CloudSyncTabListView({
                                   <LoadingSpinner />
                                 </div>
                               )}
-                            </button>
-                            <button
+                            </Button>
+                            <Button
                               data-element-id="cloud-sync-clear-all-cancel-button"
                               type="button"
-                              className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 dark:bg-white dark:text-slate-900 dark:hover:bg-white/80 dark:active:bg-white/75 active:bg-slate-900/75 transition-colors text-center text-sm font-medium px-3 py-2 whitespace-nowrap rounded-lg bg-slate-900 text-white justify-center items-center inline-flex focus-visible:outline-slate-900 focus-visible:outline-offset-2 overflow-hidden relative"
+                              rounded="lg"
+                              weight="medium"
+                              layout="inlineCenter"
+                              transition="colors"
+                              scale="sm"
+                              padding="cozy"
+                              align="center"
+                              wrap="nowrap"
+                              position="relative"
+                              overflowHidden
+                              outlineOffset
+                              className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 dark:bg-white dark:text-slate-900 dark:hover:bg-white/80 dark:active:bg-white/75 active:bg-slate-900/75 bg-slate-900 text-white focus-visible:outline-slate-900"
                               onClick={() => {
                                 setFlag2(false);
                                 setValue2("");
@@ -248,7 +270,7 @@ export function CloudSyncTabListView({
                               disabled={loading || flag}
                             >
                               <Trans id="dEgA5A" />
-                            </button>
+                            </Button>
                           </Stack>
                         </YellowNoticeColumn>
                       </Stack>
@@ -267,23 +289,23 @@ export function CloudSyncTabListView({
                     }}
                     onSwitchToAccountSettings={() => {
                       let found = tabList.find(
-                        (item) => "account-settings" === item.id,
+                        (item) => item.id === "account-settings",
                       );
                       found && setSelectedTab(found);
                     }}
                   />
                 </ReactJsxRuntime.Fragment>
-              ) : "account-settings" === selectedTab.id ? (
+              ) : selectedTab.id === "account-settings" ? (
                 <SettingsCloudAccountSyncButtonView
                   cloudUser={cloudTokenPayload?.user}
                   showSyncSettings={!managed}
                   allowCloudSubscription={allowCloudSubscription}
                 />
-              ) : "refer-friends" !== selectedTab.id || managed ? null : (
+              ) : selectedTab.id !== "refer-friends" || managed ? null : (
                 <SettingsReferralLinkInputView />
               )}
             </Stack>
-          ) : "SHARED_LINKS" === text ? (
+          ) : text === "SHARED_LINKS" ? (
             <SharedLinks
               onBackButtonClicked={() => setText("MAIN")}
               licensePayload={licensePayload}
@@ -296,12 +318,12 @@ export function CloudSyncTabListView({
                   onClick={() => {
                     setText("MAIN");
                   }}
+                  variant="linkHover"
                   weight="medium"
-                  className="hover:text-blue-700 dark:hover:text-blue-400"
                   layout="row"
                   gap="2"
                   scale="sm"
-                  extraClassName="text-blue-600 dark:text-blue-400"
+                  className="dark:hover:text-blue-400"
                 >
                   <ChevronLeftIcon className="w-3.5 h-3.5 shrink-0" />
                   <Trans id="h4ON-K" />
@@ -351,20 +373,32 @@ export function CloudSyncTabListView({
                     <Trans id="9PQi_F" />
                   </div>
                   <div>
-                    <button
+                    <Button
                       data-element-id="cloud-sync-open-kb-button"
                       onClick={() => {
                         onNavigateToKB();
                       }}
-                      className="gap-2 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-blue-600/80 active:bg-blue-600/75 transition-colors text-center text-sm font-medium px-3 py-2 whitespace-nowrap rounded-lg bg-blue-600 text-white justify-center items-center inline-flex focus-visible:outline-blue-600 focus-visible:outline-offset-2 overflow-hidden relative"
+                      rounded="lg"
+                      weight="medium"
+                      layout="inlineCenter"
+                      gap="2"
+                      transition="colors"
+                      scale="sm"
+                      padding="cozy"
+                      align="center"
+                      wrap="nowrap"
+                      position="relative"
+                      overflowHidden
+                      outlineOffset
+                      className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-blue-600/80 active:bg-blue-600/75 bg-blue-600 text-white focus-visible:outline-blue-600"
                     >
                       <Trans id="1zanHO" />
-                    </button>
+                    </Button>
                   </div>
                 </Stack>
               </Stack>
             </Stack>
-          ) : "RECENTLY_DELETED" === text ? (
+          ) : text === "RECENTLY_DELETED" ? (
             <CloudFiles
               onBackButtonClicked={() => setText("MAIN")}
               dataType={resourceTypes.RECENTLY_DELETED}

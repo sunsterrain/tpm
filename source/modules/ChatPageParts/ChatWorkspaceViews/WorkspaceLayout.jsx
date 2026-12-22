@@ -50,6 +50,7 @@ import { ProfileSettings } from "../ProfileSettings.jsx";
 import { SidebarColorDialogView } from "../SidebarColorDialogView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { GrayNote } from "../../components/common/GrayNote.jsx";
 import { TextLink } from "../../components/ui/TextLink.jsx";
 export function WorkspaceLayout({
@@ -191,7 +192,7 @@ export function WorkspaceLayout({
           title={
             value
               ? `${value} - ${hostConfig?.name || "TypingMind.com"}`
-              : void 0
+              : undefined
           }
           key="hosted"
         />
@@ -201,7 +202,7 @@ export function WorkspaceLayout({
           title={
             value
               ? `${value} - ${hostConfig?.name || "TypingMind.com"}`
-              : void 0
+              : undefined
           }
           key="cloud"
         />
@@ -223,7 +224,7 @@ export function WorkspaceLayout({
                     chatID &&
                       window.history.replaceState(
                         {},
-                        void 0,
+                        undefined,
                         "#chat=" + chatID,
                       );
                   }}
@@ -257,7 +258,7 @@ export function WorkspaceLayout({
             : null
         }
         renderNav={
-          "chat" === currentTab
+          currentTab === "chat"
             ? ({ setSidebarOpen }) => (
                 <ChatSidebar
                   setOpenSecurityPopup={tU2}
@@ -296,7 +297,7 @@ export function WorkspaceLayout({
                   showLicenseUpgradeButton={
                     hostConfig.hosted
                       ? hostConfig.requireLicenseKey
-                      : true === licenseVerified &&
+                      : licenseVerified === true &&
                         licensePayload?.payload?.plan !== "premium"
                   }
                   viewArchivedChats={viewArchivedChats}
@@ -320,7 +321,7 @@ export function WorkspaceLayout({
               return args.filter(Boolean).join(" ");
             })(
               "relative flex flex-col overflow-y-auto",
-              "chat" === currentTab
+              currentTab === "chat"
                 ? "h-[100svh]"
                 : "h-[calc(100svh-var(--workspace-height))] sm:h-[100svh]",
             )}
@@ -340,7 +341,7 @@ export function WorkspaceLayout({
               </div>
             ) : null}
             {value2 ? (
-              "chat" === currentTab ? (
+              currentTab === "chat" ? (
                 <ChatIDUserDataStoreRefView
                   userDataStoreRef={value7}
                   chatID={chatID}
@@ -385,7 +386,7 @@ export function WorkspaceLayout({
                       preloadUserData={preloadUserData}
                       defaultEdittingIndex={defaultEdittingIndex}
                       overrideBotAvatarURL={
-                        hostConfig ? hostConfig.botAvatarURL : void 0
+                        hostConfig ? hostConfig.botAvatarURL : undefined
                       }
                       sidebarOpen={sidebarOpen}
                       sidebarWidth={sidebarWidth}
@@ -490,7 +491,7 @@ export function WorkspaceLayout({
                           hostConfig.chatFeatures,
                         )
                           ? ag2
-                          : void 0
+                          : undefined
                       }
                       defaultSelectedCharacter={sw2 || az2}
                       allowResetCharacter={!az2}
@@ -502,7 +503,7 @@ export function WorkspaceLayout({
                       onOpenPluginsSetings={aD2}
                       onForkChat={aa2}
                       onOpenManageSharedLinks={
-                        licensePayload && cloudTokenPayload ? aI2 : void 0
+                        licensePayload && cloudTokenPayload ? aI2 : undefined
                       }
                       shouldScrollToMessage={shouldScrollToMessage}
                       setOpenCharacterList={() => callback2("agents")}
@@ -528,7 +529,7 @@ export function WorkspaceLayout({
                     />
                   )}
                 </ChatIDUserDataStoreRefView>
-              ) : "agents" === currentTab ? (
+              ) : currentTab === "agents" ? (
                 <LazyAgents
                   onCharacterSelected={(event) => {
                     af2(event);
@@ -539,18 +540,18 @@ export function WorkspaceLayout({
                     setCharacter(event);
                   }}
                 />
-              ) : "models" === currentTab ? (
+              ) : currentTab === "models" ? (
                 <LazyModels />
-              ) : "plugins" === currentTab ? (
+              ) : currentTab === "plugins" ? (
                 <LazyPlugins
                   onOpenManageSharedLinks={
-                    licensePayload && cloudTokenPayload ? aI2 : void 0
+                    licensePayload && cloudTokenPayload ? aI2 : undefined
                   }
                   onLoginCloudSync={() => {
                     so2(true);
                   }}
                 />
-              ) : "files" === currentTab ? (
+              ) : currentTab === "files" ? (
                 <LazyFiles
                   goToAgentPage={() => {
                     callback2("agents");
@@ -559,13 +560,13 @@ export function WorkspaceLayout({
                     so2(true);
                   }}
                 />
-              ) : "memories" === currentTab ? (
+              ) : currentTab === "memories" ? (
                 <LazyMemories />
-              ) : "teams" === currentTab ? (
+              ) : currentTab === "teams" ? (
                 <LazyTeams />
-              ) : "test" === currentTab ? (
+              ) : currentTab === "test" ? (
                 <LazyTestPanel />
-              ) : "settings" === currentTab ? (
+              ) : currentTab === "settings" ? (
                 <LazySettingsPanel
                   userDataStoreRef={value7}
                   hostConfig={hostConfig}
@@ -606,7 +607,7 @@ export function WorkspaceLayout({
                   }}
                   onNavigateToKB={() => callback2("files")}
                 />
-              ) : "prompts" === currentTab ? (
+              ) : currentTab === "prompts" ? (
                 <LazySettings
                   usePrompt={(value14) => {
                     callback2("chat");
@@ -617,7 +618,7 @@ export function WorkspaceLayout({
                           message: value14?.prompt,
                         },
                       },
-                      void 0,
+                      undefined,
                       {
                         shallow: true,
                       },
@@ -673,13 +674,12 @@ export function WorkspaceLayout({
                   <Trans id="KwEfQq" />
                 </Text>
               </Stack>
-              <Stack
+              <ResponsiveGrid
+                columns={1}
+                gap={2}
                 mt="5"
-                layout="grid"
-                columns="1"
                 align="center"
                 justify="center"
-                gap="2"
               >
                 <ThemedButton
                   data-element-id="first-message-continue-setup-button"
@@ -698,7 +698,7 @@ export function WorkspaceLayout({
                 >
                   <Trans id="DxPu_A" />
                 </ThemedButton>
-              </Stack>
+              </ResponsiveGrid>
             </Stack>
           </div>
         </DelayEnterView>
@@ -889,8 +889,7 @@ export function WorkspaceLayout({
             target="_blank"
             rel="noreferrer"
             href="https://www.typingmind.com/changelog"
-            className="text-blue-500"
-            variant="hoverUnderline"
+            variant="link"
           >
             <Trans id="wc9o2P" />
           </TextLink>

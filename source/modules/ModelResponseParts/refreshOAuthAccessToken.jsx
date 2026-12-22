@@ -14,9 +14,9 @@ export const refreshOAuthAccessToken = async ({
           refresh_token: refreshToken,
         },
         value2 =
-          "urlencoded" === oauthConfig.contentType
+          oauthConfig.contentType === "urlencoded"
             ? new URLSearchParams(value)
-            : "json" === oauthConfig.contentType
+            : oauthConfig.contentType === "json"
               ? JSON.stringify(value)
               : null,
         value3 = await (0, PublicNetworkAddressValidationApiBinding2.C)(
@@ -24,11 +24,11 @@ export const refreshOAuthAccessToken = async ({
           {
             method: "POST",
             headers: {
-              ...("json" === oauthConfig.contentType
+              ...(oauthConfig.contentType === "json"
                 ? {
                     "Content-Type": "application/json",
                   }
-                : "urlencoded" === oauthConfig.contentType
+                : oauthConfig.contentType === "urlencoded"
                   ? {
                       "Content-Type":
                         "application/x-www-form-urlencoded;charset=UTF-8",

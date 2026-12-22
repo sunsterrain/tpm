@@ -9,6 +9,7 @@ import { useLingui } from "@lingui/react";
 import * as Classnames from "classnames";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function MessageUserAvatarButtonView({
   message,
   fallbackCharacter,
@@ -24,12 +25,12 @@ export function MessageUserAvatarButtonView({
   onPluginClick,
 }) {
   let { _: _ } = useLingui();
-  if ("system" === message.role) return null;
+  if (message.role === "system") return null;
   let value = message.inlineCharacterInfo
     ? findCharacterByID?.(message.inlineCharacterInfo.id)
     : null;
-  if ("user" === message.role) {
-    let avatarURL = value ? value.avatarURL || "" : void 0;
+  if (message.role === "user") {
+    let avatarURL = value ? value.avatarURL || "" : undefined;
     return (
       <button
         data-element-id="message-user-avatar-button"
@@ -64,7 +65,7 @@ export function MessageUserAvatarButtonView({
             />
           </ReactJsxRuntime.Fragment>
         )}
-        {void 0 !== avatarURL ? (
+        {avatarURL !== undefined ? (
           <Stack
             position="absolute"
             className="-bottom-1 -end-1 w-5 h-5"
@@ -85,14 +86,14 @@ export function MessageUserAvatarButtonView({
       </button>
     );
   }
-  if ("tool" === message.role || "function" === message.role) {
+  if (message.role === "tool" || message.role === "function") {
     let plugin = lookupPluginByCallParam?.({
       pluginUUID: message.pluginUUID,
       function: {
         name: message.name,
       },
     });
-    if ("function" === message.role)
+    if (message.role === "function")
       return (
         <div className="w-8 h-8 bg-gray-200 rounded-full flex-none flex items-center justify-center text-gray-500 transition-all group active:bg-gray-200 dark:bg-gray-600 overflow-hidden">
           <PluginIcon size="extra-small" plugin={plugin} />
@@ -100,14 +101,19 @@ export function MessageUserAvatarButtonView({
       );
     if (!plugin?.hideUsageInUserConversation)
       return (
-        <button
+        <Button
           data-element-id="message-plugin-avatar-button"
           type="button"
           onClick={() => onPluginClick?.(plugin)}
-          className="flex w-8 h-8 bg-gray-200 rounded-full flex-none items-center justify-center text-gray-500 transition-all group active:bg-gray-200 dark:bg-gray-600 overflow-hidden"
+          rounded="full"
+          layout="rowCenter"
+          transition="all"
+          box="8"
+          overflowHidden
+          className="bg-gray-200 flex-none text-gray-500 group active:bg-gray-200 dark:bg-gray-600"
         >
           <PluginIcon size="extra-small" plugin={plugin} />
-        </button>
+        </Button>
       );
   }
   let value2 = value || fallbackCharacter,
@@ -116,7 +122,7 @@ export function MessageUserAvatarButtonView({
     src = fallbackAvatarURL;
   value2 ? (src = value2.avatarURL) : modelInfo && (src = modelInfo.iconUrl);
   return (
-    <button
+    <Button
       data-element-id="message-assistant-avatar-button"
       type="button"
       aria-label={_({
@@ -127,7 +133,9 @@ export function MessageUserAvatarButtonView({
           ? onCharacterAvatarClick?.(message.inlineCharacterInfo)
           : onBotAvatarClick?.(model)
       }
-      className="relative w-8 h-8 flex"
+      box="8"
+      position="relative"
+      className="flex"
     >
       {message.inlineCharacterInfo ? (
         <ResolvedImageAndCharacterAvatar
@@ -148,6 +156,6 @@ export function MessageUserAvatarButtonView({
           defaultURL={DEFAULT_FAVICON_URL}
         />
       )}
-    </button>
+    </Button>
   );
 }

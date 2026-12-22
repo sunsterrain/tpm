@@ -29,7 +29,7 @@ export function InputQueueView({ inputQueue }) {
           className="my-1 py-1 px-2 rounded border border-gray-200 truncate text-sm bg-white dark:bg-gray-900 dark:border-gray-700"
           key={index}
         >
-          {0 === index ? (
+          {index === 0 ? (
             <MessageCheckIcon className="w-4 h-4 inline" />
           ) : (
             <MessagePauseIcon className="w-4 h-4 inline" />

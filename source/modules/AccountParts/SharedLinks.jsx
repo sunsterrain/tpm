@@ -24,6 +24,7 @@ import { DividedTableBody } from "../components/common/DividedTableBody.jsx";
 import { RelativePaddedCell } from "../components/common/RelativePaddedCell.jsx";
 import { MutedTableCell } from "../components/common/MutedTableCell.jsx";
 import { NarrowTableCell } from "../components/common/NarrowTableCell.jsx";
+import { TextLink } from "../components/ui/TextLink.jsx";
 export function SharedLinks({ onBackButtonClicked }) {
   let { i18n } = useLingui(),
     chatRuntimeContext = useChatRuntimeContext(),
@@ -164,7 +165,7 @@ export function SharedLinks({ onBackButtonClicked }) {
           ? {
               sortBy: value,
               order:
-                "asc" === record3.order ? "desc" : record3.order ? null : "asc",
+                record3.order === "asc" ? "desc" : record3.order ? null : "asc",
             }
           : {
               sortBy: value,
@@ -177,11 +178,11 @@ export function SharedLinks({ onBackButtonClicked }) {
     items2 = React.useMemo(
       () =>
         [...record[state3]].sort((left, right) =>
-          "createdAt" === record3.sortBy
-            ? "asc" === record3.order
+          record3.sortBy === "createdAt"
+            ? record3.order === "asc"
               ? new Date(left.createdAt) - new Date(right.createdAt)
               : new Date(right.createdAt) - new Date(left.createdAt)
-            : "asc" === record3.order
+            : record3.order === "asc"
               ? (right.title || "").localeCompare(left.title || "")
               : (left.title || "").localeCompare(right.title || ""),
         ),
@@ -196,12 +197,12 @@ export function SharedLinks({ onBackButtonClicked }) {
           onClick={() => {
             onBackButtonClicked();
           }}
+          variant="linkHover"
           weight="medium"
-          className="hover:text-blue-700 dark:hover:text-blue-400"
           layout="row"
           gap="2"
           scale="sm"
-          extraClassName="text-blue-600 dark:text-blue-400"
+          className="dark:hover:text-blue-400"
         >
           <ChevronLeftIcon className="w-3.5 h-3.5 shrink-0" />
           <Trans id="h4ON-K" />
@@ -221,11 +222,16 @@ export function SharedLinks({ onBackButtonClicked }) {
       >
         {items.map((item) => (
           <Stack as="li" layout="row" justify="end" key={item.id}>
-            <button
+            <Button
               data-element-id="shared-links-type-tab"
               data-element-key={item.id}
+              layout="rowStart"
+              gap="1"
+              padding="wide"
+              cursor="pointer"
+              disabledCursor
               className={joinClassNames(
-                "py-4 px-4 flex justify-start items-center gap-1 cursor-pointer disabled:cursor-default disabled:text-neutral-400",
+                "py-4 disabled:text-neutral-400",
                 state3 === item.id
                   ? "border-b-2 border-blue-600 text-blue-600 disabled:border-neutral-400 dark:border-blue-500 dark:text-blue-500"
                   : "border-b-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-500",
@@ -236,7 +242,7 @@ export function SharedLinks({ onBackButtonClicked }) {
               <Text scale="sm" weight="semibold">
                 {item.label}
               </Text>
-            </button>
+            </Button>
           </Stack>
         ))}
       </ul>
@@ -246,16 +252,20 @@ export function SharedLinks({ onBackButtonClicked }) {
         </Stack>
       ) : null}
       {items2.length > 0 ? (
-        <div
-          className={joinClassNames(
-            flag ? "opacity-70" : "",
-            "flex flex-col gap-y-4",
-          )}
+        <Stack
+          layout="column"
+          gapY="4"
+          className={joinClassNames(flag ? "opacity-70" : "")}
         >
-          <div
+          <Stack
+            layout="row"
+            align="center"
+            justify="between"
+            gap="4"
+            rounded="xl"
             className={joinClassNames(
+              "bg-slate-50 dark:bg-white/5",
               length > 0 ? "px-4 py-2" : "p-4",
-              "flex gap-4 items-center justify-between bg-slate-50 dark:bg-white/5 rounded-xl",
             )}
           >
             <Stack
@@ -307,7 +317,7 @@ export function SharedLinks({ onBackButtonClicked }) {
                       isDeleteAll: true,
                     });
                   }}
-                  disabled={0 === length || flag}
+                  disabled={length === 0 || flag}
                   confirmText={() => (
                     <Text
                       data-tooltip-id="global"
@@ -333,7 +343,7 @@ export function SharedLinks({ onBackButtonClicked }) {
                 </ConfirmationButton>
               </Stack>
             ) : null}
-          </div>
+          </Stack>
           <Stack overflow="auto">
             <DividedTable data-element-id="shared-links-list">
               <thead>
@@ -361,10 +371,10 @@ export function SharedLinks({ onBackButtonClicked }) {
                       <span
                         className={joinClassNames(
                           "ms-2 flex-none rounded",
-                          "title" === record3.sortBy && record3.order
+                          record3.sortBy === "title" && record3.order
                             ? "text-slate-600 dark:text-slate-300"
                             : "invisible",
-                          "asc" === record3.order ? "-scale-y-100" : "",
+                          record3.order === "asc" ? "-scale-y-100" : "",
                         )}
                       >
                         <ChevronDownIcon
@@ -375,20 +385,21 @@ export function SharedLinks({ onBackButtonClicked }) {
                     </Button>
                   </SemiboldHeaderCell>
                   <SemiboldHeaderCell scope="col">
-                    <button
+                    <Button
                       data-element-id="shared-links-sort-date-button"
                       type="button"
-                      className="items-center gap-2 inline-flex"
+                      layout="inlineRow"
+                      gap="2"
                       onClick={() => callback3("createdAt")}
                     >
                       <Trans id="4DIWvs" />
                       <span
                         className={joinClassNames(
                           "ms-2 flex-none rounded",
-                          "createdAt" === record3.sortBy && record3.order
+                          record3.sortBy === "createdAt" && record3.order
                             ? "text-slate-600 dark:text-slate-300"
                             : "invisible text-gray-500",
-                          "asc" === record3.order ? "-scale-y-100" : "",
+                          record3.order === "asc" ? "-scale-y-100" : "",
                         )}
                       >
                         <ChevronDownIcon
@@ -396,7 +407,7 @@ export function SharedLinks({ onBackButtonClicked }) {
                           aria-hidden="true"
                         />
                       </span>
-                    </button>
+                    </Button>
                   </SemiboldHeaderCell>
                   <RelativeHeaderCell scope="col" />
                 </tr>
@@ -447,7 +458,7 @@ export function SharedLinks({ onBackButtonClicked }) {
                         spaceX="4"
                       >
                         <div>
-                          <a
+                          <TextLink
                             data-element-id="shared-links-item-open-link"
                             href={
                               state3 === shareTypes.CHAT
@@ -458,22 +469,28 @@ export function SharedLinks({ onBackButtonClicked }) {
                                     ? `/artifacts/${item.id}`
                                     : `/plugins/${item.id}`
                             }
-                            className="text-blue-600 dark:text-blue-400 font-semibold hover:underline disabled:pointer-events-none disabled:text-gray-400"
+                            variant="linkSoft"
+                            weight="semibold"
+                            className="disabled:pointer-events-none disabled:text-gray-400"
                             target="_blank"
                             onClick={(event) => event.stopPropagation()}
                           >
                             <Trans id="LuXP9q" />
-                          </a>
+                          </TextLink>
                         </div>
                         <Stack position="relative">
                           {state2 === item.id && (
-                            <div
-                              className={joinClassNames(
-                                "absolute start-0 top-0 w-full h-full flex items-center justify-center",
-                              )}
+                            <Stack
+                              layout="row"
+                              align="center"
+                              justify="center"
+                              fullWidth
+                              position="absolute"
+                              fullHeight
+                              className={joinClassNames("start-0 top-0")}
                             >
                               <LoadingSpinner />
-                            </div>
+                            </Stack>
                           )}
                           <ConfirmationButton
                             data-element-id="shared-links-item-delete-button"
@@ -499,7 +516,7 @@ export function SharedLinks({ onBackButtonClicked }) {
               </DividedTableBody>
             </DividedTable>
           </Stack>
-        </div>
+        </Stack>
       ) : isDisabled || state ? (
         state ? null : (
           <Stack pt="8" pb="8" layout="row" align="center" justify="center">

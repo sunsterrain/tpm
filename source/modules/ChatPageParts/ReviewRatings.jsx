@@ -1,12 +1,20 @@
 import { reviewRatings, MirroredView, RatingView } from "../ChatPage.jsx";
 import { SpriteImage } from "../i18n/SiteLocaleHook.jsx";
 import { useLingui, Trans } from "@lingui/react";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function ReviewRatings() {
   let { i18n, _: _ } = useLingui();
   return (
-    <Stack layout="grid" columns="2" gapY="6" gapX="2" columnsSm="4">
+    <ResponsiveGrid
+      columns={{
+        base: 2,
+        sm: 4,
+      }}
+      gapX={2}
+      gapY={6}
+    >
       {reviewRatings.map((reviewRating) => {
         let { stars } = reviewRating;
         return (
@@ -26,7 +34,7 @@ export function ReviewRatings() {
                   />
                 </Text>
               </div>
-              <MirroredView mirrored={!0} />
+              <MirroredView mirrored={true} />
             </Stack>
             <Stack layout="row" align="center" gap="1.5">
               <SpriteImage
@@ -55,6 +63,6 @@ export function ReviewRatings() {
           </Stack>
         );
       })}
-    </Stack>
+    </ResponsiveGrid>
   );
 }

@@ -79,7 +79,7 @@ export function AdminLimitsProgressListView({ entities, loading, onRefresh }) {
                   entity={entity}
                   rule={rule}
                   isFirstOfMetric={
-                    0 === index || rules[index - 1].limitBy !== rule.limitBy
+                    index === 0 || rules[index - 1].limitBy !== rule.limitBy
                   }
                   key={rule.id}
                 />

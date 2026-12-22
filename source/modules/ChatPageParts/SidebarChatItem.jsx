@@ -6,6 +6,7 @@ import { FOLLOW_APP_THEME } from "../state/ApplicationConstants.jsx";
 import { SidebarThemeHook } from "../state/SidebarThemeHook.jsx";
 import { i18n } from "@lingui/core";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { Stack } from "../components/ui/Stack.jsx";
 export function createSidebarChatItem() {
   return React.memo(function ({
     chat,
@@ -74,7 +75,7 @@ export function createSidebarChatItem() {
       },
       [value] = SidebarThemeHook(FOLLOW_APP_THEME),
       helper5 = () =>
-        "too_large" === syncFailureReason
+        syncFailureReason === "too_large"
           ? i18n._({
               id: "JaOTT3",
             })
@@ -83,11 +84,20 @@ export function createSidebarChatItem() {
             });
     return (
       <ReactJsxRuntime.Fragment>
-        <div
+        <Stack
           data-element-id="sidebar-chat-item"
           data-element-key={chat.id}
+          layout="inline"
+          align="start"
+          justify="start"
+          fullWidth
+          position="relative"
+          textSize="sm"
+          weight="medium"
+          gapX="2"
+          group
           className={joinClassNames(
-            "relative justify-start items-start gap-x-2 inline-flex transition-colors group text-sm font-medium w-full select-none min-h-full",
+            "transition-colors select-none min-h-full",
             thin ? "rounded-lg" : "rounded-xl",
           )}
           style={{
@@ -129,7 +139,7 @@ export function createSidebarChatItem() {
             onSelectTag={onSelectTag}
             highlightedPreview={highlightedPreview}
           />
-        </div>
+        </Stack>
       </ReactJsxRuntime.Fragment>
     );
   });

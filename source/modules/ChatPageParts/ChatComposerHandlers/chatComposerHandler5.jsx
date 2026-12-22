@@ -63,8 +63,8 @@ export function chatComposerHandler5(
             });
           }
         if (
-          ref6.current?.selectionStart !== void 0 &&
-          ref6.current?.selectionEnd !== void 0
+          ref6.current?.selectionStart !== undefined &&
+          ref6.current?.selectionEnd !== undefined
         ) {
           let selectionStart = ref6.current?.selectionStart,
             selectionEnd = ref6.current?.selectionEnd;
@@ -112,7 +112,7 @@ export function chatComposerHandler5(
                 ),
               );
             }
-          : void 0
+          : undefined
       }
       model={fallbackModel}
       showEstimatedCost={

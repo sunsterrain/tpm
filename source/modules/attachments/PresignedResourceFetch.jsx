@@ -42,7 +42,7 @@ let options = {
     }
   },
   callback2 = async (url, value) => {
-    if ((!value.redirect || "follow" === value.redirect) && !flag)
+    if ((!value.redirect || value.redirect === "follow") && !flag)
       try {
         let value2,
           response = await fetch(
@@ -55,7 +55,7 @@ let options = {
           );
         if (!(response.redirected && !response.ok)) return response;
       } catch (error) {
-        if ("AbortError" === error.name) throw error;
+        if (error.name === "AbortError") throw error;
         flag = true;
       }
     return fetch(url, {
@@ -92,7 +92,7 @@ let options = {
         return await callback6();
       } catch (error) {
         if (
-          "AbortError" === error.name ||
+          error.name === "AbortError" ||
           error instanceof BlockedAddressError ||
           index === value - 1
         )

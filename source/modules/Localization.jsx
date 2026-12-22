@@ -178,19 +178,19 @@ let record = {
   landing_at: /^\d{4}-\d{2}-\d{2}$/,
 };
 let callback2 = (object) => {
-  if (!(null !== object && "object" == typeof object && !Array.isArray(object)))
+  if (!(object !== null && typeof object == "object" && !Array.isArray(object)))
     return null;
   let record2 = {};
   for (let [value, value2] of Object.entries(record)) {
     let text3 = object[value];
-    if ("string" != typeof text3) continue;
+    if (typeof text3 != "string") continue;
     let trimmed = text3.trim();
     value2.test(trimmed) && (record2[value] = trimmed);
   }
   return Object.keys(record2).length > 0 ? record2 : null;
 };
 let callback3 = (text3) => {
-  if ("string" != typeof text3 || !text3.startsWith("/")) return;
+  if (typeof text3 != "string" || !text3.startsWith("/")) return;
   let replaced = text3.split(/[?#]/)[0].replace(/(.)\/+$/, "$1"),
     value = (0, SiteLocaleAndPathUtilities.removeSiteLocaleFromPath)(replaced);
   if (
@@ -206,7 +206,7 @@ let text4 = "tm_last_utm";
 let text5 = "tm_first_utm";
 let items4Entry = items4[0];
 let _ = ({ input, keys }) =>
-  null === input || "object" != typeof input || Array.isArray(input)
+  input === null || typeof input != "object" || Array.isArray(input)
     ? null
     : callback2(Object.fromEntries(keys.map((key) => [key, input[key]])));
 let callback5 = ({ searchParams, keys }) =>
@@ -298,10 +298,10 @@ const getAttributionParams = () => {
       ...(() => {
         try {
           let parsed = JSON.parse(window.localStorage.getItem(text2));
-          if (!parsed || "object" != typeof parsed) return {};
+          if (!parsed || typeof parsed != "object") return {};
           let date = new Date(parsed.ts),
             matches =
-              "number" == typeof parsed.ts && !Number.isNaN(date.getTime());
+              typeof parsed.ts == "number" && !Number.isNaN(date.getTime());
           return {
             landing_page: callback3(parsed.landingPath),
             landing_referrer: parsed.referrerHost,

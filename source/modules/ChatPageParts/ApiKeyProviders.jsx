@@ -17,7 +17,7 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { ProviderFormField } from "./ProviderFormField.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { PrimaryButton } from "../components/common/PrimaryButton.jsx";
+import { TextLink } from "../components/ui/TextLink.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export const ApiKeyProviders = ({ providerID, onCompleted }) => {
   let { getProviderInfoByID, getProviderSettingsByID } = ProviderSettingsHook(),
@@ -174,16 +174,17 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
           </Stack>
           {providerInfoByID.guideURL ? (
             <Stack mt="4">
-              <a
+              <TextLink
                 data-element-id="api-keys-provider-get-key-link"
-                className="text-blue-500 text-sm hover:underline"
+                variant="link"
+                className="text-sm"
                 target="_blank"
                 rel="noopener noreferrer"
                 href={providerInfoByID.guideURL}
               >
                 {"→ "}
                 <Trans id="MTb8vU" />
-              </a>
+              </TextLink>
             </Stack>
           ) : null}
           <Stack mt="8" space="2">
@@ -192,7 +193,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
               settings={providerSettings[providerID] || {}}
               draftSettings={draftSettings}
               onSettingFieldChange={(event, value) => {
-                null === value
+                value === null
                   ? setDraftSettings((previousDraftSettings) => {
                       let result = {
                         ...previousDraftSettings,
@@ -221,9 +222,17 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
             align="center"
             justify="center"
           >
-            <PrimaryButton
+            <Button
               data-element-id="api-keys-provider-save-button"
               disabled={isDisabled}
+              variant="primary"
+              rounded="md"
+              weight="medium"
+              layout="inlineRow"
+              gap="space1"
+              focusRing
+              scale="sm"
+              padding="md"
             >
               {isDisabled ? (
                 <LoadingSpinner />
@@ -233,7 +242,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
               <span>
                 <Trans id="S7g7Xb" />
               </span>
-            </PrimaryButton>
+            </Button>
             <Button
               data-element-id="api-keys-provider-cancel-button"
               type="button"

@@ -28,6 +28,7 @@ import { OnVerifyRefreshKeyView } from "./OnVerifyRefreshKeyView.jsx";
 import { PageFooterLinkView } from "./PageFooterLinkView.jsx";
 import { MarketingLanguageSwitcherView } from "./MarketingLanguageSwitcherView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function MarketingFooter({
   handleBuyLicenseKey,
@@ -115,13 +116,13 @@ export function MarketingFooter({
               paddingSm="16"
               rounded="3xl"
             >
-              <Stack
-                className="z-10"
-                position="relative"
-                layout="grid"
-                columns="1"
-                columnsMd="5"
-                gap="6"
+              <ResponsiveGrid
+                columns={{
+                  base: 1,
+                  md: 5,
+                }}
+                gap={6}
+                className="z-10 relative"
               >
                 <div className="md:col-span-3 space-y-5">
                   <h2 className="md:text-start text-4xl sm:text-5xl tracking-tight font-medium text-white">
@@ -220,7 +221,7 @@ export function MarketingFooter({
                     ) : null}
                   </Stack>
                 </Stack>
-              </Stack>
+              </ResponsiveGrid>
               <div className="absolute top-0 -end-10 md:-top-10">
                 <img
                   loading="lazy"
@@ -236,7 +237,14 @@ export function MarketingFooter({
       <LandingSpacer />
       <footer className="bg-neutral-900 text-white pt-10 pb-10 sm:pt-20">
         <Stack className="max-w-7xl" mx="auto" px="4" pxSm="6" space="12">
-          <Stack layout="grid" columns="1" columnsMd="4" columnsXl="5" gap="8">
+          <ResponsiveGrid
+            columns={{
+              base: 1,
+              md: 4,
+              xl: 5,
+            }}
+            gap={8}
+          >
             <Stack className="col-span-1" gap="6" layout="column">
               <Stack layout="column" gap="2">
                 <Stack
@@ -429,7 +437,7 @@ export function MarketingFooter({
                 data: guideLinks,
               })}
             </div>
-          </Stack>
+          </ResponsiveGrid>
           <Stack
             borderTop
             className="border-gray-700"
@@ -456,7 +464,13 @@ export function MarketingFooter({
               className="flex items-center gap-2"
             >
               <Text position="relative" flex className="h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
+                <Text
+                  layout="inlineFlex"
+                  rounded="full"
+                  position="absolute"
+                  fullWidth
+                  className="animate-ping h-full bg-green-400 opacity-75"
+                />
                 <Text
                   position="relative"
                   layout="inlineFlex"

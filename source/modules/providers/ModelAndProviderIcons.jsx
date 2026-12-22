@@ -25,17 +25,17 @@ function ModelAndProviderIconsView2({ size }) {
       className={(function (...args) {
         return args.filter(Boolean).join(" ");
       })(
-        "rounded-medium" === size
+        size === "rounded-medium"
           ? "w-8 h-8 rounded-full"
-          : "extra-small" === size
+          : size === "extra-small"
             ? "w-4 h-4 rounded-sm"
-            : "medium" === size
+            : size === "medium"
               ? "w-9 h-9 rounded-md"
-              : "small" === size
+              : size === "small"
                 ? "w-5 h-5  rounded-sm"
-                : "rounded-small" === size
+                : size === "rounded-small"
                   ? "w-7 h-7 rounded-full"
-                  : "size6" === size
+                  : size === "size6"
                     ? "w-6 h-6 rounded-full"
                     : "w-6 h-6  rounded-sm",
       )}
@@ -50,19 +50,19 @@ function ModelAndProviderIcons({ model, size, defaultURL }) {
     <ModelAndProviderIconsView
       className={callback(
         "bg-[#c49d7f] flex items-center justify-center p-0.5 flex-shrink-0",
-        "rounded-medium" === size
+        size === "rounded-medium"
           ? "w-8 h-8 rounded-full p-[6px]"
-          : "medium" === size
+          : size === "medium"
             ? "w-9 h-9 rounded-md"
-            : "extra-small" === size
+            : size === "extra-small"
               ? "w-4 h-4 rounded-full"
-              : "small" === size
+              : size === "small"
                 ? "w-5 h-5 rounded-sm"
-                : "rounded-small" === size
+                : size === "rounded-small"
                   ? "w-7 h-7 rounded-full p-[5px]"
-                  : "size6" === size
+                  : size === "size6"
                     ? "w-6 h-6 rounded-full p-[5px]"
-                    : "size4" === size
+                    : size === "size4"
                       ? "w-4 h-4 rounded-full p-[3px]"
                       : "w-6 h-6 rounded-sm",
       )}
@@ -73,19 +73,19 @@ function ModelAndProviderIcons({ model, size, defaultURL }) {
     <div
       className={callback(
         "overflow-hidden flex items-center justify-center shrink-0 bg-white dark:bg-zinc-600",
-        "rounded-medium" === size
+        size === "rounded-medium"
           ? "w-8 h-8 rounded-full"
-          : "medium" === size
+          : size === "medium"
             ? "w-9 h-9 rounded-md"
-            : "extra-small" === size
+            : size === "extra-small"
               ? "w-4 h-4 rounded-full"
-              : "small" === size
+              : size === "small"
                 ? "w-5 h-5  rounded-sm"
-                : "rounded-small" === size
+                : size === "rounded-small"
                   ? "w-7 h-7 rounded-full"
-                  : "size6" === size
+                  : size === "size6"
                     ? "w-6 h-6 rounded-full"
-                    : "size4" === size
+                    : size === "size4"
                       ? "w-4 h-4 rounded-full"
                       : "w-6 h-6 rounded-sm",
       )}
@@ -139,19 +139,19 @@ function ModelAndProviderIcons({ model, size, defaultURL }) {
       src={defaultURL}
       className={callback(
         "flex-none flex-shrink-0 bg-white",
-        "rounded-medium" === size
+        size === "rounded-medium"
           ? "w-8 h-8 rounded-full"
-          : "extra-small" === size
+          : size === "extra-small"
             ? "w-4 h-4 rounded-full"
-            : "medium" === size
+            : size === "medium"
               ? "w-9 h-9 rounded-md"
-              : "small" === size
+              : size === "small"
                 ? "w-5 h-5  rounded-sm"
-                : "rounded-small" === size
+                : size === "rounded-small"
                   ? "w-7 h-7 rounded-full"
-                  : "size6" === size
+                  : size === "size6"
                     ? "w-6 h-6 rounded-full"
-                    : "size4" === size
+                    : size === "size4"
                       ? "w-4 h-4 rounded-full"
                       : "w-6 h-6 rounded-sm",
       )}
@@ -160,19 +160,19 @@ function ModelAndProviderIcons({ model, size, defaultURL }) {
     <ChipIcon
       className={callback(
         "text-slate-500 bg-slate-200 flex-shrink-0",
-        "medium" === size
+        size === "medium"
           ? "w-9 h-9 rounded-md p-1"
-          : "rounded-medium" === size
+          : size === "rounded-medium"
             ? "p-1 w-8 h-8 rounded-full"
-            : "extra-small" === size
+            : size === "extra-small"
               ? "w-4 h-4 rounded-full"
-              : "small" === size
+              : size === "small"
                 ? "w-5 h-5 rounded-sm"
-                : "rounded-small" === size
+                : size === "rounded-small"
                   ? "w-7 h-7 rounded-full p-1"
-                  : "size6" === size
+                  : size === "size6"
                     ? "w-6 h-6 rounded-full p-[3.5px]"
-                    : "size4" === size
+                    : size === "size4"
                       ? "w-4 h-4 rounded-full"
                       : "p-0.5 w-6 h-6 rounded-sm",
       )}

@@ -1,9 +1,9 @@
 export let isHtmlOrMarkdownToolMessage = (object) =>
-  "object" == typeof object &&
-  "tool" === object.role &&
-  ("markdown" === object.format ||
+  typeof object == "object" &&
+  object.role === "tool" &&
+  (object.format === "markdown" ||
     object.pluginResponse?.type === "markdown" ||
-    "html" === object.format ||
+    object.format === "html" ||
     object.pluginResponse?.type === "html" ||
     object.pluginResponse?.type === "render_markdown" ||
     object.pluginResponse?.type === "render_html");

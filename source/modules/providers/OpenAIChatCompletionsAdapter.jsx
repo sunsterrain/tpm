@@ -16,9 +16,9 @@ let omitAnimatedGifImage = (value) => {
   let metadata = value.metadata || {},
     lowerCased = metadata.type?.split(";")[0].trim().toLowerCase(),
     url = value.image_url?.url || value.sync?.url || metadata.base64;
-  return "image/gif" === lowerCased ||
-    "gif" === getFileExtension(metadata.name) ||
-    ("string" == typeof url &&
+  return lowerCased === "image/gif" ||
+    getFileExtension(metadata.name) === "gif" ||
+    (typeof url == "string" &&
       (/^data:image\/gif[;,]/i.test(url) || /\.gif(?:[?#]|$)/i.test(url)))
     ? {
         type: "text",
@@ -69,14 +69,14 @@ var AttachmentContentBuildersApi = AttachmentContentBuildersApiImport;
 let getToolNames = (items = []) =>
   items
     .map((item) =>
-      "string" == typeof item ? item : item?.name ? item.name : null,
+      typeof item == "string" ? item : item?.name ? item.name : null,
     )
     .filter(Boolean);
 let mergeByName = (...args) => {
   let map = new Map();
   args
     .flat()
-    .filter((item) => "object" == typeof item && null !== item)
+    .filter((item) => typeof item == "object" && item !== null)
     .forEach((item) => {
       map.set(item.name, item);
     });
@@ -207,7 +207,7 @@ function mergeImagesIntoContent(value) {
   if (!value || !value.images || !value.images?.length) return value;
   let images = value.images,
     content = value.content;
-  if ("string" == typeof content) {
+  if (typeof content == "string") {
     let trimmed = content.trim();
     items = trimmed
       ? [
@@ -219,7 +219,7 @@ function mergeImagesIntoContent(value) {
       : [];
   } else items = Array.isArray(content) ? [...content] : [];
   for (let image of images)
-    if ("image_url" === image.type && image.image_url?.url) {
+    if (image.type === "image_url" && image.image_url?.url) {
       let url = image.image_url.url,
         text = "image/png";
       if (url.startsWith("data:"))
@@ -245,7 +245,7 @@ function formatProviderError(value) {
     provider_name = value?.metadata?.provider_name,
     raw = value?.metadata?.raw;
   if (!raw) return message;
-  let value2 = "string" == typeof raw ? raw : JSON.stringify(raw),
+  let value2 = typeof raw == "string" ? raw : JSON.stringify(raw),
     text = value2.length > 1e3 ? value2.slice(0, 1e3) + "…" : value2,
     text2 = provider_name ? `${provider_name}: ${text}` : text;
   return message ? `${message} (${text2})` : text2;

@@ -50,6 +50,7 @@ import "./AgentsEmptyCreateButtonView.jsx";
 import { TrainingExamples } from "./TrainingExamples.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 import { SaveAiCharacterChangesButton } from "../components/common/SaveAiCharacterChangesButton.jsx";
 export function AgentLibrary({
   onCharacterSelected,
@@ -347,7 +348,7 @@ export function AgentLibrary({
         value={value2}
         onChange={(event) => setValue2(event.target.value)}
         onKeyDown={(event) => {
-          if ("Escape" === event.key && "" !== value2) {
+          if (event.key === "Escape" && value2 !== "") {
             event.preventDefault();
             setValue2("");
           }
@@ -453,9 +454,14 @@ export function AgentLibrary({
         >
           <Stack padding="1">
             <MenuItem>
-              <button
+              <Button
                 data-element-id="agents-import-json-menu-item"
-                className="rounded-[5px] text-slate-900 px-4 py-2 text-sm flex items-center justify-end gap-2 whitespace-nowrap hover:bg-slate-100 dark:text-white dark:hover:bg-white/20"
+                layout="row"
+                gap="2"
+                scale="sm"
+                padding="md"
+                wrap="nowrap"
+                className="rounded-[5px] text-slate-900 justify-end hover:bg-slate-100 dark:text-white dark:hover:bg-white/20"
                 onClick={handleClick2}
                 disabled={isDisabled}
               >
@@ -466,7 +472,7 @@ export function AgentLibrary({
                 ) : (
                   <Trans id="Owtkdq" />
                 )}
-              </button>
+              </Button>
             </MenuItem>
           </Stack>
         </MenuItems>
@@ -561,13 +567,24 @@ export function AgentLibrary({
                   justify="start"
                   align="center"
                 >
-                  <button
+                  <Button
                     data-element-id="create-chatacter"
                     onClick={() => setShowAddCharacter(true)}
-                    className="text-white bg-blue-600 hover:bg-blue-600/80 active:bg-blue-600/75 focus-visible:outline-blue-600 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors py-2.5 text-center justify-center text-sm sm:text-base font-semibold leading-normal rounded-e-none inline-flex items-center gap-2 whitespace-nowrap h-10 px-4 rounded-xl"
+                    variant="solid"
+                    rounded="xl"
+                    weight="semibold"
+                    layout="inlineCenter"
+                    gap="2"
+                    transition="colors"
+                    scale="sm"
+                    padding="wide"
+                    align="center"
+                    wrap="nowrap"
+                    outlineOffset
+                    className="py-2.5 sm:text-base leading-normal rounded-e-none h-10"
                   >
                     <Trans id="1DAtaq" />
-                  </button>
+                  </Button>
                   {callback6()}
                 </Stack>
               ) : null}
@@ -608,15 +625,27 @@ export function AgentLibrary({
                       fullWidth
                       className="sm:w-fit"
                     >
-                      <button
+                      <Button
                         data-element-id="create-chatacter"
                         onClick={() => setShowAddCharacter(true)}
-                        className="text-white bg-blue-600 hover:bg-blue-600/80 active:bg-blue-600/75 focus-visible:outline-blue-600 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors py-2.5 text-center justify-center text-sm sm:text-base font-semibold leading-normal px-4 rounded-xl rounded-e-none inline-flex items-center gap-2 w-full flex-grow self-stretch whitespace-nowrap h-10"
+                        variant="solid"
+                        rounded="xl"
+                        weight="semibold"
+                        layout="inlineCenter"
+                        gap="2"
+                        fullWidth
+                        transition="colors"
+                        scale="sm"
+                        padding="wide"
+                        align="center"
+                        wrap="nowrap"
+                        outlineOffset
+                        className="py-2.5 sm:text-base leading-normal rounded-e-none flex-grow self-stretch h-10"
                       >
                         <span>
                           <Trans id="1DAtaq" />
                         </span>
-                      </button>
+                      </Button>
                       {callback6()}
                     </Stack>
                   ) : null}

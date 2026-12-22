@@ -115,7 +115,7 @@ export function chatComposerCallback5(
       });
     value15.message && setText(callback26(value15));
     value15.code && setText2(value15.code);
-    "free_messages_exhausted" === value15.code && ref.current?.();
+    value15.code === "free_messages_exhausted" && ref.current?.();
     callback13();
   });
   callback6("clientFetchFailed", (state112) => {

@@ -52,6 +52,8 @@ import { ApiKeyIcon } from "./ApiKeyIcon.jsx";
 import { ShowTitleView } from "./ShowTitleView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { StrongText } from "../components/common/StrongText.jsx";
 export function LicensePricing({
   onChangeLicenseKey,
@@ -67,7 +69,7 @@ export function LicensePricing({
     ref = React.useRef(null),
     activePromotion = getActivePromotion(),
     mapped = licensePlans.map((licensePlan) =>
-      "premium" === licensePlan.id
+      licensePlan.id === "premium"
         ? {
             ...licensePlan,
             ...activePromotion.premium,
@@ -81,7 +83,7 @@ export function LicensePricing({
           environment: getBillingEnvironment(),
           token: SharedEnvironment.sharedEnv.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN,
           eventCallback: function (value) {
-            if ("checkout.completed" === value.name) {
+            if (value.name === "checkout.completed") {
               let transaction_id = value.data?.transaction_id;
               window.location.href =
                 "/?paddle_transaction_id=" + transaction_id;
@@ -193,13 +195,16 @@ export function LicensePricing({
                   0: <code />,
                 }}
               />
-              <button
+              <Button
                 data-element-id="pricing-change-license-key-button"
                 onClick={onChangeLicenseKey}
-                className="text-blue-600 hover:underline dark:text-blue-400 font-semibold transition-all inline-block"
+                variant="linkSoft"
+                weight="semibold"
+                transition="all"
+                className="inline-block"
               >
                 (<Trans id="o-XJ9D" />)
-              </button>
+              </Button>
             </div>
           </Stack>
           {licensePayload ? (
@@ -338,7 +343,15 @@ export function LicensePricing({
           <Trans id="ZR-NTl" />
         </Text>
         <Stack layout="column" gap="4">
-          <div className="p-4 border border-slate-900/10 dark:border-white/10 rounded-2xl grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-3 sm:flex sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+          <ResponsiveGrid
+            columns="[1fr_auto]"
+            gap={{
+              sm: 4,
+            }}
+            gapX={3}
+            gapY={3}
+            className="p-4 border border-slate-900/10 dark:border-white/10 rounded-2xl items-center sm:flex sm:flex-row sm:items-center sm:justify-between"
+          >
             <div className="contents sm:block sm:space-y-2">
               <Stack layout="column" gap="2">
                 <ApiKeyIcon className="w-5 h-5 text-green-600 dark:text-green-400" />
@@ -409,7 +422,7 @@ export function LicensePricing({
               </ThemedButton>
               <PromotionView className="sm:mx-0 mx-auto col-span-2 row-start-4 sm:col-auto sm:row-auto text-xs" />
             </div>
-          </div>
+          </ResponsiveGrid>
           <Stack
             padding="4"
             bordered
@@ -533,7 +546,7 @@ export function LicensePricing({
                   >
                     <Text scale="sm">{i18n._(item.label)}</Text>
                     {item.icons ? (
-                      <Text flex noShrink className="items-center" gap="1">
+                      <Text layout="row" gap="1" noShrink>
                         {item.icons.map((_Viewe3, index) => (
                           <_Viewe3
                             aria-hidden="true"
@@ -545,7 +558,7 @@ export function LicensePricing({
                         ))}
                       </Text>
                     ) : item.logos ? (
-                      <Text flex noShrink className="items-center" gap="1">
+                      <Text layout="row" gap="1" noShrink>
                         {item.logos.map((logo) =>
                           logo.icon ? (
                             <logo.icon

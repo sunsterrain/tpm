@@ -28,7 +28,7 @@ export const handleContentEndpoint = async ({
           });
         }
       }
-  if (0 === items.length) return [];
+  if (items.length === 0) return [];
   let items2 = [];
   for (let item of items)
     try {

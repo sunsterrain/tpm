@@ -5,6 +5,7 @@ import { providerToolDefinitions } from "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 export function CustomModelCapabilitiesAutoCheckCheckbox({
   enabled2,
   setEnabled2,
@@ -196,13 +197,14 @@ export function CustomModelCapabilitiesAutoCheckCheckbox({
               <Trans id="sl-bjT" />
             </h4>
           </Stack>
-          <Stack
+          <ResponsiveGrid
+            columns={{
+              base: 1,
+              md: 2,
+              xl: 3,
+            }}
+            gap={3}
             mt="3"
-            layout="grid"
-            columns="1"
-            columnsMd="2"
-            columnsXl="3"
-            gap="3"
           >
             {Q10.filter((item) => ti2(eg2).includes(item.id)).map((item) => (
               <Stack layout="row" align="center" gap="1" key={item.id}>
@@ -228,7 +230,7 @@ export function CustomModelCapabilitiesAutoCheckCheckbox({
                 </span>
               </Stack>
             ))}
-          </Stack>
+          </ResponsiveGrid>
         </Stack>
       </Stack>
     </Stack>

@@ -1,13 +1,13 @@
 let isToolMessage = (value) =>
   value?.role === "tool" || value?.role === "function";
 let callback = (value) =>
-  "system" === value.role || "training-message" === value.type;
+  value.role === "system" || value.type === "training-message";
 let callback2 = (value) =>
   (value?.role === "assistant" &&
     (value.tool_calls?.length > 0 || !!value.function_call)) ||
   isToolMessage(value);
 let getTextParts = (value) =>
-  "string" == typeof value.content
+  typeof value.content == "string"
     ? [
         {
           text: value.content,
@@ -51,11 +51,11 @@ let callback5 = (value) =>
 let callback6 = (value) =>
   callback4(value) ||
   callback5(value) ||
-  43 === value ||
-  47 === value ||
-  61 === value ||
-  45 === value ||
-  95 === value;
+  value === 43 ||
+  value === 47 ||
+  value === 61 ||
+  value === 45 ||
+  value === 95;
 let CHAR_DIGIT = "digit";
 let _ = "letter";
 let CHAR_SYMBOL = "symbol";
@@ -67,7 +67,7 @@ let classifyCharCode = (value) =>
     ? CHAR_DIGIT
     : callback5(value)
       ? _
-      : 10 === value || 13 === value
+      : value === 10 || value === 13
         ? CHAR_NEWLINE
         : value <= 32
           ? CHAR_SPACE
@@ -107,7 +107,7 @@ const truncateMessagesToContext = ({
     };
   let set = new Set(messages),
     callback7 = ({ text, isCutCandidate }) =>
-      "string" == typeof text && text
+      typeof text == "string" && text
         ? Math.max(
             (isCutCandidate ? getUncachedEstimatedTokens : getEstimatedTokens)(
               text,
@@ -168,7 +168,7 @@ const truncateMessagesToContext = ({
                 ),
                 value.function_call?.arguments,
               ]
-                .filter((item) => "string" == typeof item)
+                .filter((item) => typeof item == "string")
                 .join("\n"),
               isCutCandidate: false,
             }),
@@ -192,7 +192,7 @@ const truncateMessagesToContext = ({
     amount2 = messages.length - listEntry.messages.length,
     callback11 = (value) => {
       for (let index = value - 1; index >= 0; index--)
-        if ("user" === messages[index].role && !callback(messages[index]))
+        if (messages[index].role === "user" && !callback(messages[index]))
           return messages[index];
       return null;
     },
@@ -255,7 +255,7 @@ const truncateMessagesToContext = ({
       let amount = value4 + listEntry2.messages.length - 1;
       for (let index2 = amount; index2 >= 0; index2--)
         callback(messages[index2]) && items22.unshift(messages[index2]);
-      if ("assistant" === items22[0].role || isToolMessage(items22[0])) {
+      if (items22[0].role === "assistant" || isToolMessage(items22[0])) {
         let messages2Entry = messages2[0];
         for (
           ;
@@ -271,7 +271,7 @@ const truncateMessagesToContext = ({
     items22.unshift(...listEntry2.messages);
   }
   if (contextLimit > 0) {
-    let length = items22.filter((item) => "system" === item.role).length,
+    let length = items22.filter((item) => item.role === "system").length,
       sliced = items22.slice(length),
       value = Math.max(0, sliced.length - contextLimit);
     for (; value > 0 && isToolMessage(sliced[value]); ) value--;
@@ -326,7 +326,7 @@ const ContextWindowTruncation = (props, json, callback7, callback8) => {
       if ((value2 = JSON.parse(json)).error) {
         let text = "";
         text =
-          "server_error" === value2.error.type
+          value2.error.type === "server_error"
             ? "OpenAI is currently experiencing a server error. This could be a temporary issue caused by high demand. Please try again. Original error message: " +
               value2.error.message
             : `Sorry, the provider of this model has rejected your request (Message: ${value2.error.message || "(Unknown)"}). Please try again or contact support.`;
@@ -342,7 +342,7 @@ const ContextWindowTruncation = (props, json, callback7, callback8) => {
       value2?.citations && (props.citations = value2?.citations);
       if (!value2.choices || !value2.choices.length) return;
       let delta = value2?.choices?.[0]?.delta;
-      if (!("string" != typeof delta.reasoning || delta.reasoning_content)) {
+      if (!(typeof delta.reasoning != "string" || delta.reasoning_content)) {
         delta.reasoning_content = delta.reasoning;
         delete delta.reasoning;
       }
@@ -359,7 +359,7 @@ const ContextWindowTruncation = (props, json, callback7, callback8) => {
             !(
               item &&
               !("index" in item) &&
-              "string" == typeof url &&
+              typeof url == "string" &&
               url.startsWith("data:")
             )
           ) {
@@ -372,11 +372,11 @@ const ContextWindowTruncation = (props, json, callback7, callback8) => {
         items.length ? (delta.images = items) : delete delta.images;
       }
       for (let key2 in ("reasoning_content" in delta &&
-        null === delta.reasoning_content &&
-        ("<think>" === delta.content
+        delta.reasoning_content === null &&
+        (delta.content === "<think>"
           ? ((props.reasoning_tag_convert_start = Date.now()),
             (delta.content = ""))
-          : "</think>" === delta.content
+          : delta.content === "</think>"
             ? ((props.reasoning_tag_convert_finish = Date.now()),
               (delta.content = ""))
             : props.reasoning_tag_convert_start &&
@@ -384,8 +384,8 @@ const ContextWindowTruncation = (props, json, callback7, callback8) => {
               ((delta.reasoning_content = delta.content),
               (delta.content = ""))),
       delta.content &&
-        "string" == typeof delta.content &&
-        ("<think>\n" === delta.content || "<think>" === delta.content
+        typeof delta.content == "string" &&
+        (delta.content === "<think>\n" || delta.content === "<think>"
           ? ((props.thinking_tag_start = Date.now()), (delta.content = ""))
           : /^\n*<\/think>\n*$/.test(delta.content)
             ? ((props.thinking_tag_finish = Date.now()), (delta.content = ""))
@@ -404,12 +404,12 @@ const ContextWindowTruncation = (props, json, callback7, callback8) => {
         !(function o({ target, key, value, ignoreKeysIfExist = [] }) {
           if (
             (!ignoreKeysIfExist.includes(key) || !target[key]) &&
-            null !== value
+            value !== null
           )
-            if ("string" == typeof value) {
-              if ("content" === key && Array.isArray(target.content)) {
+            if (typeof value == "string") {
+              if (key === "content" && Array.isArray(target.content)) {
                 let value3 = target.content.findLast(
-                  (item) => "text" === item.type,
+                  (item) => item.type === "text",
                 );
                 if (!value3) {
                   value3 = {
@@ -425,7 +425,7 @@ const ContextWindowTruncation = (props, json, callback7, callback8) => {
                 let object = value[key3],
                   index = object.index;
                 for (
-                  ("object" == typeof object && ("index" in object)) ||
+                  (typeof object == "object" && ("index" in object)) ||
                   (console.warn(
                     'Property "index" is missing in array item',
                     object,
@@ -444,7 +444,7 @@ const ContextWindowTruncation = (props, json, callback7, callback8) => {
                   ignoreKeysIfExist,
                 });
               }
-            else if ("object" == typeof value)
+            else if (typeof value == "object")
               for (let key3 in ((target[key] = target[key] || {}), value))
                 o({
                   target: target[key],
@@ -480,12 +480,12 @@ function mergeAdjacentTextParts(
   let items = [],
     target = null;
   for (let item of value)
-    if ("text" === item.type) {
+    if (item.type === "text") {
       if (target) {
         let text = target.text,
           text2 = item.text;
         Object.assign(target, item);
-        "string" == typeof text2 && "" !== text2.trim()
+        typeof text2 == "string" && text2.trim() !== ""
           ? (target.text = text + value2 + text2)
           : (target.text = text);
       } else {
@@ -500,13 +500,13 @@ function mergeAdjacentTextParts(
 }
 function joinTextParts(value, value2 = "\n\n") {
   if (!value || !Array.isArray(value)) return value;
-  let index = value.findIndex((item) => "text" === item.type),
+  let index = value.findIndex((item) => item.type === "text"),
     joined = value
-      .filter((item) => "text" === item.type)
-      .filter((item) => "string" == typeof item.text && "" !== item.text.trim())
+      .filter((item) => item.type === "text")
+      .filter((item) => typeof item.text == "string" && item.text.trim() !== "")
       .map((item) => item.text)
       .join(value2),
-    items = [...value.filter((item) => "text" !== item.type)];
+    items = [...value.filter((item) => item.type !== "text")];
   index >= 0 &&
     joined &&
     items.splice(index, 0, {

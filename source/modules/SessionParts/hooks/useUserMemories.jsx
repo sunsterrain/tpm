@@ -29,7 +29,7 @@ export let useUserMemories = (value = EMPTY_MEMORIES) => {
           let value2 = await getAppStorage().get(text),
             value4 = Array.isArray(value2) ? value2 : EMPTY_MEMORIES,
             state2 =
-              "function" == typeof callback ? callback(value4) : callback;
+              typeof callback == "function" ? callback(value4) : callback;
           setState(state2);
           await getAppStorage().set(text, state2);
           window.dispatchEvent(new Event(text2));

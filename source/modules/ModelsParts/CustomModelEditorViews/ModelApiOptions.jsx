@@ -9,6 +9,7 @@ import { uuidv4 } from "../../state/UuidUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 export function ModelApiOptions({
   eg: eg2,
   eM: eM2,
@@ -37,7 +38,7 @@ export function ModelApiOptions({
           value={eg2}
           onChange={(event) => {
             let value = event.target.value;
-            if ("bedrock-claude" === value) {
+            if (value === "bedrock-claude") {
               eM2("aws-credentials");
               eI2([
                 {
@@ -57,7 +58,7 @@ export function ModelApiOptions({
                 },
               ]);
             }
-            if ("gemini" === value) {
+            if (value === "gemini") {
               eM2("api-key-header");
               eI2([
                 {
@@ -82,7 +83,7 @@ export function ModelApiOptions({
           <option value="gemini">Gemini API</option>
         </select>
       </div>
-      {"bedrock-claude" !== eg2 ? (
+      {eg2 !== "bedrock-claude" ? (
         <div>
           <label className={formLabelClasses}>
             <Trans id="T3juzf" /> <Text tone="error">*</Text>
@@ -92,7 +93,7 @@ export function ModelApiOptions({
             dir="ltr"
             type="text"
             placeholder={G10(
-              "gemini" === eg2
+              eg2 === "gemini"
                 ? "https://generativelanguage.googleapis.com/v1beta/models"
                 : "http://localhost:8080/v1/completions",
             )}
@@ -136,7 +137,7 @@ export function ModelApiOptions({
           onChange={(event) => {
             let value = event.target.value;
             eM2(value);
-            "api-key-header" === value
+            value === "api-key-header"
               ? eI2([
                   {
                     id: uuidv4(),
@@ -144,7 +145,7 @@ export function ModelApiOptions({
                     value: "",
                   },
                 ])
-              : "aws-credentials" === value &&
+              : value === "aws-credentials" &&
                 eI2([
                   {
                     id: uuidv4(),
@@ -182,8 +183,14 @@ export function ModelApiOptions({
           </option>
         </select>
       </div>
-      {"api-key-header" === eC2 ? (
-        <Stack layout="grid" columns="1" columnsMd="2" gap="4">
+      {eC2 === "api-key-header" ? (
+        <ResponsiveGrid
+          columns={{
+            base: 1,
+            md: 2,
+          }}
+          gap={4}
+        >
           <div>
             <label className={formLabelClasses}>
               <Trans id="F6Go3M" />
@@ -238,9 +245,9 @@ export function ModelApiOptions({
               disabled={locked}
             />
           </div>
-        </Stack>
+        </ResponsiveGrid>
       ) : null}
-      {"aws-credentials" === eC2 ? (
+      {eC2 === "aws-credentials" ? (
         <Stack space="4">
           <div>
             <label className={formLabelClasses}>
@@ -251,11 +258,11 @@ export function ModelApiOptions({
               type="text"
               placeholder={G10("AKIAIOSFODNN7EXAMPLE")}
               className={modelInputClasses}
-              value={eO2.find((item) => "awsAccessKey" === item.key)?.value}
+              value={eO2.find((item) => item.key === "awsAccessKey")?.value}
               onChange={(event) => {
                 eI2(
                   eO2.map((item) =>
-                    "awsAccessKey" === item.key
+                    item.key === "awsAccessKey"
                       ? {
                           ...item,
                           value: event,
@@ -275,11 +282,11 @@ export function ModelApiOptions({
               data-element-id="custom-model-aws-secret-key-input"
               placeholder={G10("wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY")}
               className={modelInputClasses}
-              value={eO2.find((item) => "awsSecretKey" === item.key)?.value}
+              value={eO2.find((item) => item.key === "awsSecretKey")?.value}
               onChange={(event) => {
                 eI2(
                   eO2.map((item) =>
-                    "awsSecretKey" === item.key
+                    item.key === "awsSecretKey"
                       ? {
                           ...item,
                           value: event,
@@ -300,11 +307,11 @@ export function ModelApiOptions({
               type="text"
               placeholder={G10("us-east-1")}
               className={modelInputClasses}
-              value={eO2.find((item) => "awsRegion" === item.key)?.value}
+              value={eO2.find((item) => item.key === "awsRegion")?.value}
               onChange={(event) => {
                 eI2(
                   eO2.map((item) =>
-                    "awsRegion" === item.key
+                    item.key === "awsRegion"
                       ? {
                           ...item,
                           value: event,

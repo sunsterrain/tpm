@@ -1,3 +1,4 @@
+import { Button } from "../../components/ui/Button.jsx";
 import { uuidv4 } from "../../state/UuidUtilities.jsx";
 import { joinClassNames } from "../../ChatUtilities.jsx";
 export function customModelEditorHandler5(
@@ -38,7 +39,7 @@ export function customModelEditorHandler5(
   item,
 ) {
   return (
-    <button
+    <Button
       data-element-id="custom-model-input-method-tab"
       data-element-key={item.id}
       type="button"
@@ -85,8 +86,13 @@ export function customModelEditorHandler5(
         });
       }}
       disabled={locked || isDisabled || flag2}
+      rounded="md"
+      weight="medium"
+      transition="colors"
+      scale="sm"
+      padding="compact"
+      wrap="nowrap"
       className={joinClassNames(
-        "px-3 py-1.5 text-sm font-medium rounded-md transition-colors whitespace-nowrap",
         state19 === item.id
           ? "bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-50 shadow-sm"
           : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-50",
@@ -94,6 +100,6 @@ export function customModelEditorHandler5(
       key={item.id}
     >
       {item.title}
-    </button>
+    </Button>
   );
 }

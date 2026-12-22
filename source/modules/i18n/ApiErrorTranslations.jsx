@@ -669,7 +669,7 @@ let items = [
   {
     pattern: /^Too many attempts\. Try again in (\d+) minutes?\.$/,
     translate: ({ i18n, values: [value] }) =>
-      1 === Number(value)
+      Number(value) === 1
         ? i18n._({
             id: "cnkJvp",
           })
@@ -922,7 +922,7 @@ let items = [
   },
 ];
 function handleI18nMessage({ i18n, message }) {
-  if ("string" != typeof message) return message;
+  if (typeof message != "string") return message;
   let value = errorMessages.get(message);
   if (value) return i18n._(value);
   for (let { pattern, translate } of items) {

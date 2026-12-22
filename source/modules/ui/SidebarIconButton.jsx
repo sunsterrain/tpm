@@ -54,12 +54,12 @@ function SidebarThemedIconButton({
       {...rest}
       onClick={onClick}
       className={JoinClassNames(
-        followSidebarTheme && "always-dark" === value
+        followSidebarTheme && value === "always-dark"
           ? "text-white sm:hover:bg-white/20 active:bg-white/25 active:text-white disabled:text-neutral-400"
           : "dark:text-white sm:dark:hover:bg-white/20 dark:active:bg-white/25 text-slate-900 sm:hover:bg-slate-900/20 active:bg-slate-900/25 dark:disabled:text-neutral-400 disabled:text-neutral-500",
-        "small" === size
+        size === "small"
           ? "p-2 md:p-1 rounded-lg md:rounded-md"
-          : "extra-medium" === size
+          : size === "extra-medium"
             ? "p-2.5 rounded-xl"
             : "p-2 rounded-lg",
         className,
@@ -69,9 +69,9 @@ function SidebarThemedIconButton({
       <_Viewe
         className={JoinClassNames(
           iconClassName,
-          "extra-medium" === size
+          size === "extra-medium"
             ? "w-6 h-6"
-            : "small" === size
+            : size === "small"
               ? "w-5 h-5 md:w-4 md:h-4"
               : "w-5 h-5",
         )}

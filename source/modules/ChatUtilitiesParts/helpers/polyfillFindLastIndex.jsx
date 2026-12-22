@@ -5,7 +5,7 @@ export function polyfillFindLastIndex() {
         throw TypeError(
           "Array.prototype.findLastIndex called on null or undefined",
         );
-      if ("function" != typeof callback)
+      if (typeof callback != "function")
         throw TypeError("callback must be a function");
       let list = Object(this),
         value2 = list.length >>> 0;

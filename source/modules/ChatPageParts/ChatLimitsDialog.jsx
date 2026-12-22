@@ -32,7 +32,7 @@ export function ChatLimitsDialog({
               modelID,
               pluginUUIDs: text,
             })
-              .filter(([, value]) => null != value && "" !== value)
+              .filter(([, value]) => value != null && value !== "")
               .map(([value, value2]) => [value, String(value2)]),
           ),
           value3 = await fetch(
@@ -71,7 +71,7 @@ export function ChatLimitsDialog({
           <Text as="p" layout="center" tone="error">
             {flag2}
           </Text>
-        ) : 0 === items.length ? (
+        ) : items.length === 0 ? (
           <Text as="p" layout="center">
             <Trans id="_8bJTq" />
           </Text>
@@ -102,14 +102,14 @@ export function ChatLimitsDialog({
                         }}
                       />
                     )}{" "}
-                    {"hour" === item.timeUnit ? (
+                    {item.timeUnit === "hour" ? (
                       <Trans
                         id="6UqxzA"
                         values={{
                           0: item.timeValue,
                         }}
                       />
-                    ) : "day" === item.timeUnit ? (
+                    ) : item.timeUnit === "day" ? (
                       <Trans
                         id="Betvyb"
                         values={{
@@ -144,14 +144,14 @@ export function ChatLimitsDialog({
                         0: item.quantity,
                       }}
                     />{" "}
-                    {"hour" === item.timeUnit ? (
+                    {item.timeUnit === "hour" ? (
                       <Trans
                         id="6UqxzA"
                         values={{
                           0: item.timeValue,
                         }}
                       />
-                    ) : "day" === item.timeUnit ? (
+                    ) : item.timeUnit === "day" ? (
                       <Trans
                         id="Betvyb"
                         values={{
@@ -194,14 +194,14 @@ export function ChatLimitsDialog({
                         0: item.quantity,
                       }}
                     />{" "}
-                    {"hour" === item.timeUnit ? (
+                    {item.timeUnit === "hour" ? (
                       <Trans
                         id="6UqxzA"
                         values={{
                           0: item.timeValue,
                         }}
                       />
-                    ) : "day" === item.timeUnit ? (
+                    ) : item.timeUnit === "day" ? (
                       <Trans
                         id="Betvyb"
                         values={{

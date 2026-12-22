@@ -42,6 +42,7 @@ let endpointMethodOptions = [
 ];
 import { EndpointList } from "./DynamicContextEndpointEditorParts/EndpointList.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 function DynamicContextEndpointEditor({
   dynamicContextEndpoints,
   setDynamicContextEndpoints,
@@ -126,7 +127,7 @@ function DynamicContextEndpointEditor({
         <div>
           {readOnly ? null : MAX_DYNAMIC_CONTEXT_ENDPOINTS >
             dynamicContextEndpoints.length ? (
-            <button
+            <Button
               data-element-id="dynamic-context-add-endpoint-button"
               type="button"
               onClick={() => {
@@ -145,17 +146,16 @@ function DynamicContextEndpointEditor({
                   ],
                 );
               }}
-              className={JoinClassNames(
-                LINK_BUTTON_CLASS,
-                "inline-flex items-center gap-1.5",
-              )}
+              layout="inlineRow"
+              gap="1.5"
+              className={JoinClassNames(LINK_BUTTON_CLASS)}
               disabled={disabled}
             >
               <PlusIcon className="w-4 h-4" />
               <span>
                 <Trans id="LksjCS" />
               </span>
-            </button>
+            </Button>
           ) : (
             <div className={MUTED_TEXT_CLASS}>
               <Trans id="hzwvwf" />

@@ -16,7 +16,7 @@ export async function handlePathBody2({ path: path2, body }) {
   } catch (error) {
     console.error(error);
     return {
-      ok: !1,
+      ok: false,
       json: {},
     };
   }

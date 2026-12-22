@@ -6,8 +6,8 @@ export async function handlePathBody({ path, body, method = "POST" }) {
           ? {
               "Content-Type": "application/json",
             }
-          : void 0,
-        body: body ? JSON.stringify(body) : void 0,
+          : undefined,
+        body: body ? JSON.stringify(body) : undefined,
         credentials: "include",
       }),
       value = await response.json().catch(() => ({})),
@@ -21,7 +21,7 @@ export async function handlePathBody({ path, body, method = "POST" }) {
   } catch (error) {
     console.error(error);
     return {
-      ok: !1,
+      ok: false,
       status: 0,
       json: {
         error: "network_error",

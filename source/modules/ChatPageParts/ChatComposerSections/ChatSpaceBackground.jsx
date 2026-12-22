@@ -1,4 +1,4 @@
-import { Stack } from "../../components/ui/Stack.jsx";
+import { ContainerBox } from "../../components/ui/ContainerBox.jsx";
 import { isChatFeatureEnabled } from "../../ChatUtilities.jsx";
 import { ModelSettingsDialog } from "../ModelSettingsDialog.jsx";
 import { AppDialog } from "../../Dialog.jsx";
@@ -18,15 +18,16 @@ import { uuidv4 } from "../../state/UuidUtilities.jsx";
 import { SideChat } from "../SideChat.jsx";
 import { toast } from "react-hot-toast";
 import { i18n as CoreI18n } from "@lingui/core";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 import { ChatSnapshotViewerDialogView } from "../ChatSnapshotViewerDialogView.jsx";
 import { ShareArtifact } from "../ShareArtifact.jsx";
 import { ResponseStatsDialog } from "../ResponseStatsDialog.jsx";
 import { ImageViewerDialog } from "../../chat/AttachmentAndImageViewer.jsx";
 import { ChatComposerChatRightPanelView } from "./ChatComposerChatRightPanelView.jsx";
-import { ChatComposerStack } from "./ChatComposerStack.jsx";
 import { ChatComposerStack2 } from "./ChatComposerStack2.jsx";
+import { ChatComposerStack3 } from "./ChatComposerStack3.jsx";
 import { ChatModelInfoDialog } from "./ChatModelInfoDialog.jsx";
-import { ChatPromptPreviewDialog } from "./ChatPromptPreviewDialog.jsx";
 export function ChatSpaceBackground({
   ActivePromotionHookResult,
   _ViewlSRef,
@@ -342,10 +343,9 @@ export function ChatSpaceBackground({
 }) {
   let value3, value4;
   return (
-    <Stack
+    <ContainerBox
       className="resize-container"
       position="relative"
-      container
       extraClassName="dark:bg-[--main-dark-color]"
       layout="row"
       fullHeight
@@ -353,7 +353,7 @@ export function ChatSpaceBackground({
       grow
       data-element-id="chat-space-background"
     >
-      <ChatComposerStack
+      <ChatComposerStack2
         ActivePromotionHookResult={ActivePromotionHookResult}
         _ViewlSRef={_ViewlSRef}
         allPlugins={allPlugins}
@@ -677,7 +677,7 @@ export function ChatSpaceBackground({
         <Text as="h3" scale="lg" weight="semibold" layout="center">
           <Trans id="AURbCJ" />
         </Text>
-        <ChatComposerStack2
+        <ChatComposerStack3
           allPlugins={allPlugins}
           callback46={callback46}
           callback48={callback48}
@@ -768,7 +768,7 @@ export function ChatSpaceBackground({
         setOutputLanguage={setOutputLanguage}
         outputCustomInstructions={outputCustomInstructions}
         setOutputCustomInstructions={setOutputCustomInstructions}
-        customInstructionsMaxLength={matches9 ? value22 : void 0}
+        customInstructionsMaxLength={matches9 ? value22 : undefined}
         actionButtonClassNames={composerActionButtonClasses}
       />
       <AppDialog
@@ -842,13 +842,70 @@ export function ChatSpaceBackground({
           key={item.id}
         />
       ))}
-      <ChatPromptPreviewDialog
-        callback42={callback42}
-        isOpen6={isOpen6}
-        setFlag6={setFlag6}
-        setIsOpen6={setIsOpen6}
-        state10={state10}
-      />
+      <AppDialog
+        data-element-id="chat-prompt-preview-dialog"
+        open={isOpen6}
+        setOpen={setIsOpen6}
+        title={
+          state10?.title ||
+          CoreI18n._({
+            id: "mryL0B",
+          })
+        }
+        wide2={true}
+        customZ="z-[80]"
+        showCloseButton={false}
+      >
+        <Stack mt="4" space="4">
+          <div className="whitespace-pre-wrap break-words text-sm">
+            {state10?.prompt || ""}
+          </div>
+          <Stack layout="row" align="center" justify="end" gap="2">
+            <Button
+              data-element-id="chat-prompt-preview-use-button"
+              variant="solid"
+              rounded="xl"
+              weight="semibold"
+              layout="inlineCenter"
+              gap="1.5"
+              transition="colors"
+              scale="sm"
+              padding="wide"
+              align="center"
+              antialiased
+              outlineOffset
+              className="py-2.5 sm:text-base leading-normal"
+              onClick={() => {
+                setFlag6(false);
+                callback42(state10);
+                setIsOpen6(false);
+              }}
+            >
+              <Trans id="v5uSXR" />
+            </Button>
+            <Button
+              data-element-id="chat-prompt-preview-close-button"
+              onClick={() => {
+                setIsOpen6(false);
+              }}
+              mutedWhenDisabled
+              rounded="xl"
+              weight="semibold"
+              layout="inlineCenter"
+              gap="1.5"
+              transition="colors"
+              scale="sm"
+              padding="wide"
+              align="center"
+              antialiased
+              outlineOffset
+              className="focus-visible:outline-white bg-white text-slate-800 hover:bg-slate-200 active:bg-slate-300 py-2.5 sm:text-base leading-normal disabled:bg-gray-200"
+            >
+              <Trans id="yz7wBu" />
+            </Button>
+          </Stack>
+        </Stack>
+      </AppDialog>
       <ChatSnapshotViewerDialogView
         open={isOpen7}
         setOpen={setIsOpen7}
@@ -877,7 +934,7 @@ export function ChatSpaceBackground({
                     setState2(null);
                     onOpenManageSharedLinks(value6);
                   }
-                : void 0
+                : undefined
             }
             showManageSharedLinks={!!onOpenManageSharedLinks}
           />
@@ -889,12 +946,12 @@ export function ChatSpaceBackground({
           value6 || setResponse(null);
         }}
         response={response}
-        modelInfo={response ? getModelInfo(response.model) : void 0}
+        modelInfo={response ? getModelInfo(response.model) : undefined}
         showCostEstimation={allowToShowCostEstimation}
       />
       {state8 ? (
         <ImageViewerDialog {...state8} onClose={() => setState8(null)} />
       ) : null}
-    </Stack>
+    </ContainerBox>
   );
 }

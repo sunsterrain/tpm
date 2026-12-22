@@ -34,7 +34,7 @@ export function useChatWorkspaceHandleExportChats({
 }) {
   let callback22 = React.useCallback(() => {
     let value = Math.floor((Date.now() - count2) / 1e3);
-    if (false === licenseVerified && value > 120) {
+    if (licenseVerified === false && value > 120) {
       setFlag6(true);
       setCount2(Date.now());
     }
@@ -110,7 +110,7 @@ export function useChatWorkspaceHandleExportChats({
   );
   let value36 = hostConfig.defaultCharacterID
     ? items2.find((item) => item.id === hostConfig.defaultCharacterID)
-    : void 0;
+    : undefined;
   let isChatFeatureEnabledResult = isChatFeatureEnabled(
     "showWorkspaceBar",
     hostConfig.chatFeatures,

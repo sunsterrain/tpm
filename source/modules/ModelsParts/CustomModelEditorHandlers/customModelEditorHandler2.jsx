@@ -13,7 +13,7 @@ export async function customModelEditorHandler2({
   value5,
 }) {
   let value = options2;
-  if ("import-json" === state19) {
+  if (state19 === "import-json") {
     (value = ((json) => {
       if (!json || json.length < 1)
         throw Error(
@@ -80,7 +80,7 @@ export async function customModelEditorHandler2({
             id: "OvyFOO",
           }),
         );
-      if ("bedrock-claude" === value7.apiType && !callback5(value7))
+      if (value7.apiType === "bedrock-claude" && !callback5(value7))
         throw Error(
           _({
             id: "EsZXjW",
@@ -100,8 +100,8 @@ export async function customModelEditorHandler2({
       });
   }
   if (
-    "input-manually" === state19 &&
-    "bedrock-claude" === state3 &&
+    state19 === "input-manually" &&
+    state3 === "bedrock-claude" &&
     !callback5(options2)
   )
     throw Error(
@@ -131,7 +131,7 @@ export async function customModelEditorHandler2({
     );
   let isMissing2 = !!(
     value.useTypingMindProxy &&
-    (null === value.expireTypingMindProxyAt ||
+    (value.expireTypingMindProxyAt === null ||
       Date.now() < value.expireTypingMindProxyAt)
   );
   if (

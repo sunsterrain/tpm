@@ -32,12 +32,12 @@ export async function processToolContentBlocks({
       return `mcp-output-${callID}.${extensionFromMimeType}`;
     },
     mapped = content.map((item) => {
-      if ("text" === item.type)
+      if (item.type === "text")
         return {
           type: "text",
           text: item.text,
         };
-      if ("image" === item.type && item.data) {
+      if (item.type === "image" && item.data) {
         let lowerCased = item.mimeType?.split(";")[0].trim().toLowerCase();
         return handleNameType2({
           name: callback(lowerCased),
@@ -45,16 +45,16 @@ export async function processToolContentBlocks({
           base64: `data:${lowerCased};base64,${item.data}`,
         });
       }
-      if ("audio" === item.type && item.data)
+      if (item.type === "audio" && item.data)
         return handleNameType({
           name: callback(item.mimeType),
           type: item.mimeType,
           base64: `data:${item.mimeType};base64,${item.data}`,
           fileFormat: getFileFormatFromMimeType(item.mimeType),
         });
-      if ("resource" === item.type && item.resource) {
+      if (item.type === "resource" && item.resource) {
         let { uri, mimeType, text, blob } = item.resource;
-        if ("string" == typeof text) {
+        if (typeof text == "string") {
           let value = mimeType || "text/plain";
           return handleNameType({
             name: callback(value, uri?.split("/").pop()),
@@ -65,7 +65,7 @@ export async function processToolContentBlocks({
             totalLines: splitLines(text).length,
           });
         }
-        if ("string" == typeof blob) {
+        if (typeof blob == "string") {
           let lowerCased = mimeType?.split(";")[0].trim().toLowerCase();
           return [
             "image/png",

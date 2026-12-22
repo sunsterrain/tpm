@@ -1,6 +1,6 @@
+import { Stack } from "../../components/ui/Stack.jsx";
 import { Trans } from "@lingui/react";
 import { PencilFilledIcon, joinClassNames4 } from "../../ChatPage.jsx";
-import { Stack } from "../../components/ui/Stack.jsx";
 import { CaretDownIcon } from "../../icons/ReactIconsMediumPack.jsx";
 import { isChatFeatureEnabled } from "../../ChatUtilities.jsx";
 import { Text } from "../../components/ui/Text.jsx";
@@ -107,15 +107,25 @@ export function ChatSpaceEndPart({
   return (
     <div data-element-id="chat-space-end-part" className="pb-safe">
       {edittingIndex > -1 ? (
-        <div
+        <Stack
           data-element-id="edit-message-label"
-          className="text-white text-xs font-normal px-3 py-1 bg-blue-600 rounded-ss-lg rounded-se-lg justify-center items-center gap-1 inline-flex leading-4 w-fit truncate"
+          layout="inline"
+          align="center"
+          justify="center"
+          gap="1"
+          textSize="xs"
+          weight="normal"
+          px="3"
+          py="1"
+          truncate
+          fitWidth
+          className="text-white bg-blue-600 rounded-ss-lg rounded-se-lg leading-4"
         >
           <span>
             <Trans id="QjH-ZX" />
           </span>
           <PencilFilledIcon className="w-3 h-3 shrink-0" />
-        </div>
+        </Stack>
       ) : null}
       <div
         {...getRootProps()}
@@ -245,10 +255,10 @@ export function ChatSpaceEndPart({
         {isMissing10 &&
         ((text5) => {
           let text7 =
-            "string" == typeof text5
+            typeof text5 == "string"
               ? text5
               : Array.isArray(text5)
-                ? text5.find((item) => "text" === item.type)?.text
+                ? text5.find((item) => item.type === "text")?.text
                 : "";
           if (!text7) return false;
           let match = text7.match(/{{(.*?)}}/g);

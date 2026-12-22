@@ -21,7 +21,7 @@ let items2 = ["http", "https"];
 let handleConnectorURLAuthToken = ({ connectorURL, authToken }) => {
   let uRL = new URL(connectorURL),
     text = "";
-  "https:" === uRL.protocol &&
+  uRL.protocol === "https:" &&
     (text += "CERTFILE=cert_file_path KEYFILE=key_file_path ");
   uRL.port && (text += `PORT=${uRL.port} `);
   return (text += `npx @typingmind/mcp ${authToken}`);
@@ -168,7 +168,7 @@ function McpSetupPanel({ onDoneClick }) {
       setText(text7);
       callback3();
       callback("");
-      if ("local" === text7) {
+      if (text7 === "local") {
         callback(NanoIdAndIconResult);
         setText2("waiting");
         setText3("");
@@ -189,7 +189,7 @@ function McpSetupPanel({ onDoneClick }) {
               }
             }
         }, 3e3);
-      } else if ("remote" === text7) {
+      } else if (text7 === "remote") {
         callback(NanoIdAndIconResult);
         setText2("input");
         setText3("");

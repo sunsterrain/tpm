@@ -22,19 +22,19 @@ export const handleEndpointRequestID = async ({
       headers: options,
     });
   } catch (error) {
-    if ("AbortError" === error.name)
+    if (error.name === "AbortError")
       return {
         status: "failed",
         error: "aborted",
       };
     throw error;
   }
-  if (500 === value.status)
+  if (value.status === 500)
     return {
       status: "pending",
     };
   let callback = (error) => {
-    if ("access_denied" === error)
+    if (error === "access_denied")
       return {
         status: "failed",
         error:
@@ -46,7 +46,7 @@ export const handleEndpointRequestID = async ({
         error:
           "Your OpenAI API key has run out of quota. Please go to your OpenAI Dashboard to fix this: https://platform.openai.com/account/billing/overview",
       };
-    if ("invalid_api_key" === error.code) {
+    if (error.code === "invalid_api_key") {
       let Authorization = headers?.Authorization || headers?.authorization;
       return Authorization && Authorization.includes("encrypted-")
         ? {
@@ -58,7 +58,7 @@ export const handleEndpointRequestID = async ({
             error: "Invalid API key or the API key has been revoked.",
           };
     }
-    if ("context_length_exceeded" === error.code)
+    if (error.code === "context_length_exceeded")
       return {
         status: "failed",
         code: "context_length_exceeded",
@@ -95,7 +95,7 @@ export const handleEndpointRequestID = async ({
           "Sorry, this model is currently experiencing a problem from the server side. Please try again later or select another model. Open the console log to see the original error message.",
       };
     }
-    return 429 === value.status
+    return value.status === 429
       ? value2.userMessage
         ? {
             status: "failed",
@@ -112,7 +112,7 @@ export const handleEndpointRequestID = async ({
             status: "failed",
             error: value2.userMessage,
           }
-        : "tm_not_authorized" === value2.code
+        : value2.code === "tm_not_authorized"
           ? {
               status: "failed",
               error:
@@ -142,7 +142,7 @@ export const handleEndpointRequestID = async ({
   if (["failed", "cancelled"].includes(data.status))
     return data.error
       ? callback(data.error)
-      : "cancelled" === data.status
+      : data.status === "cancelled"
         ? {
             status: "failed",
             error: "The request has been cancelled.",
@@ -165,7 +165,7 @@ export const handleEndpointRequestID = async ({
     },
     usage = responsesApiOutput.usage;
   options2?.tool_calls &&
-    0 === options2.tool_calls.length &&
+    options2.tool_calls.length === 0 &&
     options2.content &&
     delete options2.tool_calls;
   return {

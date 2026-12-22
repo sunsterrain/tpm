@@ -24,7 +24,7 @@ function callback2(source) {
     text = btoa(
       Array.from(source, (item) => String.fromCharCode(item)).join(""),
     );
-  else if (void 0 !== Buffer.Buffer)
+  else if (Buffer.Buffer !== undefined)
     text = Buffer.Buffer.from(source).toString("base64");
   else throw Error("No base64 encoding method available");
   return text.replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, "");
@@ -107,7 +107,7 @@ class OAuthFlowClient {
         }
         let data2 = await value2.clone().json();
         if (data2.error)
-          if ("string" == typeof data2.error)
+          if (typeof data2.error == "string")
             throw new OAuthClientRegistrationError(data2.error);
           else {
             console.error("OAuth client registration error:", data2.error);
@@ -141,7 +141,7 @@ class OAuthFlowClient {
         oauthInfo,
       },
       matches =
-        "accounts.google.com" === new URL(authorization_endpoint).hostname,
+        new URL(authorization_endpoint).hostname === "accounts.google.com",
       record = {
         response_type: "code",
         client_id: options.client_id,
@@ -164,7 +164,7 @@ class OAuthFlowClient {
     items && items.length > 0 && (record.scope = items.join(" "));
     let uRL = new URL(authorization_endpoint);
     Object.entries(record).forEach(([value, value2]) => {
-      null != value2 && "" !== value2 && uRL.searchParams.set(value, value2);
+      value2 != null && value2 !== "" && uRL.searchParams.set(value, value2);
     });
     return {
       authURL: uRL.toString(),
@@ -174,7 +174,7 @@ class OAuthFlowClient {
   };
   _discoverResourceMetadata = async (url) => {
     let { origin, pathname, search } = new URL(url),
-      text = "/" === pathname ? "" : pathname + search;
+      text = pathname === "/" ? "" : pathname + search;
     for (let item of text ? [text, ""] : [""]) {
       let value = await this.fetchFn(
         `${origin}/.well-known/oauth-protected-resource${item}`,
@@ -224,7 +224,7 @@ class OAuthFlowClient {
         let replaced = value3.authorization_servers?.[0]?.replace(/\/$/, "");
         if (!replaced) throw Error("Missing auth server");
         let { origin, pathname } = new URL(replaced),
-          text = "/" === pathname ? "" : pathname;
+          text = pathname === "/" ? "" : pathname;
         for (let item of [
           `${origin}/.well-known/oauth-authorization-server${text}`,
           ...(text
@@ -314,7 +314,7 @@ class OAuthFlowClient {
           try {
             let value3 = await this.fetchFn(text);
             value3.ok &&
-              200 === value3.status &&
+              value3.status === 200 &&
               (userinfo_endpoint = (await value3.json()).userinfo_endpoint);
           } catch (error) {
             console.warn("Failed to fetch OpenID Connect config:", text, error);
@@ -328,7 +328,7 @@ class OAuthFlowClient {
               Accept: "application/json",
             },
           });
-          value3.ok && 200 === value3.status
+          value3.ok && value3.status === 200
             ? (value2 = await value3.json())
             : console.warn(
                 "Failed to fetch user profile:",

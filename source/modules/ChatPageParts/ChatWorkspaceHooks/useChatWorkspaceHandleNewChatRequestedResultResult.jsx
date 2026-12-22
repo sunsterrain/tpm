@@ -150,7 +150,7 @@ export function useChatWorkspaceHandleNewChatRequestedResultResult() {
   let isMissing = !!(
     serverHostConfig.managed &&
     user &&
-    "anonymous" !== user.externalUserID
+    user.externalUserID !== "anonymous"
   );
   let isOpen3 = isMissing && !!cloudTokenPayload?.user && !value9 && !flag24;
   let [text3, setText3] = React.useState("");

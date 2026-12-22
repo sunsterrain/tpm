@@ -9,7 +9,7 @@ export function pickOutputSettings(value2) {
   let record = Object.fromEntries(
     items5
       .map((item) => [item, value2?.[item]])
-      .filter(([, text]) => "string" == typeof text && text.trim()),
+      .filter(([, text]) => typeof text == "string" && text.trim()),
   );
   return Object.keys(record).length ? record : null;
 }

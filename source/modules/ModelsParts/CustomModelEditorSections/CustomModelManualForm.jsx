@@ -85,7 +85,7 @@ export function CustomModelManualForm({
 }) {
   return (
     <Stack pt="2">
-      {"input-manually" === state19 ? (
+      {state19 === "input-manually" ? (
         <form
           data-element-id="custom-model-manual-form"
           id="manual-form"
@@ -177,7 +177,7 @@ export function CustomModelManualForm({
           />
         </form>
       ) : null}
-      {"import-json" === state19 ? (
+      {state19 === "import-json" ? (
         <form
           data-element-id="custom-model-import-json-form"
           id="manual-form"
@@ -203,7 +203,7 @@ export function CustomModelManualForm({
           </Stack>
         </form>
       ) : null}
-      {"import-openrouter" === state19 ? (
+      {state19 === "import-openrouter" ? (
         <CustomModelOpenrouterApiKeyInput
           _={_}
           handleClick={handleClick}

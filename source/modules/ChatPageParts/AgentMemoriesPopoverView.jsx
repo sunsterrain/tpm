@@ -79,7 +79,7 @@ export function AgentMemoriesPopoverView({ memories = [], showCount = false }) {
               <Text tone="faint">({items.length})</Text>
             ) : null}
           </Text>
-          {0 === items.length ? (
+          {items.length === 0 ? (
             <Text
               as="p"
               px="2"

@@ -319,12 +319,12 @@ let callback6 = (value, value2) => {
             return filtered.map((item) => item?.metadata?.name).filter(Boolean);
           })(value).find((item) => callback(item, value2))
         : callback4(messages[callback5Result]);
-  return callbackResult || void 0 !== text3
+  return callbackResult || text3 !== undefined
     ? {
-        title: callbackResult ? ChatStorageView(chatTitle, value2) : void 0,
+        title: callbackResult ? ChatStorageView(chatTitle, value2) : undefined,
         preview:
-          void 0 === text3
-            ? void 0
+          text3 === undefined
+            ? undefined
             : ChatStorageView(
                 ((value4 = Math.max(0, (value3 = text3.search(value2)) - 10)),
                 (value5 = Math.min(text3.length, value3 + 100)),
@@ -400,7 +400,7 @@ let listMessageEntries = (value, { includeHistory = false } = {}) => {
         let items4 = [...items2, index],
           items5 = includeHistory
             ? [...items3, ...messages.slice(0, index + 1)]
-            : void 0;
+            : undefined;
         items.push({
           message: message,
           parentArray: messages2,
@@ -422,7 +422,7 @@ let listMessageEntries = (value, { includeHistory = false } = {}) => {
         if (Array.isArray(message.responses)) {
           let items6 = includeHistory
             ? [...items3, ...messages.slice(0, index)]
-            : void 0;
+            : undefined;
           message.responses.forEach((response, index2) => {
             Array.isArray(response.messages) &&
               callback7(
@@ -465,7 +465,7 @@ let collectLocalBlobAttachments = (value) => {
             messageUUID: message.uuid,
           };
           if (
-            "tool" === message.role &&
+            message.role === "tool" &&
             Array.isArray(message.pluginResponse?.data?.content)
           ) {
             let index2 = message.pluginResponse.data.content.findIndex(
@@ -580,12 +580,12 @@ const recordBlobUploadOnChat = ({
     blobID,
     url: blobURL,
   };
-  callback11Result.metadata.localBlobID = void 0;
+  callback11Result.metadata.localBlobID = undefined;
   callback11Result.sync = options;
   if (Array.isArray(duplicateBlobPath) && duplicateBlobPath.length) {
     let callback11Result2 = callback11(chat, duplicateBlobPath);
     if (callback11Result2?.metadata?.localBlobID === localBlobID) {
-      callback11Result2.metadata.localBlobID = void 0;
+      callback11Result2.metadata.localBlobID = undefined;
       callback11Result2.sync = options;
     } else
       callback11Result2 &&
@@ -676,7 +676,7 @@ const collectSyncedBlobs = (value) => {
 let text4 = "SYNC_BASE_";
 let _ = /^[A-Za-z0-9_-]{1,24}$/;
 let callback12 = (value) => text4 + value;
-let callback13 = (text) => "string" == typeof text && _.test(text);
+let callback13 = (text) => typeof text == "string" && _.test(text);
 let callback14 = (text) => {
   let number = 0xdeadbeef,
     number2 = 0x41c6ce57;
@@ -701,7 +701,7 @@ let callback15 = (value) => JSON.stringify(value) ?? "null";
 let helper = (value) => callback14(callback15(value));
 let callback16 = (items) =>
   items.reduce((accumulator, item) => accumulator + item.length + 1, 1);
-let helper2 = (value) => ("string" == typeof value?.uuid ? value.uuid : null);
+let helper2 = (value) => (typeof value?.uuid == "string" ? value.uuid : null);
 const MAX_CHATS_PER_DELTA_UPLOAD = 50;
 const MAX_PATCHES_PER_EPOCH = 50;
 const MAX_DELTA_UPLOADS_BEFORE_FULL = 50;
@@ -750,7 +750,7 @@ const buildChatPatch = ({
 const hashMessages = (items) => items.map(helper);
 const isRevisionDerivedFrom = (text, text2) =>
   callback13(text2) &&
-  "string" == typeof text &&
+  typeof text == "string" &&
   text.length <= 48 &&
   text.length > text2.length + 1 &&
   text.startsWith(text2 + ".");
@@ -817,7 +817,7 @@ let chatStorage = new (class {
         let value2 = await getAppStorage().get("CHAT_" + value);
         if (!value2) return;
         let callback7Result =
-            "function" == typeof callback7
+            typeof callback7 == "function"
               ? await callback7(value2)
               : callback7,
           options = {
@@ -898,7 +898,7 @@ let chatStorage = new (class {
   };
   scanDraftLocalBlobs = async (callback7) => {
     let object = tryParseJson(getLocalStorage().getItem("TM_useDraftContent"));
-    if (object && "object" == typeof object)
+    if (object && typeof object == "object")
       for (let [value, value2] of Object.entries(object))
         for (let item of Array.isArray(value2?.attachmentFiles)
           ? value2.attachmentFiles
@@ -1006,7 +1006,7 @@ const getPluginFunctions = (value) => {
   let isMissing = !value.implementationType;
   return [
     ...((value.pluginFunctions || []).find(
-      (item) => "LEGACY_DEFAULT_FUNCTION" === item.id,
+      (item) => item.id === "LEGACY_DEFAULT_FUNCTION",
     ) || isMissing
       ? []
       : [

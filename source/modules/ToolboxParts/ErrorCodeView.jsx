@@ -11,18 +11,18 @@ export async function ErrorCodeView({ error, code, language = "javascript" }) {
       column: error2?.column,
     },
     matches =
-      "submitted code" === source &&
+      source === "submitted code" &&
       Number.isInteger(line) &&
       line > 0 &&
       Number.isInteger(column) &&
       column > 0,
-    items = ["Error" === name ? message : `${name}: ${message}`];
+    items = [name === "Error" ? message : `${name}: ${message}`];
   error2?.code && items.unshift(`Code: ${error2.code}`);
   stage && items.push(`Stage: ${stage}`);
   if (source && line && column) {
     items.push(`Source: ${source}, line ${line}, column ${column}`);
     matches &&
-      "string" == typeof code &&
+      typeof code == "string" &&
       items.push(
         handleCodeLine({
           code,
@@ -32,16 +32,16 @@ export async function ErrorCodeView({ error, code, language = "javascript" }) {
       );
   }
   if (
-    "javascript" === language &&
-    "SyntaxError" === name &&
-    "code compilation" === stage &&
+    language === "javascript" &&
+    name === "SyntaxError" &&
+    stage === "code compilation" &&
     !matches &&
-    "string" == typeof code
+    typeof code == "string"
   )
     try {
       let handleCodeFunctionBodyResult = await handleCodeFunctionBody({
         code,
-        functionBody: !0,
+        functionBody: true,
       });
       handleCodeFunctionBodyResult &&
         items.push(

@@ -6,6 +6,7 @@ import { PluginIcon } from "../plugins/PluginIcon.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function SkillsStoreItemView({
   plugin,
   installed,
@@ -79,17 +80,26 @@ export function SkillsStoreItemView({
               <CheckIcon className="w-4 h-4" />
             </Text>
           ) : (
-            <button
+            <Button
               data-element-id="skills-store-item-install-button"
               onClick={(event) => {
                 event.stopPropagation();
                 installing || onInstallClick();
               }}
               disabled={installing}
-              className="hover:bg-slate-900/20 active:bg-slate-900/25 disabled:bg-transparent disabled:cursor-default disabled:text-slate-500 dark:disabled:text-slate-400 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 border-slate-400 dark:border-slate-600 px-3 h-9 text-sm font-semibold flex items-center justify-center gap-2 border rounded-lg whitespace-nowrap"
+              rounded="lg"
+              weight="semibold"
+              layout="rowCenter"
+              gap="2"
+              scale="sm"
+              padding="narrow"
+              wrap="nowrap"
+              border
+              disabledCursor
+              className="hover:bg-slate-900/20 active:bg-slate-900/25 disabled:bg-transparent disabled:text-slate-500 dark:disabled:text-slate-400 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 border-slate-400 dark:border-slate-600 h-9"
             >
               {installing ? <LoadingSpinner /> : <Trans id="TKQ7K-" />}
-            </button>
+            </Button>
           )}
         </div>
       )}

@@ -31,7 +31,7 @@ export const readOVERRIDESYNCENDPOINT = () => {
     let value2 = ((url) => {
       try {
         let uRL = new URL(url);
-        return "https:" === uRL.protocol || "http:" === uRL.protocol
+        return uRL.protocol === "https:" || uRL.protocol === "http:"
           ? uRL.origin
           : null;
       } catch (error) {

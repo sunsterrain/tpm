@@ -48,8 +48,8 @@ export function PluginsActionVariablesDocsLinkView({
           try {
             let parsed = JSON.parse(json);
             return (
-              "object" == typeof parsed &&
-              null !== parsed &&
+              typeof parsed == "object" &&
+              parsed !== null &&
               !Array.isArray(parsed)
             );
           } catch {
@@ -68,7 +68,7 @@ export function PluginsActionVariablesDocsLinkView({
       try {
         let testFunctionResult = await testFunction(
           httpAction,
-          value ? JSON.parse(value) : void 0,
+          value ? JSON.parse(value) : undefined,
         );
         setState({
           error: "",
@@ -87,7 +87,7 @@ export function PluginsActionVariablesDocsLinkView({
     },
     callback2 = (value2) => ["POST", "PUT", "PATCH"].includes(value2);
   return (
-    <div className={JoinClassNames(CARD_BORDER_CLASS, "p-4 space-y-4")}>
+    <Stack space="4" padding="4" className={JoinClassNames(CARD_BORDER_CLASS)}>
       <div className={MUTED_TEXT_CLASS}>
         <div>
           <Trans id="TJCWpw" />
@@ -240,9 +240,9 @@ export function PluginsActionVariablesDocsLinkView({
                   <div className={FIELD_LABEL_CLASS}>
                     <Trans id="dZjnSE" />
                   </div>
-                  <div className={JoinClassNames(MUTED_TEXT_CLASS, "mt-1")}>
+                  <Stack mt="1" className={JoinClassNames(MUTED_TEXT_CLASS)}>
                     <Trans id="Ffcffi" />
-                  </div>
+                  </Stack>
                 </div>
                 <PrefixedSelect
                   data-element-id="plugins-action-body-format-select"
@@ -261,7 +261,7 @@ export function PluginsActionVariablesDocsLinkView({
                   <div className={FIELD_LABEL_CLASS}>
                     <Trans id="gF9SeK" />
                   </div>
-                  <div className={JoinClassNames(MUTED_TEXT_CLASS, "mt-1")}>
+                  <Stack mt="1" className={JoinClassNames(MUTED_TEXT_CLASS)}>
                     <Trans id="EuE1GI" />{" "}
                     <a
                       data-element-id="plugins-action-post-processing-docs-link"
@@ -271,7 +271,7 @@ export function PluginsActionVariablesDocsLinkView({
                     >
                       <Trans id="zwWKhA" />
                     </a>
-                  </div>
+                  </Stack>
                 </div>
                 <Stack
                   layout="column"
@@ -445,6 +445,6 @@ export function PluginsActionVariablesDocsLinkView({
           )}
         </Stack>
       ) : null}
-    </div>
+    </Stack>
   );
 }

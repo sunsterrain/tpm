@@ -16,6 +16,7 @@ import { Trans } from "@lingui/react";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Field } from "../components/ui/Field.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function ChatMinimap({
@@ -37,7 +38,7 @@ export function ChatMinimap({
   }, [onClose]);
   let items = React.useMemo(() => {
     let callback = (value2) =>
-      ("tm_multi_responses" === value2.type
+      (value2.type === "tm_multi_responses"
         ? getMessageText(
             value2.responses.find(
               (response) =>
@@ -50,10 +51,10 @@ export function ChatMinimap({
       .filter(
         (message) =>
           !!message.role &&
-          "tool" !== message.role &&
+          message.role !== "tool" &&
           !message.tool_calls &&
-          "character-welcome-message" !== message.type &&
-          "training-message" !== message.type &&
+          message.type !== "character-welcome-message" &&
+          message.type !== "training-message" &&
           (!text ||
             callback(message)?.toLowerCase().includes(text.toLowerCase())),
       )
@@ -104,7 +105,7 @@ export function ChatMinimap({
   }, [buttonRef]);
   React.useEffect(() => {
     let handleKeydown = (event) => {
-      "Escape" === event.key && ref.current();
+      event.key === "Escape" && ref.current();
     };
     document.addEventListener("keydown", handleKeydown);
     return () => {
@@ -124,9 +125,12 @@ export function ChatMinimap({
           />
         </Stack>
         <Stack px="2" py="1">
-          <input
+          <Field
             data-element-id="search-input"
-            className="w-full border border-gray-300 dark:border-gray-700 rounded-lg px-2 py-2 focus:outline-none focus:border-blue-500 dark:focus:border-blue-500 dark:bg-zinc-800 text-base md:text-sm"
+            variant="outlined"
+            scale="wide"
+            rounded="lg"
+            layout="none"
             type="search"
             placeholder={i18n._({
               id: "BWF1kC",
@@ -134,7 +138,7 @@ export function ChatMinimap({
             value={value}
             onChange={(event) => setValue(event.target.value)}
             onKeyDownCapture={(event) => {
-              if ("Escape" === event.key) {
+              if (event.key === "Escape") {
                 if (value) {
                   setValue("");
                   event.stopPropagation();
@@ -154,7 +158,7 @@ export function ChatMinimap({
             maxHeight: "400px",
           }}
         >
-          {0 === items.length ? (
+          {items.length === 0 ? (
             <Stack
               textAlign="center"
               className="text-slate-500 dark:text-slate-400"
@@ -202,7 +206,7 @@ export function ChatMinimap({
                     noShrink
                     className="w-6 h-6 bg-slate-200 text-slate-500"
                   >
-                    {"user" === item.role ? (
+                    {item.role === "user" ? (
                       userProfilePicURL ? (
                         <img
                           className="w-6 h-6 user-avatar object-cover error-fallback-slate"

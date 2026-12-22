@@ -8,6 +8,7 @@ import { Trans } from "@lingui/react";
 import { OnVerifyRefreshKeyView } from "./OnVerifyRefreshKeyView.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function ExitIntentDialogView({ open, setOpen }) {
   let [value, setValue] = React.useState(""),
     [flag, setFlag] = React.useState(false),
@@ -119,14 +120,22 @@ export function ExitIntentDialogView({ open, setOpen }) {
             required={true}
           />
         </div>
-        <button
+        <Button
           data-element-id="exit-intent-subscribe-button"
-          className="w-full px-4 py-2 mt-4 text-base font-semibold text-center text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+          variant="primaryFlat"
+          rounded="md"
+          weight="semibold"
+          fullWidth
+          focusRing
+          scale="base"
+          padding="md"
+          align="center"
+          className="mt-4 focus:ring-blue-500"
           type="submit"
           disabled={flag || (flag2 && !text)}
         >
           {flag ? <Trans id="GDNcGc" /> : <Trans id="qmm0gd" />}
-        </button>
+        </Button>
         {open && flag2 ? (
           <Stack mt="4">
             <OnVerifyRefreshKeyView

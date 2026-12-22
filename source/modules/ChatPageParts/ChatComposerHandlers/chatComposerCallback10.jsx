@@ -20,7 +20,7 @@ export function chatComposerCallback10(
   { messageUUID, responseID, replyContent },
 ) {
   let items =
-    "string" == typeof replyContent
+    typeof replyContent == "string"
       ? [
           {
             type: "text",

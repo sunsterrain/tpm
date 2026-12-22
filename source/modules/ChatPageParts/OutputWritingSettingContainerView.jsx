@@ -3,8 +3,8 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { OrangeDot } from "../components/common/OrangeDot.jsx";
-import { LinkButtonSmall } from "../components/common/LinkButtonSmall.jsx";
-import { RoundedSelect } from "../components/common/RoundedSelect.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Field } from "../components/ui/Field.jsx";
 export function OutputWritingSettingContainerView({
   outputStyle,
   setOutputStyle,
@@ -18,36 +18,46 @@ export function OutputWritingSettingContainerView({
       <FieldLabel
         data-element-id="output-writing-setting-title"
         htmlFor="name"
-        className="text-slate-900 dark:text-white"
+        tone="strong"
         scale="base"
         weight="semibold"
-        leading="normal"
         layout="rowStart"
         gap="2"
+        leading="normal"
       >
         <span>
           <Trans id="R2ZXpR" />
         </span>
-        {"" !== outputStyle ? (
+        {outputStyle !== "" ? (
           <ReactJsxRuntime.Fragment>
             <OrangeDot />
-            <LinkButtonSmall
+            <Button
               data-element-id="output-writing-setting-reset-button"
               onClick={() => {
                 setOutputStyle("");
               }}
+              variant="link"
+              weight="semibold"
+              scale="sm"
             >
               <Trans id="OfhWJH" />
-            </LinkButtonSmall>
+            </Button>
           </ReactJsxRuntime.Fragment>
         ) : null}
       </FieldLabel>
-      <RoundedSelect
+      <Field
+        as="select"
         data-element-id="output-writing-setting-options"
         value={outputStyle}
         onChange={(event) => {
           setOutputStyle(event.target.value);
         }}
+        variant="dark"
+        rounded="xl"
+        layout="flat"
+        padding="y2"
+        text="base"
+        className="leading-normal ps-4 pe-2"
       >
         <option value={""}>
           <Trans id="ovBPCi" />
@@ -109,7 +119,7 @@ export function OutputWritingSettingContainerView({
         <option value="Technical">
           <Trans id="wanXT9" />
         </option>
-      </RoundedSelect>
+      </Field>
     </Stack>
   );
 }

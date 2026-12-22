@@ -21,9 +21,11 @@ import { i18n as CoreI18n } from "@lingui/core";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { uuidv4 } from "../state/UuidUtilities.jsx";
 import { toast } from "react-hot-toast";
+import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { BlueCheckbox } from "../components/common/BlueCheckbox.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function AddPromptButton({
   promptItem,
   show,
@@ -63,18 +65,17 @@ export function AddPromptButton({
   ey: ey2,
 }) {
   return (
-    <Stack container className="h-screen" overflow="yAuto">
+    <ContainerBox className="h-screen overflow-y-auto">
       {promptItem || show ? null : (
         <Stack padding="6" space="4" spaceSm="6">
           <Stack layout="column" gap="10" gapSm="4">
             <Stack
-              layout="row"
-              responsiveRow
-              className="flex-col"
+              layout="column"
               align="start"
               justify="between"
               gap="4"
               gapSm="2"
+              responsiveRow
             >
               <Stack space="2" fullWidth>
                 <Text as="h2" scale="xl3" weight="bold">
@@ -84,7 +85,7 @@ export function AddPromptButton({
                   <Trans id="o0VDVK" />
                 </Text>
               </Stack>
-              {em2 && 0 !== ef2.length ? (
+              {em2 && ef2.length !== 0 ? (
                 <div className="block sm:hidden w-full sm:w-0">{eN2()}</div>
               ) : null}
               <Stack
@@ -116,7 +117,7 @@ export function AddPromptButton({
                 ) : null}
               </Stack>
             </Stack>
-            {em2 && 0 !== ef2.length ? (
+            {em2 && ef2.length !== 0 ? (
               <Stack space="4" spaceSm="6">
                 <Stack
                   layout="row"
@@ -130,10 +131,14 @@ export function AddPromptButton({
                   <Stack className="sm:block" hidden fullWidth>
                     {eN2()}
                   </Stack>
-                  <div
+                  <Stack
+                    align="center"
+                    justify="end"
+                    gap="2"
+                    gapSm="4"
                     className={joinClassNames(
+                      "sm:justify-normal",
                       value ? "hidden sm:flex" : "flex",
-                      "sm:justify-normal justify-end items-center gap-2 sm:gap-4",
                     )}
                   >
                     <Menu
@@ -240,23 +245,26 @@ export function AddPromptButton({
                           icon: GridIcon,
                         },
                       ].map((item) => (
-                        <button
+                        <Button
                           data-element-id="prompt-library-layout-button"
                           data-element-key={item.id}
                           onClick={() => setPromptListLayout(item.id)}
+                          rounded="md"
+                          padding="slim"
+                          border
                           className={joinClassNames(
+                            "border-transparent h-full",
                             promptListLayout === item.id
                               ? "bg-gray-200 text-gray-800 group-hover:bg-gray-300 transition-colors dark:bg-zinc-700 dark:group-hover:bg-zinc-600 dark:text-gray-300"
                               : "",
-                            "border border-transparent px-2 py-2 rounded-md h-full",
                           )}
                           key={item.id}
                         >
                           <item.icon className="h-4 w-4 shrink-0" />
-                        </button>
+                        </Button>
                       ))}
                     </div>
-                  </div>
+                  </Stack>
                 </Stack>
                 {ep2?.length > 0 ? (
                   <Stack layout="row" align="center" gap="2">
@@ -302,7 +310,7 @@ export function AddPromptButton({
             </Stack>
           )}
           {em2 ? (
-            0 === ef2.length ? (
+            ef2.length === 0 ? (
               <Stack
                 layout="row"
                 align="center"
@@ -316,7 +324,7 @@ export function AddPromptButton({
                   onBrowseClick={() => eu2(true)}
                 />
               </Stack>
-            ) : 0 === er2(ev2, value).length ? (
+            ) : er2(ev2, value).length === 0 ? (
               <div className="text-center text-gray-700 dark:text-gray-200 p-4 border border-dashed border-gray-300 dark:border-zinc-600 rounded-lg">
                 <Trans
                   id="dk-V_P"
@@ -330,7 +338,7 @@ export function AddPromptButton({
           {promptItem ? null : (
             <div
               className={
-                "list" === promptListLayout
+                promptListLayout === "list"
                   ? "grid grid-cols-1 gap-4 auto-rows-fr"
                   : "grid @[640px]:grid-cols-2 @[1000px]:grid-cols-3 @[1400px]:grid-cols-4 grid-cols-1 gap-4 auto-rows-fr"
               }
@@ -341,11 +349,11 @@ export function AddPromptButton({
                     ? -1
                     : !left.favoritedAt && right.favoritedAt
                       ? 1
-                      : "title" === promptLibrarySortBy
+                      : promptLibrarySortBy === "title"
                         ? left.title.localeCompare(right.title)
-                        : "createdAt" === promptLibrarySortBy
+                        : promptLibrarySortBy === "createdAt"
                           ? new Date(right.createdAt) - new Date(left.createdAt)
-                          : "lastUsedAt" === promptLibrarySortBy
+                          : promptLibrarySortBy === "lastUsedAt"
                             ? new Date(right.lastUsedAt) -
                               new Date(left.lastUsedAt)
                             : 0,
@@ -369,12 +377,21 @@ export function AddPromptButton({
                         ).length,
                       });
                   return (
-                    <div
+                    <Stack
                       data-element-id="prompt-library-prompt-item"
                       data-element-key={item.id}
+                      layout="column"
+                      justify="between"
+                      gap="4"
+                      fullWidth
+                      padding="4"
+                      rounded="xl"
+                      bordered
+                      fullHeight
+                      group
                       className={joinClassNames(
+                        "border-gray-200 dark:border-gray-600 hover:shadow-md transition-all",
                         item.isOrgPrompt ? "cursor-default" : "cursor-pointer",
-                        "group p-4 border border-gray-200 dark:border-gray-600 rounded-xl flex flex-col justify-between gap-4 h-full w-full hover:shadow-md transition-all",
                       )}
                       onClick={() => {
                         item.isOrgPrompt || setPromptItem(item);
@@ -388,12 +405,14 @@ export function AddPromptButton({
                           justify="between"
                           gap="4"
                         >
-                          <div
+                          <Stack
+                            layout="row"
+                            gap="4"
+                            minZero
                             className={joinClassNames(
-                              "list" === promptListLayout
+                              promptListLayout === "list"
                                 ? "sm:w-auto w-full sm:justify-start justify-between"
                                 : "w-full justify-between",
-                              "min-w-0 flex gap-4",
                             )}
                           >
                             <Text
@@ -422,7 +441,7 @@ export function AddPromptButton({
                                   >
                                     <WidthHeightView2 className="w-3 h-3" />
                                     {numVars}{" "}
-                                    {1 === numVars ? (
+                                    {numVars === 1 ? (
                                       <Trans id="48CuDM" />
                                     ) : (
                                       <Trans id="_AB7hm" />
@@ -438,7 +457,7 @@ export function AddPromptButton({
                                   >
                                     <ChatbotIcon className="w-3 h-3" />
                                     {numAgents}{" "}
-                                    {1 === numAgents ? (
+                                    {numAgents === 1 ? (
                                       <Trans id="fcYF58" />
                                     ) : (
                                       <Trans id="ftfADk" />
@@ -458,8 +477,8 @@ export function AddPromptButton({
                                 ) : null}
                               </div>
                             ) : null}
-                          </div>
-                          {"list" === promptListLayout ? (
+                          </Stack>
+                          {promptListLayout === "list" ? (
                             <div
                               data-element-id="prompt-library-prompt-row-actions-panel"
                               data-element-key={item.id}
@@ -507,12 +526,14 @@ export function AddPromptButton({
                           ) : null}
                         </Stack>
                         {item.description || item.tags?.length > 0 ? (
-                          <div
+                          <Stack
+                            layout="row"
+                            align="center"
+                            gap="4"
                             className={joinClassNames(
-                              "list" === promptListLayout
+                              promptListLayout === "list"
                                 ? ""
                                 : "justify-between",
-                              "flex gap-4 items-center",
                             )}
                           >
                             {item.description ? (
@@ -550,20 +571,26 @@ export function AddPromptButton({
                                 )}
                               </Stack>
                             ) : null}
-                          </div>
+                          </Stack>
                         ) : null}
                       </Stack>
-                      <div
+                      <Stack
                         data-element-id="prompt-library-prompt-actions-panel"
                         data-element-key={item.id}
                         onClick={(event) => {
                           event.stopPropagation();
                         }}
+                        align="center"
+                        justify="between"
+                        gap="4"
+                        fullWidth
+                        pt="3"
+                        borderTop
                         className={joinClassNames(
-                          "list" === promptListLayout
+                          "border-gray-100 dark:border-zinc-800",
+                          promptListLayout === "list"
                             ? "sm:hidden flex"
                             : "flex",
-                          "pt-3 w-full border-t border-gray-100 dark:border-zinc-800 items-center gap-4 justify-between",
                         )}
                       >
                         <Stack layout="row" align="center">
@@ -601,8 +628,8 @@ export function AddPromptButton({
                         {eI2({
                           prompt: item,
                         })}
-                      </div>
-                    </div>
+                      </Stack>
+                    </Stack>
                   );
                 })}
             </div>
@@ -684,6 +711,6 @@ export function AddPromptButton({
           }}
         />
       ) : null}
-    </Stack>
+    </ContainerBox>
   );
 }

@@ -20,8 +20,7 @@ import PluginImportAndValidation from "./PluginImportAndValidation.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
-import { PrimaryButtonLarge } from "../components/common/PrimaryButtonLarge.jsx";
-import { DangerButtonLarge } from "../components/common/DangerButtonLarge.jsx";
+import { Button } from "../components/ui/Button.jsx";
 ReactHotToastImport;
 LocalStateApiImport;
 let message2sahWU = {
@@ -54,7 +53,7 @@ function PluginImportDialog({
           {
             pathname: "/",
           },
-          void 0,
+          undefined,
           {
             shallow: true,
           },
@@ -164,8 +163,7 @@ function PluginImportDialog({
             <Stack mt="4" textSize="lg" textAlign="center">
               <TextLink
                 data-element-id="plugins-import-source-link"
-                className="text-blue-500"
-                variant="hoverUnderline"
+                variant="link"
                 href={
                   PluginImportAndValidation.GITHUB_PLUGIN_REGEX.test(id)
                     ? state.data?.githubURL
@@ -203,13 +201,13 @@ function PluginImportDialog({
               wrapItems
               gap="2"
             >
-              <PrimaryButtonLarge
+              <Button
                 data-element-id="plugins-import-confirm-button"
                 onClick={() =>
                   void (onImport
                     ? onImport({
                         ...state.data,
-                        internalPlugin: void 0,
+                        internalPlugin: undefined,
                       })
                     : callback((items2 = []) => [
                         ...items2.filter((item) => item.id !== state.data.id),
@@ -218,22 +216,38 @@ function PluginImportDialog({
                           uuid: uuidv4(),
                           syncedAt: null,
                           createdAt: new Date(),
-                          internalPlugin: void 0,
+                          internalPlugin: undefined,
                         },
                       ]),
                   setOpen(false))
                 }
+                variant="primary"
+                rounded="md"
+                weight="medium"
+                layout="inlineRow"
+                gap="2"
+                focusRing
+                scale="base"
+                padding="md"
                 disabled={isDisabled}
               >
                 {value2 ? <Trans id="2iY5s_" /> : <Trans id="T_YuOx" />}
-              </PrimaryButtonLarge>
-              <DangerButtonLarge
+              </Button>
+              <Button
                 data-element-id="plugins-import-cancel-button"
                 onClick={() => setOpen(false)}
+                variant="danger"
+                rounded="md"
+                weight="medium"
+                layout="inlineRow"
+                gap="2"
+                focusRing
+                scale="base"
+                padding="md"
                 disabled={isDisabled}
               >
                 <Trans id="dEgA5A" />
-              </DangerButtonLarge>
+              </Button>
             </Stack>
           </Stack>
         ) : null}

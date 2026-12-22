@@ -198,8 +198,8 @@ export async function run({
                 project,
               })
             : [],
-        found = this._memoryScopes.find(({ scope }) => "agent" === scope),
-        found2 = items6.find(({ scope }) => "agent" === scope);
+        found = this._memoryScopes.find(({ scope }) => scope === "agent"),
+        found2 = items6.find(({ scope }) => scope === "agent");
       found?.entityID !== found2?.entityID && (this._memoryStore = null);
       this._memoryScopes = items6;
       this._memoryAllowedScopes = (0, MemoryCommandRuntimeSection3Binding.i)(
@@ -236,7 +236,7 @@ export async function run({
             items8
               .filter(
                 (item) =>
-                  "PLUGIN_TYPE_PROVIDER_TOOL" === item.pluginType &&
+                  item.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL" &&
                   effectiveModelInfo?.providerTools?.includes(
                     item.providerToolID,
                   ),
@@ -298,7 +298,7 @@ export async function run({
           .filter(Boolean)
           .map((item) => {
             (item.parameters &&
-              ("object" !== item.parameters.type ||
+              (item.parameters.type !== "object" ||
                 item.parameters.properties)) ||
               (item.parameters = {
                 ...item.parameters,
@@ -421,7 +421,7 @@ export async function run({
           (items10) =>
             items10.filter(
               (item) =>
-                !item.contextClearedAt || "training-message" === item.type,
+                !item.contextClearedAt || item.type === "training-message",
             ),
           this._cutOffContextSummaries,
         ]),
@@ -456,12 +456,12 @@ export async function run({
             modelInfo: effectiveModelInfo,
           },
         });
-        if ("executed" === value9.state) {
+        if (value9.state === "executed") {
           this._sendEvent("messagesAdded", value9.messages);
           items3 = [...items3, ...value9.messages];
           continue;
         }
-        if ("wait_user_input" === value9.state || "cancelled" === value9.state)
+        if (value9.state === "wait_user_input" || value9.state === "cancelled")
           break;
         throw Error("Unknown tool execution state");
       }
@@ -494,10 +494,10 @@ export async function run({
           let error2 = value9.error,
             code = value9.code || error2?.code,
             error =
-              "string" == typeof error2
+              typeof error2 == "string"
                 ? error2
                 : error2?.error || error2?.message;
-          "client_fetch_error" === code &&
+          code === "client_fetch_error" &&
             this._sendEvent("clientFetchFailed", {
               modelID: effectiveModelInfo.id,
             });
@@ -583,7 +583,7 @@ export async function run({
           };
         }
       } catch (error2) {
-        if ("AbortError" === error2.name) break;
+        if (error2.name === "AbortError") break;
         throw error2;
       }
       if (!options) {
@@ -593,7 +593,7 @@ export async function run({
       }
       if (options.error) {
         this._sendEvent("streamTextChunk", null);
-        "client_fetch_error" === options.code &&
+        options.code === "client_fetch_error" &&
           this._sendEvent("clientFetchFailed", {
             modelID: effectiveModelInfo.id,
           });
@@ -670,7 +670,7 @@ export async function run({
       reason: "success",
     });
   } catch (error2) {
-    if ("AbortError" === error2.name) return;
+    if (error2.name === "AbortError") return;
     if (error2 instanceof PluginTimeoutError)
       return void this._sendEvent("error", {
         code: "plugin_timeout",

@@ -42,7 +42,7 @@ MemoryCommandRuntimeSection5 = {
 };
 let parseMemoryPage = (text) => {
   let object;
-  if ("string" != typeof text || text.length > 1e5)
+  if (typeof text != "string" || text.length > 1e5)
     throw Error("Memory page must be a string of at most 100000 characters.");
   let match = text.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
   if (!match)
@@ -56,7 +56,7 @@ let parseMemoryPage = (text) => {
   } catch (error) {
     throw Error(`Invalid memory frontmatter: ${error.message}`);
   }
-  if (!object || "object" != typeof object || Array.isArray(object))
+  if (!object || typeof object != "object" || Array.isArray(object))
     throw Error(
       "Memory frontmatter must be a mapping with title and description.",
     );
@@ -66,7 +66,7 @@ let parseMemoryPage = (text) => {
   ]) {
     let text2 = object[value];
     if (
-      "string" != typeof text2 ||
+      typeof text2 != "string" ||
       !text2.trim() ||
       text2.length > value2 ||
       /[\r\n]/.test(text2)
@@ -104,7 +104,7 @@ let cloneMemoryList = (value) =>
     ...item,
   }));
 let matchesMemoryScope = (value, { scope, entityID }) =>
-  value.scope === scope && ("global" === scope || value.entityID === entityID);
+  value.scope === scope && (scope === "global" || value.entityID === entityID);
 let handleGetMemoriesByEntityScopes = async ({
   getMemoriesByEntity,
   scopes,
@@ -146,18 +146,18 @@ let handleStoreDetail2 = ({ store, id: id, detail, scope, entityID }) => {
     });
   if (!handleStoreResult) throw Error(`Memory not found: ${id}`);
   let memory = handleStoreResult.memory;
-  if (void 0 !== detail) {
+  if (detail !== undefined) {
     parseMemoryPage(detail);
     memory.detail = detail;
   }
-  if (void 0 !== scope) {
+  if (scope !== undefined) {
     memory.scope = scope;
     memory.entityID =
-      "global" === scope ? null : (entityID ?? handleStoreResult.entityID);
+      scope === "global" ? null : (entityID ?? handleStoreResult.entityID);
   } else
-    void 0 !== entityID &&
+    entityID !== undefined &&
       (memory.entityID =
-        "global" === handleStoreResult.scope ? null : entityID);
+        handleStoreResult.scope === "global" ? null : entityID);
   memory.updatedAt = new Date().toISOString();
   memory.syncedAt = null;
   return {
@@ -295,7 +295,7 @@ let MemoryCommandRuntimeView = (props) => {
 import "./MemoryCommandRuntimeParts/handleTextQuery.jsx";
 import { handleStoreQuery } from "./MemoryCommandRuntimeParts/handleStoreQuery.jsx";
 const buildMemoryScopesPrompt = ({ store, scopes }) => {
-  if (!scopes || 0 === scopes.length) return "";
+  if (!scopes || scopes.length === 0) return "";
   let items = callback(scopes),
     value = items.includes("agent"),
     value2 = items.includes("project"),
@@ -454,8 +454,8 @@ const runMemoryCommand = ({
   projectID,
 }) => {
   let handleStoreDetailResult,
-    object = "string" == typeof params ? JSON.parse(params) : params;
-  if (!object || "object" != typeof object || Array.isArray(object))
+    object = typeof params == "string" ? JSON.parse(params) : params;
+  if (!object || typeof object != "object" || Array.isArray(object))
     throw Error("Memory command parameters must be an object.");
   let { command } = object,
     filterMemoriesByScopesResult = filterMemoriesByScopes({
@@ -484,9 +484,9 @@ description: "Food allergies and preferred alternatives."
 Link related entries with [[m-xxxxxxxx]] or [[m-xxxxxxxx|label]], using actual IDs from the index/${record.SEARCH}/${record.ADD} result, never guessed titles or IDs. Only link entries accessible in the current scopes; links do not grant access to other scopes. Follow links with ${record.READ} when relevant.`,
     };
   if (command === record.SEARCH) {
-    if ("string" != typeof object.query || !object.query.trim())
+    if (typeof object.query != "string" || !object.query.trim())
       throw Error("query is required.");
-    if (void 0 !== object.scope && !allowedScopes.includes(object.scope))
+    if (object.scope !== undefined && !allowedScopes.includes(object.scope))
       throw Error("Search scope is unavailable.");
     let list = handleStoreQuery({
       store: filterMemoriesByScopesResult,
@@ -507,8 +507,8 @@ Link related entries with [[m-xxxxxxxx]] or [[m-xxxxxxxx|label]], using actual I
         `scope is required and must be one of: ${allowedScopes.join(", ")}`,
       );
     let value =
-      "agent" === scope ? agentID : "project" === scope ? projectID : null;
-    if ("global" !== scope && !value)
+      scope === "agent" ? agentID : scope === "project" ? projectID : null;
+    if (scope !== "global" && !value)
       throw Error(`No ${scope} in this chat for ${scope}-scoped memory`);
     handleStoreDetailResult = handleStoreDetail({
       store,
@@ -518,7 +518,7 @@ Link related entries with [[m-xxxxxxxx]] or [[m-xxxxxxxx|label]], using actual I
       sourceChatID,
     });
   } else if ([record.READ, record.EDIT, record.DELETE].includes(command)) {
-    if ("string" != typeof object.id || !object.id)
+    if (typeof object.id != "string" || !object.id)
       throw Error("id is required.");
     let handleStoreResult = handleStore({
       store: filterMemoriesByScopesResult,
@@ -575,7 +575,7 @@ Link related entries with [[m-xxxxxxxx]] or [[m-xxxxxxxx|label]], using actual I
             store,
             id: object.id,
             detail: (({ detail, edits }) => {
-              if (!Array.isArray(edits) || 0 === edits.length)
+              if (!Array.isArray(edits) || edits.length === 0)
                 throw Error(
                   "`edits` must be a non-empty array of {oldText, newText} objects.",
                 );
@@ -583,7 +583,7 @@ Link related entries with [[m-xxxxxxxx]] or [[m-xxxxxxxx|label]], using actual I
               for (let index = 0; index < edits.length; index++) {
                 let { oldText, newText } = edits[index] || {},
                   text = `Edit #${index + 1}`;
-                if ("string" != typeof oldText || "string" != typeof newText)
+                if (typeof oldText != "string" || typeof newText != "string")
                   throw Error(
                     `${text} must have string \`oldText\` and \`newText\` properties.`,
                   );

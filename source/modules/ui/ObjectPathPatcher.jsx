@@ -1,7 +1,7 @@
 class value extends Error {}
 const patchObjectAtPath = ({ object, path, patch }) => {
   let value2;
-  if (!object || !path?.length || "function" != typeof patch) return false;
+  if (!object || !path?.length || typeof patch != "function") return false;
   let pathEntry = path[path.length - 1],
     sliced = path.slice(0, path.length - 1);
   try {

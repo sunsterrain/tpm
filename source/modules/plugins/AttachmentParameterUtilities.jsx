@@ -12,7 +12,7 @@ const collectAttachmentParameterIDs = ({ parameters, params }) =>
   getAttachmentParameterNames(parameters).flatMap((item) => {
     let value = params?.[item];
     return (Array.isArray(value) ? value : [value]).filter(
-      (item2) => "string" == typeof item2 && item2,
+      (item2) => typeof item2 == "string" && item2,
     );
   });
 const resolveAttachmentParameters = ({
@@ -50,7 +50,7 @@ const annotateAttachmentParameters = (value) => {
         .filter(Boolean)
         .join(" ");
     options[attachmentParameterName] =
-      "array" === option.type
+      option.type === "array"
         ? {
             ...option,
             description: joined,

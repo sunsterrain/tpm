@@ -2,6 +2,7 @@ import { useDebouncedValue } from "../../ui/InteractionHooks.jsx";
 import * as React from "react";
 import { estimateTokenCountMemoized } from "../../attachments/TextRangeExtractor.jsx";
 import { estimatePromptCostUSD, joinClassNames } from "../../ChatUtilities.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 import { Trans } from "@lingui/react";
 import { useShowNextMessageContentTokens } from "../../ChatPage.jsx";
 export let ContentModelView = ({
@@ -29,7 +30,12 @@ export let ContentModelView = ({
       [value, model, showEstimatedCost, modelInfo],
     );
   return showNextMessageContentTokens ? (
-    <p className={joinClassNames("text-xs text-gray-500", className)}>
+    <Text
+      as="p"
+      tone="captionGray"
+      scale="xs"
+      className={joinClassNames(className)}
+    >
       <Trans
         id="lo2Y4Y"
         values={{
@@ -37,6 +43,6 @@ export let ContentModelView = ({
         }}
       />{" "}
       {value2 ? <span>(${value2})</span> : null}
-    </p>
+    </Text>
   ) : null;
 };

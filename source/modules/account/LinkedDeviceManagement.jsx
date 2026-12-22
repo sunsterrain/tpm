@@ -79,7 +79,7 @@ function LinkedDeviceManagement({
     setValue(licenseKey2);
   }, [licenseKey2]);
   let handleClick = async () => {
-    if ("" === value) {
+    if (value === "") {
       setLicenseKey2("");
       onActivated?.();
       return;
@@ -205,9 +205,9 @@ function LinkedDeviceManagement({
   return (
     <div className="max-w-lg">
       {flag ? null : (
-        <p className={`mt-0.5 ${MUTED_TEXT_CLASS}`}>
+        <Text as="p" mt="0.5" className={`${MUTED_TEXT_CLASS}`}>
           <Trans id="sevoZH" />
-        </p>
+        </Text>
       )}
       {licenseError ? (
         <div
@@ -254,7 +254,7 @@ function LinkedDeviceManagement({
           ) : null}
         </div>
       ) : null}
-      <div className={`mt-4 ${DISABLED_FIELDS_CLASS}`}>
+      <Stack mt="4" className={`${DISABLED_FIELDS_CLASS}`}>
         {flag ? (
           <div className="flex items-center gap-3 h-11 px-4 rounded-xl bg-slate-100 dark:bg-white/10 text-base text-slate-900 dark:text-white">
             <Text className="grow" truncate>
@@ -288,7 +288,7 @@ function LinkedDeviceManagement({
             value={value}
             onChange={(event) => setValue(event.target.value)}
             onKeyDown={(event) => {
-              if ("Enter" === event.key) {
+              if (event.key === "Enter") {
                 if (!(value && value.startsWith("sk-"))) {
                   event.preventDefault();
                   handleClick();
@@ -297,7 +297,7 @@ function LinkedDeviceManagement({
             }}
           />
         )}
-      </div>
+      </Stack>
       {flag && licenseKey2 && !isMissing2 ? (
         <Text as="p" mt="1.5" scale="sm" tone="body">
           <a

@@ -12,6 +12,7 @@ import { Trans } from "@lingui/react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function InitialContextErrorDialogView({
   findCharacterByID,
   userCharactersLoaded,
@@ -32,13 +33,13 @@ export function InitialContextErrorDialogView({
     ref.current = initialContextURL;
     let value = ((text2) => {
       let value2 =
-        "string" == typeof text2
+        typeof text2 == "string"
           ? text2.trimStart().match(DATA_URL_PATTERN)
           : null;
       if (!value2) return null;
       let [, text3, value3] = value2,
         [value4, ...items] = text3.split(";").map((item) => item.trim());
-      if (!("" === value4 || TEXT_MIME_PATTERN.test(value4))) return null;
+      if (!(value4 === "" || TEXT_MIME_PATTERN.test(value4))) return null;
       let matches = items.at(-1)?.toLowerCase() === "base64";
       try {
         var text4;
@@ -67,7 +68,7 @@ export function InitialContextErrorDialogView({
         return null;
       }
     })(initialContextURL);
-    if (null === value) {
+    if (value === null) {
       console.error(
         "Unsupported initialContextURL, only text data URLs are supported",
       );
@@ -94,7 +95,7 @@ export function InitialContextErrorDialogView({
       {
         pathname: "/",
       },
-      void 0,
+      undefined,
       {
         shallow: true,
       },
@@ -138,15 +139,24 @@ export function InitialContextErrorDialogView({
           align="center"
           justify="center"
         >
-          <button
+          <Button
             data-element-id="initial-context-error-close-button"
             onClick={() => setIsOpen(false)}
-            className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-500"
+            variant="primaryFlat"
+            rounded="md"
+            weight="medium"
+            layout="inlineRow"
+            gap="space1"
+            focusRing
+            scale="sm"
+            padding="md"
+            border
+            className="border-transparent shadow-sm focus:ring-blue-500 disabled:bg-gray-500"
           >
             <span>
               <Trans id="76gPWk" />
             </span>
-          </button>
+          </Button>
         </Stack>
       </AppDialog>
     </ReactJsxRuntime.Fragment>

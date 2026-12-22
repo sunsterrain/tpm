@@ -26,9 +26,11 @@ import * as ObjectSizeof from "object-sizeof";
 import * as FastJsonStableStringify from "fast-json-stable-stringify";
 import { Text } from "../../components/ui/Text.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { PrimaryButtonCompact } from "../../components/common/PrimaryButtonCompact.jsx";
+import { Button } from "../../components/ui/Button.jsx";
+import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { RedBlock } from "../../components/common/RedBlock.jsx";
-import { TextInput } from "../../components/common/TextInput.jsx";
+import { TextLink } from "../../components/ui/TextLink.jsx";
+import { Field } from "../../components/ui/Field.jsx";
 export function SettingsDataCalculateButton({
   title,
   x: value,
@@ -86,7 +88,7 @@ export function SettingsDataCalculateButton({
           }}
         />
       ) : (
-        <button
+        <Button
           data-element-id="settings-data-calculate-button"
           onClick={() => {
             callback(true);
@@ -94,28 +96,41 @@ export function SettingsDataCalculateButton({
               eD2();
             }, 500);
           }}
-          className="text-blue-500 font-semibold hover:underline inline-flex items-center justify-start gap-2 disabled:text-gray-500 disabled:hover:no-underline"
+          variant="link"
+          weight="semibold"
+          layout="inlineRow"
+          gap="2"
+          className="justify-start disabled:text-gray-500 disabled:hover:no-underline"
           disabled={value2}
         >
           {value2 ? <LoadingSpinner /> : <span>→</span>}
           <span>
             <Trans id="k4hw1m" />
           </span>
-        </button>
+        </Button>
       )}
       <Stack my="4" layout="row" align="center" wrapItems gap="2">
-        <PrimaryButtonCompact
+        <Button
           data-element-id="settings-data-export-button"
           onClick={() => eg2((value4) => !value4)}
           type="button"
+          variant="primary"
+          rounded="md"
+          weight="medium"
+          layout="inlineRow"
+          focusRing
+          transition="colors"
+          scale="sm"
+          padding="mini"
+          disabledCursor
           disabled={eC2}
         >
           <OpenInNewIcon className="w-4 h-4 me-2" />
           <span>
             <Trans id="GS-Mus" />
           </span>
-        </PrimaryButtonCompact>
-        <PrimaryButtonCompact
+        </Button>
+        <Button
           data-element-id="settings-data-import-button"
           type="button"
           onClick={() => {
@@ -130,7 +145,7 @@ export function SettingsDataCalculateButton({
                 try {
                   if (
                     value4.name.endsWith(".zip") ||
-                    "application/zip" === value4.type
+                    value4.type === "application/zip"
                   ) {
                     let zipEntryAsString = await readZipEntryAsString(
                       value4,
@@ -200,28 +215,46 @@ export function SettingsDataCalculateButton({
             };
             element.click();
           }}
+          variant="primary"
+          rounded="md"
+          weight="medium"
+          layout="inlineRow"
+          focusRing
+          transition="colors"
+          scale="sm"
+          padding="mini"
+          disabledCursor
           disabled={eC2}
         >
           <ImportIcon className="w-4 h-4 me-2" />
           <span>
             <Trans id="l3s5ri" />
           </span>
-        </PrimaryButtonCompact>
-        <button
+        </Button>
+        <Button
           data-element-id="settings-data-delete-all-button"
           type="button"
           onClick={() => eu2(true)}
-          className="inline-flex items-center px-2 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-orange-600 hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 disabled:bg-gray-400 disabled:cursor-default transition-colors"
+          rounded="md"
+          weight="medium"
+          layout="inlineRow"
+          focusRing
+          transition="colors"
+          scale="sm"
+          padding="mini"
+          border
+          disabledCursor
+          className="border-transparent shadow-sm text-white bg-orange-600 hover:bg-orange-700 focus:ring-orange-500 disabled:bg-gray-400"
           disabled={eC2}
         >
           <ServerIcon className="w-4 h-4 me-2" />
           <span>
             <Trans id="mP_ptm" />
           </span>
-        </button>
+        </Button>
         {allowImportFromOpenAI ? (
           <Stack fullWidth layout="row" align="center" gap="2" wrapItems>
-            <button
+            <Button
               data-element-id="settings-data-import-openai-button"
               type="button"
               onClick={() => {
@@ -320,14 +353,23 @@ export function SettingsDataCalculateButton({
                 };
                 element.click();
               }}
-              className="inline-flex whitespace-nowrap items-center px-2 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors"
+              variant="primary"
+              rounded="md"
+              weight="medium"
+              layout="inlineRow"
+              focusRing
+              transition="colors"
+              scale="sm"
+              padding="mini"
+              wrap="nowrap"
+              disabledCursor
               disabled={eC2}
             >
               <ImportIcon className="w-4 h-4 me-2" />
               <span>
                 <Trans id="-wwQdk" />
               </span>
-            </button>
+            </Button>
             <button
               data-element-id="settings-data-openai-guide-button"
               onClick={() => ej2((value4) => !value4)}
@@ -360,14 +402,15 @@ export function SettingsDataCalculateButton({
           <Text as="h3" weight="bold">
             <Trans id="iTDzyV" />
           </Text>
-          <Stack
+          <ResponsiveGrid
+            columns={{
+              base: 1,
+              xs: 2,
+            }}
+            gapX={6}
+            gapY={2}
             mt="2"
             fullWidth
-            layout="grid"
-            columns="1"
-            columnsXs="2"
-            gapX="6"
-            gapY="2"
           >
             {exportSectionOptions.map((exportSectionOption) => (
               <label
@@ -393,8 +436,8 @@ export function SettingsDataCalculateButton({
                 <span>{exportSectionOption.label}</span>
               </label>
             ))}
-          </Stack>
-          <button
+          </ResponsiveGrid>
+          <Button
             data-element-id="settings-data-download-button"
             onClick={() => {
               eS2(true);
@@ -520,7 +563,7 @@ export function SettingsDataCalculateButton({
                         value5,
                         { chunkSize = 500, maxJSONSize = 0x6400000 } = {},
                       ) => {
-                        if (!Array.isArray(value5) || 0 === value5.length)
+                        if (!Array.isArray(value5) || value5.length === 0)
                           return value5;
                         let items2 = [],
                           number = 0;
@@ -537,7 +580,7 @@ export function SettingsDataCalculateButton({
                             value7 = (0, ObjectSizeof.default)(sliced);
                           }
                           value7 > maxJSONSize &&
-                            1 === sliced.length &&
+                            sliced.length === 1 &&
                             console.warn(
                               `Single item at index ${number} exceeds size limit (${value7} bytes)`,
                             );
@@ -566,7 +609,7 @@ export function SettingsDataCalculateButton({
                       filename: text2,
                       onProgress: (value5) => {
                         let { processed, total, percentage } = value5;
-                        "processing" === value5.phase
+                        value5.phase === "processing"
                           ? eI2(
                               CoreI18n._({
                                 id: "C8nTYz",
@@ -597,22 +640,40 @@ export function SettingsDataCalculateButton({
               }, 100);
             }}
             type="button"
-            className="mt-3 inline-flex items-center px-2 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors"
+            variant="primary"
+            rounded="md"
+            weight="medium"
+            layout="inlineRow"
+            focusRing
+            transition="colors"
+            scale="sm"
+            padding="mini"
+            disabledCursor
+            className="mt-3"
             disabled={eC2}
           >
             <SaveDownloadIcon className="w-4 h-4 me-2" />
             <span>
               <Trans id="IFNYKF" />
             </span>
-          </button>
+          </Button>
           {ev2 ? (
             <Stack mt="4">
               <RedBlock>
                 <Trans id="oyye2v" />
               </RedBlock>
               <Stack mt="1">
-                <PrimaryButtonCompact
+                <Button
                   data-element-id="settings-data-copy-button"
+                  variant="primary"
+                  rounded="md"
+                  weight="medium"
+                  layout="inlineRow"
+                  focusRing
+                  transition="colors"
+                  scale="sm"
+                  padding="mini"
+                  disabledCursor
                   onClick={() => {
                     navigator.clipboard.writeText(
                       (0, FastJsonStableStringify.default)(ev2, {
@@ -631,7 +692,7 @@ export function SettingsDataCalculateButton({
                       <Trans id="CI0KMI" />
                     </span>
                   )}
-                </PrimaryButtonCompact>
+                </Button>
               </Stack>
             </Stack>
           ) : null}
@@ -645,12 +706,13 @@ export function SettingsDataCalculateButton({
           <Stack as="ul" mt="2" space="2">
             {e_2.map(({ url, fileName }, index) => (
               <li key={url}>
-                <a
+                <TextLink
                   data-element-id="settings-data-export-part-link"
                   data-element-key={fileName}
                   href={url}
                   download={fileName}
-                  className="text-blue-500 hover:text-blue-700 hover:underline"
+                  variant="link"
+                  className="hover:text-blue-700"
                 >
                   <Trans
                     id="Dr0LZI"
@@ -658,7 +720,7 @@ export function SettingsDataCalculateButton({
                       0: index + 1,
                     }}
                   />
-                </a>
+                </TextLink>
               </li>
             ))}
           </Stack>
@@ -675,9 +737,13 @@ export function SettingsDataCalculateButton({
             />
           </Stack>
           <Stack my="2">
-            <TextInput
+            <Field
               data-element-id="settings-data-delete-confirm-input"
               type="text"
+              variant="raisedLight"
+              scale="field"
+              rounded="md"
+              layout="none"
               placeholder={CoreI18n._({
                 id: "lK8-TC",
                 values: {
@@ -688,21 +754,29 @@ export function SettingsDataCalculateButton({
               onChange={(event) => em2(event.target.value)}
             />
           </Stack>
-          <button
+          <Button
             data-element-id="settings-data-delete-confirm-button"
             type="button"
             onClick={async () => {
               await clearAllLocalData();
               window.location.reload();
             }}
-            className="inline-flex items-center px-2 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:bg-gray-400 disabled:cursor-default transition-colors"
+            variant="danger"
+            rounded="md"
+            weight="medium"
+            layout="inlineRow"
+            focusRing
+            transition="colors"
+            scale="sm"
+            padding="mini"
+            disabledCursor
             disabled={ex2 !== e3}
           >
             <ServerIcon className="w-4 h-4 me-2" />
             <span>
               <Trans id="lcqFCW" />
             </span>
-          </button>
+          </Button>
         </Stack>
       ) : null}
       {eE2 && <div className="text-red-500 my-4">{eE2}</div>}

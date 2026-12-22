@@ -1,8 +1,3 @@
 import catalogData from "../catalogs/OpenRouterModels.json";
-const options = {
-  exports: {},
-};
-const exports = options.exports;
-options.exports = catalogData;
-const OpenRouterModels = options.exports;
+const OpenRouterModels = catalogData;
 export { OpenRouterModels as default };

@@ -1,17 +1,25 @@
-import { joinClassNames } from "../../ChatUtilities.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { joinClassNames } from "../../ChatUtilities.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 let alt2 = "Mirel Vasile";
 export function GradientBackdrop({ className }) {
   return (
-    <div
+    <Stack
       style={{
         backgroundImage:
           "linear-gradient(239deg,rgba(50,197,255,.08),rgba(224,32,32,.07) 50%,rgba(247,181,0,.07))",
       }}
+      layout="column"
+      align="center"
+      gap="6"
+      position="relative"
+      rounded="3xl"
+      mx="auto"
+      overflow="hidden"
+      cursor="default"
       className={joinClassNames(
+        "max-w-4xl p-7 @[1000px]:px-20 @[1000px]:py-16",
         className,
-        "cursor-default flex flex-col items-center gap-6 rounded-3xl max-w-4xl mx-auto p-7 @[1000px]:px-20 @[1000px]:py-16 relative overflow-hidden",
       )}
     >
       <blockquote className="text-lg sm:text-2xl text-slate-900">
@@ -46,6 +54,6 @@ export function GradientBackdrop({ className }) {
           </Text>
         </Stack>
       </Stack>
-    </div>
+    </Stack>
   );
 }

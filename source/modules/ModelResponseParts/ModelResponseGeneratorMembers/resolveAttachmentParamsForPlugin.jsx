@@ -39,7 +39,7 @@ export async function resolveAttachmentParamsForPlugin({
     items4 = await Promise.all(
       items3.map(async (item) => {
         let matches =
-            "tm_text_file" === item.type && "string" == typeof item.text,
+            item.type === "tm_text_file" && typeof item.text == "string",
           url = item.sync?.url || item.metadata?.base64;
         if (!url && item.metadata?.localBlobID) {
           if (!this.blobStorageController)
@@ -53,7 +53,7 @@ export async function resolveAttachmentParamsForPlugin({
         !url &&
           matches &&
           (url =
-            "" === item.text
+            item.text === ""
               ? "data:text/plain;base64,"
               : textToBase64(item.text));
         if (inlineContent) {

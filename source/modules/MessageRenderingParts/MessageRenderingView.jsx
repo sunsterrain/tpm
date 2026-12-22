@@ -30,7 +30,7 @@ export const MessageRenderingView = ({
   li({ node, inline, className, children, ...rest }) {
     let domain = children && children[0],
       items = [];
-    if (domain && "string" == typeof domain) {
+    if (domain && typeof domain == "string") {
       if (
         domain
           .trim()

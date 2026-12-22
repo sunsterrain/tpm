@@ -14,7 +14,7 @@ export const GeminiRequestAdapter = () => {
         });
       let isMissing = !!messageText.trim() && messageText !== text2;
       result &&
-        null == result.finishedAt &&
+        result.finishedAt == null &&
         isMissing &&
         (result = {
           ...result,

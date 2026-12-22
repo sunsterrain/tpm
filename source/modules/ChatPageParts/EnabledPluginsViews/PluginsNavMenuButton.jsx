@@ -26,8 +26,8 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { PluginPresetDialog } from "../PluginPresetDialog.jsx";
 import * as React from "react";
 import { PluginPresetMenuItemView } from "../PluginPresetMenuItemView.jsx";
-import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
 export function PluginsNavMenuButton({
   hidePluginsOnMobile,
   preset,
@@ -99,16 +99,18 @@ export function PluginsNavMenuButton({
               Y10(readyToUsePlugins)
             ) : (
               <ReactJsxRuntime.Fragment>
-                <span
+                <Text
+                  layout="row"
+                  rounded="full"
                   className={joinClassNames(
+                    "justify-center p-[4px]",
                     activatePlugins
                       ? "bg-blue-600"
                       : "dark:bg-slate-400 bg-slate-900/50",
-                    "flex items-center justify-center rounded-full p-[4px]",
                   )}
                 >
                   <ModularGridIcon className="text-white h-4 w-4" />
-                </span>
+                </Text>
               </ReactJsxRuntime.Fragment>
             )}
             <ChevronDownIcon className="w-[18px] h-[18px] dark:text-slate-400 text-slate-600" />
@@ -165,7 +167,7 @@ export function PluginsNavMenuButton({
                           ref={ref}
                           value={value}
                           onKeyDown={(event) => {
-                            " " === event.key && event.stopPropagation();
+                            event.key === " " && event.stopPropagation();
                           }}
                           onChange={(event) => {
                             callback2(event.target.value);
@@ -187,7 +189,7 @@ export function PluginsNavMenuButton({
                         data-tooltip-content={i18n._({
                           id: "B4j_x4",
                         })}
-                        disabled={0 === enabledPluginUUIDs.length}
+                        disabled={enabledPluginUUIDs.length === 0}
                         className="flex-none w-9 h-9 flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/10 dark:hover:bg-white/20 disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-slate-500 dark:disabled:hover:text-slate-400 disabled:cursor-default"
                         onClick={disableAllPlugins}
                       >
@@ -209,7 +211,7 @@ export function PluginsNavMenuButton({
                         <WidthHeightView16 className="w-5 h-5" />
                       </button>
                     </Stack>
-                    {0 === allPlugins.length ? (
+                    {allPlugins.length === 0 ? (
                       <Stack
                         textSize="sm"
                         textAlign="center"
@@ -389,7 +391,7 @@ export function PluginsNavMenuButton({
                           )}
                         </Disclosure>
                       ) : null}
-                      {value && 0 === _.length && 0 === W10.length ? (
+                      {value && _.length === 0 && W10.length === 0 ? (
                         <Stack
                           textSize="sm"
                           textAlign="center"

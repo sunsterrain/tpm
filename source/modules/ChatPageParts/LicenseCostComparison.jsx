@@ -8,6 +8,7 @@ import { joinClassNames } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 export function LicenseCostComparison() {
   let { i18n, _: _ } = useLingui(),
     value = (
@@ -46,12 +47,16 @@ export function LicenseCostComparison() {
       </Stack>
       <div className="bg-white dark:bg-[#09090b]">
         <Stack position="relative" hidden className="sm:block">
-          <Stack layout="grid" columns="12">
+          <ResponsiveGrid columns={12}>
             <div className="col-span-3 px-5 py-4 text-sm font-semibold text-slate-600 dark:text-slate-300" />
-            <div
-              className={joinClassNames(
-                "col-span-5 flex items-center mx-auto gap-2 px-5 py-4",
-              )}
+            <Stack
+              layout="row"
+              align="center"
+              gap="2"
+              mx="auto"
+              px="5"
+              py="4"
+              className={joinClassNames("col-span-5")}
             >
               <img
                 src="/logo.png"
@@ -62,7 +67,7 @@ export function LicenseCostComparison() {
               <Text scale="base" weight="semibold">
                 TypingMind
               </Text>
-            </div>
+            </Stack>
             <Stack
               mx="auto"
               className="col-span-4"
@@ -73,7 +78,7 @@ export function LicenseCostComparison() {
             >
               <Trans id="8bo68k" />
             </Stack>
-          </Stack>
+          </ResponsiveGrid>
           <Stack
             overflow="hidden"
             rounded="2xl"
@@ -81,23 +86,29 @@ export function LicenseCostComparison() {
             className="border-slate-900/10 dark:border-white/10"
           >
             {licenseComparisonRows.map((licenseComparisonRow, index) => (
-              <Stack
-                layout="grid"
-                columns="12"
-                key={licenseComparisonRow.label.id}
-              >
-                <div
+              <ResponsiveGrid columns={12} key={licenseComparisonRow.label.id}>
+                <Stack
+                  textSize="sm"
+                  weight="semibold"
+                  px="5"
+                  py="4"
                   className={joinClassNames(
+                    "col-span-3",
                     index > 0 ? text : "",
-                    "col-span-3 px-5 py-4 text-sm font-semibold",
                   )}
                 >
                   {i18n._(licenseComparisonRow.label)}
-                </div>
-                <div
+                </Stack>
+                <Stack
+                  layout="row"
+                  align="start"
+                  gap="2.5"
+                  textSize="sm"
+                  px="5"
+                  py="4"
                   className={joinClassNames(
+                    "col-span-5",
                     index > 0 ? text : "",
-                    "col-span-5 flex items-start gap-2.5 px-5 py-4 text-sm",
                   )}
                 >
                   <span className="sm:mt-0.5">{value}</span>
@@ -107,11 +118,17 @@ export function LicenseCostComparison() {
                       i18n={i18n}
                     />
                   </span>
-                </div>
-                <div
+                </Stack>
+                <Stack
+                  layout="row"
+                  align="start"
+                  gap="2.5"
+                  textSize="sm"
+                  px="5"
+                  py="4"
                   className={joinClassNames(
+                    "col-span-4",
                     index > 0 ? text : "",
-                    "col-span-4 flex items-start gap-2.5 px-5 py-4 text-sm",
                   )}
                 >
                   <span className="sm:mt-0.5">{value2}</span>
@@ -121,8 +138,8 @@ export function LicenseCostComparison() {
                       i18n={i18n}
                     />
                   </span>
-                </div>
-              </Stack>
+                </Stack>
+              </ResponsiveGrid>
             ))}
           </Stack>
           <div

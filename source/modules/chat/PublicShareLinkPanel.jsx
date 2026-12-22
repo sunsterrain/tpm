@@ -3,7 +3,7 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
-import { TextInput } from "../components/common/TextInput.jsx";
+import { Field } from "../components/ui/Field.jsx";
 function PublicShareLinkPanel({
   link,
   deleteLink,
@@ -28,8 +28,8 @@ function PublicShareLinkPanel({
                   <Button
                     data-element-id="share-link-manage-shared-links-button"
                     onClick={onOpenManageSharedLinks}
+                    variant="link"
                     weight="semibold"
-                    className="text-blue-500 hover:underline"
                     layout="inlineCenter"
                     gap="1"
                   />
@@ -55,12 +55,16 @@ function PublicShareLinkPanel({
                 : ""}
             </div>
           </Stack>
-          <TextInput
+          <Field
             data-element-id="share-link-public-link-input"
             onClick={() => {
               setFlag(true);
               navigator.clipboard?.writeText(link);
             }}
+            variant="raisedLight"
+            scale="field"
+            rounded="md"
+            layout="none"
             value={link}
             readOnly={true}
           />
@@ -83,12 +87,16 @@ function PublicShareLinkPanel({
                 : ""}
             </div>
           </Stack>
-          <TextInput
+          <Field
             data-element-id="share-link-delete-link-input"
             onClick={() => {
               setFlag2(true);
               navigator.clipboard?.writeText(deleteLink);
             }}
+            variant="raisedLight"
+            scale="field"
+            rounded="md"
+            layout="none"
             value={deleteLink}
             readOnly={true}
           />

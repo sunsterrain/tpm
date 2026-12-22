@@ -131,7 +131,7 @@ let options = {
       ]),
     },
   ],
-  callback2 = (text) => ("string" == typeof text ? text.toLowerCase() : ""),
+  callback2 = (text) => (typeof text == "string" ? text.toLowerCase() : ""),
   getFileFormatFromMimeType = (text) => {
     let callback2Result = callback2(text);
     if (!callback2Result) return null;
@@ -144,7 +144,7 @@ let options = {
     return null;
   },
   getFileExtension = (text) =>
-    ("string" == typeof text
+    (typeof text == "string"
       ? text.match(/\.([a-z0-9]{1,12})$/i)?.[1]?.toLowerCase()
       : null) || null,
   detectFileFormat = ({ mimeType, name }) => {
@@ -219,7 +219,7 @@ const classifyPreviewFormat = (value) => {
       extension: getFileExtension(name),
       mimeType: callback2(type),
     };
-  return "tm_text_file" === value.type ||
+  return value.type === "tm_text_file" ||
     fileFormat === DOCUMENT_FILE_FORMAT.TEXT
     ? (({ extension, mimeType }) =>
         set2.has(extension) || set3.has(mimeType)
@@ -237,7 +237,7 @@ const classifyPreviewFormat = (value) => {
             ? FILE_FORMAT.AUDIO
             : mimeType.startsWith("video/")
               ? FILE_FORMAT.VIDEO
-              : mimeType && "application/octet-stream" !== mimeType
+              : mimeType && mimeType !== "application/octet-stream"
                 ? null
                 : set8.has(extension)
                   ? FILE_FORMAT.AUDIO
@@ -250,15 +250,15 @@ const getFileTypeLabel = (value) => {
   let fileFormat = getFileFormat(value),
     fileExtension =
       getFileExtension(value.metadata?.name) ||
-      (fileFormat && "unknown" !== fileFormat ? fileFormat : null);
+      (fileFormat && fileFormat !== "unknown" ? fileFormat : null);
   return fileExtension?.toUpperCase() || null;
 };
 const isImageAttachment = (value) => {
-  if ("tm_image_file" === value.type || "image_url" === value.type) return true;
+  if (value.type === "tm_image_file" || value.type === "image_url") return true;
   let callback2Result = callback2(value.metadata?.type);
   return (
     !!set11.has(callback2Result) ||
-    ((!callback2Result || "application/octet-stream" === callback2Result) &&
+    ((!callback2Result || callback2Result === "application/octet-stream") &&
       set10.has(getFileExtension(value.metadata?.name)))
   );
 };

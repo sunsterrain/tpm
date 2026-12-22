@@ -3,10 +3,10 @@ export const handleSyncQueueRefRerunRequestedRef = ({
   rerunRequestedRef,
   runSync,
   onSettled,
-  startEvenIfRunning = !1,
+  startEvenIfRunning = false,
 }) => {
   if (syncQueueRef.current && !startEvenIfRunning) {
-    rerunRequestedRef.current = !0;
+    rerunRequestedRef.current = true;
     return null;
   }
   let callback = () => {
@@ -16,7 +16,7 @@ export const handleSyncQueueRefRerunRequestedRef = ({
       () => {
         callback();
         let current = rerunRequestedRef.current;
-        rerunRequestedRef.current = !1;
+        rerunRequestedRef.current = false;
         onSettled({
           rerunRequested: current,
         });

@@ -26,7 +26,7 @@ export async function chatWorkspaceCallback4(
     });
     if (
       handleKeyAsNewDeviceResult.status >= 500 ||
-      429 === handleKeyAsNewDeviceResult.status
+      handleKeyAsNewDeviceResult.status === 429
     )
       return void (await callback18());
     if (handleKeyAsNewDeviceResult.status >= 400) {

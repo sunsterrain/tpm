@@ -12,6 +12,7 @@ import { Transition } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { SemiboldSlateSpan } from "../components/common/SemiboldSlateSpan.jsx";
 export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
   let encodeURIComponentResult,
@@ -141,7 +142,7 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
               </Text>
             </button>
           </Stack>
-          <Stack mt="3" layout="grid" columns="3" gap="2">
+          <ResponsiveGrid columns={3} gap={2} mt="3">
             <button
               data-element-id="referral-popup-share-email-button"
               type="button"
@@ -190,7 +191,7 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
                 <Trans id="gggTBm" />
               </span>
             </button>
-          </Stack>
+          </ResponsiveGrid>
           <Stack
             mt="3"
             pt="3"

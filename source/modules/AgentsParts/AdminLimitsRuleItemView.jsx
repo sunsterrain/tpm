@@ -16,6 +16,7 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function AdminLimitsRuleItemView({
   rules,
   setRules,
@@ -175,7 +176,7 @@ export function AdminLimitsRuleItemView({
               </FieldLabel>
             </ReactJsxRuntime.Fragment>
           ) : null}
-          <button
+          <Button
             data-element-id="admin-limits-rule-remove-button"
             type="button"
             disabled={disabled}
@@ -186,7 +187,12 @@ export function AdminLimitsRuleItemView({
                 ),
               )
             }
-            className="h-11 min-w-11 px-2 rounded-xl flex justify-center items-center shrink-0 text-slate-500 hover:text-red-600 hover:bg-red-50 transition-colors"
+            rounded="xl"
+            layout="rowCenter"
+            transition="colors"
+            padding="chip"
+            noShrink
+            className="h-11 min-w-11 text-slate-500 hover:text-red-600 hover:bg-red-50"
             data-tooltip-id="global"
             data-tooltip-content={_({
               id: "cnGeoo",
@@ -196,10 +202,10 @@ export function AdminLimitsRuleItemView({
             <Text srOnly>
               <Trans id="cnGeoo" />
             </Text>
-          </button>
+          </Button>
         </Stack>
       ))}
-      <button
+      <Button
         data-element-id="admin-limits-rule-add-button"
         type="button"
         disabled={disabled}
@@ -227,16 +233,15 @@ export function AdminLimitsRuleItemView({
             }),
           ]);
         }}
-        className={joinClassNames(
-          LINK_BUTTON_CLASS,
-          "inline-flex items-center gap-1 py-2",
-        )}
+        layout="inlineRow"
+        gap="1"
+        className={joinClassNames("py-2", LINK_BUTTON_CLASS)}
       >
         <PlusIcon className="w-4 h-4" />
         <span>
           <Trans id="O8tK4v" />
         </span>
-      </button>
+      </Button>
     </Stack>
   );
 }

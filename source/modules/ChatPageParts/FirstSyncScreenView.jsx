@@ -12,10 +12,11 @@ import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { InitialSync } from "./InitialSync.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function FirstSyncScreenView({ open }) {
   let { user, logout } = useHostedUser(),
     { syncStatus } = useSession(),
-    matches = "error" === syncStatus,
+    matches = syncStatus === "error",
     email = user?.email,
     spanRef = React.useRef(null);
   React.useEffect(() => {
@@ -92,14 +93,15 @@ export function FirstSyncScreenView({ open }) {
                           ) : null}
                           {email && matches ? " · " : null}
                           {matches ? (
-                            <button
+                            <Button
                               data-element-id="org-first-sync-logout-button"
                               type="button"
                               onClick={logout}
-                              className="font-medium text-blue-600 hover:underline dark:text-blue-400"
+                              variant="linkSoft"
+                              weight="medium"
                             >
                               <Trans id="FgAxTj" />
-                            </button>
+                            </Button>
                           ) : null}
                         </div>
                       ) : null

@@ -11,6 +11,8 @@ import * as React from "react";
 import { TagFilterMenuButtonView } from "./TagFilterMenuButtonView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { ContainerBox } from "../components/ui/ContainerBox.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function PromptStoreSelectAllCheckboxView({ onSelected }) {
   let { i18n } = useLingui(),
@@ -71,12 +73,13 @@ export function PromptStoreSelectAllCheckboxView({ onSelected }) {
               })}
             />
             {items4.length ? (
-              <button
+              <Button
                 data-element-id="prompt-store-clear-selection-button"
                 onClick={() => {
                   setItems4([]);
                 }}
-                className="text-blue-600 dark:text-blue-500 font-semibold hover:underline"
+                variant="linkAuto"
+                weight="semibold"
               >
                 <Trans
                   id="UK3fsk"
@@ -84,7 +87,7 @@ export function PromptStoreSelectAllCheckboxView({ onSelected }) {
                     0: items4.length,
                   }}
                 />
-              </button>
+              </Button>
             ) : null}
           </Stack>
           <Stack
@@ -94,7 +97,7 @@ export function PromptStoreSelectAllCheckboxView({ onSelected }) {
             gap="2"
             className="whitespace-nowrap"
           >
-            <button
+            <Button
               data-element-id="prompt-store-add-selected-button"
               onClick={() => {
                 onSelected(items4);
@@ -102,8 +105,15 @@ export function PromptStoreSelectAllCheckboxView({ onSelected }) {
                 setFlag(false);
               }}
               type="button"
-              className="inline-flex items-center px-3 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 disabled:bg-gray-400 gap-2"
-              disabled={0 === items4.length}
+              variant="success"
+              rounded="md"
+              weight="medium"
+              layout="inlineRow"
+              gap="2"
+              focusRing
+              scale="sm"
+              padding="cozy"
+              disabled={items4.length === 0}
             >
               →
               <span>
@@ -111,32 +121,45 @@ export function PromptStoreSelectAllCheckboxView({ onSelected }) {
                 {" ("}
                 {items4.length})
               </span>
-            </button>
-            <button
+            </Button>
+            <Button
               data-element-id="prompt-store-cancel-selection-button"
               onClick={() => {
                 setItems4([]);
                 setFlag(false);
               }}
               type="button"
-              className="inline-flex items-center px-3 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:bg-gray-400 gap-2"
+              variant="danger"
+              rounded="md"
+              weight="medium"
+              layout="inlineRow"
+              gap="2"
+              focusRing
+              scale="sm"
+              padding="cozy"
             >
               <span>
                 <Trans id="OfhWJH" />
               </span>
-            </button>
+            </Button>
           </Stack>
         </Stack>
       ) : (
-        <div className="flex sm:items-center sm:justify-between gap-3 sm:gap-2 flex-col sm:flex-row">
+        <Stack
+          layout="column"
+          gap="3"
+          gapSm="2"
+          responsiveRow
+          className="sm:items-center sm:justify-between"
+        >
           <Button
             data-element-id="prompt-store-select-multiple-button"
             onClick={() => setFlag(true)}
-            className="w-fit text-blue-600 dark:text-blue-500"
+            variant="linkAuto"
             weight="semibold"
-            extraClassName="hover:underline"
             layout="rowCenter"
             gap="2"
+            className="w-fit"
           >
             <ChecklistIcon className="w-4 h-4" />
             <Trans id="MZXtNc" />
@@ -177,15 +200,20 @@ export function PromptStoreSelectAllCheckboxView({ onSelected }) {
               panelClassName="!w-64"
             />
           </Stack>
-        </div>
+        </Stack>
       )}
-      <Stack overflow="auto" my="2" container>
-        {value && 0 === items2.length ? (
+      <ContainerBox overflow="auto" my="2">
+        {value && items2.length === 0 ? (
           <div className="text-center text-slate-600 dark:text-slate-400 text-base">
             <Trans id="KaEIDi" />
           </div>
         ) : null}
-        <Stack layout="grid" columnsAt750="2" gap="4">
+        <ResponsiveGrid
+          columns={{
+            "@750": 2,
+          }}
+          gap={4}
+        >
           {items2.map((item) => {
             let { tag } = item;
             return (
@@ -251,7 +279,7 @@ export function PromptStoreSelectAllCheckboxView({ onSelected }) {
                     }}
                   />
                 ) : (
-                  <button
+                  <Button
                     data-element-id="prompt-store-prompt-add-button"
                     data-element-key={item.id}
                     onClick={() => {
@@ -262,16 +290,24 @@ export function PromptStoreSelectAllCheckboxView({ onSelected }) {
                     data-tooltip-content={CoreI18n._({
                       id: "m16xKo",
                     })}
-                    className="h-fit inline-flex items-center px-3 py-1.5 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-600/80 active:bg-green-600/75 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-600 disabled:bg-gray-400 gap-2"
+                    rounded="md"
+                    weight="medium"
+                    layout="inlineRow"
+                    gap="2"
+                    focusRing
+                    scale="sm"
+                    padding="compact"
+                    border
+                    className="h-fit border-transparent shadow-sm text-white bg-green-600 hover:bg-green-600/80 active:bg-green-600/75 focus:ring-green-600 disabled:bg-gray-400"
                   >
                     <PlusIcon />
-                  </button>
+                  </Button>
                 )}
               </Stack>
             );
           })}
-        </Stack>
-      </Stack>
+        </ResponsiveGrid>
+      </ContainerBox>
     </div>
   );
 }

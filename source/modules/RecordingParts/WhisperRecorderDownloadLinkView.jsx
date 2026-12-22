@@ -31,8 +31,7 @@ import { i18n as CoreI18n } from "@lingui/core";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { RedSmallNote } from "../components/common/RedSmallNote.jsx";
-import { DangerButtonLarge } from "../components/common/DangerButtonLarge.jsx";
-import { PrimaryButtonLarge } from "../components/common/PrimaryButtonLarge.jsx";
+import { Button } from "../components/ui/Button.jsx";
 import { HiddenInput } from "../components/common/HiddenInput.jsx";
 export function WhisperRecorderDownloadLinkView({
   onTextAvailable,
@@ -291,13 +290,12 @@ export function WhisperRecorderDownloadLinkView({
   }
   return (
     <Stack
-      padding="2"
-      fullWidth
-      layout="row"
+      layout="column"
       align="center"
       justify="center"
-      className="flex-col"
       gap="4"
+      fullWidth
+      padding="2"
     >
       {flag2 || text ? null : flag ? (
         <div className="text-gray-500 text-lg font-light p-4">
@@ -401,8 +399,16 @@ export function WhisperRecorderDownloadLinkView({
       <Stack layout="row" align="center" justify="center" gap="2" wrapItems>
         {flag ? (
           <ReactJsxRuntime.Fragment>
-            <DangerButtonLarge
+            <Button
               data-element-id="whisper-recorder-finish-button"
+              variant="danger"
+              rounded="md"
+              weight="medium"
+              layout="inlineRow"
+              gap="2"
+              focusRing
+              scale="base"
+              padding="md"
               onClick={() => {
                 callback3();
               }}
@@ -413,21 +419,37 @@ export function WhisperRecorderDownloadLinkView({
               <span>
                 <Trans id="JmZ_-d" />
               </span>
-            </DangerButtonLarge>
-            <button
+            </Button>
+            <Button
               data-element-id="whisper-recorder-cancel-button"
-              className="inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-gray-600 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 disabled:bg-gray-400 gap-2"
+              rounded="md"
+              weight="medium"
+              layout="inlineRow"
+              gap="2"
+              focusRing
+              scale="base"
+              padding="md"
+              border
+              className="border-transparent shadow-sm text-white bg-gray-600 hover:bg-gray-700 focus:ring-gray-500 disabled:bg-gray-400"
               onClick={onCancel}
             >
               <TrashIcon className="w-4 h-4" />
               <span>
                 <Trans id="dEgA5A" />
               </span>
-            </button>
+            </Button>
           </ReactJsxRuntime.Fragment>
         ) : flag2 ? null : (
-          <PrimaryButtonLarge
+          <Button
             data-element-id="whisper-recorder-start-button"
+            variant="primary"
+            rounded="md"
+            weight="medium"
+            layout="inlineRow"
+            gap="2"
+            focusRing
+            scale="base"
+            padding="md"
             onClick={() => {
               setText("");
               setHref(null);
@@ -446,7 +468,7 @@ export function WhisperRecorderDownloadLinkView({
                     id: "w80YWM",
                   })}
             </span>
-          </PrimaryButtonLarge>
+          </Button>
         )}
       </Stack>
       {!flag2 && !flag && (
@@ -455,9 +477,12 @@ export function WhisperRecorderDownloadLinkView({
             id="mp5yqd"
             components={{
               0: (
-                <button
+                <Button
                   data-element-id="whisper-recorder-upload-button"
-                  className="text-blue-500 cursor-pointer hover:underline disabled:no-underline disabled:cursor-default"
+                  variant="link"
+                  cursor="pointer"
+                  disabledCursor
+                  className="disabled:no-underline"
                   onClick={() => inputRef.current?.click()}
                   disabled={flag || flag2}
                 />

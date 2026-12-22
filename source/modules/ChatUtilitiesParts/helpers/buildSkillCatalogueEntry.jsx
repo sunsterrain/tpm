@@ -1,6 +1,6 @@
 export let PLUGIN_TYPE_SKILL = "PLUGIN_TYPE_SKILL";
 let callback2 = (text) =>
-  "string" == typeof text && text.trim() ? text : void 0;
+  typeof text == "string" && text.trim() ? text : undefined;
 export let isSkillPlugin = (value2) =>
   !!value2 && value2.pluginType === PLUGIN_TYPE_SKILL;
 export const buildSkillCatalogueEntry = ({
@@ -29,7 +29,7 @@ export const buildSkillCatalogueEntry = ({
     skill: {
       name,
       description: frontmatter.description,
-      ...("string" == typeof body
+      ...(typeof body == "string"
         ? {
             body,
           }

@@ -9,7 +9,7 @@ export function toPlainChatMessages(items) {
     .map((item) => {
       if (Array.isArray(item.content)) {
         let joined = item.content
-          .filter((item2) => "text" !== item2.type)
+          .filter((item2) => item2.type !== "text")
           .map((item2) => {
             let text = "";
             item2.metadata?.name
@@ -24,7 +24,7 @@ export function toPlainChatMessages(items) {
           ...item,
           content:
             item.content
-              .filter((item2) => "text" === item2.type && item2.text)
+              .filter((item2) => item2.type === "text" && item2.text)
               .map((item2) => item2.text)
               .join("\n") +
             (joined

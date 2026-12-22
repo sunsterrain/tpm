@@ -28,9 +28,9 @@ export const SetFolderOpenStateSetFolderListView = ({
                 found2 = items.find((item) => item.id === toID);
               if (
                 !found ||
-                (!found2 && "ROOT" !== toID) ||
+                (!found2 && toID !== "ROOT") ||
                 !["before", "after", "inside"].includes(position) ||
-                ("ROOT" === toID && "inside" !== position)
+                (toID === "ROOT" && position !== "inside")
               )
                 return items;
               let set = new Set([fromID]),
@@ -45,15 +45,15 @@ export const SetFolderOpenStateSetFolderListView = ({
                 ),
                 index = filtered.findIndex((item) => item.id === toID),
                 length =
-                  "ROOT" === toID
+                  toID === "ROOT"
                     ? filtered.length
-                    : index + Number("before" !== position);
+                    : index + Number(position !== "before");
               filtered.splice(length, 0, {
                 ...found,
                 parentID:
-                  "ROOT" === toID
+                  toID === "ROOT"
                     ? null
-                    : "inside" === position
+                    : position === "inside"
                       ? toID
                       : found2.parentID,
               });
@@ -82,11 +82,11 @@ export const SetFolderOpenStateSetFolderListView = ({
               position: current.position,
             }),
           );
-          "inside" === current.position &&
-            "ROOT" !== current.folderID &&
+          current.position === "inside" &&
+            current.folderID !== "ROOT" &&
             setFolderOpenState((previousFolderOpenState) => ({
               ...previousFolderOpenState,
-              [current.folderID]: !0,
+              [current.folderID]: true,
             }));
           return;
         }
@@ -95,7 +95,7 @@ export const SetFolderOpenStateSetFolderListView = ({
           try {
             await moveChatsToFolder(
               [active.id],
-              "ROOT" === current.folderID ? null : current.folderID,
+              current.folderID === "ROOT" ? null : current.folderID,
             );
           } catch (error) {
             console.error(error);
@@ -138,7 +138,9 @@ export const SetFolderOpenStateSetFolderListView = ({
       onDragCancel={handleDragCancel}
       collisionDetection={folderCollisionDetection}
     >
-      <div className={state ? "pointer-events-none" : void 0}>{children}</div>
+      <div className={state ? "pointer-events-none" : undefined}>
+        {children}
+      </div>
       <DragOverlay
         dropAnimation={null}
         style={{

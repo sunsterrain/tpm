@@ -18,6 +18,7 @@ import { ChatAvatarContainerView } from "./ChatAvatarContainerView.jsx";
 import { MultiResponseGroup } from "./MultiResponseGroup.jsx";
 import { ToolCallDetails } from "./ToolCallDetails.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function CharacterSummary({
   chat,
   overrideUserAvatar,
@@ -33,7 +34,7 @@ export function CharacterSummary({
     [state, setState] = React.useState(() => new Set()),
     character = chat?.character,
     { getModelInfo } = InstalledModelsHook(),
-    found = (chat?.messages || []).find((item) => "system" === item.role),
+    found = (chat?.messages || []).find((item) => item.role === "system"),
     items = React.useMemo(
       () => chat?.linkedPlugins || found?.plugins || [],
       [chat, found],
@@ -43,7 +44,7 @@ export function CharacterSummary({
     value = React.useMemo(
       () =>
         (chat?.messages || []).filter(
-          (item) => "training-message" === item.type,
+          (item) => item.type === "training-message",
         ).length,
       [chat],
     ),
@@ -52,7 +53,7 @@ export function CharacterSummary({
         new Map(
           (chat.messages || [])
             .flatMap((item) =>
-              "tm_multi_responses" === item.type
+              item.type === "tm_multi_responses"
                 ? (item.responses || []).flatMap(
                     (item2) => item2?.messages || [],
                   )
@@ -142,13 +143,7 @@ export function CharacterSummary({
             className="max-w-md"
             mx="auto"
           >
-            <Stack
-              layout="row"
-              align="center"
-              justify="center"
-              gap="4"
-              className="flex-col"
-            >
+            <Stack layout="column" align="center" justify="center" gap="4">
               <ResolvedImageAndCharacterAvatar
                 character={character}
                 size="default"
@@ -188,13 +183,14 @@ export function CharacterSummary({
                 trainingMessagesCount: value,
               }}
             />
-            <button
+            <Button
               data-element-id="simple-chat-show-training-messages-button"
-              className="text-blue-500 hover:underline font-semibold"
+              variant="link"
+              weight="semibold"
               onClick={() => setHideTrainingMessages(false)}
             >
               <Trans id="fNqU0V" />
-            </button>
+            </Button>
           </Stack>
         ) : null}
         <Stack className="chat-messages-container" mx="auto" fullWidth pb="10">
@@ -240,7 +236,7 @@ export function CharacterSummary({
                         )
                       }
                       functionInfo={
-                        message2.function_call || "function" === message2.role
+                        message2.function_call || message2.role === "function"
                           ? items.find(
                               (item) =>
                                 item.id === message2.function_call?.name ||
@@ -262,7 +258,7 @@ export function CharacterSummary({
                   </Stack>
                 );
               };
-              return "tm_multi_responses" === message.type ? (
+              return message.type === "tm_multi_responses" ? (
                 <MultiResponseGroup
                   readOnly={true}
                   showThinkingBlock={showThinkingBlock}

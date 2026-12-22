@@ -728,7 +728,7 @@ import "./ChatPageParts/WorkspaceBar.jsx";
 var jsCookie = (function e(record, record2) {
   function callback10(text, value, value2) {
     if (!(typeof document > "u")) {
-      "number" == typeof (value2 = callback9({}, record2, value2)).expires &&
+      typeof (value2 = callback9({}, record2, value2)).expires == "number" &&
         (value2.expires = new Date(Date.now() + 864e5 * value2.expires));
       value2.expires && (value2.expires = value2.expires.toUTCString());
       text = encodeURIComponent(text)
@@ -738,7 +738,7 @@ var jsCookie = (function e(record, record2) {
       for (var key in value2)
         if (value2[key]) {
           text7 += "; " + key;
-          true !== value2[key] && (text7 += "=" + value2[key].split(";")[0]);
+          value2[key] !== true && (text7 += "=" + value2[key].split(";")[0]);
         }
       return (document.cookie = text + "=" + record.write(value, text) + text7);
     }
@@ -797,7 +797,7 @@ var jsCookie = (function e(record, record2) {
 })(
   {
     read: function (text) {
-      '"' === text[0] && (text = text.slice(1, -1));
+      text[0] === '"' && (text = text.slice(1, -1));
       return text.replace(/(%[\dA-F]{2})+/gi, decodeURIComponent);
     },
     write: function (text) {
@@ -844,7 +844,7 @@ let chatControllers = {
         let value2 = map.get(value);
         if (!value2) continue;
         let callback2Result =
-            "function" == typeof callback2
+            typeof callback2 == "function"
               ? await callback2(value2)
               : callback2,
           options2 = {
@@ -1028,14 +1028,14 @@ import { ChatWorkspace } from "./ChatPageParts/ChatWorkspace.jsx";
 import { PublicChatGate } from "./ChatPageParts/PublicChatGate.jsx";
 import "./components/ui/Stack.jsx";
 import "./components/ui/Text.jsx";
+import "./components/ui/Button.jsx";
 import "./components/common/SpacedRule.jsx";
-import "./components/common/PrimaryButtonLarge.jsx";
 import "./components/common/CapitalizedText.jsx";
-import "./components/Sidebar/SidebarMenuButton.jsx";
 import "./components/ui/TextLink.jsx";
 import "./components/common/SkeletonBar.jsx";
 import "./components/common/SkeletonBarFaint.jsx";
 import "./components/common/SkeletonBarHalf.jsx";
+import "./components/ui/ContainerBox.jsx";
 import "./components/ui/StrokePath.jsx";
 import "./components/ui/SvgIcon.jsx";
 import { items2 } from "./ChatPageParts/data/items2.jsx";

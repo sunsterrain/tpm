@@ -4,9 +4,8 @@ import * as React from "react";
 import { LocalState } from "../LocalState.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
-import { InsetRingSelect } from "../components/common/InsetRingSelect.jsx";
+import { Field } from "../components/ui/Field.jsx";
 import { UnderlineButton } from "../components/common/UnderlineButton.jsx";
-import { RangeInput } from "../components/common/RangeInput.jsx";
 let useBrowserVoice = LocalState("useBrowserVoice"),
   useBrowserVoiceRate = LocalState("useBrowserVoiceRate"),
   useBrowserVoicePitch = LocalState("useBrowserVoicePitch");
@@ -52,9 +51,14 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
           <FieldLabel weight="semibold" fixed>
             <Trans id="cKuv8v" />
           </FieldLabel>
-          <InsetRingSelect
+          <Field
+            as="select"
             data-element-id="settings-browser-speech-voice-select"
             id="model"
+            variant="ringGrayDim"
+            scale="selectCompact"
+            rounded="md"
+            layout="borderless"
             value={speechSettings?.browserVoice ?? browserVoice}
             onChange={(event) =>
               handleChangeSpeechSetting
@@ -71,7 +75,7 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
                 {item.lang})
               </option>
             ))}
-          </InsetRingSelect>
+          </Field>
         </Stack>
         <Stack textSize="xs">
           <Trans id="CvvaRA" />
@@ -101,9 +105,13 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
           </UnderlineButton>
         </FieldLabel>
         <Stack fullWidth>
-          <RangeInput
+          <Field
             data-element-id="settings-browser-speech-rate-input"
             type="range"
+            variant="filled"
+            scale="slider"
+            rounded="lg"
+            className="transparent cursor-pointer appearance-none"
             min={0}
             max={2}
             step={0.1}
@@ -154,9 +162,13 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
           </UnderlineButton>
         </FieldLabel>
         <Stack fullWidth>
-          <RangeInput
+          <Field
             data-element-id="settings-browser-speech-pitch-input"
             type="range"
+            variant="filled"
+            scale="slider"
+            rounded="lg"
+            className="transparent cursor-pointer appearance-none"
             min={0}
             max={2}
             step={0.1}

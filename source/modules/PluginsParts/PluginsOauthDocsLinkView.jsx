@@ -33,10 +33,10 @@ export function PluginsOauthDocsLinkView({
     [value4, setValue4] = React.useState(oauthConfig?.authorizationURL || ""),
     [value5, setValue5] = React.useState(oauthConfig?.accessType || "offline"),
     [value6, setValue6] = React.useState(oauthConfig?.prompt || ""),
-    matches = null === state,
+    matches = state === null,
     isDisabled = !matches,
     value7 = React.useMemo(() => {
-      null !== state &&
+      state !== null &&
         sharedOAuthConnections?.find(
           (sharedOAuthConnection) => sharedOAuthConnection.id === state,
         );
@@ -55,7 +55,7 @@ export function PluginsOauthDocsLinkView({
     }
   }, [value7, oauthConfig]);
   return (
-    <div className={JoinClassNames(CARD_BORDER_CLASS, "p-4 space-y-4")}>
+    <Stack space="4" padding="4" className={JoinClassNames(CARD_BORDER_CLASS)}>
       {sharedOAuthConnections?.length > 0 ? (
         <div className={WARNING_NOTICE_CLASS}>
           <Trans
@@ -119,9 +119,9 @@ export function PluginsOauthDocsLinkView({
             <span className={FIELD_LABEL_CLASS}>
               <Trans id="WyzrCD" />
             </span>
-            <span className={JoinClassNames(MUTED_TEXT_CLASS, "block mt-1")}>
+            <Text block mt="1" className={JoinClassNames(MUTED_TEXT_CLASS)}>
               <Trans id="vTNv5F" />
-            </span>
+            </Text>
           </Text>
           <StyledTextInput
             data-element-id="plugins-oauth-authorization-url-input"
@@ -136,9 +136,9 @@ export function PluginsOauthDocsLinkView({
             <span className={FIELD_LABEL_CLASS}>
               <Trans id="vWNv6D" />
             </span>
-            <span className={JoinClassNames(MUTED_TEXT_CLASS, "block mt-1")}>
+            <Text block mt="1" className={JoinClassNames(MUTED_TEXT_CLASS)}>
               <Trans id="GSIi_s" />
-            </span>
+            </Text>
             {isAdmin ? (
               <Text
                 block
@@ -175,9 +175,9 @@ export function PluginsOauthDocsLinkView({
             <span className={FIELD_LABEL_CLASS}>
               <Trans id="IbYr_u" />
             </span>
-            <span className={JoinClassNames(MUTED_TEXT_CLASS, "block mt-1")}>
+            <Text block mt="1" className={JoinClassNames(MUTED_TEXT_CLASS)}>
               <Trans id="O6y01T" />
-            </span>
+            </Text>
           </Text>
           <PrefixedSelect
             data-element-id="plugins-oauth-content-type-select"
@@ -195,9 +195,9 @@ export function PluginsOauthDocsLinkView({
             <span className={FIELD_LABEL_CLASS}>
               <Trans id="N_rFzD" />
             </span>
-            <span className={JoinClassNames(MUTED_TEXT_CLASS, "block mt-1")}>
+            <Text block mt="1" className={JoinClassNames(MUTED_TEXT_CLASS)}>
               <Trans id="86dQmw" />
-            </span>
+            </Text>
           </Text>
           <StyledTextInput
             data-element-id="plugins-oauth-scope-input"
@@ -212,9 +212,9 @@ export function PluginsOauthDocsLinkView({
             <span className={FIELD_LABEL_CLASS}>
               <Trans id="eF9mAH" />
             </span>
-            <span className={JoinClassNames(MUTED_TEXT_CLASS, "block mt-1")}>
+            <Text block mt="1" className={JoinClassNames(MUTED_TEXT_CLASS)}>
               <Trans id="hFoJs-" />
-            </span>
+            </Text>
           </Text>
           <StyledTextInput
             data-element-id="plugins-oauth-access-type-input"
@@ -229,9 +229,9 @@ export function PluginsOauthDocsLinkView({
             <span className={FIELD_LABEL_CLASS}>
               <Trans id="W9uQXX" />
             </span>
-            <span className={JoinClassNames(MUTED_TEXT_CLASS, "block mt-1")}>
+            <Text block mt="1" className={JoinClassNames(MUTED_TEXT_CLASS)}>
               <Trans id="0xdQjs" />
-            </span>
+            </Text>
           </Text>
           <StyledTextInput
             data-element-id="plugins-oauth-prompt-input"
@@ -296,6 +296,6 @@ export function PluginsOauthDocsLinkView({
           </ThemedButton>
         </Stack>
       ) : null}
-    </div>
+    </Stack>
   );
 }

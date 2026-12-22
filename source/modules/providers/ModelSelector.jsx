@@ -77,7 +77,7 @@ function ModelSelector({
         }
       }}
       onClose={() => setText("")}
-      disabled={disabled || 0 === allModels.length}
+      disabled={disabled || allModels.length === 0}
     >
       <Stack
         data-element-id="model-select"
@@ -98,7 +98,7 @@ function ModelSelector({
         </div>
         <ComboboxButton
           data-element-id="model-select-button"
-          disabled={disabled || 0 === allModels.length}
+          disabled={disabled || allModels.length === 0}
           className="absolute end-2 top-1/2 transform -translate-y-1/2 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500"
         >
           <Text srOnly>
@@ -108,11 +108,11 @@ function ModelSelector({
         </ComboboxButton>
         <ComboboxInput
           data-element-id="model-search-input"
-          disabled={disabled || 0 === allModels.length}
+          disabled={disabled || allModels.length === 0}
           displayValue={(value) => value?.title || ""}
           onChange={(event) => setText(event.target.value)}
           placeholder={_(
-            0 === allModels.length
+            allModels.length === 0
               ? {
                   id: "aKhyhj",
                 }
@@ -122,7 +122,7 @@ function ModelSelector({
           )}
           className={callback(
             "w-full flex-grow disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 border-none focus:ring-2 focus:ring-blue-600 bg-slate-100 dark:bg-white/15 rounded-xl ps-[45px] pe-8 text-slate-900 dark:text-white dark:placeholder:text-slate-400 placeholder:text-slate-600 font-normal leading-normal",
-            "small" === size ? "text-base sm:text-sm py-3" : "text-base py-2.5",
+            size === "small" ? "text-base sm:text-sm py-3" : "text-base py-2.5",
             inputClassName,
           )}
         />
@@ -165,7 +165,7 @@ function ModelSelector({
                     <span
                       className={callback(
                         selected ? "font-semibold" : "font-normal",
-                        "small" === size ? "text-base sm:text-sm" : "text-base",
+                        size === "small" ? "text-base sm:text-sm" : "text-base",
                         "block truncate antialiased text-slate-900 dark:text-white",
                       )}
                     >
@@ -181,7 +181,7 @@ function ModelSelector({
               )}
             </ComboboxOption>
           ))}
-          {0 === items.length && "" !== text && (
+          {items.length === 0 && text !== "" && (
             <Stack
               textAlign="center"
               antialiased

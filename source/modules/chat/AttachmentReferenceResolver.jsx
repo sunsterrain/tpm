@@ -9,11 +9,11 @@ let callback = () =>
       "g",
     ),
   extractAttachmentRefIds = (text) =>
-    "string" == typeof text
+    typeof text == "string"
       ? [...new Set([...text.matchAll(callback())].map((item) => item[1]))]
       : [];
 const replaceAttachmentReferences = ({ html, urls }) =>
-  "string" == typeof html
+  typeof html == "string"
     ? html.replace(callback(), (value, value2) => urls?.[value2] || value)
     : html;
 let ATTACHMENT_REF_TYPE = "tm_attachment_ref",
@@ -25,7 +25,7 @@ let ATTACHMENT_REF_TYPE = "tm_attachment_ref",
               if (part?.type !== ATTACHMENT_REF_TYPE) return part;
               let attachments2Entry = attachments2?.[part.id];
               return attachments2Entry
-                ? "boolean" == typeof part.includeFullText
+                ? typeof part.includeFullText == "boolean"
                   ? {
                       ...attachments2Entry,
                       includeFullText: part.includeFullText,

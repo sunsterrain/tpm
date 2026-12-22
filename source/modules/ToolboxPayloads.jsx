@@ -66,7 +66,7 @@ let options = {
       })),
 };
 async function callback(value = []) {
-  if (!Array.isArray(value) || value.some((item) => "string" != typeof item))
+  if (!Array.isArray(value) || value.some((item) => typeof item != "string"))
     throw Error("libraries must be an array of library names.");
   let filtered = value.filter(
     (item) => !TOOLBOX_BUILTIN_LIBRARIES.includes(item),

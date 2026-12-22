@@ -6,6 +6,7 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 export function ResponseStatsDialog({
   open,
   setOpen,
@@ -16,10 +17,10 @@ export function ResponseStatsDialog({
   let tokenUsage = response?.tokenUsage || {},
     messages = response?.messages || [],
     createdAt =
-      messages.filter((message) => "user" === message.role)[0]?.createdAt ||
+      messages.filter((message) => message.role === "user")[0]?.createdAt ||
       messages[0]?.createdAt,
     value = messages
-      .filter((message) => "assistant" === message.role)
+      .filter((message) => message.role === "assistant")
       .slice(-1)[0],
     createdAt2 = value?.createdAt || messages[messages.length - 1]?.createdAt,
     title = response?.combined
@@ -37,13 +38,7 @@ export function ResponseStatsDialog({
     >
       <Stack space="4">
         <h1 className="text-xl font-bold">{title}</h1>
-        <Stack
-          layout="row"
-          align="start"
-          justify="center"
-          gap="8"
-          className="flex-col"
-        >
+        <Stack layout="column" align="start" justify="center" gap="8">
           <Stack layout="column" gap="2">
             {createdAt ? (
               <Stack
@@ -80,32 +75,26 @@ export function ResponseStatsDialog({
             <Text as="h2" className="tracking-tight" weight="medium">
               <Trans id="2NbyY_" />
             </Text>
-            <Stack layout="grid" columns="2" columnsMd="3" gap="2">
-              <Stack
-                gap="2"
-                padding="4"
-                className="bg-slate-50 dark:bg-white/10"
-                layout="column"
-                rounded="xl"
-              >
+            <ResponsiveGrid
+              columns={{
+                base: 2,
+                md: 3,
+              }}
+              gap={2}
+            >
+              <Stack surface="panel" layout="column" gap="2">
                 <Text as="p" scale="sm" tone="soft" layout="row" gap="1">
                   <Trans id="X4STYl" />
                 </Text>
                 <Text as="p" tone="strong" weight="semibold" scale="base">
                   {
                     messages.filter(
-                      (message) => message && "system" !== message.role,
+                      (message) => message && message.role !== "system",
                     ).length
                   }
                 </Text>
               </Stack>
-              <Stack
-                gap="2"
-                padding="4"
-                className="bg-slate-50 dark:bg-white/10"
-                layout="column"
-                rounded="xl"
-              >
+              <Stack surface="panel" layout="column" gap="2">
                 <Text as="p" scale="sm" tone="soft" layout="row" gap="1">
                   <Trans id="vXYLWC" />
                 </Text>
@@ -116,13 +105,7 @@ export function ResponseStatsDialog({
                   </Text>
                 </Text>
               </Stack>
-              <Stack
-                gap="2"
-                padding="4"
-                className="bg-slate-50 dark:bg-white/10"
-                layout="column"
-                rounded="xl"
-              >
+              <Stack surface="panel" layout="column" gap="2">
                 <Text as="p" scale="sm" tone="soft" layout="row" gap="1">
                   <Trans id="22YcmH" />
                 </Text>
@@ -131,13 +114,7 @@ export function ResponseStatsDialog({
                 </Text>
               </Stack>
               {tokenUsage.totalReasoningTokens ? (
-                <Stack
-                  gap="2"
-                  padding="4"
-                  className="bg-slate-50 dark:bg-white/10"
-                  layout="column"
-                  rounded="xl"
-                >
+                <Stack surface="panel" layout="column" gap="2">
                   <Text as="p" scale="sm" tone="soft" layout="row" gap="1">
                     <Trans id="uv692r" />
                   </Text>
@@ -146,13 +123,7 @@ export function ResponseStatsDialog({
                   </Text>
                 </Stack>
               ) : null}
-              <Stack
-                gap="2"
-                padding="4"
-                className="bg-slate-50 dark:bg-white/10"
-                layout="column"
-                rounded="xl"
-              >
+              <Stack surface="panel" layout="column" gap="2">
                 <Text as="p" scale="sm" tone="soft" layout="row" gap="1">
                   <Trans id="ytTeWV" />
                 </Text>
@@ -161,13 +132,7 @@ export function ResponseStatsDialog({
                 </Text>
               </Stack>
               {showCostEstimation && tokenUsage.totalCostUSD > 0 ? (
-                <Stack
-                  gap="2"
-                  padding="4"
-                  className="bg-slate-50 dark:bg-white/10"
-                  layout="column"
-                  rounded="xl"
-                >
+                <Stack surface="panel" layout="column" gap="2">
                   <Text as="p" scale="sm" tone="soft" layout="row" gap="1">
                     <Trans id="OPndva" />
                   </Text>
@@ -189,7 +154,7 @@ export function ResponseStatsDialog({
                   </Stack>
                 </Stack>
               ) : null}
-            </Stack>
+            </ResponsiveGrid>
           </Stack>
         </Stack>
       </Stack>

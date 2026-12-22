@@ -41,7 +41,7 @@ export function runAgentEditorComponent({ setState12, state12 }) {
             };
           });
         }}
-        locked={true === props.disabled}
+        locked={props.disabled === true}
         key={props.uuid || props.id}
       />
     );

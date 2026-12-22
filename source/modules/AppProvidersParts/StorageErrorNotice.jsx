@@ -59,13 +59,12 @@ export function createStorageErrorNotice() {
       return this.state.hasError ? (
         this.state.storageQuotaExceeded ? (
           <Stack
-            padding="4"
-            className="min-h-screen max-w-4xl"
-            mx="auto"
-            layout="row"
+            layout="column"
             align="center"
-            extraClassName="flex-col"
             gap="4"
+            padding="4"
+            mx="auto"
+            className="min-h-screen max-w-4xl"
           >
             <div className="text-5xl">📦</div>
             <Stack
@@ -115,12 +114,11 @@ export function createStorageErrorNotice() {
           </Stack>
         ) : (
           <Stack
-            padding="4"
-            className="min-h-screen"
-            layout="row"
+            layout="column"
             align="center"
             justify="center"
-            extraClassName="flex-col"
+            padding="4"
+            className="min-h-screen"
           >
             <div className="text-7xl">💥</div>
             <div className="text-red-500 font-semibold ">

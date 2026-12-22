@@ -13,14 +13,7 @@ export function SettingsMcpSetupButtonView({ onPluginShortcutClick }) {
   let { savedMCPConnectorDetails } = useMcpConnector(),
     [isOpen, setIsOpen] = React.useState(false);
   return (
-    <Stack
-      fullHeight
-      layout="row"
-      align="start"
-      justify="start"
-      className="flex-col"
-      gap="4"
-    >
+    <Stack layout="column" align="start" justify="start" gap="4" fullHeight>
       <GraySmallNote>
         <Trans id="cBimSo" />
       </GraySmallNote>

@@ -6,6 +6,7 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function SyncErrorDialogView({ onOpenSync }) {
   let { i18n, _: _ } = useLingui(),
     [isOpen, setIsOpen] = React.useState(false),
@@ -62,7 +63,7 @@ export function SyncErrorDialogView({ onOpenSync }) {
         />
       </Stack>
       <Stack layout="row" align="center" justify="center" gap="2" mt="4">
-        <button
+        <Button
           data-element-id="sync-error-open-sync-button"
           onClick={() => {
             handleClick();
@@ -70,21 +71,29 @@ export function SyncErrorDialogView({ onOpenSync }) {
               onOpenSync();
             }, 300);
           }}
-          className="inline-flex items-center px-3 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
+          variant="primary"
+          rounded="md"
+          weight="medium"
+          layout="inlineRow"
+          gap="2"
+          focusRing
+          scale="sm"
+          padding="cozy"
         >
           <span>
             <Trans id="0Zv01M" />
           </span>
-        </button>
-        <button
+        </Button>
+        <Button
           data-element-id="sync-error-dismiss-button"
           onClick={handleClick}
-          className="px-3 py-2 text-blue-500 hover:underline"
+          variant="link"
+          padding="cozy"
         >
           <span>
             <Trans id="y_AqEB" />
           </span>
-        </button>
+        </Button>
       </Stack>
     </AppDialog>
   );

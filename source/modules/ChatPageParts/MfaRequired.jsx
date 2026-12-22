@@ -24,6 +24,7 @@ import {
 import { useLingui, Trans } from "@lingui/react";
 import { DialogTitle } from "@headlessui/react";
 import * as React from "react";
+import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 export function MfaRequired({
   requirement,
@@ -112,7 +113,7 @@ export function MfaRequired({
         setFlag(false);
         return;
       }
-      if ("number" == typeof json.recoveryCodesRemaining) {
+      if (typeof json.recoveryCodesRemaining == "number") {
         setFlag(false);
         setState2(json.recoveryCodesRemaining);
         setState("codesLeft");
@@ -162,7 +163,7 @@ export function MfaRequired({
         setOpen={() => {}}
         showCloseButton={false}
       >
-        {"intro" === state ? (
+        {state === "intro" ? (
           <div data-element-id="mfa-required-intro-panel">
             <ShieldIcon
               aria-hidden="true"
@@ -174,7 +175,7 @@ export function MfaRequired({
             >
               {value5}
             </DialogTitle>
-            <p className={joinClassNames(MUTED_TEXT_CLASS, "mt-1")}>
+            <Text as="p" mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
               {isMissing3 ? (
                 <Trans
                   id="uiB1qy"
@@ -190,7 +191,7 @@ export function MfaRequired({
                   }}
                 />
               )}
-            </p>
+            </Text>
             <ThemedButton
               data-element-id="mfa-required-set-up-button"
               className="mt-5 w-full"
@@ -204,7 +205,7 @@ export function MfaRequired({
             </Stack>
           </div>
         ) : null}
-        {"choose" === state ? (
+        {state === "choose" ? (
           <MfaMethodChooser
             inDialog={true}
             passkeyDomain={state3?.passkeys?.domainHere}
@@ -213,11 +214,11 @@ export function MfaRequired({
             })}
             onCancel={() => setState("intro")}
             onChoose={(event) =>
-              setState("passkey" === event ? "firstPasskey" : "setup")
+              setState(event === "passkey" ? "firstPasskey" : "setup")
             }
           />
         ) : null}
-        {"setup" === state ? (
+        {state === "setup" ? (
           <MfaRecoveryCodesSetupPanel
             inDialog={true}
             onCancel={() => setState("intro")}
@@ -229,7 +230,7 @@ export function MfaRequired({
             }
           />
         ) : null}
-        {"firstPasskey" === state ? (
+        {state === "firstPasskey" ? (
           <MfaProofForm
             inDialog={true}
             isFirstFactor={true}
@@ -244,7 +245,7 @@ export function MfaRequired({
             }
           />
         ) : null}
-        {"codes" === state && codes ? (
+        {state === "codes" && codes ? (
           <MfaRecoveryCodesPanel
             inDialog={true}
             codes={codes}
@@ -252,7 +253,7 @@ export function MfaRequired({
             onDone={callback3}
           />
         ) : null}
-        {"verify" === state ? (
+        {state === "verify" ? (
           <div data-element-id="mfa-required-verify-panel">
             <ShieldIcon
               aria-hidden="true"
@@ -264,17 +265,22 @@ export function MfaRequired({
             >
               {value5}
             </DialogTitle>
-            <p className={joinClassNames(MUTED_TEXT_CLASS, "mt-1 mb-4")}>
+            <Text
+              as="p"
+              mb="4"
+              mt="1"
+              className={joinClassNames(MUTED_TEXT_CLASS)}
+            >
               {isMissing4 ? (
-                "passkey" === value4 ? (
+                value4 === "passkey" ? (
                   <Trans id="hxKpuw" />
-                ) : "recovery_code" === value4 ? (
+                ) : value4 === "recovery_code" ? (
                   <Trans id="Cdqn2p" />
                 ) : (
                   <Trans id="rgS32K" />
                 )
               ) : null}
-            </p>
+            </Text>
             {isMissing4 ? (
               <MfaProofCancelButtonView
                 data-element-id="mfa-required-verify-form"
@@ -305,9 +311,11 @@ export function MfaRequired({
               </Stack>
             )}
             {isMissing2 ? (
-              <p
+              <Text
+                as="p"
                 data-element-id="mfa-required-passkey-elsewhere-note"
-                className={joinClassNames(MUTED_TEXT_CLASS, "mt-4")}
+                mt="4"
+                className={joinClassNames(MUTED_TEXT_CLASS)}
               >
                 {flag3 ? (
                   <Trans
@@ -324,9 +332,9 @@ export function MfaRequired({
                     }}
                   />
                 )}
-              </p>
+              </Text>
             ) : null}
-            {isMissing4 && "recovery_code" === value4 ? (
+            {isMissing4 && value4 === "recovery_code" ? (
               <p
                 className={joinClassNames(
                   MUTED_TEXT_CLASS,
@@ -346,15 +354,15 @@ export function MfaRequired({
             </Stack>
           </div>
         ) : null}
-        {"codesLeft" === state ? (
+        {state === "codesLeft" ? (
           <div data-element-id="mfa-required-codes-left-panel">
             <DialogTitle
               as="h2"
               className="text-xl font-semibold text-slate-900 dark:text-white"
             >
-              {0 === state2 ? (
+              {state2 === 0 ? (
                 <Trans id="DKqNKj" />
-              ) : 1 === state2 ? (
+              ) : state2 === 1 ? (
                 <Trans id="B39-9u" />
               ) : (
                 <Trans
@@ -366,9 +374,9 @@ export function MfaRequired({
               )}
             </DialogTitle>
             {state2 <= LOW_RECOVERY_CODES_THRESHOLD ? (
-              <p className={joinClassNames(MUTED_TEXT_CLASS, "mt-1")}>
+              <Text as="p" mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
                 <Trans id="OFrY7i" />
-              </p>
+              </Text>
             ) : null}
             <ThemedButton
               data-element-id="mfa-required-continue-button"

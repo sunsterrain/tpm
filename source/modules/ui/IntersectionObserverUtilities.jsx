@@ -2,7 +2,7 @@ import * as React from "react";
 var defineProperty = Object.defineProperty,
   callback = (value, value2, value3) => {
     let text;
-    return (text = "symbol" != typeof value2 ? value2 + "" : value2) in value
+    return (text = typeof value2 != "symbol" ? value2 + "" : value2) in value
       ? defineProperty(value, text, {
           enumerable: true,
           configurable: true,
@@ -14,15 +14,18 @@ var defineProperty = Object.defineProperty,
   map = new Map(),
   weakMap = new WeakMap(),
   number = 0,
-  value4 = void 0;
+  value4 = undefined;
 function callback2(value, callback3, value2 = {}, fallbackInView = value4) {
-  if (void 0 === window.IntersectionObserver && void 0 !== fallbackInView) {
+  if (
+    window.IntersectionObserver === undefined &&
+    fallbackInView !== undefined
+  ) {
     let rect = value.getBoundingClientRect();
     callback3(fallbackInView, {
       isIntersecting: fallbackInView,
       target: value,
       intersectionRatio:
-        "number" == typeof value2.threshold ? value2.threshold : 0,
+        typeof value2.threshold == "number" ? value2.threshold : 0,
       time: 0,
       boundingClientRect: rect,
       intersectionRect: rect,
@@ -37,10 +40,10 @@ function callback2(value, callback3, value2 = {}, fallbackInView = value4) {
     } = (function (record) {
       let value3 = Object.keys(record)
           .sort()
-          .filter((item) => void 0 !== record[item])
+          .filter((item) => record[item] !== undefined)
           .map((item) => {
             var root;
-            return `${item}_${"root" === item ? (!(root = record.root) ? "0" : (weakMap.has(root) || ((number += 1), weakMap.set(root, number.toString())), weakMap.get(root))) : record[item]}`;
+            return `${item}_${item === "root" ? (!(root = record.root) ? "0" : (weakMap.has(root) || ((number += 1), weakMap.set(root, number.toString())), weakMap.get(root))) : record[item]}`;
           })
           .toString(),
         value5 = map.get(value3);
@@ -54,9 +57,9 @@ function callback2(value, callback3, value2 = {}, fallbackInView = value4) {
                 item.isIntersecting &&
                 items.some((item2) => item.intersectionRatio >= item2);
               record.trackVisibility &&
-                void 0 === item.isVisible &&
+                item.isVisible === undefined &&
                 (item.isVisible = isIntersecting);
-              null == (items3 = map2.get(item.target)) ||
+              (items3 = map2.get(item.target)) == null ||
                 items3.forEach((item2) => {
                   item2(isIntersecting, item);
                 });
@@ -82,11 +85,11 @@ function callback2(value, callback3, value2 = {}, fallbackInView = value4) {
   observer.observe(value);
   return function () {
     items4.splice(items4.indexOf(callback3), 1);
-    if (0 === items4.length) {
+    if (items4.length === 0) {
       elements.delete(value);
       observer.unobserve(value);
     }
-    if (0 === elements.size) {
+    if (elements.size === 0) {
       observer.disconnect();
       map.delete(id);
     }
@@ -105,7 +108,7 @@ var InView = class extends React.Component {
           this.props.skip ||
           this.setState({
             inView: !!this.props.initialInView,
-            entry: void 0,
+            entry: undefined,
           });
       }
       this.node = value2 || null;
@@ -113,7 +116,7 @@ var InView = class extends React.Component {
     });
     callback(this, "handleChange", (value2, value3) => {
       value2 && this.props.triggerOnce && this.unobserve();
-      "function" == typeof this.props.children &&
+      typeof this.props.children == "function" &&
         this.setState({
           inView: value2,
           entry: value3,
@@ -122,7 +125,7 @@ var InView = class extends React.Component {
     });
     this.state = {
       inView: !!value.initialInView,
-      entry: void 0,
+      entry: undefined,
     };
   }
   componentDidMount() {
@@ -176,7 +179,7 @@ var InView = class extends React.Component {
   }
   render() {
     let { children } = this.props;
-    if ("function" == typeof children) {
+    if (typeof children == "function") {
       let { inView, entry } = this.state;
       return children({
         inView,
@@ -225,7 +228,7 @@ function useInView({
     ref = React.useRef(onChange),
     [record, setRecord] = React.useState({
       inView: !!initialInView,
-      entry: void 0,
+      entry: undefined,
     });
   ref.current = onChange;
   React.useEffect(() => {
@@ -241,7 +244,7 @@ function useInView({
           ref.current && ref.current(value, value2);
           if (value2.isIntersecting && triggerOnce && callback3) {
             callback3();
-            callback3 = void 0;
+            callback3 = undefined;
           }
         },
         {
@@ -268,13 +271,13 @@ function useInView({
     fallbackInView,
     delay,
   ]);
-  let target = null == (entry = record.entry) ? void 0 : entry.target,
-    ref2 = React.useRef(void 0);
+  let target = (entry = record.entry) == null ? undefined : entry.target,
+    ref2 = React.useRef(undefined);
   if (!(state || !target || triggerOnce || skip || ref2.current === target)) {
     ref2.current = target;
     setRecord({
       inView: !!initialInView,
-      entry: void 0,
+      entry: undefined,
     });
   }
   let items = [setState, record.inView, record.entry];

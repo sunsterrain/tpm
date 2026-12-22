@@ -34,7 +34,7 @@ export function ApiKeysEncryptCheckboxView({
       return settingDefinitions.length
         ? settingDefinitions
             .filter(
-              (settingDefinition) => "password" === settingDefinition.type,
+              (settingDefinition) => settingDefinition.type === "password",
             )
             .map((item) => ({
               providerID: provider.id,
@@ -59,10 +59,10 @@ export function ApiKeysEncryptCheckboxView({
     value = React.useId(),
     [isChecked, setIsChecked] = React.useState(() => {
       let value2 = filtered.some(
-          (item) => "string" == typeof item && item.startsWith("encrypted-"),
+          (item) => typeof item == "string" && item.startsWith("encrypted-"),
         ),
         value3 = items2.some(
-          (item) => "string" == typeof item && item.startsWith("encrypted-"),
+          (item) => typeof item == "string" && item.startsWith("encrypted-"),
         );
       return value2 || value3;
     }),
@@ -82,7 +82,7 @@ export function ApiKeysEncryptCheckboxView({
         items3
           .filter(
             (item) =>
-              item && "string" == typeof item && item.startsWith("encrypted-"),
+              item && typeof item == "string" && item.startsWith("encrypted-"),
           )
           .some(
             (item) =>
@@ -160,7 +160,7 @@ export function ApiKeysEncryptCheckboxView({
     ).length,
     matches2 =
       [...mapped, ...mapped2].filter((item) => item.isEncrypted).length > 0,
-    matches3 = matches && 0 === length,
+    matches3 = matches && length === 0,
     matches4 = matches && length > 0;
   return (React.useEffect(() => {
     matches2 && setIsChecked(true);
@@ -211,9 +211,9 @@ export function ApiKeysEncryptCheckboxView({
               <label className={FIELD_LABEL_CLASS} htmlFor={value}>
                 <Trans id="f7sXvi" />
               </label>
-              <div className={joinClassNames(MUTED_TEXT_CLASS, "mt-1")}>
+              <Stack mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
                 <Trans id="OnFMha" />
-              </div>
+              </Stack>
             </div>
             <StyledTextInput
               data-element-id="api-keys-encrypt-password-input"
@@ -226,7 +226,7 @@ export function ApiKeysEncryptCheckboxView({
               autoComplete="off"
               onChange={(event) => setValue4(event.target.value)}
               onKeyDown={(event) => {
-                if ("Enter" === event.key) {
+                if (event.key === "Enter") {
                   event.preventDefault();
                   handleClick();
                 }

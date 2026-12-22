@@ -4,7 +4,7 @@ import {
   redactBodyObject,
 } from "../ModelResponse.jsx";
 export const redactRequestBody = (object) => {
-  if (null == object) return object;
+  if (object == null) return object;
   if ("u" > typeof URLSearchParams && object instanceof URLSearchParams) {
     let uRLSearchParams = new URLSearchParams(object);
     for (let item of SENSITIVE_BODY_KEYS)
@@ -12,22 +12,22 @@ export const redactRequestBody = (object) => {
         uRLSearchParams.set(item, REDACTED_PLACEHOLDER);
     return uRLSearchParams.toString();
   }
-  if ("object" == typeof object) return redactBodyObject(object);
-  if ("string" == typeof object)
+  if (typeof object == "object") return redactBodyObject(object);
+  if (typeof object == "string")
     try {
       let parsed = JSON.parse(object);
-      if (parsed && "object" == typeof parsed && !Array.isArray(parsed))
+      if (parsed && typeof parsed == "object" && !Array.isArray(parsed))
         return JSON.stringify(redactBodyObject(parsed));
     } catch {
       try {
         let uRLSearchParams = new URLSearchParams(object),
-          isMissing = !1;
+          flag = false;
         for (let item of SENSITIVE_BODY_KEYS)
           if (uRLSearchParams.has(item)) {
             uRLSearchParams.set(item, REDACTED_PLACEHOLDER);
-            isMissing = !0;
+            flag = true;
           }
-        if (isMissing) return uRLSearchParams.toString();
+        if (flag) return uRLSearchParams.toString();
       } catch {}
     }
   return object;

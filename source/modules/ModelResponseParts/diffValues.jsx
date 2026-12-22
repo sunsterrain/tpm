@@ -2,22 +2,22 @@ import { normalizeJSONValue } from "../ModelResponse.jsx";
 export function diffValues({ previous, next, path = [], operations = [] }) {
   if (previous === next) return operations;
   if (
-    "string" == typeof previous &&
-    "string" == typeof next &&
+    typeof previous == "string" &&
+    typeof next == "string" &&
     next.startsWith(previous)
   ) {
     operations.push(["a", path, next.slice(previous.length)]);
     return operations;
   }
   if (
-    null === previous ||
-    null === next ||
-    "object" != typeof previous ||
-    "object" != typeof next ||
+    previous === null ||
+    next === null ||
+    typeof previous != "object" ||
+    typeof next != "object" ||
     Array.isArray(previous) !== Array.isArray(next)
   ) {
     let value =
-      null !== next && "object" == typeof next
+      next !== null && typeof next == "object"
         ? JSON.parse(JSON.stringify(next))
         : next;
     operations.push(["s", path, value]);
@@ -35,13 +35,13 @@ export function diffValues({ previous, next, path = [], operations = [] }) {
     set = new Set();
   for (let item of items) {
     let jSONValue = normalizeJSONValue(next[item], item);
-    if (void 0 === jSONValue) {
+    if (jSONValue === undefined) {
       if (!value2) continue;
       jSONValue = null;
     }
     set.add(item);
     diffValues({
-      previous: Object.hasOwn(previous, item) ? previous[item] : void 0,
+      previous: Object.hasOwn(previous, item) ? previous[item] : undefined,
       next: jSONValue,
       path: [...path, item],
       operations,

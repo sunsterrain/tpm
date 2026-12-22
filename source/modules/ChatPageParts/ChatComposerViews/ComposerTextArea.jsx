@@ -83,8 +83,9 @@ export function ComposerTextArea({
   r5: value3,
 }) {
   return (
-    <div
-      className={joinClassNames4("w-full", inert ? "opacity-50 grayscale" : "")}
+    <Stack
+      fullWidth
+      className={joinClassNames4(inert ? "opacity-50 grayscale" : "")}
       inert={inert}
     >
       {character ? (
@@ -129,12 +130,11 @@ export function ComposerTextArea({
         </div>
       ) : null}
       <div>
-        <div
+        <Stack
           data-element-id="chat-input-textbox-container"
-          className={joinClassNames4(
-            edittingIndex > -1 ? "editing" : "",
-            "relative w-full",
-          )}
+          fullWidth
+          position="relative"
+          className={joinClassNames4(edittingIndex > -1 ? "editing" : "")}
         >
           {-1 === edittingIndex && sY2 ? (
             <div
@@ -194,7 +194,7 @@ export function ComposerTextArea({
                   "toggle-thinking": {
                     enabled: nZ2?.enabled || false,
                     setEnabled: function (value4) {
-                      let found = lx2?.find((item) => "none" !== item);
+                      let found = lx2?.find((item) => item !== "none");
                       lg2(
                         value4 && found
                           ? {
@@ -284,7 +284,7 @@ export function ComposerTextArea({
                   parseFloat(style.borderTopWidth) +
                   parseFloat(style.borderBottomWidth),
                 amount3 =
-                  "border-box" === style.boxSizing
+                  style.boxSizing === "border-box"
                     ? event - amount - amount2
                     : event;
               aK2((rowHeight > 0 ? amount3 / rowHeight : 0) >= 2.5);
@@ -299,7 +299,7 @@ export function ComposerTextArea({
             onPaste={async (event) => {
               if (
                 Array.from(event.clipboardData.items).find(
-                  (item) => "text/plain" === item.type,
+                  (item) => item.type === "text/plain",
                 )
               ) {
                 let list = event.clipboardData.getData("text/plain");
@@ -362,9 +362,9 @@ export function ComposerTextArea({
               }
             }}
             onKeyDown={(event) => {
-              if (!event.isComposing && 229 !== event.keyCode) {
+              if (!event.isComposing && event.keyCode !== 229) {
                 if (
-                  "Enter" === event.key &&
+                  event.key === "Enter" &&
                   (event.metaKey || event.ctrlKey) &&
                   !event.shiftKey
                 ) {
@@ -372,58 +372,58 @@ export function ComposerTextArea({
                   callback();
                   return;
                 }
-                if ("Enter" === event.key && event.altKey && edittingIndex > -1)
+                if (event.key === "Enter" && event.altKey && edittingIndex > -1)
                   return void callback2({
                     edittingIndex,
                     content,
                     attachmentFiles: a_2,
                     regenerate: false,
                   });
-                if ("Enter" === event.key && enterToSend && !event.shiftKey) {
+                if (event.key === "Enter" && enterToSend && !event.shiftKey) {
                   event.preventDefault();
                   callback();
                   return;
                 }
-                if ("ArrowUp" === event.key && !dF2 && !loading) {
+                if (event.key === "ArrowUp" && !dF2 && !loading) {
                   event.preventDefault();
                   op2(
                     messages.findLastIndex(
-                      (message) => "user" === message.role,
+                      (message) => message.role === "user",
                     ),
                   );
                   return;
                 }
-                if ("Escape" === event.key && edittingIndex > -1) {
+                if (event.key === "Escape" && edittingIndex > -1) {
                   event.preventDefault();
                   on2();
                   return;
                 }
-                if ("Escape" === event.key && character) {
+                if (event.key === "Escape" && character) {
                   event.preventDefault();
                   setCharacter(null);
                   return;
                 }
-                if ("Escape" === event.key && fallbackCharacter && value2) {
+                if (event.key === "Escape" && fallbackCharacter && value2) {
                   event.preventDefault();
                   onNewChatRequested();
                   return;
                 }
-                if ("Escape" === event.key && sZ2) {
+                if (event.key === "Escape" && sZ2) {
                   event.preventDefault();
                   sX2(false);
                   return;
                 }
-                if ("Escape" === event.key && sY2) {
+                if (event.key === "Escape" && sY2) {
                   event.preventDefault();
                   sJ2(false);
                   return;
                 }
-                if ("Escape" === event.key && loading && !content) {
+                if (event.key === "Escape" && loading && !content) {
                   event.preventDefault();
                   oi2();
                   return;
                 }
-                if ("Tab" === event.key && content) {
+                if (event.key === "Tab" && content) {
                   oo2() && event.preventDefault();
                   return;
                 }
@@ -435,9 +435,9 @@ export function ComposerTextArea({
             dir="auto"
             onChange={(event) => {
               let value4 = event.target.value || "";
-              "/" === value4 && -1 === edittingIndex && sJ2(true);
+              value4 === "/" && -1 === edittingIndex && sJ2(true);
               dz2 &&
-                (value4.endsWith(" @") || "@" === value4) &&
+                (value4.endsWith(" @") || value4 === "@") &&
                 -1 === edittingIndex &&
                 sX2(true);
               rt2(value4);
@@ -477,8 +477,8 @@ export function ComposerTextArea({
             maxLength={value3}
             maxRows={10}
           />
-        </div>
+        </Stack>
       </div>
-    </div>
+    </Stack>
   );
 }

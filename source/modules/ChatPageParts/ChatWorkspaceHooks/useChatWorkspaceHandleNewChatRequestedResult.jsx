@@ -122,7 +122,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
     !flag22 &&
     (hostConfig.hosted
       ? hostConfig.requireLicenseKey
-      : false === licenseVerified);
+      : licenseVerified === false);
   let sidebarColorHue = Number.isInteger(hostConfig?.sidebarColorHue)
     ? hostConfig?.sidebarColorHue
     : value11;
@@ -258,7 +258,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
       : document.documentElement.classList.remove("dark");
   }, [isDarkMode]);
   React.useEffect(() => {
-    null !== licenseVerified &&
+    licenseVerified !== null &&
       (licenseVerified || hostConfig?.managed
         ? unsubscribe()
         : registerHandler({
@@ -280,18 +280,18 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
   };
   React.useEffect(() => {
     if (hostConfig.managed || hostConfig.hosted) return void setFlag14(true);
-    if (null !== licenseVerified) {
-      if (true === licenseVerified) return void setFlag14(true);
+    if (licenseVerified !== null) {
+      if (licenseVerified === true) return void setFlag14(true);
       setTimeout(() => {
         let uRLSearchParams = new URLSearchParams(window.location.search);
         if (
           uRLSearchParams.get("thankyou") ||
           uRLSearchParams.get("paddle_transaction_id") ||
-          "#thankyou" === window.location.hash ||
+          window.location.hash === "#thankyou" ||
           window.__STOP_LANDING_PAGE
         )
           return void setFlag14(true);
-        if ("#show-license" === window.location.hash) {
+        if (window.location.hash === "#show-license") {
           setFlag14(true);
           setFlag3(true);
         } else {
@@ -330,7 +330,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
         pathname: list.pathname,
         query: value3,
       },
-      void 0,
+      undefined,
       {
         shallow: true,
       },
@@ -345,7 +345,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
       serverHostConfig?.managed === true &&
       !serverHostConfig?.requireLicenseKey &&
       user &&
-      "anonymous" === user.externalUserID
+      user.externalUserID === "anonymous"
     )
       return void setLicenseVerified(true);
     if (!lastVerifiedToken && !serverHostConfig?.licenseToken) {
@@ -430,7 +430,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
       setIntervalResult = setInterval(interval, 36e5),
       handleVisibilitychange = () => {
         let amount = Date.now() - ref4.current;
-        "visible" === document.visibilityState && amount >= 6e5 && interval();
+        document.visibilityState === "visible" && amount >= 6e5 && interval();
       };
     document.addEventListener("visibilitychange", handleVisibilitychange);
     return () => {
@@ -469,7 +469,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
   let callback21 = React.useCallback(
     (value, value3, { replaceURL = true } = {}) => {
       replaceURL &&
-        window.history.replaceState(value3, void 0, "#chat=" + value.id);
+        window.history.replaceState(value3, undefined, "#chat=" + value.id);
       setChatID(value.id);
       setCurrentTab("chat");
       setLastOpenedChatID(value.id);

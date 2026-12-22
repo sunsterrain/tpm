@@ -68,8 +68,7 @@ export function UnsupportedBrowserDialogView() {
                   <TextLink
                     data-element-id="unsupported-browser-support-email-link"
                     href="mailto:support@typingmind.com"
-                    className="text-blue-600"
-                    variant="hoverUnderline"
+                    variant="linkPlain"
                   />
                 ),
               }}

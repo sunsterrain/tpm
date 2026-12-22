@@ -17,7 +17,6 @@ export function useChatComposerRenderAvatarResult({
   buttonRef,
   buttonRef2,
   callback,
-  callback17,
   callback23,
   callback24,
   callback26,
@@ -48,8 +47,6 @@ export function useChatComposerRenderAvatarResult({
   divRef2,
   divRef3,
   divRef4,
-  divRef5,
-  divRef6,
   dy,
   enableBackgroundMode,
   enableFloatingToolbar2,
@@ -64,8 +61,6 @@ export function useChatComposerRenderAvatarResult({
   flag2,
   flag8,
   footerMessage,
-  getRootProps,
-  handleClose,
   handleExcludeFromContextResult,
   handleGetAIResponse,
   handleMessageContentUpdateResult,
@@ -79,11 +74,8 @@ export function useChatComposerRenderAvatarResult({
   initialChatSystemMessage,
   inputQueue,
   isChatFeatureEnabledResult,
-  isChatFeatureEnabledResult3,
-  isDragActive,
+  isDragActiveResult,
   isMissing3,
-  isMissing5,
-  isMissing6,
   isNewChat,
   isOpen4,
   isOpen5,
@@ -94,7 +86,6 @@ export function useChatComposerRenderAvatarResult({
   loading,
   matches6,
   maxLengthResult,
-  message2,
   messages,
   model,
   modelParameters,
@@ -121,7 +112,6 @@ export function useChatComposerRenderAvatarResult({
   orgPrompts,
   os,
   part2,
-  part3,
   part4,
   percentOff,
   persisted,
@@ -130,7 +120,6 @@ export function useChatComposerRenderAvatarResult({
   preloadChatData,
   ref4,
   ref5,
-  ref6,
   renderShortcut,
   requireSelectCharacterBeforeChat,
   response,
@@ -193,7 +182,6 @@ export function useChatComposerRenderAvatarResult({
   systemModels,
   text,
   text2,
-  text6,
   useClientSideModel,
   value29,
   value32,
@@ -239,8 +227,8 @@ export function useChatComposerRenderAvatarResult({
   );
   const handleModelsSelectedResult = useChatComposerHandleModelsSelected({
     _ViewlSRef,
-    callback16: part4.callback16,
-    callback17,
+    callback16: isDragActiveResult.callback16,
+    callback17: isDragActiveResult.callback17,
     callback40,
     callback9: handleMessageContentUpdateResult.callback9,
     chatID,
@@ -278,11 +266,9 @@ export function useChatComposerRenderAvatarResult({
       {...handleModelsSelectedResult}
       buttonRef={buttonRef}
       buttonRef2={buttonRef2}
-      callback15={part4.callback15}
-      callback16={part4.callback16}
-      callback17={callback17}
+      {...isDragActiveResult}
       callback21={part2.callback21}
-      {...part3}
+      {...part4}
       callback37={callback37}
       callback38={callback38}
       callback40={callback40}
@@ -309,8 +295,6 @@ export function useChatComposerRenderAvatarResult({
       divRef2={divRef2}
       divRef3={divRef3}
       divRef4={divRef4}
-      divRef5={divRef5}
-      divRef6={divRef6}
       dy={dy}
       enableBackgroundMode={enableBackgroundMode}
       enableFloatingToolbar2={enableFloatingToolbar2}
@@ -324,8 +308,6 @@ export function useChatComposerRenderAvatarResult({
       flag2={flag2}
       flag8={flag8}
       footerMessage={footerMessage}
-      getRootProps={getRootProps}
-      handleClose={handleClose}
       handleGetAIResponse={handleGetAIResponse}
       {...handleMessageContentUpdateResult}
       handleRegenerate={handleRegenerate}
@@ -337,13 +319,9 @@ export function useChatComposerRenderAvatarResult({
       initialChatSystemMessage={initialChatSystemMessage}
       inputQueue={inputQueue}
       isChatFeatureEnabledResult={isChatFeatureEnabledResult}
-      isChatFeatureEnabledResult3={isChatFeatureEnabledResult3}
       isChatFeatureEnabledResult4={isChatFeatureEnabledResult4}
-      isDragActive={isDragActive}
       isMissing10={isMissing10}
       isMissing3={isMissing3}
-      isMissing5={isMissing5}
-      isMissing6={isMissing6}
       {...maxLengthResult}
       isNewChat={isNewChat}
       isOpen4={isOpen4}
@@ -355,7 +333,6 @@ export function useChatComposerRenderAvatarResult({
       loading={loading}
       {...renderAvatarResult}
       matches6={matches6}
-      message2={message2}
       messages={messages}
       model={model}
       modelParameters={modelParameters}
@@ -386,7 +363,6 @@ export function useChatComposerRenderAvatarResult({
       preloadChatData={preloadChatData}
       ref4={ref4}
       ref5={ref5}
-      ref6={ref6}
       renderShortcut={renderShortcut}
       requireSelectCharacterBeforeChat={requireSelectCharacterBeforeChat}
       response={response}
@@ -445,7 +421,6 @@ export function useChatComposerRenderAvatarResult({
       systemModels={systemModels}
       text={text}
       text2={text2}
-      text6={text6}
       useClientSideModel={useClientSideModel}
       value29={value29}
       value32={value32}

@@ -41,7 +41,7 @@ function HostedUserProvider({ children }) {
             "Content-Type": "application/json",
           },
         });
-        if (403 === response.status) return void (await callback2());
+        if (response.status === 403) return void (await callback2());
         if (response.status >= 400) {
           let data = await response.json();
           setState3(data.userMessage || messageLkE00_);

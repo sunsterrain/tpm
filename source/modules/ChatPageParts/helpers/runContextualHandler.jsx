@@ -14,12 +14,12 @@ export function isDesktopDevice() {
 export function runContextualHandler(value) {
   var context, context2;
   let value2 =
-      null == (context = value.context)
-        ? void 0
+      (context = value.context) == null
+        ? undefined
         : context.includes("onDesktop"),
     value3 =
-      null == (context2 = value.context)
-        ? void 0
+      (context2 = value.context) == null
+        ? undefined
         : context2.includes("onMobile");
   value2 || value3 || value.handler();
   value2 && isDesktopDevice() && value.handler();

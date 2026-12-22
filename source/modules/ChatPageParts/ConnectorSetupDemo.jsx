@@ -66,9 +66,13 @@ export const ConnectorSetupDemo = () => (
         },
       },
     ].map((item) => (
-      <div
+      <Stack
+        layout="row"
+        align="center"
+        gap="1.5"
+        position="absolute"
         className={joinClassNames(
-          "z-10 absolute flex items-center gap-1.5 max-w-[120px]",
+          "z-10 max-w-[120px]",
           item.position?.transform || "",
         )}
         style={{
@@ -103,14 +107,22 @@ export const ConnectorSetupDemo = () => (
             {item.name}
           </Text>
         </Text>
-      </div>
+      </Stack>
     ))}
     <span className="absolute bg-transparent border-[1px] border-dashed rounded-full border-slate-200 left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-[240px] shrink-0 aspect-square" />
     <span className="absolute bg-transparent border-[1px] border-dashed rounded-full border-slate-200/80 left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-[350px] shrink-0 aspect-square" />
     <span className="absolute bg-transparent border-[1px] border-dashed rounded-full border-slate-200/60 left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-[450px] shrink-0 aspect-square" />
-    <span className="flex items-center gap-2 shadow-2xl py-2.5 px-3 bg-slate-900 text-white rounded-xl font-medium relative z-10">
+    <Text
+      weight="medium"
+      layout="row"
+      gap="2"
+      px="3"
+      py="2.5"
+      position="relative"
+      className="shadow-2xl bg-slate-900 text-white rounded-xl z-10"
+    >
       <WifiIcon className="w-4 h-4" /> <Trans id="CBXVBx" />
-    </span>
+    </Text>
     <span
       style={{
         background: "#3feefb",

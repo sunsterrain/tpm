@@ -6,6 +6,7 @@ import { Trans } from "@lingui/react";
 import { LicensePricing } from "./LicensePricing.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function LicenseReminderDialogView({
   open,
   setOpen,
@@ -29,7 +30,7 @@ export function LicenseReminderDialogView({
       max={true}
       open={open}
       setOpen={(open2) => {
-        0 === count && setOpen(open2);
+        count === 0 && setOpen(open2);
       }}
       showCloseButton={false}
     >
@@ -57,13 +58,22 @@ export function LicenseReminderDialogView({
           </b>
         </Text>
         <Stack mt="4" layout="row" align="center" justify="center" spaceX="2">
-          <button
+          <Button
             data-element-id="license-reminder-later-button"
             onClick={() => {
               setOpen(false);
             }}
             disabled={count > 0}
-            className="inline-flex items-center px-4 py-2 text-sm font-medium rounded-md text-gray-800 dark:text-zinc-100 dark:disabled:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:text-gray-400 border shadow border-gray-200 dark:border-gray-700"
+            variant="field"
+            rounded="md"
+            weight="medium"
+            layout="inlineRow"
+            gap="space1"
+            focusRing
+            scale="sm"
+            padding="md"
+            border
+            className="shadow border-gray-200 dark:border-gray-700"
           >
             <span>
               <Trans
@@ -73,7 +83,7 @@ export function LicenseReminderDialogView({
                 }}
               />
             </span>
-          </button>
+          </Button>
         </Stack>
       </div>
       <LicensePricing

@@ -6,6 +6,7 @@ import { i18n } from "@lingui/core";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { GrayDot } from "../components/common/GrayDot.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function SideChat({
   question,
   position,
@@ -107,19 +108,24 @@ export function SideChat({
           <GrayDot />
         </Stack>
         {onClose && (
-          <button
+          <Button
             data-element-id="side-chat-close-button"
             onClick={(event) => {
               event.stopPropagation();
               onClose();
             }}
-            className="absolute end-2 top-1/2 -translate-y-1/2 p-1 hover:bg-gray-200 rounded-full transition-colors cursor-pointer dark:hover:bg-gray-700"
+            rounded="full"
+            transition="colors"
+            padding="icon"
+            cursor="pointer"
+            position="absolute"
+            className="end-2 top-1/2 -translate-y-1/2 hover:bg-gray-200 dark:hover:bg-gray-700"
             aria-label={i18n._({
               id: "yz7wBu",
             })}
           >
             <CloseIcon />
-          </button>
+          </Button>
         )}
       </div>
       <Stack textSize="sm" className="grow" fullWidth>

@@ -26,7 +26,7 @@ import { UserMcpConnectionsHook } from "../plugins/UserMcpConnectionsHook.jsx";
 var UuidUtilitiesApi = UuidUtilitiesApiImport;
 var ChatUtilitiesSection1 = ChatUtilitiesSection1Import;
 let indexResourcesFromZipBlob = async (value) => {
-  if (!value || "function" != typeof value.arrayBuffer)
+  if (!value || typeof value.arrayBuffer != "function")
     throw Error("indexResourcesFromZipBlob: expected a Blob.");
   let jSZip = await loadJSZip(),
     items = await jSZip.loadAsync(await value.arrayBuffer()),
@@ -53,7 +53,7 @@ let indexResourcesFromZipBlob = async (value) => {
 };
 let readSkillZip = async (value) => {
   let items;
-  if (!value || "function" != typeof value.arrayBuffer)
+  if (!value || typeof value.arrayBuffer != "function")
     throw Error("Please select a .zip file.");
   let jSZip = await loadJSZip();
   try {
@@ -65,7 +65,7 @@ let readSkillZip = async (value) => {
   items.forEach((item, index) => {
     index.dir || item.startsWith("__MACOSX/") || items2.push(item);
   });
-  if (0 === items2.length) throw Error("The zip file appears to be empty.");
+  if (items2.length === 0) throw Error("The zip file appears to be empty.");
   return {
     inputZip: items,
     allPaths: items2,
@@ -80,7 +80,7 @@ let readSkillManifest = async (value) => {
     if (!Array.isArray(parsed?.skills)) return new Map();
     return new Map(
       parsed.skills
-        .filter((skill) => skill?.name && "string" == typeof skill.sourceURL)
+        .filter((skill) => skill?.name && typeof skill.sourceURL == "string")
         .map((item) => [item.name, item.sourceURL]),
     );
   } catch (error) {
@@ -108,7 +108,7 @@ let applyManifestOverrides = (value, value2) => {
     : value;
 };
 let handleFile = async ({ file }) => {
-  if (!file || "function" != typeof file.text)
+  if (!file || typeof file.text != "function")
     throw Error("Please select a SKILL.md file.");
   let text = await file.text(),
     { frontmatter, body } = parseSkillFrontmatter(text),
@@ -193,7 +193,7 @@ const SkillArchiveUtilities = ({ preloadedInstalledPlugins = null } = {}) => {
     items2 = React.useMemo(
       () =>
         [
-          ...(null === enabledProviderTools
+          ...(enabledProviderTools === null
             ? getProviderTools()
             : getProviderTools().filter((item) =>
                 enabledProviderTools.includes(item.providerToolID),
@@ -205,7 +205,7 @@ const SkillArchiveUtilities = ({ preloadedInstalledPlugins = null } = {}) => {
           ...(value2 || []),
         ].map((item) => {
           let option = options[item.id],
-            value4 = option ? i18n._(option) : void 0;
+            value4 = option ? i18n._(option) : undefined;
           if (isSkillPlugin(item))
             return {
               ...item,

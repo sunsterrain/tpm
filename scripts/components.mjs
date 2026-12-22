@@ -56,6 +56,7 @@ const tokensOf = (s) => s.split(/\s+/).filter(Boolean);
 
 export function loadSpec(specPath = defaultSpec) {
   const spec = JSON.parse(fs.readFileSync(specPath, "utf8"));
+  spec.reorder = !!spec.reorder;
   for (const p of spec.primitives) {
     p.axisList = Object.entries(p.axes).map(([axis, options]) => ({
       axis,
@@ -84,8 +85,45 @@ const runsOf = (taken) => {
   return runs;
 };
 
+// When the order of the class tokens may change (spec.reorder): an option is used wherever its tokens are, in any
+// order. The props come out in axis order and every token no option takes stays in `className`, in the order it was
+// written. The class attribute then holds the same set of tokens in another order. The browser applies the classes
+// by the order of the rules in the stylesheet, never by the order in the attribute, so this looks the same as long
+// as nothing compares or slices the class string (checked for this export: site.css only has token-local attribute
+// selectors, and no module reads className back as a string).
+export function coverSet(primitive, className) {
+  const have = tokensOf(className);
+  if (new Set(have).size !== have.length) return null;
+  const free = new Set(have);
+  const props = [];
+  for (const { axis, options } of primitive.axisList) {
+    const o = options.find((x) => x.tokens.every((k) => free.has(k)));
+    if (!o) continue;
+    o.tokens.forEach((k) => free.delete(k));
+    props.push([axis, o.name]);
+  }
+  const left = have.filter((k) => free.has(k));
+  const covered = have.length - left.length;
+  if (covered < (primitive.minCovered ?? 1)) return null;
+  if (primitive.full && left.length) return null;
+  if (covered / have.length < (primitive.minRatio ?? 0)) return null;
+  const seq = props.map(([axis, name]) => ({ axis, name }));
+  if (left.length) seq.push({ rest: left.join(" ") });
+  return { seq, props, rest: left.join(" "), covered, reordered: true };
+}
+
 // seq: [{ axis, name } | { rest: "tokens" }] in class order, or null when the primitive does not fit.
-export function cover(primitive, className) {
+// With { reorder: true } the set cover above is used instead when it carries strictly more tokens.
+export function cover(primitive, className, opts = {}) {
+  const kept = coverOrdered(primitive, className);
+  if (!opts.reorder) return kept;
+  const moved = coverSet(primitive, className);
+  if (!moved) return kept;
+  if (kept && kept.covered >= moved.covered) return kept;
+  return moved;
+}
+
+function coverOrdered(primitive, className) {
   const have = tokensOf(className);
   if (new Set(have).size !== have.length) return null;
   const taken = new Array(have.length).fill(null);
@@ -124,7 +162,7 @@ export function cover(primitive, className) {
   if (primitive.full && left) return null;
   if (covered / have.length < (primitive.minRatio ?? 0)) return null;
   const rest = seq.filter((x) => x.rest !== undefined).map((x) => x.rest).join(" ");
-  return { seq, props: seq.filter((x) => x.axis).map((x) => [x.axis, x.name]), rest };
+  return { seq, props: seq.filter((x) => x.axis).map((x) => [x.axis, x.name]), rest, covered };
 }
 
 // The attributes of a cover, in class order: [name, value] with value true for a bare boolean prop.
@@ -254,11 +292,20 @@ export function featureOf(name, features) {
 export function classesOf(primitive, seq) {
   return seq.map((x) => (x.axis ? primitive.axisList.find((a) => a.axis === x.axis).options.find((o) => o.name === x.name).tokens.join(" ") : x.rest)).join(" ");
 }
-function rendered(spec, s) {
+const sameSet = (a, b) => {
+  const x = tokensOf(a), y = tokensOf(b);
+  return x.length === y.length && new Set(x).size === x.length && [...x].sort().join(" ") === [...y].sort().join(" ");
+};
+// `attrs`: the other attribute names on the element. A primitive whose axis (or `as`) has the same name as one of them
+// is not used: that attribute would be read as a class choice instead of reaching the DOM.
+export function rendered(spec, s, attrs = []) {
   for (const p of spec.byTag.get(s.tag) || []) {
-    const c = cover(p, s.cls);
-    // belt and braces: a cover that would not write the very same class string is not used
-    if (c && classesOf(p, c.seq) === tokensOf(s.cls).join(" ")) return { primitive: p, ...c };
+    if (attrs.some((a) => a === "as" || REST_PROPS.includes(a) || Object.hasOwn(p.axes, a))) continue;
+    const c = cover(p, s.cls, { reorder: !!spec.reorder });
+    if (!c) continue;
+    // belt and braces: an ordered cover must write the very same class string, a reordered one the same tokens
+    const out = classesOf(p, c.seq);
+    if (c.reordered ? sameSet(out, s.cls) : out === tokensOf(s.cls).join(" ")) return { primitive: p, ...c };
   }
   return null;
 }
@@ -281,31 +328,229 @@ export function componentSource(spec, shared) {
   return out;
 }
 
+// ---- class names that are partly computed ----------------------------------------------------------------------
+// Only with spec.reorder, and only for primitives. The fixed tokens are moved into props; the computed parts stay
+// in `className`, in their order:
+//   className={joinClassNames("flex items-center", open && "bg-x")}  ->  <Stack layout="row" align="center" className={joinClassNames(open && "bg-x")}>
+//   className={`flex items-center ${tone}`}                          ->  <Stack layout="row" align="center" className={`${tone}`}>
+// The join helpers of this export are all `args.filter(Boolean).join(" ")`, so dropping a string argument only drops
+// its tokens. A template keeps its shape (a lone `${x}` is still a template, so `false` still prints "false"), and a
+// token that touches a `${}` is part of that value and never moved.
+export const JOIN_HELPERS = new Set(["joinClassNames", "joinClassNames2", "joinClassNames3", "joinClassNames4", "joinClassNames6", "joinClassNamesAlias", "JoinClassNames"]);
+
+function pickSet(spec, tag, cls, attrs) {
+  for (const p of spec.byTag.get(tag) || []) {
+    if (attrs.some((a) => a === "as" || REST_PROPS.includes(a) || Object.hasOwn(p.axes, a))) continue;
+    const c = coverSet(p, cls);
+    if (c && sameSet(classesOf(p, c.seq), cls)) return { primitive: p, ...c };
+  }
+  return null;
+}
+
+// -> { cls: fixed tokens, rebuild(leftTokens) -> new className expression } or null
+export function splitDynamic(expr, scope) {
+  if (t.isCallExpression(expr) && t.isIdentifier(expr.callee) && JOIN_HELPERS.has(expr.callee.name) && scope.getBinding(expr.callee.name)?.kind === "module") {
+    if (expr.arguments.some((a) => t.isSpreadElement(a))) return null;
+    const fixed = expr.arguments.filter((a) => t.isStringLiteral(a)).flatMap((a) => tokensOf(a.value));
+    if (!fixed.length) return null;
+    const dynamic = expr.arguments.filter((a) => !t.isStringLiteral(a));
+    return { cls: fixed.join(" "), rebuild: (left) => t.callExpression(t.identifier(expr.callee.name), [...(left.length ? [t.stringLiteral(left.join(" "))] : []), ...dynamic]) };
+  }
+  if (t.isTemplateLiteral(expr) && expr.expressions.length) {
+    if (expr.quasis.some((q) => q.value.raw.includes("\\") || q.value.cooked !== q.value.raw)) return null;
+    const last = expr.quasis.length - 1;
+    const parts = expr.quasis.map((q, i) => {
+      const text = q.value.raw;
+      const toks = tokensOf(text);
+      const lead = i > 0 && toks.length && !/^\s/.test(text) ? toks.shift() : null;
+      const trail = i < last && toks.length && !/\s$/.test(text) ? toks.pop() : null;
+      // a quasi with no space at all between two values is one glued token: `${a}-${b}`
+      if (i > 0 && i < last && !/\s/.test(text)) return { glued: text };
+      return { lead, trail, free: toks, wsBefore: i > 0 && /^\s/.test(text), wsAfter: i < last && /\s$/.test(text) };
+    });
+    const fixed = parts.flatMap((x) => x.free || []);
+    if (!fixed.length) return null;
+    const rebuild = (left) => {
+      const keep = new Set(left);
+      const quasis = parts.map((x, i) => {
+        if (x.glued !== undefined) return x.glued;
+        const words = [...(x.lead ? [x.lead] : []), ...x.free.filter((k) => keep.has(k)), ...(x.trail ? [x.trail] : [])];
+        let text = words.join(" ");
+        if (x.wsBefore) text = " " + text;
+        if (x.wsAfter && text.trim()) text = text + " ";
+        if (x.wsBefore && x.wsAfter && !text.trim()) text = " ";
+        return text;
+      });
+      return t.templateLiteral(quasis.map((q, i) => t.templateElement({ raw: q, cooked: q }, i === last)), expr.expressions);
+    };
+    return { cls: fixed.join(" "), rebuild };
+  }
+  return null;
+}
+
+// ---- responsive grids and container boxes ------------------------------------------------------------------------
+// <div className="grid grid-cols-1 @[1000px]:grid-cols-2 gap-6 ...">  ->  <ResponsiveGrid columns={{ base: 1, "@1000": 2 }} gap={6} ...>
+// <div className="@container/sidebar ...">                                ->  <ContainerBox name="sidebar" ...>
+// A breakpoint key is `base` (no prefix), `@N` for a container width of N px (`@[Npx]:`), or the variant itself
+// (`sm`, `@md`, `dark:sm`). Whatever else the class holds goes on as Stack props, so the element is still a Stack.
+export const BREAKPOINTS_SOURCE = [
+  "// Class names for a value that may change per breakpoint: a plain value, or { base, sm, \"@600\", ... }.",
+  "// `base` has no prefix, \"@N\" is a container at least N px wide (`@[Npx]:`), anything else is the variant itself.",
+  'export const variantOf = (key) => (key === "base" ? "" : /^@\\d+(\\.\\d+)?$/.test(key) ? `@[${key.slice(1)}px]:` : key + ":");',
+  "export function breakpointClasses(prefix, value) {",
+  "  if (value === undefined || value === null) return [];",
+  '  if (typeof value !== "object") return [prefix + value];',
+  "  return Object.entries(value).map(([key, v]) => variantOf(key) + prefix + v);",
+  "}",
+  "",
+].join("\n");
+const variantOf = (key) => (key === "base" ? "" : /^@\d+(\.\d+)?$/.test(key) ? `@[${key.slice(1)}px]:` : key + ":");
+const keyOf = (prefix) => {
+  if (!prefix) return "base";
+  const m = /^@\[(\d+(?:\.\d+)?)px\]:$/.exec(prefix);
+  return m ? "@" + m[1] : prefix.slice(0, -1);
+};
+const GRID_AXES = [["columns", "grid-cols-"], ["gap", "gap-"], ["gapX", "gap-x-"], ["gapY", "gap-y-"]];
+export const LAYOUT_PROPS = { ResponsiveGrid: ["columns", "gap", "gapX", "gapY"], ContainerBox: ["name"] };
+
+// -> { name, props: [[prop, value | { key: value }]], rest } or null
+export function layoutOf(cls) {
+  const toks = tokensOf(cls);
+  if (new Set(toks).size !== toks.length) return null;
+  const box = toks.filter((k) => /^@container(\/[\w-]+)?$/.test(k));
+  if (toks.includes("grid") && toks.some((k) => /^(?:.*:)?grid-cols-[^:]+$/.test(k))) {
+    const maps = Object.fromEntries(GRID_AXES.map(([prop]) => [prop, {}]));
+    const used = new Set(["grid"]);
+    for (const k of toks) {
+      for (const [prop, stem] of GRID_AXES) {
+        const m = new RegExp(`^(.*:)?${stem.replace(/-/g, "\\-")}([^:]+)$`).exec(k);
+        if (!m || (stem === "gap-" && /^[xy]-/.test(m[2]))) continue;
+        const key = keyOf(m[1] || "");
+        if (Object.hasOwn(maps[prop], key)) return null;
+        maps[prop][key] = /^\d+$/.test(m[2]) ? Number(m[2]) : m[2];
+        used.add(k);
+        break;
+      }
+    }
+    const props = GRID_AXES.filter(([prop]) => Object.keys(maps[prop]).length).map(([prop]) => {
+      const m = maps[prop];
+      return [prop, Object.keys(m).length === 1 && m.base !== undefined ? m.base : m];
+    });
+    const out = ["grid", ...props.flatMap(([prop, v]) => {
+      const stem = GRID_AXES.find((a) => a[0] === prop)[1];
+      return typeof v === "object" ? Object.entries(v).map(([key, x]) => variantOf(key) + stem + x) : [stem + v];
+    })];
+    if (!sameSet(out.join(" "), [...used].join(" ")) || out.length !== used.size) return null;
+    return { name: "ResponsiveGrid", props, rest: toks.filter((k) => !used.has(k)).join(" ") };
+  }
+  if (box.length === 1) {
+    const name = box[0].split("/")[1];
+    return { name: "ContainerBox", props: name ? [["name", name]] : [], rest: toks.filter((k) => k !== box[0]).join(" ") };
+  }
+  return null;
+}
+const valueNode = (v) => (typeof v === "number" ? t.numericLiteral(v) : t.stringLiteral(String(v)));
+const layoutAttr = ([prop, v]) => {
+  if (typeof v !== "object") return t.jsxAttribute(t.jsxIdentifier(prop), typeof v === "number" ? t.jsxExpressionContainer(valueNode(v)) : t.stringLiteral(v));
+  const obj = t.objectExpression(Object.entries(v).map(([key, x]) => t.objectProperty(/^[A-Za-z_$][\w$]*$/.test(key) ? t.identifier(key) : t.stringLiteral(key), valueNode(x))));
+  return t.jsxAttribute(t.jsxIdentifier(prop), t.jsxExpressionContainer(obj));
+};
+export const LAYOUT_SOURCES = {
+  ResponsiveGrid: `import { Stack } from "./Stack.jsx";
+import { breakpointClasses } from "./breakpoints.js";
+
+// A grid whose column count and gaps can change per breakpoint, e.g. columns={{ base: 1, "@1000": 2 }} gap={6}.
+// Every other prop goes to Stack.
+export function ResponsiveGrid({ columns, gap, gapX, gapY, className, ...props }) {
+  const grid = ["grid", ...breakpointClasses("grid-cols-", columns), ...breakpointClasses("gap-", gap), ...breakpointClasses("gap-x-", gapX), ...breakpointClasses("gap-y-", gapY)];
+  return <Stack className={[...grid, className].filter(Boolean).join(" ")} {...props} />;
+}
+`,
+  ContainerBox: `import { Stack } from "./Stack.jsx";
+
+// A box that its children size themselves against with container queries (\`@container\`, or \`@container/name\`).
+// Every other prop goes to Stack.
+export function ContainerBox({ name, className, ...props }) {
+  return <Stack className={[name ? "@container/" + name : "@container", className].filter(Boolean).join(" ")} {...props} />;
+}
+`,
+};
+
 // ---- rewriting one file -------------------------------------------------------------------------------------------
 // `ctx` = { spec, plan (shapeKey -> shared component), features, used (Set of names), stats }
 export function componentise(code, relFile, ctx) {
-  const stats = { elements: 0, primitives: 0, shared: 0, skipped: 0 };
+  const stats = { elements: 0, primitives: 0, shared: 0, skipped: 0, spread: 0, dynamic: 0, layouts: 0 };
   if (!code.includes("className")) return { code, stats };
   const { spec, plan, used } = ctx;
   const ast = parse(code, { sourceType: "module", plugins: ["jsx"] });
   const imports = new Map(); // local name -> { from: "ui/Button" | "<Feature>/<Name>" }
   const fileDir = path.posix.dirname(relFile);
+  function dynamicElement(p, open, others) {
+    const c = attrNamed(open, "className");
+    if (!c || !t.isJSXExpressionContainer(c.value)) return;
+    if (open.attributes.some((a) => t.isJSXSpreadAttribute(a))) return void (stats.skipped++, stats.spread++);
+    const split = splitDynamic(c.value.expression, p.scope);
+    if (!split) return;
+    const r = pickSet(spec, open.name.name, split.cls, others);
+    if (!r) return;
+    const name = r.primitive.name;
+    const from = `${UI_DIR}/${name}`;
+    if (p.scope.hasBinding(name) || p.scope.hasGlobal(name) || p.scope.hasReference(name)) if (!imports.has(name)) return void stats.skipped++;
+    if (imports.has(name) && imports.get(name).from !== from) return void stats.skipped++;
+    const made = r.props.map(([attr, value]) => t.jsxAttribute(t.jsxIdentifier(attr), value === "true" ? null : t.stringLiteral(value)));
+    const left = r.rest ? tokensOf(r.rest) : [];
+    open.attributes.splice(open.attributes.indexOf(c), 1, ...made, t.jsxAttribute(t.jsxIdentifier("className"), t.jsxExpressionContainer(split.rebuild(left))));
+    const tagName = open.name.name;
+    if (tagName !== r.primitive.tags[0]) open.attributes.unshift(t.jsxAttribute(t.jsxIdentifier("as"), t.stringLiteral(tagName)));
+    open.name = t.jsxIdentifier(name);
+    if (p.node.closingElement) p.node.closingElement.name = t.jsxIdentifier(name);
+    imports.set(name, { from });
+    used.add(from);
+    stats.dynamic++;
+    stats.primitives++;
+    stats.elements++;
+  }
   traverse(ast, {
     JSXElement(p) {
       const open = p.node.openingElement;
+      const others = open.attributes.filter((a) => t.isJSXAttribute(a) && !t.isJSXIdentifier(a.name, { name: "className" })).map((a) => (t.isJSXIdentifier(a.name) ? a.name.name : a.name.namespace.name + ":" + a.name.name.name));
       const s = shapeOf(open);
-      if (!s) return;
-      if (open.attributes.some((a) => t.isJSXSpreadAttribute(a))) return void stats.skipped++;
+      if (!s) {
+        if (spec.reorder && t.isJSXIdentifier(open.name) && /^[a-z]/.test(open.name.name)) dynamicElement(p, open, others);
+        return;
+      }
+      if (open.attributes.some((a) => t.isJSXSpreadAttribute(a))) return void (stats.skipped++, stats.spread++);
       // an exact match (class and id) wins; otherwise a component named for the class alone takes the element and its id
       const shared = plan.get(shapeKey(s)) || (s.id !== null ? plan.get(shapeKey({ ...s, id: null })) : undefined);
       let name, from, seq = null;
+      const layout = !shared && spec.reorder ? layoutOf(s.cls) : null;
+      if (layout && !others.some((a) => a === "as" || LAYOUT_PROPS[layout.name].includes(a) || REST_PROPS.includes(a) || Object.hasOwn(stackOf(spec).axes, a)) && stackOf(spec).tags.includes(s.tag)) {
+        name = layout.name;
+        from = `${UI_DIR}/${name}`;
+        if (p.scope.hasBinding(name) || p.scope.hasGlobal(name) || p.scope.hasReference(name)) if (!imports.has(name)) return void stats.skipped++;
+        const r = layout.rest ? rendered(spec, { tag: "div", cls: layout.rest }, others) : null;
+        const rest = r && r.primitive === stackOf(spec) ? attrsOf(r.seq).map(([attr, value]) => t.jsxAttribute(t.jsxIdentifier(attr), value === true ? null : t.stringLiteral(value))) : layout.rest ? [t.jsxAttribute(t.jsxIdentifier("className"), t.stringLiteral(layout.rest))] : [];
+        const cls = attrNamed(open, "className");
+        open.attributes.splice(open.attributes.indexOf(cls), 1, ...layout.props.map(layoutAttr), ...rest);
+        if (s.tag !== "div") open.attributes.unshift(t.jsxAttribute(t.jsxIdentifier("as"), t.stringLiteral(s.tag)));
+        open.name = t.jsxIdentifier(name);
+        if (p.node.closingElement) p.node.closingElement.name = t.jsxIdentifier(name);
+        imports.set(name, { from });
+        used.add(from);
+        used.add(`${UI_DIR}/Stack`);
+        stats.layouts++;
+        stats.elements++;
+        return;
+      }
       if (shared) {
+        const r = rendered(spec, shared);
+        if (r && others.some((a) => a !== "data-element-id" && (a === "as" || REST_PROPS.includes(a) || Object.hasOwn(r.primitive.axes, a)))) return void stats.skipped++;
         name = shared.name;
         from = `${featureOf(name, ctx.features)}/${name}`;
         open.attributes = open.attributes.filter((a) => a !== attrNamed(open, "className") && !(shared.id !== null && a === attrNamed(open, "data-element-id")));
         // a shared component carries its own data-element-id; an element that had none stays the same
       } else {
-        const r = rendered(spec, s);
+        const r = rendered(spec, s, others);
         if (!r) return;
         name = r.primitive.name;
         from = `${UI_DIR}/${name}`;
@@ -344,6 +589,8 @@ export function componentise(code, relFile, ctx) {
   return { code: gen(ast, { jsescOption: { minimal: true } }).code + "\n", stats };
 }
 
+const stackOf = (spec) => spec.primitives.find((x) => x.name === "Stack");
+
 export function componentsDir(dir, tablePath = defaultTable, specPath = defaultSpec) {
   const table = JSON.parse(fs.readFileSync(tablePath, "utf8"));
   const spec = loadSpec(specPath);
@@ -352,17 +599,20 @@ export function componentsDir(dir, tablePath = defaultTable, specPath = defaultS
   const counts = countShapes(sources.values());
   const plan = planShared(counts, table, spec);
   const ctx = { spec, plan, features: spec.features, used: new Set(), stats: null };
-  const total = { files: 0, elements: 0, primitives: 0, shared: 0, skipped: 0, components: 0, primitiveFiles: 0 };
+  const total = { files: 0, elements: 0, primitives: 0, shared: 0, skipped: 0, spread: 0, dynamic: 0, layouts: 0, components: 0, primitiveFiles: 0 };
   for (const rel of rels) {
     const before = sources.get(rel);
     const { code, stats } = componentise(before, rel.split(path.sep).join("/"), ctx);
     total.skipped += stats.skipped;
+    total.spread += stats.spread;
     if (code === before) continue;
     fs.writeFileSync(path.join(dir, rel), code);
     total.files++;
     total.elements += stats.elements;
     total.primitives += stats.primitives;
     total.shared += stats.shared;
+    total.dynamic += stats.dynamic;
+    total.layouts += stats.layouts;
   }
   // write what got used
   const sharedByFolder = new Map();
@@ -381,6 +631,12 @@ export function componentsDir(dir, tablePath = defaultTable, specPath = defaultS
   }
   fs.mkdirSync(path.join(dir, COMPONENT_DIR, UI_DIR), { recursive: true });
   fs.writeFileSync(path.join(dir, COMPONENT_DIR, UI_DIR, "ordered.js"), ORDERED_SOURCE);
+  for (const [name, body] of Object.entries(LAYOUT_SOURCES)) {
+    if (!ctx.used.has(`${UI_DIR}/${name}`)) continue;
+    fs.writeFileSync(path.join(dir, COMPONENT_DIR, UI_DIR, name + ".jsx"), body);
+    fs.writeFileSync(path.join(dir, COMPONENT_DIR, UI_DIR, "breakpoints.js"), BREAKPOINTS_SOURCE);
+    total.primitiveFiles++;
+  }
   for (const p of spec.primitives) {
     if (!ctx.used.has(`${UI_DIR}/${p.name}`)) continue;
     fs.writeFileSync(path.join(dir, COMPONENT_DIR, UI_DIR, p.name + ".jsx"), primitiveSource(p));

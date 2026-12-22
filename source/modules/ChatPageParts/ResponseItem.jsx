@@ -77,15 +77,22 @@ export function ResponseItem({
     };
   }, [generator, response]);
   return (
-    <div
+    <Stack
       data-element-id="multi-response-item"
       data-element-key={response.id}
-      className={joinClassNames("h-full", className)}
+      fullHeight
+      className={joinClassNames(className)}
       id={"response-" + response.id}
     >
-      <div
+      <Stack
+        fullWidth
+        position="relative"
+        rounded="3xl"
+        pxSm="6"
+        fullHeight
+        shrinkNone
         className={joinClassNames(
-          "relative h-full w-full sm:px-6 sm:py-4 flex-shrink-0 sm:shadow-lg rounded-3xl sm:border transition-all",
+          "sm:py-4 sm:shadow-lg sm:border transition-all",
           isHighlighted ? "sm:outline sm:outline-2 outline-blue-500" : "",
           widenResponse ? "sm:w-[800px]" : "sm:w-[600px]",
           muted && !isHighlighted ? "opacity-50 hover:opacity-100" : "",
@@ -136,11 +143,16 @@ export function ResponseItem({
             </Text>
           </Button>
           <Stack layout="row" align="center" justify="end" gap="1">
-            <button
+            <Button
               data-element-id="multi-response-width-button"
               onClick={() => setWidenResponse(!widenResponse)}
+              rounded="md"
+              layout="rowCenter"
+              transition="colors"
+              padding="iconLg"
+              box="9"
               className={joinClassNames(
-                "dark:hover:text-white/80 hover:bg-black/5 dark:hover:bg-white/20 rounded-md p-1.5 transition-colors h-9 w-9 flex items-center justify-center text-gray-400 hover:text-gray-500 ",
+                "dark:hover:text-white/80 hover:bg-black/5 dark:hover:bg-white/20 text-gray-400 hover:text-gray-500",
               )}
               data-tooltip-id="global"
               data-tooltip-content={_({
@@ -152,13 +164,18 @@ export function ResponseItem({
               ) : (
                 <WidenResponseIcon className="w-5 h-5" />
               )}
-            </button>
+            </Button>
             {readOnly || finalized ? null : (
-              <button
+              <Button
                 data-element-id="multi-response-set-primary-button"
                 onClick={onClickSetPrimary}
+                rounded="md"
+                layout="rowCenter"
+                transition="colors"
+                padding="iconLg"
+                box="9"
                 className={joinClassNames(
-                  "dark:hover:text-white/80 hover:bg-black/5 dark:hover:bg-white/20 rounded-md p-1.5 transition-colors h-9 w-9 flex items-center justify-center",
+                  "dark:hover:text-white/80 hover:bg-black/5 dark:hover:bg-white/20",
                   isPrimary
                     ? "text-green-500"
                     : "text-gray-400 hover:text-gray-500 ",
@@ -179,7 +196,7 @@ export function ResponseItem({
                 ) : (
                   <CheckIcon className="w-5 h-5" />
                 )}
-              </button>
+              </Button>
             )}
             {readOnly ? null : (
               <ConfirmationButton
@@ -271,7 +288,7 @@ export function ResponseItem({
             <InputQueueView inputQueue={inputQueue} />
           </div>
         ) : null}
-      </div>
-    </div>
+      </Stack>
+    </Stack>
   );
 }

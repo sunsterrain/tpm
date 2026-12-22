@@ -22,7 +22,7 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { AdminLimitsRulesetFormView } from "./AdminLimitsRulesetFormView.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { BorderedSelect } from "../components/common/BorderedSelect.jsx";
+import { Field } from "../components/ui/Field.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export function AdminLimitsAssignedLimitItemView({
   limits,
@@ -151,9 +151,14 @@ export function AdminLimitsAssignedLimitItemView({
                           <Trans id="t_YqKh" />
                         </ConfirmationButton>
                       </Stack>
-                      <BorderedSelect
+                      <Field
+                        as="select"
                         data-element-id="admin-limits-assigned-limit-ruleset-select"
                         disabled={flag || disabled}
+                        variant="raisedLight"
+                        scale="selectLoose"
+                        rounded="md"
+                        layout="animated"
                         value={limit.limitGroupID}
                         onChange={(event) => {
                           let value = event.target.value;
@@ -191,14 +196,19 @@ export function AdminLimitsAssignedLimitItemView({
                             id: "VuFyIA",
                           })}
                         </option>
-                      </BorderedSelect>
+                      </Field>
                     </div>
                     <Stack weight="semibold" mb="1" mt="4">
                       <Trans id="LAoKgo" />
                     </Stack>
-                    <BorderedSelect
+                    <Field
+                      as="select"
                       data-element-id="admin-limits-assigned-limit-target-select"
                       disabled={flag || disabled}
+                      variant="raisedLight"
+                      scale="selectLoose"
+                      rounded="md"
+                      layout="animated"
                       value={limit.appliedRule}
                       onChange={(event) => {
                         let value = event.target.value;
@@ -210,7 +220,7 @@ export function AdminLimitsAssignedLimitItemView({
                                   ...previousLimit,
                                   appliedRule: value,
                                   userTags:
-                                    "all" === value
+                                    value === "all"
                                       ? []
                                       : previousLimit.userTags,
                                 },
@@ -233,8 +243,8 @@ export function AdminLimitsAssignedLimitItemView({
                           id: "sH3H9t",
                         })}
                       </option>
-                    </BorderedSelect>
-                    {"all" !== limit.appliedRule && (
+                    </Field>
+                    {limit.appliedRule !== "all" && (
                       <ReactJsxRuntime.Fragment>
                         <Stack weight="semibold" mb="1" mt="4">
                           <Trans id="or5TTa" />
@@ -297,11 +307,10 @@ export function AdminLimitsAssignedLimitItemView({
                         rules: [],
                       });
                 }}
-                className="text-blue-500"
+                variant="link"
                 weight="semibold"
                 layout="rowCenter"
                 gap="1"
-                extraClassName="hover:underline"
               >
                 <PlusIcon className="w-4 h-4" />
                 <span>

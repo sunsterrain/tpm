@@ -13,7 +13,7 @@ export function chatComposerHandler({
       () =>
         messages2
           .flatMap((item) =>
-            "tm_multi_responses" === item.type
+            item.type === "tm_multi_responses"
               ? item.responses.flatMap((response2) => response2.messages)
               : item,
           )

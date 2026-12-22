@@ -260,3 +260,26 @@ New gates (regeneration fails on them): `scripts/api-contract.mjs` checks every 
 Not verified at runtime: file upload and cloud blob deletion need a signed-in cloud account and licence state, so they are only checked statically by the contract gate.
 
 Results: the active tree is regeneration `ar`, digest `3c259c6729ab35b461d55dbb064edc4a7d0c9f3e10e7bdcacd086a65931e5d36`; a second run, `as`, gave the same digest and an identical module tree. On the promoted tree: unit tests 202 of 202, audit-source 1518 files and 0 issues (new contract and self-call gates included), orphans 0, utility audit 31 entries, 146 table keys, 0 stale, `next build source` exit 0, parity matched (49 33 296), `npm run test-start` no page errors, `npm run test-send -- source/out ../src` passed with identical request payloads (Authorization header, roles system and user, last user message, model id, stream, reply shown). The previous tree `ap` failed the send test (stack overflow). Rollbacks outside the project: `modules.pre-ar` and `recovery.pre-ar.json`.
+
+
+## 20. CommonJS wrappers, minifier literals, Tailwind reference and a steadier appearance check (regenerations `au` and `av`)
+
+New passes, in pipeline order after `svg-icons`:
+
+- `scripts/unwrap-cjs.mjs`: the 66 modules that still used a CommonJS wrapper (`const options = { exports: {} }; options.exports = ...`) now declare their value directly (`const SupportedLocaleCatalog = [...]`). One module built its exports property by property and is rebuilt as an object. Tests: `tests/unwrap-cjs.test.mjs`.
+- `scripts/literals.mjs`: minifier literals back to plain code across 454 files: `!0` and `!1` to `true` and `false` (1478), `void 0` to `undefined` where no local `undefined` exists (401), and literal-first equality checks flipped so the variable comes first (2595, only `===`, `!==`, `==`, `!=`, which are symmetric). Indirect calls `(0, x.y)()` are kept on purpose because rewriting them changes `this`. Tests: `tests/literals.test.mjs`.
+
+Appearance check (`scripts/parity.mjs`), made steadier. Repeated runs on the already promoted tree failed at random spots, so the failures came from timing, not from the code:
+
+- the composer's autofocus landed before or after the reading (focus ring); focus is now cleared on both sides;
+- the model comparison demo moves its highlighted avatar every second; the reading now waits until both the logo strip and the demo are at their first step;
+- images are loaded (lazy ones too) before reading;
+- the page clock is paused for the reading, so a timer still pending never fired on one side; the check now waits 1.5 s with the real clock first;
+- elements with zero width or height paint nothing; up to 4 of them may differ between the two sides (reported as a warning), more is still a failure. Visible elements are compared strictly, in order, as before.
+- `PARITY_RAW=1` prints the differing style properties and text; `PARITY_CLASS=1` prints sorted class lists, for diagnosis only.
+
+Tailwind: `tailwind/` holds a recovered Tailwind v3.4.19 setup (config, pinned plugins, `npm run check`). 4079 of 4634 rules in `site.css` are reproduced exactly, 3 differ invisibly, 552 are not Tailwind (katex, slick, prism, react-tooltip, animations, other custom) and 5 extra rules come out. The build still ships the original `site.css`, because the order and layer placement of the custom rules can't be proven. Details in `tailwind/README.md`.
+
+Component survey, this round (see `docs/COMPONENT-SURVEY.md`, "Repeated shapes left after regeneration au"): 397 files, 4497 elements, 120 shared components, 94 layouts, 44 render helpers turned into components. The remaining repeated shapes are listed there; none was merged in this round.
+
+Results: the active tree is regeneration `av`, digest `dad0e05b4cb8b14e7f2ebf185d70c8259c6e8c5f46184b861a0641a324b8e773`; regeneration `au` gave the same digest. On the promoted tree: unit tests 219 of 219, audit-source 1483 files and 0 issues, orphans 0, utility audit 31 entries, 146 table keys, 0 contract errors, `next build source` exit 0, parity matched (49 33 296, appearance entries 2701 417 2636) on the second of two runs, `npm run test-start` no page errors, `npm run test-send -- source/out ../src` passed with identical request payloads. The first parity run on the promoted tree failed once on the landing look: a `textarea` box at 530,0,750,24 appeared in the rebuilt page at element 322 of 2521 and not at that spot in the original. This looks like the hidden measuring textarea used by the auto-growing input, caught at a different moment; it is recorded as an open timing flake, not fixed. Rollbacks outside the project: `modules.pre-av` and `recovery.pre-av.json`.

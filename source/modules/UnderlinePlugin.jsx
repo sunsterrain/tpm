@@ -4,10 +4,10 @@ function UnderlinePlugin() {
     let items = [],
       items2 = [items];
     for (let item of value.children)
-      if ("raw" === item.type && "<u>" === item.value) items2.push([]);
+      if (item.type === "raw" && item.value === "<u>") items2.push([]);
       else if (
-        "raw" === item.type &&
-        "</u>" === item.value &&
+        item.type === "raw" &&
+        item.value === "</u>" &&
         items2.length > 1
       ) {
         let last = items2.pop();

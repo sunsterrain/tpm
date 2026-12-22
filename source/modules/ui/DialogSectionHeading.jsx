@@ -1,6 +1,7 @@
 import "react/jsx-runtime";
 import { DialogTitle } from "@headlessui/react";
 import { joinClassNames } from "../ChatUtilities.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function DialogSectionHeading({ inDialog, className, children }) {
   return inDialog ? (
     <DialogTitle
@@ -13,15 +14,16 @@ export function DialogSectionHeading({ inDialog, className, children }) {
       {children}
     </DialogTitle>
   ) : (
-    <h4
+    <Text
+      as="h4"
       data-step-heading={true}
       tabIndex={-1}
-      className={joinClassNames(
-        "text-base font-semibold text-slate-900 outline-none dark:text-white",
-        className,
-      )}
+      tone="strong"
+      scale="base"
+      weight="semibold"
+      className={joinClassNames("outline-none", className)}
     >
       {children}
-    </h4>
+    </Text>
   );
 }

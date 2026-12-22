@@ -3,7 +3,7 @@ let map,
   MAX_TEXT_RANGE_CHARACTERS = 5e5,
   splitLines = (text) => {
     let items = text ? text.split(/\r\n|\r|\n/) : [];
-    "" === items.at(-1) && items.pop();
+    items.at(-1) === "" && items.pop();
     return items;
   };
 const extractTextRange = ({
@@ -27,10 +27,10 @@ const extractTextRange = ({
     index++
   ) {
     let listEntry = list[index - 1],
-      value4 = void 0 === pattern ? null : listEntry.indexOf(pattern);
+      value4 = pattern === undefined ? null : listEntry.indexOf(pattern);
     if (-1 === value4) continue;
     let amount =
-      void 0 !== pattern
+      pattern !== undefined
         ? Math.max(0, value4 - 100)
         : index === startLine
           ? startColumn - 1
@@ -41,19 +41,19 @@ const extractTextRange = ({
       number = value - length;
     if (items.length >= maxLines || number <= 1) {
       value2 = index;
-      value3 = void 0 !== pattern ? 1 : amount + 1;
+      value3 = pattern !== undefined ? 1 : amount + 1;
       break;
     }
     let value5 =
-      void 0 !== pattern
+      pattern !== undefined
         ? Math.min(number, Math.max(500, pattern.length + 100))
         : number;
-    if (void 0 !== pattern && value5 < pattern.length) {
+    if (pattern !== undefined && value5 < pattern.length) {
       value2 = index;
       value3 = 1;
       break;
     }
-    void 0 !== pattern &&
+    pattern !== undefined &&
       value4 + pattern.length > amount + value5 &&
       (amount = value4);
     amount > 0 && /[\uDC00-\uDFFF]/.test(listEntry[amount]) && amount--;
@@ -76,7 +76,7 @@ const extractTextRange = ({
         : {}),
     });
     value -= value6 - amount + length + 1;
-    if (void 0 === pattern && value6 < listEntry.length) {
+    if (pattern === undefined && value6 < listEntry.length) {
       value2 = index;
       value3 = value6 + 1;
       break;
@@ -85,13 +85,13 @@ const extractTextRange = ({
   return {
     totalLines: list.length,
     lines: items,
-    truncated: null !== value2 || items.some((item) => item.truncated),
+    truncated: value2 !== null || items.some((item) => item.truncated),
     nextStartLine: value2,
     nextStartColumn: value3,
   };
 };
 let estimateTokenCount = (text) =>
-    text && "string" == typeof text
+    text && typeof text == "string"
       ? Math.max(
           Math.round(1.33 * text.split(" ").length),
           Math.round(text.length / 4),

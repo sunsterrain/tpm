@@ -12,7 +12,7 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { InsetRingSelect } from "../components/common/InsetRingSelect.jsx";
+import { Field } from "../components/ui/Field.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 export function SettingsCharacterSpeechSourceSelectView({
   isOrgAdmin,
@@ -34,9 +34,14 @@ export function SettingsCharacterSpeechSourceSelectView({
       <Stack weight="semibold" mb="2">
         <Trans id="GPIMoy" />
       </Stack>
-      <InsetRingSelect
+      <Field
+        as="select"
         data-element-id="settings-character-speech-source-select"
         id="model"
+        variant="ringGrayDim"
+        scale="selectCompact"
+        rounded="md"
+        layout="borderless"
         value={speechSource}
         onChange={(event) => {
           setSpeechSettings({
@@ -55,7 +60,7 @@ export function SettingsCharacterSpeechSourceSelectView({
             <Trans id="9r6uEg" />
           </option>
         ) : null}
-        {"openai-text-to-speech" === speechSource ||
+        {speechSource === "openai-text-to-speech" ||
         (!isOrgAdmin &&
           (!chatRuntimeContext.serverHostConfig?.managed ||
             isChatFeatureEnabled(
@@ -81,9 +86,9 @@ export function SettingsCharacterSpeechSourceSelectView({
             <Trans id="E_QGRL" />
           </option>
         ) : null}
-      </InsetRingSelect>
+      </Field>
       <div className="ps-4 mt-4 border-s-2 space-y-4 dark:border-zinc-600">
-        {"elevenlabs" === speechSource ? (
+        {speechSource === "elevenlabs" ? (
           <ElevenLabsSpeechSettings
             showAdvanced={showAdvanced}
             setShowAdvanced={setShowAdvanced}
@@ -96,7 +101,7 @@ export function SettingsCharacterSpeechSourceSelectView({
             }
             useOrgEndpoint={isOrgAdmin}
           />
-        ) : "openai-text-to-speech" === speechSource ? (
+        ) : speechSource === "openai-text-to-speech" ? (
           <OpenAISpeechSettings
             showAdvanced={showAdvanced}
             setShowAdvanced={setShowAdvanced}
@@ -108,7 +113,7 @@ export function SettingsCharacterSpeechSourceSelectView({
               })
             }
           />
-        ) : "browser" === speechSource ? (
+        ) : speechSource === "browser" ? (
           <BrowserSpeechSettings
             speechSettings={speechSettings}
             handleChangeSpeechSetting={(value) =>
@@ -119,19 +124,23 @@ export function SettingsCharacterSpeechSourceSelectView({
             }
           />
         ) : null}
-        {"disabled" === speechSource ||
-        ("browser" === speechSource && isOrgAdmin) ? null : (
+        {speechSource === "disabled" ||
+        (speechSource === "browser" && isOrgAdmin) ? null : (
           <Stack space="2">
             <FieldLabel weight="semibold" fixed>
               <Trans id="oRX7OJ" />
             </FieldLabel>
-            <input
+            <Field
               data-element-id="settings-character-speech-test-input"
               type="text"
               placeholder={_({
                 id: "y8MW1k",
               })}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm dark:bg-zinc-700 dark:border-gray-600"
+              variant="raisedLight"
+              scale="field"
+              rounded="md"
+              layout="none"
+              className="dark:border-gray-600"
               autoComplete="off"
               value={content}
               onChange={(event) => setContent(event.target.value)}
@@ -143,7 +152,7 @@ export function SettingsCharacterSpeechSourceSelectView({
             />
           </Stack>
         )}
-        {"disabled" !== speechSource && (
+        {speechSource !== "disabled" && (
           <LabeledToggleSwitch
             data-element-id="character-speech-auto-play-toggle"
             label={_({

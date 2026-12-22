@@ -23,7 +23,7 @@ export const handleMessagesFunctions = async ({
 }) => {
   let handleMessagesCacheControllerResult = await handleMessagesCacheController(
       {
-        messages: messages.filter((message) => "system" !== message.role),
+        messages: messages.filter((message) => message.role !== "system"),
         cacheController,
         blobStorageController,
         pdfSupported,
@@ -31,7 +31,7 @@ export const handleMessagesFunctions = async ({
       },
     ),
     list = messages
-      .filter((message) => "system" === message.role)
+      .filter((message) => message.role === "system")
       .flatMap((item) =>
         Array.isArray(item.content)
           ? item.content
@@ -94,6 +94,6 @@ export const handleMessagesFunctions = async ({
       ? {
           parts: list,
         }
-      : void 0,
+      : undefined,
   };
 };

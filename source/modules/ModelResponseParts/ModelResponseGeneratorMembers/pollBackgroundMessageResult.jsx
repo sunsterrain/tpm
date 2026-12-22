@@ -6,7 +6,7 @@ import { pollBackgroundMessage } from "../pollBackgroundMessage.jsx";
 import { captureException } from "@sentry/browser";
 export async function pollBackgroundMessageResult() {
   if (this.backgroundRequest) {
-    if ("started" !== this.backgroundRequest.status)
+    if (this.backgroundRequest.status !== "started")
       return void console.warn(
         "Background request is already finished",
         this.backgroundRequest.status,

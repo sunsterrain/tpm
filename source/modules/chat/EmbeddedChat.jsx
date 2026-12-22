@@ -113,7 +113,7 @@ function EmbeddedChat({
   let getToolResultMessage = React.useCallback(
       (value) =>
         items.find(
-          (item) => "tool" === item.role && item.tool_call_id === value?.id,
+          (item) => item.role === "tool" && item.tool_call_id === value?.id,
         ),
       [items],
     ),
@@ -146,17 +146,21 @@ function EmbeddedChat({
                     )
                   : plugin.id === value.function.name,
               )
-            : void 0,
+            : undefined,
       [plugins],
     ),
     found = items
       .slice()
       .reverse()
-      .find((item) => "user" === item.role),
+      .find((item) => item.role === "user"),
     value3 = (
-      <div
+      <Stack
+        layout="column"
+        gap="4"
+        padding="4"
+        fullHeight
         className={joinClassNames(
-          "bg-white p-4 flex flex-col gap-4 h-full dark:bg-white/5 ",
+          "bg-white dark:bg-white/5",
           withBorders
             ? "border border-slate-200 dark:border-white/10 rounded-xl"
             : "",
@@ -257,7 +261,7 @@ function EmbeddedChat({
           overflow="yAuto"
           scrollbar
         >
-          {0 === items.length ? (
+          {items.length === 0 ? (
             <Stack
               textAlign="center"
               className="text-slate-500 dark:text-slate-400"
@@ -313,7 +317,7 @@ function EmbeddedChat({
               ((text) => {
                 if (isDisabled || !text) return;
                 let options =
-                  "string" == typeof text || Array.isArray(text)
+                  typeof text == "string" || Array.isArray(text)
                     ? {
                         role: "user",
                         content: text,
@@ -350,7 +354,7 @@ function EmbeddedChat({
               let found2 = items
                 .slice()
                 .reverse()
-                .find((item) => "user" === item.role);
+                .find((item) => item.role === "user");
               if (!found2) return;
               let index = items.lastIndexOf(found2),
                 sliced = items.slice(0, index + 1);
@@ -371,7 +375,7 @@ function EmbeddedChat({
             onEscapeWithoutContent={onEscapeWithoutContent}
           />
         </div>
-      </div>
+      </Stack>
     );
   return (
     <AttachmentViewerProvider attachmentRegistry={attachmentRegistry}>

@@ -12,6 +12,7 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { BulletList } from "../components/common/BulletList.jsx";
 import { RedStrong } from "../components/common/RedStrong.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function DataModeSelection({
   licensePayload,
   savedLicenseKey,
@@ -110,7 +111,7 @@ export function DataModeSelection({
                       <Trans id="E4xoys" />
                     </Text>
                   ) : null}
-                  {"local" === item.id && null !== state ? (
+                  {item.id === "local" && state !== null ? (
                     <Text
                       scale="xs"
                       weight="semibold"
@@ -118,7 +119,7 @@ export function DataModeSelection({
                       className="text-orange-500"
                     >
                       {(function (value2) {
-                        if (0 === value2) return "0 B";
+                        if (value2 === 0) return "0 B";
                         let value3 = Math.floor(
                           Math.log(value2) / Math.log(1024),
                         );
@@ -278,21 +279,28 @@ export function DataModeSelection({
             </FieldLabel>
           </Stack>
           <Stack my="2" textAlign="center">
-            <button
+            <Button
               data-element-id="data-mode-local-confirm-button"
               onClick={() => {
                 callback();
                 onLocalOnlyModeConfirmed();
               }}
               type="submit"
-              className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
+              variant="primary"
+              rounded="md"
+              weight="medium"
+              layout="inlineRow"
+              gap="2"
+              focusRing
+              scale="sm"
+              padding="md"
               disabled={!isChecked}
             >
               {flag ? <LoadingSpinner /> : "→"}
               <span>
                 <Trans id="xGVfLh" />
               </span>
-            </button>
+            </Button>
           </Stack>
         </Stack>
       ) : (

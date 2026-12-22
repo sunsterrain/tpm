@@ -19,10 +19,10 @@ import { ModelSearchInputView } from "./ModelSearchInputView.jsx";
 import { FinalizeResponseResetPromptButtonView } from "./FinalizeResponseResetPromptButtonView.jsx";
 import { ResponseItem } from "./ResponseItem.jsx";
 import { ResponseDeltaMessageView } from "./ResponseDeltaMessageView.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { RedCornerDot } from "../components/common/RedCornerDot.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
 export function MultiResponseGroup({
   getModelInfo,
   lookupPluginByCallParam,
@@ -286,8 +286,11 @@ export function MultiResponseGroup({
         message.contextClearedAt ? "opacity-50 hover:opacity-100" : "",
       )}
     >
-      <div
-        className={joinClassNames("mt-2 mb-2 mx-auto")}
+      <Stack
+        mb="2"
+        mt="2"
+        mx="auto"
+        className={joinClassNames()}
         style={{
           maxWidth: contentWidth,
         }}
@@ -327,9 +330,10 @@ export function MultiResponseGroup({
           ) : (
             <Text layout="rowStart" className="ms-2">
               {items.map((item) => (
-                <span
+                <Text
+                  position="relative"
                   className={joinClassNames(
-                    "relative -ms-2",
+                    "-ms-2",
                     item.id === message.primaryResponseID
                       ? "outline outline-1 outline-green-500 rounded-full border border-white dark:border-gray-600"
                       : "",
@@ -347,7 +351,7 @@ export function MultiResponseGroup({
                       defaultURL={value3[item.id]?.iconUrl}
                     />
                   )}
-                </span>
+                </Text>
               ))}
             </Text>
           )}
@@ -357,7 +361,7 @@ export function MultiResponseGroup({
             <ChevronRightIcon className="w-4 h-4" />
           )}
         </Button>
-      </div>
+      </Stack>
       {S ? (
         <ReactJsxRuntime.Fragment>
           <div
@@ -368,7 +372,7 @@ export function MultiResponseGroup({
           >
             <div className="px-2 -ms-2 sm:rounded-b-xl bg-white dark:bg-[--main-dark-color] flex items-center justify-start gap-1 sm:gap-2 sm:flex-wrap w-fit max-w-full flex-wrap">
               {items.map((item) => (
-                <button
+                <Button
                   data-element-id="multi-response-tab"
                   data-element-key={item.id}
                   data-tooltip-id="global"
@@ -384,17 +388,22 @@ export function MultiResponseGroup({
                     setState(item.id);
                     callback3(item.id);
                   }}
+                  layout="rowStart"
+                  gap="2"
+                  transition="colors"
+                  padding="icon"
+                  wrap="nowrap"
                   className={joinClassNames(
-                    "flex items-center justify-start gap-2 p-1 sm:p-2 border-b-2 transition-colors whitespace-nowrap",
+                    "sm:p-2 border-b-2",
                     item.id === _
                       ? "border-blue-500"
                       : "border-transparent hover:border-blue-300",
                   )}
                   key={item.id}
                 >
-                  <span
+                  <Text
+                    position="relative"
                     className={joinClassNames(
-                      "relative",
                       item.id === message.primaryResponseID
                         ? "outline outline-2 outline-green-500 rounded-full outline-offset-2"
                         : "",
@@ -422,8 +431,8 @@ export function MultiResponseGroup({
                     {record[item.id] ? (
                       <span className="w-2 h-2 rounded-full absolute bg-green-500 bottom-0 end-0 animate-pulse" />
                     ) : null}
-                  </span>
-                </button>
+                  </Text>
+                </Button>
               ))}
               {!readOnly && showModelSelection ? (
                 <div className="ps-4 border-s border-gray-300 dark:border-gray-600 flex items-center justify-center gap-4">

@@ -15,7 +15,7 @@ import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { IndentedColumn } from "../components/common/IndentedColumn.jsx";
 import { BodyText } from "../components/common/BodyText.jsx";
-import { FilledSelect } from "../components/common/FilledSelect.jsx";
+import { Field } from "../components/ui/Field.jsx";
 export function SettingsGeneralSoundNotificationsToggleView({
   showSuggestKeywords = true,
 }) {
@@ -105,8 +105,13 @@ export function SettingsGeneralSoundNotificationsToggleView({
             <BodyText>
               <Trans id="WAOQ5J" />
             </BodyText>
-            <FilledSelect
+            <Field
+              as="select"
               data-element-id="settings-general-auto-archive-select"
+              variant="insetSelect"
+              scale="selectTall"
+              rounded="lg"
+              layout="plain"
               value={autoArchiveOldChats}
               onChange={(event) => {
                 setAutoArchiveOldChats(Number(event.target.value));
@@ -139,7 +144,7 @@ export function SettingsGeneralSoundNotificationsToggleView({
               <option value={2160}>
                 <Trans id="x1VeBD" />
               </option>
-            </FilledSelect>
+            </Field>
           </IndentedColumn>
         ) : null}
         <ConfigurableToggleSwitch
@@ -163,8 +168,13 @@ export function SettingsGeneralSoundNotificationsToggleView({
             <BodyText>
               <Trans id="tN5-68" />
             </BodyText>
-            <FilledSelect
+            <Field
+              as="select"
               data-element-id="settings-general-auto-delete-select"
+              variant="insetSelect"
+              scale="selectTall"
+              rounded="lg"
+              layout="plain"
               value={autoDeleteArchivedChats}
               onChange={(event) => {
                 setAutoDeleteArchivedChats(Number(event.target.value));
@@ -197,7 +207,7 @@ export function SettingsGeneralSoundNotificationsToggleView({
               <option value={2160}>
                 <Trans id="x1VeBD" />
               </option>
-            </FilledSelect>
+            </Field>
           </IndentedColumn>
         ) : null}
         <ConfigurableToggleSwitch
@@ -221,12 +231,15 @@ export function SettingsGeneralSoundNotificationsToggleView({
             <BodyText>
               <Trans id="Lw8BDY" />
             </BodyText>
-            <input
+            <Field
               data-element-id="settings-general-queue-delay-input"
               type="number"
               min={1}
               max={120}
-              className="h-10 sm:text-sm disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 px-3 focus:ring-blue-600 focus:ring-2 grow w-full border-none rounded-lg"
+              variant="insetSelect"
+              scale="selectTall"
+              rounded="lg"
+              layout="plain"
               value={queueDelaySeconds}
               onChange={(event) => {
                 setQueueDelaySeconds(event.target.value);

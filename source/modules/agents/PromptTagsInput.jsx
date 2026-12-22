@@ -77,7 +77,7 @@ const PromptTagsInput = ({
     };
   }, []);
   let callback2 = (text) => {
-      if ("string" == typeof text) {
+      if (typeof text == "string") {
         let trimmed = text.trim();
         if (!trimmed) return;
         text = {
@@ -178,12 +178,12 @@ const PromptTagsInput = ({
               }
             }}
             onKeyDown={(event) => {
-              if ("Escape" === event.key) {
+              if (event.key === "Escape") {
                 setFlag(false);
                 setState(-1);
                 return;
               }
-              if ("Enter" === event.key) {
+              if (event.key === "Enter") {
                 event.preventDefault();
                 state >= 0 && items[state]
                   ? callback2(items[state])
@@ -191,21 +191,21 @@ const PromptTagsInput = ({
                 return;
               }
               if (
-                "Backspace" === event.key &&
+                event.key === "Backspace" &&
                 !value5 &&
                 allowBackspace &&
                 tags.length > 0
               )
                 return void callback3(tags.length - 1);
               !flag && items.length > 0 && setFlag(true);
-              if ("ArrowDown" === event.key) {
+              if (event.key === "ArrowDown") {
                 event.preventDefault();
                 let amount = items.length + (value6 ? 0 : -1);
                 setState((previousState) =>
                   previousState < amount ? previousState + 1 : 0,
                 );
               }
-              if ("ArrowUp" === event.key) {
+              if (event.key === "ArrowUp") {
                 event.preventDefault();
                 let amount = items.length + (value6 ? 0 : -1);
                 setState((previousState) =>

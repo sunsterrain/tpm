@@ -63,7 +63,7 @@ class EventStreamParser extends EventEmitter {
           if (done) {
             if (this.buffer) {
               let value3 = this._parseOrNull(this.buffer);
-              if (null !== value3)
+              if (value3 !== null)
                 return void this.emit("fast-response", value3);
             }
             if (this.pendingLineParts.length || this.buffer.trim())
@@ -75,7 +75,7 @@ class EventStreamParser extends EventEmitter {
           this._processBuffer();
         }
       } catch (error) {
-        if ("AbortError" === error.name) return void this._emitAborted();
+        if (error.name === "AbortError") return void this._emitAborted();
         this.emit("error", error);
       }
   }
@@ -87,7 +87,7 @@ class EventStreamParser extends EventEmitter {
       pendingLineParts.push(value);
       this.pendingLineParts = [];
       let filtered = [pendingLineParts, ...items.map((item) => [item])].filter(
-        (item) => item.some((item2) => "" !== item2.trim()),
+        (item) => item.some((item2) => item2.trim() !== ""),
       );
       for (let index = 0; index < filtered.length; index++) {
         let value3 = filtered[index],
@@ -96,7 +96,7 @@ class EventStreamParser extends EventEmitter {
             !matches || callback(value3)
               ? this._parseOrNull(value3.join(""))
               : null;
-        if (null !== value4) this.emit("data", value4);
+        if (value4 !== null) this.emit("data", value4);
         else if (matches) this.pendingLineParts = value3;
         else {
           console.error(
@@ -111,7 +111,7 @@ class EventStreamParser extends EventEmitter {
     }
   }
   _parseOrNull(text) {
-    if (!text || "" === text.trim()) return null;
+    if (!text || text.trim() === "") return null;
     try {
       return JSON.parse(text.trim());
     } catch (error) {

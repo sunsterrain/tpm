@@ -31,8 +31,8 @@ export function component(
       />
     );
   let text3 =
-      "completed" === record2.status
-        ? void 0 === checkValue
+      record2.status === "completed"
+        ? checkValue === undefined
           ? "failed"
           : checkValue
             ? "supported"

@@ -109,7 +109,7 @@ export function AttachmentViewerPanel({
                 : i18n._({
                     id: "J2eKUI",
                   }))}
-            {null != es2.size ? (
+            {es2.size != null ? (
               <ReactJsxRuntime.Fragment>
                 {" · "}
                 {formatBytes(es2.size)}
@@ -179,7 +179,7 @@ export function AttachmentViewerPanel({
                       id: "aHKcKc",
                     })
               }
-              disabled={1 === W10}
+              disabled={W10 === 1}
               onClick={() => _ViewxRef.current?.scrollToPage(W10 - 1)}
               className={joinClassNames(
                 BUTTON_BASE_CLASS,
@@ -240,7 +240,7 @@ export function AttachmentViewerPanel({
             </button>
           </Stack>
         ) : null}
-        {eu2 && "error" !== I10 ? (
+        {eu2 && I10 !== "error" ? (
           <button
             data-element-id="attachment-viewer-source-toggle-button"
             type="button"
@@ -371,7 +371,7 @@ export function AttachmentViewerPanel({
           <LoadingSpinner />
           <Trans id="nSgEqx" />
         </Stack>
-      ) : en2 && "error" !== I10 && (et2 || ed2 ? value2 : ei2) ? (
+      ) : en2 && I10 !== "error" && (et2 || ed2 ? value2 : ei2) ? (
         et2 ? (
           <Stack
             layout="row"
@@ -423,7 +423,13 @@ export function AttachmentViewerPanel({
             )}
           </Stack>
         ) : (
-          <div className="relative flex min-h-0 flex-1 flex-col bg-slate-100 dark:bg-zinc-800">
+          <Stack
+            layout="column"
+            grow
+            position="relative"
+            minHeightZero
+            className="bg-slate-100 dark:bg-zinc-800"
+          >
             {eh2 && blob ? (
               <BlobIsMarkdownView
                 blob={blob}
@@ -454,16 +460,22 @@ export function AttachmentViewerPanel({
                 key={value3}
               />
             ) : null}
-            {"loading" === I10 ? (
-              <div
+            {I10 === "loading" ? (
+              <Stack
                 role="status"
-                className="absolute inset-0 flex items-center justify-center gap-2 bg-slate-100 text-sm dark:bg-zinc-800"
+                layout="row"
+                align="center"
+                justify="center"
+                gap="2"
+                position="absolute"
+                textSize="sm"
+                className="inset-0 bg-slate-100 dark:bg-zinc-800"
               >
                 <LoadingSpinner />
                 <Trans id="nSgEqx" />
-              </div>
+              </Stack>
             ) : null}
-          </div>
+          </Stack>
         )
       ) : (
         <Stack
@@ -494,7 +506,7 @@ export function AttachmentViewerPanel({
                 i18n._({
                   id: "J2eKUI",
                 })}
-              {null != es2.size ? (
+              {es2.size != null ? (
                 <ReactJsxRuntime.Fragment>
                   {" · "}
                   {formatBytes(es2.size)}
@@ -503,7 +515,7 @@ export function AttachmentViewerPanel({
             </Text>
             <Text as="p" mt="5" scale="sm" className="leading-6" tone="soft">
               {en2 ? (
-                "error" === I10 ? (
+                I10 === "error" ? (
                   <Trans id="PCZK5_" />
                 ) : (
                   <Trans id="9K48yf" />

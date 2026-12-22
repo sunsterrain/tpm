@@ -1,8 +1,20 @@
+import { Button } from "../ui/Button.jsx";
 export function SaveAiCharacterChangesButton(props) {
   return (
-    <button
+    <Button
       data-element-id="save-ai-character-changes-button"
-      className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500 disabled:bg-gray-400 disabled:cursor-default transition-colors whitespace-nowrap gap-1 dark:focus-visible:ring-offset-black"
+      variant="primaryFlat"
+      rounded="md"
+      weight="medium"
+      layout="inlineRow"
+      gap="1"
+      transition="colors"
+      scale="sm"
+      padding="md"
+      wrap="nowrap"
+      border
+      disabledCursor
+      className="border-transparent shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500 disabled:bg-gray-400 dark:focus-visible:ring-offset-black"
       {...props}
     />
   );

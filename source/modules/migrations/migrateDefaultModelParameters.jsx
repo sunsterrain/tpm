@@ -18,8 +18,8 @@ export const migrateDefaultModelParameters = async () => {
   }).forEach(([value2, value3]) => {
     let tryParseJsonResult = getLocalStorage().getItem(value3)
       ? tryParseJson(getLocalStorage().getItem(value3))
-      : void 0;
-    void 0 !== tryParseJsonResult && (value[value2] = tryParseJsonResult);
+      : undefined;
+    tryParseJsonResult !== undefined && (value[value2] = tryParseJsonResult);
   });
   getLocalStorage().setItem(
     "TM_useDefaultModelParameters",

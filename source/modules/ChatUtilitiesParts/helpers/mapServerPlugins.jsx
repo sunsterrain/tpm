@@ -10,10 +10,10 @@ export let mapServerPlugins = (value2) =>
     emoji: null,
     isServerPlugin: true,
     hideUsageInUserConversation:
-      void 0 !== item.hideUsageInUserConversation &&
+      item.hideUsageInUserConversation !== undefined &&
       item.hideUsageInUserConversation,
     turnedOnByDefault:
-      void 0 !== item.turnedOnByDefault && item.turnedOnByDefault,
+      item.turnedOnByDefault !== undefined && item.turnedOnByDefault,
     userSettings: null,
     mcpHttpPlugin: true,
     createdAt: item.createdAt || new Date(),

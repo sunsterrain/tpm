@@ -9,7 +9,7 @@ export const AlternatingArrows = () => {
   let [text, setText] = React.useState("left");
   React.useEffect(() => {
     let setIntervalResult = setInterval(() => {
-      setText((previousText) => ("left" === previousText ? "right" : "left"));
+      setText((previousText) => (previousText === "left" ? "right" : "left"));
     }, 1500);
     return () => clearInterval(setIntervalResult);
   }, []);
@@ -23,10 +23,13 @@ export const AlternatingArrows = () => {
       justify="center"
     >
       <Text flex className="flex-col" gap="2" fullWidth>
-        <span
+        <Text
+          layout="row"
+          gap="2"
+          padding="3"
           className={joinClassNames(
-            "left" === text ? "w-2/3" : "w-1/2",
-            "p-3 flex items-center gap-2 bg-blue-600 h-fit rounded-2xl transition-all",
+            "bg-blue-600 h-fit rounded-2xl transition-all",
+            text === "left" ? "w-2/3" : "w-1/2",
           )}
         >
           <Text
@@ -44,18 +47,18 @@ export const AlternatingArrows = () => {
           <Text flex className="flex-col" gap="1" fullWidth>
             <span
               className={joinClassNames(
-                "left" === text ? "w-2/3" : "w-full",
+                text === "left" ? "w-2/3" : "w-full",
                 "animate-pulse h-2 bg-white/80 rounded-xl transition-all",
               )}
             />
             <span
               className={joinClassNames(
-                "left" === text ? "w-full" : "w-1/2",
+                text === "left" ? "w-full" : "w-1/2",
                 "animate-pulse h-2 bg-white/90 rounded-xl transition-all",
               )}
             />
           </Text>
-        </span>
+        </Text>
         <Text
           layout="row"
           gap="1"
@@ -63,26 +66,30 @@ export const AlternatingArrows = () => {
           scale="sm"
           weight="semibold"
         >
-          <span
+          <Text
+            rounded="full"
+            padding="1"
             className={joinClassNames(
-              "left" === text ? "bg-slate-900/20 animate-pulse" : "bg-white",
-              "p-1 transition-all rounded-full",
+              "transition-all",
+              text === "left" ? "bg-slate-900/20 animate-pulse" : "bg-white",
             )}
           >
             <ChevronLeftIcon className="w-4 h-4" />
-          </span>
+          </Text>
           <span>
-            {"left" === text ? 1 : 2}
+            {text === "left" ? 1 : 2}
             {" / 2"}
           </span>
-          <span
+          <Text
+            rounded="full"
+            padding="1"
             className={joinClassNames(
-              "right" === text ? "bg-slate-900/20 animate-pulse" : "bg-white",
-              "p-1 transition-all rounded-full",
+              "transition-all",
+              text === "right" ? "bg-slate-900/20 animate-pulse" : "bg-white",
             )}
           >
             <ChevronRightIcon className="w-4 h-4" />
-          </span>
+          </Text>
         </Text>
         <Text
           mt="2"
@@ -112,19 +119,19 @@ export const AlternatingArrows = () => {
           <Text fullWidth layout="start" flex gap="2" className="flex-col">
             <span
               className={joinClassNames(
-                "left" === text ? "w-2/3" : "w-full",
+                text === "left" ? "w-2/3" : "w-full",
                 "h-2 bg-slate-900/5 rounded-full animate-pulse transition-all duration-500",
               )}
             />
             <span
               className={joinClassNames(
-                "left" === text ? "w-full" : "w-1/2",
+                text === "left" ? "w-full" : "w-1/2",
                 "h-2 bg-slate-900/10 rounded-full animate-pulse transition-all duration-500",
               )}
             />
             <span
               className={joinClassNames(
-                "left" === text ? "w-3/4" : "w-full",
+                text === "left" ? "w-3/4" : "w-full",
                 "h-2 bg-slate-900/5 rounded-full animate-pulse transition-all duration-500",
               )}
             />{" "}

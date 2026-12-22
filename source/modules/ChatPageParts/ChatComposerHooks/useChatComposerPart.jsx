@@ -74,23 +74,23 @@ export function useChatComposerPart({
                 setEdittingIndex(edittingIndex2);
                 setState3([]);
                 if (
-                  "system" === value6Entry.role &&
+                  value6Entry.role === "system" &&
                   value6Entry.originalContent
                 )
                   setContent(value6Entry.originalContent);
-                else if ("string" == typeof value6Entry.content)
+                else if (typeof value6Entry.content == "string")
                   setContent(value6Entry.content);
                 else {
                   setContent(
-                    value6Entry.content?.find?.((item) => "text" === item.type)
+                    value6Entry.content?.find?.((item) => item.type === "text")
                       ?.text || "",
                   );
-                  "assistant" !== value6Entry.role &&
+                  value6Entry.role !== "assistant" &&
                     setState3(
                       handleContentAttachments({
                         content: value6Entry.content,
                         attachments: attachmentRegistry,
-                      })?.filter?.((item) => "text" !== item.type) || [],
+                      })?.filter?.((item) => item.type !== "text") || [],
                     );
                 }
                 callback17(true);

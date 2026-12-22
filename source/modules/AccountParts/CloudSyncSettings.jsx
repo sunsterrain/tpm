@@ -27,9 +27,7 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Button } from "../components/ui/Button.jsx";
-import { TinyCaption } from "../components/common/TinyCaption.jsx";
 import { DividedColumn } from "../components/common/DividedColumn.jsx";
-import { HoverRowButton } from "../components/common/HoverRowButton.jsx";
 import { DarkIconBadge } from "../components/common/DarkIconBadge.jsx";
 export function CloudSyncSettings({
   showKBTab,
@@ -112,11 +110,23 @@ export function CloudSyncSettings({
             rounded="md"
             align="stretch"
           >
-            <button
+            <Button
               data-element-id="settings-cloud-sync-button"
               onClick={sync}
               disabled={loading || syncLoading}
-              className="antialiased h-9 px-3 sm:px-3.5 rounded-lg justify-center items-center gap-1.5 inline-flex text-center text-sm font-semibold leading-5 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:text-neutral-500 focus-visible:outline-offset-2 transition-colors text-white bg-blue-600 hover:bg-blue-600/80 active:bg-blue-600/75 focus-visible:outline-blue-600 rounded-e-none  truncate"
+              variant="solid"
+              rounded="lg"
+              weight="semibold"
+              layout="inlineCenter"
+              gap="1.5"
+              transition="colors"
+              scale="sm"
+              padding="narrow"
+              align="center"
+              truncate
+              antialiased
+              outlineOffset
+              className="h-9 sm:px-3.5 leading-5 rounded-e-none"
             >
               <RefreshIcon
                 className={JoinClassNames(
@@ -125,7 +135,7 @@ export function CloudSyncSettings({
                 )}
               />
               <Trans id="lb_UU4" />
-            </button>
+            </Button>
             <Menu as="div" className="relative">
               <MenuButton
                 data-element-id="settings-cloud-sync-menu-button"
@@ -161,14 +171,25 @@ export function CloudSyncSettings({
                   </Button>
                 </MenuItem>
                 <MenuItem>
-                  <button
+                  <Button
                     data-element-id="settings-cloud-sync-clear-menu-item"
                     onClick={() => setShowClearAllWarning(true)}
-                    className="text-red-600 dark:text-red-400 data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 w-full rounded-[10px] antialiased flex-none text-sm flex items-center gap-2 truncate px-2 py-2 cursor-pointer hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25"
+                    variant="menuDanger"
+                    menuFocus
+                    rounded="tenPx"
+                    layout="row"
+                    gap="2"
+                    fullWidth
+                    scale="sm"
+                    padding="slim"
+                    cursor="pointer"
+                    truncate
+                    antialiased
+                    className="flex-none"
                   >
                     <TrashIcon className="w-4 h-4" />
                     <Trans id="k_1j8x" />
-                  </button>
+                  </Button>
                 </MenuItem>
               </MenuItems>
             </Menu>
@@ -176,18 +197,21 @@ export function CloudSyncSettings({
         </div>
         {syncStats && showSyncStorageStats ? (
           <Stack layout="column" gap="2">
-            <div
+            <Stack
+              layout="row"
+              align="center"
+              gap="2"
               className={JoinClassNames(
                 cloudUser?.orgID ? "" : "justify-between",
-                "flex items-center gap-2",
               )}
             >
               <Stack layout="row" align="center" gap="2">
-                <span
-                  className={JoinClassNames(
-                    syncLoading ? "opacity-50" : "",
-                    "font-medium text-xs flex items-center gap-1",
-                  )}
+                <Text
+                  scale="xs"
+                  weight="medium"
+                  layout="row"
+                  gap="1"
+                  className={JoinClassNames(syncLoading ? "opacity-50" : "")}
                 >
                   <span>
                     {LocalizedFileSizeFormatter(syncStats.totalUsageBytes)}
@@ -210,10 +234,10 @@ export function CloudSyncSettings({
                       )
                     </Text>
                   ) : null}
-                </span>
+                </Text>
               </Stack>
               {syncStats?.isPaid || cloudUser?.orgID ? null : (
-                <button
+                <Button
                   data-element-id="settings-cloud-sync-account-settings-button"
                   onClick={() => {
                     if (onSwitchToAccountSettings) {
@@ -232,13 +256,15 @@ export function CloudSyncSettings({
                       }, 500);
                     }
                   }}
-                  className="text-blue-600 dark:text-blue-400 text-xs font-semibold hover:text-blue-700"
+                  variant="linkHover"
+                  weight="semibold"
+                  scale="xs"
                 >
                   {"→ "}
                   <Trans id="ENL1AG" />
-                </button>
+                </Button>
               )}
-            </div>
+            </Stack>
             <Stack layout="row" align="center" justify="between" gap="2">
               {cloudUser?.orgID || !syncStats.storageBreakdown ? null : (
                 <StorageBreakdownLimitUsageBytesView
@@ -289,7 +315,7 @@ export function CloudSyncSettings({
                     <Trans id="b2Rfvo" />
                   </p>
                 </div>
-                <button
+                <Button
                   data-element-id="settings-cloud-sync-review-unsynced-button"
                   type="button"
                   onClick={() => {
@@ -297,10 +323,18 @@ export function CloudSyncSettings({
                       new CustomEvent("open-unsynced-chats"),
                     );
                   }}
-                  className="shrink-0 rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-600/80 active:bg-red-600/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 transition-colors"
+                  rounded="lg"
+                  weight="semibold"
+                  transition="colors"
+                  scale="xs"
+                  padding="compact"
+                  noShrink
+                  outlineOffset
+                  ring
+                  className="bg-red-600 text-white hover:bg-red-600/80 active:bg-red-600/75 focus-visible:outline-2 focus-visible:outline-red-600"
                 >
                   <Trans id="5k0NLb" />
-                </button>
+                </Button>
               </Stack>
             ) : null}
             {!syncLoading && syncError && syncDetails.pendingChangesCount ? (
@@ -366,9 +400,14 @@ export function CloudSyncSettings({
           </Text>
           <Stack layout="column" gap="4">
             <div>
-              <TinyCaption>
+              <Text
+                as="p"
+                tone="soft"
+                weight="medium"
+                className="text-[10px] tracking-tight"
+              >
                 <Trans id="a8bOgs" />
-              </TinyCaption>
+              </Text>
               <DividedColumn>
                 {[
                   {
@@ -413,11 +452,17 @@ export function CloudSyncSettings({
                     storageBreakdown =
                       syncStats?.storageBreakdown && !syncError && value3 > 0;
                   return (
-                    <HoverRowButton
+                    <Button
                       data-element-id="settings-cloud-sync-data-type-button"
                       data-element-key={item.value}
                       disabled={loading}
                       onClick={() => handleChangeType(item.value)}
+                      variant="ghost"
+                      layout="rowBetween"
+                      gap="2"
+                      transition="all"
+                      padding="slim"
+                      className="-mx-2 hover:rounded-lg"
                       key={item.value}
                     >
                       <Text layout="row" gap="2">
@@ -428,9 +473,11 @@ export function CloudSyncSettings({
                           {i18n._(DATA_TYPE_LABEL_MESSAGES[item.value])}
                         </span>
                       </Text>
-                      <span
+                      <Text
+                        layout="row"
+                        gap="2"
                         className={JoinClassNames(
-                          "text-slate-600 dark:text-slate-300 flex items-center gap-2",
+                          "text-slate-600 dark:text-slate-300",
                           loading ? "opacity-50" : "",
                         )}
                       >
@@ -456,20 +503,31 @@ export function CloudSyncSettings({
                           </ReactJsxRuntime.Fragment>
                         ) : null}
                         <ChevronRightIcon className="w-3.5 h-3.5 shrink-0" />
-                      </span>
-                    </HoverRowButton>
+                      </Text>
+                    </Button>
                   );
                 })}
               </DividedColumn>
             </div>
             <div>
-              <TinyCaption>
+              <Text
+                as="p"
+                tone="soft"
+                weight="medium"
+                className="text-[10px] tracking-tight"
+              >
                 <Trans id="lM3ekR" />
-              </TinyCaption>
+              </Text>
               <DividedColumn>
-                <HoverRowButton
+                <Button
                   data-element-id="settings-cloud-sync-shared-links-button"
                   onClick={() => setShowSharedLinksManagement(true)}
+                  variant="ghost"
+                  layout="rowBetween"
+                  gap="2"
+                  transition="all"
+                  padding="slim"
+                  className="-mx-2 hover:rounded-lg"
                 >
                   <Text layout="row" gap="2">
                     <DarkIconBadge>
@@ -486,10 +544,16 @@ export function CloudSyncSettings({
                   >
                     <ChevronRightIcon className="w-3.5 h-3.5 shrink-0" />
                   </Text>
-                </HoverRowButton>
-                <HoverRowButton
+                </Button>
+                <Button
                   data-element-id="settings-cloud-sync-recently-deleted-button"
                   onClick={() => setShowRecentlyDeleted(true)}
+                  variant="ghost"
+                  layout="rowBetween"
+                  gap="2"
+                  transition="all"
+                  padding="slim"
+                  className="-mx-2 hover:rounded-lg"
                 >
                   <Text layout="row" gap="2">
                     <DarkIconBadge>
@@ -506,7 +570,7 @@ export function CloudSyncSettings({
                   >
                     <ChevronRightIcon className="w-3.5 h-3.5 shrink-0" />
                   </Text>
-                </HoverRowButton>
+                </Button>
               </DividedColumn>
             </div>
           </Stack>

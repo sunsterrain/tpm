@@ -14,7 +14,7 @@ export const handleMessagesIsHiddenToolCall = ({
   let set = new Set();
   return messages.flatMap((message) => {
     if (!message) return [message];
-    if ("tool" === message.role) {
+    if (message.role === "tool") {
       let type;
       return (message.tool_call_id
         ? set.has(message.tool_call_id)
@@ -25,7 +25,7 @@ export const handleMessagesIsHiddenToolCall = ({
             },
           })) &&
         ((type = message.pluginResponse?.type),
-        "error" === message.format ||
+        message.format === "error" ||
           !type ||
           hiddenToolCallStates.includes(type))
         ? []

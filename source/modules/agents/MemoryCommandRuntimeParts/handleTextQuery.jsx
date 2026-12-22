@@ -16,7 +16,7 @@ export const handleTextQuery = ({ text, query, radius = 60 }) => {
     line: length,
     snippet: parts
       .map((part, index2) => {
-        let text2 = 0 === index2 && value > 0 ? "…" : "",
+        let text2 = index2 === 0 && value > 0 ? "…" : "",
           text3 =
             index2 === parts.length - 1 && value2 < text.length ? "…" : "";
         return `${length2 + index2}|${text2}${part}${text3}`;

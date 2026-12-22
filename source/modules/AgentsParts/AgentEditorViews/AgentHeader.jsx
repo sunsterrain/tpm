@@ -20,9 +20,9 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import * as React from "react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 import { GreenStatusDot } from "../../components/common/GreenStatusDot.jsx";
 import { GrayStatusDot } from "../../components/common/GrayStatusDot.jsx";
-import { Button } from "../../components/ui/Button.jsx";
 import { InlineMono } from "../../components/common/InlineMono.jsx";
 export function AgentHeader({
   editorHeaderClassName,
@@ -52,12 +52,17 @@ export function AgentHeader({
       )}
     >
       <Stack layout="row" align="center" gap="2">
-        <div
+        <Stack
+          layout="row"
+          align="center"
+          justify="center"
+          rounded="md"
+          bordered
           className={joinClassNames(
+            "w-10 h-10",
             H10
               ? "border-gray-200 dark:border-zinc-700"
               : "border-dashed border-gray-400 dark:border-zinc-600",
-            "w-10 h-10 border flex items-center justify-center rounded-md",
           )}
         >
           {H10 ? (
@@ -70,7 +75,7 @@ export function AgentHeader({
           ) : (
             <AgentsView3 />
           )}
-        </div>
+        </Stack>
         <div>
           <Stack
             truncate
@@ -89,7 +94,7 @@ export function AgentHeader({
                   id: "ObO4w4",
                 })}
             </Text>
-            <button
+            <Button
               data-element-id="agents-editor-pin-button"
               onClick={() => ty2(!tj2)}
               data-tooltip-id="global"
@@ -102,11 +107,13 @@ export function AgentHeader({
                       id: "NGcwCb",
                     })
               }
+              rounded="sm"
+              transition="all"
+              padding="icon"
               className={joinClassNames(
                 tj2
                   ? "hover:bg-blue-50 dark:hover:bg-blue-700/40"
                   : "hover:bg-gray-100 dark:hover:bg-gray-800/80",
-                "p-1 rounded transition-all",
               )}
             >
               {tj2 ? (
@@ -114,7 +121,7 @@ export function AgentHeader({
               ) : (
                 <PinOutlineIcon className="text-gray-400 h-4 w-4" />
               )}
-            </button>
+            </Button>
           </Stack>
           <Text
             layout="row"
@@ -251,7 +258,7 @@ export function AgentHeader({
                                     )}
                                   </ReactJsxRuntime.Fragment>
                                 )}
-                                {0 === index && (
+                                {index === 0 && (
                                   <Text
                                     className="ms-2"
                                     inlineBlock

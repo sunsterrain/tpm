@@ -11,7 +11,10 @@ import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Field } from "../components/ui/Field.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function ProviderFormField({
   provider,
   settings,
@@ -46,17 +49,21 @@ export function ProviderFormField({
   }) => {
     let setting2 = settings?.[setting.name] || "",
       value = draftSettings?.hasOwnProperty(setting.name),
-      matches = "password" === setting.type,
+      matches = setting.type === "password",
       draftSetting = draftSettings?.[setting.name],
-      value2 = value ? (void 0 !== draftSetting ? draftSetting : "") : setting2,
+      value2 = value
+        ? draftSetting !== undefined
+          ? draftSetting
+          : ""
+        : setting2,
       isMissing = setting2 && !value,
       maskSecretResult = matches ? maskSecret(setting2) : setting2,
       isMissing2 = setting2 && !value;
-    if ("boolean" === setting.type) {
+    if (setting.type === "boolean") {
       let flag2 = settings?.[setting.name],
         enabled = value
           ? !!draftSetting
-          : !!("boolean" == typeof flag2 ? flag2 : setting.defaultValue);
+          : !!(typeof flag2 == "boolean" ? flag2 : setting.defaultValue);
       return (
         <Stack
           data-element-id="provider-settings-form-field-item"
@@ -68,9 +75,13 @@ export function ProviderFormField({
           key={setting.name}
         >
           <Stack layout="column" grow>
-            <label
+            <FieldLabel
               htmlFor={provider.id + setting.name}
-              className="antialiased text-sm font-semibold text-slate-900 leading-5 dark:text-white"
+              tone="strong"
+              scale="sm"
+              weight="semibold"
+              leading="5"
+              className="antialiased"
             >
               {handleI18nText({
                 i18n,
@@ -81,7 +92,7 @@ export function ProviderFormField({
                   *
                 </Text>
               ) : null}
-            </label>
+            </FieldLabel>
             {setting.description ? (
               <Text
                 as="p"
@@ -118,9 +129,14 @@ export function ProviderFormField({
         layout="column"
         key={setting.name}
       >
-        <label
+        <FieldLabel
           htmlFor={provider.id + setting.name}
-          className="flex items-center gap-2 antialiased text-sm font-semibold text-slate-900 leading-5 dark:text-white"
+          tone="strong"
+          scale="sm"
+          weight="semibold"
+          gap="2"
+          leading="5"
+          className="flex items-center antialiased"
         >
           <span>
             {handleI18nText({
@@ -151,7 +167,7 @@ export function ProviderFormField({
               <ExternalLinkIcon width={14} height={14} />
             </a>
           ) : null}
-        </label>
+        </FieldLabel>
         {setting.description ? (
           <Text as="p" scale="xs" tone="body" className="leading-5">
             {handleI18nText({
@@ -192,12 +208,18 @@ export function ProviderFormField({
           </div>
         ) : (
           <Stack mt="2" layout="row" gap="2">
-            <input
+            <Field
               dir="ltr"
               data-element-id="provider-settings-form-field-input"
               id={provider.id + setting.name}
               ref={autoFocus2 ? ref : null}
-              className="px-4 h-11 grow w-full text-sm bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-slate-400 placeholder:opacity-50 focus:ring-blue-600 focus:ring-2 focus:ring-inset border-none rounded-xl disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 "
+              variant="inset"
+              rounded="xl"
+              layout="plain"
+              padding="x4"
+              fullWidth
+              text="sm"
+              className="h-11 placeholder:opacity-50"
               value={value2}
               onChange={(event) =>
                 callback({
@@ -241,20 +263,26 @@ export function ProviderFormField({
           callback2({
             setting: requiredSetting,
             required: true,
-            autoFocus: 0 === index && autoFocus,
-            showGuideURL: 0 === index,
+            autoFocus: index === 0 && autoFocus,
+            showGuideURL: index === 0,
           }),
         )}
       </Stack>
       {optionalSettings.length > 0 ? (
         <Stack space="2">
-          <button
+          <Button
             data-element-id="provider-settings-form-optional-fields-button"
             type="button"
             onClick={() => setFlag((previousFlag) => !previousFlag)}
             disabled={disabled}
+            weight="semibold"
+            layout="row"
+            gap="2"
+            transition="colors"
+            scale="xs"
+            antialiased
             className={joinClassNames(
-              "flex items-center gap-2 transition-colors antialiased text-blue-600 dark:text-blue-500 font-semibold text-xs disabled:opacity-50",
+              "text-blue-600 dark:text-blue-500 disabled:opacity-50",
               disabled ? "" : "hover:underline",
             )}
           >
@@ -275,7 +303,7 @@ export function ProviderFormField({
             ) : (
               <ChevronDownIcon width={12} height={12} />
             )}
-          </button>
+          </Button>
           {flag ? (
             <div className="pt-2 border-s border-slate-200 dark:border-slate-800 ms-1.5 ps-4 space-y-4">
               {optionalSettings.map((optionalSetting) =>

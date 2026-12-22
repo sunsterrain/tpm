@@ -11,6 +11,7 @@ import { Stack } from "../../components/ui/Stack.jsx";
 import { TextLink } from "../../components/ui/TextLink.jsx";
 import { FieldLabel } from "../../components/ui/FieldLabel.jsx";
 import { MonoBlock } from "../../components/common/MonoBlock.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 import { GrayCaptionBlock } from "../../components/common/GrayCaptionBlock.jsx";
 export function McpSetupLearnMoreLink({
   savedMCPConnectorDetails,
@@ -52,8 +53,7 @@ export function McpSetupLearnMoreLink({
         <Trans id="FrJa45" />{" "}
         <TextLink
           data-element-id="mcp-setup-learn-more-link"
-          className="text-blue-500"
-          variant="hoverUnderline"
+          variant="link"
           href="https://www.typingmind.com/mcp"
           target="_blank"
         >
@@ -71,7 +71,7 @@ export function McpSetupLearnMoreLink({
         >
           <Stack space="2">
             <FieldLabel weight="semibold" scale="sm">
-              {"remote" === savedMCPConnectorDetails.lastSetupServerMode ? (
+              {savedMCPConnectorDetails.lastSetupServerMode === "remote" ? (
                 <Trans id="oDbxz7" />
               ) : (
                 <Trans id="vhvVOh" />
@@ -79,7 +79,7 @@ export function McpSetupLearnMoreLink({
             </FieldLabel>
             <MonoBlock>{savedMCPConnectorDetails.url}</MonoBlock>
           </Stack>
-          {"local" === savedMCPConnectorDetails.lastSetupServerMode ? (
+          {savedMCPConnectorDetails.lastSetupServerMode === "local" ? (
             <Stack space="2">
               <FieldLabel weight="semibold" scale="sm">
                 <Trans id="s6wXWY" />
@@ -111,7 +111,7 @@ export function McpSetupLearnMoreLink({
                 />
               </Stack>
             </Stack>
-          ) : "remote" === savedMCPConnectorDetails.lastSetupServerMode ? (
+          ) : savedMCPConnectorDetails.lastSetupServerMode === "remote" ? (
             <Stack space="2">
               <FieldLabel weight="semibold" scale="sm">
                 <Trans id="yNsVqk" />
@@ -124,7 +124,7 @@ export function McpSetupLearnMoreLink({
               <span>
                 <Trans id="uAQUqI" />
               </span>
-              <button
+              <Button
                 data-element-id="mcp-setup-status-check-button"
                 onClick={async () => {
                   N10 ||
@@ -133,10 +133,12 @@ export function McpSetupLearnMoreLink({
                       authToken: savedMCPConnectorDetails.token,
                     });
                 }}
-                className="p-2 text-blue-500 hover:underline font-semibold"
+                variant="link"
+                weight="semibold"
+                padding="iconMd"
               >
                 <Trans id="vVs0rW" />
-              </button>
+              </Button>
             </FieldLabel>
             <Stack layout="row" align="center" justify="start" gap="2">
               {N10 ? (
@@ -186,7 +188,7 @@ export function McpSetupLearnMoreLink({
                 </Text>
               )}
               onConfirmed={() => {
-                setSavedMCPConnectorDetails(void 0);
+                setSavedMCPConnectorDetails(undefined);
                 C10("");
                 L10("");
                 $10("waiting");
@@ -226,7 +228,7 @@ export function McpSetupLearnMoreLink({
                 rounded="lg"
                 extraClassName="text-white"
               >
-                {"local" === S10
+                {S10 === "local"
                   ? callback({
                       id: "d5zxa4",
                     })
@@ -236,7 +238,7 @@ export function McpSetupLearnMoreLink({
               </Stack>
             ) : null}
           </Stack>
-          {"" === S10 ? (
+          {S10 === "" ? (
             <Stack layout="column" gap="4">
               {[
                 {
@@ -369,7 +371,7 @@ export function McpSetupLearnMoreLink({
               </div>
             </Stack>
           ) : null}
-          {"remote" === S10 ? (
+          {S10 === "remote" ? (
             <Stack
               as="form"
               data-element-id="mcp-setup-remote-form"
@@ -387,8 +389,7 @@ export function McpSetupLearnMoreLink({
                   </span>{" "}
                   <TextLink
                     data-element-id="mcp-setup-remote-help-link"
-                    className="text-blue-500"
-                    variant="hoverUnderline"
+                    variant="link"
                     href="https://www.typingmind.com/mcp"
                     target="_blank"
                   >
@@ -446,7 +447,7 @@ export function McpSetupLearnMoreLink({
                 </div>
               </Stack>
               <Stack layout="row" align="center" justify="between" gap="2">
-                {"" !== S10 ? (
+                {S10 !== "" ? (
                   <ThemedButton
                     data-element-id="mcp-setup-back-button"
                     onClick={() => {
@@ -457,7 +458,7 @@ export function McpSetupLearnMoreLink({
                     <Trans id="iH8pgl" />
                   </ThemedButton>
                 ) : null}
-                {"waiting" === T10 ? (
+                {T10 === "waiting" ? (
                   <Stack
                     layout="row"
                     align="center"
@@ -475,13 +476,13 @@ export function McpSetupLearnMoreLink({
                 )}
                 <ThemedButton
                   data-element-id="mcp-setup-remote-connect-button"
-                  disabled={"waiting" === T10}
+                  disabled={T10 === "waiting"}
                   type="submit"
                 >
                   <Trans id="iSLIjg" />
                 </ThemedButton>
               </Stack>
-              {"connected" === T10 && (
+              {T10 === "connected" && (
                 <div>
                   <Stack
                     layout="row"
@@ -510,7 +511,7 @@ export function McpSetupLearnMoreLink({
                   </Stack>
                 </div>
               )}
-              {"error" === T10 && (
+              {T10 === "error" && (
                 <Stack
                   layout="row"
                   align="center"
@@ -531,7 +532,7 @@ export function McpSetupLearnMoreLink({
                 </Stack>
               )}
             </Stack>
-          ) : "local" === S10 ? (
+          ) : S10 === "local" ? (
             <Stack mt="4">
               <FieldLabel weight="semibold" scale="sm">
                 <span>
@@ -539,8 +540,7 @@ export function McpSetupLearnMoreLink({
                 </span>{" "}
                 <TextLink
                   data-element-id="mcp-setup-local-help-link"
-                  className="text-blue-500"
-                  variant="hoverUnderline"
+                  variant="link"
                   href="https://www.typingmind.com/mcp"
                   target="_blank"
                 >
@@ -571,7 +571,7 @@ export function McpSetupLearnMoreLink({
               <GrayCaptionBlock>
                 <Trans id="oBPgv1" />
               </GrayCaptionBlock>
-              {"waiting" === T10 ? (
+              {T10 === "waiting" ? (
                 <Stack
                   layout="row"
                   align="center"
@@ -586,7 +586,7 @@ export function McpSetupLearnMoreLink({
                   </span>
                 </Stack>
               ) : null}
-              {"connected" === T10 ? (
+              {T10 === "connected" ? (
                 <Stack my="4" space="1">
                   <Stack
                     layout="row"
@@ -607,7 +607,7 @@ export function McpSetupLearnMoreLink({
                   </div>
                 </Stack>
               ) : null}
-              {"error" === T10 ? (
+              {T10 === "error" ? (
                 <Stack
                   layout="row"
                   align="center"
@@ -637,7 +637,7 @@ export function McpSetupLearnMoreLink({
                 justify="between"
                 gap="2"
               >
-                {"" !== S10 ? (
+                {S10 !== "" ? (
                   <ThemedButton
                     data-element-id="mcp-setup-back-button"
                     onClick={() => {
@@ -648,7 +648,7 @@ export function McpSetupLearnMoreLink({
                     <Trans id="iH8pgl" />
                   </ThemedButton>
                 ) : null}
-                {"connected" === T10 ? (
+                {T10 === "connected" ? (
                   <ThemedButton
                     data-element-id="mcp-setup-get-started-button"
                     onClick={J10}

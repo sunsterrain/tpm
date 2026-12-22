@@ -27,7 +27,7 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
         });
         if (response.ok) return void setFlag(true);
         setText(
-          403 === response.status
+          response.status === 403
             ? i18n._({
                 id: "3i1D2L",
               })
@@ -81,14 +81,13 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
     <Stack
       as="main"
       data-element-id="public-chat-session-gate"
-      layout="row"
-      className="min-h-dvh flex-col"
+      layout="column"
       align="center"
       justify="center"
       gap="4"
-      extraClassName="bg-white"
-      px="6"
       textAlign="center"
+      px="6"
+      className="min-h-dvh bg-white"
     >
       {text ? (
         <ReactJsxRuntime.Fragment>

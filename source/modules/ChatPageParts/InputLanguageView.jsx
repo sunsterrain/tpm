@@ -6,13 +6,13 @@ import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function InputLanguageView({ input: input2, language }) {
-  let value = "python" === language ? input2.packages : input2.libraries,
+  let value = language === "python" ? input2.packages : input2.libraries,
     items = Array.isArray(value)
-      ? value.filter((item) => "string" == typeof item)
+      ? value.filter((item) => typeof item == "string")
       : [],
     items2 = Array.isArray(input2.attachmentIDs)
       ? input2.attachmentIDs.filter(
-          (attachmentID) => "string" == typeof attachmentID,
+          (attachmentID) => typeof attachmentID == "string",
         )
       : [],
     text = `${String(input2.code.split("\n").length).length + 2}ch`,
@@ -20,7 +20,7 @@ export function InputLanguageView({ input: input2, language }) {
   return (
     <Stack minZero>
       <Stack space="3" px="4" py="3" textSize="xs">
-        {"string" == typeof input2.task_description &&
+        {typeof input2.task_description == "string" &&
         input2.task_description.trim() ? (
           <p className="break-words text-sm leading-6 text-gray-900 dark:text-gray-100">
             {input2.task_description}
@@ -46,7 +46,7 @@ export function InputLanguageView({ input: input2, language }) {
           {items.length ? (
             <ReactJsxRuntime.Fragment>
               <dt className={text2}>
-                {"python" === language ? (
+                {language === "python" ? (
                   <Trans id="IzOaIb" />
                 ) : (
                   <Trans id="o2Ucvk" />
@@ -64,7 +64,7 @@ export function InputLanguageView({ input: input2, language }) {
               </dd>
             </ReactJsxRuntime.Fragment>
           ) : null}
-          {"string" == typeof input2.session_id && input2.session_id ? (
+          {typeof input2.session_id == "string" && input2.session_id ? (
             <ReactJsxRuntime.Fragment>
               <dt className={text2}>
                 <Trans id="CqO9qC" />
@@ -87,7 +87,7 @@ export function InputLanguageView({ input: input2, language }) {
         extraClassName="dark:border-gray-700"
       >
         <Text scale="xs" weight="medium" tone="grayMuted">
-          {"python" === language ? "Python" : "JavaScript"}
+          {language === "python" ? "Python" : "JavaScript"}
         </Text>
         <CopyContentButton content={input2.code} />
       </Stack>

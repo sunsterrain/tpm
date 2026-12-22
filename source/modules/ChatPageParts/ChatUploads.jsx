@@ -139,7 +139,7 @@ export function createChatUploads() {
     }
     async uploadFile(value, { temporary, signal } = {}) {
       let handleTextFilenameResult;
-      if ("tm_text_file" === value.type)
+      if (value.type === "tm_text_file")
         handleTextFilenameResult = handleTextFilename({
           text: value.text,
           filename: value.metadata.name + ".txt",

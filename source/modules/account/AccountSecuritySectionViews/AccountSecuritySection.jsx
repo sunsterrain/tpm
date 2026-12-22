@@ -22,6 +22,7 @@ import { UserSecurityPasskeyNameFormView } from "../MfaProofForm.jsx";
 import { MfaProofCancelButtonView } from "../MfaProofForm.jsx";
 import { MfaRecoveryCodesPanel } from "../MfaRecoveryCodesPanel.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Text } from "../../components/ui/Text.jsx";
 import { TermLabel } from "../../components/common/TermLabel.jsx";
 import { TermValue } from "../../components/common/TermValue.jsx";
 export function AccountSecuritySectionView({
@@ -98,33 +99,36 @@ export function AccountSecuritySectionView({
       >
         <Trans id="a3LDKx" />
       </h3>
-      <div
+      <Stack
         ref={divRef}
         data-element-id="account-security-card"
-        className={joinClassNames(CARD_BORDER_CLASS, "mt-3 p-4")}
+        padding="4"
+        mt="3"
+        className={joinClassNames(CARD_BORDER_CLASS)}
       >
-        {"overview" === value ? (
+        {value === "overview" ? (
           <div data-element-id="user-security-overview-panel">
             {Z10 ? (
-              <p
+              <Text
+                as="p"
                 data-element-id="account-security-pending-note"
                 role="status"
-                className={joinClassNames(
-                  MUTED_TEXT_CLASS,
-                  "mb-3 flex items-center gap-2",
-                )}
+                layout="row"
+                gap="2"
+                mb="3"
+                className={joinClassNames(MUTED_TEXT_CLASS)}
               >
                 <LoadingSpinner />
                 <Trans id="PbR51_" />
-              </p>
+              </Text>
             ) : null}
             {ep2 ? (
-              <div
+              <Stack
                 role="alert"
-                className={joinClassNames(
-                  ERROR_NOTICE_CLASS,
-                  "flex items-start gap-2",
-                )}
+                layout="row"
+                align="start"
+                gap="2"
+                className={joinClassNames(ERROR_NOTICE_CLASS)}
               >
                 <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
                 <Stack minZero grow>
@@ -139,7 +143,7 @@ export function AccountSecuritySectionView({
                     <Trans id="KDw4GX" />
                   </ThemedButton>
                 </Stack>
-              </div>
+              </Stack>
             ) : eh2 && !value2 ? (
               <p
                 data-element-id="account-security-unavailable-note"
@@ -150,16 +154,18 @@ export function AccountSecuritySectionView({
             ) : eh2 ? (
               <div>
                 <Stack layout="wrap" align="center" gapX="3" gapY="2">
-                  <h4
+                  <Text
+                    as="h4"
                     data-step-heading={true}
                     tabIndex={-1}
+                    scale="base"
                     className={joinClassNames(
+                      "outline-none",
                       FIELD_LABEL_CLASS,
-                      "text-base outline-none",
                     )}
                   >
                     <Trans id="EIU345" />
-                  </h4>
+                  </Text>
                   <EnabledView enabled={eF2} />
                 </Stack>
                 {eF2 ? (
@@ -266,7 +272,7 @@ export function AccountSecuritySectionView({
                           <Trans id="x5rgeJ" />
                         </TermLabel>
                         <TermValue>
-                          {value5 && 0 === value6 ? (
+                          {value5 && value6 === 0 ? (
                             <Trans id="pHea0a" />
                           ) : null}
                           {value5 && value7 ? (
@@ -309,13 +315,19 @@ export function AccountSecuritySectionView({
                     </Stack>
                   </dl>
                 ) : (
-                  <p className={joinClassNames(MUTED_TEXT_CLASS, "mt-1")}>
+                  <Text
+                    as="p"
+                    mt="1"
+                    className={joinClassNames(MUTED_TEXT_CLASS)}
+                  >
                     {eJ2 ? <Trans id="Wk2T67" /> : <Trans id="ZyEPYY" />}
-                  </p>
+                  </Text>
                 )}
-                <div
+                <Stack
+                  layout="wrap"
+                  align="center"
+                  gap="3"
                   className={joinClassNames(
-                    "flex flex-wrap items-center gap-3",
                     eF2
                       ? "mt-3 border-t border-slate-200 pt-3 dark:border-white/10"
                       : "mt-4",
@@ -349,7 +361,7 @@ export function AccountSecuritySectionView({
                       <Trans id="TqD3H5" />
                     </ThemedButton>
                   )}
-                </div>
+                </Stack>
               </div>
             ) : (
               <Stack
@@ -368,25 +380,25 @@ export function AccountSecuritySectionView({
             )}
           </div>
         ) : null}
-        {"choose" === value ? (
+        {value === "choose" ? (
           <MfaMethodChooser
             passkeyDomain={eY2}
             onCancel={() => eT2("overview")}
             onChoose={(event) =>
-              eT2("passkey" === event ? "firstPasskey" : "setup")
+              eT2(event === "passkey" ? "firstPasskey" : "setup")
             }
           />
         ) : null}
-        {"setup" === value || "addAuthenticator" === value ? (
+        {value === "setup" || value === "addAuthenticator" ? (
           <MfaRecoveryCodesSetupPanel
-            isSecondFactor={"addAuthenticator" === value}
-            needsProof={"addAuthenticator" === value && value4}
+            isSecondFactor={value === "addAuthenticator"}
+            needsProof={value === "addAuthenticator" && value4}
             canUsePasskeyProof={e$2}
             onCancel={() => {
               eT2("overview");
               e_2();
             }}
-            onConfirmingChange={"setup" === value ? eG2 : void 0}
+            onConfirmingChange={value === "setup" ? eG2 : undefined}
             onConfirmed={({ recoveryCodes, entryName: entryName2 }) => {
               if (recoveryCodes)
                 eW2({
@@ -405,7 +417,7 @@ export function AccountSecuritySectionView({
             }}
           />
         ) : null}
-        {"firstPasskey" === value ? (
+        {value === "firstPasskey" ? (
           <MfaProofForm
             isFirstFactor={true}
             domain={eY2}
@@ -434,7 +446,7 @@ export function AccountSecuritySectionView({
             }}
           />
         ) : null}
-        {"addPasskey" === value ? (
+        {value === "addPasskey" ? (
           <MfaProofForm
             needsCode={!eh2?.canChangePasskeysWithoutCode}
             hasAuthenticator={eK2}
@@ -458,7 +470,7 @@ export function AccountSecuritySectionView({
             }}
           />
         ) : null}
-        {"renamePasskey" === value && ev2 ? (
+        {value === "renamePasskey" && ev2 ? (
           <div data-element-id="user-security-rename-passkey-panel">
             <Stack space="0.5" mb="4">
               <DialogSectionHeading>
@@ -480,7 +492,7 @@ export function AccountSecuritySectionView({
             />
           </div>
         ) : null}
-        {"removePasskey" === value && ev2 ? (
+        {value === "removePasskey" && ev2 ? (
           <div data-element-id="user-security-remove-passkey-panel">
             <Stack space="0.5" mb="4">
               <DialogSectionHeading className="break-words">
@@ -513,18 +525,18 @@ export function AccountSecuritySectionView({
             ) : (
               <Stack layout="column" gap="3">
                 {error ? (
-                  <div
+                  <Stack
                     role="alert"
-                    className={joinClassNames(
-                      ERROR_NOTICE_CLASS,
-                      "flex items-start gap-2",
-                    )}
+                    layout="row"
+                    align="start"
+                    gap="2"
+                    className={joinClassNames(ERROR_NOTICE_CLASS)}
                   >
                     <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
                     <Stack minZero grow>
                       {error}
                     </Stack>
-                  </div>
+                  </Stack>
                 ) : null}
                 <Stack
                   layout="row"
@@ -555,7 +567,7 @@ export function AccountSecuritySectionView({
             )}
           </div>
         ) : null}
-        {"removeAuthenticator" === value ? (
+        {value === "removeAuthenticator" ? (
           <div data-element-id="user-security-remove-authenticator-panel">
             <Stack space="0.5" mb="4">
               <DialogSectionHeading>
@@ -583,18 +595,18 @@ export function AccountSecuritySectionView({
             ) : (
               <Stack layout="column" gap="3">
                 {error ? (
-                  <div
+                  <Stack
                     role="alert"
-                    className={joinClassNames(
-                      ERROR_NOTICE_CLASS,
-                      "flex items-start gap-2",
-                    )}
+                    layout="row"
+                    align="start"
+                    gap="2"
+                    className={joinClassNames(ERROR_NOTICE_CLASS)}
                   >
                     <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
                     <Stack minZero grow>
                       {error}
                     </Stack>
-                  </div>
+                  </Stack>
                 ) : null}
                 <Stack
                   layout="row"
@@ -633,33 +645,34 @@ export function AccountSecuritySectionView({
             onDone={eq2}
           />
         ) : null}
-        {"newCodes" === value || "disable" === value ? (
+        {value === "newCodes" || value === "disable" ? (
           <div data-element-id="user-security-verify-panel">
             <Stack space="0.5" mb="4">
               <DialogSectionHeading>
-                {"newCodes" === value ? (
+                {value === "newCodes" ? (
                   <Trans id="xMp41t" />
                 ) : (
                   <Trans id="bHPcbJ" />
                 )}
               </DialogSectionHeading>
               <p className={MUTED_TEXT_CLASS}>
-                {"newCodes" === value ? (
+                {value === "newCodes" ? (
                   <Trans id="lJI2af" />
                 ) : (
                   <Trans id="eMF4JZ" />
                 )}
               </p>
             </Stack>
-            {"newCodes" === value && eh2?.canGetNewCodesWithoutCode ? (
+            {value === "newCodes" && eh2?.canGetNewCodesWithoutCode ? (
               <Stack layout="wrap" justify="end" gap="3">
                 {error ? (
-                  <div
+                  <Stack
                     role="alert"
-                    className={joinClassNames(ERROR_NOTICE_CLASS, "w-full")}
+                    fullWidth
+                    className={joinClassNames(ERROR_NOTICE_CLASS)}
                   >
                     {error}
-                  </div>
+                  </Stack>
                 ) : null}
                 <ThemedButton
                   data-element-id="user-security-new-codes-cancel-button"
@@ -686,7 +699,7 @@ export function AccountSecuritySectionView({
               <MfaProofCancelButtonView
                 data-element-id="user-security-verify-form"
                 submitLabel={
-                  "newCodes" === value
+                  value === "newCodes"
                     ? I10({
                         id: "xMp41t",
                       })
@@ -694,8 +707,8 @@ export function AccountSecuritySectionView({
                         id: "hY1AcQ",
                       })
                 }
-                submitTheme={"newCodes" === value ? "blue" : "red"}
-                onSubmit={"newCodes" === value ? eI2 : eP2}
+                submitTheme={value === "newCodes" ? "blue" : "red"}
+                onSubmit={value === "newCodes" ? eI2 : eP2}
                 hasAuthenticator={eK2}
                 canUsePasskey={e$2}
                 unavailableMessage={
@@ -713,17 +726,17 @@ export function AccountSecuritySectionView({
                         },
                       })
                 }
-                allowRecoveryCode={"newCodes" === value}
+                allowRecoveryCode={value === "newCodes"}
                 onCancel={() => eT2("overview")}
                 loading={loading}
-                disabled={"newCodes" === value && !Q10}
+                disabled={value === "newCodes" && !Q10}
                 error={error}
                 key={value10}
               />
             )}
           </div>
         ) : null}
-      </div>
+      </Stack>
       <div ref={divRef2} aria-hidden="true" />
     </section>
   );

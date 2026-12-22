@@ -3,7 +3,7 @@ import { chatStorage } from "../ChatStorage.jsx";
 import { getLocalStorage } from "../Storage.jsx";
 export const migrateFolderChatIds = async () => {
   let object = tryParseJson(getLocalStorage().getItem("TM_useChatsInFolder"));
-  if (object && "object" == typeof object)
+  if (object && typeof object == "object")
     try {
       await Promise.all(
         Object.keys(object).map(async (item) => {

@@ -1,6 +1,7 @@
 import { changelogSkeletonRows } from "../ChatPage.jsx";
 import { joinClassNames } from "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
 export function VisibleView({ visible, className }) {
   let joinClassNamesResult = joinClassNames(
     "rounded-full bg-slate-900/[0.08] dark:bg-white/[0.08]",
@@ -20,8 +21,9 @@ export function VisibleView({ visible, className }) {
           <Stack layout="row" align="start" justify="between" gap="3">
             <Stack minZero grow>
               <Stack layout="row" className="h-5" align="center">
-                <span
-                  className={joinClassNames(joinClassNamesResult, "h-3 w-full")}
+                <Text
+                  fullWidth
+                  className={joinClassNames("h-3", joinClassNamesResult)}
                 />
               </Stack>
               <Stack layout="row" className="h-5" align="center">

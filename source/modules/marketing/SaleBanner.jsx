@@ -11,6 +11,7 @@ import {
   getSaleBannerDismissedKey,
   BUY_PATH,
 } from "../i18n/MarketingRouteCatalog.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 let SaleBannerApi;
 let text = "--sale-banner-height";
@@ -26,7 +27,7 @@ function SaleBanner() {
         key: value,
         dismissed: ((value2) => {
           try {
-            return "1" === window.localStorage.getItem(value2);
+            return window.localStorage.getItem(value2) === "1";
           } catch (error) {
             return false;
           }
@@ -51,7 +52,17 @@ function SaleBanner() {
       data-element-id="marketing-sale-banner-panel"
       className="sticky top-0 z-[60] flex h-9 items-center bg-gradient-to-r from-pink-500 to-red-600 text-white"
     >
-      <div className="flex min-w-0 flex-1 items-center [justify-content:safe_center] overflow-hidden gap-x-2 whitespace-nowrap ps-3 text-xs sm:gap-x-2.5 sm:ps-10 sm:text-sm">
+      <Stack
+        layout="row"
+        align="center"
+        grow
+        minZero
+        textSize="xs"
+        gapX="2"
+        gapXSm="2.5"
+        overflow="hidden"
+        className="[justify-content:safe_center] whitespace-nowrap ps-3 sm:ps-10 sm:text-sm"
+      >
         <a
           href={localizedPath(BUY_PATH)}
           dir="auto"
@@ -104,7 +115,7 @@ function SaleBanner() {
           <Trans id="ADdmVT" />
           <ArrowRightIcon className="h-3 w-3" />
         </a>
-      </div>
+      </Stack>
       <button
         type="button"
         onClick={() => {

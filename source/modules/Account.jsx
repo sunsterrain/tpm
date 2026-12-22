@@ -71,23 +71,27 @@ function StorageBreakdownLimitUsageBytesView({
     ),
     number = limitUsageBytes > 0 ? (total / limitUsageBytes) * 100 : 0;
   return (
-    <div className={JoinClassNames(syncLoading ? "opacity-50" : "", "w-full")}>
+    <Stack
+      fullWidth
+      className={JoinClassNames(syncLoading ? "opacity-50" : "")}
+    >
       <div className="w-full h-2.5 bg-white ring-1 ring-inset ring-slate-200 dark:ring-white/10 dark:bg-white/20 rounded-lg overflow-hidden">
-        <div
+        <Stack
+          rounded="lg"
+          fullHeight
           className={JoinClassNames(
             number > 90
               ? "bg-red-500"
               : number > 60
                 ? "bg-yellow-500"
                 : "bg-green-500",
-            "h-full rounded-lg",
           )}
           style={{
             width: `${Math.min(number, 100)}%`,
           }}
         />
       </div>
-    </div>
+    </Stack>
   );
 }
 function RobotChatIcon({
@@ -297,7 +301,7 @@ function handleI18nInterval({ i18n, interval, count = 1 }) {
     ? ` ${i18n._(option, {
         count,
       })}`
-    : 1 === count
+    : count === 1
       ? ` / ${interval}`
       : ` / ${count} ${interval}s`;
 }
@@ -754,7 +758,7 @@ function callback2() {
   return (callback() ? window.vam : "production") || "production";
 }
 function callback3() {
-  return "production" === callback2();
+  return callback2() === "production";
 }
 var ChatStorageSection2 = ChatStorageSection2Import;
 let record = {
@@ -804,7 +808,7 @@ Object.fromEntries(
   Object.entries(record2).map(([value, value2]) => [value2, value]),
 );
 let callback4 = (object, value) => {
-  if (null == object || "object" != typeof object) return object;
+  if (object == null || typeof object != "object") return object;
   if (Array.isArray(object))
     return object.map((item) => callback4(item, value));
   let result = {};
@@ -813,7 +817,7 @@ let callback4 = (object, value) => {
   return result;
 };
 let helper = (object) => {
-  if (!object || "object" != typeof object) return null;
+  if (!object || typeof object != "object") return null;
   let recordEntry = record[object.eventName];
   if (!recordEntry) {
     object.eventName;
@@ -833,7 +837,7 @@ let handlePagehide = () => {
     clearTimeout(value3);
     value3 = null;
   }
-  if (0 === items.length) return;
+  if (items.length === 0) return;
   let value = items;
   items = [];
   let value2 = (() => {
@@ -861,7 +865,7 @@ let handlePagehide = () => {
     clientID: value2,
     events: value,
   });
-  0 !== value4.e.length &&
+  value4.e.length !== 0 &&
     ((value5) => {
       try {
         if (navigator.sendBeacon(callback5(), value5)) return;
@@ -876,7 +880,7 @@ let handlePagehide = () => {
 if (typeof window !== "undefined") {
   window.addEventListener("pagehide", handlePagehide);
   document.addEventListener("visibilitychange", () => {
-    "hidden" === document.visibilityState && handlePagehide();
+    document.visibilityState === "hidden" && handlePagehide();
   });
 }
 let trackVercelEvent = (value, value2) => {
@@ -891,10 +895,10 @@ let trackVercelEvent = (value, value2) => {
         return;
       }
       if (!value5) {
-        null == (va2 = window.va) ||
+        (va2 = window.va) == null ||
           va2.call(window, "event", {
             name: value4,
-            options: void 0,
+            options: undefined,
           });
         return;
       }
@@ -904,8 +908,8 @@ let trackVercelEvent = (value, value2) => {
           let value8 = record3,
             items2 = [];
           for (let [value9, object] of Object.entries(record3))
-            "object" == typeof object &&
-              null !== object &&
+            typeof object == "object" &&
+              object !== null &&
               (value7.strip
                 ? (value8 = (function (
                     value10,
@@ -922,15 +926,15 @@ let trackVercelEvent = (value, value2) => {
         })(value5, {
           strip: callback3(),
         });
-        null == (va3 = window.va) ||
+        (va3 = window.va) == null ||
           va3.call(window, "event", {
             name: value4,
             data: value6,
-            options: void 0,
+            options: undefined,
           });
       } catch (error) {
         error instanceof Error &&
-          "development" === callback2() &&
+          callback2() === "development" &&
           console.error(error);
       }
     })(value, value2);

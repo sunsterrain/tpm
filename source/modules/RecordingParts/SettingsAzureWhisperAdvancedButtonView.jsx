@@ -13,9 +13,9 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { RedSmallBlock } from "../components/common/RedSmallBlock.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
-import { DarkTextInput } from "../components/common/DarkTextInput.jsx";
+import { Field } from "../components/ui/Field.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
-import { PrimaryButtonNoShrink } from "../components/common/PrimaryButtonNoShrink.jsx";
+import { Button } from "../components/ui/Button.jsx";
 import { RedSmallNote } from "../components/common/RedSmallNote.jsx";
 import { GreenSmallBlock } from "../components/common/GreenSmallBlock.jsx";
 import { TrailingLinkButton } from "../components/common/TrailingLinkButton.jsx";
@@ -111,11 +111,15 @@ export function SettingsAzureWhisperAdvancedButtonView() {
                 :
               </FieldLabel>
               <Stack layout="row" align="center" justify="center" gap="2">
-                <DarkTextInput
+                <Field
                   data-element-id="settings-azure-whisper-endpoint-input"
                   type="text"
                   disabled={isDisabled}
                   placeholder="https://..."
+                  variant="raised"
+                  scale="field"
+                  rounded="md"
+                  layout="none"
                   autoComplete="off"
                   value={azureWhisperEndpoint2}
                   onChange={(event) =>
@@ -132,11 +136,15 @@ export function SettingsAzureWhisperAdvancedButtonView() {
                 :
               </FieldLabel>
               <Stack layout="row" align="center" justify="center" gap="2">
-                <DarkTextInput
+                <Field
                   data-element-id="settings-azure-whisper-api-key-input"
                   type="password"
                   disabled={isDisabled}
                   placeholder="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                  variant="raised"
+                  scale="field"
+                  rounded="md"
+                  layout="none"
                   autoComplete="off"
                   value={azureWhisperAPIKey2}
                   onChange={(event) =>
@@ -154,22 +162,30 @@ export function SettingsAzureWhisperAdvancedButtonView() {
                   links?.getAzureWhisperKeyAndEndpointGuide ||
                   "https://docs.typingmind.com/voice-input-(speech-to-text)#0af46adca59748d5928a9f0de6729a82"
                 }
-                className="text-blue-500"
-                variant="hoverUnderline"
+                variant="link"
                 weight="medium"
               >
                 <Trans id="PI4HzG" />
               </TextLink>
-              <PrimaryButtonNoShrink
+              <Button
                 data-element-id="settings-azure-whisper-check-key-button"
                 onClick={() => callback()}
                 type="submit"
                 disabled={isDisabled}
+                variant="primary"
+                rounded="md"
+                weight="medium"
+                layout="inlineRow"
+                gap="2"
+                focusRing
+                scale="sm"
+                padding="md"
+                className="flex-shrink-0"
               >
                 <span>
                   <Trans id="hlKjs_" />
                 </span>
-              </PrimaryButtonNoShrink>
+              </Button>
             </Stack>
             {state ? <RedSmallNote>{state}</RedSmallNote> : null}
             {state2 ? (
@@ -195,12 +211,16 @@ export function SettingsAzureWhisperAdvancedButtonView() {
             <FieldLabel weight="semibold" fixed>
               <Trans id="FP3F7G" />
             </FieldLabel>
-            <DarkTextInput
+            <Field
               data-element-id="settings-azure-whisper-prompt-input"
               type="text"
               placeholder={CoreI18n._({
                 id: "ZMHXQC",
               })}
+              variant="raised"
+              scale="field"
+              rounded="md"
+              layout="none"
               autoComplete="off"
               value={azureWhisperPrompt2}
               onChange={(event) => setAzureWhisperPrompt2(event.target.value)}
@@ -213,8 +233,7 @@ export function SettingsAzureWhisperAdvancedButtonView() {
                     <TextLink
                       data-element-id="settings-azure-whisper-prompt-guide-link"
                       href="https://platform.openai.com/docs/guides/speech-to-text/prompting"
-                      className="text-blue-500"
-                      variant="hoverUnderline"
+                      variant="link"
                       target="_blank"
                     />
                   ),

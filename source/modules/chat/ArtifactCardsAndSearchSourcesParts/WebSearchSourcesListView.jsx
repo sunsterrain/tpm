@@ -59,7 +59,7 @@ export function WebSearchSourcesListView({
           >
             <a
               data-element-id="web-search-sources-item-link"
-              href={IsHttpUrl(url) ? url : void 0}
+              href={IsHttpUrl(url) ? url : undefined}
               target="_blank"
               rel="noreferrer"
               className={u(

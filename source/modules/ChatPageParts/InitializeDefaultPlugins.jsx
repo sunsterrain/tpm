@@ -16,20 +16,20 @@ export function InitializeDefaultPlugins() {
     [userPluginSettings2, setUserPluginSettings2] = useUserPluginSettings2({}),
     { managed } = useChatRuntimeContext().serverHostConfig;
   React.useEffect(() => {
-    if (!managed && value2 && null !== value)
+    if (!managed && value2 && value !== null)
       try {
         setEnabledPluginsMap3((previousEnabledPluginsMap3 = {}) => {
           let record = {},
             found = getProviderTools().find(
-              (item) => "PROVIDER_WEB_SEARCH" === item.providerToolID,
+              (item) => item.providerToolID === "PROVIDER_WEB_SEARCH",
             );
           return (found &&
-            void 0 === previousEnabledPluginsMap3[found.id] &&
+            previousEnabledPluginsMap3[found.id] === undefined &&
             (record[found.id] = {
               enabled: true,
             }),
           ToolboxSection6.f.turnedOnByDefault &&
-            void 0 === previousEnabledPluginsMap3[ToolboxSection6.f.id] &&
+            previousEnabledPluginsMap3[ToolboxSection6.f.id] === undefined &&
             (record[ToolboxSection6.f.id] = {
               enabled: true,
             }),

@@ -1,8 +1,4 @@
-const options = {
-    exports: {},
-  },
-  exports = options.exports;
-options.exports = [
+const MetaModels = [
   {
     id: "meta/muse-ember-1.0",
     providerID: "meta",
@@ -249,5 +245,4 @@ options.exports = [
     providerTools: ["PROVIDER_WEB_SEARCH"],
   },
 ];
-const MetaModels = options.exports;
 export { MetaModels as default };

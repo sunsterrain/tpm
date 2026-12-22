@@ -1,8 +1,4 @@
 import { PluginVariableInterpolationApi as PluginVariableInterpolationApiImport } from "./PluginVariableInterpolation.jsx";
-const options = {
-    exports: {},
-  },
-  exports = options.exports;
 let { PLUGIN_VARIABLES_REGEX } =
   PluginVariableInterpolationApiImport.default ??
   PluginVariableInterpolationApiImport;
@@ -53,7 +49,7 @@ let text =
         ),
         fetch(await callback("implementation.js"))
           .then((result) => {
-            if (404 === result.status)
+            if (result.status === 404)
               return {
                 text: () => "",
               };
@@ -72,7 +68,7 @@ let text =
       (value7.pluginFunctions = await Promise.all(
         value7.pluginFunctions.map(async (pluginFunction) => {
           if (
-            "javascript" !== pluginFunction.implementationType ||
+            pluginFunction.implementationType !== "javascript" ||
             !pluginFunction.codeFile
           )
             return pluginFunction;
@@ -105,12 +101,12 @@ let text =
     let items = [];
     if (object)
       try {
-        let value2 = "object" == typeof object ? object : JSON.parse(object);
+        let value2 = typeof object == "object" ? object : JSON.parse(object);
         items.push(...Object.keys(value2.parameters.properties));
       } catch (error) {}
     if (object2)
       try {
-        let items2 = "object" == typeof object2 ? object2 : JSON.parse(object2);
+        let items2 = typeof object2 == "object" ? object2 : JSON.parse(object2);
         items.push(...items2.map((item) => item.name));
       } catch (error) {}
     return items;
@@ -127,7 +123,7 @@ let text =
     if (!["GET", "POST", "PUT", "DELETE", "PATCH"].includes(method))
       throw Error("Method must be one of GET, POST, PUT, DELETE.");
   };
-options.exports = {
+const PluginImportAndValidation = {
   SHARED_PLUGIN_LINK_REGEX: RegExpResult,
   GITHUB_PLUGIN_REGEX: regExp,
   fetchPluginFromGithub: helper,
@@ -136,13 +132,13 @@ options.exports = {
   PLUGIN_VARIABLES_REGEX,
   validatePluginFunction: function (value2) {
     if (
-      void 0 !== value2.networkAccess &&
-      "boolean" != typeof value2.networkAccess
+      value2.networkAccess !== undefined &&
+      typeof value2.networkAccess != "boolean"
     )
       throw new value("networkAccess must be a boolean.");
     if (
-      "javascript" === value2.implementationType ||
-      "http" === value2.implementationType
+      value2.implementationType === "javascript" ||
+      value2.implementationType === "http"
     ) {
       if (!value2.openaiSpec)
         throw new value("OpenAI Function Spec is required.");
@@ -164,26 +160,25 @@ options.exports = {
       throw new value(
         "Variable names in the OpenAI Function Spec must consist of only letters and numbers, without spaces or special characters.",
       );
-    if ("javascript" === value2.implementationType && !value2.code)
+    if (value2.implementationType === "javascript" && !value2.code)
       throw new value("Code implementation is required.");
     if (
-      "javascript" === value2.implementationType &&
+      value2.implementationType === "javascript" &&
       !value2.code.includes(value2.openaiSpec.name)
     )
       throw new value(
         `Function name: ${value2.openaiSpec.name} is not defined in your code. Please check your code.`,
       );
-    if ("http" === value2.implementationType)
+    if (value2.implementationType === "http")
       try {
         callback3(value2.httpAction);
       } catch (error) {
         console.error("http action validation error:", error);
         throw new value("Invalid HTTP Action: " + error.message);
       }
-    if ("mcp" === value2.implementationType && !value2.mcpDetails)
+    if (value2.implementationType === "mcp" && !value2.mcpDetails)
       throw new value("MCP server configuration is required.");
   },
   PluginFunctionValidationError: value,
 };
-const PluginImportAndValidation = options.exports;
 export { PluginImportAndValidation as default };

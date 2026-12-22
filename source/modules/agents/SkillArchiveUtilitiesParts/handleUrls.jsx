@@ -5,7 +5,7 @@ import { i18n } from "@lingui/core";
 export const handleUrls = async ({ urls }) => {
   let fetchResult,
     list = Array.isArray(urls) ? urls : [urls];
-  if (0 === list.length) throw Error("At least one GitHub URL is required.");
+  if (list.length === 0) throw Error("At least one GitHub URL is required.");
   let value =
     JsCookieJsCookie.get("typingmindcloud_token") ||
     JsCookieJsCookie.get("org_token");
@@ -34,7 +34,7 @@ export const handleUrls = async ({ urls }) => {
       }),
     );
   }
-  if (401 === fetchResult.status) {
+  if (fetchResult.status === 401) {
     let ErrorResult;
     (ErrorResult = Error(
       i18n._({

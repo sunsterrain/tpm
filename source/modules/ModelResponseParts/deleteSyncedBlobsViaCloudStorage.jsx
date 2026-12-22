@@ -3,7 +3,7 @@ import JsCookie from "js-cookie";
 import { captureException } from "@sentry/browser";
 export const deleteSyncedBlobsViaCloudStorage = async ({ blobIDs }) => {
   let list = [...new Set((blobIDs || []).filter(Boolean))];
-  if (!list.length || "function" != typeof fetch) return;
+  if (!list.length || typeof fetch != "function") return;
   let value =
     JsCookie.get("typingmindcloud_token") || JsCookie.get("org_token");
   if (!value)

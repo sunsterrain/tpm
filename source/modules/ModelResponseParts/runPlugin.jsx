@@ -8,7 +8,7 @@ export async function runPlugin({
   params,
   userSettings,
   authorizedResources,
-  networkAccess = !0,
+  networkAccess = true,
   session,
   timeout,
 }) {

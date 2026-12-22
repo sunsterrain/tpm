@@ -329,7 +329,7 @@ function PluginOverview({ plugin }) {
   return (
     <div
       className={
-        matches ? void 0 : "bg-slate-50 dark:bg-white/5 p-4 rounded-xl"
+        matches ? undefined : "bg-slate-50 dark:bg-white/5 p-4 rounded-xl"
       }
     >
       {plugin.deprecatedMessage ? (

@@ -13,6 +13,7 @@ import {
 } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import * as React from "react";
+import { Button } from "../components/ui/Button.jsx";
 export const LoadingOnRewriteView = ({
   loading,
   onRewrite,
@@ -20,7 +21,7 @@ export const LoadingOnRewriteView = ({
   actions,
   variant = "default",
 }) => {
-  let matches = "black" === variant;
+  let matches = variant === "black";
   return (
     <ReactJsxRuntime.Fragment>
       <fieldset
@@ -32,12 +33,19 @@ export const LoadingOnRewriteView = ({
         )}
         disabled={loading}
       >
-        <button
+        <Button
           type="button"
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => onRewrite()}
+          weight="medium"
+          layout="row"
+          gap="1.5"
+          scale="xs"
+          padding="chip"
+          wrap="nowrap"
+          position="relative"
           className={joinClassNames(
-            "relative flex items-center gap-1.5 whitespace-nowrap rounded-s-md px-2 text-xs font-medium focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600",
+            "rounded-s-md focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600",
             matches
               ? "enabled:hover:bg-white/10"
               : "enabled:hover:bg-gray-100 dark:enabled:hover:bg-zinc-700",
@@ -45,7 +53,7 @@ export const LoadingOnRewriteView = ({
         >
           <MagicWandIcon className="h-3.5 w-3.5" aria-hidden="true" />
           <Trans id="HLaotW" />
-        </button>
+        </Button>
         <Menu as="div" className="relative flex text-start ms-auto z-10">
           <MenuButton
             disabled={loading}
@@ -79,36 +87,52 @@ export const LoadingOnRewriteView = ({
               <div>
                 {actions.map((action) => (
                   <MenuItem key={action.prompt}>
-                    <button
+                    <Button
                       onClick={() => {
                         onRewrite(action.prompt);
                       }}
+                      rounded="sm"
+                      weight="normal"
+                      layout="rowBetween"
+                      gap="2"
+                      fullWidth
+                      scale="sm"
+                      padding="chip"
+                      align="start"
+                      cursor="pointer"
+                      wrap="nowrap"
                       className={joinClassNames(
-                        "flex w-full items-center justify-between rounded px-2 py-1.5 text-sm font-normal cursor-pointer gap-2",
-                        "data-[focus]:bg-gray-100 dark:data-[focus]:bg-gray-700",
-                        "whitespace-nowrap text-start",
+                        "py-1.5 data-[focus]:bg-gray-100 dark:data-[focus]:bg-gray-700",
                       )}
                     >
                       <span>{action.label}</span>
-                    </button>
+                    </Button>
                   </MenuItem>
                 ))}
                 <div className="my-1 border-t border-gray-200 dark:border-gray-700" />
                 <MenuItem>
-                  <button
+                  <Button
                     onClick={() => {
                       onEnterCustomPrompt();
                     }}
+                    rounded="sm"
+                    weight="normal"
+                    layout="rowBetween"
+                    gap="2"
+                    fullWidth
+                    scale="sm"
+                    padding="chip"
+                    align="start"
+                    cursor="pointer"
+                    wrap="nowrap"
                     className={joinClassNames(
-                      "flex w-full items-center justify-between rounded px-2 py-1.5 text-sm font-normal cursor-pointer gap-2",
-                      "data-[focus]:bg-gray-100 dark:data-[focus]:bg-gray-700",
-                      "whitespace-nowrap text-start",
+                      "py-1.5 data-[focus]:bg-gray-100 dark:data-[focus]:bg-gray-700",
                     )}
                   >
                     <span>
                       <Trans id="9oAIYm" />
                     </span>
-                  </button>
+                  </Button>
                 </MenuItem>
               </div>
             </MenuItems>

@@ -16,9 +16,9 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 let StaleVersionReloadDialogApi;
 let callback = (text) =>
-  "string" == typeof text && "" !== text && "DEV" !== text;
+  typeof text == "string" && text !== "" && text !== "DEV";
 let callback2 = (number) => {
-  if ("number" != typeof number && "string" != typeof number) return null;
+  if (typeof number != "number" && typeof number != "string") return null;
   let NumberResult = Number(number);
   return Number.isFinite(NumberResult) && NumberResult > 0
     ? NumberResult
@@ -57,8 +57,8 @@ function StaleVersionReloadDialog() {
                     !!isFirstParty2 &&
                     !!callback(loadedSHA2) &&
                     !!callback(serverSHA) &&
-                    null !== callback2Result &&
-                    null !== callback2Result2 &&
+                    callback2Result !== null &&
+                    callback2Result2 !== null &&
                     serverSHA !== loadedSHA2 &&
                     callback2Result2 - callback2Result > 12096e5
                   );
@@ -83,17 +83,17 @@ function StaleVersionReloadDialog() {
                     ((value3) => {
                       try {
                         return (
-                          "1" ===
-                          window.sessionStorage.getItem(callback3(value3))
+                          window.sessionStorage.getItem(callback3(value3)) ===
+                          "1"
                         );
                       } catch {
                         return true;
                       }
                     })(vercelGitSHA),
                 });
-              if ("none" === value2) return;
+              if (value2 === "none") return;
               ref.current = true;
-              if ("banner" === value2) return void emitStaleVersionBanner();
+              if (value2 === "banner") return void emitStaleVersionBanner();
               setState(vercelGitSHA);
             } catch (error) {
               console.error("Error checking the app version:", error);
@@ -120,15 +120,15 @@ function StaleVersionReloadDialog() {
             value2 = null;
           },
           callback6 = () => {
-            null === value2 && (value2 = window.setInterval(callback4, 36e5));
+            value2 === null && (value2 = window.setInterval(callback4, 36e5));
           },
           handleVisibilitychange = () => {
-            if ("visible" === document.visibilityState) {
+            if (document.visibilityState === "visible") {
               callback4();
               callback6();
             } else callback5();
           };
-        "visible" === document.visibilityState && callback6();
+        document.visibilityState === "visible" && callback6();
         document.addEventListener("visibilitychange", handleVisibilitychange);
         return () => {
           callback5();
@@ -218,7 +218,7 @@ function StaleVersionReloadDialog() {
       });
     });
     let handleKeydown = (event) => {
-      if ("Tab" === event.key) {
+      if (event.key === "Tab") {
         event.preventDefault();
         callback5();
         return;

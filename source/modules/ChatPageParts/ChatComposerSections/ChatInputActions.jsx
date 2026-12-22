@@ -1,3 +1,4 @@
+import { Stack } from "../../components/ui/Stack.jsx";
 import { joinClassNames4 } from "../../ChatPage.jsx";
 import { ComposerActions } from "../ChatComposerViews/ComposerActions.jsx";
 import { SendControls } from "../ChatComposerViews/SendControls.jsx";
@@ -69,10 +70,15 @@ export function ChatInputActions({
   voiceAutoSend,
 }) {
   return (
-    <div
-      className={joinClassNames4(
-        "flex items-center justify-between gap-2 w-full px-1 py-1",
-      )}
+    <Stack
+      layout="row"
+      align="center"
+      justify="between"
+      gap="2"
+      fullWidth
+      px="1"
+      py="1"
+      className={joinClassNames4()}
       data-element-id="chat-input-actions"
     >
       <ComposerActions
@@ -152,6 +158,6 @@ export function ChatInputActions({
         a_={state3}
         on={helper4}
       />
-    </div>
+    </Stack>
   );
 }

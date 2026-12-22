@@ -11,11 +11,11 @@ export const handleTextStart = ({ text, start, end }) => {
   let number = 0,
     value = null,
     count = 0,
-    isMissing = !0,
+    flag = true,
     callback = () => {
       value &&
         (number +=
-          value === CHAR_SYMBOL && isMissing
+          value === CHAR_SYMBOL && flag
             ? Math.ceil(count / 8)
             : (({ segmentClass, length }) => {
                 switch (segmentClass) {
@@ -26,7 +26,7 @@ export const handleTextStart = ({ text, start, end }) => {
                   case CHAR_SYMBOL:
                     return Math.ceil(length / 2);
                   case CHAR_SPACE:
-                    return +(1 !== length);
+                    return +(length !== 1);
                   case CHAR_NEWLINE:
                     return 1;
                   case TOKEN_PER_CHARACTER:
@@ -44,13 +44,13 @@ export const handleTextStart = ({ text, start, end }) => {
       classifyCharCodeResult = classifyCharCode(value2);
     if (classifyCharCodeResult === value) {
       count++;
-      isMissing = isMissing && value2 === text.charCodeAt(index - 1);
+      flag = flag && value2 === text.charCodeAt(index - 1);
       continue;
     }
     callback();
     value = classifyCharCodeResult;
     count = 1;
-    isMissing = !0;
+    flag = true;
   }
   callback();
   return number;

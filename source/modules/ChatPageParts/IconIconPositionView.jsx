@@ -16,10 +16,10 @@ export function IconIconPositionView({
   ...rest
 }) {
   let isDisabled2 = isDisabled || loading,
-    text2 = "small" === size ? "w-4 h-4" : "medium" === size ? "w-5 h-5" : "",
+    text2 = size === "small" ? "w-4 h-4" : size === "medium" ? "w-5 h-5" : "",
     text3 =
-      _Viewe5 && text && "medium" === size
-        ? "first" === iconPosition
+      _Viewe5 && text && size === "medium"
+        ? iconPosition === "first"
           ? "ps-3 pe-4"
           : "ps-4 pe-3"
         : "";
@@ -29,9 +29,9 @@ export function IconIconPositionView({
       className={(0, JoinClassNames)(
         "justify-center items-center inline-flex cursor-default focus-visible:outline-blue-600 focus-visible:outline-offset-2 transition-colors overflow-hidden relative px-2",
         className,
-        "small" === size
+        size === "small"
           ? "h-9 rounded-md"
-          : "medium" === size
+          : size === "medium"
             ? "h-11 rounded-xl"
             : "",
         text3,
@@ -55,7 +55,7 @@ export function IconIconPositionView({
         )}
       />
       {_Viewe5 &&
-        "first" === iconPosition &&
+        iconPosition === "first" &&
         (loading ? (
           <RadialSpinnerIcon
             className={(0, JoinClassNames)(text2, "flex-shrink-0")}
@@ -70,10 +70,10 @@ export function IconIconPositionView({
         <span
           className={(0, JoinClassNames)(
             "text-center text-white font-semibold sm:leading-normal leading-tight",
-            "medium" === size ? "text-sm sm:text-base" : "",
+            size === "medium" ? "text-sm sm:text-base" : "",
             _Viewe5 &&
-              "medium" === size &&
-              ("first" === iconPosition ? "ms-2" : "me-2"),
+              size === "medium" &&
+              (iconPosition === "first" ? "ms-2" : "me-2"),
             textClassName,
           )}
         >
@@ -81,7 +81,7 @@ export function IconIconPositionView({
         </span>
       )}
       {_Viewe5 &&
-        "last" === iconPosition &&
+        iconPosition === "last" &&
         (loading ? (
           <RadialSpinnerIcon
             className={(0, JoinClassNames)(text2, "flex-shrink-0")}

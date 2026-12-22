@@ -7,12 +7,12 @@ export const migrateUserCharacters = async () => {
   let value2 = [...value],
     number = 0;
   value2 = value2.map((item) =>
-    "system" === item.type
+    item.type === "system"
       ? ((number += 1),
         {
           ...item,
           id: "character-" + uuidv4(),
-          type: void 0,
+          type: undefined,
         })
       : item,
   );

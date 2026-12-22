@@ -4,7 +4,8 @@ import { useLingui, Trans } from "@lingui/react";
 import * as React from "react";
 import { BlueSummary } from "../components/common/BlueSummary.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { UnderlineButtonXs } from "../components/common/UnderlineButtonXs.jsx";
+import { Button } from "../components/ui/Button.jsx";
+import { Field } from "../components/ui/Field.jsx";
 export function SettingsContextSummaryResetButtonView({
   initialValues,
   onUpdate,
@@ -24,21 +25,29 @@ export function SettingsContextSummaryResetButtonView({
             <Trans id="p7xApR" />
           </span>
           {value !== CONTEXT_LIMIT_SUMMARY_PROMPT ? (
-            <UnderlineButtonXs
+            <Button
               data-element-id="settings-context-summary-reset-button"
               onClick={() => {
                 setValue(CONTEXT_LIMIT_SUMMARY_PROMPT);
                 onUpdate("prompt", CONTEXT_LIMIT_SUMMARY_PROMPT);
               }}
+              variant="link"
+              scale="xs"
             >
               (<Trans id="L-rMC9" />)
-            </UnderlineButtonXs>
+            </Button>
           ) : null}
         </Stack>
-        <textarea
+        <Field
+          as="textarea"
           data-element-id="settings-context-summary-prompt-textarea"
           type="text"
-          className="disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 p-3 focus:ring-blue-600 focus:ring-2 grow w-full h-full border-none rounded-xl"
+          variant="insetSelect"
+          rounded="xl"
+          layout="plain"
+          fullWidth
+          text="base"
+          className="p-3 h-full"
           value={value}
           onChange={(event) => {
             setValue(event.target.value);

@@ -12,7 +12,7 @@ export function DraftSync({
   value,
   onChange,
   maxLength,
-  enabled = !0,
+  enabled = true,
   onNormalizationWarning,
 }) {
   let [lexicalComposerContext] = useLexicalComposerContext(),
@@ -60,7 +60,7 @@ export function DraftSync({
                 );
               if (list === list2) return;
               if (
-                "number" == typeof maxLength &&
+                typeof maxLength == "number" &&
                 list.length > maxLength &&
                 list.length > list2.length
               )
@@ -72,7 +72,7 @@ export function DraftSync({
                     ),
                   {
                     tag: externalMarkdownValue,
-                    discrete: !0,
+                    discrete: true,
                   },
                 );
               let current = ref.current;
@@ -85,7 +85,7 @@ export function DraftSync({
                     ),
                   {
                     tag: externalMarkdownValue,
-                    discrete: !0,
+                    discrete: true,
                   },
                 );
                 onNormalizationWarning(() => {
@@ -98,7 +98,7 @@ export function DraftSync({
                         ),
                       {
                         tag: externalMarkdownValue,
-                        discrete: !0,
+                        discrete: true,
                       },
                     );
                     ref.current = list;
@@ -111,7 +111,7 @@ export function DraftSync({
               onChange(list);
             },
           )
-        : void 0,
+        : undefined,
     [
       lexicalComposerContext,
       maxLength,

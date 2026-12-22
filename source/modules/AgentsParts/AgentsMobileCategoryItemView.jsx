@@ -43,17 +43,20 @@ export function AgentsMobileCategoryItemView({
     let current = divRef.current;
     current &&
       current.scrollBy({
-        left: RightToLeftLayoutUtilities("left" === value ? -200 : 200),
+        left: RightToLeftLayoutUtilities(value === "left" ? -200 : 200),
         behavior: "smooth",
       });
   };
   return (
     <Stack position="relative" fullWidth className="max-w-screen-xl">
-      <div
+      <Stack
         ref={divRef}
+        layout="row"
+        gap="5"
+        overflow="xAuto"
         className={joinClassNames(
+          "scrollbar-hide scroll-smooth",
           flag ? "ps-6" : flag2 ? "pe-6" : "px-0",
-          "flex overflow-x-auto scrollbar-hide scroll-smooth gap-5",
         )}
         style={{
           scrollbarWidth: "none",
@@ -76,7 +79,7 @@ export function AgentsMobileCategoryItemView({
             {item.title}
           </button>
         ))}
-      </div>
+      </Stack>
       {flag && (
         <button
           data-element-id="agents-mobile-category-scroll-left-button"

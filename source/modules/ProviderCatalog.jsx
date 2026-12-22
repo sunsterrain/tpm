@@ -212,8 +212,8 @@ let callback = (value) =>
     .replace(/-\d{8}$/, "");
 let total = MODEL_CATALOG.filter(
   (item) =>
-    "anthropic" === item.providerID &&
-    "claude" === item.apiType &&
+    item.providerID === "anthropic" &&
+    item.apiType === "claude" &&
     item.maxOutputTokens,
 ).reduce((accumulator, item) => {
   let callbackResult = callback(item.modelID);
@@ -226,7 +226,7 @@ let providers = createProviders();
 providers.map(({ useTypingMindProxy, ...rest }) => ({
   ...rest,
   settingDefinitions: (rest.settingDefinitions || []).filter(
-    (item) => "useTypingMindProxy" !== item.name,
+    (item) => item.name !== "useTypingMindProxy",
   ),
 }));
 import "./ProviderCatalogParts/calculateTokenCost.jsx";
@@ -245,14 +245,14 @@ let splitProviderSettings = (value) => {
     ),
   };
 };
-let callback2 = (text) => ("string" == typeof text ? text.trim() : text);
+let callback2 = (text) => (typeof text == "string" ? text.trim() : text);
 async function callback3(providerInfoWithSettings) {
   let fetchResult;
   if (!providerInfoWithSettings.testAPIKeyEndpoint)
     throw Error("No test endpoint defined for this provider");
   let origin = new URL(providerInfoWithSettings.testAPIKeyEndpoint).origin;
   if (
-    null != origin &&
+    origin != null &&
     (providerInfoWithSettings?.apiTypes || []).some((item) => {
       try {
         return item?.endpoint && new URL(item.endpoint).origin !== origin;
@@ -286,9 +286,9 @@ async function callback3(providerInfoWithSettings) {
       },
     });
   }
-  if (404 === fetchResult.status)
+  if (fetchResult.status === 404)
     throw Error("API key test endpoint not found");
-  return 200 === fetchResult.status;
+  return fetchResult.status === 200;
 }
 async function handleProviderInfoWithSettingsTestModel({
   providerInfoWithSettings,
@@ -1061,7 +1061,7 @@ const getDefaultProviderSettings = ({
       .filter((item) => {
         let text = settingsValues[item.name];
         return (
-          void 0 == text || ("string" == typeof text && "" === text.trim())
+          text == undefined || (typeof text == "string" && text.trim() === "")
         );
       })
       .map((item) => [item.name, item.defaultValue]),
@@ -1082,16 +1082,15 @@ const resolveProviderEndpoints = ({ providerInfo, settingValues }) => {
   return {
     ...providerInfo,
     apiTypes: mapped,
-    ...(void 0 !== providerInfo.useTypingMindProxy
+    ...(providerInfo.useTypingMindProxy !== undefined
       ? {
           useTypingMindProxy:
-            "true" ===
             replaceWithVariables(
               String(providerInfo.useTypingMindProxy),
               settingValues,
             )
               .trim()
-              .toLowerCase(),
+              .toLowerCase() === "true",
         }
       : {}),
     testAPIKeyEndpoint: providerInfo.testAPIKeyEndpoint
@@ -1114,10 +1113,10 @@ const resolveProviderEndpoints = ({ providerInfo, settingValues }) => {
     bodyRows: providerInfo.bodyRows
       ?.map((bodyRow) => {
         let flag =
-          "string" == typeof bodyRow.value
+          typeof bodyRow.value == "string"
             ? replaceWithVariables(bodyRow.value, settingValues)
             : bodyRow.value;
-        return "boolean" == typeof flag || flag || bodyRow.required
+        return typeof flag == "boolean" || flag || bodyRow.required
           ? {
               ...bodyRow,
               value: flag,

@@ -1,14 +1,21 @@
 import { Stack } from "../../components/ui/Stack.jsx";
-import { CheckIcon } from "../../icons/CheckIcon.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { CheckIcon } from "../../icons/CheckIcon.jsx";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Trans } from "@lingui/react";
 function FeatureLabelRow({ children }) {
   return (
     <Stack layout="row" align="center" gap="0.5" gapSm="1" pxSm="4">
-      <span className="flex p-0.5 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-600 dark:bg-green-900/50 dark:text-green-400">
+      <Text
+        tone="success"
+        layout="row"
+        noShrink
+        rounded="full"
+        padding="0.5"
+        className="justify-center bg-green-100 dark:bg-green-900/50 dark:text-green-400"
+      >
         <CheckIcon className="w-3 h-3" />
-      </span>
+      </Text>
       <Text weight="medium" scale="xs" nowrap>
         {children}
       </Text>

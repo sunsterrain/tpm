@@ -17,6 +17,7 @@ import { Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 export function ImportDataDialogView({
   open,
   setOpen,
@@ -88,7 +89,14 @@ export function ImportDataDialogView({
           );
         })()}
         {ev2 ? (
-          <Stack as="ul" layout="grid" columns="2" columnsSm="3" gap="2">
+          <ResponsiveGrid
+            as="ul"
+            columns={{
+              base: 2,
+              sm: 3,
+            }}
+            gap={2}
+          >
             {eo2.map((item) => {
               let _Viewt4 = item.icon;
               return (
@@ -119,7 +127,7 @@ export function ImportDataDialogView({
                 </Stack>
               );
             })}
-          </Stack>
+          </ResponsiveGrid>
         ) : null}
         {ev2 ? (
           <Stack

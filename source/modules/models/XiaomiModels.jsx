@@ -1,8 +1,4 @@
-const options = {
-    exports: {},
-  },
-  exports = options.exports;
-options.exports = [
+const XiaomiModels = [
   {
     id: "xiaomi/mimo-v2.6-flash",
     providerID: "xiaomi",
@@ -325,5 +321,4 @@ options.exports = [
     providerTools: ["PROVIDER_WEB_SEARCH"],
   },
 ];
-const XiaomiModels = options.exports;
 export { XiaomiModels as default };

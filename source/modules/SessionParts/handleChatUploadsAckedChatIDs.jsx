@@ -10,7 +10,7 @@ export const handleChatUploadsAckedChatIDs = async ({
   if (!chatUploads.patchesEnabled)
     return {
       droppedPatchedChatIDs: [],
-      droppedBasesDeleted: !0,
+      droppedBasesDeleted: true,
     };
   let unackedPatchChatIds = getUnackedPatchChatIds({
       chatUploads,
@@ -34,11 +34,11 @@ export const handleChatUploadsAckedChatIDs = async ({
           messageHashes: item.messageHashes || hashMessages(item.chat.messages),
           uploadsSinceFull: item.patch ? item.baseUploadsSinceFull + 1 : 0,
         });
-  let isMissing2 = !0;
+  let flag = true;
   try {
     await chatStorage.deleteSyncBases(unackedPatchChatIds);
   } catch (error) {
-    isMissing2 = !1;
+    flag = false;
     console.error("Failed to drop the sync bases of patched chats", error);
   }
   try {
@@ -49,6 +49,6 @@ export const handleChatUploadsAckedChatIDs = async ({
   }
   return {
     droppedPatchedChatIDs: unackedPatchChatIds,
-    droppedBasesDeleted: isMissing2,
+    droppedBasesDeleted: flag,
   };
 };

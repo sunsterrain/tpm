@@ -42,7 +42,7 @@ function useCopyTable() {
             value3 =
               ((element = value2.cloneNode(true)),
               (text =
-                "rtl" === (direction = getComputedStyle(value2).direction)
+                (direction = getComputedStyle(value2).direction) === "rtl"
                   ? "right"
                   : "left"),
               element
@@ -55,7 +55,7 @@ function useCopyTable() {
               (element.style.borderCollapse = "collapse"),
               Array.from(element.rows).forEach((item) => {
                 Array.from(item.cells).forEach((item2) => {
-                  let matches = "TH" === item2.tagName;
+                  let matches = item2.tagName === "TH";
                   Object.assign(item2.style, matches ? options2 : options);
                   item2.style.textAlign || (item2.style.textAlign = text);
                 });

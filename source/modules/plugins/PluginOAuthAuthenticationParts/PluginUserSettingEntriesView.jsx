@@ -73,9 +73,9 @@ export function PluginUserSettingEntriesView({
           grant_type: "authorization_code",
         },
         value2 =
-          "urlencoded" === oauthConfig.contentType
+          oauthConfig.contentType === "urlencoded"
             ? new URLSearchParams(value)
-            : "json" === oauthConfig.contentType
+            : oauthConfig.contentType === "json"
               ? JSON.stringify(value)
               : null;
       if (!value2) return void console.error("Invalid connection contentType");
@@ -83,11 +83,11 @@ export function PluginUserSettingEntriesView({
         let response = await fetch(oauthConfig.tokenURL, {
           method: "POST",
           headers: {
-            ...("json" === oauthConfig.contentType
+            ...(oauthConfig.contentType === "json"
               ? {
                   "Content-Type": "application/json",
                 }
-              : "urlencoded" === oauthConfig.contentType
+              : oauthConfig.contentType === "urlencoded"
                 ? {
                     "Content-Type":
                       "application/x-www-form-urlencoded;charset=UTF-8",

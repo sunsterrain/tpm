@@ -108,10 +108,10 @@ export const ChatFilterSort = ({
               id: "QrWSOW",
             })}
             className={joinClassNames(
-              "always-dark" === value3
+              value3 === "always-dark"
                 ? "text-white sm:hover:bg-white/20"
                 : "text-slate-900 sm:hover:bg-slate-900/20 dark:text-white sm:dark:hover:bg-white/20",
-              "always-dark" === value3
+              value3 === "always-dark"
                 ? open
                   ? "bg-white/25"
                   : ""
@@ -161,7 +161,7 @@ export const ChatFilterSort = ({
                     setSelectedTab={(value4) => setText(value4.id)}
                   />
                 </div>
-                {"filter" === text ? (
+                {text === "filter" ? (
                   <Stack layout="column" gap="2">
                     <SearchInput
                       data-element-id="chat-filter-search-input"
@@ -317,7 +317,7 @@ export const ChatFilterSort = ({
                     </Stack>
                   </Stack>
                 ) : null}
-                {"sort" === text ? (
+                {text === "sort" ? (
                   <Stack layout="column" gap="2">
                     <div className="px-2 pt-1 text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wide">
                       <Trans id="_HgF9q" />

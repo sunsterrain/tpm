@@ -41,7 +41,7 @@ export const runHTTPAction = async (
     throw Error("URL must start with http:// or https://");
   try {
     options = {
-      ...("form-data" === requestBodyFormat
+      ...(requestBodyFormat === "form-data"
         ? {}
         : {
             "Content-Type": "application/json",
@@ -52,12 +52,12 @@ export const runHTTPAction = async (
     throw Error("Parsing request headers error:", error2.message);
   }
   try {
-    value3 = hasBody ? parseAndReplaceJSON(requestBody, value2) : void 0;
+    value3 = hasBody ? parseAndReplaceJSON(requestBody, value2) : undefined;
   } catch (error2) {
     throw Error("Parsing request body error:", error2.message);
   }
   let value6 = value3 && JSON.stringify(value3);
-  if (value3 && "form-data" === requestBodyFormat) {
+  if (value3 && requestBodyFormat === "form-data") {
     value6 = new FormData();
     Object.keys(value3).forEach((item) => {
       value6.append(item, value3[item]);
@@ -94,18 +94,18 @@ Error response: ${value5}`);
   let responseText = await readResponseText(url2);
   if (hasResultTransform && resultTransform)
     try {
-      if ("jmes" === resultTransform.engine) {
+      if (resultTransform.engine === "jmes") {
         let { default: default2 } = await import("jmespath"),
           parsed = JSON.parse(responseText);
-        "object" == typeof parsed && (parsed.__VARIABLES = value4);
+        typeof parsed == "object" && (parsed.__VARIABLES = value4);
         let value5 = default2.search(parsed, resultTransform.expression);
         value5.__VARIABLES && delete value5.__VARIABLES;
         return JSON.stringify(value5, null, 2);
       }
-      if ("handlebars" === resultTransform.engine) {
+      if (resultTransform.engine === "handlebars") {
         let value5 = await import("handlebars"),
           parsed = JSON.parse(responseText);
-        "object" == typeof parsed && (parsed.__VARIABLES = value4);
+        typeof parsed == "object" && (parsed.__VARIABLES = value4);
         return value5.compile(resultTransform.templateString)(parsed);
       }
       throw Error(`Unsupported transform engine: ${resultTransform.engine}`);

@@ -95,7 +95,7 @@ export async function sessionProviderCallback2(
   let syncProgressReporter = createSyncProgressReporter({
     onProgress: (value12) => ref6.current?.emit("syncProgress", value12),
   });
-  let matches = 0 === new Date(value10).getTime();
+  let matches = new Date(value10).getTime() === 0;
   let options = {
     ...defaultExportSelections,
     ...syncSettingsEnabledMap,
@@ -207,7 +207,7 @@ export async function sessionProviderCallback2(
     );
     text5 = callback16Result;
     if (
-      ("string" == typeof text5 ? text5.length : text5.size) >
+      (typeof text5 == "string" ? text5.length : text5.size) >
       maxSyncPayloadSize
     ) {
       if (options2.chatPatches?.length) {
@@ -216,7 +216,7 @@ export async function sessionProviderCallback2(
         value13 = (value14 = handleChatsEpochResult).uploads.map((upload) => ({
           ...upload,
           patch: null,
-          messageHashes: void 0,
+          messageHashes: undefined,
           baseUploadsSinceFull: 0,
         }));
         handleChatsEpochResult = {
@@ -292,7 +292,7 @@ export async function sessionProviderCallback2(
     });
     if (handlePathInit2Result.status >= 400) {
       let value13;
-      if (503 === handlePathInit2Result.status) {
+      if (handlePathInit2Result.status === 503) {
         setState(
           "Sorry, cloud sync is temporarily disabled. We will resume cloud sync service as soon as possible. Sorry for the inconvenience.",
         );
@@ -327,7 +327,7 @@ export async function sessionProviderCallback2(
         window.location.reload();
         return;
       }
-      413 === handlePathInit2Result.status ||
+      handlePathInit2Result.status === 413 ||
       value13?.error === "sync_payload_too_large"
         ? setState(i18n._(messageZ8x6z3))
         : setState(value13?.userMessage || i18n._(messageHzceqz));
@@ -468,16 +468,16 @@ export async function sessionProviderCallback2(
           if (set4.has(value13.chatID || value13.id)) return;
           let value15 = await getAppStorage().get(text6);
           if (!value15) return void (await getAppStorage().set(text6, value13));
-          let matches2 = null === value15.syncedAt;
+          let matches2 = value15.syncedAt === null;
           if (matches2) {
-            void 0 === value15.folderID &&
-              void 0 !== value13.folderID &&
+            value15.folderID === undefined &&
+              value13.folderID !== undefined &&
               (value15.folderID = value13.folderID);
             value13.tokenUsage = roundTokenUsage(value13.tokenUsage);
             value15.tokenUsage = roundTokenUsage(value15.tokenUsage);
           }
           let value16 = (({ remoteChat, localChat }) => {
-              let matches3 = null === localChat.syncedAt,
+              let matches3 = localChat.syncedAt === null,
                 value17 = matches3 ? localChat : remoteChat,
                 value18 = matches3 ? remoteChat : localChat,
                 result = {
@@ -585,7 +585,7 @@ export async function sessionProviderCallback2(
           .filter((item) => -1 === tryParseJsonResult.indexOf(item.id))
           .map((item) => ({
             ...item,
-            chatIDs: void 0,
+            chatIDs: undefined,
           }));
       mapped2.sort((left, right) => left.order - right.order);
       setFolderList(mapped2);
@@ -909,9 +909,9 @@ export async function sessionProviderCallback2(
       (updatedPlugins?.length || 0) +
       (updatedMemories?.length || 0);
     if (
-      0 === amount &&
-      0 === options2.changesCount &&
-      false === checksumMatched &&
+      amount === 0 &&
+      options2.changesCount === 0 &&
+      checksumMatched === false &&
       checksumServerDiff
     ) {
       console.debug(
@@ -926,13 +926,13 @@ export async function sessionProviderCallback2(
         matchingResourceIds,
       ),
       matchingResourceIds))
-        "chat" === item.type
+        item.type === "chat"
           ? await chatStorage.bulkUpdateChatFields({
               [item.id]: {
                 syncedAt: null,
               },
             })
-          : "folder" === item.type
+          : item.type === "folder"
             ? setFolderList((previousFolderList) =>
                 previousFolderList.map((item2) =>
                   item2.id === item.id
@@ -943,7 +943,7 @@ export async function sessionProviderCallback2(
                     : item2,
                 ),
               )
-            : "prompt" === item.type
+            : item.type === "prompt"
               ? await callback((items2) =>
                   items2.map((item2) =>
                     item2.id === item.id
@@ -954,7 +954,7 @@ export async function sessionProviderCallback2(
                       : item2,
                   ),
                 )
-              : "character" === item.type
+              : item.type === "character"
                 ? await callback7((items2) =>
                     items2.map((item2) =>
                       item2.id === item.id
@@ -965,7 +965,7 @@ export async function sessionProviderCallback2(
                         : item2,
                     ),
                   )
-                : "plugin" === item.type
+                : item.type === "plugin"
                   ? await callback8((items2) =>
                       items2.map((item2) =>
                         item2.uuid === item.id
@@ -976,7 +976,7 @@ export async function sessionProviderCallback2(
                           : item2,
                       ),
                     )
-                  : "memory" === item.type &&
+                  : item.type === "memory" &&
                     (await setUserMemories((previousUserMemories) =>
                       (Array.isArray(previousUserMemories)
                         ? previousUserMemories

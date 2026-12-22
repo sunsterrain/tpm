@@ -21,7 +21,7 @@ export async function chatWorkspaceCallback(
   listMessageEntries(cloneValueResult).forEach((item) => {
     item.uuid = uuidv4();
     item.createdAt = new Date();
-    item.updatedAt = void 0;
+    item.updatedAt = undefined;
   });
   cloneValueResult = {
     ...cloneValueResult,
@@ -29,7 +29,7 @@ export async function chatWorkspaceCallback(
     createdAt: new Date(),
     updatedAt: new Date(),
     syncedAt: null,
-    syncMetadata: void 0,
+    syncMetadata: undefined,
     tokenUsage: null,
   };
   let localBlobAttachments = collectLocalBlobAttachments(cloneValueResult),
@@ -160,7 +160,7 @@ export async function chatWorkspaceCallback(
             patch: (value3) => ({
               metadata: {
                 ...value3.metadata,
-                localBlobID: void 0,
+                localBlobID: undefined,
               },
               sync: options,
             }),

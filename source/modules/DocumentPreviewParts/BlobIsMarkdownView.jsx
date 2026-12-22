@@ -41,7 +41,7 @@ export function BlobIsMarkdownView({
       flag = true;
     };
   }, [blob, onLoad, onError]);
-  if (null === state) return null;
+  if (state === null) return null;
   let isMissing = !!language && state.length <= 2e5,
     length = state.split("\n").length,
     text = `${0.6 * String(length).length + 1.5}em`;

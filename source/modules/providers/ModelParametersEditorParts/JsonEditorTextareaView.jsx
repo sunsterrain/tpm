@@ -3,8 +3,7 @@ import "../ModelParametersEditor.jsx";
 import { joinClassNames } from "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { SuccessButtonSmall } from "../../components/common/SuccessButtonSmall.jsx";
-import { DangerButtonSmall } from "../../components/common/DangerButtonSmall.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 export function JsonEditorTextareaView({
   defaultValue,
   onChange,
@@ -17,7 +16,7 @@ export function JsonEditorTextareaView({
       (() => {
         try {
           let parsed = JSON.parse(value);
-          if ("object" != typeof parsed || Array.isArray(parsed)) return false;
+          if (typeof parsed != "object" || Array.isArray(parsed)) return false;
           return true;
         } catch (error) {
           return false;
@@ -51,28 +50,44 @@ export function JsonEditorTextareaView({
       />
       {matches ? (
         <Stack layout="row" align="center" justify="start" gap="2" my="2">
-          <SuccessButtonSmall
+          <Button
             data-element-id="json-editor-save-button"
             onClick={() => {
               onChange(value);
             }}
             type="submit"
+            variant="success"
+            rounded="md"
+            weight="medium"
+            layout="inlineRow"
+            gap="2"
+            focusRing
+            scale="sm"
+            padding="compact"
           >
             <span>
               <Trans id="tfDRzk" />
             </span>
-          </SuccessButtonSmall>
-          <DangerButtonSmall
+          </Button>
+          <Button
             data-element-id="json-editor-discard-button"
             onClick={() => {
               setValue(defaultValue);
             }}
             type="submit"
+            variant="danger"
+            rounded="md"
+            weight="medium"
+            layout="inlineRow"
+            gap="2"
+            focusRing
+            scale="sm"
+            padding="compact"
           >
             <span>
               <Trans id="bzSI52" />
             </span>
-          </DangerButtonSmall>
+          </Button>
         </Stack>
       ) : null}
     </div>

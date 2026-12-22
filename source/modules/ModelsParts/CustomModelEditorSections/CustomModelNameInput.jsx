@@ -1,7 +1,8 @@
-import { Stack } from "../../components/ui/Stack.jsx";
+import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { formLabelClasses, modelInputClasses } from "../../Models.jsx";
 import { Trans } from "@lingui/react";
 import { Text } from "../../components/ui/Text.jsx";
+import { Stack } from "../../components/ui/Stack.jsx";
 import { ImageUploader } from "../../attachments/ImageUploader.jsx";
 export function CustomModelNameInput({
   callback,
@@ -16,7 +17,7 @@ export function CustomModelNameInput({
   uploadIconAsPublic,
 }) {
   return (
-    <Stack layout="grid" className="grid-cols-[1fr_auto]" gap="3" align="end">
+    <ResponsiveGrid columns="[1fr_auto]" gap={3} align="end">
       <div>
         <label className={formLabelClasses}>
           <Trans id="6YtxFj" /> <Text tone="error">*</Text>
@@ -64,6 +65,6 @@ export function CustomModelNameInput({
           ) : null}
         </Stack>
       ) : null}
-    </Stack>
+    </ResponsiveGrid>
   );
 }

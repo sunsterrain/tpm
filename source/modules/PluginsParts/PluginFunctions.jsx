@@ -37,6 +37,7 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { PluginsMcpConfigExampleButtonView } from "./PluginsMcpConfigExampleButtonView.jsx";
 import { ParserOverridingErrorMessageView } from "./ParserOverridingErrorMessageView.jsx";
 import { PluginsActionVariablesDocsLinkView } from "./PluginsActionVariablesDocsLinkView.jsx";
+import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 export function PluginFunctions({
@@ -82,7 +83,7 @@ export function PluginFunctions({
         implementationType: type,
         openaiSpec: tryParseJson(value2) || "",
         code: value3,
-        ...(void 0 === state
+        ...(state === undefined
           ? {}
           : {
               networkAccess: state,
@@ -162,12 +163,19 @@ export function PluginFunctions({
       (0, FastJsonStableStringify.default)(value5) !==
       (0, FastJsonStableStringify.default)(el);
   return _ ? (
-    <button
+    <Button
       data-element-id="plugins-function-expand-button"
       data-element-key={pluginFunction.id}
       type="button"
       onClick={() => callback(false)}
-      className="w-full rounded-xl border border-slate-200 dark:border-white/10 px-4 py-3 flex items-center gap-3 text-start hover:bg-slate-900/5 dark:hover:bg-white/10 transition-colors"
+      rounded="xl"
+      layout="row"
+      fullWidth
+      transition="colors"
+      padding="wide"
+      align="start"
+      border
+      className="border-slate-200 dark:border-white/10 py-3 gap-3 hover:bg-slate-900/5 dark:hover:bg-white/10"
     >
       <McpConnectorSettings type={pluginFunction.implementationType} />
       <Text minZero grow flex className="flex-col">
@@ -183,7 +191,7 @@ export function PluginFunctions({
         </Text>
       </Text>
       <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400" />
-    </button>
+    </Button>
   ) : (
     <Stack
       data-element-id="plugins-function-item"
@@ -328,9 +336,9 @@ export function PluginFunctions({
               <Trans id="AHOl4W" />
               {" *"}
             </label>
-            <div className={joinClassNames(MUTED_TEXT_CLASS, "mt-1")}>
+            <Stack mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
               <Trans id="fK6jx0" />
-            </div>
+            </Stack>
           </div>
           <StyledTextInput
             dir="ltr"
@@ -349,9 +357,9 @@ export function PluginFunctions({
               <Trans id="N4OVNn" />
               {" *"}
             </label>
-            <div className={joinClassNames(MUTED_TEXT_CLASS, "mt-1")}>
+            <Stack mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
               <Trans id="LUiMR7" />
-            </div>
+            </Stack>
           </div>
           <PrefixedSelect
             data-element-id="plugins-function-implementation-select"
@@ -370,13 +378,13 @@ export function PluginFunctions({
             options={mapped}
           />
         </Stack>
-        {"mcp" === type ? (
+        {type === "mcp" ? (
           <div>
             <PluginsMcpConfigExampleButtonView
               variables={availableVariables.filter(
                 (availableVariable) =>
-                  "OAUTH_USER_ID_TOKEN" !== availableVariable &&
-                  "OAUTH_USER_ACCESS_TOKEN" !== availableVariable,
+                  availableVariable !== "OAUTH_USER_ID_TOKEN" &&
+                  availableVariable !== "OAUTH_USER_ACCESS_TOKEN",
               )}
               details={details2}
               setDetails={setDetails2}
@@ -384,14 +392,14 @@ export function PluginFunctions({
             />
           </div>
         ) : null}
-        {"javascript" === type || "http" === type ? (
+        {type === "javascript" || type === "http" ? (
           <Stack space="2">
             <div>
               <label className={FIELD_LABEL_CLASS}>
                 <Trans id="7HIUd6" />
                 {" *"}
               </label>
-              <div className={joinClassNames(MUTED_TEXT_CLASS, "mt-1")}>
+              <Stack mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
                 <Trans
                   id="i39oBj"
                   components={{
@@ -406,7 +414,7 @@ export function PluginFunctions({
                     ),
                   }}
                 />
-              </div>
+              </Stack>
             </div>
             <button
               data-element-id="plugins-function-fill-example-spec-button"
@@ -453,14 +461,14 @@ export function PluginFunctions({
             </div>
           </Stack>
         ) : null}
-        {"javascript" === type ? (
+        {type === "javascript" ? (
           <Stack space="2">
             <div>
               <label className={FIELD_LABEL_CLASS}>
                 <Trans id="uIjGvG" />
                 {" *"}
               </label>
-              <div className={joinClassNames(MUTED_TEXT_CLASS, "mt-1")}>
+              <Stack mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
                 <Trans
                   id="LKCY1R"
                   components={{
@@ -475,7 +483,7 @@ export function PluginFunctions({
                     ),
                   }}
                 />
-              </div>
+              </Stack>
             </div>
             <StyledTextarea
               dir="ltr"
@@ -491,7 +499,7 @@ export function PluginFunctions({
             />
             <LabeledCheckbox
               data-element-id="plugins-function-network-access-checkbox"
-              checked={false !== state}
+              checked={state !== false}
               onChange={(event) => setState(event.target.checked)}
               disabled={disabled}
               labelClassName="text-sm"
@@ -499,7 +507,7 @@ export function PluginFunctions({
               description={<Trans id="_2Dnct" />}
             />
           </Stack>
-        ) : "http" === type ? (
+        ) : type === "http" ? (
           <div>
             {httpAction ? (
               <PluginsActionVariablesDocsLinkView
@@ -517,15 +525,15 @@ export function PluginFunctions({
             ) : null}
           </div>
         ) : null}
-        {"mcp" === type ? null : (
+        {type === "mcp" ? null : (
           <Stack space="2">
             <div>
               <label className={FIELD_LABEL_CLASS}>
                 <Trans id="2o7xcf" />
               </label>
-              <div className={joinClassNames(MUTED_TEXT_CLASS, "mt-1")}>
+              <Stack mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
                 <Trans id="DOSz5a" />
-              </div>
+              </Stack>
             </div>
             <PrefixedSelect
               data-element-id="plugins-function-output-type-select"
@@ -536,8 +544,8 @@ export function PluginFunctions({
               disabled={disabled}
               options={options}
             />
-            {"content_blocks" === value4 ? (
-              <div className={joinClassNames(MUTED_TEXT_CLASS, "space-y-2")}>
+            {value4 === "content_blocks" ? (
+              <Stack space="2" className={joinClassNames(MUTED_TEXT_CLASS)}>
                 <p>
                   <Trans id="LXUKVZ" />
                 </p>
@@ -566,7 +574,7 @@ export function PluginFunctions({
                 <p>
                   <Trans id="j7Wtd3" />
                 </p>
-              </div>
+              </Stack>
             ) : null}
           </Stack>
         )}

@@ -88,7 +88,7 @@ let value = null,
     callback5().catch((error) => {
       if (
         error instanceof DOMException &&
-        "UnknownError" === error.name &&
+        error.name === "UnknownError" &&
         error.message.includes("without an in-progress transaction")
       )
         return callback5();

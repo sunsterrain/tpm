@@ -43,7 +43,7 @@ export async function processAuthorizedResourcesBeforeExposing(value) {
               }
             : card;
         }
-        return "image" === card.type && card.image?.blobID
+        return card.type === "image" && card.image?.blobID
           ? {
               ...card,
               type: "tm_image_file",
@@ -55,11 +55,11 @@ export async function processAuthorizedResourcesBeforeExposing(value) {
             }
           : card;
       });
-    if (mapped2.some((item) => "tm_image_file" === item.type)) {
+    if (mapped2.some((item) => item.type === "tm_image_file")) {
       let items2 = await this._createPresignedURLsForAttachments(mapped2);
       previousRunOutput.cards = await Promise.all(
         items2.map(async (item) => {
-          if ("tm_image_file" !== item.type) return item;
+          if (item.type !== "tm_image_file") return item;
           let { base64 } = await parseAttachmentWithCache(item, {
             cacheController: this.cacheController,
             blobStorageController: this.blobStorageController,

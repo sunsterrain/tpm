@@ -4,6 +4,7 @@ import { ProviderSettingsHook } from "../providers/ProviderSettingsHook.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function ApiKeysUnlockButtonView({ setOpenDecrypt }) {
   let decryptPassword = useChatRuntimeContext().decryptPassword,
     { providers, getProviderSettingsByID } = ProviderSettingsHook();
@@ -17,13 +18,13 @@ export function ApiKeysUnlockButtonView({ setOpenDecrypt }) {
           return providerSettingsByID
             ? settingDefinitions
                 .filter(
-                  (settingDefinition) => "password" === settingDefinition.type,
+                  (settingDefinition) => settingDefinition.type === "password",
                 )
                 .map((item) => providerSettingsByID[item.name])
             : [];
         })
         .filter(
-          (item) => "string" == typeof item && item.startsWith("encrypted-"),
+          (item) => typeof item == "string" && item.startsWith("encrypted-"),
         ).length) > 0 ? (
     <Stack
       className="bg-red-900 text-white"
@@ -40,18 +41,28 @@ export function ApiKeysUnlockButtonView({ setOpenDecrypt }) {
       <Stack textAlign="start">
         <Trans id="HXdJo7" />
       </Stack>
-      <button
+      <Button
         data-element-id="api-keys-unlock-button"
         onClick={() => {
           setOpenDecrypt(true);
         }}
-        className="flex-shrink-0 cursor-default inline-flex items-center px-2 py-1 border border-transparent text-xs font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2 transition-colors"
+        variant="primary"
+        rounded="md"
+        weight="medium"
+        layout="inlineRow"
+        gap="2"
+        focusRing
+        transition="colors"
+        scale="xs"
+        padding="mini"
+        cursor="default"
+        className="flex-shrink-0"
       >
         <UnlockIcon className="w-4 h-4" />
         <span>
           <Trans id="tUYydg" />
         </span>
-      </button>
+      </Button>
     </Stack>
   ) : null;
 }

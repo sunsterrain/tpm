@@ -64,7 +64,7 @@ export function ToolCallDetails({
         : null,
     callback = (value5) => {
       let value6 = tryParseJson(value5);
-      return null != value6 ? JSON.stringify(value6, null, 2) : value5;
+      return value6 != null ? JSON.stringify(value6, null, 2) : value5;
     },
     content = callback(arguments2),
     content2 = matches
@@ -87,7 +87,7 @@ export function ToolCallDetails({
     <Stack space="5" minZero>
       <Stack as="header" layout="wrap" align="center" gapX="4" gapY="2">
         <Stack layout="row" minZero grow align="center" gap="3">
-          <Text flex noShrink className="items-center" tone="soft">
+          <Text tone="soft" layout="row" noShrink>
             <PluginIcon size="medium" plugin={plugin} />
           </Text>
           <Stack minZero>
@@ -105,8 +105,12 @@ export function ToolCallDetails({
             ) : null}
           </Stack>
         </Stack>
-        <span
-          className={`ms-auto inline-flex h-6 shrink-0 items-center gap-1 text-xs ${matches ? "text-red-600 dark:text-red-400" : "text-slate-500 dark:text-slate-400"}`}
+        <Text
+          scale="xs"
+          layout="inlineFlex"
+          gap="1"
+          noShrink
+          className={`ms-auto h-6 items-center ${matches ? "text-red-600 dark:text-red-400" : "text-slate-500 dark:text-slate-400"}`}
         >
           {matches ? (
             <AlertCircleIcon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -141,7 +145,7 @@ export function ToolCallDetails({
               </Text>
             </ReactJsxRuntime.Fragment>
           ) : null}
-        </span>
+        </Text>
       </Stack>
       <section
         className={text}
@@ -158,7 +162,7 @@ export function ToolCallDetails({
             content={content}
           />
         </div>
-        {language && "string" == typeof input?.code ? (
+        {language && typeof input?.code == "string" ? (
           <InputLanguageView input={input} language={language} />
         ) : (
           <pre className={text3}>{content}</pre>

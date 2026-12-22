@@ -6,7 +6,7 @@ function getTextDirection(value) {
   return set.has(value2) ? "rtl" : "ltr";
 }
 function isRtlDocument() {
-  return "rtl" === document.documentElement.getAttribute("dir");
+  return document.documentElement.getAttribute("dir") === "rtl";
 }
 function applyLocaleToDocument(value) {
   let documentElement = document.documentElement;

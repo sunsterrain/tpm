@@ -47,7 +47,7 @@ export function createImageNode() {
     createDOM(value) {
       let element = document.createElement("span"),
         image = value.theme.image;
-      void 0 !== image && (element.className = image);
+      image !== undefined && (element.className = image);
       return element;
     }
     updateDOM() {

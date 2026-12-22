@@ -14,7 +14,9 @@ import { localizeExamplesFolderTitle } from "../ExamplesFolderLocalization.jsx";
 import { formatBytes } from "../../ChatUtilities.jsx";
 import { ModelAndProviderIcons } from "../../providers/ModelAndProviderIcons.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { DividedColumn } from "../../components/common/DividedColumn.jsx";
 export function ChatInfoPanel({
   el,
@@ -59,12 +61,16 @@ export function ChatInfoPanel({
   setEnabled,
 }) {
   return (
-    <section
+    <Stack
+      as="section"
       data-element-id="chat-info-panel"
       aria-label={CoreI18n._({
         id: "B8fJxx",
       })}
-      className="flex h-full min-h-0 flex-col text-slate-900 dark:text-white"
+      layout="column"
+      fullHeight
+      minHeightZero
+      className="text-slate-900 dark:text-white"
     >
       <Stack noShrink layout="row" align="center" gap="2" px="4" pt="2">
         <TabBar
@@ -74,20 +80,24 @@ export function ChatInfoPanel({
           setSelectedTab={setSelectedTab}
           className="min-w-0 flex-1"
         />
-        <button
+        <Button
           data-element-id="chat-info-close-button"
           type="button"
           onClick={onClose}
           aria-label={CoreI18n._({
             id: "mO95sp",
           })}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg hover:bg-slate-900/10 dark:hover:bg-white/10"
+          rounded="lg"
+          layout="rowCenter"
+          box="9"
+          noShrink
+          className="hover:bg-slate-900/10 dark:hover:bg-white/10"
         >
           <CloseIcon className="h-5 w-5" />
-        </button>
+        </Button>
       </Stack>
       <Stack minHeightZero grow overflow="yAuto" scrollbar padding="4">
-        {"history" === selectedTab.id ? (
+        {selectedTab.id === "history" ? (
           <ChatSnapshotsListView
             chatID={chatID}
             onRequestCloudLogin={
@@ -102,7 +112,7 @@ export function ChatInfoPanel({
             }
             onViewSnapshot={onViewSnapshot}
           />
-        ) : "files" === selectedTab.id ? (
+        ) : selectedTab.id === "files" ? (
           <ChatFileActions
             attachments={attachments}
             internalDataSize={internalDataSize}
@@ -149,14 +159,8 @@ export function ChatInfoPanel({
                 );
             }}
           />
-        ) : "about-this-chat" === selectedTab.id ? (
-          <Stack
-            layout="row"
-            align="start"
-            justify="center"
-            gap="8"
-            className="flex-col"
-          >
+        ) : selectedTab.id === "about-this-chat" ? (
+          <Stack layout="column" align="start" justify="center" gap="8">
             <Stack layout="column" gap="2" textSize="sm">
               <ChatTitleRegeneration
                 chatTitle={chatTitle}
@@ -233,7 +237,7 @@ export function ChatInfoPanel({
                           ? {
                               backgroundImage: contextLengthImage,
                             }
-                          : void 0
+                          : undefined
                       }
                       rounded="full"
                       padding="1"
@@ -259,31 +263,19 @@ export function ChatInfoPanel({
               <Text as="h2" className="tracking-tight" weight="medium">
                 <Trans id="2NbyY_" />
               </Text>
-              <Stack layout="grid" columns="2" gap="2">
-                <Stack
-                  gap="2"
-                  padding="4"
-                  className="bg-slate-50 dark:bg-white/10"
-                  layout="column"
-                  rounded="xl"
-                >
+              <ResponsiveGrid columns={2} gap={2}>
+                <Stack surface="panel" layout="column" gap="2">
                   <Text as="p" scale="sm" tone="soft" layout="row" gap="1">
                     <Trans id="X4STYl" />
                   </Text>
                   <Text as="p" tone="strong" weight="semibold" scale="base">
                     {
-                      (ex2 || []).filter((item) => "system" !== item.role)
+                      (ex2 || []).filter((item) => item.role !== "system")
                         .length
                     }
                   </Text>
                 </Stack>
-                <Stack
-                  gap="2"
-                  padding="4"
-                  className="bg-slate-50 dark:bg-white/10"
-                  layout="column"
-                  rounded="xl"
-                >
+                <Stack surface="panel" layout="column" gap="2">
                   <Text as="p" scale="sm" tone="soft" layout="row" gap="1">
                     <Trans id="vXYLWC" />
                   </Text>
@@ -294,13 +286,7 @@ export function ChatInfoPanel({
                     </Text>
                   </Text>
                 </Stack>
-                <Stack
-                  gap="2"
-                  padding="4"
-                  className="bg-slate-50 dark:bg-white/10"
-                  layout="column"
-                  rounded="xl"
-                >
+                <Stack surface="panel" layout="column" gap="2">
                   <Text as="p" scale="sm" tone="soft" layout="row" gap="1">
                     <Trans id="22YcmH" />
                   </Text>
@@ -368,13 +354,7 @@ export function ChatInfoPanel({
                   )}
                 </Stack>
                 {estimatedCost?.totalReasoningTokens ? (
-                  <Stack
-                    gap="2"
-                    padding="4"
-                    className="bg-slate-50 dark:bg-white/10"
-                    layout="column"
-                    rounded="xl"
-                  >
+                  <Stack surface="panel" layout="column" gap="2">
                     <Text as="p" scale="sm" tone="soft" layout="row" gap="1">
                       <Trans id="uv692r" />
                     </Text>
@@ -384,13 +364,7 @@ export function ChatInfoPanel({
                   </Stack>
                 ) : null}
                 {isTemporaryChat ? null : (
-                  <Stack
-                    gap="2"
-                    padding="4"
-                    className="bg-slate-50 dark:bg-white/10"
-                    layout="column"
-                    rounded="xl"
-                  >
+                  <Stack surface="panel" layout="column" gap="2">
                     <Text as="p" scale="sm" tone="soft" layout="row" gap="1">
                       <Trans id="ytTeWV" />
                     </Text>
@@ -400,13 +374,7 @@ export function ChatInfoPanel({
                   </Stack>
                 )}
                 {showCostEstimation && estimatedCost?.totalCostUSD > 0 ? (
-                  <Stack
-                    gap="2"
-                    padding="4"
-                    className="bg-slate-50 dark:bg-white/10"
-                    layout="column"
-                    rounded="xl"
-                  >
+                  <Stack surface="panel" layout="column" gap="2">
                     <Text as="p" scale="sm" tone="soft" layout="row" gap="1">
                       <Trans id="OPndva" />
                     </Text>
@@ -428,7 +396,7 @@ export function ChatInfoPanel({
                     </Stack>
                   </Stack>
                 ) : null}
-              </Stack>
+              </ResponsiveGrid>
             </Stack>
             {U10 ? (
               <Stack fullWidth space="2">
@@ -473,7 +441,7 @@ export function ChatInfoPanel({
             ) : null}
           </Stack>
         ) : (
-          <Stack layout="row" gap="6" className="flex-col">
+          <Stack layout="column" gap="6">
             <Stack layout="column" gap="1">
               <h1 className="leading-6 w-full text-base font-semibold flex items-center justify-between gap-2">
                 <Trans id="lLeEP7" />
@@ -516,6 +484,6 @@ export function ChatInfoPanel({
           </Stack>
         )}
       </Stack>
-    </section>
+    </Stack>
   );
 }

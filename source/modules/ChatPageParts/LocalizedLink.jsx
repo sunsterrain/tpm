@@ -8,11 +8,11 @@ export function createLocalizedLink() {
     let localizedPath = useLocalizedPath(),
       { localizeHref, rememberPageLocale } = SiteLocaleHook(),
       matches =
-        "string" == typeof href &&
+        typeof href == "string" &&
         href.startsWith("/") &&
         !href.startsWith("//"),
       matches2 =
-        "string" == typeof href &&
+        typeof href == "string" &&
         ((url) => {
           if (!(url.startsWith("/") || /^https?:\/\//.test(url))) return false;
           try {
@@ -25,7 +25,7 @@ export function createLocalizedLink() {
               protocol === uRL.protocol &&
               hostname.replace(/^www\./, "") ===
                 uRL.hostname.replace(/^www\./, "") &&
-              "/" === pathname
+              pathname === "/"
             );
           } catch {
             return false;

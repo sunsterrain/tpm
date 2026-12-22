@@ -19,10 +19,13 @@ import { toast } from "react-hot-toast";
 import ReactTextareaAutosizeReactTextareaAutosize from "react-textarea-autosize";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
+import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { GreenStatusDot } from "../components/common/GreenStatusDot.jsx";
 import { GrayStatusDot } from "../components/common/GrayStatusDot.jsx";
+import { Field } from "../components/ui/Field.jsx";
 import { GrayCaptionBlock } from "../components/common/GrayCaptionBlock.jsx";
 import { InlineCode } from "../components/common/InlineCode.jsx";
 import { SpacedDisclosure } from "../components/common/SpacedDisclosure.jsx";
@@ -141,12 +144,12 @@ export function PromptEditor({
       });
     },
     handleKeyDown = (event) => {
-      if ("Escape" === event.key) {
+      if (event.key === "Escape") {
         event.preventDefault();
         onCancel?.();
         return;
       }
-      if ("Enter" === event.key && event.metaKey) {
+      if (event.key === "Enter" && event.metaKey) {
         event.preventDefault();
         handleClick2();
         return;
@@ -162,7 +165,7 @@ export function PromptEditor({
       id: "I8e-C7",
     })}}}`;
   return (
-    <Stack container>
+    <ContainerBox>
       <div
         data-element-id="prompt-editor-header"
         className={joinClassNames(
@@ -188,10 +191,13 @@ export function PromptEditor({
                 })}
             </Stack>
             {showFavoriteAction ? (
-              <button
+              <Button
                 data-element-id="prompt-library-form-favorite-button"
                 onClick={() => setState3(!state3)}
-                className="p-2 md:p-1 rounded-lg md:rounded-md dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 text-slate-900 hover:bg-slate-900/20 active:bg-slate-900/25"
+                variant="menu"
+                rounded="lg"
+                padding="iconMd"
+                className="md:p-1 md:rounded-md"
                 aria-label={_10({
                   id: "6Ki4Pv",
                 })}
@@ -201,7 +207,7 @@ export function PromptEditor({
                 ) : (
                   <StarOutlineIcon className="w-5 h-5 md:w-4 md:h-4 shrink-0" />
                 )}
-              </button>
+              </Button>
             ) : null}
           </Stack>
           <Text
@@ -267,10 +273,15 @@ export function PromptEditor({
           </ThemedButton>
         </Stack>
       </div>
-      <div
+      <Stack
+        layout="grid"
+        gap="8"
+        pb="10"
+        px="4"
+        pxSm="6"
         className={joinClassNames(
+          "@[640px]:pt-4 pt-24 @[640px]:grid-cols-2",
           editorContentClassName,
-          "px-4 sm:px-6 @[640px]:pt-4 pt-24 grid @[640px]:grid-cols-2 gap-8 pb-10",
         )}
       >
         <Stack layout="column" gap="4">
@@ -293,7 +304,7 @@ export function PromptEditor({
                 *
               </Text>
             </Stack>
-            <input
+            <Field
               data-element-id="add-new-prompt-title-input"
               ref={inputRef}
               type="text"
@@ -304,7 +315,10 @@ export function PromptEditor({
               onChange={(event) => setValue3(event.target.value)}
               onKeyDown={handleKeyDown}
               disabled={loading}
-              className="block w-full border border-gray-300 dark:border-gray-500 dark:focus:border-blue-600 rounded-md py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-600 focus:border-blue-600 transition duration-150 ease-in-out dark:bg-zinc-700 disabled:opacity-50"
+              scale="roomy"
+              rounded="md"
+              layout="animated"
+              className="block border border-gray-300 dark:border-gray-500 dark:focus:border-blue-600 focus:ring-blue-600 focus:border-blue-600 dark:bg-zinc-700 disabled:opacity-50"
             />
           </Stack>
           <Stack space="2">
@@ -404,14 +418,18 @@ export function PromptEditor({
                 <Stack weight="medium">
                   <Trans id="2q_Q7x" />
                 </Stack>
-                <select
+                <Field
+                  as="select"
                   data-element-id="prompt-library-form-visibility-select"
-                  className="w-full border border-gray-300 rounded-md py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-600 focus:border-blue-600 transition duration-150 ease-in-out dark:bg-zinc-700"
+                  scale="roomy"
+                  rounded="md"
+                  layout="animated"
+                  className="border border-gray-300 focus:ring-blue-600 focus:border-blue-600 dark:bg-zinc-700"
                   value={_ ? (state2 ? "exceptTags" : "onlyTags") : "all"}
                   onChange={(event) => {
                     let value = event.target.value;
-                    "exceptTags" === value ? setState2(true) : setState2(false);
-                    if ("all" == value) {
+                    value === "exceptTags" ? setState2(true) : setState2(false);
+                    if (value == "all") {
                       callback(false);
                       setTags2([]);
                     } else callback(true);
@@ -432,7 +450,7 @@ export function PromptEditor({
                       id: "wZORIX",
                     })}
                   </option>
-                </select>
+                </Field>
               </Stack>
             )}
             {_ && (
@@ -497,7 +515,7 @@ export function PromptEditor({
             </div>
           </SpacedDisclosure>
         </Stack>
-      </div>
-    </Stack>
+      </Stack>
+    </ContainerBox>
   );
 }

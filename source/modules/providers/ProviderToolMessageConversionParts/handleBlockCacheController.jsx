@@ -17,7 +17,7 @@ export const handleBlockCacheController = async ({
   pdfSupported,
   externalImageURLSupported,
 }) => {
-  if ("image_url" === block.type && block.image_url?.url) {
+  if (block.type === "image_url" && block.image_url?.url) {
     let url = block.image_url?.url;
     if (!externalImageURLSupported && !url?.startsWith("data:image")) {
       if (!(await isPublicUrl(url)))
@@ -46,7 +46,7 @@ export const handleBlockCacheController = async ({
     };
   }
   if (["tm_image_file", "tm_text_file", "tm_blob_file"].includes(block.type)) {
-    if ("tm_image_file" === block.type && block.sync?.url) {
+    if (block.type === "tm_image_file" && block.sync?.url) {
       if (!externalImageURLSupported) {
         let { base64: base642 } = await parseAttachmentWithCache(block, {
             cacheController,
@@ -101,7 +101,7 @@ export const handleBlockCacheController = async ({
         type: "text",
         text,
       };
-    if ("tm_blob_file" === block.type)
+    if (block.type === "tm_blob_file")
       return {
         type: "text",
         text: formatAttachmentDescription(block),
@@ -117,7 +117,7 @@ export const handleBlockCacheController = async ({
     };
   }
   if (
-    "tool_result" === block.type &&
+    block.type === "tool_result" &&
     Array.isArray(block.content) &&
     convertSubContent
   ) {

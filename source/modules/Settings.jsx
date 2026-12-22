@@ -419,7 +419,7 @@ let usePromptSettings = LocalState("usePromptSettings");
 let usePromptLibrarySortBy = LocalState("usePromptLibrarySortBy");
 let usePromptListLayout = LocalState("usePromptListLayout");
 let helper = (items, text) =>
-  "" === text
+  text === ""
     ? items
     : items.filter(
         (item) =>
@@ -473,7 +473,7 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
             ...promptSettings,
             [value2.id]: {
               ...(promptSettings[value2.id] || {}),
-              favoritedAt: value2.favoritedAt ? void 0 : new Date(),
+              favoritedAt: value2.favoritedAt ? undefined : new Date(),
             },
           })
         : callback2(
@@ -498,7 +498,7 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
     }, [items3]),
     value4 = React.useMemo(
       () =>
-        0 === items2.length
+        items2.length === 0
           ? items3
           : items3.filter((item) =>
               item.tags?.some((tag) =>
@@ -681,7 +681,7 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
           value={value}
           onChange={(event) => setValue(event.target.value)}
           onKeyDown={(event) => {
-            if ("Escape" === event.key && "" !== value) {
+            if (event.key === "Escape" && value !== "") {
               event.preventDefault();
               setValue("");
             }

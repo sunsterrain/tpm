@@ -10,6 +10,7 @@ import {
 import { agentEditorHandler3 } from "../AgentEditorHandlers/agentEditorHandler3.jsx";
 import * as React from "react";
 import { DEFAULT_PROMPT_CATEGORIES } from "../../state/ApplicationConstants.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 import { joinClassNames } from "../../ChatUtilities.jsx";
 import { SpinnerIcon } from "../../icons/ReactIconsStrokePack.jsx";
 import { MagicWandIcon } from "../MagicWandIcon.jsx";
@@ -62,7 +63,7 @@ export function useAgentEditorHandleKeyDownHandleKeyDown({
     });
   let callback3 = (items) => {
     items.forEach((item) => {
-      let text = "string" == typeof item ? item : item.metadata?.memoryBlobURL;
+      let text = typeof item == "string" ? item : item.metadata?.memoryBlobURL;
       text?.startsWith("blob:") && URL.revokeObjectURL(text);
     });
   };
@@ -141,7 +142,7 @@ export function useAgentEditorHandleKeyDownHandleKeyDown({
     }
   };
   let handleKeyDown = (event) => {
-    if ("Escape" === event.key) {
+    if (event.key === "Escape") {
       event.preventDefault();
       callback8();
       return;
@@ -151,7 +152,7 @@ export function useAgentEditorHandleKeyDownHandleKeyDown({
       !isUpdating &&
       !flag2 &&
       !flag4 &&
-      "Enter" === event.key &&
+      event.key === "Enter" &&
       event.metaKey
     ) {
       event.preventDefault();
@@ -194,8 +195,8 @@ export function useAgentEditorHandleKeyDownHandleKeyDown({
             (item2) => JSON.stringify(item2) === JSON.stringify(record[item]),
           )
         ) &&
-        ("object" != typeof value[item] ||
-          "object" != typeof record[item] ||
+        (typeof value[item] != "object" ||
+          typeof record[item] != "object" ||
           !(0, ChatUtilitiesApi.aj)(value[item], record[item])),
     );
   };
@@ -240,11 +241,19 @@ export function useAgentEditorHandleKeyDownHandleKeyDown({
       className="inline-flex items-center rounded-lg disabled:opacity-50"
       disabled={!state.trim() || flag}
     >
-      <button
+      <Button
         data-element-id="agents-editor-auto-fill-button"
         onClick={() => callback6(value)}
+        variant="primaryFlat"
+        weight="medium"
+        layout="row"
+        gap="1"
+        scale="xs"
+        padding="mini"
+        wrap="nowrap"
+        position="relative"
         className={joinClassNames(
-          "whitespace-nowrap h-fit relative flex gap-1 items-center rounded-s-md bg-blue-600 px-2 py-1 text-xs font-medium text-white hover:bg-blue-700 focus:z-10 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-blue-500 dark:focus-visible:ring-offset-gray-900",
+          "h-fit rounded-s-md focus:z-10 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-blue-500 dark:focus-visible:ring-offset-gray-900",
           allowSelectModelAutoFill ? "rounded-e-none" : "rounded-e-md",
         )}
       >
@@ -257,7 +266,7 @@ export function useAgentEditorHandleKeyDownHandleKeyDown({
           <Trans id="xBo-m8" />
           {value7 ? null : <span className="ms-1">🔒</span>}
         </span>
-      </button>
+      </Button>
       {allowSelectModelAutoFill ? (
         <HeadlessuiReact2 value={value6} onChange={setModelToAutoFillCharacter}>
           <AgentsEditorAutoFillModelButton items2={items2} value6={value6} />

@@ -16,9 +16,9 @@ export async function runPluginSession({
 }) {
   let { runtime, id: id2 } = session;
   if (
-    "string" != typeof runtime ||
+    typeof runtime != "string" ||
     !runtime ||
-    (void 0 !== id2 && ("string" != typeof id2 || !id2))
+    (id2 !== undefined && (typeof id2 != "string" || !id2))
   )
     throw Error(
       "A plugin session requires a valid runtime and optional session ID.",

@@ -21,6 +21,7 @@ import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import * as React from "react";
 import { Stack } from "../components/ui/Stack.jsx";
+import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { MobileOnlyText } from "../components/common/MobileOnlyText.jsx";
 export function BulkChatActions({
@@ -37,10 +38,11 @@ export function BulkChatActions({
   let { inlineStartPlace } = TextDirectionHook();
   return (
     <div className={joinClassNames("z-30 transition-all duration-300 px-4")}>
-      <div
-        className={joinClassNames(
-          "mx-auto w-full hide-when-print transition-all pt-2.5",
-        )}
+      <Stack
+        fullWidth
+        mx="auto"
+        pt="2.5"
+        className={joinClassNames("hide-when-print transition-all")}
         style={{
           maxWidth: contentWidth,
         }}
@@ -78,53 +80,71 @@ export function BulkChatActions({
                 >
                   <MenuItem>
                     {({ focus }) => (
-                      <button
+                      <Button
                         data-element-id="chat-select-mode-select-all-menu-item"
                         onClick={onSelectAll}
+                        rounded="md"
+                        layout="row"
+                        gap="2"
+                        fullWidth
+                        scale="sm"
+                        padding="slim"
                         className={joinClassNames(
+                          "group",
                           focus
                             ? "bg-slate-900/20 dark:bg-white/20"
                             : "text-slate-900 dark:text-white",
-                          "group flex w-full items-center gap-2 rounded-md px-2 py-2 text-sm",
                         )}
                       >
                         <CheckIcon className="w-4 h-4" />
                         <Trans id="wgNoIs" />
-                      </button>
+                      </Button>
                     )}
                   </MenuItem>
                   <MenuItem>
                     {({ focus }) => (
-                      <button
+                      <Button
                         data-element-id="chat-select-mode-deselect-all-menu-item"
                         onClick={onDeselectAll}
+                        rounded="md"
+                        layout="row"
+                        gap="2"
+                        fullWidth
+                        scale="sm"
+                        padding="slim"
                         className={joinClassNames(
+                          "group",
                           focus
                             ? "bg-slate-900/20 dark:bg-white/20"
                             : "text-slate-900 dark:text-white",
-                          "group flex w-full items-center gap-2 rounded-md px-2 py-2 text-sm",
                         )}
                       >
                         <CloseIcon className="w-4 h-4" />
                         <Trans id="U-R4tW" />
-                      </button>
+                      </Button>
                     )}
                   </MenuItem>
                   <MenuItem>
                     {({ focus }) => (
-                      <button
+                      <Button
                         data-element-id="chat-select-mode-invert-menu-item"
                         onClick={onInvertSelections}
+                        rounded="md"
+                        layout="row"
+                        gap="2"
+                        fullWidth
+                        scale="sm"
+                        padding="slim"
                         className={joinClassNames(
+                          "group",
                           focus
                             ? "bg-slate-900/20 dark:bg-white/20"
                             : "text-slate-900 dark:text-white",
-                          "group flex w-full items-center gap-2 rounded-md px-2 py-2 text-sm",
                         )}
                       >
                         <ShuffleIcon className="w-4 h-4" />
                         <Trans id="IikikE" />
-                      </button>
+                      </Button>
                     )}
                   </MenuItem>
                 </MenuItems>
@@ -138,10 +158,10 @@ export function BulkChatActions({
                 as={ThemedButton}
                 theme="slate"
                 className={joinClassNames(
-                  0 === selectedCount ? "opacity-50 cursor-not-allowed" : "",
+                  selectedCount === 0 ? "opacity-50 cursor-not-allowed" : "",
                   "truncate",
                 )}
-                disabled={0 === selectedCount}
+                disabled={selectedCount === 0}
               >
                 <Text hidden className="sm:inline">
                   <Trans id="PwAfFX" />
@@ -167,7 +187,7 @@ export function BulkChatActions({
                 >
                   <MenuItem>
                     {({ focus }) => (
-                      <button
+                      <Button
                         data-element-id="chat-select-mode-include-menu-item"
                         onClick={onIncludeInContext}
                         data-tooltip-id="global"
@@ -175,21 +195,27 @@ export function BulkChatActions({
                           id: "Pp3b0e",
                         })}
                         data-tooltip-place={inlineStartPlace}
+                        rounded="md"
+                        layout="row"
+                        gap="2"
+                        fullWidth
+                        scale="sm"
+                        padding="slim"
                         className={joinClassNames(
+                          "group",
                           focus
                             ? "bg-slate-900/20 dark:bg-white/20"
                             : "text-slate-900 dark:text-white",
-                          "group flex w-full items-center gap-2 rounded-md px-2 py-2 text-sm",
                         )}
                       >
                         <EyeIcon className="w-4 h-4" />
                         <Trans id="8W_ZNi" />
-                      </button>
+                      </Button>
                     )}
                   </MenuItem>
                   <MenuItem>
                     {({ focus }) => (
-                      <button
+                      <Button
                         data-element-id="chat-select-mode-exclude-menu-item"
                         onClick={onExcludeFromContext}
                         data-tooltip-id="global"
@@ -197,16 +223,22 @@ export function BulkChatActions({
                           id: "9vsDNo",
                         })}
                         data-tooltip-place={inlineStartPlace}
+                        rounded="md"
+                        layout="row"
+                        gap="2"
+                        fullWidth
+                        scale="sm"
+                        padding="slim"
                         className={joinClassNames(
+                          "group",
                           focus
                             ? "bg-slate-900/20 dark:bg-white/20"
                             : "text-slate-900 dark:text-white",
-                          "group flex w-full items-center gap-2 rounded-md px-2 py-2 text-sm",
                         )}
                       >
                         <EyeOffIcon className="w-4 h-4" />
                         <Trans id="9q4vMl" />
-                      </button>
+                      </Button>
                     )}
                   </MenuItem>
                   <div className={""}>
@@ -241,7 +273,7 @@ export function BulkChatActions({
             </ThemedButton>
           </Stack>
         </Stack>
-      </div>
+      </Stack>
     </div>
   );
 }

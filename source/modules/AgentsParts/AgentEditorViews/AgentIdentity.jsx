@@ -12,6 +12,7 @@ import ReactTextareaAutosizeReactTextareaAutosize from "react-textarea-autosize"
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { Field } from "../../components/ui/Field.jsx";
 import { GrayCaptionBlock } from "../../components/common/GrayCaptionBlock.jsx";
 import { OrangeNote } from "../../components/common/OrangeNote.jsx";
 export function AgentIdentity({
@@ -61,7 +62,7 @@ export function AgentIdentity({
                 <Stack data-element-id="ai-characters-title" weight="medium">
                   <Trans id="6YtxFj" /> <Text tone="error">*</Text>
                 </Stack>
-                <input
+                <Field
                   data-element-id="ai-characters-title-input"
                   onKeyDown={tZ2}
                   ref={inputRef}
@@ -69,7 +70,10 @@ export function AgentIdentity({
                   placeholder={D10({
                     id: "TzYT6y",
                   })}
-                  className="w-full border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-md py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"
+                  scale="roomy"
+                  rounded="md"
+                  layout="animated"
+                  className="border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 focus:ring-blue-500 focus:border-blue-500 dark:bg-zinc-700"
                   value={F10}
                   onChange={(event) => U10(event.target.value)}
                   disabled={en2 || isUpdating}
@@ -270,11 +274,15 @@ export function AgentIdentity({
                   </Stack>
                   {callback("system-instruction")}
                 </Stack>
-                <textarea
+                <Field
+                  as="textarea"
                   ref={textareaRef}
                   data-element-id="ai-characters-system-instruction-input"
                   disabled={en2 || isUpdating}
-                  className="block w-full border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-md py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"
+                  scale="roomy"
+                  rounded="md"
+                  layout="animated"
+                  className="block border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 focus:ring-blue-500 focus:border-blue-500 dark:bg-zinc-700"
                   rows={10}
                   placeholder={D10({
                     id: "mLbNlk",

@@ -25,8 +25,8 @@ import {
 import * as ReactJsxRuntime from "react/jsx-runtime";
 import { PluginsListItemView } from "../PluginsListItemView.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
+import { Button } from "../../components/ui/Button.jsx";
 import { Text } from "../../components/ui/Text.jsx";
-import { MenuRowButton } from "../../components/common/MenuRowButton.jsx";
 export function PluginsManagerStoreTab({
   selectedUUID,
   preSelectedPlugin,
@@ -59,9 +59,11 @@ export function PluginsManagerStoreTab({
   et: et2,
 }) {
   return (
-    <div
+    <Stack
+      layout="column"
+      fullWidth
       className={joinClassNames(
-        "w-full sm:max-w-[250px] sm:h-full flex flex-col",
+        "sm:max-w-[250px] sm:h-full",
         selectedUUID ? "hidden sm:flex" : "",
         preSelectedPlugin || isEditMode ? "hidden sm:hidden" : "",
       )}
@@ -78,11 +80,21 @@ export function PluginsManagerStoreTab({
             <Trans id="mZhteu" />
           </div>
           {ek2.map((item) => (
-            <button
+            <Button
               data-element-id="plugins-manager-store-tab"
               data-element-key={item.id}
+              rounded="xl"
+              weight="semibold"
+              layout="row"
+              gap="2"
+              fullWidth
+              transition="all"
+              scale="sm"
+              padding="narrow"
+              truncate
+              position="relative"
               className={joinClassNames(
-                "font-semibold focus-visible:outline-slate-900 dark:focus-visible:outline-white text-sm text-slate-900 dark:text-white truncate w-full relative flex items-center gap-2 transition-all px-3 py-2.5 rounded-xl",
+                "focus-visible:outline-slate-900 dark:focus-visible:outline-white text-slate-900 dark:text-white py-2.5",
                 selectedUUID === item.id
                   ? "bg-slate-900/20 dark:bg-white/20"
                   : "hover:bg-slate-900/10 dark:hover:bg-white/20",
@@ -99,18 +111,12 @@ export function PluginsManagerStoreTab({
                   0: item.title,
                 }}
               />
-            </button>
+            </Button>
           ))}
         </Stack>
       ) : null}
       <Stack my="2" layout="column" gap="2" className="sm:flex-shrink-0">
-        <Text
-          as="p"
-          className="dark:text-slate-400"
-          scale="sm"
-          extraClassName="text-slate-500"
-          weight="medium"
-        >
+        <Text as="p" tone="soft" scale="sm" weight="medium">
           <Trans id="eQkgKV" />
         </Text>
         <Stack layout="row" align="center" gap="1">
@@ -137,14 +143,22 @@ export function PluginsManagerStoreTab({
               className="w-[160px] rounded-xl bg-white shadow-lg p-2 ring-1 ring-slate-200 focus:outline-none absolute end-0 z-20 mt-1 dark:ring-white/[15%] dark:bg-[--main-dark-popup-color]"
             >
               <MenuItem>
-                <button
+                <Button
                   data-element-id="plugins-manager-bulk-mode-menu-item"
-                  className="disabled:hover:bg-transparent disabled:text-neutral-400 dark:disabled:text-neutral-500 w-full rounded-lg text-slate-900 px-2 py-2 text-base flex items-center justify-start gap-2 hover:bg-slate-900/20 active:bg-slate-900/25 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25"
+                  variant="menu"
+                  mutedWhenDisabled
+                  rounded="lg"
+                  layout="rowStart"
+                  gap="2"
+                  fullWidth
+                  scale="base"
+                  padding="slim"
+                  className="disabled:hover:bg-transparent"
                   onClick={() => setIsBulkActionMode(true)}
                 >
                   <ListLayoutIcon className="w-4 h-4" />
                   <Trans id="knMzjB" />
-                </button>
+                </Button>
               </MenuItem>
             </MenuItems>
           </Menu>
@@ -185,8 +199,17 @@ export function PluginsManagerStoreTab({
                 className="dark:ring-white/[15%] dark:bg-[--main-dark-popup-color] overflow-hidden custom-scrollbar mt-1 rounded-xl bg-white shadow-lg p-2 ring-1 ring-slate-200 absolute z-20 w-[220px] max-h-72 flex flex-col gap-1 focus:outline-none"
               >
                 <MenuItem>
-                  <MenuRowButton
+                  <Button
                     data-element-id="plugins-manager-bulk-enable-menu-item"
+                    variant="menu"
+                    mutedWhenDisabled
+                    rounded="lg"
+                    layout="rowStart"
+                    gap="2"
+                    fullWidth
+                    scale="base"
+                    padding="md"
+                    className="disabled:hover:bg-transparent"
                     onClick={() => {
                       let filtered = allPlugins.filter((allPlugin) =>
                         G10.has(allPlugin.uuid),
@@ -208,11 +231,20 @@ export function PluginsManagerStoreTab({
                   >
                     <CheckIcon className="w-4 h-4" />
                     <Trans id="PaQ3df" />
-                  </MenuRowButton>
+                  </Button>
                 </MenuItem>
                 <MenuItem>
-                  <MenuRowButton
+                  <Button
                     data-element-id="plugins-manager-bulk-disable-menu-item"
+                    variant="menu"
+                    mutedWhenDisabled
+                    rounded="lg"
+                    layout="rowStart"
+                    gap="2"
+                    fullWidth
+                    scale="base"
+                    padding="md"
+                    className="disabled:hover:bg-transparent"
                     onClick={() => {
                       let filtered = allPlugins.filter((allPlugin) =>
                         G10.has(allPlugin.uuid),
@@ -234,7 +266,7 @@ export function PluginsManagerStoreTab({
                   >
                     <ProhibitedAndGridIcons className="w-4 h-4" />
                     <Trans id="cO9-2L" />
-                  </MenuRowButton>
+                  </Button>
                 </MenuItem>
                 {value ||
                 W10 ||
@@ -242,7 +274,7 @@ export function PluginsManagerStoreTab({
                   (allPlugin) =>
                     G10.has(allPlugin.uuid) &&
                     !allPlugin.internalPlugin &&
-                    "PLUGIN_TYPE_PROVIDER_TOOL" !== allPlugin.pluginType,
+                    allPlugin.pluginType !== "PLUGIN_TYPE_PROVIDER_TOOL",
                 ) ? null : (
                   <ConfirmationButton
                     data-element-id="plugins-manager-bulk-uninstall-menu-item"
@@ -250,16 +282,31 @@ export function PluginsManagerStoreTab({
                     onConfirmed={ej2}
                     className="w-full"
                     confirmText={() => (
-                      <span className="w-full text-start px-4 py-2 rounded-lg bg-red-600 text-white flex items-center gap-2 cursor-pointer">
+                      <Text
+                        layout="row"
+                        gap="2"
+                        px="4"
+                        py="2"
+                        fullWidth
+                        className="text-start rounded-lg bg-red-600 text-white cursor-pointer"
+                      >
                         <TrashIcon className="w-4 h-4" />
                         <Trans id="Aqw8Kb" />
-                      </span>
+                      </Text>
                     )}
                   >
-                    <span className="hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25 w-full text-start px-4 py-2 rounded-lg flex items-center gap-2 text-red-600 dark:text-red-400 cursor-pointer transition-colors">
+                    <Text
+                      tone="danger"
+                      layout="row"
+                      gap="2"
+                      px="4"
+                      py="2"
+                      fullWidth
+                      className="hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25 text-start rounded-lg cursor-pointer transition-colors"
+                    >
                       <TrashIcon className="w-4 h-4" />
                       <Trans id="fo0VXg" />
-                    </span>
+                    </Text>
                   </ConfirmationButton>
                 )}
               </MenuItems>
@@ -274,7 +321,7 @@ export function PluginsManagerStoreTab({
         ) : null}
       </Stack>
       <div className="sm:overflow-x-hidden custom-scrollbar sm:flex-1 sm:overflow-y-auto sm:min-h-0 flex flex-col gap-1">
-        {0 === allPlugins.length ? (
+        {allPlugins.length === 0 ? (
           <Stack
             textSize="sm"
             className="text-slate-500 dark:text-slate-400"
@@ -283,7 +330,7 @@ export function PluginsManagerStoreTab({
           >
             <Trans id="u2eIHw" />
           </Stack>
-        ) : 0 === ee2.length && Y10 ? (
+        ) : ee2.length === 0 && Y10 ? (
           <Stack
             textSize="sm"
             className="text-slate-500 dark:text-slate-400"
@@ -460,6 +507,6 @@ export function PluginsManagerStoreTab({
           </Disclosure>
         ) : null}
       </div>
-    </div>
+    </Stack>
   );
 }

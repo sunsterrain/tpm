@@ -1,6 +1,6 @@
 export function replaceFirstTextPart(value, value2) {
   if (!Array.isArray(value)) return value2;
-  let index = value.findIndex((item) => "text" === item.type);
+  let index = value.findIndex((item) => item.type === "text");
   return -1 === index
     ? [
         {

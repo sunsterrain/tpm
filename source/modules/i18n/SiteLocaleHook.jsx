@@ -19,7 +19,7 @@ function SiteLocaleHook() {
     locale = i18n.locale,
     value5 = React.useCallback(
       (text) =>
-        "string" == typeof text &&
+        typeof text == "string" &&
         text.startsWith("/") &&
         !text.startsWith("//")
           ? (0, SiteLocaleAndPathUtilities.getLocalizedPath)(text, value2)
@@ -56,9 +56,9 @@ function SpriteImage({ src, alt = "", className }) {
       SpriteSheetManifest.sheets[value2];
   return (
     <span
-      role={alt ? "img" : void 0}
-      aria-label={alt || void 0}
-      aria-hidden={!alt || void 0}
+      role={alt ? "img" : undefined}
+      aria-label={alt || undefined}
+      aria-hidden={!alt || undefined}
       className={className}
       style={{
         backgroundImage: `url(${url})`,

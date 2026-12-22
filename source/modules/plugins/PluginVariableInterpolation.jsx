@@ -12,10 +12,10 @@ let value = /{(\w+)}/,
     };
   },
   interpolatePluginVariables = (text, value2 = {}, value3) => {
-    if (!text || "string" != typeof text) return "";
+    if (!text || typeof text != "string") return "";
     let RegExpResult = RegExp(value, "g");
     return text.replace(RegExpResult, (value4, value5) => {
-      let text2 = void 0 !== value2[value5] ? value2[value5] : value4;
+      let text2 = value2[value5] !== undefined ? value2[value5] : value4;
       return value3?.urlEncoding ? encodeURIComponent(text2) : text2;
     });
   };
@@ -24,7 +24,7 @@ function parseAndReplaceJSON(text, value2) {
   return JSON.parse(
     text.replace(RegExpResult, (value3, value4) => {
       let value2Entry =
-        "string" == typeof value2[value4]
+        typeof value2[value4] == "string"
           ? value2[value4].replace(
               /[\\"\u0000-\u001F\u2028\u2029]/g,
               function (text2) {
@@ -55,11 +55,11 @@ function parseAndReplaceJSON(text, value2) {
                 }
               },
             )
-          : "object" == typeof value2[value4] ||
-              "array" == typeof value2[value4]
+          : typeof value2[value4] == "object" ||
+              typeof value2[value4] == "array"
             ? JSON.stringify(value2[value4])
             : value2[value4];
-      return void 0 !== value2Entry ? value2Entry : value3;
+      return value2Entry !== undefined ? value2Entry : value3;
     }),
   );
 }

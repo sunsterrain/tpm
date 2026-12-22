@@ -15,6 +15,7 @@ import { uuidv4 } from "../state/UuidUtilities.jsx";
 import { i18n } from "@lingui/core";
 import { ProviderSettings } from "../ProviderSettings.jsx";
 import { AppDialog } from "../Dialog.jsx";
+import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function ModelsTabContent({
@@ -55,9 +56,8 @@ export function ModelsTabContent({
   customModel,
 }) {
   return (
-    <Stack
+    <ContainerBox
       data-element-id="models-tab-content"
-      container
       pt="6"
       pb="4"
       px="4"
@@ -156,10 +156,14 @@ export function ModelsTabContent({
               minHeightZero
               fullWidth
             >
-              <div
+              <Stack
+                layout="column"
+                fullWidth
+                fullHeight
+                shrinkNone
                 className={joinClassNames(
+                  "@[780px]:w-[320px]",
                   selectedModelID ? "@[780px]:flex hidden" : "",
-                  "w-full @[780px]:w-[320px] flex-shrink-0 flex flex-col h-full",
                 )}
               >
                 <ModelList
@@ -192,14 +196,14 @@ export function ModelsTabContent({
                     set.has(selectedModelID) && setSelectedModelID(null);
                   }}
                   showMoreActionButtons={
-                    !value2 && "all" === selectedProviderID
+                    !value2 && selectedProviderID === "all"
                   }
                   showToggleInstalled={!value2}
                   showModelSettingIndicators={true}
                   modelsWithCustomParams={G10}
                   key={selectedProviderID}
                 />
-              </div>
+              </Stack>
               {selectedModelID ? (
                 <ModelDetails
                   modelID={selectedModelID}
@@ -245,7 +249,7 @@ export function ModelsTabContent({
                           let filtered = previousDefaultModel2.filter(
                             (item) => item !== selectedModelID,
                           );
-                          return 0 === filtered.length
+                          return filtered.length === 0
                             ? [defaultModelId]
                             : filtered;
                         }
@@ -298,7 +302,7 @@ export function ModelsTabContent({
                         }),
                         number);
                     text =
-                      0 === value4
+                      value4 === 0
                         ? `${replaced} copy`
                         : `${replaced} copy (${value4 + 1})`;
                     let options = {
@@ -354,13 +358,7 @@ export function ModelsTabContent({
                   <div className="w-20 aspect-square dark:opacity-80">
                     <img src="/assets/modellist-icon.webp" />
                   </div>
-                  <Text
-                    as="p"
-                    className="text-slate-500"
-                    scale="xs"
-                    antialiased
-                    extraClassName="dark:text-slate-400"
-                  >
+                  <Text as="p" tone="soft" scale="xs" antialiased>
                     <Trans id="yJwuqX" />
                   </Text>
                 </Stack>
@@ -407,7 +405,7 @@ export function ModelsTabContent({
       <AppDialog
         data-element-id="models-edit-custom-model-dialog"
         position="top"
-        open={null !== customModel}
+        open={customModel !== null}
         setOpen={() => setCustomModel(null)}
         showCloseButton={false}
         max2={true}
@@ -432,6 +430,6 @@ export function ModelsTabContent({
           </div>
         ) : null}
       </AppDialog>
-    </Stack>
+    </ContainerBox>
   );
 }

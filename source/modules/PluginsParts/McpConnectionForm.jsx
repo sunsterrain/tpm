@@ -13,7 +13,7 @@ import * as ReactJsxRuntime from "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
-import { FilledTextInput } from "../components/common/FilledTextInput.jsx";
+import { Field } from "../components/ui/Field.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export function McpConnectionForm({
   onClose,
@@ -103,10 +103,10 @@ export function McpConnectionForm({
       let options2 =
           enabled2 && (value4.trim() || value5.trim())
             ? {
-                clientID: value4.trim() || void 0,
-                clientSecret: value5.trim() || void 0,
+                clientID: value4.trim() || undefined,
+                clientSecret: value5.trim() || undefined,
               }
-            : void 0,
+            : undefined,
         options3 = {
           url: value.trim(),
           userHeaders:
@@ -116,9 +116,9 @@ export function McpConnectionForm({
             }),
             options),
           userOauthClient: options2,
-          name: value2.trim() || value.trim() || void 0,
-          description: value3.trim() || void 0,
-          iconURL: src || void 0,
+          name: value2.trim() || value.trim() || undefined,
+          description: value3.trim() || undefined,
+          iconURL: src || undefined,
         };
       isMissing && connection?.id && (options3.id = connection.id);
       if (onSubmit) {
@@ -208,7 +208,7 @@ export function McpConnectionForm({
             <Trans id="9rG25a" />
             {" *"}
           </FieldLabel>
-          <FilledTextInput
+          <Field
             data-element-id="mcp-new-url-input"
             dir="ltr"
             id="mcp-url"
@@ -216,6 +216,10 @@ export function McpConnectionForm({
             value={value}
             onChange={(event) => setValue(event.target.value)}
             placeholder="https://example.com/mcp"
+            variant="inset"
+            scale="tall"
+            rounded="lg"
+            layout="plain"
             required={true}
             disabled={locked}
           />
@@ -230,7 +234,7 @@ export function McpConnectionForm({
           >
             <Trans id="JEoqaL" />
           </FieldLabel>
-          <FilledTextInput
+          <Field
             data-element-id="mcp-new-name-input"
             id="mcp-name"
             type="text"
@@ -239,6 +243,10 @@ export function McpConnectionForm({
             placeholder={_10({
               id: "JEoqaL",
             })}
+            variant="inset"
+            scale="tall"
+            rounded="lg"
+            layout="plain"
             disabled={locked}
           />
         </div>
@@ -252,13 +260,14 @@ export function McpConnectionForm({
           >
             <Trans id="m1x-M6" />
           </FieldLabel>
-          <textarea
+          <Field
+            as="textarea"
             data-element-id="mcp-new-description-textarea"
             id="mcp-description"
             value={value3}
             onChange={(event) => setValue3(event.target.value)}
             onKeyDown={(event) => {
-              if ("Enter" === event.key && (event.metaKey || event.ctrlKey)) {
+              if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
                 event.preventDefault();
                 let element = event.target.closest("form");
                 element && element.requestSubmit();
@@ -268,7 +277,11 @@ export function McpConnectionForm({
               id: "wDLneH",
             })}
             rows={4}
-            className="resize-y disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base sm:text-sm dark:placeholder:text-slate-400 px-3 py-2.5 focus:ring-blue-600 focus:ring-2 focus:ring-inset grow w-full border-none rounded-lg"
+            variant="inset"
+            scale="tall"
+            rounded="lg"
+            layout="plain"
+            className="resize-y"
             disabled={locked}
           />
         </div>
@@ -319,7 +332,7 @@ export function McpConnectionForm({
                         className="sm:items-center"
                         key={item.id}
                       >
-                        <FilledTextInput
+                        <Field
                           data-element-id="mcp-new-header-name-input"
                           type="text"
                           value={item.key}
@@ -329,6 +342,10 @@ export function McpConnectionForm({
                           placeholder={_10({
                             id: "HUk3sK",
                           })}
+                          variant="inset"
+                          scale="tall"
+                          rounded="lg"
+                          layout="plain"
                           disabled={locked}
                         />
                         <SecretInput
@@ -361,7 +378,7 @@ export function McpConnectionForm({
                         )}
                       </Stack>
                     ))}
-                    <button
+                    <Button
                       data-element-id="mcp-new-header-add-button"
                       type="button"
                       onClick={() => {
@@ -374,11 +391,13 @@ export function McpConnectionForm({
                           },
                         ]);
                       }}
-                      className="text-sm text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 focus:outline-none"
+                      variant="linkHover"
+                      scale="sm"
+                      className="dark:hover:text-blue-300 focus:outline-none"
                       disabled={locked}
                     >
                       <Trans id="zB4Ej1" />
-                    </button>
+                    </Button>
                   </Stack>
                 )}
               </Stack>
@@ -404,9 +423,16 @@ export function McpConnectionForm({
                           <Trans id="QXR8CD" />
                         </Text>
                         <Stack layout="row" align="center" gap="2">
-                          <span className="font-mono text-xs bg-gray-100 dark:bg-gray-700 dark:text-gray-200 px-3 py-2 rounded-md break-all flex-1">
+                          <Text
+                            scale="xs"
+                            rounded="md"
+                            px="3"
+                            py="2"
+                            grow
+                            className="font-mono bg-gray-100 dark:bg-gray-700 dark:text-gray-200 break-all"
+                          >
                             {callbackURL}
-                          </span>
+                          </Text>
                           <CopyContentButton content={callbackURL} />
                         </Stack>
                       </ReactJsxRuntime.Fragment>
@@ -421,7 +447,7 @@ export function McpConnectionForm({
                       >
                         <Trans id="FHJMtd" />
                       </FieldLabel>
-                      <FilledTextInput
+                      <Field
                         data-element-id="mcp-new-oauth-client-id-input"
                         id="oauth-client-id"
                         type="text"
@@ -430,6 +456,10 @@ export function McpConnectionForm({
                         placeholder={_10({
                           id: "b9Y4up",
                         })}
+                        variant="inset"
+                        scale="tall"
+                        rounded="lg"
+                        layout="plain"
                         disabled={locked}
                         data-1p-ignore={true}
                         data-lpignore="true"

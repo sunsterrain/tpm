@@ -1,8 +1,4 @@
-const options = {
-  exports: {},
-};
-const exports = options.exports;
-options.exports = [
+const MoonshotModels = [
   {
     id: "moonshotai/kimi-k3.1-pro",
     providerID: "moonshotai",
@@ -373,5 +369,4 @@ options.exports = [
     externalImageURLSupported: false,
   },
 ];
-const MoonshotModels = options.exports;
 export { MoonshotModels as default };

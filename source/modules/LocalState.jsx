@@ -2,8 +2,8 @@ import * as React from "react";
 import * as FastJsonStableStringify from "fast-json-stable-stringify";
 let LocalStateApi;
 function useEventListener(value, value2, element, value3) {
-  void 0 === element && (element = globalThis);
-  void 0 === value3 && (value3 = {});
+  element === undefined && (element = globalThis);
+  value3 === undefined && (value3 = {});
   var ref = React.useRef(),
     capture = value3.capture,
     passive = value3.passive,
@@ -53,12 +53,12 @@ const LocalState = (props) =>
         get(value3, callback2) {
           let storedValue = value2.getItem(value3),
             callback2Result =
-              "function" == typeof callback2 ? callback2() : callback2;
-          return "null" === storedValue && void 0 === callback2
+              typeof callback2 == "function" ? callback2() : callback2;
+          return storedValue === "null" && callback2 === undefined
             ? null
-            : null === storedValue ||
-                "null" === storedValue ||
-                void 0 === storedValue
+            : storedValue === null ||
+                storedValue === "null" ||
+                storedValue === undefined
               ? callback2Result
               : ((json, value4) => {
                   try {
@@ -136,13 +136,13 @@ const LocalState = (props) =>
                   event.key = value5;
                   window.dispatchEvent(event);
                 }
-                if ("function" == typeof callback2) {
+                if (typeof callback2 == "function") {
                   ref2.current.push(callback2);
                   setState((previousState) => {
                     try {
                       let callback2Result = callback2(previousState);
-                      if (null === callback2Result && void 0 !== value4) {
-                        null !== value4 &&
+                      if (callback2Result === null && value4 !== undefined) {
+                        value4 !== null &&
                           console.warn(
                             `[usePersistedState Note] A persisted state with null value will be set to the default non-null value. ${value5} is now set to:`,
                             value4,
@@ -161,8 +161,8 @@ const LocalState = (props) =>
                   });
                 } else {
                   let state2 = callback2;
-                  if (null === state2 && void 0 !== value4) {
-                    null !== value4 &&
+                  if (state2 === null && value4 !== undefined) {
+                    value4 !== null &&
                       console.warn(
                         `[usePersistedState Note] A persisted state with null value will be set to the default non-null value. ${value5} is now set to:`,
                         value4,

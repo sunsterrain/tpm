@@ -18,6 +18,7 @@ import { ProviderSettingsFieldToggleView } from "./ProviderSettingsFieldToggleVi
 import { Stack } from "../components/ui/Stack.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { Button } from "../components/ui/Button.jsx";
 export function ProviderSettingsCardEditButtonView({
   provider,
   settings,
@@ -43,10 +44,10 @@ export function ProviderSettingsCardEditButtonView({
       (requiredSetting) => settings?.[requiredSetting.name],
     ),
     canClearSettings = !!found,
-    matches = canClearSettings && void 0 === draftSettings[found.name],
+    matches = canClearSettings && draftSettings[found.name] === undefined,
     htmlFor = requiredSettings[0]
       ? provider.id + requiredSettings[0].name
-      : void 0,
+      : undefined,
     _ =
       canClearSettings &&
       !!onTestConnection &&
@@ -79,7 +80,7 @@ export function ProviderSettingsCardEditButtonView({
             draftValue={draftSettings[requiredSetting.name]}
             disabled={loading}
             showEditButton={false}
-            autoFocus={autoFocus && 0 === index}
+            autoFocus={autoFocus && index === 0}
             onChange={(event) =>
               onSettingFieldChange?.(requiredSetting.name, event)
             }
@@ -113,32 +114,38 @@ export function ProviderSettingsCardEditButtonView({
         </Stack>
       ) : null;
   return (
-    <form
+    <Stack
+      as="form"
       data-element-id="provider-settings-card-form"
       data-element-key={provider.id}
       onSubmit={onSubmit}
+      layout="column"
+      gap="2"
       className={joinClassNames(
-        "flex flex-col gap-2",
-        "popup" === variant
+        variant === "popup"
           ? ""
           : "rounded-2xl border border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-transparent",
       )}
     >
-      <div
+      <Stack
+        layout="column"
+        gap="2"
         className={joinClassNames(
-          "flex flex-col gap-2",
-          "popup" === variant
+          variant === "popup"
             ? ""
             : "md:flex-row md:items-center md:justify-between",
         )}
       >
-        <div
+        <Stack
+          layout="row"
+          align="center"
+          gap="2"
           className={joinClassNames(
-            "flex gap-2 items-center h-fit",
-            "popup" === variant ? "shrink-0" : "w-full md:w-[190px]",
+            "h-fit",
+            variant === "popup" ? "shrink-0" : "w-full md:w-[190px]",
           )}
         >
-          {"popup" === variant ? (
+          {variant === "popup" ? (
             <FieldLabel
               htmlFor={htmlFor}
               className="min-w-0"
@@ -192,21 +199,25 @@ export function ProviderSettingsCardEditButtonView({
           {value2 ? (
             <div className="ms-auto shrink-0 md:hidden">{value2}</div>
           ) : null}
-        </div>
+        </Stack>
         <Stack layout="row" minZero grow align="center" gap="2">
           {value3}
           {value4}
         </Stack>
-      </div>
+      </Stack>
       {optionalSettings.length > 0 ? (
-        <div className={"popup" === variant ? "" : "md:ps-[198px]"}>
-          <button
+        <div className={variant === "popup" ? "" : "md:ps-[198px]"}>
+          <Button
             data-element-id="provider-settings-card-advanced-button"
             type="button"
             disabled={loading}
             onClick={() => setFlag((previousFlag) => !previousFlag)}
+            weight="semibold"
+            layout="row"
+            gap="1.5"
+            scale="xs"
             className={joinClassNames(
-              "flex items-center gap-1.5 text-xs font-semibold text-blue-600 disabled:opacity-50 dark:text-blue-400",
+              "text-blue-600 disabled:opacity-50 dark:text-blue-400",
               loading ? "" : "hover:underline",
             )}
           >
@@ -216,7 +227,7 @@ export function ProviderSettingsCardEditButtonView({
               <ChevronRightIcon width={12} height={12} />
             )}
             {flag ? <Trans id="NNnsM0" /> : <Trans id="WwlM8F" />}
-          </button>
+          </Button>
           {flag ? (
             <div className="ms-1.5 space-y-4 border-s border-slate-200 ps-4 pt-3 dark:border-white/10">
               {optionalSettings.map((optionalSetting) => (
@@ -237,10 +248,12 @@ export function ProviderSettingsCardEditButtonView({
         </div>
       ) : null}
       {editing ? (
-        <div
+        <Stack
+          layout="row"
+          gap="2"
+          mt="2"
           className={joinClassNames(
-            "mt-2 flex gap-2",
-            "popup" === variant ? "flex-row-reverse" : "md:ps-[198px]",
+            variant === "popup" ? "flex-row-reverse" : "md:ps-[198px]",
           )}
         >
           <ReactJsxRuntime.Fragment>
@@ -269,18 +282,19 @@ export function ProviderSettingsCardEditButtonView({
               <Trans id="dEgA5A" />
             </ThemedButton>
           </ReactJsxRuntime.Fragment>
-        </div>
+        </Stack>
       ) : null}
       {error ? (
-        <p
-          className={joinClassNames(
-            "mt-1 text-sm text-red-600 dark:text-red-400",
-            "popup" === variant ? "" : "md:ps-[198px]",
-          )}
+        <Text
+          as="p"
+          tone="danger"
+          scale="sm"
+          mt="1"
+          className={joinClassNames(variant === "popup" ? "" : "md:ps-[198px]")}
         >
           {error}
-        </p>
+        </Text>
       ) : null}
-    </form>
+    </Stack>
   );
 }
